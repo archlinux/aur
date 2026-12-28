@@ -1,6 +1,6 @@
 pkgbase = hfsfuse
 	pkgdesc = A FUSE filesystem for HFS+ filesystems
-	pkgver = 0.469
+	pkgver = 0.485
 	pkgrel = 1
 	url = https://github.com/0x09/hfsfuse
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = hfsfuse
 	depends = libarchive
 	depends = libutf8proc
 	depends = zlib
-	source = hfsfuse-0.469.tar.gz::https://github.com/0x09/hfsfuse/archive/refs/tags/0.469.tar.gz
-	sha512sums = b540390f9476e53e25065db1cb0fce821d2a1020c774d8824157d3d5464b1b9563b4405381a033a0798d789d88bf04c4a0b88cca5674e87bb7d60649c4389665
+	source = hfsfuse-0.485.tar.gz::https://github.com/0x09/hfsfuse/archive/refs/tags/0.485.tar.gz
+	sha512sums = b485e3058aaadfaf683b0e4c04cf6665ece8ed9d7b84b167a368d2bec5372568fc867b1dd47eec00f5516dff8a8cb62d560e517ad58f9255032a6566d2510821
 
 pkgname = hfsfuse

@@ -1,7 +1,7 @@
 # Maintainer: Andreas Baumann <mail@andreasbaumann.cc>
 
 pkgname=hfsfuse
-pkgver=0.469
+pkgver=0.485
 pkgrel=1
 pkgdesc="A FUSE filesystem for HFS+ filesystems"
 arch=('x86_64')
@@ -9,7 +9,7 @@ url="https://github.com/0x09/hfsfuse"
 license=('MIT' 'BSD')
 depends=('fuse3' 'libarchive' 'libutf8proc' 'zlib')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/0x09/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=('b540390f9476e53e25065db1cb0fce821d2a1020c774d8824157d3d5464b1b9563b4405381a033a0798d789d88bf04c4a0b88cca5674e87bb7d60649c4389665')
+sha512sums=('b485e3058aaadfaf683b0e4c04cf6665ece8ed9d7b84b167a368d2bec5372568fc867b1dd47eec00f5516dff8a8cb62d560e517ad58f9255032a6566d2510821')
 
 
 build() {
