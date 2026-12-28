@@ -1,7 +1,7 @@
 pkgbase = grandorgue
 	pkgdesc = Virtual Pipe Organ Software
 	pkgver = 3.17.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/GrandOrgue/grandorgue
 	arch = i686
 	arch = x86_64
@@ -20,6 +20,7 @@ pkgbase = grandorgue
 	depends = portaudio
 	depends = zita-convolver
 	depends = yaml-cpp
+	depends = cpptrace
 	conflicts = grandorgue-git
 	conflicts = grandorgue-bin
 	options = !debug

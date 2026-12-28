@@ -6,13 +6,13 @@ pkgname="$_name"
 _version=3.17.3
 _build=1
 pkgver="${_version}.${_build}"
-pkgrel=1
+pkgrel=2
 pkgdesc="Virtual Pipe Organ Software"
 arch=('i686' 'x86_64')
 url="https://github.com/GrandOrgue/$_name"
 license=('GPL-2.0-or-later')
 conflicts=("${_name}-git" "${_name}-bin")
-depends=(wxwidgets-gtk3 wavpack fftw jack rtmidi rtaudio portaudio zita-convolver yaml-cpp)
+depends=(wxwidgets-gtk3 wavpack fftw jack rtmidi rtaudio portaudio zita-convolver yaml-cpp cpptrace)
 makedepends=(git cmake docbook-xsl imagemagick inkscape)
 
 source=("git+$url.git#tag=${_version}-${_build}")
@@ -29,8 +29,11 @@ build() {
 	cd "$_name"
 	cmake -B build \
 		-DCMAKE_INSTALL_PREFIX=/usr \
-		-DUSE_INTERNAL_RTAUDIO=Off -DUSE_INTERNAL_PORTAUDIO=Off \
-		-DUSE_INTERNAL_ZITACONVOLVER=Off -DBUILD_VERSION=${_build}
+		-DUSE_INTERNAL_CPPTRACE=Off \
+		-DUSE_INTERNAL_RTAUDIO=Off \
+		-DUSE_INTERNAL_PORTAUDIO=Off \
+		-DUSE_INTERNAL_ZITACONVOLVER=Off \
+		-DBUILD_VERSION=${_build}
 	cmake --build build
 }
 
