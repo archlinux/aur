@@ -44,11 +44,15 @@ package() {
     rm -f "$pkgdir/opt/$_pkgname/"*.pdf
 
     # icon
-    local _icon
-    for _icon in 16 32 64 128 256 512; do
+    local _icon _mime
+    for _icon in 16 24 32 48 64 96 128 256 512; do
         if [ -f "icon/icon_${_icon}x${_icon}.png" ]; then
             install -Dm644 "icon/icon_${_icon}x${_icon}.png" \
                 "$pkgdir/usr/share/icons/hicolor/${_icon}x${_icon}/apps/$_pkgname.png"
+            for _mime in application-eprj application-eprj2 application-eprj3 application-epro application-epro2; do
+                install -Dm644 "icon/icon_${_icon}x${_icon}.png" \
+                    "$pkgdir/usr/share/icons/hicolor/${_icon}x${_icon}/mimetypes/${_mime}.png"
+            done
         fi
     done
     if [ -f "icon/icon_512x512@2x.png" ]; then
@@ -62,7 +66,7 @@ package() {
         sed -E -i "s|^Exec=.*|Exec=$_pkgname %f|g" "$pkgdir/usr/share/applications/$_pkgname.desktop"
         sed -E -i "s|^Icon=.*|Icon=$_pkgname|g" "$pkgdir/usr/share/applications/$_pkgname.desktop"
     else
-        install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$_pkgname.desktop" << "DESKTOP_EOF"
+        install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$_pkgname.desktop" << DESKTOP_EOF
 [Desktop Entry]
 Categories=Development;Electronics;
 Comment=免费、专业、强大的国产PCB设计工具
