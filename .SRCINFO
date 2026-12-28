@@ -1,6 +1,6 @@
 pkgbase = silly-simple-git
 	pkgdesc = Chat with AI characters on your own computer. No account, no terminal, nothing to set up.
-	pkgver = 0.1.7.r5.g6e3315b
+	pkgver = 0.1.8.r7.ge64c42e
 	pkgrel = 1
 	url = https://sillysimple.app
 	arch = any
@@ -11,12 +11,13 @@ pkgbase = silly-simple-git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron44
 	source = silly-simple.git::git+https://github.com/VivienG-Dev/sillysimple.git
 	source = silly-simple.js
 	source = silly-simple.sh
 	sha256sums = SKIP
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = silly-simple-git
