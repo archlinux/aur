@@ -1,7 +1,7 @@
 pkgbase = razer-tray
 	pkgdesc = Minimal Linux tray indicator for Razer wireless mouse and keyboard battery level
 	pkgver = 0.6.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Softer/razer-tray
 	install = razer-tray.install
 	arch = x86_64

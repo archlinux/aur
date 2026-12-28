@@ -1,7 +1,7 @@
 # Maintainer: Softer <softer@lin.in.ua>
 pkgname=razer-tray
 pkgver=0.6.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Minimal Linux tray indicator for Razer wireless mouse and keyboard battery level'
 arch=('x86_64')
 url='https://github.com/Softer/razer-tray'
@@ -14,6 +14,7 @@ sha256sums=('916ea45329cb4c0ee044ca690685ccd79026135b0a846e7213ed5f4a806136eb')
 
 prepare() {
     cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
