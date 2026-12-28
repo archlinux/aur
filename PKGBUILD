@@ -1,18 +1,18 @@
 # Maintainer: Minh Ha <minhha7036@gmail.com>
 pkgname=carinasql-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Terminal SQL database client for SQLite, PostgreSQL, and MySQL"
 arch=('x86_64')
-url="https://github.com/haminh7036/carinasql"
+url="https://github.com/navia-lab/carinasql"
 license=('GPL-3.0-or-later')
 depends=('glibc')
 optdepends=('libsecret: OS keyring credential storage')
 provides=('carinasql')
 conflicts=('carinasql')
 options=('!strip' '!debug')
-source=("carinasql-${pkgver}-linux-x86_64.tar.gz::https://github.com/haminh7036/carinasql/releases/download/v${pkgver}/carinasql-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('a55723683718646f9ae7e7207b77ac17c1ccecfef88f2d2b5f572041dfc34132')
+source=("carinasql-${pkgver}-linux-x86_64.tar.gz::https://github.com/navia-lab/carinasql/releases/download/v${pkgver}/carinasql-${pkgver}-linux-x86_64.tar.gz")
+sha256sums=('5f0e2d87b793ee63d79a0cd6253c43db80bfbb92062dafa7619d7e8c386321a4')
 
 package() {
     install -Dm755 "${srcdir}/carinasql" "${pkgdir}/usr/bin/carinasql"
