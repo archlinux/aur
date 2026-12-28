@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=lerxu-bin
 _pkgname=Lerxu
-pkgver=3.3.5
+pkgver=3.3.7
 _electronversion=45
 pkgrel=1
 pkgdesc="A modern download manager powered by the XferCore engine."
@@ -27,8 +27,8 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4'
             '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
             '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('6de4fca3741ca97ac06fd0759119639de1743a0b55f95adbae2819e2256f061e')
-sha256sums_x86_64=('68a98f3655dcbe9423574a3c2a679031a5740dc067bf73a73e99b41992f6d14e')
+sha256sums_aarch64=('83b7b5410c6f72a6644e407d103f9979f82a88278ed6390b5d745610a1260af9')
+sha256sums_x86_64=('14fcd2017f758c62ccdf778c93fe026be4ad02dd9c7b60c38c25f6211dd31fef')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
