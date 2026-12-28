@@ -3,7 +3,7 @@
 # Contributor: Edward Wawrzynek <edward@wawrzynek.com>
 
 pkgname=xrcsimulator
-pkgver=21.4a
+pkgver=22.2a
 pkgdesc="FIRST Tech Challenge, FIRST Robotics Competition, and VEX Simulator"
 pkgrel=1
 arch=('x86_64')
@@ -18,7 +18,7 @@ replaces=('ftcfrcsimulator')
 _files_name="xRC Simulator"
 
 source=("${pkgname}-${pkgver}.zip::https://xrcsimulator.org/Downloads/xRC_Linux.zip")
-sha1sums=('6dfd87cde39b42d8dea8ee1802f9c92ac9066bbe')
+sha1sums=('ec69a6a44cbd74a3d9849da06b12d79599bcd002')
 
 prepare() {
 	gendesk -n -f --pkgname "$pkgname" --pkgdesc "$pkgdesc" --name="XRC Simulator" --categories="Education;Game"
