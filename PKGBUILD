@@ -1,13 +1,13 @@
-# Maintainer: Ateles
+# Maintainer: Ateles <mutablethings@riseup.net>
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=mddog
-pkgver=2.0.1
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="Read Markdown in your terminal like it's on GitHub or Obsidian, with big headings, diagrams, and math"
 arch=('x86_64' 'aarch64')
 url='https://github.com/qu8n/mddog'
 license=('GPL-3.0')
-depends=('gcc-libs')
+depends=('libgcc')
 optdepends=(
 )
 makedepends=('cargo' 'git')

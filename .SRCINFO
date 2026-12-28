@@ -1,6 +1,6 @@
 pkgbase = mddog
 	pkgdesc = Read Markdown in your terminal like it's on GitHub or Obsidian, with big headings, diagrams, and math
-	pkgver = 2.0.1
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/qu8n/mddog
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = mddog
 	license = GPL-3.0
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	provides = mddog
 	conflicts = mddog
 	options = !lto
-	source = mddog::git+https://github.com/qu8n/mddog#tag=v2.0.1
+	source = mddog::git+https://github.com/qu8n/mddog#tag=v2.1.0
 	sha256sums = SKIP
 
 pkgname = mddog
