@@ -1,0 +1,14 @@
+pkgbase = world
+	pkgdesc = A high-quality speech analysis, manipulation and synthesis system
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://www.isc.meiji.ac.jp/~mmorise/world/english/
+	arch = world
+	license = MIT
+	makedepends = git
+	depends = cmake
+	provides = world
+	source = https://github.com/mmorise/World/archive/refs/tags/v1.0.1.tar.gz
+	b2sums = 7b4c261051db5813eebae5fc715773740b9df562691972196d1334dfa1520026395f2c94fdd6b0c0fecb831ca12d17f6858f5609ad3ad28dae5f610761c751c0
+
+pkgname = world
