@@ -1,6 +1,6 @@
 pkgbase = workbuddy2api-panel
 	pkgdesc = 把腾讯WorkBuddy账号变成 OpenAI 兼容 API 的多账号网关，同时自动完成任务中心全部任务，附 Web 管理面板（账号池可视化 / 积分任务 / 配置热更新）
-	pkgver = 2026.12.27.2326
+	pkgver = 2026.12.28.1626
 	pkgrel = 1
 	url = https://github.com/misakano7545/workbuddy2api-panel
 	arch = i686
@@ -13,10 +13,10 @@ pkgbase = workbuddy2api-panel
 	arch = riscv64
 	license = MIT
 	makedepends = go
-	source = workbuddy2api-panel-2026.12.27.2326.tar.gz::https://github.com/misakano7545/workbuddy2api-panel/archive/refs/tags/v2026.12.27.2326.tar.gz
+	source = workbuddy2api-panel-2026.12.28.1626.tar.gz::https://github.com/misakano7545/workbuddy2api-panel/archive/refs/tags/v2026.12.28.1626.tar.gz
 	source = workbuddy2api-panel.service
 	source = workbuddy2api-panel.sysusers
-	sha256sums = e3ffca6aca752bf89d5a7e36aa3873585f49ff9986e23bdd43d7d45c59a488c4
+	sha256sums = e2399e5256811ce30a1ddad6f3be7e994e6e33beb406c813ceb427556a9f7253
 	sha256sums = b4b54480e3670732b375187589a0aa86509288f6717d65b9904dc9c44c972fcc
 	sha256sums = e576f876660bd5428c5210b2ed6472a86e0c6454ce93d4cdfd13eb79b9580c25
 
