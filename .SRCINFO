@@ -1,6 +1,6 @@
 pkgbase = gopy-bin
 	pkgdesc = gopy generates a CPython extension module from a go package
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/go-python/gopy
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = gopy-bin
 	provides = gopy
 	conflicts = gopy
 	options = !debug
-	source_x86_64 = gopy-bin-0.6.1-x86_64.tar.gz::https://github.com/go-python/gopy/releases/download/v0.6.1/gopy_0.6.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = cbfcce5691df32a0d5dccb9ed2a911e1008adec5334db2c50eed8331dc36e051
-	source_aarch64 = gopy-bin-0.6.1-aarch64.tar.gz::https://github.com/go-python/gopy/releases/download/v0.6.1/gopy_0.6.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = a7f21fb1fb12c5e068c9a85182573971a1e154eb4f07049c928d514d476f9cd5
+	source_x86_64 = gopy-bin-0.6.2-x86_64.tar.gz::https://github.com/go-python/gopy/releases/download/v0.6.2/gopy_0.6.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4be64edbb79815b081a4ee9676aa15f695387a8b3d2537931b1ee05da3a5a2d9
+	source_aarch64 = gopy-bin-0.6.2-aarch64.tar.gz::https://github.com/go-python/gopy/releases/download/v0.6.2/gopy_0.6.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 83e063a729bab4a0e711da36c4aa5b60da98c500a266d180433b4bc523a587ac
 
 pkgname = gopy-bin
