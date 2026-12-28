@@ -1,6 +1,6 @@
 pkgname=zestshell
-pkgver=0.1.4
-_tag=v0.1.4
+pkgver=0.1.5
+_tag=v0.1.5
 pkgrel=1
 pkgdesc="Bar, launcher, notifications, wallpaper and settings for Hyprland"
 arch=('x86_64')
@@ -39,7 +39,7 @@ optdepends=(
   'zestwm: compositor, with a colour picker'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('b89ce59fa25c7e0e5a79b33a46e1c2600baf7d02caaaee60d3b99e5c2cf8d717')
+sha256sums=('92c8ada024663e57a1c3f1dc781330e8f17405a8aa8a01029a73ac95fb408d2a')
 
 prepare() {
   cd "$pkgname-${_tag#v}"

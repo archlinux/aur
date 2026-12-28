@@ -1,6 +1,6 @@
 pkgbase = zestshell
 	pkgdesc = Bar, launcher, notifications, wallpaper and settings for Hyprland
-	pkgver = 0.1.4
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestshell
 	arch = x86_64
@@ -34,7 +34,7 @@ pkgbase = zestshell
 	optdepends = zestwm: compositor, with a colour picker
 	options = !lto
 	options = !debug
-	source = zestshell-0.1.4.tar.gz::https://github.com/lemonxah/zestshell/archive/refs/tags/v0.1.4.tar.gz
-	sha256sums = b89ce59fa25c7e0e5a79b33a46e1c2600baf7d02caaaee60d3b99e5c2cf8d717
+	source = zestshell-0.1.5.tar.gz::https://github.com/lemonxah/zestshell/archive/refs/tags/v0.1.5.tar.gz
+	sha256sums = 92c8ada024663e57a1c3f1dc781330e8f17405a8aa8a01029a73ac95fb408d2a
 
 pkgname = zestshell
