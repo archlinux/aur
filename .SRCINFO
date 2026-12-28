@@ -1,6 +1,6 @@
 pkgbase = crossmacro-git
 	pkgdesc = Development snapshot of CrossMacro mouse and keyboard macro automation
-	pkgver = 1.5.3.r70.gd77197a
+	pkgver = 1.6.0.r0.g94ed2af
 	pkgrel = 1
 	url = https://github.com/alper-han/CrossMacro
 	install = crossmacro.install
@@ -32,7 +32,7 @@ pkgbase = crossmacro-git
 	provides = crossmacro
 	conflicts = crossmacro
 	options = !strip
-	source = crossmacro::git+https://github.com/alper-han/CrossMacro.git#commit=d77197a9b03d9a66e73af72adfad7663f1af279a
+	source = crossmacro::git+https://github.com/alper-han/CrossMacro.git#commit=94ed2afcde21c2b287cdfe47ff55fe37be42fcfb
 	source = crossmacro.sysusers
 	sha256sums = SKIP
 	sha256sums = SKIP

@@ -1,6 +1,6 @@
 # Maintainer: Zynix <crossmacro@zynix.net>
 pkgname=crossmacro-git
-pkgver=1.5.3.r70.gd77197a
+pkgver=1.6.0.r0.g94ed2af
 pkgrel=1
 pkgdesc="Development snapshot of CrossMacro mouse and keyboard macro automation"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('dotnet-sdk-10.0' 'clang' 'zlib' 'git')
 conflicts=('crossmacro')
 provides=('crossmacro')
 options=('!strip')
-source=("crossmacro::git+https://github.com/alper-han/CrossMacro.git#commit=d77197a9b03d9a66e73af72adfad7663f1af279a"
+source=("crossmacro::git+https://github.com/alper-han/CrossMacro.git#commit=94ed2afcde21c2b287cdfe47ff55fe37be42fcfb"
         "crossmacro.sysusers")
 sha256sums=('SKIP'
             'SKIP')
