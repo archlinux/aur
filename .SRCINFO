@@ -1,6 +1,6 @@
 pkgbase = memoria-bin
 	pkgdesc = Keep a project's documented mental model connected to its code
-	pkgver = 0.9.2
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/viktordanov/rs-memoria
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = memoria-bin
 	depends = glibc>=2.39
 	depends = libgcc
 	depends = git
-	provides = memoria=0.9.2
+	provides = memoria=0.10.0
 	conflicts = memoria
 	options = !strip
 	options = !debug
-	source = https://github.com/viktordanov/rs-memoria/releases/download/v0.9.2/memoria-0.9.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 7b2286ba714d1442e25bae8b075f4591d28571989c7b82f487b02d57319fa88c
+	source = https://github.com/viktordanov/rs-memoria/releases/download/v0.10.0/memoria-0.10.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 4221ca592ad68331c3cbc373c2b96428c80f610d0d301aad6bf2dca54d07a409
 
 pkgname = memoria-bin

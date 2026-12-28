@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=memoria-bin
-pkgver=0.9.2
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Keep a project's documented mental model connected to its code"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('memoria')
 options=('!strip' '!debug')
 _archive="memoria-${pkgver}-${CARCH}-unknown-linux-gnu"
 source=("${url}/releases/download/v${pkgver}/${_archive}.tar.gz")
-sha256sums=('7b2286ba714d1442e25bae8b075f4591d28571989c7b82f487b02d57319fa88c')
+sha256sums=('4221ca592ad68331c3cbc373c2b96428c80f610d0d301aad6bf2dca54d07a409')
 
 build() {
   cd "${_archive}"
