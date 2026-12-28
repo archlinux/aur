@@ -1,0 +1,15 @@
+pkgbase = freeclaw-plasma
+	pkgdesc = KDE Plasma widget for FreeClaw: start, stop and talk
+	pkgver = 1
+	pkgrel = 1
+	url = https://codeberg.org/LuminaNAO/freeclaw-plasma
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = plasma-workspace
+	depends = plasma5support
+	optdepends = freeclaw: the gateway this widget controls (40 or later)
+	source = git+https://codeberg.org/LuminaNAO/freeclaw-plasma.git#tag=v1
+	sha256sums = SKIP
+
+pkgname = freeclaw-plasma
