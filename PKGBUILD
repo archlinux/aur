@@ -1,7 +1,7 @@
 # Maintainer: mithereal <https://github.com>
 pkgname=remote-code-server-setup
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Isolated code-server, Cloudflare Tunnel & rootless PostGIS stack with GTK4 dashboard and Cinnamon/KDE/GNOME applets"
 arch=('any')
 url="https://github.com/mithereal/remote-code-server-setup"
@@ -20,7 +20,7 @@ depends=(
 )
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6dc9c774f614e917932afdfc77797e6f6e2fe49412ee384ddede7e64bbf575a5')
+sha256sums=('49419004de74d7923d17f1e014b45d5f683e5e274d788dc03668e9a2a00b9735')
 
 package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
