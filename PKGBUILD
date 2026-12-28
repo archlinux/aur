@@ -1,6 +1,6 @@
 pkgname=zestwm
-pkgver=0.1.4
-_tag=v0.1.4
+pkgver=0.1.5
+_tag=v0.1.5
 pkgrel=1
 pkgdesc="Tiling Wayland compositor"
 arch=('x86_64')
@@ -35,7 +35,7 @@ optdepends=(
 makedepends=('cargo' 'git' 'pkgconf')
 backup=('etc/xdg/xdg-desktop-portal-wlr/zestwm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('6e5396ef68549d3f6e6252b481731a9693009877901f9a21e052cbc0a3fb44ab')
+sha256sums=('ee2b6a35c62b6c336323472a8f1157b2eecc0881d2fdaccc8f87075ae6b9d015')
 
 prepare() {
   cd "$pkgname-${_tag#v}"

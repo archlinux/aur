@@ -1,6 +1,6 @@
 pkgbase = zestwm
 	pkgdesc = Tiling Wayland compositor
-	pkgver = 0.1.4
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestwm
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = zestwm
 	options = !lto
 	options = !debug
 	backup = etc/xdg/xdg-desktop-portal-wlr/zestwm
-	source = zestwm-0.1.4.tar.gz::https://github.com/lemonxah/zestwm/archive/refs/tags/v0.1.4.tar.gz
-	sha256sums = 6e5396ef68549d3f6e6252b481731a9693009877901f9a21e052cbc0a3fb44ab
+	source = zestwm-0.1.5.tar.gz::https://github.com/lemonxah/zestwm/archive/refs/tags/v0.1.5.tar.gz
+	sha256sums = ee2b6a35c62b6c336323472a8f1157b2eecc0881d2fdaccc8f87075ae6b9d015
 
 pkgname = zestwm
