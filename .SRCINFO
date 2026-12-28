@@ -1,5 +1,5 @@
 pkgbase = lib32-libshout
-	pkgdesc = Library for accessing a shoutcast/icecast server (32 bit)
+	pkgdesc = Library for accessing a shoutcast/icecast server (32-bit)
 	pkgver = 2.4.6
 	pkgrel = 6
 	epoch = 1
