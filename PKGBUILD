@@ -1,11 +1,10 @@
-# Symulator jazdy SKN SpaceCoffee. Gotowe pliki binarne, bez kompilacji.
 pkgname=sc-sim-bin
 _pkgname=sc-sim
-pkgver=085
+pkgver=090
 pkgrel=1
 pkgdesc="Car driving simulator in the real world (SKN SpaceCoffee)"
 arch=('x86_64')
-url="https://twoja-strona-lub-github.pl" # <-- UZUPEŁNIJ!
+url="https://mlasak.pl"
 license=('custom')
 depends=('glibc' 'gcc-libs' 'curl' 'ca-certificates' 'fontconfig' 'libglvnd' 'vulkan-icd-loader'
          'libx11' 'libxcursor' 'libxext' 'libxi' 'libxinerama' 'libxrandr' 'libxrender' 'libxkbcommon')
@@ -13,8 +12,6 @@ optdepends=('vulkan-driver: graphics card driver'
             'alsa-lib: audio via ALSA'
             'libpulse: audio via PulseAudio or PipeWire'
             'wayland: native Wayland window without XWayland')
-provides=("$_pkgname" 'darko-autko')
-conflicts=("$_pkgname" 'darko-autko')
 options=('!strip' '!debug')
 source=(
   "${_pkgname}-${pkgver}-linux.tar.zst::https://drive.usercontent.google.com/download?id=1JbSodtvLFaQdaQn8hOg9haQYkPHF8kT4&export=download&confirm=t"

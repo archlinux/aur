@@ -1,8 +1,8 @@
 pkgbase = sc-sim-bin
 	pkgdesc = Car driving simulator in the real world (SKN SpaceCoffee)
-	pkgver = 085
+	pkgver = 090
 	pkgrel = 1
-	url = https://twoja-strona-lub-github.pl
+	url = https://mlasak.pl
 	arch = x86_64
 	license = custom
 	depends = glibc
@@ -24,13 +24,9 @@ pkgbase = sc-sim-bin
 	optdepends = alsa-lib: audio via ALSA
 	optdepends = libpulse: audio via PulseAudio or PipeWire
 	optdepends = wayland: native Wayland window without XWayland
-	provides = sc-sim
-	provides = darko-autko
-	conflicts = sc-sim
-	conflicts = darko-autko
 	options = !strip
 	options = !debug
-	source = sc-sim-085-linux.tar.zst::https://drive.usercontent.google.com/download?id=1JbSodtvLFaQdaQn8hOg9haQYkPHF8kT4&export=download&confirm=t
+	source = sc-sim-090-linux.tar.zst::https://drive.usercontent.google.com/download?id=1JbSodtvLFaQdaQn8hOg9haQYkPHF8kT4&export=download&confirm=t
 	source = sc-sim.sh
 	source = sc-sim.desktop
 	source = sc-sim.png
