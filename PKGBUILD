@@ -5,7 +5,7 @@
 #   上游 git rev-count 单调递增（1.0.0.r<N>.g<sha>）。
 #   sha256 锁构建时产物，source 直连 GitHub。
 pkgname=oplus-connect-private-bin
-pkgver=1.1.0.r60.g149cdad
+pkgver=1.1.0.r69.g650f3d6
 pkgrel=1
 pkgdesc='Linux client for OPPO and OnePlus device connectivity（自用维护，CI 自编译重打包版）'
 arch=('x86_64')
@@ -25,7 +25,7 @@ optdepends=(
 provides=("oplus-connect=$pkgver")
 conflicts=('oplus-connect' 'oplus-connect-git')
 source=("${pkgname}-${pkgver}.pkg.tar.zst::https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/oplus-connect-latest/oplus-connect-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums=('44fd183078a59ad0ae3080a3b42089d7b2f0005f89600cd07ba1922904d5ecaf')
+sha256sums=('33bf7cdd6deddbb6341e7fe6ecff6e99f548855136791615e0eec3b85020276f')
 
 package() {
   bsdtar -xf "$srcdir/${pkgname}-${pkgver}.pkg.tar.zst" \
