@@ -1,6 +1,6 @@
 pkgname=openergo
-_upstream=0.4.0
-pkgver=0.4.0
+_upstream=0.4.1
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Keyboard and mouse usage tracker and break reminders'
 arch=('x86_64')
@@ -12,8 +12,8 @@ backup=('etc/openergo.toml')
 
 # Rust's lld cannot link GCC LTO objects from bundled C dependencies.
 options=('!lto')
-source=("$url/releases/download/v0.4.0/$pkgname-$_upstream.tar.gz")
-sha256sums=('9eec6d909aa7cbf3bec43aea5f97ce5ec309baa63dade65a7a4081d234b1e7e5')
+source=("$url/releases/download/v0.4.1/$pkgname-$_upstream.tar.gz")
+sha256sums=('04d10b43013e6d8003971dc3e020b8ce3fc99fdcee1ba519c4d527180e498470')
 
 build() {
     cd "$pkgname-$_upstream" || return
