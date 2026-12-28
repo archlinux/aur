@@ -1,0 +1,151 @@
+--- a/rust/decode/src/jpeg.rs
++++ b/rust/decode/src/jpeg.rs
+@@ -6,7 +6,7 @@
+ //! which Pillow takes as a truncated file).
+ //!
+ //! libjpeg-turbo stays a library of C (docs/RUST.md): it is loaded where the app runs, the
+-//! file LP_LIBJPEG names or else the system's libjpeg of the 6.2 interface (Pillow's). Its
++//! file LP_LIBJPEG names or else the system's libjpeg of the 8 interface (Arch Linux). Its
+ //! errors unwind out of it (error_exit, as Pillow's longjmp leaves it).
+ 
+ use std::ffi::{c_int, c_long, c_uint, c_void};
+@@ -61,7 +61,7 @@
+     skip: c_long,
+ }
+ 
+-/// jpeg_decompress_struct of the 6.2 interface (JPEG_LIB_VERSION 62), as libjpeg-turbo 3
++/// jpeg_decompress_struct of the 8 interface (JPEG_LIB_VERSION 80), as libjpeg-turbo 3
+ /// lays it out.
+ #[repr(C)]
+ struct Decompress {
+@@ -110,6 +110,7 @@
+     ac_huff_tbl_ptrs: [*mut c_void; 4],
+     data_precision: c_int,
+     comp_info: *mut c_void,
++    is_baseline: Boolean,
+     progressive_mode: Boolean,
+     arith_code: Boolean,
+     arith_dc_l: [u8; 16],
+@@ -128,7 +129,8 @@
+     marker_list: *mut c_void,
+     max_h_samp_factor: c_int,
+     max_v_samp_factor: c_int,
+-    min_dct_scaled_size: c_int,
++    min_dct_h_scaled_size: c_int,
++    min_dct_v_scaled_size: c_int,
+     total_imcu_rows: c_uint,
+     sample_range_limit: *mut u8,
+     comps_in_scan: c_int,
+@@ -141,6 +143,9 @@
+     se: c_int,
+     ah: c_int,
+     al: c_int,
++    block_size: c_int,
++    natural_order: *const c_int,
++    lim_se: c_int,
+     unread_marker: c_int,
+     master: *mut c_void,
+     main: *mut c_void,
+@@ -168,7 +173,7 @@
+     out: Vec<u8>,
+ }
+ 
+-/// jpeg_compress_struct of the 6.2 interface (JPEG_LIB_VERSION 62), as libjpeg-turbo 3 lays it
++/// jpeg_compress_struct of the 8 interface (JPEG_LIB_VERSION 80), as libjpeg-turbo 3 lays it
+ /// out (jpeg_CreateCompress refuses another size).
+ #[repr(C)]
+ struct Compress {
+@@ -184,11 +189,16 @@
+     input_components: c_int,
+     in_color_space: c_int,
+     input_gamma: f64,
++    scale_num: c_uint,
++    scale_denom: c_uint,
++    jpeg_width: c_uint,
++    jpeg_height: c_uint,
+     data_precision: c_int,
+     num_components: c_int,
+     jpeg_color_space: c_int,
+     comp_info: *mut c_void,
+     quant_tbl_ptrs: [*mut c_void; 4],
++    q_scale_factor: [c_int; 4],
+     dc_huff_tbl_ptrs: [*mut c_void; 4],
+     ac_huff_tbl_ptrs: [*mut c_void; 4],
+     arith_dc_l: [u8; 16],
+@@ -200,6 +210,7 @@
+     arith_code: Boolean,
+     optimize_coding: Boolean,
+     ccir601_sampling: Boolean,
++    do_fancy_downsampling: Boolean,
+     smoothing_factor: c_int,
+     dct_method: c_int,
+     restart_interval: c_uint,
+@@ -215,6 +226,8 @@
+     progressive_mode: Boolean,
+     max_h_samp_factor: c_int,
+     max_v_samp_factor: c_int,
++    min_dct_h_scaled_size: c_int,
++    min_dct_v_scaled_size: c_int,
+     total_imcu_rows: c_uint,
+     comps_in_scan: c_int,
+     cur_comp_info: [*mut c_void; 4],
+@@ -226,6 +239,9 @@
+     se: c_int,
+     ah: c_int,
+     al: c_int,
++    block_size: c_int,
++    natural_order: *const c_int,
++    lim_se: c_int,
+     master: *mut c_void,
+     main: *mut c_void,
+     prep: *mut c_void,
+@@ -262,23 +278,23 @@
+ 
+ static LIB: OnceLock<std::result::Result<Lib, String>> = OnceLock::new();
+ 
+-/// libjpeg of the 6.2 interface: the file LP_LIBJPEG names, the download's own, else the
+-/// system's (lp_rights::library).
++/// Arch Linux uses the libjpeg 8 ABI for both compression and decompression.
++const JPEG_LIB_VERSION: c_int = 80;
+ const NAMES: lp_rights::library::Names = lp_rights::library::Names {
+     variable: "LP_LIBJPEG",
+-    own: Some("libjpeg"),
+-    windows: &["jpeg62.dll"],
+-    mac: &["libjpeg.62.dylib"],
+-    others: &["libjpeg.so.62"],
++    own: None,
++    windows: &["jpeg8.dll"],
++    mac: &["libjpeg.8.dylib"],
++    others: &["libjpeg.so.8"],
+ };
+ 
+ fn load() -> std::result::Result<Lib, String> {
+     // SAFETY: libjpeg's initialisers run no code beyond its own
+     let lib = unsafe { lp_rights::library::load(&NAMES) }
+-        .map_err(|why| format!("no libjpeg of the 6.2 interface ({why})"))?;
++        .map_err(|why| format!("no libjpeg of the 8 interface ({why})"))?;
+     macro_rules! get {
+         ($name:literal) => {
+-            // SAFETY: the symbol is the 6.2 interface's function of that name and type
++            // SAFETY: the symbol is the 8 interface's function of that name and type
+             *unsafe { lib.get(concat!($name, "\0").as_bytes()) }.map_err(|e| e.to_string())?
+         };
+     }
+@@ -392,7 +408,7 @@
+             cinfo.err = (lib.std_error)(&mut *err);
+             err.error_exit = Some(error_exit);
+             err.output_message = Some(output_message);
+-            (lib.create)(&mut *cinfo, 62, std::mem::size_of::<Decompress>());
++            (lib.create)(&mut *cinfo, JPEG_LIB_VERSION, std::mem::size_of::<Decompress>());
+             created.set(true);
+             cinfo.src = &mut *source;
+             // (the data ended first: ImageFile.load's error, with the bytes the decoder was
+@@ -1141,7 +1157,7 @@
+                 unsafe extern "C-unwind" fn(*mut Compress),
+                 unsafe extern "C-unwind" fn(*mut Decompress),
+             >(compress_output_message));
+-            (lib.create_compress)(&mut *cinfo, 62, std::mem::size_of::<Compress>());
++            (lib.create_compress)(&mut *cinfo, JPEG_LIB_VERSION, std::mem::size_of::<Compress>());
+             created.set(true);
+             cinfo.dest = &mut *dest;
+             cinfo.image_width = width as c_uint;
