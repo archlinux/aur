@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ferrite Launcher
+Comment=Launcher de Minecraft hecho en Rust
+Exec=ferrite-launcher
+Icon=ferrite-launcher
+Terminal=false
+Categories=Game;
+Keywords=minecraft;launcher;
+StartupNotify=true
+StartupWMClass=ferrite-launcher
