@@ -1,5 +1,5 @@
 pkgname=zendrite
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc="An opinionated fork of element-hq/dendrite"
 arch=(x86_64)
@@ -13,7 +13,7 @@ optdepends=("postgresql>=12: Recommended database"
 install="$pkgname.install"
 source=("git+https://codefloe.com/pat-s/zendrite.git#tag=v$pkgver"
         "$pkgname.service")
-sha256sums=('0d0fec01ae4c32bb6d81f72aacd3870a5af8eb03547929e0c52657862632e5fb'
+sha256sums=('23fe053ed9dc57d123f9ab663afd955e2947ac9bb368353ec3c825054e4dba24'
             '8eb2c645705cd432b6d16cda65f31f06fa97f513b9d3d90e4c6e5a87bfb39513')
 
 prepare() {
