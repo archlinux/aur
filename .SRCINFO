@@ -1,6 +1,6 @@
 pkgbase = parllama
 	pkgdesc = TUI for Ollama and other LLM providers
-	pkgver = 0.10.1
+	pkgver = 0.10.2
 	pkgrel = 1
 	arch = any
 	license = MIT
@@ -8,7 +8,7 @@ pkgbase = parllama
 	makedepends = uv
 	depends = python
 	provides = parllama
-	source = parllama-0.10.1.tar.gz::https://github.com/paulrobello/parllama/archive/v0.10.1.tar.gz
-	sha256sums = e54804ffb8b15b877ac7906e5fdbacdfa489680928f6096f23fd6ac1f0e246a9
+	source = parllama-0.10.2.tar.gz::https://github.com/paulrobello/parllama/archive/v0.10.2.tar.gz
+	sha256sums = e7060970f8f1c91a693561ea0d557a61ffc4296cad91f905474bf9d7bb6d9689
 
 pkgname = parllama

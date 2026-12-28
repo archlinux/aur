@@ -2,7 +2,7 @@
 
 pkgauthor="paulrobello"
 pkgname="parllama"
-pkgver=0.10.1
+pkgver=0.10.2
 pkgrel=1
 pkgdesc="TUI for Ollama and other LLM providers"
 
@@ -16,7 +16,7 @@ makedepends=('python' 'uv')
 depends=('python')
 
 source=("${pkgname}-${pkgver}.tar.gz::${_url_github}/archive/v${pkgver}.tar.gz")
-sha256sums=('e54804ffb8b15b877ac7906e5fdbacdfa489680928f6096f23fd6ac1f0e246a9')
+sha256sums=('e7060970f8f1c91a693561ea0d557a61ffc4296cad91f905474bf9d7bb6d9689')
 
 package() {
     cd "${pkgname}-${pkgver}"
