@@ -1,0 +1,21 @@
+pkgbase = scid-vs-qt-git
+	pkgdesc = Shane's Chess Information Database
+	pkgver = r287.2af8d45
+	pkgrel = 1
+	url = https://sourceforge.net/projects/scid-vs-qt
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	depends = qt6-base
+	depends = zlib
+	depends = qt6-quick3d
+	depends = qt6-multimedia
+	depends = hicolor-icon-theme
+	provides = scid-vs-qt
+	conflicts = scid-vs-qt
+	source = scid-vs-qt-git::git://git.code.sf.net/p/scid-vs-qt/code
+	sha256sums = SKIP
+
+pkgname = scid-vs-qt-git
