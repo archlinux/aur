@@ -2,7 +2,7 @@
 
 pkgname=lan-orangutan-bin
 _pkgname=lan-orangutan
-pkgver=4.0.1
+pkgver=4.0.2
 pkgrel=1
 pkgdesc="Self-hosted LAN device discovery tool with a web dashboard"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/291-gr
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/orangutan-linux-amd64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/orangutan-linux-arm64.tar.gz")
 sha256sums=('4ad1f3d8656e8cf8c4c708f1777a8266abc33933e44ad734f3f8ffbeac2749bd')
-sha256sums_x86_64=('8fe37647063442ede8794ddf689a3157ac8b6925f4deec3fb6a6a5140f11f226')
-sha256sums_aarch64=('8f23a305996a022fe3c0ee137ab5a5a9915417be910d296fbec3f921a4d66b63')
+sha256sums_x86_64=('f095e7ed002ef66c6351932e996ae2b28499b27c34d6c6196f341fc86e5afa9c')
+sha256sums_aarch64=('8e959bd86ce389fdcc1240ce182f5cd54040b55444327cb732d8cacbec39eabe')
 
 package() {
   local _arch
