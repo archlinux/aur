@@ -1,6 +1,6 @@
 pkgbase = siyuan-git
 	pkgdesc = An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together.开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作
-	pkgver = 3.9.0.r0.gb490d02
+	pkgver = 3.9.2_alpha.1.r0.g44355b2
 	pkgrel = 1
 	url = https://b3log.org/siyuan
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = siyuan-git
 	makedepends = pnpm
 	makedepends = jq
 	makedepends = imagemagick
-	depends = electron44
+	depends = electron45
 	provides = siyuan
 	conflicts = siyuan
 	conflicts = siyuan-note
@@ -21,7 +21,7 @@ pkgbase = siyuan-git
 	source = siyuan.js
 	source = siyuan.sh
 	sha256sums = SKIP
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = siyuan-git
