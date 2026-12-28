@@ -24,6 +24,10 @@ source=("git+https://github.com/${pkgauthor}/${pkgname}.git?tag=${_gitversion}")
 sha256sums=('SKIP')
 
 
+validpgpkeys=(
+    "5F8E2A8C903AB62041D285BE078F0DD2B33ABDCC" # https://github.com/toksdotdev.gpg
+)
+
 prepare() {
 	cd "${pkgname}"
 

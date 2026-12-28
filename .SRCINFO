@@ -21,6 +21,7 @@ pkgbase = microsandbox
 	options = !strip
 	options = !lto
 	source = git+https://github.com/superradcompany/microsandbox.git#tag=v0.8.7
+	validpgpkeys = 5F8E2A8C903AB62041D285BE078F0DD2B33ABDCC
 	sha256sums = 51efb90ea0a3218e4035c86129d749a219a6f0f1fe87d9b562fe0db3eace4e0b
 
 pkgname = microsandbox
