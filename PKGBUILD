@@ -3,7 +3,7 @@
 _pkg="isbnlib"
 _name="python-${_pkg}"
 pkgname="${_name}2"
-pkgver=3.11.26
+pkgver=3.11.27
 pkgrel=1
 pkgdesc="Extract, clean, transform, hyphenate and metadata for ISBNs"
 arch=(any)
@@ -15,7 +15,7 @@ depends=(python)
 makedepends=(python-{build,installer,setuptools})
 checkdepends=(python-pytest)
 source=("${_pkg}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=("34afb35570e414996dc02382367ae552270684f2a26f66c1f34bffd8494a79fa")
+sha256sums=("20164e496cc4345908b32404fba2ad83ba5510330c98c1e5983b289eab2e9e66")
 
 build() {
 	cd "${_pkg}-$pkgver"
