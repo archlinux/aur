@@ -1,10 +1,10 @@
 # Maintainer: mithereal <https://github.com>
 pkgname=remote-code-server-setup
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Isolated code-server, Cloudflare Tunnel & rootless PostGIS stack with GTK4 dashboard and Cinnamon/KDE/GNOME applets"
 arch=('any')
-url="https://https://github.commithereal/remote-code-server-setup"
+url="https://github.com"
 license=('MIT')
 depends=(
   'bash'
@@ -30,6 +30,7 @@ package() {
 
   install -Dm755 install-core.sh "${sharedir}/install-core.sh"
   install -Dm755 installer-ui.py "${sharedir}/installer-ui.py"
+  install -Dm755 uninstall.sh "${sharedir}/uninstall.sh"
 
   cp -a bin applet plasmoid gnome-extension extensions "${sharedir}/"
   chmod 755 "${sharedir}/bin/vscode-tunnel-toggle"
@@ -40,6 +41,8 @@ export VSCODE_STACK_SHARE="/usr/share/remote-code-server-setup"
 exec /usr/share/remote-code-server-setup/install-core.sh --strict "$@"
 WRAPPER
   chmod 755 "${pkgdir}/usr/bin/vscode-stack-setup"
+
+  install -Dm755 uninstall.sh "${pkgdir}/usr/bin/vscode-stack-uninstall"
 
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
