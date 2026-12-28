@@ -1,14 +1,16 @@
 pkgbase = dnglab
 	pkgdesc = Camera RAW to DNG file format converter
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/dnglab/dnglab
 	arch = x86_64
 	license = LGPL-2.1-only
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
-	source = https://github.com/dnglab/dnglab/archive/v0.8.0/dnglab-0.8.0.tar.gz
-	sha256sums = 432b8ac8f553289e06c0d78b37ae6f9546e80b736ef879f2ee66b66345590c4d
+	depends = libgcc
+	optdepends = libjxl: JPEG XL compression
+	options = !lto
+	source = https://github.com/dnglab/dnglab/archive/v0.9.0/dnglab-0.9.0.tar.gz
+	sha256sums = b538d1d31448f06560923fbd42e661aa13d9b607885f24c5819cf8198bc84c21
 
 pkgname = dnglab
