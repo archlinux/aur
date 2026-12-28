@@ -22,5 +22,7 @@ pkgbase = uiua-git
 	options = !lto
 	source = uiua::git+https://github.com/uiua-lang/uiua
 	md5sums = SKIP
+	makedepends_i686 = nasm
+	makedepends_x86_64 = nasm
 
 pkgname = uiua-git
