@@ -1,56 +1,53 @@
-# Maintainer: madmurphy <madmurphy333 at gmail.com>
+# Maintainer: taotieren <admin@taotieren.com>
+# Contributor: madmurphy <madmurphy333 at gmail.com>
 
-pkgname='proot-git'
-_pkgname='proot'
-_projectname='PRoot'
-pkgver='r1199.0a9bbd6'
+pkgname=proot-git
+pkgver=5.5.0+r0+g25dc6a3
 pkgrel=1
 pkgdesc='chroot, mount --bind, and binfmt_misc without privilege/setup'
-arch=('i686' 'x86_64')
+arch=($CARCH)
 url='http://proot.me'
-license=('GPL')
+license=('GPL-2.0-or-later')
 provides=('proot')
 conflicts=('proot' 'proot-bin')
 depends=('talloc')
-makedepends=('python-docutils' 'libxslt')
-source=("git+https://github.com/proot-me/${_projectname}.git")
+makedepends=(
+	'git'
+	'python-docutils' 
+	'libxslt'
+)
+source=("${pkgname}::git+https://github.com/proot-me/PRoot.git")
 sha1sums=('SKIP')
 
 pkgver() {
-
-	cd "${_projectname}"
-	printf "'r%s.%s'" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-
+    cd "${srcdir}/${pkgname}"
+    (
+        set -o pipefail
+        git describe --long --tag --abbrev=7 2>/dev/null | sed 's/^v//g;s/\([^-]*-g\)/r\1/;s/-/+/g' ||
+            printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+    )
 }
 
+prepare() {
+    git -C "${srcdir}/${pkgname}" clean -dfx
+}
 
 build() {
-
-	cd "${srcdir}/${_projectname}/src"
-	make -f GNUmakefile
-
-	cd "${srcdir}/${_projectname}/doc"
-	make -f GNUmakefile
-
+	make -C "${srcdir}/${pkgname}/src" -f GNUmakefile WITHOUT_PYTHON=1
+	ln -sf ../../CHANGELOG.rst "${srcdir}/${pkgname}/doc/proot/changelog.rst"
+	ln -sf ../../CHANGELOG.rst "${srcdir}/${pkgname}/doc/care/changelog.rst"
+	make -C "${srcdir}/${pkgname}/doc" -f GNUmakefile
 }
 
 package() {
+	cd "${srcdir}/${pkgname}"
 
-	cd "${srcdir}/${_projectname}"
-
-	install -m755 -d "${pkgdir}/usr/bin"
-	install -m755 "src/${_pkgname}" "${pkgdir}/usr/bin"
-
-	install -m755 -d "${pkgdir}/usr/share/man/man1/"
-	install -m644 -T 'doc/proot/man.1' "${pkgdir}/usr/share/man/man1/${_pkgname}.1"
-
-	install -m755 -d "${pkgdir}/usr/share/doc/proot/"
-	install -m644 'doc/proot/changelog.rst' "${pkgdir}/usr/share/doc/proot"
-	install -m644 'doc/proot/index.html' "${pkgdir}/usr/share/doc/proot"
-	install -m644 'doc/proot/manual.rst' "${pkgdir}/usr/share/doc/proot"
-	install -m644 'doc/proot/roadmap.rst' "${pkgdir}/usr/share/doc/proot"
-
-	install -m755 -d "${pkgdir}/usr/share/doc/proot/stylesheets"
-	install -m644 'doc/proot/stylesheets/'* "${pkgdir}/usr/share/doc/proot/stylesheets"
-
+	make -C "${srcdir}/${pkgname}/src" -f GNUmakefile \
+		WITHOUT_PYTHON=1 PREFIX=/usr DESTDIR="${pkgdir}" install
+	
+	install -Dm644 "doc/proot/man.1" "${pkgdir}/usr/share/man/man1/proot.1"
+	install -Dm644 -t "${pkgdir}/usr/share/doc/proot" \
+		doc/proot/{changelog.rst,index.html,manual.rst}
+	install -Dm644 -t "${pkgdir}/usr/share/doc/proot/stylesheets" doc/proot/stylesheets/*
+	install -Dm644 "COPYING" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }

@@ -1,18 +1,18 @@
 pkgbase = proot-git
 	pkgdesc = chroot, mount --bind, and binfmt_misc without privilege/setup
-	pkgver = r1199.0a9bbd6
+	pkgver = 5.5.0+r0+g25dc6a3
 	pkgrel = 1
 	url = http://proot.me
-	arch = i686
 	arch = x86_64
-	license = GPL
+	license = GPL-2.0-or-later
+	makedepends = git
 	makedepends = python-docutils
 	makedepends = libxslt
 	depends = talloc
 	provides = proot
 	conflicts = proot
 	conflicts = proot-bin
-	source = git+https://github.com/proot-me/PRoot.git
+	source = proot-git::git+https://github.com/proot-me/PRoot.git
 	sha1sums = SKIP
 
 pkgname = proot-git
