@@ -1,6 +1,6 @@
 pkgbase = mantle-bin
 	pkgdesc = Wayland shell engine: bars, panels and lock screens written in Lua (release binaries)
-	pkgver = 0.20.0
+	pkgver = 0.20.1
 	pkgrel = 1
 	url = https://github.com/anasgets111/mantle
 	arch = x86_64
@@ -29,14 +29,14 @@ pkgbase = mantle-bin
 	optdepends = greetd: login screen
 	optdepends = sound-theme-freedesktop: notification sounds
 	optdepends = lua-language-server: type-checking the config in an editor
-	provides = mantle=0.20.0
+	provides = mantle=0.20.1
 	conflicts = mantle
 	conflicts = mantle-git
 	options = !debug
 	options = !strip
 	backup = etc/pam.d/mantle
 	backup = etc/pam.d/mantle-fingerprint
-	source = https://github.com/anasgets111/mantle/releases/download/v0.20.0/mantle-0.20.0-x86_64-linux.tar.gz
-	sha256sums = fc1b67aa6f0e23dc5bd8041b63f9eebb6b68068c0e1b18ac477fec333ffd0cdf
+	source = https://github.com/anasgets111/mantle/releases/download/v0.20.1/mantle-0.20.1-x86_64-linux.tar.gz
+	sha256sums = 5fdba6e59e6e29cb3f98a7e24dbc733f03074fd3119388f75528b536d2b80fae
 
 pkgname = mantle-bin
