@@ -1,7 +1,7 @@
 # Maintainer: Thadah D. Denyse <thadahdenyse@protonmail.com>
 pkgname=synergy1-bin
-pkgver=1.22.4
-pkgrel=4
+pkgver=1.22.5
+pkgrel=1
 pkgdesc="Keyboard and mouse sharing solution. Synergy allows you to share one mouse and keyboard between multiple computers. Work seamlessly across Windows, macOS and Linux."
 arch=('x86_64')
 url="https://symless.com/synergy"
@@ -37,7 +37,7 @@ _permalink="https://email.mg.symless.com/c/eJxMjj1PwzAUAH-Ns1HZ7zn-GDw0gggJECBRq
 
 _pkgfile="synergy_${pkgver}_arch-linux_x86_64.pkg.tar.zst"
 source=("symless://download/${_pkgfile}")
-sha256sums=('e4375b986495620f695f16a6ec7fe58bcac4af08a50bd673b58c5ea99c534f1a')
+sha256sums=('7e72c8e4d99892993dd00aa18e62084bbec0a6560ee360e4b9f8be1e62a74ee5')
 noextract=("${_pkgfile}")
 
 # man makepkg.conf
