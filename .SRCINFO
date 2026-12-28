@@ -1,0 +1,19 @@
+pkgbase = aerode-cleaner
+	pkgdesc = Aero-styled TUI that removes desktop environments on Arch Linux and CachyOS
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/kuznix-code/aerode-cleaner
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = pacman
+	depends = systemd
+	depends = kbd
+	depends = coreutils
+	source = aerode-cleaner-0.1.0.tar.gz::https://github.com/kuznix-code/aerode-cleaner/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = a9dd815a3af2d0a964a5bb344a12fa3079f05b10e7829047dac1128e20abde62
+
+pkgname = aerode-cleaner
