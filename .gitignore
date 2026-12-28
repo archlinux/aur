@@ -1,0 +1,6 @@
+/src/
+/pkg/
+/clipcat/
+/*.pkg.tar.*
+/*.src.tar.*
+/validation/

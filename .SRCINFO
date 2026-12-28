@@ -1,0 +1,37 @@
+pkgbase = clipcat-git
+	pkgdesc = Clipboard manager for X11 and Wayland with command-line and graphical clients
+	pkgver = 0.32.0.r2064.g6c3dcd0
+	pkgrel = 1
+	url = https://github.com/xrelkd/clipcat
+	arch = x86_64
+	license = GPL-3.0-only
+	checkdepends = xorg-server-xvfb
+	checkdepends = xorg-xauth
+	makedepends = cargo
+	makedepends = git
+	makedepends = protobuf
+	depends = dbus
+	depends = fontconfig
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxrandr
+	depends = wayland
+	optdepends = dmenu: external finder for clipcat-menu
+	optdepends = fuzzel: external finder for clipcat-menu
+	optdepends = fzf: external finder for clipcat-menu
+	optdepends = rofi: external finder for clipcat-menu
+	optdepends = skim: external finder for clipcat-menu
+	provides = clipcat=0.32.0.r2064.g6c3dcd0
+	conflicts = clipcat
+	source = git+https://github.com/xrelkd/clipcat.git#branch=develop
+	sha256sums = SKIP
+
+pkgname = clipcat-git
