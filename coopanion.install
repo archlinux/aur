@@ -1,0 +1,47 @@
+# Converted from the official .deb's postinst / postrm. The same logic is
+# kept, minus the Debian-specific parts: update-alternatives and the
+# /usr/bin symlink are handled by the PKGBUILD (packaged as a regular
+# symlink), and the mime/desktop database refresh is done by Arch's pacman
+# hooks (mime-database.hook, desktop-database.hook).
+
+post_install() {
+  post_upgrade "$1" "$1"
+}
+
+post_upgrade() {
+  # chrome-sandbox permissions: 0755 when the kernel supports unprivileged
+  # user namespaces, SUID root otherwise. Same condition as postinst.
+  if ! { [[ -L /proc/self/ns/user ]] && unshare --user true; }; then
+    chmod 4755 /opt/Coopanion/chrome-sandbox || true
+  else
+    chmod 0755 /opt/Coopanion/chrome-sandbox || true
+  fi
+
+  # AppArmor profile. Only takes effect on systems where AppArmor is enabled
+  # (not the Arch default). Do a dry run first to confirm the running AppArmor
+  # version understands the profile, then install it.
+  if apparmor_status --enabled >/dev/null 2>&1; then
+    local profile_src='/opt/Coopanion/resources/apparmor-profile'
+    local profile_dst='/etc/apparmor.d/coopanion'
+    if apparmor_parser --skip-kernel-load --debug "$profile_src" >/dev/null 2>&1; then
+      cp -f "$profile_src" "$profile_dst"
+      # No live reload inside a chroot.
+      if ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; } && type apparmor_parser >/dev/null 2>&1; then
+        apparmor_parser --replace --write-cache --skip-read-cache "$profile_dst"
+      fi
+    fi
+  fi
+}
+
+pre_remove() {
+  # Mirrors postrm: unload and remove the AppArmor profile.
+  local profile_dst='/etc/apparmor.d/coopanion'
+  if [ -f "$profile_dst" ]; then
+    if apparmor_status --enabled >/dev/null 2>&1; then
+      if ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; } && type apparmor_parser >/dev/null 2>&1; then
+        apparmor_parser --remove "$profile_dst" || true
+      fi
+    fi
+    rm -f "$profile_dst"
+  fi
+}
