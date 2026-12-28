@@ -1,6 +1,6 @@
 pkgbase = folia-major
 	pkgdesc = Local music/navigation/third-party multi-platform online music player focusing on gorgeous lyrics animation effects.专注于绚丽的歌词动画效果的本地音乐/navidrome/第三方多平台在线音乐播放器.
-	pkgver = 0.8.4
+	pkgver = 0.8.6
 	pkgrel = 1
 	url = https://folia-site.cielaniska.top/
 	arch = any
@@ -14,11 +14,11 @@ pkgbase = folia-major
 	depends = electron43
 	depends = nodejs
 	depends = ffmpeg
-	source = folia-major-0.8.4.tar.gz::https://github.com/chthollyphile/folia-major/archive/refs/tags/v0.8.4.tar.gz
+	source = folia-major-0.8.6.tar.gz::https://github.com/chthollyphile/folia-major/archive/refs/tags/v0.8.6.tar.gz
 	source = folia-major.js
 	source = folia-major.sh
-	sha256sums = 38a20cac473f3ffb38b248e9e325d12c3b1e667e153d50715062646662dbed28
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 81ecce54ad4a298d24368d159a4201a1639400ed0fa4a6797559b41cd3f7b6b7
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = folia-major
