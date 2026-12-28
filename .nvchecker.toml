@@ -1,0 +1,3 @@
+[amiri2-font]
+source = "git"
+git = "https://github.com/aliftype/amiri2.git"

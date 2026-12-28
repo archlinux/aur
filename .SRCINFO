@@ -1,0 +1,12 @@
+pkgbase = amiri2-font
+	pkgdesc = a body text Naskh typeface, a re-engineered successor to Amiri
+	pkgver = 0
+	pkgrel = 0
+	url = https://github.com/aliftype/amiri2
+	arch = any
+	license = AGPL-3.0-only
+	provides = amiri2-font
+	source = https://github.com/aliftype/amiri2/archive/e93cc36366a262c23b44b7fc4f79c11f91d678eb/amiri2-e93cc36366a262c23b44b7fc4f79c11f91d678eb.tar.gz
+	sha256sums = 5d319a87f95f8db4c46021f7fe66ecf3bf8f8aade06f8615b6e219af1e0b51bc
+
+pkgname = ttf-amiri2
