@@ -5,7 +5,7 @@
 # shellcheck shell=bash disable=SC2154,SC2164
 
 pkgname=arsu
-pkgver=2.1.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc='Offline TOTP/HOTP authenticator with an encrypted local vault'
 arch=('x86_64')
@@ -37,7 +37,7 @@ source=(
   "git+$_repo.git#tag=v$pkgver?signed"
   'Arsu.desktop'
 )
-sha256sums=('671da0f24664352b429248b4c59cfe67de6c5a5567d2e59d1fe24df2bb524d3e'
+sha256sums=('1660d910ce5800ba75b7c22d473ac2f1e33a3d8ee3837dce12382a619791f748'
             '92992d20dde9d11e7171bd9aab1b1de4b85ecaf8fc62dfe20b3ee665e5adf04b')
 validpgpkeys=('6A700E00396820D93A829FF91CAC141C34516CB6') # Mohamed Jouini <amad3v@gmail.com>
 
