@@ -1,6 +1,6 @@
 pkgbase = werkright-bin
 	pkgdesc = Connects your own AI assistant to werkright, a CLI and MCP server for job search and applications
-	pkgver = 0.1.22
+	pkgver = 0.1.23
 	pkgrel = 1
 	url = https://github.com/werkright/werkright-agent
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = werkright-bin
 	provides = werkright
 	conflicts = werkright
 	options = !debug
-	source_x86_64 = werkright-bin-0.1.22-x86_64.tar.gz::https://github.com/werkright/werkright-agent/releases/download/v0.1.22/werkright-linux-x64.tar.gz
-	sha256sums_x86_64 = 75f0e2647d1a369b1bb70ec761bfbab9bf110498a6cdc18dde551ab1a6eecb22
-	source_aarch64 = werkright-bin-0.1.22-aarch64.tar.gz::https://github.com/werkright/werkright-agent/releases/download/v0.1.22/werkright-linux-arm64.tar.gz
-	sha256sums_aarch64 = 6d393657f52a868d4778a6372c059d4494005501a6588e9a800234c928e4e35a
+	source_x86_64 = werkright-bin-0.1.23-x86_64.tar.gz::https://github.com/werkright/werkright-agent/releases/download/v0.1.23/werkright-linux-x64.tar.gz
+	sha256sums_x86_64 = 21839d313ad6bd6338d1f2e72508f10f0360b52f2750d9c00e1a4581083343bd
+	source_aarch64 = werkright-bin-0.1.23-aarch64.tar.gz::https://github.com/werkright/werkright-agent/releases/download/v0.1.23/werkright-linux-arm64.tar.gz
+	sha256sums_aarch64 = f4c44200eec2fc504450f1243de0b2fd35c56fb5435bee4121c70f1050e20ae7
 
 pkgname = werkright-bin
