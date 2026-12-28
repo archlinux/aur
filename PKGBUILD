@@ -11,6 +11,9 @@ license=('MIT')
 depends=('alsa-lib' 'glibc' 'libffi' 'libgcc')
 # clang is required for bindgen in v4l.
 makedepends=('cargo' 'clang')
+# on x86_64 and i686, nasm is required for SIMD support in mozjpeg-sys.
+makedepends_i686=('nasm')
+makedepends_x86_64=('nasm')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/uiua-lang/uiua/archive/refs/tags/${pkgver}.tar.gz"
         'bump.patch')
 b2sums=('935f95721ec389e834f20a38be3e5b0f6d34ddc451938534be3574fe4c3909eb0df686f96f54bf19fa133deda765db3750e2c2a09fae2aa6541a19754a81c802'

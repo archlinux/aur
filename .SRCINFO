@@ -21,5 +21,7 @@ pkgbase = uiua
 	source = bump.patch
 	b2sums = 935f95721ec389e834f20a38be3e5b0f6d34ddc451938534be3574fe4c3909eb0df686f96f54bf19fa133deda765db3750e2c2a09fae2aa6541a19754a81c802
 	b2sums = 666935089486ec36b46a8a42a98245eee2e2663e739c517f7fef9311e554ef1b31ac5e0f89e0ac96d01599ef488a252ee3ce63afaa1adfab5ee5d87f2eaf3286
+	makedepends_i686 = nasm
+	makedepends_x86_64 = nasm
 
 pkgname = uiua
