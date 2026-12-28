@@ -39,5 +39,8 @@ Target = boot/vmlinuz-*
 [Action]
 Description = Refreshing LamBoot BLS entries...
 When = PostTransaction
-Exec = /usr/bin/lamboot-install --update --signed --quiet
+# This package doesn't install LamBoot, and 0.17.1's --update installs it where
+# there's none. So the hook runs only where lamboot-install has installed
+# LamBoot on this system: It writes this unit there, and --remove takes it away.
+Exec = /bin/sh -c '[ -e /usr/lib/systemd/system/lamboot-mark-success.service ] || exit 0; exec /usr/bin/lamboot-install --update --signed --quiet'
 NeedsTargets

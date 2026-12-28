@@ -8,7 +8,8 @@
 # package; per AUR convention the prebuilt one carries the -bin suffix.
 pkgname=lamboot-bin
 pkgver=0.17.1
-pkgrel=1
+# pkgrel 2: The pacman hook doesn't run where LamBoot was never installed.
+pkgrel=2
 pkgdesc="Memory-safe Rust UEFI bootloader with native BLS, multiboot-aware menu, TPM measurements, and JSON-typed installer protocol (prebuilt signed)"
 # Each architecture has its own release tarball, from 0.17.1 on.
 arch=('x86_64' 'aarch64')
