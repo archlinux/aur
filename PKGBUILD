@@ -3,7 +3,7 @@
 # Please propose changes there: the next release replaces this file.
 
 pkgname=rustycrew-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Run Claude Code, Codex and other coding agents from the browser: server and command line'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=('rustycrew')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/rustycrew-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/rustycrew-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b1d78997b04d5824c36690304afb4d261c88a2975072126a545d3259941e8bbf')
-sha256sums_aarch64=('2ff43ba58b38ec3e33701ee1325e75c9e54db3dd7c87c9d07f2977ce48f0d07d')
+sha256sums_x86_64=('97e87a50dfe835a73bedf47ff2898d6f844eaffd93f3f864f0180c706c899948')
+sha256sums_aarch64=('ae16767057f2f2148711986c27c6e93d2a03831c1f0fb4c4705041a553bc948e')
 
 package() {
   cd "rustycrew-v$pkgver-$CARCH-unknown-linux-gnu"
