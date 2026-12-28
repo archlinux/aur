@@ -5,12 +5,12 @@
 
 pkgname=ccextractor
 pkgver=0.96.6
-pkgrel=1
+pkgrel=2
 pkgdesc="A closed captions and teletext subtitles extractor for media file."
 arch=('x86_64')
 url="https://www.ccextractor.org"
 license=('GPL')
-depends=('gcc-libs' 'ffmpeg' 'gpac' 'tesseract')
+depends=('libgcc' 'libstdc++' 'libgomp' 'ffmpeg' 'gpac' 'tesseract')
 makedepends=('clang' 'ffmpeg' 'gpac' 'rust')
 source=(
   https://github.com/CCExtractor/ccextractor/releases/download/v$pkgver/ccextractor.$pkgver.tar.gz
