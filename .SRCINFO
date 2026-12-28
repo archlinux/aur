@@ -1,6 +1,6 @@
 pkgbase = agentsmith-bin
 	pkgdesc = Model-agnostic operating harness for AI agents
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/PromptPartner/agentsmith
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = agentsmith-bin
 	provides = agentsmith
 	conflicts = agentsmith
 	options = !debug
-	source = agentsmith-bin-0.11.0-LICENSE::https://raw.githubusercontent.com/PromptPartner/agentsmith/v0.11.0/LICENSE
+	source = agentsmith-bin-0.11.1-LICENSE::https://raw.githubusercontent.com/PromptPartner/agentsmith/v0.11.1/LICENSE
 	sha256sums = 36f2a62d8e883159fb6743cd04db4a40728d91640c2398a2782eec5d8f7dd3b7
-	source_x86_64 = agentsmith-bin-0.11.0-x86_64.tar.gz::https://github.com/PromptPartner/agentsmith/releases/download/v0.11.0/agentsmith-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 0bdcdc8dc0e14e4471376dbeddb53ce1c1f5398c2f3dc47e0f1b129b05c1ea22
-	source_aarch64 = agentsmith-bin-0.11.0-aarch64.tar.gz::https://github.com/PromptPartner/agentsmith/releases/download/v0.11.0/agentsmith-linux-arm64.tar.gz
-	sha256sums_aarch64 = a27b2860ca6905f0515e4c72804dbcb2fab6b3842be63e9fd715f32a72b47451
+	source_x86_64 = agentsmith-bin-0.11.1-x86_64.tar.gz::https://github.com/PromptPartner/agentsmith/releases/download/v0.11.1/agentsmith-linux-x86_64.tar.gz
+	sha256sums_x86_64 = d9108b0f4de518ef4cf39488cd3fc135b9f10d9587aec840844f6051e740b4b4
+	source_aarch64 = agentsmith-bin-0.11.1-aarch64.tar.gz::https://github.com/PromptPartner/agentsmith/releases/download/v0.11.1/agentsmith-linux-arm64.tar.gz
+	sha256sums_aarch64 = 219435e413036aa6d202075c90142e4c60dc79307762195f8cd49723db75e408
 
 pkgname = agentsmith-bin
