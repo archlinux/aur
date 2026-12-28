@@ -1,0 +1,21 @@
+pkgbase = python-flasgger
+	pkgdesc = Swagger UI for Flask
+	pkgver = 0.9.7.1
+	pkgrel = 1
+	url = https://github.com/flasgger/flasgger
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python-flask
+	depends = python-yaml
+	depends = python-jsonschema
+	depends = python-mistune
+	depends = python-six
+	depends = python-packaging
+	source = https://files.pythonhosted.org/packages/8a/e4/05e80adeadc39f171b51bd29b24a6d9838127f3aaa1b07c1501e662a8cee/flasgger-0.9.7.1.tar.gz
+	sha256sums = ca098e10bfbb12f047acc6299cc70a33851943a746e550d86e65e60d4df245fb
+
+pkgname = python-flasgger
