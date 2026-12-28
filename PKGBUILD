@@ -1,5 +1,5 @@
 pkgname=tide-island-new
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Dynamic island for Wayland"
 arch=('x86_64')
@@ -44,4 +44,4 @@ build() {
 package() {
   DESTDIR="$pkgdir" cmake --install build
 }
-sha256sums=('46597085bfa3f976fc3abc2198216f6224a4039ecb995e8060d8ec2b739e4f2e')
+sha256sums=('cc0b5aff23c9046f496b3211ce4d841ee5346629b76d44926366ee44e577b596')
