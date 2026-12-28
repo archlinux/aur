@@ -12,10 +12,10 @@
 # libsotto needs only libm (kiss_fft is built in).
 
 pkgname=ragtime
-_tag=v0.5.0-beta
+_tag=v1.0.1
 _sotto=da438c772d159480c762fc72476d99d87a14fcb4
 _rnnoise=6cbfd53eb348a8d394e0757b4025c6ded34eb2b6
-pkgver=0.5.0beta
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Chat and file transfer over HF with Data2G'
 arch=(x86_64 aarch64)
@@ -27,7 +27,7 @@ optdepends=('data2g: data2g-host, the modem Ragtime talks to (can also run on an
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz"
         "git+https://github.com/baitisj/sotto.git#commit=$_sotto"
         "git+https://github.com/xiph/rnnoise.git#commit=$_rnnoise")
-sha256sums=('d5c20effcd83e27352c747a57379b976fb9dc234cd6d8dbe3e224438f325cb52'
+sha256sums=('73e535d2a53f3335fd1c11e5f8b9a52e9657dfebec9812f334781ca351121c0e'
             SKIP
             SKIP)
 
@@ -66,6 +66,10 @@ package() {
     install -Dm755 sotto-out/libsotto.so.0 -t "$pkgdir/usr/lib/ragtime"
 
     install -Dm644 $_src/packaging/linux/ragtime.desktop -t "$pkgdir/usr/share/applications"
+    # wxWidgets looks in /usr/share/locale by itself.
+    install -dm755 "$pkgdir/usr/share"
+    cp -r --no-preserve=ownership build/app/locale "$pkgdir/usr/share/locale"
+
     install -Dm644 $_src/app/res/ragtime.svg -t "$pkgdir/usr/share/icons/hicolor/scalable/apps"
     install -Dm644 $_src/app/res/ragtime.png -t "$pkgdir/usr/share/icons/hicolor/256x256/apps"
 
