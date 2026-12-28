@@ -10,8 +10,8 @@
 # installed (no gfx90a-specific hardcoding).
 
 pkgname=unsloth-llama.cpp-rocm-git
-pkgver=b13683.mix.249bb36
-_commit='b13683-mix-249bb36'
+pkgver=b13729.mix.2232914
+_commit='b13729-mix-2232914'
 pkgrel=1
 # ROCm install prefix. rocm-core exports ROCM_PATH in /etc/profile.d/rocm.sh;
 # honor it and fall back to Arch's standard prefix. Every ROCm path below is
@@ -47,7 +47,7 @@ makedepends=(
   'python' 'patch' 'patchelf'
 )
 source=("llama.cpp-$_commit.tar.gz::https://github.com/unslothai/llama.cpp/archive/refs/tags/$_commit.tar.gz")
-sha256sums=('aff6e873594f9ddff5a2eeb18153340fa489de24aae412c27681021242d902b0')
+sha256sums=('10f37fd34772209ecbf9f2e506120ad63e093c5e5047c0bf8dfbd48264bdcc6d')
 
 build() {
   cd "$srcdir/llama.cpp-$_commit"
