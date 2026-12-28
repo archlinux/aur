@@ -1,7 +1,7 @@
 # Maintainer: Matteo Giordano <mail at matteogiordano dot com>
 
 pkgname=lla
-pkgver=0.6.6
+pkgver=0.9.4
 pkgrel=1
 pkgdesc='A modern alternative to ls'
 url='https://github.com/triyanox/lla'
@@ -11,7 +11,7 @@ depends=()
 arch=('x86_64')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 options=('!lto')
-sha512sums=('d53377c4e85c73f7ce6ba361112a877629a720a3baa95da0881597cb2b71b7326d8bd11e287111b0fa27f71bc17499c8240448c9478328a16591b40da64e7518')
+sha512sums=('e6d3357b7edae567131dd80d0bb7d934ae6d27d780b491eeba368880bf7f3e98df8eaba7b472c3c0d1303c770508858ae4d01cdf94ea6c90d48bc3f586ff5b7d')
 
 prepare() {
   export RUSTUP_TOOLCHAIN=stable
