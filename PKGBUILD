@@ -1,7 +1,7 @@
 # Maintainer: Damon Petta <d at disassemble dot net>
 
 pkgname=sanpedro-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Self-governing libkrun microVM jails for agents, corporate stacks, and isolated work. Pre-compiled.'
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('sanpedro' 'sanpedro-debug')
 options=('!debug')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/sanpedro_${pkgver}_x86_64.tar.gz")
-sha256sums_x86_64=('6ae639571b9ec6e6e624a43b7dfac867e4814f215c11cfb1c3a2c24b0fd414d8')
+sha256sums_x86_64=('f0472a91b3932d9a3215b4676d6e4425168836975a9f7ea753a977ff6ad3ee01')
 
 package() {
     local bundle="${srcdir}/sanpedro_${pkgver}_${CARCH}"
@@ -38,7 +38,8 @@ package() {
         "${bundle}/rootfs/zshrc" \
         "${bundle}/rootfs/starship.toml" \
         "${bundle}/rootfs/chromium-flags.conf" \
-        "${bundle}/rootfs/pipewire-virtio-snd.conf"
+        "${bundle}/rootfs/pipewire-virtio-snd.conf" \
+        "${bundle}/rootfs/sommelier-cursor-scaling.patch"
     install -Dm0755 "${bundle}/kernel/build.sh" "${pkgdir}/usr/share/sanpedro/kernel/build.sh"
     install -Dm0644 "${bundle}/kernel/Containerfile" "${pkgdir}/usr/share/sanpedro/kernel/Containerfile"
 
