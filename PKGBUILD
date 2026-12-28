@@ -2,7 +2,7 @@
 
 pkgname=shuvarie
 pkgver=0.7.1
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="The Rust coding agent TUI for chivalrous people"
 arch=("x86_64" "aarch64")
@@ -32,8 +32,8 @@ validpgpkeys=()
 _dirname="shuvarie-$pkgver"
 
 prepare() {
-    rm -rf ./turso/.git
-    mv ./turso $_dirname/vendor
+    rm -rf $_dirname/vendor/turso
+    ln -sf $srcdir/turso $_dirname/vendor/turso
 }
 
 build() {
