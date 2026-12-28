@@ -1,6 +1,6 @@
 pkgbase = terminal-space-program-bin
 	pkgdesc = Terminal orbital-mechanics rocket simulator
-	pkgver = 0.77.1
+	pkgver = 0.77.2
 	pkgrel = 1
 	url = https://github.com/jasonfen/terminal-space-program
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = terminal-space-program-bin
 	provides = terminal-space-program
 	conflicts = terminal-space-program
 	options = !debug
-	source_x86_64 = terminal-space-program-bin-0.77.1-x86_64.tar.gz::https://github.com/jasonfen/terminal-space-program/releases/download/v0.77.1/terminal-space-program-linux-amd64.tar.gz
-	sha256sums_x86_64 = 54fb230f6b3cb4a6de31017e27cc6e7f5387b20406162ad897ff6a54a9b2107a
-	source_aarch64 = terminal-space-program-bin-0.77.1-aarch64.tar.gz::https://github.com/jasonfen/terminal-space-program/releases/download/v0.77.1/terminal-space-program-linux-arm64.tar.gz
-	sha256sums_aarch64 = 606b132c5b4302ec6b427e179e8c3c3808f49187617c99f410a5ebbf30b7f297
+	source_x86_64 = terminal-space-program-bin-0.77.2-x86_64.tar.gz::https://github.com/jasonfen/terminal-space-program/releases/download/v0.77.2/terminal-space-program-linux-amd64.tar.gz
+	sha256sums_x86_64 = 8a04dc840c1406868f5bde3cb8c7613903998e55acb6a697a3e0d44ff07df8a6
+	source_aarch64 = terminal-space-program-bin-0.77.2-aarch64.tar.gz::https://github.com/jasonfen/terminal-space-program/releases/download/v0.77.2/terminal-space-program-linux-arm64.tar.gz
+	sha256sums_aarch64 = 7eff08c324667a46d5a0555d0d553d11ee95c654ff0d3b9afadd3732d3cd1d86
 
 pkgname = terminal-space-program-bin
