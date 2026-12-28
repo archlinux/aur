@@ -1,6 +1,6 @@
 pkgbase = python-pywhispercpp-cuda
 	pkgdesc = Python bindings for whisper.cpp with CUDA support (NVIDIA GPU)
-	pkgver = 1.5.1
+	pkgver = 1.5.3
 	pkgrel = 1
 	url = https://github.com/Absadiki/pywhispercpp
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = python-pywhispercpp-cuda
 	conflicts = python-pywhispercpp-cpu
 	conflicts = python-pywhispercpp-rocm
 	options = !strip
-	source = git+https://github.com/Absadiki/pywhispercpp.git#commit=f7bf62118c0a33a43cf8aabb58eef16cea5d16c4
+	source = git+https://github.com/Absadiki/pywhispercpp.git#commit=aada61408a20f934e6d83791b57f97e224eb77f0
 	sha256sums = SKIP
 
 pkgname = python-pywhispercpp-cuda

@@ -1,7 +1,7 @@
 # Maintainer: goodroot <hyprwhspr@goodroot.ca>
 
 pkgname=python-pywhispercpp-cuda
-pkgver=1.5.1
+pkgver=1.5.3
 pkgrel=1
 pkgdesc="Python bindings for whisper.cpp with CUDA support (NVIDIA GPU)"
 arch=('x86_64')
@@ -35,7 +35,7 @@ optdepends=(
 )
 provides=('python-pywhispercpp')
 conflicts=('python-pywhispercpp' 'python-pywhispercpp-cpu' 'python-pywhispercpp-rocm')
-source=("git+https://github.com/Absadiki/pywhispercpp.git#commit=f7bf62118c0a33a43cf8aabb58eef16cea5d16c4")
+source=("git+https://github.com/Absadiki/pywhispercpp.git#commit=aada61408a20f934e6d83791b57f97e224eb77f0")
 sha256sums=('SKIP')
 
 prepare() {
