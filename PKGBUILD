@@ -2,7 +2,7 @@
 # Contributor: houmain <houmain at posteo dot net>
 
 pkgname=keymapper
-pkgver=5.8.2
+pkgver=5.8.3
 pkgrel=1
 pkgdesc="A cross-platform context-aware keyremapper"
 arch=(i686 x86_64 armv7h aarch64)
@@ -12,7 +12,7 @@ depends=(dbus gcc-libs libappindicator-gtk3 libusb libx11 libxkbcommon
          libxkbcommon-x11 wayland)
 makedepends=(cmake)
 source=(${url}/archive/$pkgver/$pkgname-$pkgver.tar.gz)
-sha256sums=('cfac57040bc607ff801b4868a2af0b8d36d92d47644f5f6e75bb1cc03bb74eee')
+sha256sums=('77ff0b5c48955fba8c997a064145fe2dabbeaefed4125e3dc7aec3d053446a55')
 
 prepare() {
   cd $pkgname-$pkgver
