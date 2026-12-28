@@ -10,12 +10,13 @@ arch=(x86_64)
 url="https://gitlab.com/ananicy-cpp/ananicy-cpp"
 license=('GPL-3.0-or-later')
 depends=(
-  gcc-libs
   glibc
   libbpf
   libelf
   libfmt.so
+  libgcc
   libspdlog.so
+  libstdc++
   systemd
   systemd-libs
   zlib
