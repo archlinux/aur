@@ -3,7 +3,7 @@
 pkgname=next-ai-draw-io-bin
 _pkgname=next-ai-draw-io
 _dist_name="Next AI Draw.io"
-pkgver=0.5.2
+pkgver=0.5.3
 _electronversion=45
 pkgrel=1
 pkgdesc="Next AI Powered Draw.io (Desktop version). Built for system-wide electron."
@@ -22,8 +22,8 @@ source=("${_pkgname}.sh" "LICENSE-${pkgver}::https://raw.githubusercontent.com/D
 
 sha256sums=('83c45b7af305f75c312c9cf75a08c7b997a2484ebcd31943f1f0ace20457adac'
             'edcc537d7b303d03624347d5047c36772bcc1828e1ae0208096cc94cc58de95e')
-sha256sums_x86_64=('0e43b47cca19ad14bb10a275f61fe9a9fb156b6b90c6e7dddcd62abce879eda8')
-sha256sums_aarch64=('0e908a1df30c1adbbf54de5a5f3e085e9d5f953cd57046d905e68f56a2e863b6')
+sha256sums_x86_64=('67a81b4d5e00b48b6934a358439a7ea5e00dfcf321104de5661757e195edc62b')
+sha256sums_aarch64=('af8d06c8c9204c50d50c06d9947cbdca681c18fc49a755c5ff43e535b1ec93a9')
 
 prepare() {
     sed -i -e "

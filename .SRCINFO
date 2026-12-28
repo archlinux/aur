@@ -1,6 +1,6 @@
 pkgbase = next-ai-draw-io-bin
 	pkgdesc = Next AI Powered Draw.io (Desktop version). Built for system-wide electron.
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/DayuanJiang/next-ai-draw-io
 	arch = x86_64
@@ -15,12 +15,12 @@ pkgbase = next-ai-draw-io-bin
 	options = !strip
 	options = !emptydirs
 	source = next-ai-draw-io.sh
-	source = LICENSE-0.5.2::https://raw.githubusercontent.com/DayuanJiang/next-ai-draw-io/v0.5.2/LICENSE
+	source = LICENSE-0.5.3::https://raw.githubusercontent.com/DayuanJiang/next-ai-draw-io/v0.5.3/LICENSE
 	sha256sums = 83c45b7af305f75c312c9cf75a08c7b997a2484ebcd31943f1f0ace20457adac
 	sha256sums = edcc537d7b303d03624347d5047c36772bcc1828e1ae0208096cc94cc58de95e
-	source_x86_64 = https://github.com/DayuanJiang/next-ai-draw-io/releases/download/v0.5.2/next-ai-draw-io_0.5.2_amd64.deb
-	sha256sums_x86_64 = 0e43b47cca19ad14bb10a275f61fe9a9fb156b6b90c6e7dddcd62abce879eda8
-	source_aarch64 = https://github.com/DayuanJiang/next-ai-draw-io/releases/download/v0.5.2/next-ai-draw-io_0.5.2_arm64.deb
-	sha256sums_aarch64 = 0e908a1df30c1adbbf54de5a5f3e085e9d5f953cd57046d905e68f56a2e863b6
+	source_x86_64 = https://github.com/DayuanJiang/next-ai-draw-io/releases/download/v0.5.3/next-ai-draw-io_0.5.3_amd64.deb
+	sha256sums_x86_64 = 67a81b4d5e00b48b6934a358439a7ea5e00dfcf321104de5661757e195edc62b
+	source_aarch64 = https://github.com/DayuanJiang/next-ai-draw-io/releases/download/v0.5.3/next-ai-draw-io_0.5.3_arm64.deb
+	sha256sums_aarch64 = af8d06c8c9204c50d50c06d9947cbdca681c18fc49a755c5ff43e535b1ec93a9
 
 pkgname = next-ai-draw-io-bin
