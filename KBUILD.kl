@@ -1,0 +1,143 @@
+# Native KBUILD.kl recipe for maur (built offline from source):
+#   - `maur` synthesizes online `download`, offline `verify` (sealed memfd
+#     sha256sum), and offline `extract` (unpacking both `maur-<ver>` and
+#     pinned `kline-<kline_version>` source tarballs into `$MAUR_SRCDIR`).
+#   - `entry prepare` writes an offline `cabal.project` (static Haskell linking,
+#     zero `ghc-libs` runtime dependency) + `cabal.config`
+#     (`active-repositories: :none`).
+#   - `entry build` compiles `kline` + `maur` offline using only GHC boot
+#     libraries (works on stock Arch `extra/ghc 9.6.7` + `ghc-static` +
+#     `cabal-install` as well as GHC 9.10+).
+#   - `entry check` runs `maur-test` offline with `MAUR_IN_SANDBOX=1` so clean
+#     chroots/containers skip nested user-namespace tests.
+#   - `entry package` stages the stripped binary, man page, docs, license, and
+#     generated bash/zsh/fish completions into `$MAUR_PKGDIR`.
+#   - `maur` synthesizes `entry pack` and compiles `PKGBUILD` + `.SRCINFO`
+#     via `maur export`.
+
+meta {
+  name          = "maur"
+  version       = "0.2.1"
+  release       = 1
+  kline_version = "0.2.1"
+  maintainer    = "s-k <aur at kzhrv most-common gtld>"
+  description   = "Sandboxed Arch Linux multi-forge package orchestrator powered by kline"
+  url           = "https://tangled.org/kzhrv.tngl.sh/maur"
+  arch          = ["x86_64"]
+  license       = ["Apache-2.0"]
+  depends       = [
+    "curl",
+    "git",
+    "glibc",
+    "gmp",
+    "libarchive",
+    "libffi",
+    "pacman",
+    "zstd"
+  ]
+  makedepends   = [
+    "cabal-install",
+    "gcc",
+    "ghc",
+    "ghc-static"
+  ]
+  optdepends    = [
+    "maur-tangled: decentralized Tangled discovery, provenance, and publishing",
+    "aur-diff-check: AI-assisted Jev/OpenRouter diff triage during maur review"
+  ]
+  options       = ["!debug", "!strip"]
+  sources       = [
+    "maur-0.2.1.tar.gz::https://github.com/kzhrv/maur/archive/refs/tags/v0.2.1.tar.gz",
+    "kline-0.2.1.tar.gz::https://github.com/kzhrv/kline/archive/refs/tags/v0.2.1.tar.gz"
+  ]
+  sha256sums    = [
+    "a85e090281192fcecb0ab3bb8ce6a716035799c64f42e15fb48f8097457fd6aa",
+    "998a881fef52d90b7ca9292962d7b55a255c6da335cbb8006a994f8f7409e558"
+  ]
+  feedback_title = "package-feedback"
+  feedback_uri   = "at://did:plc:u2ab75tpytaknnm657abtfxd/org.tangled.track.ticket/1"
+}
+
+entry prepare {
+  let {
+    VER       = meta.get version
+    KLINE_VER = meta.get kline_version
+    SRCDIR    = env.get MAUR_SRCDIR default=".kbuild/src"
+  }
+
+  fs.mkdir "$SRCDIR/.cabal-state"
+  fs.write "$SRCDIR/cabal.project" """
+packages:
+  maur-${VER}
+  kline-${KLINE_VER}
+
+package *
+  shared: False
+  executable-dynamic: False
+""" atomic=true
+
+  fs.write "$SRCDIR/cabal.config" "active-repositories: :none\n" atomic=true
+}
+
+entry build {
+  let {
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+  }
+
+  cd $SRCDIR
+  env.set CABAL_DIR "$SRCDIR/.cabal-state"
+  run cabal "--config-file=$SRCDIR/cabal.config" build --offline --prefix=/usr --project-file=cabal.project "--builddir=$SRCDIR/dist" exe:maur
+
+  let {
+    BIN = capture {
+      cabal "--config-file=$SRCDIR/cabal.config" list-bin --offline --prefix=/usr --project-file=cabal.project "--builddir=$SRCDIR/dist" exe:maur
+    }
+  }
+
+  run install -Dm755 $BIN "$SRCDIR/maur-built"
+}
+
+entry check {
+  let {
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+  }
+
+  cd $SRCDIR
+  env.set CABAL_DIR "$SRCDIR/.cabal-state"
+  env.set MAUR_IN_SANDBOX "1"
+  env.unset BUILDFILE
+  env.unset BUILDDIR
+  env.unset PKGDEST
+  env.unset startdir
+  env.unset srcdir
+  env.unset pkgdirbase
+  env.unset MAKEPKG_LIBRARY
+  cabal "--config-file=$SRCDIR/cabal.config" test --offline --prefix=/usr --project-file=cabal.project "--builddir=$SRCDIR/dist" maur-test --test-show-details=direct
+}
+
+entry package {
+  let {
+    NAME   = meta.get name
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+    PKGDIR = env.get MAUR_PKGDIR
+    SRC    = "$SRCDIR/maur-${VER}"
+    BIN    = "$PKGDIR/usr/bin/maur"
+  }
+
+  run install -Dm755 "$SRCDIR/maur-built" $BIN
+  run strip --strip-unneeded $BIN
+  run install -Dm644 "$SRC/doc/maur.1" "$PKGDIR/usr/share/man/man1/maur.1"
+  run install -Dm644 "$SRC/LICENSE" "$PKGDIR/usr/share/licenses/$NAME/LICENSE"
+  run install -Dm644 "$SRC/README.md" "$PKGDIR/usr/share/doc/$NAME/README.md"
+  run install -Dm644 "$SRC/PRIMER.md" "$PKGDIR/usr/share/doc/$NAME/PRIMER.md"
+  run install -Dm644 "$SRC/WORKFLOWS.md" "$PKGDIR/usr/share/doc/$NAME/WORKFLOWS.md"
+  run install -Dm644 "$SRC/config.kl.example" "$PKGDIR/usr/share/doc/$NAME/config.kl.example"
+
+  fs.mkdir "$PKGDIR/usr/share/bash-completion/completions"
+  guard { fd.redir 1 > "$PKGDIR/usr/share/bash-completion/completions/maur"; exec $BIN completions bash }
+  fs.mkdir "$PKGDIR/usr/share/zsh/site-functions"
+  guard { fd.redir 1 > "$PKGDIR/usr/share/zsh/site-functions/_maur"; exec $BIN completions zsh }
+  fs.mkdir "$PKGDIR/usr/share/fish/vendor_completions.d"
+  guard { fd.redir 1 > "$PKGDIR/usr/share/fish/vendor_completions.d/maur.fish"; exec $BIN completions fish }
+}
