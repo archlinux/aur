@@ -1,7 +1,7 @@
 # Maintainer: tuxxx <nzb_tuxxx@proton.me>
 
 pkgname=nzb-monkey-go-bin
-pkgver=0.3.3
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="NZBLNK-URI handler supporting SABnzbd, NZBGet & Synology DS (Go-based)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=(
     "${url}/releases/download/v${pkgver}/nzb-monkey-go_v${pkgver}-linux-amd64.zip"
     "com.github.tensai75.nzb-monkey-go.desktop"
 )
-sha256sums=('6c9e48ea73cc0a9d1f1d1d13264b75b43533ad2fd0376d19019a5493ce91e237'
+sha256sums=('3584f6f7d4ce353de131c5b32e3789d29c4f9ba62cca519457b9f3080931c6f7'
             'dbf841f7241af6719283123df580f798f7bb27a8f26a28b3af1f64ed7e50a395')
 
 package() {
