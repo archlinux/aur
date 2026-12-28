@@ -1,6 +1,6 @@
 pkgbase = puls-bin
 	pkgdesc = System monitoring and management tool
-	pkgver = 0.10.1
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/word-sys/puls
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = puls-bin
 	provides = puls
 	conflicts = puls
 	options = !debug
-	source_x86_64 = puls-bin-0.10.1-x86_64.tar.gz::https://github.com/word-sys/puls/releases/download/v0.10.1/puls-0.10.1-x86_64-linux-musl.tar.gz
-	sha256sums_x86_64 = f1d0d525480119f038d9353d1b14e307e1fa4991588b1adc7a6fbe50f5c60f0b
-	source_aarch64 = puls-bin-0.10.1-aarch64.tar.gz::https://github.com/word-sys/puls/releases/download/v0.10.1/puls-0.10.1-aarch64-linux-musl.tar.gz
-	sha256sums_aarch64 = 58e200ab9ea97c81837a6a500236ba5c6bec1c249edb2bd91155b9b0dcf0374a
+	source_x86_64 = puls-bin-0.11.0-x86_64.tar.gz::https://github.com/word-sys/puls/releases/download/v0.11.0/puls-0.11.0-x86_64-linux-musl.tar.gz
+	sha256sums_x86_64 = 6c4e087d29c6e9770f0e80030f5d351e1051a756f1cc45da983caa7134d2d3c1
+	source_aarch64 = puls-bin-0.11.0-aarch64.tar.gz::https://github.com/word-sys/puls/releases/download/v0.11.0/puls-0.11.0-aarch64-linux-musl.tar.gz
+	sha256sums_aarch64 = 0ecf875c2915cc3ff3e0a6b92598df356307a5902f226c13bec7b9380ac16238
 
 pkgname = puls-bin
