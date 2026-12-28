@@ -3,8 +3,8 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux-git
 _pkgname=gemini-desktop-linux
-_upstream_ver=1.28.7
-pkgver=1.28.7.4.r0.g2af18a3
+_upstream_ver=1.30.5
+pkgver=1.30.5.1.r0.g0ea1c8f
 pkgrel=1
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app (git version)'
 arch=('x86_64')
@@ -28,11 +28,11 @@ provides=('gemini-desktop-linux' 'gemini-desktop')
 conflicts=('gemini-desktop-linux' 'gemini-desktop' 'gemini-desktop-bin')
 options=('!lto')
 source=(
-  "Gemini-${_upstream_ver}.crx3::https://dl.google.com/release2/Google%20DeepMind/lufid2vjwvnatiu4kxkng4jzlu_${_upstream_ver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${_upstream_ver}_all_adfph33cte224sg7xikejoc2co2q.crx3"
+  "Gemini-${_upstream_ver}.crx3::https://dl.google.com/release2/Google%20DeepMind/ktdfpjeqmrdcwwbnewzxwhlj2y_${_upstream_ver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${_upstream_ver}_all_acnm3a6hicmcsshizv4uz4nnbfca.crx3"
   "${_pkgname}::git+https://github.com/xxnuo/gemini-desktop-linux.git"
 )
 noextract=("Gemini-${_upstream_ver}.crx3")
-sha256sums=('deac3613ca25dd441b3bf1beae9d03f8a744c233c4cbca24c2805a0699d9f87f'
+sha256sums=('f0efcbf7da63d1a65e7fe7bee73f4ccfa7f05343ab8eded0bdd277319811bbac'
             'SKIP')
 
 pkgver() {
