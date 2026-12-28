@@ -1,6 +1,6 @@
 pkgbase = rn-launcher-bin
 	pkgdesc = A small launcher for sway and other wlroots compositors (prebuilt)
-	pkgver = 0.9.0
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://github.com/dborovcanin/rn
 	arch = x86_64
@@ -19,15 +19,15 @@ pkgbase = rn-launcher-bin
 	optdepends = curl: weather and favicons
 	optdepends = libnotify: notifications when a script fails
 	optdepends = foot: default terminal for files and folders
-	provides = rn-launcher=0.9.0
+	provides = rn-launcher=0.9.1
 	conflicts = rn-launcher
 	conflicts = rn
 	conflicts = rn-bin
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/dborovcanin/rn/releases/download/v0.9.0/rn-0.9.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = aecb14d4d5fd192ff1312fdd908df541b0be74c53706dd12ab826ebe38ef259b
-	source_aarch64 = https://github.com/dborovcanin/rn/releases/download/v0.9.0/rn-0.9.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 83c4c4684d2c4f3acc8e346b5aaf83c849cf38f30a086bcca7c46fe76a4f7bb6
+	source_x86_64 = https://github.com/dborovcanin/rn/releases/download/v0.9.1/rn-0.9.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = c279a1c93dcbf038880bdf09e0dea048d10f0dd17207ce218733c548d75fa4cc
+	source_aarch64 = https://github.com/dborovcanin/rn/releases/download/v0.9.1/rn-0.9.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 1a2b3467b80dee45c6477074c6d74927f0d9e18dfb2ad8dcc1a1f6e3646de68b
 
 pkgname = rn-launcher-bin
