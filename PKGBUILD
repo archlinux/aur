@@ -8,7 +8,7 @@
 
 pkgname=rn-launcher
 _pkgname=rn
-pkgver=0.9.1
+pkgver=0.9.5
 pkgrel=1
 pkgdesc="A small launcher for sway and other wlroots compositors"
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,7 @@ optdepends=(
 options=('!lto' '!debug')
 conflicts=('rn' 'rn-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('327067660162cf3286628d64ef47d07d87118c95acea30721aca15c9e78cf2a7')
+sha256sums=('0e6f9206db963880ce75811222db1b389d8aa2e104b4dad9a3cc39276d7d85cb')
 
 prepare() {
   cd "$_pkgname-$pkgver"
