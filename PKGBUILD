@@ -2,7 +2,7 @@
 
 pkgname=nonpareil-plus
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Microcode-level emulator for pre-Saturn HP calculators (HP-35 to HP-41, Voyagers, HP-75C)'
 arch=('x86_64')
 url='https://github.com/ericrechlin/nonpareil-plus'
@@ -22,6 +22,11 @@ prepare() {
     cd "${pkgname}-${pkgver}"
     # libxml2 2.15 ships SAX.h as an empty stub, its contents are in parser.h
     sed -i 's|<libxml/SAX.h>|<libxml/parser.h>|' src/{calcdef,proc,state_read}.c
+    # Qt sets the user's locale, but the core reads numbers with strtod(): with a
+    # decimal comma most calculators would be missing
+    sed -i -e 's|^#include <csignal>$|&\n#include <clocale>|' \
+        -e 's|^  QApplication app(argc, argv);$|&\n  std::setlocale(LC_NUMERIC, "C");|' native/qt/main.cpp
+    grep -q 'setlocale(LC_NUMERIC' native/qt/main.cpp
 }
 
 build() {

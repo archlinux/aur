@@ -1,7 +1,7 @@
 pkgbase = nonpareil-plus
 	pkgdesc = Microcode-level emulator for pre-Saturn HP calculators (HP-35 to HP-41, Voyagers, HP-75C)
 	pkgver = 1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ericrechlin/nonpareil-plus
 	arch = x86_64
 	license = GPL-2.0-or-later
