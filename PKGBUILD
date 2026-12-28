@@ -8,7 +8,7 @@ pkgname=${_appname}-bin
 pkgdesc="Easy, fast and local-first microVM runtime"
 
 pkgver=0.8.7
-pkgrel=1
+pkgrel=2
 _gitversion=v${pkgver}
 
 arch=('x86_64' 'aarch64')
