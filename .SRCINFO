@@ -1,7 +1,7 @@
 pkgbase = vm-curator
 	pkgdesc = A TUI application to manage QEMU/KVM VMs
-	pkgver = 1.5.0
-	pkgrel = 2
+	pkgver = 1.5.1
+	pkgrel = 1
 	url = https://github.com/mroboff/vm-curator
 	arch = x86_64
 	license = MIT
@@ -21,7 +21,7 @@ pkgbase = vm-curator
 	optdepends = qemu-system-arm: ARM/AArch64 VM support
 	optdepends = qemu-system-ppc: PowerPC VM support
 	optdepends = qemu-system-m68k: m68k (classic Mac) VM support
-	source = vm-curator-1.5.0.tar.gz::https://github.com/mroboff/vm-curator/archive/v1.5.0.tar.gz
-	sha256sums = 8049fc7bf1990734f9786de669353a05b3a4a3a25e98f1059a1e9da0225d8b91
+	source = vm-curator-1.5.1.tar.gz::https://github.com/mroboff/vm-curator/archive/v1.5.1.tar.gz
+	sha256sums = afa552c83c31729d7ae578ea6968a21512436ca5fbb5ff551dd3147335aacc0d
 
 pkgname = vm-curator

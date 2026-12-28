@@ -1,7 +1,7 @@
 # Maintainer: Mark Roboff <mark.roboff@bluecircuit.ai>
 pkgname=vm-curator
-pkgver=1.5.0
-pkgrel=2
+pkgver=1.5.1
+pkgrel=1
 pkgdesc="A TUI application to manage QEMU/KVM VMs"
 arch=('x86_64')
 url="https://github.com/mroboff/vm-curator"
@@ -23,7 +23,7 @@ optdepends=(
     'qemu-system-m68k: m68k (classic Mac) VM support'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mroboff/$pkgname/archive/v$pkgver.tar.gz")
-sha256sums=('8049fc7bf1990734f9786de669353a05b3a4a3a25e98f1059a1e9da0225d8b91')
+sha256sums=('afa552c83c31729d7ae578ea6968a21512436ca5fbb5ff551dd3147335aacc0d')
 
 prepare() {
     cd "$pkgname-$pkgver"
