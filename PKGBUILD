@@ -2,7 +2,7 @@
 # Upstream: https://github.com/alexballas/go2tv
 
 pkgname=go2tv-bin
-pkgver=2.10.1
+pkgver=3.0.0
 pkgrel=1
 pkgdesc="Cast media files to Smart TVs and Chromecast devices (pre-built binary)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -38,13 +38,13 @@ source_aarch64=("go2tv-${pkgver}-arm64.zip::https://github.com/${_upstream_repo}
 source_armv7h=("go2tv-${pkgver}-arm.zip::https://github.com/${_upstream_repo}/releases/download/${_upstream_tag}/go2tv_${_upstream_tag}_linux_arm.zip")
 
 sha256sums=('f3e74b19ba21d7c94eb917b4a9027e069de8350629d25a14e95161c4f6e6fe51'
-            'cb4563f5856fac6b51f4c8b08e25520501bd7cca0dab48606025f350cdf1cc9a'
-            '8745a44dea5338f90345c9b07fad4168026d436832a513d49bc9ab0533d9e109'
+            'd92952ae5ecc3e1a1c0b7e279999c16e44b7ce131eae690df9a54cd014f1141f'
+            '64baba4ae7b614aa724706ae6d16e05fe353f96b0ab554bb9af17ade76c4abdd'
             '06ddd76db63dc6733dd12b3645fe817bb9e8c659cec6f1756031bcf91d459f23'
             'd1825ec83521c2e46399955cd42813a3df2051b856c6296cf122dc435d9ed570')
-sha256sums_x86_64=('4a2f3c000703297ec220938cd6cc3c22e10bd9a9def52fd5e1efa58bd002b829')
-sha256sums_aarch64=('abd3312c4633f69244765725a6f65bf02e1c10396fab8e45ba3f76f3a78809d3')
-sha256sums_armv7h=('5ded2318f576040e835054b396b31f7569db8752b4614bec812dbda22e2f1575')
+sha256sums_x86_64=('e6bd578967193b90f0c4595f0d7c03280a0fff660410b971e125fcaff5a2c924')
+sha256sums_aarch64=('94056d3ba5aa8cb521185f16f5c004ea4af67ec5f58f6080eaac81101e19476d')
+sha256sums_armv7h=('29bd4de157ce5039847ff73625bbb8f03b00edd40ca62f96790dd8b6768a5942')
 
 package() {
     install -Dm755 "go2tv" -t "${pkgdir}/usr/bin"
