@@ -1,6 +1,6 @@
 # Maintainer: patcito
 pkgname=regina-core
-pkgver=0.1.79
+pkgver=0.1.80
 pkgrel=1
 pkgdesc="Regina persistent terminal daemon and CLI (regina-core / rgn)"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ conflicts=('regina-core-bin')
 # The CLI's name: change it here only.
 _cli=rgn
 options=('!lto')
-source=("regina::git+https://github.com/patcito/regina.git#tag=v0.1.79")
+source=("regina::git+https://github.com/patcito/regina.git#tag=v0.1.80")
 sha256sums=('SKIP')
 
 prepare() {
@@ -35,6 +35,7 @@ package() {
   install -Dm755 "target/release/regina-core" "${pkgdir}/usr/bin/regina-core"
   # The CLI is a link beside the core.
   ln -s regina-core "${pkgdir}/usr/bin/${_cli}"
+  install -Dm755 "../scripts/agent-resume/agent-resume-hook" "${pkgdir}/usr/share/regina/agent-resume-hook"
   install -Dm644 "../LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   if [ -f THIRD-PARTY-NOTICES ]; then
     install -Dm644 THIRD-PARTY-NOTICES "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY-NOTICES"
