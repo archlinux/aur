@@ -1,6 +1,6 @@
 pkgbase = python-fastdownload
 	pkgdesc = Easily download, verify, and extract arcrhives. To be used with fast.ai
-	pkgver = 0.0.9
+	pkgver = 0.0.12
 	pkgrel = 1
 	url = https://github.com/fastai/fastdownload
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = python-fastdownload
 	makedepends = python-setuptools
 	depends = python-fastcore
 	depends = python-fastprogress
-	source = fastdownload-0.0.9.tar.gz::https://github.com/fastai/fastdownload/archive/refs/tags/0.0.9.tar.gz
-	sha512sums = 3110079e744b4d32681b4e3f48ecf08903037f142cb396c728f9d08d85b1d3807080f8d7fe55f85574881dc0a32714fbda2b46c64210c6ea5871947363b9e121
+	source = fastdownload-0.0.12.tar.gz::https://github.com/fastai/fastdownload/archive/refs/tags/0.0.12.tar.gz
+	sha512sums = c833a8c83041af430e36483fe6b130cc0dca3460f8d60b4ebaa397fae2553a01e4eada1b9d5f20be6915bfa6a6677d4be3671268e506ba9fe263a9204e48a829
 
 pkgname = python-fastdownload
