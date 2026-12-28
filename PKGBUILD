@@ -1,12 +1,12 @@
 # Maintainer: jazztickets <amF6enRpY2tldHNAZ21haWwuY29tCg==>
 pkgname=emptyclip-git
-pkgver=v2.0.3.r32.ge69614f
+pkgver=v2.0.4.r14.gd04072b
 pkgrel=1
 pkgdesc="A top-down shooter action RPG"
 arch=('i686' 'x86_64')
 url="https://empty-clip.gitlab.io"
 license=('GPL3')
-depends=('gcc-libs' 'sdl2' 'sdl2_image' 'openal' 'libvorbis' 'libogg' 'freetype2' 'sqlite' 'zlib')
+depends=('libstdc++' 'libgcc' 'sdl3' 'openal' 'libvorbis' 'libogg' 'libwebp' 'freetype2' 'sqlite' 'zlib')
 conflicts=('emptyclip')
 makedepends=('cmake')
 source=("${pkgname}::git+https://gitlab.com/empty-clip/code.git#branch=dev")
