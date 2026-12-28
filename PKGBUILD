@@ -1,8 +1,8 @@
 # Maintainer: TheGuit <theguit@theguit.net>
 # Published by TheGuit/arkeep-aur.
 pkgname='arkeep-agent'
-pkgver=0.13.2
-pkgrel=2
+pkgver=0.14.0
+pkgrel=1
 pkgdesc='Arkeep backup agent (restic-based), built from source'
 url='https://github.com/arkeep-io/arkeep'
 arch=('aarch64' 'armv7h' 'x86_64')
@@ -17,7 +17,7 @@ install=arkeep-agent.install
 # The debug split package of a Go binary is empty of sources and namcap rejects it.
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('69a4cdab1ac4c45267141952c18122e62a4a31c3e9a05d6dee381ea179393b0f')
+sha256sums=('18dd332860226582fd313ab993281334d88c3ce890450590198951f62a30e453')
 
 prepare() {
   cd "arkeep-${pkgver}/agent"

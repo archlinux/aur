@@ -1,7 +1,7 @@
 pkgbase = arkeep-agent
 	pkgdesc = Arkeep backup agent (restic-based), built from source
-	pkgver = 0.13.2
-	pkgrel = 2
+	pkgver = 0.14.0
+	pkgrel = 1
 	url = https://github.com/arkeep-io/arkeep
 	install = arkeep-agent.install
 	arch = aarch64
@@ -14,7 +14,7 @@ pkgbase = arkeep-agent
 	conflicts = arkeep-bin
 	options = !debug
 	backup = etc/arkeep/agent.env
-	source = arkeep-agent-0.13.2.tar.gz::https://github.com/arkeep-io/arkeep/archive/refs/tags/v0.13.2.tar.gz
-	sha256sums = 69a4cdab1ac4c45267141952c18122e62a4a31c3e9a05d6dee381ea179393b0f
+	source = arkeep-agent-0.14.0.tar.gz::https://github.com/arkeep-io/arkeep/archive/refs/tags/v0.14.0.tar.gz
+	sha256sums = 18dd332860226582fd313ab993281334d88c3ce890450590198951f62a30e453
 
 pkgname = arkeep-agent
