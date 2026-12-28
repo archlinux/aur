@@ -2,11 +2,11 @@
 
 pkgname=kibi
 pkgver=0.3.3
-pkgrel=1
+pkgrel=2
 pkgdesc="A tiny text editor, written in Rust"
 url="https://github.com/ilai-deutel/kibi"
 makedepends=('cargo')
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme')
+depends=('libgcc' 'glibc' 'hicolor-icon-theme')
 arch=('x86_64' 'i686' 'armv6h' 'armv7h' 'aarch64')
 license=('MIT OR Apache-2.0')
 backup=('etc/kibi/config.ini')

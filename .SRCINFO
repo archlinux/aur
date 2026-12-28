@@ -1,7 +1,7 @@
 pkgbase = kibi
 	pkgdesc = A tiny text editor, written in Rust
 	pkgver = 0.3.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ilai-deutel/kibi
 	arch = x86_64
 	arch = i686
@@ -10,7 +10,7 @@ pkgbase = kibi
 	arch = aarch64
 	license = MIT OR Apache-2.0
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = hicolor-icon-theme
 	backup = etc/kibi/config.ini
