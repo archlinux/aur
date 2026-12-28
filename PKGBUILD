@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=chaski-bin
 _pkgname=Chaski
-pkgver=0.11.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="A content aggregator that helps you focus on what matters."
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=(
 	'webkit2gtk-4.1'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/app-v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('6b70bbc517b34d48c4ca9dadaf5ecf9a6858cc5c050aa8351a1b1d7ed4751c9f')
+sha256sums=('24b53b232315615784cd7c986433f643947bae03d29080981d5db955cb705e07')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/usr/share/icons/hicolor/256x256@2/apps/${pkgname%-bin}.png"
@@ -32,7 +32,7 @@ _generate_icons() {
 }
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
-	sed -i "s/Categories=/Categories=Utility;/g" "${srcdir}/usr/share/applications/${_pkgname}.desktop"
+	sed -i "s/^Categories=.*/Categories=Utility;/g" "${srcdir}/usr/share/applications/${_pkgname}.desktop"
 }
 package() {
 	install -Dm755 "${srcdir}/usr/bin/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
