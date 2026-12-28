@@ -2,7 +2,7 @@
 
 pkgname=elixiroffice-bin
 pkgver=0.9.9
-pkgrel=1
+pkgrel=2
 pkgdesc="Offline office suite with a Microsoft Office-style interface (beta)"
 arch=('x86_64')
 url="https://github.com/leag1234/elixiroffice"
@@ -15,13 +15,13 @@ depends=(
   'cairo'
   'dbus'
   'expat'
-  'gcc-libs'
   'glib2'
   'glibc'
   'gtk3'
   'hicolor-icon-theme'
   'libcups'
   'libdrm'
+  'libgcc'
   'libglvnd'
   'libnotify'
   'libsecret'
