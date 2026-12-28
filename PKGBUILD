@@ -3,7 +3,7 @@
 
 pkgname=radicle-desktop-git
 epoch=1
-pkgver=0.20.0.r0.gfdd846efb
+pkgver=0.21.0.r8.g4b1b4b043
 pkgrel=1
 pkgdesc='Radicle desktop app (Git version)'
 arch=('x86_64')
