@@ -1,12 +1,12 @@
 # Maintainer: Ilaï Deutel <PlMWPh1WSmypRv0JQljz> (echo ... | tr 'A-Za-z' 'l-za-kL-ZA-K' | base64 -d)
 
 pkgname=kibi-git
-pkgver=0.3.2.r0.g274b371
+pkgver=0.3.3.r68.gd42f6e3
 pkgrel=1
 pkgdesc="A tiny text editor, written in Rust"
 url="https://github.com/ilai-deutel/kibi"
 makedepends=('cargo' 'git')
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme')
+depends=('libgcc' 'glibc' 'hicolor-icon-theme')
 conflicts=('kibi')
 provides=('kibi')
 arch=('x86_64' 'i686' 'armv6h' 'armv7h' 'aarch64')
@@ -54,5 +54,5 @@ package() {
 
   # Install desktop file and logo
   install -Dm644 kibi.desktop -t "$pkgdir/usr/share/applications"
-  install -Dm644 assets/logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/kibi.svg"
+  install -Dm644 assets/kibi.svg -t "$pkgdir/usr/share/icons/hicolor/scalable/apps"
 }
