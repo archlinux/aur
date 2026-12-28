@@ -1,7 +1,7 @@
 # Maintainer: Hugo Parente Lima <hugo.pl@gmail.com>
 
 pkgname=mgccli
-pkgver=0.67.0
+pkgver=0.70.0
 pkgrel=1
 pkgdesc="Magalu Cloud CLI"
 arch=("x86_64")
@@ -9,7 +9,7 @@ url="https://github.com/MagaluCloud/mgccli"
 license=("GPL3")
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/MagaluCloud/mgccli/releases/download/v${pkgver}/mgccli_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('1cfd39f92520ce57080d2154f85f6740d6a31f646432e490582f318e44d32bc1')
+sha256sums=('d640417eb79c1bdccc98b374c6f587860a3629b513ff51e5186bbe50d35207de')
 
 build() {
   ./mgc completion bash >mgc.bash
