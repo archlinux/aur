@@ -1,6 +1,6 @@
 # Maintainer: dergigi <dergigi@pm.me>
 pkgname=feather-desktop-bin
-pkgver=0.166.0
+pkgver=0.172.0
 pkgrel=1
 pkgdesc='Keyboard-driven Nostr client for the desktop'
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("feather-desktop=$pkgver")
 conflicts=('feather-desktop')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/feather-desktop-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('4e3dab0496767f76c91f83edd0f11185b6497cfc8eb3d7b524735c625361e592')
+sha256sums=('f47b5beaf5052ade3d0d267f24908c25854b37eb3802fbd483878597e0b124db')
 
 package() {
     cp -a "$srcdir/usr" "$pkgdir/"
