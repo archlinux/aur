@@ -1,0 +1,13 @@
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -3 +3 @@
+-LDFLAGS=-pthread -L./lusb_build/lib -lusb-1.0
++LDFLAGS += -pthread -lusb-1.0
+@@ -9 +9 @@
+-CFLAGS=-O2 -std=gnu99 -static -Wall -I./lusb_build/include $(BIGFILES)
++CFLAGS += $(CPPFLAGS) -std=gnu99 -Wall $(BIGFILES)
+@@ -32,2 +32,2 @@
+-SNANDer: .lusb_install $(OBJS)
+-	$(CC) $(CFLAGS) -s -o $@ $(OBJS) $(LDFLAGS)
++SNANDer: $(OBJS)
++	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS)
