@@ -1,19 +1,21 @@
 pkgbase = mootool-bin
 	pkgdesc = Handy tool set for developers.开发者常备小工具
-	pkgver = 1.8.8
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://mootool.luoboduner.com/
 	arch = x86_64
 	license = MIT
+	makedepends = imagemagick
 	depends = alsa-lib
 	depends = libxtst
 	depends = libxrender
-	provides = mootool=1.8.8
+	depends = hicolor-icon-theme
+	provides = mootool=2.0.0
 	conflicts = mootool
-	source = mootool-1.8.8.rpm::https://github.com/rememberber/MooTool/releases/download/v1.8.8/MooTool-1.8.8-linux-x64-64.rpm
-	source = LICENSE-1.8.8.txt::https://raw.githubusercontent.com/rememberber/MooTool/v1.8.8/LICENSE.txt
+	source = mootool-2.0.0.rpm::https://github.com/rememberber/MooTool/releases/download/v2.0.0/MooTool-2.0.0-linux-x64-1-64.rpm
+	source = LICENSE-2.0.0.txt::https://raw.githubusercontent.com/rememberber/MooTool/v2.0.0/LICENSE.txt
 	source = mootool.sh
-	sha256sums = faf1f8359ca0f801cbe0410aa7e88f0a272d05109c4ca968d1f5fc0dd2abf367
+	sha256sums = 523e221c022bfd63a33071ce2b2f3ca5bf26d004455b8ae8b1812c1c3659519d
 	sha256sums = 91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333
 	sha256sums = 1cc9b430ebd57da069aeffe6ec72da5932bdf07148c39e72621cb268d4913a6b
 
