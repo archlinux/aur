@@ -1,7 +1,7 @@
 # Maintainer: "Amhairghin" Oscar Garcia Amor (https://ogarcia.me)
 
 pkgname=alps
-pkgver=1.5.0
+pkgver=1.5.5
 pkgrel=1
 pkgdesc='A simple and extensible webmail'
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -14,7 +14,7 @@ backup=("etc/${pkgname}.toml")
 source=("${pkgname}-${pkgver}::git+https://github.com/migadu/${pkgname}.git#tag=v${pkgver}"
         "${pkgname}-system.service"
         "${pkgname}-user.service")
-b2sums=('77f619b72e38da9f6e96ed33c2a60791d96d2ee49cac2f2e862a1ce7a7d0369e5258c70e2aa4813993e98e2db3a005fb96264e043a9c328ae3d25463e735aa02'
+b2sums=('bc40402ecc1587ab3b2e72831ecc193847f6b1f2e8843f4a734dad17d88919aef5d3e3a4684410f84fa5ca943c3de09fa1800e00a91a11c64540909a634a07c9'
         'f8a965be3570f8094d76b8d4617d8d985cd6f6eef76ac35f8b5603d6af39f5e326afb51d507cd5b459d80ca20154df4fe1bb4aba18a7004bda1e0f6bccb719d5'
         'f8b109b613bac65e8c707c94c2bd6e259e13cfb9e833c401a8546a0cb4507b9dc9a8d89091c3793ce602a280e22f5ae3dd66accf589710aaab388aa4546d0ff5')
 
