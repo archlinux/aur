@@ -1,0 +1,27 @@
+pkgbase = gtk-prompt-kit-bin
+	pkgdesc = GTK4/Libadwaita prompts for Linux desktops (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/noirbizarre/gtk-prompt-kit
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = libadwaita
+	depends = libgcc
+	depends = pango
+	depends = polkit
+	provides = gtk-prompt-kit=0.1.0
+	conflicts = gtk-prompt-kit
+	options = !strip
+	options = !debug
+	source = LICENSE-0.1.0::https://github.com/noirbizarre/gtk-prompt-kit/raw/0.1.0/LICENSE
+	sha256sums = 579ef5ffa922ce743ad6dd7ec4538389c7f66a2b945b7d6284e5b3ec04da156e
+	source_x86_64 = gtk-prompt-kit-0.1.0-x86_64::https://github.com/noirbizarre/gtk-prompt-kit/releases/download/0.1.0/gtk-prompt-kit_0.1.0_linux-amd64
+	sha256sums_x86_64 = b22f96bcb0538b5fffbe9d9ecc456915603bcd7e6463a4723552496ad263e27a
+	source_aarch64 = gtk-prompt-kit-0.1.0-aarch64::https://github.com/noirbizarre/gtk-prompt-kit/releases/download/0.1.0/gtk-prompt-kit_0.1.0_linux-arm64
+	sha256sums_aarch64 = 06bfe66ab4e69a246c89022a37014e8253af46cf43ab257b39767d706f4e45ae
+
+pkgname = gtk-prompt-kit-bin
