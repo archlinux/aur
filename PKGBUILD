@@ -10,7 +10,7 @@ pkgname=lib32-rtmpdump
 pkgver=2.6
 pkgrel=2
 epoch=1
-pkgdesc='A toolkit for RTMP streams (32 bit)'
+pkgdesc='A toolkit for RTMP streams (32-bit)'
 arch=(x86_64)
 url=https://rtmpdump.mplayerhq.hu/
 license=(
@@ -31,6 +31,7 @@ source=(nettle-4.patch)
 sha256sums=('b9cbbcf14d9fb46962d541544f47226909a7bc7191e2be50cfd0c73c73c4b80d')
 
 # git.ffmpeg.org has dangling refs that break a mirror clone, so shallow-clone the tag instead.
+# The commit is checked here, so rtmpdump's pkgver() is not needed.
 prepare() {
   if [[ ! -d rtmpdump ]]; then
     git clone --depth=1 --branch "v${pkgver}" "$_repo" rtmpdump

@@ -1,5 +1,5 @@
 pkgbase = lib32-rtmpdump
-	pkgdesc = A toolkit for RTMP streams (32 bit)
+	pkgdesc = A toolkit for RTMP streams (32-bit)
 	pkgver = 2.6
 	pkgrel = 2
 	epoch = 1
