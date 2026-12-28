@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=wireless-device-battery-monitor
-pkgver=1.1.4
+pkgver=1.1.5
 pkgrel=1
 pkgdesc='Show battery levels of wireless mice, keyboards and headsets in the system tray'
 arch=($CARCH)
@@ -28,7 +28,7 @@ optdepends=()
 options=('!debug')
 install=
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('ed1c1d50ee2976c5e5d47df994b10829fbb46ee93167d92b047a071939335786')
+sha256sums=('77c06f3a04eb0b5f8e9d966abfecbb22a5d9a3feb407501d87e64ed2684cbb02')
 
 prepare() {
   git -C "${srcdir}/${pkgname}" clean -dfx
