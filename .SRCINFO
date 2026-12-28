@@ -1,6 +1,6 @@
 pkgbase = purple-git
 	pkgdesc = Terminal SSH manager with provider sync, tunnels, containers and an MCP server
-	pkgver = 4.3.3.r1.g9309690
+	pkgver = 4.4.0.r1.g8cbe300
 	pkgrel = 1
 	url = https://github.com/erickochen/purple
 	arch = x86_64
