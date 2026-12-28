@@ -2,14 +2,14 @@
 pkgname=remya-launcher-bin
 pkgdesc="Application launcher and clipboard history for Hyprland"
 _app_id=remya_launcher
-_upstream_ver=0.4.0
-pkgver=0.4.0
+_upstream_ver=0.5.0
+pkgver=0.5.0
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/remya-apps/remya-launcher"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.6.0'
+  'remya-core>=0.7.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
   'fontconfig'
@@ -101,5 +101,5 @@ provides=("remya-launcher=${pkgver}")
 depends+=('java-runtime-headless')
 conflicts=('remya-launcher' 'remya-launcher-git')
 source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
-sha256sums=('97b83de81d2e2017a76ff2271623a5e573608d5c6a12e472e4886e0fb04e5910')
+sha256sums=('67670e4fea1817328256b4a7415a25d8537b8f77b5026f86e41decb20e024bdd')
 _srcdir="${_app_id}-${_upstream_ver}-linux-x86_64"
