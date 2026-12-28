@@ -1,6 +1,6 @@
 pkgbase = diffslicer-desktop-bin
 	pkgdesc = Desktop front-end for diffslicer — review and refine AI-assisted code changes in git repositories
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/diffslicer/diffslicer
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = diffslicer-desktop-bin
 	optdepends = vulkan-icd-loader: Vulkan loader for wgpu rendering
 	optdepends = mesa: OpenGL fallback driver for wgpu rendering
 	conflicts = diffslicer-desktop-git
-	source = https://github.com/diffslicer/diffslicer/releases/download/0.1.5/diffslicer-desktop-0.1.5-x86_64.tar.gz
-	sha256sums = e88849d4516e01a25554c9dad253343d26bedda3e144576288faf6a24c3fa9e9
+	source = https://github.com/diffslicer/diffslicer/releases/download/0.1.6/diffslicer-desktop-0.1.6-x86_64.tar.gz
+	sha256sums = 6307783ac142a8828d2adc6dc67c4efa2a73a9929b430abf38df27a498b1c3d4
 
 pkgname = diffslicer-desktop-bin
