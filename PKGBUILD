@@ -2,7 +2,7 @@
 
 pkgname=mapache-bin
 _pkgname=mapache
-pkgver=2026.12.26a
+pkgver=2026.12.27b
 pkgrel=1
 pkgdesc="A desktop OpenStreetMap editor (prebuilt binary, includes mapache-cli)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=("mapache_logo_round.png")
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$_src/mapache-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$_src/mapache-linux-arm64.tar.gz")
 sha256sums=('c229b50fe9fa552f13de1bf0bacf64826e123d29d0974de2e1b0453347920974')
-sha256sums_x86_64=('c7c02ffab4c9cf3e6f72e773e952e6036d32de96d5efc984de897d1f6c075bd4')
-sha256sums_aarch64=('5675964678d98ae858bbb4ccd40a27a532d9aff13461f460ab8ae7984f940b56')
+sha256sums_x86_64=('4269d0b23e7a93a0c8c3b90510b2a37c23b502fde2d372cee7f3c7f7aa953f18')
+sha256sums_aarch64=('8abc08b7a25fb028aa471a3cbf2df1c77f0a7ab60820d5bd41789698f946df99')
 
 package() {
   install -Dm755 "$srcdir/mapache"     "$pkgdir/usr/bin/mapache"
