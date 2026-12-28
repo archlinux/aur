@@ -1,8 +1,8 @@
 # Maintainer: Glucy2 <glucy-2@outlook.com>
 
 pkgname=ifrextractor-rs
-pkgver="1.6.1"
-pkgrel="3"
+pkgver="1.7.0"
+pkgrel="1"
 pkgdesc="Rust utility to extract UEFI IFR data found in a binary file into human-readable text."
 arch=(
     "x86_64"
@@ -23,7 +23,7 @@ license=('BSD-2-Clause')
 
 source=("https://github.com/LongSoft/IFRExtractor-RS/archive/refs/tags/v${pkgver}.tar.gz")
 
-sha256sums=("5c03533c057194bd93ad9b3adb0076ba0ca584156102e12040e875999283403c")
+sha256sums=('4f68f15f52196a01d93bef37788b8b978b506c324af01935c33766c4319e54be')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
