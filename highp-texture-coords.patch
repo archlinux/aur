@@ -1,0 +1,17 @@
+Backport of the precision change in upstream 283c54611f. At fp16, texture
+coordinates lose sub-texel precision and neighbouring glyph pixels blend.
+
+--- a/src/render/gltex_atlas.frag
++++ b/src/render/gltex_atlas.frag
+@@ -30,7 +30,11 @@
+  * background colors.
+  */
+ 
++#ifdef GL_FRAGMENT_PRECISION_HIGH
++precision highp float;
++#else
+ precision mediump float;
++#endif
+ 
+ uniform sampler2D atlas;
+ uniform float advance_htex;

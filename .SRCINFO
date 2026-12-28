@@ -1,0 +1,40 @@
+pkgbase = kmscon-hdr
+	pkgdesc = KMS/DRM virtual console emulator (HDR modeset reset & highp shader patches)
+	pkgver = 10.1.3
+	pkgrel = 1
+	url = https://github.com/kmscon/kmscon
+	arch = x86_64
+	license = MIT
+	makedepends = docbook-xsl
+	makedepends = freetype2
+	makedepends = git
+	makedepends = libxslt
+	makedepends = linux-api-headers
+	makedepends = libglvnd
+	makedepends = meson
+	makedepends = pango
+	depends = bash
+	depends = dbus
+	depends = glib2
+	depends = glibc
+	depends = kmscon-terminfo
+	depends = libdrm
+	depends = libtsm
+	depends = libxkbcommon
+	depends = systemd-libs
+	depends = zlib
+	optdepends = fontconfig: for freetype font rendering
+	optdepends = inotify-tools: for kmscon-launch-gui waiting mechanism
+	optdepends = libglvnd: for accelerated video output
+	optdepends = libx11: for XKB compose support
+	optdepends = pango: for pango font rendering
+	provides = kmscon=10.1.3
+	conflicts = kmscon
+	source = git+https://github.com/kmscon/kmscon.git#tag=v10.1.3
+	source = reset-hdr-on-modeset.patch
+	source = highp-texture-coords.patch
+	b2sums = ce162c56a15e5a0beb2c08ee6df41af4f6410686f8a8148e61c0057c44f2cb3c9384b97a9a3d875957ddc4612d5131ecf92199aa2f90f6ae2e68d52c48158df5
+	b2sums = 9060c561a896e28f09184043885d6f1b1e85f22a55783ec4f91f7e55005aa378cfd20af9f6af24990751ceecca89dc1c890557f5342ae76a2f3470f4cf073670
+	b2sums = f7456d415923f64b2429ad375ae9fb4a087297f470058c6e98d1b1fa17d367c66e1174531b3acdf899d456c123f6fea4d63d0cbafa393ea28ef65b94d1b08c30
+
+pkgname = kmscon-hdr

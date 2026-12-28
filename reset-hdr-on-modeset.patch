@@ -1,0 +1,46 @@
+diff --git a/src/video/drm_shared.c b/src/video/drm_shared.c
+index 1f4b0ca..76a3f68 100644
+--- a/src/video/drm_shared.c
++++ b/src/video/drm_shared.c
+@@ -378,6 +378,33 @@ static void modeset_clear_cursor_and_overlays(drmModeAtomicReq *req, int fd)
+ 	drmModeFreePlaneResources(plane_res);
+ }
+ 
++static void reset_drm_object_property(drmModeAtomicReq *req, struct drm_object *obj,
++				      const char *name)
++{
++	int i;
++
++	for (i = 0; i < obj->props->count_props; i++) {
++		if (strcmp(obj->props_info[i]->name, name))
++			continue;
++		if (drmModeAtomicAddProperty(req, obj->id, obj->props_info[i]->prop_id, 0) < 0)
++			log_warn("Unable to reset property %s", name);
++		return;
++	}
++}
++
++/*
++ * When switching from a GUI to kmscon VT, the compositor can leave HDR signalling and its color
++ * transformations enabled. kmscon only renders sRGB, so its colors would be wrong.
++ */
++static void modeset_reset_color(drmModeAtomicReq *req, struct drm_display *ddrm)
++{
++	reset_drm_object_property(req, &ddrm->connector, "HDR_OUTPUT_METADATA");
++	reset_drm_object_property(req, &ddrm->connector, "Colorspace");
++	reset_drm_object_property(req, &ddrm->crtc, "DEGAMMA_LUT");
++	reset_drm_object_property(req, &ddrm->crtc, "CTM");
++	reset_drm_object_property(req, &ddrm->crtc, "GAMMA_LUT");
++}
++
+ static int cursor_create_buffer(int fd, struct drm_cursor *cursor)
+ {
+ 	uint32_t handles[4], pitches[4], offsets[4];
+@@ -933,6 +960,7 @@ static int perform_modeset(struct video *video)
+ 		ret = ddrm->prepare_modeset(disp, req);
+ 		if (ret < 0)
+ 			break;
++		modeset_reset_color(req, ddrm);
+ 		++num_prepared;
+ 	}
+ 	if (ret < 0) {

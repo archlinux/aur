@@ -1,0 +1,5 @@
+*.pkg.tar.*
+src/
+pkg/
+kmscon/
+kmscon.conf
