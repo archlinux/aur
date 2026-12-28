@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=ugram-git
-pkgver=1.0.0.r5831.g3af6c1d
+pkgver=1.0.0.r5833.g067f4bb
 pkgrel=1
 pkgdesc='Multi-modal Telegram desktop client (Web K fork with X, WhatsApp, Reddit tabs and sharing bridge)'
 arch=('any')
@@ -29,8 +29,8 @@ pkgver() {
 
 build() {
   cd "${srcdir}/ugram"
-  ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile --ignore-scripts
-  pnpm run build
+  ELECTRON_SKIP_BINARY_DOWNLOAD=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 pnpm install --frozen-lockfile --ignore-scripts
+  NO_SOURCEMAP=1 pnpm run build
 }
 
 package() {

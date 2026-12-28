@@ -1,6 +1,6 @@
 pkgbase = ugram-git
 	pkgdesc = Multi-modal Telegram desktop client (Web K fork with X, WhatsApp, Reddit tabs and sharing bridge)
-	pkgver = 1.0.0.r5831.g3af6c1d
+	pkgver = 1.0.0.r5833.g067f4bb
 	pkgrel = 1
 	url = https://github.com/brauliobo/ugram
 	arch = any
