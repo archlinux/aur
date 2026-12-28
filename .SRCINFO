@@ -1,6 +1,6 @@
 pkgbase = rust-code-bin
 	pkgdesc = Terminal AI coding agent with a TUI, MCP support and tmux background tasks
-	pkgver = 0.6.6
+	pkgver = 0.6.7
 	pkgrel = 1
 	url = https://github.com/fortunto2/rust-code
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = rust-code-bin
 	provides = rust-code
 	conflicts = rust-code
 	options = !debug
-	source_x86_64 = rust-code-bin-0.6.6-x86_64.tar.gz::https://github.com/fortunto2/rust-code/releases/download/v0.6.6/rust-code-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3f991a415955b915577ad56b50f0373fd3847657a8043be17baa058bbbd76864
+	source_x86_64 = rust-code-bin-0.6.7-x86_64.tar.gz::https://github.com/fortunto2/rust-code/releases/download/v0.6.7/rust-code-linux-x86_64.tar.gz
+	sha256sums_x86_64 = acc3709d1f2b9ad0f719d38ec9da58d35017efe2f20a0c8c818c53cd9e95aa6f
 
 pkgname = rust-code-bin

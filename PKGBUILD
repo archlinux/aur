@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rust-code-bin
-pkgver=0.6.6
+pkgver=0.6.7
 pkgrel=1
 pkgdesc="Terminal AI coding agent with a TUI, MCP support and tmux background tasks"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rust-code-linux-x86_64.tar.gz")
-sha256sums_x86_64=('3f991a415955b915577ad56b50f0373fd3847657a8043be17baa058bbbd76864')
+sha256sums_x86_64=('acc3709d1f2b9ad0f719d38ec9da58d35017efe2f20a0c8c818c53cd9e95aa6f')
 
 package() {
   install -Dm755 "rust-code-linux-x86_64/rust-code" "${pkgdir}/usr/bin/rust-code"
