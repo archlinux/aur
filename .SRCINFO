@@ -7,6 +7,7 @@ pkgbase = alcom-bin
 	license = MIT
 	depends = webkit2gtk-4.1
 	depends = gtk3
+	depends = libxml2-legacy
 	provides = alcom
 	conflicts = alcom
 	source = https://github.com/vrc-get/vrc-get/releases/download/gui-v1.1.10/alcom_1.1.10-1_amd64.deb

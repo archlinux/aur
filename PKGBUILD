@@ -9,7 +9,7 @@ url="https://github.com/vrc-get/vrc-get/tree/master/vrc-get-gui"
 license=('MIT')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
-depends=(webkit2gtk-4.1 gtk3)
+depends=(webkit2gtk-4.1 gtk3 libxml2-legacy)
 source=("https://github.com/vrc-get/vrc-get/releases/download/gui-v${pkgver}/alcom_${pkgver}-1_amd64.deb")
 sha256sums=('be424d0a6c536de3b2660a4ec4a8b98883c91cd7904f8768bca6423bfb01a446')
 
