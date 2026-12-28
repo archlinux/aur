@@ -1,6 +1,6 @@
 pkgbase = spotvoreny-bin
 	pkgdesc = Unofficial Spotify desktop client with Soloist and librespot
-	pkgver = 0.1.8
+	pkgver = 0.1.9
 	pkgrel = 1
 	url = https://github.com/xxanqw/spotvoreny
 	arch = x86_64
@@ -23,11 +23,11 @@ pkgbase = spotvoreny-bin
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
 	optdepends = ffmpeg: Spotify Canvas video loops in Now Playing
 	optdepends = pipewire-audio: live Soloist visualizer in the player bar
-	provides = spotvoreny=0.1.8
+	provides = spotvoreny=0.1.9
 	conflicts = spotvoreny
 	options = !strip
 	options = !debug
-	source = https://github.com/xxanqw/spotvoreny/releases/download/v0.1.8/spotvoreny-0.1.8-x86_64.tar.gz
-	sha256sums = c0d503f773198680b3cca75c76002ac79312c41adc7179d4cb3d12f5f139e2f4
+	source = https://github.com/xxanqw/spotvoreny/releases/download/v0.1.9/spotvoreny-0.1.9-x86_64.tar.gz
+	sha256sums = 1616f0e91a0261ee29af0d90fbafb9006f11f19848229d7ea07eaddcf156d4d1
 
 pkgname = spotvoreny-bin
