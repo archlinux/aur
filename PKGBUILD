@@ -1,6 +1,6 @@
 # Maintainer: Kreuder <mk@singular.de>
 pkgname=edith
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="GTK4 native SFTP client for live remote file editing"
 arch=('any')
@@ -18,7 +18,7 @@ depends=(
 )
 makedepends=('meson' 'npm')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mkay/edith/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8ade3005b3c7f614ad1a1134f6e8f0705110deb73b9f42fe1ae0ccbfe03641df')
+sha256sums=('14d1236da225ce093a890073a8871bbca0d34d998c7cf1bc964833f6d9aca846')
 
 build() {
   cd "$pkgname-$pkgver"
