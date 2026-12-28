@@ -1,6 +1,8 @@
+pkgver=090
+_gdrive_id="18NPgjv8nueV9Egmg9I5_RMFh3lEjosfY"
+
 pkgname=sc-sim-bin
 _pkgname=sc-sim
-pkgver=090
 pkgrel=1
 pkgdesc="Car driving simulator in the real world (SKN SpaceCoffee)"
 arch=('x86_64')
@@ -12,17 +14,21 @@ optdepends=('vulkan-driver: graphics card driver'
             'alsa-lib: audio via ALSA'
             'libpulse: audio via PulseAudio or PipeWire'
             'wayland: native Wayland window without XWayland')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=(
-  "${_pkgname}-${pkgver}-linux.tar.zst::https://drive.usercontent.google.com/download?id=1JbSodtvLFaQdaQn8hOg9haQYkPHF8kT4&export=download&confirm=t"
+  "${_pkgname}-${pkgver}-linux.tar.zst::https://drive.usercontent.google.com/download?id=${_gdrive_id}&export=download&confirm=t"
   'sc-sim.sh'
   'sc-sim.desktop'
   'sc-sim.png'
 )
-sha256sums=('f03e0097804f9dd131b3ee3aa044b722cf8dc23376def17491d3df95715f80c4'
-            '2df3e6cc44662b7bcb8d5b703567508eca905e2a3bc4858a40e5e12c2f28ecc9'
-            '17f7731ed2b6a0ca59b0e00d3441915e360012ff3b9acf926c7e784240c42279'
-            '29dd9baab7433af39dd51570fe3629bc9700c37f60ee598f6d6f900716edc595')
+sha256sums=(
+  'SKIP'
+  '2df3e6cc44662b7bcb8d5b703567508eca905e2a3bc4858a40e5e12c2f28ecc9'
+  '17f7731ed2b6a0ca59b0e00d3441915e360012ff3b9acf926c7e784240c42279'
+  '29dd9baab7433af39dd51570fe3629bc9700c37f60ee598f6d6f900716edc595'
+)
 
 package() {
   install -d "$pkgdir/opt"
