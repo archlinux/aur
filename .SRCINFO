@@ -1,6 +1,6 @@
 pkgbase = wikistow-cli-beta-bin
 	pkgdesc = Command-line client for your family's encrypted wiki, for people and their agents (beta channel)
-	pkgver = 0.43.0
+	pkgver = 0.44.0beta.1
 	pkgrel = 1
 	url = https://github.com/skint007/wikistow
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = wikistow-cli-beta-bin
 	conflicts = wikistow-cli-beta
 	options = !strip
 	options = !debug
-	source = LICENSE-0.43.0::https://github.com/skint007/wikistow/releases/download/v0.43.0/LICENSE
+	source = LICENSE-0.44.0-beta.1::https://github.com/skint007/wikistow/releases/download/v0.44.0-beta.1/LICENSE
 	sha256sums = 49e9b16003c5e96891265ca2f912087102de955704eda32482dfe2c4b8fbafd6
-	source_x86_64 = wikistow-0.43.0-x86_64::https://github.com/skint007/wikistow/releases/download/v0.43.0/wikistow-linux-x64
-	sha256sums_x86_64 = 8dfcce1e45f0daf504825c85f27e12eaa1e73961a4c1905427e6298605536792
-	source_aarch64 = wikistow-0.43.0-aarch64::https://github.com/skint007/wikistow/releases/download/v0.43.0/wikistow-linux-arm64
-	sha256sums_aarch64 = 97aaae00d9db02dc9767caa6799dc0c5645b4fb6dd3aeb48fb0aa3861f6cfc42
+	source_x86_64 = wikistow-0.44.0-beta.1-x86_64::https://github.com/skint007/wikistow/releases/download/v0.44.0-beta.1/wikistow-linux-x64
+	sha256sums_x86_64 = dd0f7238bdf12511c96ff74e0c30fd04dc1f43315960401a4f185c8f6847f4f6
+	source_aarch64 = wikistow-0.44.0-beta.1-aarch64::https://github.com/skint007/wikistow/releases/download/v0.44.0-beta.1/wikistow-linux-arm64
+	sha256sums_aarch64 = e50c1f76950a6a0647f95cdd6b93cbbd69b3d9e5fd9a1ec61430579ce3425280
 
 pkgname = wikistow-cli-beta-bin
