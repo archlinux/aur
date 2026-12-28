@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=unigd
-_pkgver=0.2.0
+_pkgver=1.0.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -11,8 +11,9 @@ url="https://cran.r-project.org/package=$_pkgname"
 license=('GPL-2.0-or-later')
 depends=(
   cairo
+  freetype2
+  libdeflate
   libpng
-  libtiff
   r-systemfonts
   zlib
 )
@@ -25,16 +26,17 @@ checkdepends=(
   r-xml2
 )
 optdepends=(
-  r-covr
   r-fontquiver
+  r-jsonlite
   r-knitr
+  r-png
   r-rmarkdown
   r-testthat
   r-xml2
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b175ff191262e858e7e0d16dbb8ec32b')
-b2sums=('765222d10780db4a51783208544106fbb60965e2c5a25ff9dce5bd16d0d0be81ed539135869b88d3acd21d8d4c3bc4c08e356a89dfbde29d477317ae1b111ed6')
+md5sums=('691ebd164b0ce123437d3101454971f3')
+b2sums=('55c2fb6cc2ab8d44e493e6230bd4a0471842166b0e65d707abe23ca5949a45fa90acb0f20a863e3d4ba3ea3d988ea045c2613723167e8163e39adeafde32fa33')
 
 build() {
   mkdir build
