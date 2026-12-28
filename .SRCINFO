@@ -1,6 +1,6 @@
 pkgbase = pacupdate
 	pkgdesc = Simple but hopefully complete pacman update script
-	pkgver = 0.5
+	pkgver = 0.6
 	pkgrel = 1
 	url = https://github.com/Pu-Anlai/pacupdate
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = pacupdate
 	depends = python-feedparser
 	depends = pyalpm
 	depends = python-packaging
-	source = https://files.pythonhosted.org/packages/source/p/pacupdate/pacupdate-0.5.tar.gz
-	sha256sums = bc38203b5d4c8c7e8acd161394e957f3675325591650182db1ca0998195a407a
+	source = https://files.pythonhosted.org/packages/source/p/pacupdate/pacupdate-0.6.tar.gz
+	sha256sums = 97741ea65b0506cf646078fa630a72b102337e5453f23c1f4283f45a26b602f1
 
 pkgname = pacupdate

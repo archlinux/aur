@@ -1,6 +1,6 @@
 # Maintainer: Pu Anlai
 pkgname=pacupdate
-pkgver=0.5
+pkgver=0.6
 pkgrel=1
 pkgdesc="Simple but hopefully complete pacman update script"
 arch=('any')
@@ -11,7 +11,7 @@ makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling'
 checkdepends=('python-pytest' 'python-pytest-asyncio')
 install=
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname//-/_}/${pkgname//-/_}-$pkgver.tar.gz")
-sha256sums=('bc38203b5d4c8c7e8acd161394e957f3675325591650182db1ca0998195a407a')
+sha256sums=('97741ea65b0506cf646078fa630a72b102337e5453f23c1f4283f45a26b602f1')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}" || return 1
