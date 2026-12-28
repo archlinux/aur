@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=kander-bin
-pkgver=2.0.3
+pkgver=2.0.4
 pkgrel=1
 pkgdesc="Kanban board for coordinating multiple AI coding agents, with isolated git worktrees and independent reviewer agents"
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ source_x86_64=("${_archive_x86_64}::${_releases}/${_archive_x86_64}")
 source_aarch64=("${_archive_aarch64}::${_releases}/${_archive_aarch64}")
 
 sha256sums=('365a3932a1297fc06250ea4ee0f23ee99da5a8a567b3c84b3e879877170c0836')
-sha256sums_x86_64=('98544cdb997943d8533b5d4ffe202947479c4ad9c06efa46f317d2a1b4329f75')
-sha256sums_aarch64=('16c097fcf76fb07a5320e2801ddf12449d03653dd2e3a6ea3858134acec71c70')
+sha256sums_x86_64=('fdda730b89444f1eede2052db4170401410c0f4e17bf1368be43a038251f073e')
+sha256sums_aarch64=('f73e97053fa8dd71c2c9d5916b017419b0daec68e79d17f87a7300176cf31f0a')
 
 package() {
     local archive_var="_archive_${CARCH}"
