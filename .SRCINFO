@@ -1,6 +1,6 @@
 pkgbase = gsp370-tray
 	pkgdesc = Tray and Plasma widget for the Sennheiser/EPOS GSP 370 (battery and sidetone)
-	pkgver = 2.3.0
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/NasirA1991/gsp370-tray
 	install = gsp370-tray.install
@@ -14,7 +14,7 @@ pkgbase = gsp370-tray
 	optdepends = libnotify: low-battery notifications
 	optdepends = plasma-workspace: KDE Plasma panel widget
 	options = !debug
-	source = gsp370-tray-2.3.0-source.tar.gz::https://github.com/NasirA1991/gsp370-tray/releases/download/v2.3.0/gsp370-tray-2.3.0-source.tar.gz
-	sha256sums = a091a702f6cd2ea3b4f1af283f99eb9649ce5f206b62f863fd125aacc25d367b
+	source = gsp370-tray-2.4.0-source.tar.gz::https://github.com/NasirA1991/gsp370-tray/releases/download/v2.4.0/gsp370-tray-2.4.0-source.tar.gz
+	sha256sums = 8f886b7c82476cf6b814984031a274aab8f8fd257d05587a70c25ce42da0063a
 
 pkgname = gsp370-tray
