@@ -1,7 +1,7 @@
 pkgbase = recursh-git
 	pkgdesc = Encrypted shell history with interactive search and optional sharing across devices
 	pkgver = 0.0.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jmylchreest/recursh
 	arch = x86_64
 	arch = aarch64

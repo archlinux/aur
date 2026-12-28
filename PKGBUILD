@@ -1,7 +1,7 @@
 # Maintainer: Project maintainers
 pkgname=recursh-git
 pkgver=0.0.6
-pkgrel=1
+pkgrel=2
 pkgdesc='Encrypted shell history with interactive search and optional sharing across devices'
 arch=(x86_64 aarch64)
 url=https://github.com/jmylchreest/recursh
@@ -22,12 +22,15 @@ sha256sums=(
 )
 
 # Cargo compiles C dependencies such as ring through the cc crate, which honours
-# CFLAGS. With makepkg's LTO option GCC emits LTO-only objects that a linker
-# without the GCC LTO plugin, such as rust-lld, cannot link. Keep machine code
-# in the objects so the build links with any linker.
-case "${CFLAGS-}" in
-    *-flto*) export CFLAGS="$CFLAGS -ffat-lto-objects" ;;
-esac
+# CFLAGS. makepkg adds its LTO flags to CFLAGS for the build functions only, and
+# GCC then emits LTO-only objects that a linker without the GCC LTO plugin, such
+# as rust-lld, cannot link. Keep machine code in the objects so the build links
+# with any linker. Call this from build() and check(), where the flags are set.
+_lto_objects() {
+    case "${CFLAGS-}" in
+        *-flto*) export CFLAGS="$CFLAGS -ffat-lto-objects" ;;
+    esac
+}
 
 pkgver() {
     source "$srcdir/git-version-$_helper.sh" || return 1
@@ -41,11 +44,13 @@ prepare() {
 
 build() {
     cd "$srcdir/recursh"
+    _lto_objects
     cargo build --frozen --release --bin recursh
 }
 
 check() {
     cd "$srcdir/recursh"
+    _lto_objects
     cargo test --frozen --release --workspace
 }
 
