@@ -1,6 +1,6 @@
 pkgbase = nperf-gui-appimage
 	pkgdesc = Nperf wide-area network speed test application.
-	pkgver = 3.0.4
+	pkgver = 3.0.5
 	pkgrel = 1
 	url = https://www.nperf.com/
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = nperf-gui-appimage
 	provides = nperf-gui
 	options = !strip
 	options = !debug
-	source = https://repo.nperf.com/linux/nperf/nPerf-3.0.4-x86_64.AppImage
-	sha256sums = 9b4ce331358c5caf5962967f42a61a1d1f4221ab90bd6807d93ee58507defed7
+	source = https://repo.nperf.com/linux/nperf/nPerf-3.0.5-x86_64.AppImage
+	sha256sums = 7a1cb46c9ca69a13045c91d888ec9c13de7821c5c8878d0a3fc490f18f815be9
 
 pkgname = nperf-gui-appimage
