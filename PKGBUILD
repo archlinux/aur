@@ -2,7 +2,7 @@
 pkgname=lanyue-git
 _pkgname=Lanyue
 _zhsname='揽乐'
-pkgver=1.1.6.r0.g5ef4749
+pkgver=1.2.3.beta.1.r1.gafa9ff7
 _electronversion=44
 _nodeversion=24
 pkgrel=1
@@ -14,8 +14,8 @@ conflicts=("${pkgname%-git}")
 provides=("${pkgname%-git}=${pkgver%.r*}")
 depends=(
 	"electron${_electronversion}"
-    'python'
-    'python-mutagen'
+	'python'
+	'python-mutagen'
 )
 makedepends=(
 	'npm'
@@ -25,24 +25,22 @@ makedepends=(
 	'jq'
 )
 source=(
-	"${pkgname//-/.}::git+${url}.git"
+	"${pkgname%-git}.git::git+${url}.git"
 	"${pkgname%-git}.js"
 	"${pkgname%-git}.sh"
 )
 sha256sums=('SKIP'
-            '562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627'
-            'd1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904')
+            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 _get_project_dir() {
-	local d
-	while IFS= read -r d; do
-		find "$d" -name "package.json" ! -path "*/node_modules/*" 2>/dev/null | grep -q . && { echo "$d"; return; }
-	done < <(find "${srcdir}" -maxdepth 1 -mindepth 1 -type d ! -name '.*')
+	printf '%s\n' "${srcdir}/${pkgname%-git}.git"
 }
 pkgver() {
 	cd "$(_get_project_dir)" || return 1
-	local _t=$(git tag --list --sort=-v:refname | grep -m1 -E '^v?[0-9]+(\.[0-9]+)+$' || :)
-	local _n=$(git rev-list --count "${_t:+$_t..}HEAD") _s=$(git rev-parse --short=7 HEAD)
-	[[ -n $_t ]] && printf '%s.r%s.g%s\n' "${_t#v}" "$_n" "$_s" || printf 'r%s.%s\n' "$_n" "$_s"
+	set -o pipefail
+	git describe --long --tags --abbrev=7 2>/dev/null |
+		sed 's/^[vV]\([0-9]\)/\1/;s/\([^-]*-g\)/r\1/;s/-/./g' ||
+		printf 'r%s.%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 _ensure_local_nvm() {
 	local NVM_DIR="${srcdir}/.nvm"
@@ -55,12 +53,17 @@ _get_app_dir() {
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
 }
 _get_electron_version() {
-	_elec_ver=$(find "$(_get_project_dir)" -name "package.json" ! -path "*/node_modules/*" -print \
-		| xargs -I{} jq -r '(.devDependencies.electron // .dependencies.electron) // empty' {} 2>/dev/null \
-		| grep -oE '[0-9]+' | head -1)
-	[[ -z "${_elec_ver}" ]] && return 1
-	(( _elec_ver == _electronversion )) && c=32 || c=31
-	echo -e "Electron version: \033[1;${c}m${_elec_ver}$([[ $c -eq 31 ]] && echo " (expected ${_electronversion})")\033[0m"
+	_electronversion=$(jq -r '.. | (.electron? // empty) | strings' "$(_get_project_dir)/package.json" 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
+	[[ "$_electronversion" =~ ^[0-9] ]] || return 1 ; echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
+}
+_delete_other_arch_files() {
+	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="${_app_dir}/resources"
+	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
+	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
+	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "${_regex_full}" \
+		-o \( -type f -iregex '.*/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' -o -type f \( -iname '*.exe' -o -iname '*.dll' \) \) \) -prune -exec rm -rf -- {} +
 }
 _set_electron_build_env() {
 	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
@@ -69,27 +72,24 @@ _set_electron_build_env() {
 	export ELECTRON_BUILDER_OFFLINE=true
 	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
 }
-_set_npm_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_npm_build_env() {
+	_set_build_cache
 	export npm_config_cache="${HOME}/.npm_cache"
 	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
 	export COREPACK_HOME="${HOME}/.corepack"
 	export npm_config_audit=false
+	local _nodever; _nodever=$(node -v | sed 's/^v//')
+	export npm_config_nodedir="${srcdir}/.nvm/versions/node/v${_nodever}"
 	export npm_config_registry="${NPM_CONFIG_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
-	mkdir -p "${HOME}" "${npm_config_cache}" "${COREPACK_HOME}"
-}
-_delete_other_arch_files() {
-	local _archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
-	find "$(_get_app_dir)" -mindepth 1 -type d \
-		\( -name '*darwin*' -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
-		-prune -exec rm -rf {} +
-	find "$(_get_app_dir)" -mindepth 1 -type f \
-		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
-		-prune -exec rm -rf {} +
-	rm -rf "$(_get_app_dir)/resources/default_app.asar"
+	mkdir -p "${npm_config_cache}" "${COREPACK_HOME}"
 }
 prepare() {
 	cd "$(_get_project_dir)"
@@ -103,6 +103,7 @@ prepare() {
 		--pkgdesc="${pkgdesc}" \
 		--categories="Development" \
 		--name="${_pkgname}" \
+		--custom=Name[zh-CN]="${_zhsname}" \
 		--exec="${pkgname%-git} %U"
 	_ensure_local_nvm
 	_set_electron_build_env
@@ -119,12 +120,14 @@ build() {
 	export NODE_ENV=production
 	npm run build
 	npm exec -c "electron-builder --linux dir -c.electronDist=${ELECTRON_DIST} --config build/config.cjs"
+	_app_dir="$(_get_app_dir)"
 	_delete_other_arch_files
 }
 package() {
+	_app_dir="$(_get_app_dir)"
 	install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
-	install -Dm644 "${srcdir}/${pkgname%-git}.js" -t "${pkgdir}/usr/lib/${pkgname%-git}"
-	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-git}/"
+	install -Dm644 "${srcdir}/${pkgname%-git}.js" -t "${pkgdir}/usr/lib/${pkgname%-git}/resources"
+	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname%-git}/resources/"
 	install -Dm644 "$(_get_project_dir)/assets/icon.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname%-git}.png"
 	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"

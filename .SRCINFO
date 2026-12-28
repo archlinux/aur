@@ -1,6 +1,6 @@
 pkgbase = lanyue-git
 	pkgdesc = Multi-platform music download desktop application, supports NetEase Cloud Music, QQ Music, Bilibili, Kugou Music, Kuwo Music, Migu Music, Soda Music, 5sing, a total of 8 audio sources.
-	pkgver = 1.1.6.r0.g5ef4749
+	pkgver = 1.2.3.beta.1.r1.gafa9ff7
 	pkgrel = 1
 	url = https://github.com/marlang516/Lanyue
 	arch = any
@@ -13,13 +13,13 @@ pkgbase = lanyue-git
 	depends = electron44
 	depends = python
 	depends = python-mutagen
-	provides = lanyue=1.1.6
+	provides = lanyue=1.2.3.beta.1
 	conflicts = lanyue
 	source = lanyue.git::git+https://github.com/marlang516/Lanyue.git
 	source = lanyue.js
 	source = lanyue.sh
 	sha256sums = SKIP
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = lanyue-git
