@@ -1,6 +1,6 @@
 pkgbase = ljprint-git
 	pkgdesc = BLE CLI for LuckJingle / DingDang thermal printers (reverse-engineered protocol)
-	pkgver = r9.f637ac6
+	pkgver = r10.c068452
 	pkgrel = 1
 	url = https://github.com/MrSlopster/ljprint
 	arch = any
@@ -18,6 +18,7 @@ pkgbase = ljprint-git
 	depends = poppler
 	depends = python-barcode
 	depends = python-qrcode
+	optdepends = libreoffice: ODT document printing (print-odt)
 	provides = ljprint
 	provides = luckjingle-print
 	conflicts = ljprint

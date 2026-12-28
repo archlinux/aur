@@ -1,5 +1,5 @@
 pkgname=ljprint-git
-pkgver=r9.f637ac6
+pkgver=r10.c068452
 pkgrel=1
 pkgdesc="BLE CLI for LuckJingle / DingDang thermal printers (reverse-engineered protocol)"
 arch=('any')
@@ -22,6 +22,9 @@ makedepends=(
   'python-wheel'
 )
 checkdepends=('python-pytest')
+optdepends=(
+  'libreoffice: ODT document printing (print-odt)'
+)
 provides=('ljprint' 'luckjingle-print')
 conflicts=('ljprint' 'luckjingle-print')
 source=("${pkgname%-git}::git+$url.git")
@@ -54,4 +57,5 @@ package() {
     "$pkgdir/usr/share/zsh/site-functions/_luckjingle_print"
 
   install -Dm644 README.md PROTOCOL.md -t "$pkgdir/usr/share/doc/$pkgname"
+  install -Dm644 templates/luckjingle-58mm.odt -t "$pkgdir/usr/share/doc/$pkgname/templates"
 }
