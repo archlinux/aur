@@ -1,6 +1,6 @@
 pkgbase = lightforge
 	pkgdesc = Install, update and play World of Warcraft on Linux, and a home for all your other Battle.net games
-	pkgver = 1.0.0beta.15
+	pkgver = 1.0.0beta.16
 	pkgrel = 1
 	url = https://github.com/LightforgeProject/lightforge
 	arch = x86_64
@@ -19,7 +19,9 @@ pkgbase = lightforge
 	optdepends = xdg-desktop-portal-impl: the file and folder pickers
 	conflicts = lightforge-bin
 	options = !lto
-	source = lightforge-1.0.0beta.15.tar.gz::https://github.com/LightforgeProject/lightforge/archive/refs/tags/v1.0.0-beta.15.tar.gz
-	sha256sums = c8b83fc06b3e483b4fce1396f4570ba9cef8f259e0fd9aeb5f946cdcf8ed175c
+	source = lightforge-1.0.0beta.16.tar.gz::https://github.com/LightforgeProject/lightforge/archive/refs/tags/v1.0.0-beta.16.tar.gz
+	source = lightforge-gamelogin-1.0.0beta.16.exe::https://github.com/LightforgeProject/lightforge/releases/download/v1.0.0-beta.16/lightforge-gamelogin.exe
+	sha256sums = 66c78d164fe35d40232f446a6e66e4ff76b95d0a6a575ec0d3f4b294c12684c8
+	sha256sums = e496974982190faf14e6d1bd05721309652baba19fc2b9fd135dc2192f5a03ce
 
 pkgname = lightforge
