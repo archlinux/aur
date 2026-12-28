@@ -19,7 +19,7 @@ pkgname=(
 )
 pkgver=1.12.4
 _realver=${pkgver/_/-}
-pkgrel=1
+pkgrel=2
 pkgdesc='A identity management service and clients.'
 url='https://github.com/kanidm/kanidm'
 source=(
@@ -29,7 +29,7 @@ arch=(x86_64 aarch64)
 license=(MPL-2.0)
 makedepends=(cargo systemd clang tpm2-tss lld)
 options=(!buildflags)
-sha256sums=('e89446cefe8ef1aad05aeba946cd0c1cc3ece02b6686c58789ed5cc853d95a33')
+sha256sums=('475b4f4094669bd09cc8407d992ba2e72c7433b7355ea2a4abcc1b1a3063b232')
 
 
 build () {
