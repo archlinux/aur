@@ -1,7 +1,7 @@
 # Maintainer: Parham Alvani <parham.alvani@gmail.com>
 
 pkgname=daftar-cli-bin
-pkgver=0.44.1
+pkgver=0.45.0
 pkgrel=1
 pkgdesc="The command line and TUI of Daftar, for an Obsidian vault in a Git repository"
 arch=(x86_64 aarch64)
@@ -13,8 +13,8 @@ provides=('daftar-cli')
 conflicts=('daftar-cli' 'daftar-bin')
 source_x86_64=("https://github.com/elcuaderno/daftar-linux/releases/download/v${pkgver}/daftar-cli-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/elcuaderno/daftar-linux/releases/download/v${pkgver}/daftar-cli-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('c140d8cae20d76a57ad1994ba47068c50285b4cddd79ad21519505b6f35502dd')
-sha256sums_aarch64=('17f6ef52ad3083d0ca813c19ee2cf6a499b1a2b16ac99380b5f9a565db88659d')
+sha256sums_x86_64=('e53ba283e3084ee58e615713b59d6342f99b9123bd2d32e9189fb13065bfce69')
+sha256sums_aarch64=('36669e507b908fb4b1f9457d16917da3265fb19c68b40e8ae7eceee8817e97bc')
 
 package() {
   cd "daftar-cli-${pkgver}-${CARCH}-unknown-linux-gnu"
