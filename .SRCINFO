@@ -1,6 +1,6 @@
 pkgbase = sc-sim-bin
 	pkgdesc = Car driving simulator in the real world (SKN SpaceCoffee)
-	pkgver = 090
+	pkgver = 102
 	pkgrel = 1
 	url = https://mlasak.pl
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = sc-sim-bin
 	conflicts = sc-sim
 	options = !strip
 	options = !debug
-	source = sc-sim-090-linux.tar.zst::https://drive.usercontent.google.com/download?id=18NPgjv8nueV9Egmg9I5_RMFh3lEjosfY&export=download&confirm=t
+	source = sc-sim-102-linux.tar.zst::https://drive.usercontent.google.com/download?id=1JVV6vNa36Voy4vVId8E2VfhQm8ID-A7i&export=download&confirm=t
 	source = sc-sim.sh
 	source = sc-sim.desktop
 	source = sc-sim.png
