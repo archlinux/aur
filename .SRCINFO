@@ -1,6 +1,6 @@
 pkgbase = helixnotes-bin
 	pkgdesc = A local, open-source Markdown note-taking app. No cloud, no account, no telemetry. (deb version)
-	pkgver = 1.3.9
+	pkgver = 1.4.0
 	pkgrel = 2
 	url = https://gitlab.com/ArkHost/HelixNotes
 	arch = x86_64
@@ -16,11 +16,11 @@ pkgbase = helixnotes-bin
 	depends = libsecret
 	depends = libdrm
 	provides = helixnotes
-	provides = helixnotes=1.3.9
+	provides = helixnotes=1.4.0
 	conflicts = helixnotes
 	conflicts = helixnotes-appimage-bin
 	options = !debug
-	source = helixnotes-1.3.9-x86_64.deb::https://download.helixnotes.com/releases/v1.3.9/HelixNotes_1.3.9_amd64.deb
-	sha256sums = bdbf6b562300f8aff092d2d0a42ce97000ccf9e2dc11935175c50ef17c6e8691
+	source = helixnotes-1.4.0-x86_64.deb::https://download.helixnotes.com/releases/v1.4.0/HelixNotes_1.4.0_amd64.deb
+	sha256sums = d928a947b787fc32d77d0903e6742b9668f09740dbdc11ac7c08190ce18b74e5
 
 pkgname = helixnotes-bin
