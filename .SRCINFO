@@ -1,6 +1,6 @@
 pkgbase = asciiwm
 	pkgdesc = Infinite canvas Wayland compositor drawn in characters, in a window or as the window manager
-	pkgver = 1.8.3
+	pkgver = 1.8.4
 	pkgrel = 1
 	url = https://github.com/Euroysx/asciiwm
 	install = asciiwm.install
@@ -51,9 +51,9 @@ pkgbase = asciiwm
 	optdepends = xdg-desktop-portal-gtk: file dialogs as the window manager
 	optdepends = xdg-desktop-portal-wlr: screen sharing as the window manager
 	noextract = asciiwm-vendor.tar.xz
-	source = asciiwm-1.8.3.tar.gz::https://github.com/Euroysx/asciiwm/archive/refs/tags/v1.8.3.tar.gz
+	source = asciiwm-1.8.4.tar.gz::https://github.com/Euroysx/asciiwm/archive/refs/tags/v1.8.4.tar.gz
 	source = https://github.com/Euroysx/asciiwm/releases/download/libraries-1/asciiwm-vendor.tar.xz
-	sha256sums = 31b2c682f1dc4de1615bf99d556a72af4c7c23a84614c9b4595f63c3d954bf11
+	sha256sums = 92e5b2231ac9fcc7adbd59c243d43a49d9a8520871b07376733d492f9f90afc4
 	sha256sums = 0250f82eebb0ab16c76046a3186519fd5dd909a68740d1926067383c01e1eff1
 
 pkgname = asciiwm

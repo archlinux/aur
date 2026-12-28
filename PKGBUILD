@@ -1,7 +1,7 @@
 # Maintainer: Euroysx <86921629+Euroysx@users.noreply.github.com>
 
 pkgname=asciiwm
-pkgver=1.8.3
+pkgver=1.8.4
 pkgrel=1
 pkgdesc='Infinite canvas Wayland compositor drawn in characters, in a window or as the window manager'
 arch=(x86_64 aarch64)
@@ -23,18 +23,16 @@ optdepends=(
   'xdg-desktop-portal-gtk: file dialogs as the window manager'
   'xdg-desktop-portal-wlr: screen sharing as the window manager'
 )
-# The Rust libraries, pinned by Cargo.lock and packed by the project, so the build is offline.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$url/releases/download/libraries-1/asciiwm-vendor.tar.xz")
 install=$pkgname.install
 noextract=(asciiwm-vendor.tar.xz)
-sha256sums=('31b2c682f1dc4de1615bf99d556a72af4c7c23a84614c9b4595f63c3d954bf11'
+sha256sums=('92e5b2231ac9fcc7adbd59c243d43a49d9a8520871b07376733d492f9f90afc4'
             '0250f82eebb0ab16c76046a3186519fd5dd909a68740d1926067383c01e1eff1')
 
 prepare() {
   cd "$pkgname-$pkgver/compositor"
   bsdtar -xf "$srcdir/asciiwm-vendor.tar.xz"
-  # Two small fixes to libraries, used as path overrides: the vendored files keep their checksums.
   cp -a vendor/smithay fixed-smithay
   cp -a vendor/winit-wayland fixed-winit-wayland
   patch -d fixed-smithay -Np1 -i "$PWD/../build/pointer-enter.patch"
@@ -44,7 +42,6 @@ prepare() {
 build() {
   cd "$pkgname-$pkgver/compositor"
   export CARGO_HOME="$srcdir/cargo-home" CARGO_TARGET_DIR=target
-  # The same settings as the project's own setup.sh, which its tests cover.
   export CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_OPT_LEVEL=2 CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
   export RUSTFLAGS+=" --remap-path-prefix=$srcdir=/usr/src"
   cargo --config "paths=['fixed-smithay','fixed-winit-wayland']" build --release --frozen

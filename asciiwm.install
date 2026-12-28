@@ -1,6 +1,11 @@
 post_install() {
   echo 'Start AsciiWm from your Wayland desktop with: asciiwm'
   echo 'Or choose AsciiWm on the login screen to use it as the window manager.'
+  post_upgrade
+}
+
+post_upgrade() {
+  echo 'On next launch, AsciiWm will ask whether to use ASCII icons in supported file managers.'
 }
 
 post_remove() {
