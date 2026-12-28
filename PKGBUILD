@@ -2,20 +2,20 @@
 
 pkgname=educamadrid-correo-bin
 _pkgname=educamadrid-correo
-pkgver=1.0.2
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Buzón: unofficial email client for EducaMadrid (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/13Stokes31/educamadrid-correo"
 license=('GPL-3.0-only' 'OFL-1.1')
-depends=('gtk3' 'libsecret' 'glibc' 'libgcc' 'libstdc++')
+depends=('gtk3' 'libsecret' 'xdg-utils' 'glibc' 'libgcc' 'libstdc++')
 optdepends=('org.freedesktop.secrets: remember the session (KWallet or GNOME Keyring)'
             'xdg-desktop-portal: native file dialogs')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/buzon-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('214dee75e47c03dcc2a92c484153cc19794c441c1cc4ec4df2e83a56b114dd43')
+sha256sums=('65930a626bee06b5e57b100ca0a0bdc529d8369747ff95c4ab225b6db8737e03')
 
 package() {
     cd "buzon-$pkgver-linux-x86_64"

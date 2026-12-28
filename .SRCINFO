@@ -1,6 +1,6 @@
 pkgbase = educamadrid-correo-bin
 	pkgdesc = Buzón: unofficial email client for EducaMadrid (prebuilt binary)
-	pkgver = 1.0.2
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/13Stokes31/educamadrid-correo
 	arch = x86_64
@@ -8,16 +8,17 @@ pkgbase = educamadrid-correo-bin
 	license = OFL-1.1
 	depends = gtk3
 	depends = libsecret
+	depends = xdg-utils
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
 	optdepends = org.freedesktop.secrets: remember the session (KWallet or GNOME Keyring)
 	optdepends = xdg-desktop-portal: native file dialogs
-	provides = educamadrid-correo=1.0.2
+	provides = educamadrid-correo=1.1.0
 	conflicts = educamadrid-correo
 	options = !strip
 	options = !debug
-	source = https://github.com/13Stokes31/educamadrid-correo/releases/download/v1.0.2/buzon-1.0.2-linux-x86_64.tar.gz
-	sha256sums = 214dee75e47c03dcc2a92c484153cc19794c441c1cc4ec4df2e83a56b114dd43
+	source = https://github.com/13Stokes31/educamadrid-correo/releases/download/v1.1.0/buzon-1.1.0-linux-x86_64.tar.gz
+	sha256sums = 65930a626bee06b5e57b100ca0a0bdc529d8369747ff95c4ab225b6db8737e03
 
 pkgname = educamadrid-correo-bin
