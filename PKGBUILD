@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=rd2qmd
-pkgver=0.7.0 # renovate: datasource=github-releases depName=eitsupi/rd2qmd
+pkgver=0.7.1 # renovate: datasource=github-releases depName=eitsupi/rd2qmd
 pkgrel=1
 pkgdesc="A fast Rd-to-Quarto Markdown converter with intelligent link resolution."
 url="https://github.com/eitsupi/rd2qmd"
@@ -33,4 +33,4 @@ package() {
   install -Dm644 "${srcdir}/rd2qmd-${pkgver}/LICENSE.md" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('a0d6cc1386ab74c24d703d7ebdeef07d660d8afb1b2d727725b2c6d7cd4496aa65b691f9075d7d03907f069ff0011d1c40f54b77f54c630e82f7c6df9d1821bc')
+sha512sums=('e18b463cb1d33a12721f666b055335e08f85c1188dcc784fe92183318c761c98762a7d77988ece2e188aa1fe376e07028f01edf44f8bcf870edc864e6a9fe586')
