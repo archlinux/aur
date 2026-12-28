@@ -1,6 +1,6 @@
 pkgbase = tesseract-timer-git
 	pkgdesc = A speed cubing timer for the COSMIC™ desktop
-	pkgver = v0.1.2.r7.ga229a69
+	pkgver = v0.3.3.r55.g77ea86e
 	pkgrel = 1
 	url = https://github.com/cappsyco/tesseract
 	arch = x86_64

@@ -1,6 +1,6 @@
 # Maintainer: Jonathan Capps <hello at cappsy dot dev>
 pkgname=tesseract-timer-git
-pkgver=v0.1.2.r7.ga229a69
+pkgver=v0.3.3.r55.g77ea86e
 pkgrel=1
 pkgdesc="A speed cubing timer for the COSMIC™ desktop"
 arch=('x86_64' 'aarch64')
