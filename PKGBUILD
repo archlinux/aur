@@ -1,7 +1,7 @@
 # Maintainer: KUHTOXO https://aur.archlinux.org/account/kuhtoxo
 
 pkgname=max-bin
-pkgver=26.45.1.86694
+pkgver=26.46.0.87845
 pkgrel=1
 
 pkgdesc="MAX messenger."
@@ -40,7 +40,7 @@ conflicts=("${pkgname%-bin}")
 
 source_x86_64=("https://download.max.ru/linux/rpm/el/9/${arch}/${_filename}")
 
-sha256sums_x86_64=('d8aaa8a05996c88253c2c6c59c535d9d66ab5fb58170fc73792330842854748f')
+sha256sums_x86_64=('fa5d873708e0ff996d72f3da71fb24d605bb9e81f6e694e968760dbbe9d2a6b9')
 
 package() {
     cp -a "${srcdir}/usr/"  "${pkgdir}/usr/"
