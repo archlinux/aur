@@ -1,6 +1,6 @@
 # Maintainer: yakuda <yakuda@outlook.de>
 pkgname=linuxvr-viewshot
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Take photos in VR with a hand-frame gesture on Linux (WiVRn / Monado) - OpenXR API layer + desktop app"
 # Der OpenXR-Layer ist eine native .so (Rust) -> nicht 'any'
@@ -42,7 +42,8 @@ optdepends=('ffmpeg: Converter and Editor – GIFs/videos (ffmpeg + ffprobe)'
             'glib2: move deleted photos to the trash via gio (fallback)'
             'wl-clipboard: copy pictures and text (Wayland)'
             'xclip: copy pictures and text (X11)'
-            'gst-plugin-pipewire: desktop GIF (stream camera)'
+            'gst-plugin-pipewire: desktop GIF (stream camera), desktop window in the VR mirror'
+            'gst-plugins-base: desktop GIF (stream camera), desktop window in the VR mirror'
             'gst-plugins-good: desktop GIF (stream camera)'
             'python: own translation API as a .py snippet (Options → Translation)')
 # Git-Tag darf einen Bindestrich haben (v0.5.0-alpha), pkgver nicht
@@ -57,7 +58,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
 # Hinweis nach Installation/Update: einmal "Installieren" in der App drücken
 install="${pkgname}.install"
 # sha256sums=('SKIP')   # vor dem Upload mit  updpkgsums  ersetzen!
-sha256sums=('9901d1521a23cf78c0a020fa162965a433e5ea0e79a4a2a0dbe8890eea9dc64f'
+sha256sums=('862170a2e2bbf5541c94d743ca151c108b1330c40c86d3565ce9181abec05150'
             '090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f'
             'e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c'
             '6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884')
