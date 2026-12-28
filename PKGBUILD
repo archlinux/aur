@@ -1,20 +1,20 @@
 # Maintainer: Mario Finelli <mario at finel dot li>
 
 pkgname=mdq
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="like jq but for Markdown: find specific elements in a md doc"
 arch=(x86_64)
 url=https://github.com/yshavit/mdq
 license=(Apache-2.0 MIT)
-depends=(gcc-libs glibc)
+depends=(glibc libgcc)
 makedepends=(cargo)
 source=($url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-sha256sums=('81d6ecb8602930483c234cc3a4242f8c66e82d93010114062b394d46f7c464ef')
+sha256sums=('2af0ddfb06b8809705293d5271c99b7d520881fc26c1b5534ba90f4ef97ffd46')
 
 prepare() {
   cd $pkgname-$pkgver
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {

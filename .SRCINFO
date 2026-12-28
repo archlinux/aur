@@ -1,15 +1,15 @@
 pkgbase = mdq
 	pkgdesc = like jq but for Markdown: find specific elements in a md doc
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/yshavit/mdq
 	arch = x86_64
 	license = Apache-2.0
 	license = MIT
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
-	source = https://github.com/yshavit/mdq/archive/v0.10.0/mdq-0.10.0.tar.gz
-	sha256sums = 81d6ecb8602930483c234cc3a4242f8c66e82d93010114062b394d46f7c464ef
+	depends = libgcc
+	source = https://github.com/yshavit/mdq/archive/v0.11.0/mdq-0.11.0.tar.gz
+	sha256sums = 2af0ddfb06b8809705293d5271c99b7d520881fc26c1b5534ba90f4ef97ffd46
 
 pkgname = mdq
