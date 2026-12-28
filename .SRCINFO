@@ -1,7 +1,7 @@
 pkgbase = wechat-devtools
 	pkgdesc = The development tools for wechat projects
 	pkgver = 2.02.2612020
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 2
 	url = https://github.com/msojocs/wechat-web-devtools-linux
 	arch = x86_64

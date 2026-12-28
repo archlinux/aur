@@ -5,7 +5,7 @@
 
 pkgname=wechat-devtools
 pkgver=2.02.2612020
-pkgrel=1
+pkgrel=2
 epoch=2
 pkgdesc="The development tools for wechat projects"
 arch=(x86_64)
