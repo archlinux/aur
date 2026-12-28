@@ -1,6 +1,6 @@
 pkgbase = terrio
 	pkgdesc = Pure-Rust geospatial raster and vector data I/O: the terrio command
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://terrio.dev
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = terrio
 	depends = glibc
 	conflicts = terrio-bin
 	options = !lto
-	source = terrio-0.15.0.tar.gz::https://github.com/opengeos/terrio/archive/refs/tags/v0.15.0.tar.gz
-	sha256sums = 449e3d26ad1b9bdcb1d55f83321dacc61ff55abf6bb180809caf7197a2f94513
+	source = terrio-0.16.0.tar.gz::https://github.com/opengeos/terrio/archive/refs/tags/v0.16.0.tar.gz
+	sha256sums = 8c996f761bca9a0d3fe2a7d356dc9f806f3df4dc5a595db15daf133f096bbf47
 
 pkgname = terrio
