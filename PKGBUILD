@@ -6,7 +6,7 @@ pkgname=diffslicer-desktop-git
 # The version IS the commit identity, stamped per push by
 # .github/workflows/aur-git.yml — makepkg --printsrcinfo never evaluates
 # pkgver(), so this static line is what both .SRCINFO and builds see.
-pkgver=r133.g4c88d44
+pkgver=r134.g4e83cbe
 pkgrel=1
 pkgdesc="Desktop front-end for diffslicer — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
