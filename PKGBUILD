@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 _appname=p2p.kiwi
 pkgname="${_appname//./-}-bin"
-pkgver=4.5.0
+pkgver=4.7.0
 _electronversion=45
 pkgrel=1
 pkgdesc="A simple and easy-to-use screen sharing tool."
@@ -25,10 +25,10 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_amd64.deb")
 sha256sums=('24423e39863b72a85358f85dae872b061b540716a06ee120aab322cb657eec2f'
-            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
-            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('d2fb9a6999e653eaf552a983aeb51a35cacc9925c3e72833acca9381330bfa7b')
-sha256sums_x86_64=('b151a368e4c4a425cc7fd6681dbc5ea6937cd4d3572586d1f95f102636bcbcea')
+			'6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
+sha256sums_aarch64=('e6b667bd0e9cde6c185211e11aac80d8918349ae952dc5f115c9f8a76cb48e38')
+sha256sums_x86_64=('144096a1fc8eb2b1a95ca01094f230c5bea6d10f43d8cf197a163140859743ee')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
