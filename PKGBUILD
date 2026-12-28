@@ -2,16 +2,17 @@
 
 pkgname=fcitx5-input-counter
 pkgver=0.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Fcitx 5 addon that records character input statistics'
 arch=('x86_64')
 url='https://github.com/awaae001/fcitx5-input-counter'
 license=('MIT')
 install=fcitx5-input-counter.install
 depends=(
-    'fcitx5>=5.1.2'
+    'fcitx5>=5.1.13'
     'glibc'
     'hicolor-icon-theme'
+    'icu'
     'libgcc'
     'libstdc++'
     'qt6-base'
