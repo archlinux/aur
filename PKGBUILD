@@ -5,13 +5,13 @@
 
 _pkgname=lximage-qt
 pkgname="${_pkgname}"-git
-pkgver=2.0.0.r1.g9f95648
+pkgver=2.5.0.r8.g1ecc01b
 pkgrel=1
 pkgdesc='The LXQt image viewer'
 arch=('i686' 'x86_64' 'aarch64')
 url="https://github.com/lxqt/${_pkgname}"
 license=('GPL-2.0-only')
-depends=('libfm-qt-git' 'qt6-svg' 'hicolor-icon-theme')
+depends=('libfm-qt-git' 'libxfixes' 'qt6-svg' 'hicolor-icon-theme')
 optdepends=(
   'qt6-imageformats: support for additional image formats (WEBP, TIFF, etc.)'
   'kimageformats: support for additional image formats (PCX, XCF, HEIF, etc.)'

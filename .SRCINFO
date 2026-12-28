@@ -1,6 +1,6 @@
 pkgbase = lximage-qt-git
 	pkgdesc = The LXQt image viewer
-	pkgver = 2.0.0.r1.g9f95648
+	pkgver = 2.5.0.r8.g1ecc01b
 	pkgrel = 1
 	url = https://github.com/lxqt/lximage-qt
 	arch = i686
@@ -12,6 +12,7 @@ pkgbase = lximage-qt-git
 	makedepends = qt6-tools
 	makedepends = lxqt-build-tools-git
 	depends = libfm-qt-git
+	depends = libxfixes
 	depends = qt6-svg
 	depends = hicolor-icon-theme
 	optdepends = qt6-imageformats: support for additional image formats (WEBP, TIFF, etc.)
