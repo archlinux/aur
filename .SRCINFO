@@ -1,6 +1,6 @@
 pkgbase = google-chrome-canary
 	pkgdesc = The popular web browser by Google (Canary Channel)
-	pkgver = 162.0.8238.0
+	pkgver = 162.0.8245.0
 	pkgrel = 1
 	url = https://www.google.com/chrome
 	install = google-chrome-canary.install
@@ -21,10 +21,10 @@ pkgbase = google-chrome-canary
 	provides = google-chrome
 	options = !emptydirs
 	options = !strip
-	source = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-canary/google-chrome-canary_162.0.8238.0-1_amd64.deb
+	source = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-canary/google-chrome-canary_162.0.8245.0-1_amd64.deb
 	source = eula_text.html
 	source = google-chrome-canary.sh
-	sha512sums = d9b0512d8e6e368a8fe7483bccdbd7b402489753d8b6b8993334e9905ce5263c4bc322309018e021843974fc604e6c215b45254a14f3b414bdd087429c8b433b
+	sha512sums = 8424a93763bdcea37bf90b72d87c10a06d571b14710da5587e914c9876e661ab38ee17c960517eb747eefc6585cf3c4830c1070a94a5a7574ccb9c10f1568ea6
 	sha512sums = a225555c06b7c32f9f2657004558e3f996c981481dbb0d3cd79b1d59fa3f05d591af88399422d3ab29d9446c103e98d567aeafe061d9550817ab6e7eb0498396
 	sha512sums = 9579a42fbcbc8c592a6f1c625735768287a74d5081d5e2486a5ea11ee41b1d9f91bf60c7c816a9f433e9bf92724262a4c986408a04bf7f13fec8fca4600c6b3a
 
