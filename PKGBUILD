@@ -2,14 +2,14 @@
 pkgname=picotool
 _pkgver=2.3.1
 pkgver=${_pkgver//-/.}
-pkgrel=1
+pkgrel=2
 
 pkgdesc="Tool for working with RP2040/RP2350 binaries, and interacting with RP2040/RP2350 devices."
-arch=('any')
+arch=('x86_64' 'aarch64')
 url="https://github.com/raspberrypi/picotool"
 license=('BSD-3-Clause')
 
-depends=('gcc-libs' 'libusb')
+depends=('glibc' 'libgcc' 'libstdc++' 'libusb')
 makedepends=('pico-sdk' 'cmake')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/${_pkgver}/${pkgname}-${_pkgver}.tar.gz")
