@@ -2,13 +2,13 @@
 
 pkgname=tuitar
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 _srcdir="tuitar-${pkgver}"
 pkgdesc="A portable guitar training tool"
 arch=('x86_64' 'aarch64')
 url="https://github.com/orhun/tuitar"
 license=('MIT OR Apache-2.0')
-depends=('glibc' 'libgcc')
+depends=('alsa-lib' 'glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
