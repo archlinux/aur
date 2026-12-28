@@ -5,6 +5,7 @@ pkgbase = lximage-qt-git
 	url = https://github.com/lxqt/lximage-qt
 	arch = i686
 	arch = x86_64
+	arch = aarch64
 	license = GPL-2.0-only
 	makedepends = git
 	makedepends = cmake
@@ -15,7 +16,7 @@ pkgbase = lximage-qt-git
 	depends = hicolor-icon-theme
 	optdepends = qt6-imageformats: support for additional image formats (WEBP, TIFF, etc.)
 	optdepends = kimageformats: support for additional image formats (PCX, XCF, HEIF, etc.)
-	provides = lximage-qt=2.0.0.r1.g9f95648
+	provides = lximage-qt
 	conflicts = lximage-qt
 	source = git+https://github.com/lxqt/lximage-qt.git
 	sha256sums = SKIP
