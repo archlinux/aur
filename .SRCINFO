@@ -1,14 +1,14 @@
 pkgbase = mender-cli
-	pkgdesc = Mender.io command line interface.
-	pkgver = 1.11.0
+	pkgdesc = Mender.io command-line client
+	pkgver = 2.0.0
 	pkgrel = 1
-	url = https://docs.mender.io/downloads#mender-cli
-	arch = i686
+	url = https://github.com/mendersoftware/mender-cli
 	arch = x86_64
-	license = GPL3
-	provides = mender-cli
-	conflicts = mender-cli
-	source = mender-cli::https://downloads.mender.io/mender-cli/1.11.0/linux/mender-cli
-	md5sums = d758109e606f5682e9b3af5f0827e565
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = go
+	depends = ca-certificates
+	source = mender-cli-2.0.0.tar.gz::https://github.com/mendersoftware/mender-cli/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = 1fda34045cdbe9914f04d7eaebc0933f7d14c2952dd9c149f278479cd47e37fc
 
 pkgname = mender-cli
