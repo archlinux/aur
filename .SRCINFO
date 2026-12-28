@@ -1,6 +1,6 @@
 pkgbase = kwant-bin
 	pkgdesc = Self-hosted team of AI bots with shared chats, scheduled tasks and a mission board (server and CLI)
-	pkgver = 0.12.44
+	pkgver = 0.12.45
 	pkgrel = 1
 	url = https://github.com/alexsergivan/kwant
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = kwant-bin
 	conflicts = kwant
 	options = !strip
 	options = !debug
-	source = kwant-0.12.44-LICENSE::https://raw.githubusercontent.com/alexsergivan/kwant/mac-v0.12.44/LICENSE
+	source = kwant-0.12.45-LICENSE::https://raw.githubusercontent.com/alexsergivan/kwant/mac-v0.12.45/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = kwant-0.12.44-x86_64.tar.gz::https://github.com/alexsergivan/kwant/releases/download/mac-v0.12.44/kwnt-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 0a701a6e628ac2b23260ddddcd9365c1b18d1e7dab02aa279285649d2c3dc4c9
-	source_aarch64 = kwant-0.12.44-aarch64.tar.gz::https://github.com/alexsergivan/kwant/releases/download/mac-v0.12.44/kwnt-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3807f1d2391ee08416c3a2e3a3861e2aa5f4500d65603f74cd6ea2ece7486257
+	source_x86_64 = kwant-0.12.45-x86_64.tar.gz::https://github.com/alexsergivan/kwant/releases/download/mac-v0.12.45/kwnt-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 74c1a0015f1106be509aa78b7e39b35ed9c58c9076629839f4e08c25daffd5cb
+	source_aarch64 = kwant-0.12.45-aarch64.tar.gz::https://github.com/alexsergivan/kwant/releases/download/mac-v0.12.45/kwnt-linux-aarch64.tar.gz
+	sha256sums_aarch64 = e240eaa8e237f35e71a5eba7043724239c77e25e625146a8389dd1435d7b3c88
 
 pkgname = kwant-bin
