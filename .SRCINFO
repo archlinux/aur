@@ -1,6 +1,6 @@
 pkgbase = hegn-git
 	pkgdesc = Cloud Hypervisor sandbox manager and TUI for coding agents (git version)
-	pkgver = 0.1.0.r533.g09f8d95
+	pkgver = 0.1.0.r536.ga763ac6
 	pkgrel = 1
 	url = https://github.com/Henriklmao/hegn
 	install = hegn.install
@@ -11,6 +11,8 @@ pkgbase = hegn-git
 	makedepends = cargo
 	makedepends = rust
 	makedepends = git
+	makedepends = sccache
+	makedepends = mold
 	depends = gcc-libs
 	depends = git
 	depends = cloud-hypervisor

@@ -1,6 +1,6 @@
 # Maintainer: Henrik Bernhardt <57109108+Henriklmao@users.noreply.github.com>
 pkgname=hegn-git
-pkgver=0.1.0.r533.g09f8d95
+pkgver=0.1.0.r536.ga763ac6
 pkgrel=1
 pkgdesc='Cloud Hypervisor sandbox manager and TUI for coding agents (git version)'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=(
 )
 provides=('hegn')
 conflicts=('hegn' 'hegn-bin')
-makedepends=('cargo' 'rust' 'git')
+makedepends=('cargo' 'rust' 'git' 'sccache' 'mold')
 install=hegn.install
 # aws-lc-sys (pulled in by rustls/reqwest) does not link with makepkg's
 # GCC LTO flags; the Rust release profile already uses thin LTO.
