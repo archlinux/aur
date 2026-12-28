@@ -1,7 +1,7 @@
 # Maintainer: Ketchup901 <ketchup901@riseup.net>
 
 pkgname=postie-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="NZB uploader"
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=(
     "postie.tmpfiles"
 )
 sha256sums=(
-    '6e6ff871fc47b214a0875d46ec7e20ca3ed2e4b26d83fd5c01a485244088099f'
+    'af3ed52516ff95cf0c8b0b9b1d3d8397f1f22d1035f8604e48e32ff897538401'
     '18e2f19467d70b1305011e1afc0a569c959a75a0b610f9457f552fa410d6a3c7'
     'fbb08954f41bfb63bbb5f8aeeea593b77541e0c8b9e704843054ba83d2330718'
     '6e2c939ae4a5759117a42913e98783bd9189cf160ed299b02cb045fc3f838974'
