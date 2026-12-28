@@ -1,6 +1,6 @@
 pkgbase = flowscope-bin
 	pkgdesc = Privacy-first SQL lineage engine
-	pkgver = 0.9.2
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/pondpilot/flowscope
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = flowscope-bin
 	provides = flowscope
 	conflicts = flowscope
 	options = !debug
-	source_x86_64 = flowscope-bin-0.9.2-x86_64.tar.gz::https://github.com/pondpilot/flowscope/releases/download/v0.9.2/flowscope-v0.9.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 6238670ca6786aa042a8a9c8428a7004632555a5b5f61f7a0f5973bab04a9382
-	source_aarch64 = flowscope-bin-0.9.2-aarch64.tar.gz::https://github.com/pondpilot/flowscope/releases/download/v0.9.2/flowscope-v0.9.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 8542faf81081300ff37fc54bbc842c4dea64a070221ef082562c2a1bca57ae9a
+	source_x86_64 = flowscope-bin-0.10.0-x86_64.tar.gz::https://github.com/pondpilot/flowscope/releases/download/v0.10.0/flowscope-v0.10.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5a32a90681b90a5afab6da5d71ce979bfbf4cc2185f9642ea394fcf4fd4864e6
+	source_aarch64 = flowscope-bin-0.10.0-aarch64.tar.gz::https://github.com/pondpilot/flowscope/releases/download/v0.10.0/flowscope-v0.10.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 08381a335ad91a29c495125b442d3cdc088fc80978901a820fd8b2c0b396b39f
 
 pkgname = flowscope-bin

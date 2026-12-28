@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=flowscope-bin
-pkgver=0.9.2
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Privacy-first SQL lineage engine"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/flowscope-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/flowscope-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('6238670ca6786aa042a8a9c8428a7004632555a5b5f61f7a0f5973bab04a9382')
-sha256sums_aarch64=('8542faf81081300ff37fc54bbc842c4dea64a070221ef082562c2a1bca57ae9a')
+sha256sums_x86_64=('5a32a90681b90a5afab6da5d71ce979bfbf4cc2185f9642ea394fcf4fd4864e6')
+sha256sums_aarch64=('08381a335ad91a29c495125b442d3cdc088fc80978901a820fd8b2c0b396b39f')
 
 package() {
   install -Dm755 "flowscope" "${pkgdir}/usr/bin/flowscope"
