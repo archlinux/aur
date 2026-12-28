@@ -1,7 +1,7 @@
 pkgbase = eitype
 	pkgdesc = Type text on Wayland through the Emulated Input protocol
-	pkgver = 0.2.3
-	pkgrel = 2
+	pkgver = 0.3.0
+	pkgrel = 1
 	url = https://github.com/Adam-D-Lewis/eitype
 	arch = x86_64
 	license = Apache-2.0
@@ -9,7 +9,7 @@ pkgbase = eitype
 	depends = glibc
 	depends = libgcc
 	depends = libxkbcommon
-	source = https://static.crates.io/crates/eitype/eitype-0.2.3.crate
-	sha256sums = 0b6945454a70d90ea867cfb831b95fa6127960f017ea6faf8e252498ea25ec5a
+	source = https://static.crates.io/crates/eitype/eitype-0.3.0.crate
+	sha256sums = 4babf3ac102e1a5baa2520e5d8456cb5a2528313110e430772d54dcd2389f4bd
 
 pkgname = eitype

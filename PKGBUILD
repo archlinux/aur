@@ -1,8 +1,8 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 
 pkgname=eitype
-pkgver=0.2.3
-pkgrel=2
+pkgver=0.3.0
+pkgrel=1
 pkgdesc='Type text on Wayland through the Emulated Input protocol'
 arch=('x86_64')
 url='https://github.com/Adam-D-Lewis/eitype'
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc' 'libgcc' 'libxkbcommon')
 makedepends=('cargo')
 source=("https://static.crates.io/crates/eitype/eitype-${pkgver}.crate")
-sha256sums=('0b6945454a70d90ea867cfb831b95fa6127960f017ea6faf8e252498ea25ec5a')
+sha256sums=('4babf3ac102e1a5baa2520e5d8456cb5a2528313110e430772d54dcd2389f4bd')
 
 prepare() {
   cd "$pkgname-$pkgver"
