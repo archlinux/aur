@@ -1,0 +1,19 @@
+pkgbase = python-zuko
+	pkgdesc = Normalizing flows in PyTorch
+	pkgver = 1.6.0
+	pkgrel = 1
+	url = https://github.com/probabilists/zuko
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-numpy
+	depends = python-pytorch
+	source = python-zuko-1.6.0.tar.gz::https://github.com/probabilists/zuko/archive/refs/tags/1.6.0.tar.gz
+	sha256sums = 4fe5d775c86494fe0353160cedab2374cd8badf72d9e3334b0a58dc6b51244f3
+
+pkgname = python-zuko
