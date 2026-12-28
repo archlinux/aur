@@ -1,6 +1,6 @@
 pkgbase = playontv-git
 	pkgdesc = 10-foot TV launcher built in Lazarus/FPC (Qt6) with native Live TV/IPTV, remote, built-in gamepad mouse, and PWA support
-	pkgver = 1.4.2.r82.g985e1d4
+	pkgver = 1.5.0.r94.g08e1f05
 	pkgrel = 1
 	url = https://github.com/nightranger73/PlayOnTV
 	arch = x86_64
@@ -25,6 +25,7 @@ pkgbase = playontv-git
 	optdepends = xdotool: Virtual Keyboard text injection into browsers on X11
 	optdepends = wtype: Virtual Keyboard text injection into browsers on Wayland (Sway/Hyprland)
 	optdepends = ydotool: Virtual Keyboard text injection on Wayland GNOME/KDE
+	optdepends = layer-shell-qt: native Wayland overlay positioning for Quick Menu & Virtual Keyboard over PWAs (Niri, Plasma, Hyprland, Sway)
 	provides = playontv
 	conflicts = playontv
 	options = !debug

@@ -2,7 +2,7 @@
 
 _pkgname=playontv
 pkgname=${_pkgname}-git
-pkgver=1.4.2.r82.g985e1d4
+pkgver=1.5.0.r94.g08e1f05
 pkgrel=1
 pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with native Live TV/IPTV, remote, built-in gamepad mouse, and PWA support"
 arch=('x86_64' 'aarch64')
@@ -22,6 +22,7 @@ optdepends=(
   'xdotool: Virtual Keyboard text injection into browsers on X11'
   'wtype: Virtual Keyboard text injection into browsers on Wayland (Sway/Hyprland)'
   'ydotool: Virtual Keyboard text injection on Wayland GNOME/KDE'
+  'layer-shell-qt: native Wayland overlay positioning for Quick Menu & Virtual Keyboard over PWAs (Niri, Plasma, Hyprland, Sway)'
 )
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
@@ -49,7 +50,7 @@ build() {
   if [ -z "${_appver}" ] && [ -f version.inc ]; then
     _appver=$(sed -n "s/.*APP_VERSION = '\([^']*\)'.*/\1/p" version.inc | head -n 1)
   fi
-  [ -z "${_appver}" ] && _appver="1.4.1"
+  [ -z "${_appver}" ] && _appver="1.5.0"
   printf "const\n  APP_VERSION = '%s';\n  GITHUB_REPO = 'nightranger73/PlayOnTV';\n" "${_appver}" > version.inc
   mkdir -p "${srcdir}/lazconfig"
 
