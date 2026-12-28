@@ -1,7 +1,7 @@
 pkgbase = zen-adblocker-git
 	pkgdesc = An open-source system-wide ad-blocker and privacy guard.
-	pkgver = 0.24.1.r6.ge9451ef
-	pkgrel = 2
+	pkgver = 0.32.0.r1.gaa5f76d
+	pkgrel = 1
 	url = https://irbis.sh/zen
 	arch = any
 	license = MIT
@@ -10,13 +10,12 @@ pkgbase = zen-adblocker-git
 	makedepends = go
 	makedepends = gendesk
 	makedepends = curl
-	makedepends = wails
 	makedepends = nvm
 	makedepends = go-task
 	depends = networkmanager
 	depends = glib2
 	depends = webkit2gtk-4.1
-	provides = zen-adblocker=0.24.1
+	provides = zen-adblocker=0.32.0
 	conflicts = zen-adblocker
 	source = zen-adblocker.git::git+https://github.com/irbis-sh/zen-desktop.git
 	sha256sums = SKIP

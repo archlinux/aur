@@ -1,9 +1,9 @@
 appname=zen
 pkgname="${appname}-adblocker-git"
 _pkgname=Zen
-pkgver=0.24.1.r6.ge9451ef
-_nodeversion=22
-pkgrel=2
+pkgver=0.32.0.r1.gaa5f76d
+_nodeversion=24
+pkgrel=1
 pkgdesc="An open-source system-wide ad-blocker and privacy guard."
 arch=('any')
 url="https://irbis.sh/zen"
@@ -22,7 +22,6 @@ makedepends=(
     'go'
     'gendesk'
     'curl'
-    'wails'
     'nvm'
     'go-task'
 )
@@ -57,11 +56,10 @@ build() {
         echo 'registry=https://registry.npmmirror.com' >> frontend/.npmrc
 		echo 'disturl=https://registry.npmmirror.com/-/binary/node/' >> frontend/.npmrc
     fi
-    NODE_ENV=development npm install --prefix frontend
-    wails build -tags "prod webkit2_41" -o "${pkgname%-git}" -platform "linux" -ldflags "-X ./internal/cfg.Version=${pkgver}" -m -skipbindings
+    go-task build:prod-noupdate
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname%-git}.git/build/bin/${pkgname%-git}" -t "${pkgdir}/usr/bin"
+    install -Dm755 "${srcdir}/${pkgname%-git}.git/build/bin/Zen" "${pkgdir}/usr/bin/${pkgname%-git}"
     install -Dm644 "${srcdir}/${pkgname%-git}.git/assets/appicon.png" "${pkgdir}/usr/share/pixmaps/${pkgname%-git}.png"
     install -Dm644 "${srcdir}/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
     install -Dm644 "${srcdir}/${pkgname%-git}.git/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
