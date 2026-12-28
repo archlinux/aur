@@ -1,0 +1,10 @@
+# downloaded source
+lua-*.tar.gz
+
+# intermediate artifacts
+/src/
+/pkg/
+
+# built packages
+*.pkg.tar
+*.pkg.tar.*

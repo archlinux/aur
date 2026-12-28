@@ -1,0 +1,22 @@
+pkgbase = lib32-lua54
+	pkgdesc = Powerful lightweight programming language designed for extending applications
+	pkgver = 5.4.9
+	pkgrel = 1
+	url = https://www.lua.org/
+	arch = x86_64
+	license = MIT
+	depends = lua54=5.4.9
+	depends = lib32-readline
+	options = !emptydirs
+	source = https://www.lua.org/ftp/lua-5.4.9.tar.gz
+	source = liblua.so.patch
+	source = paths.patch
+	source = lua.pc
+	source = license-from-upstream
+	sha256sums = 2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6
+	sha256sums = 644fba6f3e03c4d0c394d241149fc558da79d0114e7816c2a597097304249cb7
+	sha256sums = 88b8157d4cd7c18a64f9014db1e85895535f396b6c68c1a46a32e8e4e79b2fa0
+	sha256sums = 24a0f2c5fc4a415e949050ff5b021feaa9585719bb162afdc29c915c2d9a1f54
+	sha256sums = 142fb08b41a807b192b4b2c166696a1830a1c97967e5099ad0e579bf500e1da4
+
+pkgname = lib32-lua54
