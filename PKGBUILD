@@ -2,8 +2,8 @@
 pkgname=remya-core
 pkgdesc="Shared Remya daemon, updater and CLI"
 _app_id=remya_core
-_upstream_ver=0.6.0
-pkgver=0.6.0
+_upstream_ver=0.7.0
+pkgver=0.7.0
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/remya-apps/remya-core"
@@ -84,7 +84,7 @@ makedepends=(
 )
 conflicts=('remya-core-bin' 'remya-core-git')
 source=("remya-core-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz")
-sha256sums=('f5a16ccfba390e4213ca56d2150423538dcf53045dba03dbdd56be2f56919ee8')
+sha256sums=('08775b3b65b550600bd009b41ff263913c20904227341eb3460cc976ef8806e2')
 _srcdir="remya-core-${_upstream_ver}"
 
 build() {
