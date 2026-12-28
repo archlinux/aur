@@ -1,24 +1,25 @@
 pkgbase = actual-ai
 	pkgdesc = Automatic classification of transactions for Actual Budget using AI (OpenAI, Anthropic, Gemini, Ollama)
-	pkgver = 3.0.1
+	pkgver = 3.3.4
 	pkgrel = 1
 	url = https://github.com/sakowicz/actual-ai
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = MIT
 	makedepends = npm
-	makedepends = typescript
 	makedepends = node-gyp
 	makedepends = python
-	makedepends = git
-	depends = nodejs>=20
+	depends = nodejs>=22
 	backup = etc/actual-ai/actual-ai.env
-	source = actual-ai-3.0.1.tar.gz::https://github.com/sakowicz/actual-ai/archive/refs/tags/3.0.1.tar.gz
+	source = actual-ai-3.3.4.tar.gz::https://github.com/sakowicz/actual-ai/archive/refs/tags/3.3.4.tar.gz
 	source = actual-ai.service
 	source = actual-ai.sysusers
 	source = actual-ai.tmpfiles
-	sha256sums = f54e20b8b0d7aa687b6fe56e89f65ad754843159bf6638f01ecb73249ea482df
-	sha256sums = 6febb119651336efcb8664a9677466cebadccd03cd783188866c8b889d981dbb
+	source = actual-ai-datadir.patch
+	sha256sums = 283b18dab974944a799995eec9a633ae56dc5ad92cfb532ac6830da3e039ffd8
+	sha256sums = efbb2dd53c2306c2c66c8f8e5a5cfd1b6a1f9ab2965e3a642f54df6c4dec1968
 	sha256sums = 2c8eea7b53a943d47caf6ccaf46a64dd42dea275b1f79e0277001480e48e1493
 	sha256sums = 9e9b35a86c0aa805fc75ba5d00513630bf1cc2079b727979a586cbc94b890ebf
+	sha256sums = b65af50c95732b25c94cb2f868743833ecb529086a73510b48c09ae3d9729b9f
 
 pkgname = actual-ai

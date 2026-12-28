@@ -7,6 +7,7 @@ Type=simple
 User=actual-ai
 Group=actual-ai
 WorkingDirectory=/usr/lib/actual-ai
+Environment=ACTUAL_DATA_DIR=/var/lib/actual-ai
 EnvironmentFile=/etc/actual-ai/actual-ai.env
 ExecStart=/usr/bin/node /usr/lib/actual-ai/dist/app.js
 Restart=on-failure

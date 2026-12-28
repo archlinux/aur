@@ -1,25 +1,28 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 pkgname=actual-ai
-pkgver=3.0.1
+pkgver=3.3.4
 pkgrel=1
 pkgdesc="Automatic classification of transactions for Actual Budget using AI (OpenAI, Anthropic, Gemini, Ollama)"
-arch=('any')
+arch=('x86_64' 'aarch64')
 url="https://github.com/sakowicz/actual-ai"
 license=('MIT')
-depends=('nodejs>=20')
-makedepends=('npm' 'typescript' 'node-gyp' 'python' 'git')
+depends=('nodejs>=22')
+makedepends=('npm' 'node-gyp' 'python')
 backup=('etc/actual-ai/actual-ai.env')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         "$pkgname.service"
         "$pkgname.sysusers"
-        "$pkgname.tmpfiles")
-sha256sums=('f54e20b8b0d7aa687b6fe56e89f65ad754843159bf6638f01ecb73249ea482df'
-            '6febb119651336efcb8664a9677466cebadccd03cd783188866c8b889d981dbb'
+        "$pkgname.tmpfiles"
+        "$pkgname-datadir.patch")
+sha256sums=('283b18dab974944a799995eec9a633ae56dc5ad92cfb532ac6830da3e039ffd8'
+            'efbb2dd53c2306c2c66c8f8e5a5cfd1b6a1f9ab2965e3a642f54df6c4dec1968'
             '2c8eea7b53a943d47caf6ccaf46a64dd42dea275b1f79e0277001480e48e1493'
-            '9e9b35a86c0aa805fc75ba5d00513630bf1cc2079b727979a586cbc94b890ebf')
+            '9e9b35a86c0aa805fc75ba5d00513630bf1cc2079b727979a586cbc94b890ebf'
+            'b65af50c95732b25c94cb2f868743833ecb529086a73510b48c09ae3d9729b9f')
 
 prepare() {
   cd "$pkgname-$pkgver"
+  patch -Np1 --fuzz=0 -i "$srcdir/$pkgname-datadir.patch"
   npm pkg set --json allowScripts.better-sqlite3=true
   npm ci --omit=dev --cache "$srcdir/npm-cache"
 }

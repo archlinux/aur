@@ -1,0 +1,18 @@
+Make the Actual data directory configurable through ACTUAL_DATA_DIR
+
+Upstream hardcodes the directory where @actual-app/api keeps its copy of the
+budget to /tmp/actual-ai/, shared /tmp, wiped on reboot. This reads it from
+ACTUAL_DATA_DIR, falling back to the old path; the systemd unit sets it to
+/var/lib/actual-ai, the service user's home (created by tmpfiles).
+
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -51,7 +51,7 @@
+ export const googleApiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY ?? '';
+ export const ollamaBaseURL = process.env.OLLAMA_BASE_URL ?? 'http://localhost:11434/api';
+ export const ollamaModel = process.env.OLLAMA_MODEL ?? 'llama3.1';
+-export const dataDir = '/tmp/actual-ai/';
++export const dataDir = process.env.ACTUAL_DATA_DIR ?? '/tmp/actual-ai/';
+ export const promptTemplate = process.env.PROMPT_TEMPLATE ?? defaultPromptTemplate;
+ export const notGuessedTag = process.env.NOT_GUESSED_TAG ?? '#actual-ai-miss';
+ export const guessedTag = process.env.GUESSED_TAG ?? '#actual-ai';
