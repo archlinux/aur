@@ -1,16 +1,14 @@
 # Maintainer: agony <27015 at riseup dot net>
 # Contributor: theonegis
-# SPDX-License-Identifier: 0BSD
 
 pkgname=ibis-office-bin
 pkgver=0.8.14
 pkgrel=1
-pkgdesc='Rust and GPU-powered office suite for Word, Excel, and PowerPoint documents'
+pkgdesc='Rust and GPU-powered office suite for Word, Excel and PowerPoint files (prebuilt)'
 arch=('x86_64')
 url='https://github.com/ibisjp/ibis-office'
 license=('AGPL-3.0-only')
 depends=(
-  'desktop-file-utils'
   'fontconfig'
   'glibc'
   'hicolor-icon-theme'
@@ -18,44 +16,33 @@ depends=(
   'libxcb'
   'libxkbcommon'
   'libxkbcommon-x11'
-  'shared-mime-info'
   'vulkan-driver'
   'vulkan-icd-loader'
   'wayland'
 )
-provides=("ibis-office=$pkgver")
+provides=("ibis-office=${pkgver}")
 conflicts=('ibis-office')
-options=('!strip' '!debug')
-_appimage="ibisOffice-$pkgver-Linux.AppImage"
-source=("$url/releases/download/v$pkgver/$_appimage")
-noextract=("$_appimage")
-sha256sums=('1c231999106ca1fb09197ea8fd6b4f03d8ec3b21e8d1c57aa6965a5abe431653')
+_release="${url}/releases/download/v${pkgver}"
+source_x86_64=("${_release}/ibisOffice-${pkgver}-Linux.AppImage")
+noextract=("ibisOffice-${pkgver}-Linux.AppImage")
+sha256sums_x86_64=('1c231999106ca1fb09197ea8fd6b4f03d8ec3b21e8d1c57aa6965a5abe431653')
 
 prepare() {
-  # The upstream AppImage runtime can extract the payload without FUSE.
   rm -rf squashfs-root
-  install -m755 "$_appimage" appimage-extractor
-  ./appimage-extractor --appimage-extract
+  install -m755 "ibisOffice-${pkgver}-Linux.AppImage" appimage-extractor
+  ./appimage-extractor --appimage-extract > /dev/null
 }
 
 package() {
-  cd "$srcdir/squashfs-root"
-
-  install -Dm755 usr/bin/ibisOffice "$pkgdir/usr/bin/ibisOffice"
-  install -Dm755 usr/lib/libibis_vba.so "$pkgdir/usr/lib/libibis_vba.so"
-  install -Dm644 usr/share/applications/ibisoffice.desktop \
-    "$pkgdir/usr/share/applications/ibisoffice.desktop"
-
-  # Install application icons and use the system theme for shared MIME icons.
+  cd squashfs-root/usr
+  install -Dm755 bin/ibisOffice -t "${pkgdir}/usr/bin"
+  install -Dm755 lib/libibis_vba.so -t "${pkgdir}/usr/lib"
+  install -Dm644 share/applications/ibisoffice.desktop -t "${pkgdir}/usr/share/applications"
+  install -Dm644 share/mime/packages/ibisoffice.xml -t "${pkgdir}/usr/share/mime/packages"
   local icon
-  for icon in usr/share/icons/hicolor/*/apps/ibisoffice.png; do
-    install -Dm644 "$icon" "$pkgdir/$icon"
+  for icon in share/icons/hicolor/*/apps/ibisoffice.png; do
+    install -Dm644 "${icon}" "${pkgdir}/usr/${icon}"
   done
-
-  install -Dm644 -t "$pkgdir/usr/share/ibisOffice/artborders" \
-    usr/share/ibisOffice/artborders/*
-  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" \
-    usr/share/doc/ibisOffice/{LICENSE,NOTICE,Carlito-OFL.txt,third-party-licenses.md}
-  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" \
-    usr/share/doc/ibisOffice/COMMERCIAL-LICENSE.md
+  install -Dm644 share/ibisOffice/artborders/* -t "${pkgdir}/usr/share/ibisOffice/artborders"
+  install -Dm644 share/doc/ibisOffice/NOTICE -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
