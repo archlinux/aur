@@ -1,14 +1,14 @@
 # Maintainer: Nriver <6752679+Nriver@users.noreply.github.com>
 pkgname="trilium-cn-bin"
-pkgver=0.64.2_20261117
-pkgrel=2
+pkgver=0.64.3_20261228
+pkgrel=1
 pkgdesc="Trilium Notes Chinese version"
 arch=('x86_64')
 url="https://github.com/Nriver/trilium-translation"
 license=('AGPL3')
 depends=('desktop-file-utils')
-source=("$pkgname-$pkgver.tar.xz::https://github.com/Nriver/trilium-translation/releases/download/v$pkgver/trilium-linux-x64-0.64.2-cn.tar.xz")
-sha256sums=('ea22504201f65282dca607b2da1444c3928e92637f6f5aee42227ae1485be9e7')
+source=("$pkgname-$pkgver.tar.xz::https://github.com/Nriver/trilium-translation/releases/download/v$pkgver/trilium-linux-x64-0.64.3-cn.tar.xz")
+sha256sums=('08e2f5a406154ae1344a70c5764efd01f05cf8f42d6e0bcf5c2eaa7004dcbbdb')
 install="trilium-cn.install"
 
 package() {
