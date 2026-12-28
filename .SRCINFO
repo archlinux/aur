@@ -2,7 +2,7 @@ pkgbase = shutr-bin
 	pkgdesc = Fast screenshot tool for Hyprland (prebuilt)
 	pkgver = 1.2.0
 	pkgrel = 1
-	url = https://git.arch-box.net/LukasVH/shutr
+	url = https://git.arch-box.net/fastr/shutr
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = glibc
@@ -12,7 +12,7 @@ pkgbase = shutr-bin
 	conflicts = shutr
 	options = !strip
 	options = !debug
-	source = https://git.arch-box.net/LukasVH/shutr/releases/download/v1.2.0/shutr-1.2.0-x86_64-linux.tar.gz
+	source = https://git.arch-box.net/fastr/shutr/releases/download/v1.2.0/shutr-1.2.0-x86_64-linux.tar.gz
 	sha256sums = f5b63c549648d468f979ed97a60eb8fc4858615ff9829f663d6d67411c3b4191
 
 pkgname = shutr-bin

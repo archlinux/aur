@@ -4,7 +4,7 @@ pkgver=1.2.0
 pkgrel=1
 pkgdesc='Fast screenshot tool for Hyprland (prebuilt)'
 arch=('x86_64')
-url='https://git.arch-box.net/LukasVH/shutr'
+url='https://git.arch-box.net/fastr/shutr'
 license=('GPL-3.0-or-later')
 depends=('glibc' 'hyprland' 'libgcc')
 provides=("shutr=$pkgver")
