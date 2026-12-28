@@ -22,7 +22,6 @@ pkgbase = arkha-git
 	optdepends = bubblewrap: thumbnailers in a sandbox (recommended)
 	optdepends = ffmpegthumbnailer: video thumbnails
 	optdepends = ffmpeg: video thumbnails without ffmpegthumbnailer
-	optdepends = xdg-desktop-portal: file dialogs for other programs
 	optdepends = mediainfo: the Media Info tab in Properties
 	optdepends = gvfs-mtp: phones and media players over MTP
 	optdepends = gvfs-gphoto2: cameras

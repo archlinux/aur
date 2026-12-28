@@ -25,7 +25,6 @@ optdepends=(
   'bubblewrap: thumbnailers in a sandbox (recommended)'
   'ffmpegthumbnailer: video thumbnails'
   'ffmpeg: video thumbnails without ffmpegthumbnailer'
-  'xdg-desktop-portal: file dialogs for other programs'
   'mediainfo: the Media Info tab in Properties'
   'gvfs-mtp: phones and media players over MTP'
   'gvfs-gphoto2: cameras'
@@ -82,9 +81,6 @@ package() {
   install -Dm644 arkha.desktop "$pkgdir/usr/share/applications/arkha.desktop"
   install -Dm644 data/arkha.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/arkha.svg"
   install -Dm644 data/io.github.dekart811.Arkha.metainfo.xml "$pkgdir/usr/share/metainfo/io.github.dekart811.Arkha.metainfo.xml"
-  # Its file dialogs for other programs, through the desktop's portal.
-  install -Dm644 packaging/portal/arkha.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/arkha.portal"
-  install -Dm644 packaging/portal/org.freedesktop.impl.portal.desktop.arkha.service "$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.arkha.service"
   # The translations build.rs made from po/*.po.
   for mo in target/release/locale/*/LC_MESSAGES/arkha.mo; do
     install -Dm644 "$mo" "$pkgdir/usr/share/locale/${mo#target/release/locale/}"
