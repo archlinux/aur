@@ -5,6 +5,8 @@ post_install() {
 }
 
 post_upgrade() {
+  echo 'AsciiWm: log out and back in, or reopen the AsciiWm window to use this version.'
+  echo 'The next launch updates your files automatically. No setup script is needed.'
   echo 'On next launch, AsciiWm will ask whether to use ASCII icons in supported file managers.'
 }
 
