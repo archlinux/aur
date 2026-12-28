@@ -1,0 +1,24 @@
+pkgbase = maur-bin
+	pkgdesc = Sandboxed Arch Linux multi-forge package orchestrator powered by kline (prebuilt binary)
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://tangled.org/kzhrv.tngl.sh/maur
+	arch = x86_64
+	license = Apache-2.0
+	depends = curl
+	depends = git
+	depends = glibc
+	depends = gmp
+	depends = libarchive
+	depends = pacman
+	depends = zstd
+	optdepends = maur-tangled: decentralized Tangled discovery, provenance, and publishing
+	optdepends = aur-diff-check: AI-assisted Jev/OpenRouter diff triage during maur review
+	provides = maur=0.2.1
+	conflicts = maur
+	options = !debug
+	options = !strip
+	source = maur-0.2.1-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v0.2.1/maur-0.2.1-x86_64-linux.tar.zst
+	sha256sums = e6669fcfcf49f36fa91c311b7208e78d531dffa2671f416077531f9e37e50a7e
+
+pkgname = maur-bin

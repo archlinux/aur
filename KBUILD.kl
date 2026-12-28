@@ -1,0 +1,66 @@
+# Native KBUILD.kl recipe for maur-bin:
+#   - `maur` synthesizes online `download`, offline `verify` (sealed memfd
+#     sha256sum), and offline `extract` (unpacking the prebuilt release
+#     tarball into `$MAUR_SRCDIR/maur-<ver>-x86_64-linux`).
+#   - `entry package` runs strictly offline (`net:none`, `pivot_root`, Landlock,
+#     hardened seccomp, `map_root=true`) and stages the prebuilt binary, man
+#     page, documentation, license, and shell completions into `$MAUR_PKGDIR`.
+#   - `maur` synthesizes `entry pack` (`.PKGINFO` + `LC_CTYPE=C.UTF-8` +
+#     `.MTREE` + root-owned `.pkg.tar.zst`) and compiles `PKGBUILD` + `.SRCINFO`
+#     via `maur export`.
+
+meta {
+  name        = "maur-bin"
+  version     = "0.2.1"
+  release     = 1
+  maintainer  = "s-k <aur at kzhrv most-common gtld>"
+  description = "Sandboxed Arch Linux multi-forge package orchestrator powered by kline (prebuilt binary)"
+  url         = "https://tangled.org/kzhrv.tngl.sh/maur"
+  arch        = ["x86_64"]
+  license     = ["Apache-2.0"]
+  depends     = [
+    "curl",
+    "git",
+    "glibc",
+    "gmp",
+    "libarchive",
+    "pacman",
+    "zstd"
+  ]
+  optdepends  = [
+    "maur-tangled: decentralized Tangled discovery, provenance, and publishing",
+    "aur-diff-check: AI-assisted Jev/OpenRouter diff triage during maur review"
+  ]
+  provides    = ["maur=0.2.1"]
+  conflicts   = ["maur"]
+  options     = ["!debug", "!strip"]
+  sources     = [
+    "maur-0.2.1-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v0.2.1/maur-0.2.1-x86_64-linux.tar.zst"
+  ]
+  sha256sums  = [
+    "e6669fcfcf49f36fa91c311b7208e78d531dffa2671f416077531f9e37e50a7e"
+  ]
+  feedback_title = "package-feedback"
+  feedback_uri = "at://did:plc:3tcizpueamveln3ehzpy77s3/org.tangled.track.ticket/1"
+}
+
+entry package {
+  let {
+    NAME   = meta.get name
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+    PKGDIR = env.get MAUR_PKGDIR
+    STAGE  = "$SRCDIR/maur-${VER}-x86_64-linux"
+  }
+
+  run install -Dm755 "$STAGE/bin/maur" "$PKGDIR/usr/bin/maur"
+  run install -Dm644 "$STAGE/share/man/man1/maur.1" "$PKGDIR/usr/share/man/man1/maur.1"
+  run install -Dm644 "$STAGE/share/licenses/maur/LICENSE" "$PKGDIR/usr/share/licenses/$NAME/LICENSE"
+  run install -Dm644 "$STAGE/share/doc/maur/README.md" "$PKGDIR/usr/share/doc/maur/README.md"
+  run install -Dm644 "$STAGE/share/doc/maur/PRIMER.md" "$PKGDIR/usr/share/doc/maur/PRIMER.md"
+  run install -Dm644 "$STAGE/share/doc/maur/WORKFLOWS.md" "$PKGDIR/usr/share/doc/maur/WORKFLOWS.md"
+  run install -Dm644 "$STAGE/share/doc/maur/config.kl.example" "$PKGDIR/usr/share/doc/maur/config.kl.example"
+  run install -Dm644 "$STAGE/share/bash-completion/completions/maur" "$PKGDIR/usr/share/bash-completion/completions/maur"
+  run install -Dm644 "$STAGE/share/zsh/site-functions/_maur" "$PKGDIR/usr/share/zsh/site-functions/_maur"
+  run install -Dm644 "$STAGE/share/fish/vendor_completions.d/maur.fish" "$PKGDIR/usr/share/fish/vendor_completions.d/maur.fish"
+}
