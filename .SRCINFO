@@ -1,6 +1,6 @@
 pkgbase = otel-tui
 	pkgdesc = A terminal OpenTelemetry viewer inspired by otel-desktop-viewer
-	pkgver = 0.7.5
+	pkgver = 0.7.6
 	pkgrel = 1
 	url = https://github.com/ymtdzzz/otel-tui
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = otel-tui
 	makedepends = go
 	depends = glibc
 	depends = libx11
-	source = https://github.com/ymtdzzz/otel-tui/archive/v0.7.5/otel-tui-0.7.5.tar.gz
-	sha256sums = fc8a5ab4416b9428532978cb759b31f83bc27e8617e44545c53fb41d401a3d91
+	source = https://github.com/ymtdzzz/otel-tui/archive/v0.7.6/otel-tui-0.7.6.tar.gz
+	sha256sums = 6ca0c65b87d5b11f7e22ce6e4be138df5175302638bba23c1edeeb4fdd273bb6
 
 pkgname = otel-tui
