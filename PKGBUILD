@@ -1,7 +1,7 @@
 # Maintainer: rahmerh <rahmerh@users.noreply.github.com>
 
 pkgname=sax
-pkgver=1.1.0
+pkgver=2.0
 pkgrel=1
 pkgdesc="A simple but smart archiving and extraction tool"
 arch=('x86_64')
@@ -11,8 +11,8 @@ depends=('gcc-libs')
 makedepends=('cargo')
 conflicts=('sax-git')
 options=('!lto')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0fef6a8d346c5704a8fa9a8cc72e89ddd01155ae7781e9704776ec3d28a1a274')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('d31f3c0fd8d0a6d8c5a8344bd292a6691457ff515f0e60e1d75d6ab327d5e225')
 
 prepare() {
   cd "$pkgname-$pkgver"
