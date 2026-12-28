@@ -1,7 +1,7 @@
 # Maintainer: Ian Vidricksen <luftwafflez09 at gmail dot com>
 
 pkgname=ceazip
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='File and archive manager: a C++/Qt 6 rewrite of PeaZip'
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ optdepends=('zstd: Zstandard files'
 conflicts=('ceazip-git')
 replaces=('ceazip-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('62453c336cd85d0e8b75aab1ad0d924498bc20eb86de000a0270770dc216da5f')
+sha256sums=('ad9dc887fb82eb3b1e3890c36d8d957a49f685c17687ec89d856fe85fc9934b8')
 
 build() {
   cmake -S "CeaZip-$pkgver" -B build -G Ninja \
