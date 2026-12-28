@@ -3,7 +3,7 @@
 
 pkgname=python-fastai2
 _pkgname=fastai
-pkgver=2.8.12
+pkgver=2.9.12
 pkgrel=1
 pkgdesc='Deep learning library build on PyTorch with CPU. Version 2 of fastai.'
 arch=('any')
@@ -29,7 +29,7 @@ makedepends=(
 )
 
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/fastai/fastai/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=('f3848612e93e0b054d456b38c60c7cb507552ffa6d80a35962fa524b1fa55b4ec8fe698af30577466967a1d5a877d40cf00fe8c3020a8c7139af6be9d01c97f5')
+sha512sums=('8ae5c0865e9da829a22651a55e0be634a43c25d4a11657866f3f9877a779e57934077e29379f586a81d9e696866e3d6829929b088f00f7bfc079b02ddb5a3317')
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
