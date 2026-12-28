@@ -1,0 +1,26 @@
+pkgbase = ddev-gui-edge-bin
+	pkgdesc = Experimental GUI app for DDEV, with a window and a tray menu (edge)
+	pkgver = 1.26.0_alpha1
+	pkgrel = 1
+	url = https://github.com/ddev/ddev
+	license = Apache-2.0
+	optdepends = gnome-shell-extension-appindicator: tray icon on GNOME
+	optdepends = xdg-utils: open links, folders and editors
+	depends = ddev
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libsoup3
+	depends = libx11
+	depends = webkitgtk-6.0
+	conflicts = ddev-gui
+	provides = ddev-gui
+	arch = aarch64
+	source_aarch64 = ddev-gui-edge-bin_1.26.0_alpha1_aarch64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-arm64.v1.26.0-alpha1.tar.gz
+	sha256sums_aarch64 = 420b4ef412a5438b7cda5cf73bb61ed305947465aab47f03b828bea51e69894f
+	arch = x86_64
+	source_x86_64 = ddev-gui-edge-bin_1.26.0_alpha1_x86_64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-amd64.v1.26.0-alpha1.tar.gz
+	sha256sums_x86_64 = 0054ded76747d767f2e884ac41296fed2a2e28600fa5a0a316b418a49d764142
+	
+pkgname = ddev-gui-edge-bin
