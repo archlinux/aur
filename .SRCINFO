@@ -1,6 +1,6 @@
 pkgbase = hcom-bin
 	pkgdesc = Let AI agents message, watch and spawn each other across terminals
-	pkgver = 0.7.31
+	pkgver = 0.7.32
 	pkgrel = 1
 	url = https://github.com/aannoo/hcom
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = hcom-bin
 	provides = hcom
 	conflicts = hcom
 	options = !debug
-	source_x86_64 = hcom-bin-0.7.31-x86_64.tar.gz::https://github.com/aannoo/hcom/releases/download/v0.7.31/hcom-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ba0348fa87d9f56b4e904f249f1a2b4bbd9501d82e4431530660245c09d3f2bc
-	source_aarch64 = hcom-bin-0.7.31-aarch64.tar.gz::https://github.com/aannoo/hcom/releases/download/v0.7.31/hcom-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = e28cab039a3351a115ad1126f3c98f2d81966b24ac7a72436eec4faa4775c2c4
+	source_x86_64 = hcom-bin-0.7.32-x86_64.tar.gz::https://github.com/aannoo/hcom/releases/download/v0.7.32/hcom-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 18991a9ed9cedf6a21c6f452f25819220f4569c7c4ff93d75fcfbfb9b907edef
+	source_aarch64 = hcom-bin-0.7.32-aarch64.tar.gz::https://github.com/aannoo/hcom/releases/download/v0.7.32/hcom-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 1c74d18ec40a64896b50459eaf58223867aa15edf8927f63712ffcbc49b366df
 
 pkgname = hcom-bin
