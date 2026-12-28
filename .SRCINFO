@@ -8,6 +8,7 @@ pkgbase = tarmac-bin
 	makedepends = unzip
 	depends = glibc
 	depends = libgcc
+	depends = openssl-3
 	provides = tarmac=0.8.2
 	conflicts = tarmac
 	source = tarmac-0.8.2.zip::https://github.com/Roblox/tarmac/releases/download/v0.8.2/tarmac-linux.zip
