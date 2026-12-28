@@ -1,7 +1,7 @@
 pkgbase = python-apeye
 	pkgdesc = Handy tools for working with URLs and APIs
-	pkgver = 1.4.1
-	pkgrel = 3
+	pkgver = 1.5.0
+	pkgrel = 1
 	url = https://apeye.readthedocs.io/
 	arch = any
 	license = MIT
@@ -13,16 +13,16 @@ pkgbase = python-apeye
 	makedepends = python-wheel
 	depends = python
 	depends = python-apeye-core
+	depends = python-cachecontrol
 	depends = python-domdf-python-tools
 	depends = python-platformdirs
 	depends = python-requests
-	optdepends = python-cachecontrol: rate limiting
+	depends = python-ruamel-yaml
+	depends = python-yaml
 	optdepends = python-lockfile: rate limiting
-	optdepends = python-ruamel-yaml: yaml serializer
-	optdepends = python-pyaml: yaml serializer
 	provides = python-apeye
 	conflicts = python-apeye
-	source = apeye::git+https://github.com/domdfcoding/apeye.git#tag=v1.4.1
-	sha512sums = c3d5c232904ebe45c5e491390fe6862b59372166c602a7b4daa4b0922c1fe8108c6db93d7f2369f95e30d29c671f2a225eb866b0a96bc7eb1796acefb61259f2
+	source = apeye::git+https://github.com/domdfcoding/apeye.git#tag=v1.5.0
+	sha512sums = c0c930725f2a1aba256bed900199dd02bd661b1de0a94b0553e538c14023778a42153380d6776dd525b9f3626860def5f73b1628ec39f4503884a019153ca076
 
 pkgname = python-apeye

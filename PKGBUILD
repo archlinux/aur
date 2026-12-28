@@ -2,8 +2,8 @@
 
 pkgname=python-apeye
 _name=${pkgname#python-}
-pkgver=1.4.1
-pkgrel=3
+pkgver=1.5.0
+pkgrel=1
 pkgdesc="Handy tools for working with URLs and APIs"
 provides=(${pkgname})
 conflicts=(${pkgname})
@@ -12,9 +12,12 @@ url="https://apeye.readthedocs.io/"
 depends=(
   'python'
   'python-apeye-core'
+  'python-cachecontrol'
   'python-domdf-python-tools'
   'python-platformdirs'
   'python-requests'
+  'python-ruamel-yaml'
+  'python-yaml'
 )
 makedepends=(
     git
@@ -25,14 +28,11 @@ makedepends=(
     'python-wheel'
 )
 optdepends=(
-  'python-cachecontrol: rate limiting'
   'python-lockfile: rate limiting'
-  'python-ruamel-yaml: yaml serializer'
-  'python-pyaml: yaml serializer'
 )
 license=('MIT')
 source=("${_name}::git+https://github.com/domdfcoding/apeye.git#tag=v$pkgver")
-sha512sums=('c3d5c232904ebe45c5e491390fe6862b59372166c602a7b4daa4b0922c1fe8108c6db93d7f2369f95e30d29c671f2a225eb866b0a96bc7eb1796acefb61259f2')
+sha512sums=('c0c930725f2a1aba256bed900199dd02bd661b1de0a94b0553e538c14023778a42153380d6776dd525b9f3626860def5f73b1628ec39f4503884a019153ca076')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
