@@ -1,8 +1,8 @@
 # Maintainer: Pablo Romano <promano7@hotmail.com>
 
 pkgname=jsignpdf
-pkgver=3.2.1
-pkgrel=3
+pkgver=3.3.0
+pkgrel=1
 pkgdesc='Digitally sign PDF documents with a graphical interface or command line'
 arch=('x86_64' 'aarch64')
 url='https://github.com/intoolswetrust/jsignpdf'
@@ -17,8 +17,8 @@ source=(
   'jsignpdf.sh'
   'jsignpdf.desktop'
 )
-sha256sums=('547ac4ad88ef1e0d3b2aea408b1db0c3aa5347650a60dbb17bf819bc128d4764'
-            'c8e4c5662d11101fb6dea16277437f69aba0473fc555bc8a08efa0aa9bb29bab'
+sha256sums=('1444ba051d4c8cf1cc05f64f6a07b013be30ae017a4a8e97d2e369788db27a55'
+            '752178d753b7177e25ba49468bf86baafcbc4459e19c53a58f6915e5ebdccf02'
             '8870afe9c0673690e462439581d961abf399764f601c7d3cb0ab7805487d4d4d')
 
 build() {
