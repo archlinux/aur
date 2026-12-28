@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty-bin
-pkgver=0.0.10
+pkgver=0.0.11
 pkgrel=1
 pkgdesc="Fast, feature-rich, cross-platform terminal emulator written in V (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -26,9 +26,9 @@ optdepends=(
 provides=('witty')
 conflicts=('witty')
 source_x86_64=("witty-${pkgver}-linux-x86_64.tar.gz::https://github.com/witty-terminal/witty/releases/download/${pkgver}/witty-linux-x86_64.tar.gz")
-sha256sums_x86_64=('12ed7c323d42440854e1bf849328f95e7c4d0eeb8f6876b1e4c67b6e2dbf91c3')
+sha256sums_x86_64=('04573676505c3eeec092dd2b7cc2a69f5986f77f174c999459b543a677363dd1')
 source_aarch64=("witty-${pkgver}-linux-aarch64.tar.gz::https://github.com/witty-terminal/witty/releases/download/${pkgver}/witty-linux-aarch64.tar.gz")
-sha256sums_aarch64=('46a35e63e9a41699d0b38081ac1a3960377cd9b6a536029b3b65ee30c3d8afaa')
+sha256sums_aarch64=('349b5b027c4c6159694933d12eb1553876ce07df80310578d967955aae8a20f8')
 
 package() {
   local root="${srcdir}/witty"
