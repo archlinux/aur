@@ -1,21 +1,19 @@
-# Maintainer: David Runge <dvzrv@archlinux.org>
 # Maintainer: taotieren <admin@taotieren.com>
+# Contributor: David Runge <dvzrv@archlinux.org>
 
 pkgname=python-cmsis-pack-manager
 _name=cmsis_pack_manager
 pkgver=0.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A Rust and Python module for handling CMSIS Pack files"
 arch=($CARCH)
 url="https://github.com/pyocd/cmsis-pack-manager"
 license=(Apache-2.0)
 depends=(
-  glibc
-  libgcc
   python
   python-appdirs
   python-cffi
-  python-pyyaml
+  python-yaml
 )
 makedepends=(
   cbindgen
@@ -39,20 +37,8 @@ source=(
 sha512sums=('1e5c29781e0b61a8ef3412316ef9f8dcf421c211208e0cf4dd15b186b046964865c58f0e8df2db83ee1b313029992a0179c62abae1bf042aa795f17d1b287551')
 
 prepare() {
-  # https://github.com/pyocd/cmsis-pack-manager/pull/219
   git -C "${srcdir}/${_name}" clean -dfx
-  # cd $_name
-  # git tag -l 'rust*' | xargs git tag -d
 }
-
-# pkgver() {
-#   cd "${srcdir}/${_name}"
-#   (
-#     set -o pipefail
-#     git describe --long --tag --match='v*' --abbrev=7 2>/dev/null | sed 's/^v//g;s/\([^-]*-g\)/r\1/;s/-/./g' ||
-#       printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
-#   )
-# }
 
 build() {
   local python_build_options=(
