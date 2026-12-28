@@ -2,7 +2,7 @@
 # Builds soroi-dispatch from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-dispatch
 _app=soroi-dispatch
-pkgver=0.37.0
+pkgver=0.38.0
 pkgrel=1
 pkgdesc="Dispatch: a keyboard-only kanban board for Claude Code tasks that shows what each one needs from you"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('b45a77d1b93bcb18b0770e8ba7ecc9cfffb4e6b27f2ff4581bd6298dbc70a95e')
+sha256sums=('f6c2a32a527f541de747cbe93187423057fbaa5690a4a15fb23cadb2688270cf')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
