@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=kubecm-bin
-pkgver=0.36.0
+pkgver=0.36.1
 pkgrel=1
 pkgdesc='Manage your kubeconfig more easily (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('kubecm')
 _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("${_release}/kubecm_v${pkgver}_Linux_x86_64.tar.gz")
 source_aarch64=("${_release}/kubecm_v${pkgver}_Linux_arm64.tar.gz")
-sha256sums_x86_64=('a014e57c0a8f659a76210c5b97393f306340bbd45296a168f5e47f095a132611')
-sha256sums_aarch64=('aff313d3298cea88cf4f662d23654a24c8fd3242b3e7f84436b0869b06e2fa71')
+sha256sums_x86_64=('076a9103c0ce4f323399a850f0df07a211a6de6d9d6ca3c758762f7b2765ea0a')
+sha256sums_aarch64=('d34d85728d7ecb87335bf469b3d449f6a89da91541816d1923cd871583efa38c')
 
 build() {
   for shell in bash fish zsh; do
