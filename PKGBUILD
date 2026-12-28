@@ -1,7 +1,7 @@
 # Maintainer: tarball <bootctl@gmail.com>
 
 pkgname=netbird-bin
-pkgver=0.86.0
+pkgver=0.86.1
 pkgrel=1
 pkgdesc='WireGuard-based mesh network'
 url='https://netbird.io'
@@ -26,10 +26,10 @@ source_armv6h=("${_base_bin}_armv6.tar.gz")
 
 sha256sums=('7c6f8f6ec95969fc555e7abc55f7f775196446d315c5080adab4a1a6f0b173e3'
             '8e8e5423a14df61b5b78daac0761ec9be5e43e60d3fcb7ffe6994e57c1f92036')
-sha256sums_i686=('d29e72521398bed8edd465ccf46920cec87d8d6f309a1f01ac9f86fd5de2d603')
-sha256sums_x86_64=('16cfa7c0c96c376abb4cc797ce9975ee0699320709b5e2244ab08203fcf93332')
-sha256sums_aarch64=('2b441827708e7714050695b5c1050a8e26eb15793933e9e9d9fc93335aba3a76')
-sha256sums_armv6h=('9e86a5a1c27576be8ed0d5aaf7bd993d2395eba23cc948352c65ff6024515c37')
+sha256sums_i686=('7a6f032a9091900df1c3f42d9e6e745f856fb1101cf1705cf03f4f540f8b7d2a')
+sha256sums_x86_64=('c9a4aa27aaa67e0a01f0c2f09f9e6936256860a0c2d829c979424f5af7a36180')
+sha256sums_aarch64=('7715a3e396af81231412bfe63dbbd5ce6d1121532b8a56d0302f8a811da5b065')
+sha256sums_armv6h=('f348872aa0434ada8d3e20913fff897952531088967fde6c1851fffbdecd29d6')
 
 prepare() {
   # try to generate completions if the binary is runnable on current CPU
