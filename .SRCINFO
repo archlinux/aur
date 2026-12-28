@@ -1,6 +1,6 @@
 pkgbase = python-huey
 	pkgdesc = huey, a little task queue
-	pkgver = 3.5.5
+	pkgver = 3.5.6
 	pkgrel = 1
 	url = https://github.com/coleifer/huey
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-huey
 	makedepends = python-setuptools
 	depends = python
 	optdepends = python-redis
-	source = https://github.com/coleifer/huey/archive/3.5.5/huey-3.5.5.tar.gz
-	sha256sums = b2275239686644ea5bd2a4a4a9966f7edf589f4215472f338e71a942eb4268f1
+	source = https://github.com/coleifer/huey/archive/3.5.6/huey-3.5.6.tar.gz
+	sha256sums = d78498f664783c4b281ec0ac09cbf50a9eb23c508a84e29a655dd02d74b2aae0
 
 pkgname = python-huey
