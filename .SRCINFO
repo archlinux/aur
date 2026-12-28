@@ -1,7 +1,7 @@
 pkgbase = renamite-bin
 	pkgdesc = Vector animation editor built on the Repose GUI framework
 	pkgver = 0.3.24
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mlm-games/renamite
 	arch = x86_64
 	arch = aarch64
