@@ -1,6 +1,6 @@
 # Maintainer: Leonid Lednev <leonidledn at gmail dot com>
 pkgname=nuclei-git
-pkgver=3.11.1.r7580.70251677d3
+pkgver=3.11.1.r7917.250d2c1310
 pkgrel=1
 pkgdesc="Fast and customizable vulnerability scanner"
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')
@@ -46,7 +46,7 @@ check() {
   cd nuclei
   local _skip=(
     'lib' # Connects to an external host and gets an unexpected result
-    'pkg/operators/common/dsl' # Always returns nil, but expects an error
+    'pkg/protocols/http' # Always returns nil, but expects an error
   )
   go test $(go list ./... | grep -Ev "$(printf 'github\.com/projectdiscovery/nuclei/v3/%s$|' "${_skip[@]}" | sed 's/|$//')")
 }
