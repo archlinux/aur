@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=wordcraft-nightly-bin
-pkgver=0.22.0.nightly.20261227.52072337923.1.gb7252ea96902
+pkgver=0.22.0.nightly.20261228.52260235729.1.g8f27e9b2081e
 pkgrel=1
 pkgdesc="WordCraft word processor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/wordcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/wordcraft/releases/download/v0.22.0-nightly.20261227.52072337923.1.gb7252ea96902/wordcraft-0.22.0-nightly.20261227.52072337923.1.gb7252ea96902-linux-x86_64-nightly.tar.gz")
-sha256sums=('4e01a5434489252cb863b516c7b0be86b4f744b887ab062229a6ca5794c171f5')
+source=("https://github.com/storytold/wordcraft/releases/download/v0.22.0-nightly.20261228.52260235729.1.g8f27e9b2081e/wordcraft-0.22.0-nightly.20261228.52260235729.1.g8f27e9b2081e-linux-x86_64-nightly.tar.gz")
+sha256sums=('e4744e31f31f1886fecf9eb0057ba2c4079f9597ae5c08cd9b3f14c440c28579')
 
 package() {
     install -Dm755 "wordcraft" "$pkgdir/usr/bin/wordcraft-nightly"
