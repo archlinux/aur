@@ -1,6 +1,6 @@
 pkgbase = dpp
 	pkgdesc = Lightweight and Scalable C++ Discord API Bot Library
-	pkgver = 10.1.6
+	pkgver = 10.1.7
 	pkgrel = 1
 	url = https://dpp.dev/
 	install = dpp.install
@@ -15,10 +15,10 @@ pkgbase = dpp
 	depends = zlib
 	depends = opus
 	depends = nlohmann-json
-	source = https://github.com/brainboxdotcc/DPP/releases/download/v10.1.6/DPP-10.1.6.tar.gz
-	source = https://github.com/brainboxdotcc/DPP/releases/download/v10.1.6/DPP-10.1.6.tar.gz.asc
+	source = https://github.com/brainboxdotcc/DPP/releases/download/v10.1.7/DPP-10.1.7.tar.gz
+	source = https://github.com/brainboxdotcc/DPP/releases/download/v10.1.7/DPP-10.1.7.tar.gz.asc
 	validpgpkeys = EDCEFB1FDAFFAC7952EED46F9927644B850BDD23
-	sha256sums = 65cf9e5fbc7b40e3fadaf742fa87da9cdede46651e35007c7b45cb765bfc17ba
+	sha256sums = 8624c6bea34c9edbf42f363c713a74cb3ecd9b0b6828e8f4527fd01ac527fa37
 	sha256sums = SKIP
 
 pkgname = dpp
