@@ -1,6 +1,6 @@
 pkgbase = coxia
 	pkgdesc = Brings up development environments that span several repositories, configured in Lua
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/ItzTas/coxia
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = coxia
 	optdepends = tmux: run processes in tmux windows
 	options = !lto
 	options = !debug
-	source = coxia-0.1.0.tar.gz::https://github.com/ItzTas/coxia/releases/download/v0.1.0/coxia-0.1.0-src.tar.gz
-	sha256sums = 10f1662cf5d48c64994f4bf0af87ad01b450fca157393da1756f4302b2b91bc8
+	source = coxia-0.1.1.tar.gz::https://github.com/ItzTas/coxia/releases/download/v0.1.1/coxia-0.1.1-src.tar.gz
+	sha256sums = f837e3c09608da73f127efc78866dbe1fd74995a5d086e1d6bd65999b995720d
 
 pkgname = coxia
