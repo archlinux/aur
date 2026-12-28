@@ -1,14 +1,14 @@
 pkgbase = seagate-seachest
 	pkgdesc = Seagate SeaChest suite including Basics Configure (sctReadTimer,TLER,writecache) Erase (secure,trim) Firmware (update) Format (setSectorSize) GenericTests Info Lite PowerControl SMART Security, formerly seaflashlin
-	pkgver = 3.6.2.8_0_1
+	pkgver = 26.03.1
 	pkgrel = 1
 	url = https://www.seagate.com/support/software/seachest/
 	arch = x86_64
 	license = custom
-	depends = gcc-libs
 	options = !strip
-	source = SeaChestUtilities_3.6.2-8_0_1.zip::https://www.seagate.com/content/dam/seagate/migrated-assets/old-support-files/seachest/SeaChestUtilities.zip
-	md5sums = 48272f33765bc77280a8eb1d045b1609
-	sha256sums = c1408ebd0abf67a83691bc7326a7dea82d4c664902a361406f629d2177e4bcbc
+	options = !debug
+	source = SeaChestUtilities_26.03.1.zip::https://www.seagate.com/content/dam/seagate/migrated-assets/old-support-files/seachest/SeaChestUtilities.zip
+	md5sums = 35ff6feaa0aa4180fb51760ec976fca2
+	sha256sums = fe566b0d4791696d90210fa5f0d1dc0467e0fa05d74376e7f28e40dbf34fd8b4
 
 pkgname = seagate-seachest
