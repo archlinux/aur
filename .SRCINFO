@@ -1,6 +1,6 @@
 pkgbase = ganbaru-bin
 	pkgdesc = Local, privacy-first productivity app for reducing procrastination and burnout
-	pkgver = 0.1.14
+	pkgver = 0.1.15
 	pkgrel = 1
 	url = https://github.com/opengrimoire/ganbaru
 	install = ganbaru-bin.install
@@ -14,10 +14,10 @@ pkgbase = ganbaru-bin
 	depends = webkit2gtk-4.1
 	provides = ganbaru
 	conflicts = ganbaru
-	noextract = ganbaru_0.1.14_amd64.deb
+	noextract = ganbaru_0.1.15_amd64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = ganbaru_0.1.14_amd64.deb::https://github.com/opengrimoire/ganbaru/releases/download/app-v0.1.14/ganbaru_0.1.14_amd64.deb
-	sha256sums_x86_64 = 649d46a5542193498e3f6195e1119b2aa942195749a4f1d5da93b4d0f5f2dcc6
+	source_x86_64 = ganbaru_0.1.15_amd64.deb::https://github.com/opengrimoire/ganbaru/releases/download/app-v0.1.15/ganbaru_0.1.15_amd64.deb
+	sha256sums_x86_64 = 1840663a89328452ece07955954cba50a40f44067ef2146e322021a3f8d1ad0d
 
 pkgname = ganbaru-bin
