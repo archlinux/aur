@@ -1,13 +1,13 @@
 pkgbase = lbn
 	pkgdesc = Lightweight program (~2MB of RAM) that sends a notification to the user's desktop when battery percentage drops bellow 20, 10 and 5 %
 	pkgver = 1.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://git.sr.ht/~aeldit/lbn
 	arch = any
 	license = GPL-2.0-only
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	source = https://git.sr.ht/~aeldit/lbn/archive/1.2.0.tar.gz
 	sha256sums = 233aed5e8168b7cf08b2f003461ef4cf502ea8ec9bc3ec9687dcfbd6f3a80053
 
