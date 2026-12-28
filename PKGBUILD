@@ -5,13 +5,14 @@ _name=CloudReverb
 pkgname=${_name,,}
 _plugin_uri="http://github.com/xunil-cloud/$_name"
 pkgver=0.5
-pkgrel=1
+pkgrel=2
 pkgdesc='An algorithmic reverb plugin and app for creating huge, endless spaces and modulated echoes'
 arch=(x86_64 aarch64)
 url='https://github.com/xunil-cloud/CloudReverb'
 license=(MIT)
-depends=(alsa-lib freetype2 glibc gcc-libs)
-makedepends=(cmake webkit2gtk-4.1)
+depends=(alsa-lib fontconfig freetype2 glibc libgcc libstdc++ libx11 libxcursor libxext libxrandr
+         libxrender libxinerama)
+makedepends=(cmake)
 checkdepends=(lv2lint)
 optdepends=(
   'jack: for running the standalone version with JACK'
@@ -37,7 +38,7 @@ prepare() {
 build() {
   cmake \
     -DCMAKE_BUILD_TYPE=Release \
-    -Wno-dev \
+    -W no-author \
     -B $_name-$pkgver-build \
     -S $_name-$pkgver
   cmake --build $_name-$pkgver-build
@@ -45,15 +46,29 @@ build() {
 
 check() {
   cd $_name-$pkgver-build
-  lv2lint -Mpack -q \
+
+  local lv2specs=(
+    atom buf-size core data-access dynmanifest event instance-access log midi
+    morph options parameters patch port-groups port-props resize-port schemas
+    state time ui units uri-map urid worker)
+
+  mkdir -p .lv2
+
+  for spec in ${lv2specs[@]}; do
+    ln -vsf /usr/lib/lv2/$spec.lv2 .lv2
+  done
+
+  ln -vsf "${PWD}/${_name}_artefacts/Release/LV2/$_name.lv2" .lv2
+  echo "Checking $_name.lv2 with lv2lint ..."
+  LV2_PATH="${PWD}/.lv2" lv2lint \
+    -Mpack \
     -s '_Z*' \
     -t 'Parameter Range' \
-    -I "${_name}_artefacts/Release/LV2/$_name.lv2/" \
     "$_plugin_uri"
 }
 
 package() {
-  depends+=(libasound.so libfreetype.so)
+  depends+=(libasound.so libfontconfig.so libfreetype.so)
   # Standalone
   install -vDm 755 $_name-$pkgver-build/${_name}_artefacts/Release/Standalone/$_name \
     -t "$pkgdir"/usr/bin
