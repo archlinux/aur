@@ -1,6 +1,6 @@
 # Maintainer: zhzy0077 <zhzy0077@hotmail.com>
 pkgname=intuneme
-pkgver=0.19.0
+pkgver=0.26.0
 pkgrel=1
 pkgdesc="Run Microsoft Intune on an immutable Linux host (systemd-nspawn container)"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('systemd' 'polkit' 'dbus')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/frostyard/intuneme/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('eb9fc9928adb31c9b275db70a401bf964f03a236dca89534cf42ab6400995da8')
+sha256sums=('76425fd762bb21cce6b1ecd678ef162ab9ad9a16adb3a1540f9ce25c7819b0ad')
 
 prepare() {
   cd "$pkgname-$pkgver"
