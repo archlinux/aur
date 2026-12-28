@@ -1,0 +1,23 @@
+pkgbase = vlang-science-studio-bin
+	pkgdesc = Reactive scientific computing workbench and desktop app (prebuilt binary)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://vlang-science.github.io/studio/
+	arch = x86_64
+	license = MIT
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	provides = vlang-science-studio
+	conflicts = vlang-science-studio
+	options = !strip
+	options = !debug
+	source_x86_64 = studio-v0.2.0-linux-x86_64.tar.gz::https://github.com/vlang-science/studio/releases/download/v0.2.0/studio-v0.2.0-linux-x86_64.tar.gz
+	source_x86_64 = vlang-science-studio-0.2.0-LICENSE::https://raw.githubusercontent.com/vlang-science/studio/v0.2.0/LICENSE
+	sha256sums_x86_64 = 7552e741e594f2f9e8a10599946bf2acb3e9067599f1e036de56d625a704f424
+	sha256sums_x86_64 = f47fa0b3409efd551d50697a59a6259db2c7815ec161cf92a36320ac3a149598
+
+pkgname = vlang-science-studio-bin
