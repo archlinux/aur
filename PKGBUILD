@@ -1,8 +1,9 @@
 # Maintainer: darkmagicsauce <caitlyn dot williams at proton dot me>
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
+_pkgname=yaabsa
 pkgname=yaabsa-bin
-pkgver=1.19.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc="Unofficial feature rich, responsive, modern client for Audiobookshelf"
 arch=('x86_64' 'aarch64')
@@ -10,7 +11,6 @@ url="https://github.com/Vito0912/yaabsa"
 license=('AGPL-3.0-only')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
-options=('strip' '!libtool' '!staticlibs' '!emptydirs')
 
 depends=('libmpv.so'
 	'libsecret'
@@ -29,5 +29,5 @@ package() {
   ln -srv "${pkgdir}/usr/share/yaabsa/yaabsa" "${pkgdir}/usr/bin/yaabsa"
 }
 
-sha256sums_x86_64=('d2a3c2f3efee60c2d2540589a74e8f02bd637b2992b1884f2f4b37e88e944ac1')
-sha256sums_aarch64=('67881da7a153fe55d4725440f793d05077b87e95715d0ea42a6526054cc73e19')
+sha256sums_x86_64=('2ca41d61271b2e299d921e7736f1a22bebf69dfec77fd987bcc9c01ce6383c96')
+sha256sums_aarch64=('523bd8f1f1db956888e6ecb80c4e1ce90dec715bcb8219a00ee7f83b7a5961e4')
