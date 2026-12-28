@@ -1,0 +1,20 @@
+pkgbase = kline
+	pkgdesc = Continuation-passing process orchestration shell and Linux isolation substrate
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://tangled.org/kzhrv.tngl.sh/kline
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cabal-install
+	makedepends = gcc
+	makedepends = ghc
+	makedepends = ghc-static
+	depends = glibc
+	depends = gmp
+	depends = libffi
+	options = !debug
+	options = !strip
+	source = kline-0.2.1.tar.gz::https://github.com/kzhrv/kline/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = 998a881fef52d90b7ca9292962d7b55a255c6da335cbb8006a994f8f7409e558
+
+pkgname = kline

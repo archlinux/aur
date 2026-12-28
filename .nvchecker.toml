@@ -1,0 +1,5 @@
+[kline]
+source = "github"
+github = "kzhrv/kline"
+use_max_release = true
+prefix = "v"

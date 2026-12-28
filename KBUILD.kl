@@ -1,0 +1,121 @@
+# Native KBUILD.kl recipe for kline (built offline from source):
+#   - `maur` synthesizes online `download`, offline `verify` (sealed memfd
+#     sha256sum), and offline `extract` (unpacking `kline-<ver>` into
+#     `$MAUR_SRCDIR`).
+#   - `entry prepare` writes an offline `cabal.project` (static Haskell linking,
+#     zero `ghc-libs` runtime dependency) + `cabal.config`
+#     (`active-repositories: :none`).
+#   - `entry build` compiles `kline` offline against GHC boot libraries only
+#     (works on stock Arch `extra/ghc 9.6.7` + `ghc-static` + `cabal-install`
+#     as well as GHC 9.10+).
+#   - `entry check` runs `kline-test` offline with `KLINE_IN_SANDBOX=1` so
+#     chroots/containers skip nested user-namespace tests.
+#   - `entry package` stages the stripped binary, man page, docs, examples,
+#     and Apache-2.0 license into `$MAUR_PKGDIR`.
+#   - `maur` synthesizes `entry pack` and compiles `PKGBUILD` + `.SRCINFO`
+#     via `maur export`.
+
+meta {
+  name           = "kline"
+  version        = "0.2.1"
+  release        = 1
+  maintainer     = "s-k <aur at kzhrv most-common gtld>"
+  description    = "Continuation-passing process orchestration shell and Linux isolation substrate"
+  url            = "https://tangled.org/kzhrv.tngl.sh/kline"
+  arch           = ["x86_64"]
+  license        = ["Apache-2.0"]
+  depends        = [
+    "glibc",
+    "gmp",
+    "libffi"
+  ]
+  makedepends    = [
+    "cabal-install",
+    "gcc",
+    "ghc",
+    "ghc-static"
+  ]
+  options        = [
+    "!debug",
+    "!strip"
+  ]
+  sources        = [
+    "kline-0.2.1.tar.gz::https://github.com/kzhrv/kline/archive/refs/tags/v0.2.1.tar.gz"
+  ]
+  sha256sums     = [
+    "998a881fef52d90b7ca9292962d7b55a255c6da335cbb8006a994f8f7409e558"
+  ]
+  feedback_title = "package-feedback"
+  feedback_uri   = "at://did:plc:sepgjbygq7em6jsmg24zat3a/org.tangled.track.ticket/1"
+}
+
+entry prepare {
+  let {
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+  }
+
+  fs.mkdir "$SRCDIR/.cabal-state"
+  fs.write "$SRCDIR/cabal.project" """
+packages:
+  kline-${VER}
+
+package *
+  shared: False
+  executable-dynamic: False
+""" atomic=true
+
+  fs.write "$SRCDIR/cabal.config" "active-repositories: :none\n" atomic=true
+}
+
+entry build {
+  let {
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+  }
+
+  cd $SRCDIR
+  env.set CABAL_DIR "$SRCDIR/.cabal-state"
+  run cabal "--config-file=$SRCDIR/cabal.config" build --offline --prefix=/usr --project-file=cabal.project "--builddir=$SRCDIR/dist" exe:kline
+
+  let {
+    BIN = capture {
+      cabal "--config-file=$SRCDIR/cabal.config" list-bin --offline --prefix=/usr --project-file=cabal.project "--builddir=$SRCDIR/dist" exe:kline
+    }
+  }
+
+  run install -Dm755 $BIN "$SRCDIR/kline-built"
+}
+
+entry check {
+  let {
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+  }
+
+  cd $SRCDIR
+  env.set CABAL_DIR "$SRCDIR/.cabal-state"
+  env.set KLINE_IN_SANDBOX "1"
+  cabal "--config-file=$SRCDIR/cabal.config" test --offline --prefix=/usr --project-file=cabal.project "--builddir=$SRCDIR/dist" kline-test --test-show-details=direct
+}
+
+entry package {
+  let {
+    NAME   = meta.get name
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+    PKGDIR = env.get MAUR_PKGDIR
+    SRC    = "$SRCDIR/kline-${VER}"
+    BIN    = "$PKGDIR/usr/bin/kline"
+  }
+
+  run install -Dm755 "$SRCDIR/kline-built" $BIN
+  run strip --strip-unneeded $BIN
+  run install -Dm644 "$SRC/doc/kline.1" "$PKGDIR/usr/share/man/man1/kline.1"
+  run install -Dm644 "$SRC/LICENSE" "$PKGDIR/usr/share/licenses/$NAME/LICENSE"
+  run install -Dm644 "$SRC/README.md" "$PKGDIR/usr/share/doc/$NAME/README.md"
+  run install -Dm644 "$SRC/PRIMER.md" "$PKGDIR/usr/share/doc/$NAME/PRIMER.md"
+  run install -Dm644 "$SRC/examples/hello.kl" "$PKGDIR/usr/share/doc/$NAME/examples/hello.kl"
+  run install -Dm644 "$SRC/examples/pipeline.kl" "$PKGDIR/usr/share/doc/$NAME/examples/pipeline.kl"
+  run install -Dm644 "$SRC/examples/recipe.kl" "$PKGDIR/usr/share/doc/$NAME/examples/recipe.kl"
+  run install -Dm644 "$SRC/examples/sandbox.kl" "$PKGDIR/usr/share/doc/$NAME/examples/sandbox.kl"
+  run install -Dm644 "$SRC/examples/service.kl" "$PKGDIR/usr/share/doc/$NAME/examples/service.kl"
+}
