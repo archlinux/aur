@@ -1,7 +1,7 @@
 pkgbase = lamboot
 	pkgdesc = Memory-safe Rust UEFI bootloader, built from source and unsigned (for Secure Boot through shim use lamboot-bin)
 	pkgver = 0.17.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://lamco.ai/products/lamboot/
 	install = lamboot.install
 	arch = x86_64
@@ -25,6 +25,6 @@ pkgbase = lamboot
 	source = lamboot-0.17.1.tar.gz::https://github.com/lamco-admin/lamboot/archive/refs/tags/v0.17.1.tar.gz
 	source = 95-lamboot.hook
 	sha256sums = 04654c6e3e7ba58683a21078942b1882a0027c70b763ece61b0c34ad34ceac7f
-	sha256sums = e9ee25157b66f869878cd608890b5bbe967057824170262280812a7e0896b3a3
+	sha256sums = 2d1c65bf5f76e79e7050a43620560f43fa2cf82c813d8a7062780dffc583098c
 
 pkgname = lamboot

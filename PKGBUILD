@@ -23,7 +23,8 @@
 
 pkgname=lamboot
 pkgver=0.17.1
-pkgrel=1
+# pkgrel 2: The pacman hook doesn't run where LamBoot was never installed.
+pkgrel=2
 pkgdesc="Memory-safe Rust UEFI bootloader, built from source and unsigned (for Secure Boot through shim use lamboot-bin)"
 arch=('x86_64')
 url="https://lamco.ai/products/lamboot/"
@@ -47,7 +48,7 @@ options=('!strip' '!debug')
 install=lamboot.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/lamco-admin/lamboot/archive/refs/tags/v$pkgver.tar.gz"
         '95-lamboot.hook')
-sha256sums=('04654c6e3e7ba58683a21078942b1882a0027c70b763ece61b0c34ad34ceac7f' 'e9ee25157b66f869878cd608890b5bbe967057824170262280812a7e0896b3a3')
+sha256sums=('04654c6e3e7ba58683a21078942b1882a0027c70b763ece61b0c34ad34ceac7f' '2d1c65bf5f76e79e7050a43620560f43fa2cf82c813d8a7062780dffc583098c')
 
 _target=$CARCH-unknown-uefi
 _modules=(nvme-diag mem-quick pci-inventory diag-shell)
