@@ -1,7 +1,7 @@
 # Maintainers: thadah
 pkgname="synergy4-dragon-beta-bin"
-pkgver="4.1.0"
-pkgrel="2"
+pkgver="4.2.0"
+pkgrel="1"
 pkgdesc="Synergy 4 Dragon Beta shares one keyboard and mouse across computers."
 url="https://symless.com/synergy"
 license=('custom:Proprietary')
@@ -35,7 +35,7 @@ _permalink="https://email.mg.symless.com/c/eJxMjj1PwzAUAH-Ns1HZ7zn-GDw0gggJECBRq
 
 _pkgfile="synergy-dragon-${pkgver}-linux-arch-x86_64.pkg.tar.zst"
 source=("symless://download/${_pkgfile}")
-sha256sums=('6aceec4dfb47ee4b68707d5c5dbe748e37e0f77c30746e07b15ed9e94f6a18e1')
+sha256sums=('7e72c8e4d99892993dd00aa18e62084bbec0a6560ee360e4b9f8be1e62a74ee5')
 noextract=("${_pkgfile}")
 
 # man makepkg.conf
