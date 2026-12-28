@@ -1,0 +1,22 @@
+pkgbase = b-launcher-appimage
+	pkgdesc = Lightweight Minecraft launcher repackaged from the official AppImage
+	pkgver = 0.8.1
+	pkgrel = 1
+	url = https://github.com/bi-software/b-launcher
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	optdepends = java-runtime: Java runtime required to launch Minecraft
+	provides = b-launcher
+	conflicts = b-launcher
+	noextract = b-launcher-linux-x86_64.AppImage
+	options = !strip
+	options = !debug
+	options = !lto
+	options = !purge
+	source = https://github.com/bi-software/b-launcher/releases/download/0.8.1/b-launcher-linux-x86_64.AppImage
+	source = https://raw.githubusercontent.com/bi-software/b-launcher/0.8.1/LICENSE
+	sha256sums = 15b00f1a126d6ae5666e5b835564fe13bf0a67b9ccf4d86464863174dba8de9c
+	sha256sums = d100f899a88e0a3ea5b9d4a3c4717f7f451268baf46b9596867a354c407ab56e
+
+pkgname = b-launcher-appimage
