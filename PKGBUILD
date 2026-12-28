@@ -10,7 +10,8 @@ arch=('x86_64')
 url='https://desktop.radicle.dev/'
 license=('GPL-3.0-only')
 depends=(
-  'libgit2' 'libgit2.so'
+  # TODO reenable when libgit2>=2.0.0
+  # 'libgit2' 'libgit2.so'
   # See https://v2.tauri.app/distribute/aur/#building-from-source
   'cairo'
   'desktop-file-utils'
@@ -21,6 +22,7 @@ depends=(
   'libsoup3'
   'pango'
   'webkit2gtk-4.1'
+  'zlib' 'libz.so'
 )
 makedepends=(
   'git'
@@ -100,7 +102,8 @@ build() {
   CFLAGS+=" -ffat-lto-objects"
   CXXFLAGS+=" -ffat-lto-objects"
 
-  export LIBGIT2_NO_VENDOR=1
+  # TODO reenable when libgit2>=2.0.0
+  # export LIBGIT2_NO_VENDOR=1
 
   pnpm run build -- --mode production
   cargo tauri build \
