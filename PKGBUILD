@@ -2,7 +2,7 @@
 # Contributor: Dimitris Kiziridis <ragouel at outlook dot com>
 pkgname=ludusavi
 _app_id="com.mtkennerly.$pkgname"
-pkgver=0.32.1
+pkgver=0.32.2
 pkgrel=1
 pkgdesc="Backup tool for PC game saves"
 arch=('x86_64')
@@ -29,8 +29,8 @@ checkdepends=(
 optdepends=('rclone: upload backups to the cloud')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$url/releases/download/v$pkgver/$pkgname-v$pkgver-legal.zip")
-sha256sums=('187530a3f132c306abb7e0d039c871a30ba71590f1d7357edcc95788d36b1d4e'
-            '468be158811fe75da629217c15b21e5d581838ef7979e931012fe525d5d5b6ac')
+sha256sums=('83c71d04b43b98631bf804093228f60992f4cee9172ae00157f05e2fa31c0d61'
+            'e6676e6c6aab3d06e06e4936502e271be21b66d7a0687a8051b8b4dbdb76e5a7')
 
 prepare() {
   cd "$pkgname-$pkgver"
