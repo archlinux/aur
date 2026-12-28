@@ -1,10 +1,10 @@
 # Maintainer: mithereal <https://github.com>
 pkgname=remote-code-server-setup
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Isolated code-server, Cloudflare Tunnel & rootless PostGIS stack with GTK4 dashboard and Cinnamon/KDE/GNOME applets"
 arch=('any')
-url="https://github.com/mithereal/remote-code-server-setup"
+url="https://https://github.commithereal/remote-code-server-setup"
 license=('MIT')
 depends=(
   'bash'
