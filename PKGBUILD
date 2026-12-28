@@ -3,7 +3,7 @@
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=treefrog-framework
-pkgver=2.12.1
+pkgver=2.13.0
 pkgrel=1
 pkgdesc="High-speed C++ MVC Framework for Web Application"
 arch=(x86_64)
@@ -12,7 +12,7 @@ license=(BSD-3-Clause)
 depends=(qt5-declarative mongo-c-driver)
 makedepends=(cmake qt5-tools)
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('1fa68eb066ff0a3671208e45441a8d95544517f702de6e44d7e2b6661a31fd38ab0ab925f4ec6da444d7d03399e58068d775d37884af466e3dae28c5e6eda91f')
+sha512sums=('91ac519c662c6b755cc30080cf66d5f97e6c02e78201a5910ecd8c3c1358e7e28bf58b2a17cf87a84fc9b42a7bb682aaeeb3b1a1fffd1253ce3076a038c77668')
 
 prepare() {
   cd ${pkgname}-${pkgver}
