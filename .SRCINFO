@@ -1,6 +1,6 @@
 pkgbase = chatbox-git
 	pkgdesc = A desktop client for ChatGPT, Claude and other LLM.
-	pkgver = 1.25.0.r0.g1120dbe
+	pkgver = 1.25.2.r17.g1786dac
 	pkgrel = 1
 	url = https://chatboxai.app/
 	arch = any
@@ -15,13 +15,13 @@ pkgbase = chatbox-git
 	depends = electron35-bin
 	depends = nodejs
 	optdepends = ollama: Use your local Ollama model
-	provides = chatbox=1.25.0
+	provides = chatbox=1.25.2
 	conflicts = chatbox
 	source = chatbox.git::git+https://github.com/chatboxai/chatbox.git
 	source = chatbox.js
 	source = chatbox.sh
 	sha256sums = SKIP
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = chatbox-git
