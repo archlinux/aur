@@ -1,7 +1,7 @@
 pkgbase = discord-rpc-git
 	pkgdesc = Discord Rich Presence library
 	pkgver = 3.4.0.r10.g963aa9f
-	pkgrel = 7
+	pkgrel = 8
 	url = https://github.com/discord/discord-rpc
 	arch = aarch64
 	arch = armv7h
@@ -12,8 +12,9 @@ pkgbase = discord-rpc-git
 	license = MIT
 	makedepends = cmake
 	makedepends = git
+	makedepends = libgcc
+	makedepends = libstdc++
 	makedepends = rapidjson>=1.1
-	depends = gcc-libs
 	depends = glibc
 	provides = discord-rpc=3.4.0.r10.g963aa9f
 	provides = libdiscord-rpc.so
@@ -22,3 +23,6 @@ pkgbase = discord-rpc-git
 	b2sums = SKIP
 
 pkgname = discord-rpc-git
+	depends = glibc
+	depends = libgcc_s.so
+	depends = libstdc++.so
