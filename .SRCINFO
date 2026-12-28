@@ -1,6 +1,6 @@
 pkgbase = manyacg-bin
 	pkgdesc = Collect, organize and share anime artworks
-	pkgver = 1.28.3
+	pkgver = 1.28.5
 	pkgrel = 1
 	url = https://github.com/krau/ManyACG
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = manyacg-bin
 	provides = manyacg
 	conflicts = manyacg
 	options = !debug
-	source = manyacg-bin-1.28.3-LICENSE::https://raw.githubusercontent.com/krau/ManyACG/v1.28.3/LICENSE
+	source = manyacg-bin-1.28.5-LICENSE::https://raw.githubusercontent.com/krau/ManyACG/v1.28.5/LICENSE
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-	source_x86_64 = manyacg-bin-1.28.3-x86_64.tar.gz::https://github.com/krau/ManyACG/releases/download/v1.28.3/manyacg-v1.28.3-linux-amd64.tar.gz
-	sha256sums_x86_64 = 752092848966f40fcc55c6a1379ef2ed4ce2f449b0e72bb86c76527e12dc6485
-	source_aarch64 = manyacg-bin-1.28.3-aarch64.tar.gz::https://github.com/krau/ManyACG/releases/download/v1.28.3/manyacg-v1.28.3-linux-arm64.tar.gz
-	sha256sums_aarch64 = 2f94e78bf84ef5c23f426123987d327333b94a968aad8a4053d172b3d814cf22
+	source_x86_64 = manyacg-bin-1.28.5-x86_64.tar.gz::https://github.com/krau/ManyACG/releases/download/v1.28.5/manyacg-v1.28.5-linux-amd64.tar.gz
+	sha256sums_x86_64 = 908b445a8c077d005ef9dc4b523d40e3b364e1ced44e59f262b4bfce2d21ebe6
+	source_aarch64 = manyacg-bin-1.28.5-aarch64.tar.gz::https://github.com/krau/ManyACG/releases/download/v1.28.5/manyacg-v1.28.5-linux-arm64.tar.gz
+	sha256sums_aarch64 = 2c84557fb9524bf6ffec494262e83bdc34110fa7397902be66a24a2ff4d2ff68
 
 pkgname = manyacg-bin
