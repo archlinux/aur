@@ -1,12 +1,12 @@
 pkgbase = blender-launcher-v2-bin
 	pkgdesc = Blender Launcher is a standalone software client that provides management for stable, daily and experimental builds of Blender 3D. It is a free open source project available for 64-bit Windows and Linux (GLIBC 2.31 and higher) operating systems.
-	pkgver = 2.8.3
+	pkgver = 2.9.0
 	pkgrel = 1
 	url = https://github.com/Victor-IX/Blender-Launcher-V2
 	arch = x86_64
 	license = GPL-3.0
 	depends = glibc
-	source_x86_64 = https://github.com/Victor-IX/Blender-Launcher-V2/releases/download/v2.8.3/Blender_Launcher_v2.8.3_Linux_x64.zip
-	sha256sums_x86_64 = 0c51956bdf858c818ac0411ab35f631f66a25fc6680db38ad6c62e479c721e99
+	source_x86_64 = https://github.com/Victor-IX/Blender-Launcher-V2/releases/download/v2.9.0/Blender_Launcher_v2.9.0_Linux_x64.zip
+	sha256sums_x86_64 = 58c00527e097657e24ac588a1b44f4ba974880f3d4a2b1c960cdf30396c4ca94
 
 pkgname = blender-launcher-v2-bin
