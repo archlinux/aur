@@ -5,17 +5,17 @@
 # path file is installed).
 pkgname=python-nvidia-cutlass-dsl-libs-core
 _pypi=nvidia_cutlass_dsl_libs_core
-pkgver=4.8.0
+pkgver=4.9.1
 pkgrel=1
 pkgdesc='NVIDIA CuTe DSL: Python front end'
 arch=('any')
 url='https://pypi.org/project/nvidia-cutlass-dsl-libs-core/'
 license=('LicenseRef-NVIDIA-Software-License-Agreement')
-depends=('python' 'python-cuda' 'python-numpy' 'python-protobuf' 'python-typing_extensions')
+depends=('python' 'python-cuda-bindings' 'python-packaging' 'python-numpy' 'python-protobuf' 'python-typing_extensions')
 makedepends=('python-installer')
-source=("https://files.pythonhosted.org/packages/85/66/d05f0ae372b80fc757e59d5211d93483c6ff721f574cb68cad84ceb87157/${_pypi}-${pkgver}-py3-none-any.whl")
+source=("https://files.pythonhosted.org/packages/2c/2c/4748fa9fce650f073009ea7118cd4c5ae45e4254520725a4bb825ec035cf/${_pypi}-${pkgver}-py3-none-any.whl")
 noextract=("${source[0]##*/}")
-sha256sums=('b32716d2ed10c185cdbbb6b5c6fca26a3113a60e6e2fe4e2f0cb15966422b621')
+sha256sums=('28e607465f0edc85e73dbcacb3c54d2fb2939f6cbfcbe33cc10035d6b759f4b7')
 
 package() {
   python -m installer --destdir="$pkgdir" "$srcdir/${source[0]##*/}"
