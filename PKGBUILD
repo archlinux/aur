@@ -4,8 +4,8 @@
 # Registry), without compiling anything. The binary is built on Ubuntu 22.04 (glibc 2.35) and
 # runs on Arch.
 pkgname=projetor-missa-bin
-pkgver=1.7.0
-pkgrel=2
+pkgver=1.8.0
+pkgrel=1
 pkgdesc="Projects Catholic Mass slides (ODP/PPTX song files) from a .missa file, with a visual editor (Portuguese UI)"
 arch=('x86_64')
 url="https://gitlab.com/denisfalqueto/projetor-missa"
@@ -30,7 +30,7 @@ source=("projetor-missa-linux-x86_64-${pkgver}.tar.gz::${_packages}/projetor-mis
         'projetor-missa-editor.desktop'
         'projetor-missa.xml')
 # Refresh with `updpkgsums` after publishing a new version.
-sha256sums=('8ac9a661ca7966ef7b12836453fcd2aad90da50603d6e09ecdf435b36f1f2471'
+sha256sums=('7135695c2b947f5ef97e27f09b41299141a960c6c6ce5d6fde8bc478c6c8a333'
             'db0eecc4b5152b2b1073170354c69b9ad504f3c573ac41f5d48d5d854e79ddbf'
             '6d341c1fc6642783bda9847b270e24c7c995560c7dc96e53704103e89963eacc'
             '61ec235ad9c3f4443b2f069f56e813b4574001d0b1925d1dc7ff934a38e1122d')
