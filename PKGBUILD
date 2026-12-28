@@ -2,7 +2,7 @@
 
 pkgname=gmpublisher-bin
 _realname=gmpublisher
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="Workshop Publishing Utility for Garry's Mod, written in Rust & Svelte and powered by Tauri"
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!debug' '!strip')
 source=("${_realname}_linux64.zip::https://github.com/WilliamVenner/${_realname}/releases/download/${pkgver}/${_realname}_linux64.zip"
         "LICENSE::https://raw.githubusercontent.com/WilliamVenner/${_realname}/${pkgver}/LICENSE"
         "${_realname}.png::https://raw.githubusercontent.com/WilliamVenner/${_realname}/${pkgver}/src-tauri/icons/128x128.png")
-sha256sums=('77ae526e0f2ee12914317f13629c16ae097aed6b5b07becd5b542f88beef740a'
+sha256sums=('40e7716aed91edea0dcf2d26744fec9d18bf1ca7e34bfb945c3fd631bcf2735f'
             'd1bfc7a749950924bd5d27dee610ac8933f96badc14a774be796e986b9dcd3aa'
             '5e9fb667ca5095013921970c58b53f984f4ba0836edf6b78876e03861b5f4265')
 
