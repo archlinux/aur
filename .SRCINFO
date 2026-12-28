@@ -1,6 +1,6 @@
 pkgbase = bgrun-bin
 	pkgdesc = Background process runner for development workflows
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/bethropolis/bgrun
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = bgrun-bin
 	provides = bgrun
 	provides = bgrun-daemon
 	arch = aarch64
-	source_aarch64 = bgrun-bin_0.8.0_aarch64.tar.gz::https://github.com/bethropolis/bgrun/releases/download/v0.8.0/bgrun_0.8.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 87371fe097dd0f2e55623bb78ed753edf510634746f3f9524389bad89bced757
+	source_aarch64 = bgrun-bin_0.9.0_aarch64.tar.gz::https://github.com/bethropolis/bgrun/releases/download/v0.9.0/bgrun_0.9.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 599a05d81a0126c9207f3b6e1def4145ae46b8ce0c98f13e4d88b043019f46bb
 	arch = x86_64
-	source_x86_64 = bgrun-bin_0.8.0_x86_64.tar.gz::https://github.com/bethropolis/bgrun/releases/download/v0.8.0/bgrun_0.8.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 91b453d4dabe0c83a2a74b0661a26d48d3e38920eb811f582f47d35c9dcb7c20
+	source_x86_64 = bgrun-bin_0.9.0_x86_64.tar.gz::https://github.com/bethropolis/bgrun/releases/download/v0.9.0/bgrun_0.9.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3ef0bb110b89d97cb14b041cad4604da341417abd5589388af4ec99cae2a6384
 	
 pkgname = bgrun-bin
