@@ -42,6 +42,7 @@ pkgbase = openwebrx-plus
 	optdepends = meshtastic-python: decode Meshtastic messages
 	optdepends = dxlaprs-lora-git: decode LoRa data (LoRaWAN, LoRa APRS, Meshtastic, FANET)
 	optdepends = python-protobuf: decode Meshtastic messages
+	optdepends = python-acme>=1.12.0: obtain and renew TLS certificates from Lets Encrypt
 	optdepends = imagemagick: automatically convert received images to the PNG format
 	optdepends = sox: sound processing tools
 	optdepends = python-paho-mqtt: send decoded signal data to an MQTT broker for further processing by third-party applications
