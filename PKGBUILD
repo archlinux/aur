@@ -3,7 +3,7 @@
 # Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
 pkgname=datamodel-code-generator
-pkgver=0.117.0
+pkgver=0.118.0
 pkgrel=1
 pkgdesc='Generate Python models from JSON Schema, OpenAPI, JSON, and YAML'
 arch=('any')
@@ -84,16 +84,12 @@ optdepends=('python-pysnooper: debug'
 provides=("python-$pkgname=$pkgver")
 conflicts=("python-$pkgname")
 source=("$pkgname::git+$url.git#tag=$pkgver")
-sha256sums=('fe89e29bd3748a7e76e98134a411ee9d7a4f486e85fe41b537db1295bb491ec3')
+sha256sums=('0827e8128ef3bbcb21e2301f614c53549065b8d5abf02ef1e2fa86545094e3e7')
 
 prepare() {
   cd "$pkgname"
   # Remove stale build artifacts
   git clean -dfx
-  # Use the hatch-vcs version shipped by Arch
-  sed -i '/^requires = \[/,/\]/s/"hatch-vcs[<>=!~][^"]*"/"hatch-vcs"/' pyproject.toml
-  # Use the hatchling version shipped by Arch
-  sed -i '/^requires = \[/,/\]/s/"hatchling[<>=!~][^"]*"/"hatchling"/' pyproject.toml
   # python-covdefaults isn't needed to run the tests without coverage reports
   sed -i '/^  "covdefaults",$/d' pyproject.toml
   # python-black 26.12 enables a more compact bracket style in preview mode, which the expected outputs don't use

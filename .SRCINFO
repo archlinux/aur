@@ -1,6 +1,6 @@
 pkgbase = datamodel-code-generator
 	pkgdesc = Generate Python models from JSON Schema, OpenAPI, JSON, and YAML
-	pkgver = 0.117.0
+	pkgver = 0.118.0
 	pkgrel = 1
 	url = https://github.com/datamodel-code-generator/datamodel-code-generator
 	arch = any
@@ -69,9 +69,9 @@ pkgbase = datamodel-code-generator
 	optdepends = python-openapi-spec-validator: validation
 	optdepends = python-prance: validation
 	optdepends = python-watchfiles: watch
-	provides = python-datamodel-code-generator=0.117.0
+	provides = python-datamodel-code-generator=0.118.0
 	conflicts = python-datamodel-code-generator
-	source = datamodel-code-generator::git+https://github.com/datamodel-code-generator/datamodel-code-generator.git#tag=0.117.0
-	sha256sums = fe89e29bd3748a7e76e98134a411ee9d7a4f486e85fe41b537db1295bb491ec3
+	source = datamodel-code-generator::git+https://github.com/datamodel-code-generator/datamodel-code-generator.git#tag=0.118.0
+	sha256sums = 0827e8128ef3bbcb21e2301f614c53549065b8d5abf02ef1e2fa86545094e3e7
 
 pkgname = datamodel-code-generator
