@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=mootool-bin
 _pkgname=MooTool
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Handy tool set for developers.开发者常备小工具"
 arch=('x86_64')
@@ -17,11 +17,11 @@ depends=(
 	'hicolor-icon-theme'
 )
 source=(
-	"${pkgname%-bin}-${pkgver}.rpm::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64-1-64.rpm"
+	"${pkgname%-bin}-${pkgver}.rpm::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x86_64.rpm"
 	"LICENSE-${pkgver}.txt::https://raw.githubusercontent.com/rememberber/MooTool/v${pkgver}/LICENSE.txt"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('523e221c022bfd63a33071ce2b2f3ca5bf26d004455b8ae8b1812c1c3659519d'
+sha256sums=('2f186b6e9f74e6ab57e27ee6b4d57c56ad8bb0f9df6fd89508217a4647ff14bf'
 			'91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333'
 			'1cc9b430ebd57da069aeffe6ec72da5932bdf07148c39e72621cb268d4913a6b')
 makedepends+=('imagemagick')
