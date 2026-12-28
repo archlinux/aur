@@ -1,0 +1,21 @@
+pkgbase = wireless-device-battery-monitor
+	pkgdesc = Show battery levels of wireless mice, keyboards and headsets in the system tray
+	pkgver = 1.1.4
+	pkgrel = 1
+	url = https://github.com/krisgfx9/Wireless-Device-Battery-Monitor
+	arch = x86_64
+	license = LGPL-3.0-or-later
+	makedepends = cmake
+	makedepends = git
+	makedepends = ninja
+	makedepends = pkgconf
+	depends = cairo
+	depends = hicolor-icon-theme
+	depends = gtk4
+	provides = wireless-device-battery-monitor
+	conflicts = wireless-device-battery-monitor
+	options = !debug
+	source = wireless-device-battery-monitor::git+https://github.com/krisgfx9/Wireless-Device-Battery-Monitor.git#tag=v1.1.4
+	sha256sums = ed1c1d50ee2976c5e5d47df994b10829fbb46ee93167d92b047a071939335786
+
+pkgname = wireless-device-battery-monitor
