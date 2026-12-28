@@ -1,9 +1,10 @@
 [Desktop Entry]
-
-Type=Application
-Version=1.0
 Name=Beaver Notes
-Comment=Privacy focused not taking app
-Exec=beaver-notes
+Comment=Open-source notes that live where you choose
+Exec=beaver-notes %F
 Icon=beaver-notes
+Type=Application
+Categories=Utility;TextEditor;Office;
+MimeType=text/markdown;text/plain;
 Terminal=false
+StartupWMClass=beaver-notes

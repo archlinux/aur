@@ -1,63 +1,78 @@
 # Maintainer: bigshans <wo199710@hotmail.com>
 
-_pkgname=beaver-notes
 pkgname=beaver-notes-git
-pkgver=r646.36b2cef
+pkgver=r2332.92d0059a
 pkgrel=1
-epoch=
-pkgdesc="A privacy-focused, cross-platform note-taking application."
-_electron=electron
+pkgdesc="Open-source, local-first workspace for notes, projects, and meetings."
 arch=('x86_64')
 url="https://www.beavernotes.com/"
 license=('MIT')
-depends=(${_electron})
-conflicts=(beaver-notes beaver-notes-bin)
-makedepends=('asar' 'npm' 'yarn' 'nodejs' 'imagemagick' 'libxcrypt-compat')
+depends=('alsa-lib'
+        'cairo'
+        'dbus'
+        'fontconfig'
+        'gdk-pixbuf2'
+        'glib2'
+        'gtk3'
+        'hicolor-icon-theme'
+        'libgcc'
+        'libsoup3'
+        'openssl'
+        'systemd-libs'
+        'webkit2gtk-4.1')
+makedepends=('cargo'
+            'git'
+            'nodejs'
+            'npm'
+            'yarn')
+conflicts=('beaver-notes' 'beaver-notes-bin')
 provides=('beaver-notes')
+options=('!lto')
 source=("git+https://github.com/Beaver-Notes/Beaver-Notes.git#branch=development"
-        "electron-builder.config-2.cjs"
         "beaver-notes.desktop")
 sha256sums=('SKIP'
-            '0312f51fc1b41cfeedd354c5b4c2e492b464d10f631654a6e2dbcbd4ad545fe4'
-            '4475ac27a250fd89667e0c7130863e666725c7f41a605df5a05889515b29cfb3')
+            'SKIP')
 
 pkgver() {
 	cd "${srcdir}/Beaver-Notes"
 	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
+prepare() {
+	cd "Beaver-Notes"
+	export RUSTUP_TOOLCHAIN=stable
+
+	# 安装前端依赖（仓库使用 yarn 1，lockfile 已锁定版本）
+	yarn install --frozen-lockfile
+
+	# 预先拉取 Rust 依赖（Tauri 后端）
+	cargo fetch --locked --manifest-path src-tauri/Cargo.toml --target "$(rustc --print host-tuple)"
+}
+
 build() {
 	cd "Beaver-Notes"
-  cp ../electron-builder.config-2.cjs .
+	export RUSTUP_TOOLCHAIN=stable
 
-	# Build the application
-	yarn install
-	yarn build
-	yarn electron-builder build --config electron-builder.config-2.cjs --linux dir --x64 --config.asar=true
-	
-	# Convert icon to standard conforming png format
-	convert buildResources/icon.ico buildResources/icon.png
+	# Tauri 2 构建：只编二进制，不生成 deb/rpm/AppImage 等打包产物
+	CI=true yarn tauri build --no-bundle --ci
 }
 
 package() {
-    cd "Beaver-Notes"
-	install -dm 755 "$pkgdir"/usr/lib/$_pkgname
-  asar extract ./dist/linux-unpacked/resources/app.asar ./dist/linux-unpacked/resources/app
-	# Copy full application to destiation directory
-	cp -r --no-preserve=ownership --preserve=mode dist/linux-unpacked/resources/app "$pkgdir"/usr/lib/$_pkgname
-	install -dm 755 "$pkgdir"/usr/bin
-	cat >>"$pkgdir"/usr/bin/$_pkgname << EOD
-#!/bin/sh
-exec ${_electron} /usr/lib/beaver-notes/app "\$@"
-EOD
-  chmod +x "$pkgdir"/usr/bin/$_pkgname
-	
-	# Install desktop file
-	install -Dm 644 ../beaver-notes.desktop "$pkgdir"/usr/share/applications/beaver-notes.desktop
-	
-	# Install icon
-	install -Dm 644 buildResources/icon-7.png "$pkgdir"/usr/share/icons/hicolor/256x256/apps/beaver-notes.png
+	cd "Beaver-Notes"
 
-	# Install license
-	install -Dm 644 LICENSE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
+	# 二进制
+	install -Dm 755 src-tauri/target/release/beaver-notes "$pkgdir"/usr/bin/beaver-notes
+
+	# 桌面文件
+	install -Dm 644 ../beaver-notes.desktop "$pkgdir"/usr/share/applications/beaver-notes.desktop
+
+	# 图标（buildResources/icon.png 是 512x512）
+	install -Dm 644 buildResources/icon.png "$pkgdir"/usr/share/icons/hicolor/512x512/apps/beaver-notes.png
+
+	# AppStream 元数据
+	install -Dm 644 flatpak/com.beavernotes.beavernotes.metainfo.xml \
+		"$pkgdir"/usr/share/metainfo/com.beavernotes.beavernotes.metainfo.xml
+
+	# 许可证
+	install -Dm 644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
