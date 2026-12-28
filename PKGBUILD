@@ -1,3 +1,4 @@
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
 pkgname=actual-ai
 pkgver=3.0.1
 pkgrel=1
@@ -20,12 +21,19 @@ sha256sums=('f54e20b8b0d7aa687b6fe56e89f65ad754843159bf6638f01ecb73249ea482df'
 prepare() {
   cd "$pkgname-$pkgver"
   npm pkg set --json allowScripts.better-sqlite3=true
-  npm ci --omit=dev
+  npm ci --omit=dev --cache "$srcdir/npm-cache"
 }
 
 build() {
   cd "$pkgname-$pkgver"
   npm run build
+
+  # Build better-sqlite3 from source instead of shipping its bundled prebuilds;
+  # without prebuilds/ it loads build/Release/better_sqlite3.node
+  cd node_modules/better-sqlite3
+  node-gyp rebuild --release --force_build=1
+  rm -r prebuilds
+  find build -mindepth 1 -not -path build/Release -not -path build/Release/better_sqlite3.node -delete
 }
 
 package() {
