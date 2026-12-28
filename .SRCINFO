@@ -1,10 +1,11 @@
 pkgbase = screengrab-git
-	pkgdesc = Crossplatform tool for grabbing screenshots of your desktop.
-	pkgver = 2.10.0.r4.g0910c3d
+	pkgdesc = Cross-platform tool for grabbing screenshots of your desktop
+	pkgver = 3.3.0.r9.gb25f3ec
 	pkgrel = 1
 	url = https://github.com/lxqt/screengrab
 	arch = i686
 	arch = x86_64
+	arch = aarch64
 	license = GPL-2.0-only
 	makedepends = git
 	makedepends = cmake
@@ -14,9 +15,9 @@ pkgbase = screengrab-git
 	depends = libqtxdg-git
 	depends = hicolor-icon-theme
 	depends = layer-shell-qt
-	provides = screengrab=2.10.0.r4.g0910c3d
+	provides = screengrab
 	conflicts = screengrab
-	source = git+https://github.com/lxqt/screengrab
+	source = git+https://github.com/lxqt/screengrab.git
 	sha256sums = SKIP
 
 pkgname = screengrab-git
