@@ -1,20 +1,25 @@
 pkgbase = ddev-edge-bin
 	pkgdesc = DDEV: a local web development environment (edge)
-	pkgver = 1.25.6
+	pkgver = 1.26.0_alpha1
 	pkgrel = 1
 	url = https://github.com/ddev/ddev
-	license = Apache 2
+	license = Apache-2.0
 	optdepends = bash-completion: subcommand completion support
+	optdepends = cloudflared: ddev share --provider=cloudflared
+	optdepends = ngrok: ddev share with the default provider
+	optdepends = nss: Firefox trust for mkcert certificates
+	optdepends = sudo: add hostnames to /etc/hosts
+	optdepends = xdg-utils: ddev launch and opening URLs
 	depends = docker
 	depends = docker-buildx
-	depends = mkcert
+	depends = ddev-mkcert-bin
 	conflicts = ddev
 	provides = ddev
 	arch = aarch64
-	source_aarch64 = ddev-edge-bin_1.25.6_aarch64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.25.6/ddev_linux-arm64.v1.25.6.tar.gz
-	sha256sums_aarch64 = 45373c8809ba6f60df9bd7f6be6cf2ff5b3abee9ab1902ad98f01a081c28bb8e
+	source_aarch64 = ddev-edge-bin_1.26.0_alpha1_aarch64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-arm64.v1.26.0-alpha1.tar.gz
+	sha256sums_aarch64 = 420b4ef412a5438b7cda5cf73bb61ed305947465aab47f03b828bea51e69894f
 	arch = x86_64
-	source_x86_64 = ddev-edge-bin_1.25.6_x86_64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.25.6/ddev_linux-amd64.v1.25.6.tar.gz
-	sha256sums_x86_64 = 6bb2e9f136f34d13c1a2b3d96d2e52e9cadc76c10e6962ec5f65ec9db4570f4f
+	source_x86_64 = ddev-edge-bin_1.26.0_alpha1_x86_64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-amd64.v1.26.0-alpha1.tar.gz
+	sha256sums_x86_64 = 0054ded76747d767f2e884ac41296fed2a2e28600fa5a0a316b418a49d764142
 	
 pkgname = ddev-edge-bin

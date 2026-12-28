@@ -3,22 +3,22 @@
 # Maintainer: Stas Zhuk <stas.zhuk@ddev.com>
 
 pkgname='ddev-edge-bin'
-pkgver=1.25.6
+pkgver=1.26.0_alpha1
 pkgrel=1
 pkgdesc='DDEV: a local web development environment (edge)'
 url='https://github.com/ddev/ddev'
 arch=('aarch64' 'x86_64')
-license=('Apache 2')
+license=('Apache-2.0')
 provides=('ddev')
 conflicts=('ddev')
-depends=('docker' 'docker-buildx' 'mkcert')
-optdepends=('bash-completion: subcommand completion support')
+depends=('docker' 'docker-buildx' 'ddev-mkcert-bin')
+optdepends=('bash-completion: subcommand completion support' 'cloudflared: ddev share --provider=cloudflared' 'ngrok: ddev share with the default provider' 'nss: Firefox trust for mkcert certificates' 'sudo: add hostnames to /etc/hosts' 'xdg-utils: ddev launch and opening URLs')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/ddev/ddev/releases/download/v${pkgver}/ddev_linux-arm64.v${pkgver}.tar.gz")
-sha256sums_aarch64=('45373c8809ba6f60df9bd7f6be6cf2ff5b3abee9ab1902ad98f01a081c28bb8e')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-arm64.v1.26.0-alpha1.tar.gz")
+sha256sums_aarch64=('420b4ef412a5438b7cda5cf73bb61ed305947465aab47f03b828bea51e69894f')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/ddev/ddev/releases/download/v${pkgver}/ddev_linux-amd64.v${pkgver}.tar.gz")
-sha256sums_x86_64=('6bb2e9f136f34d13c1a2b3d96d2e52e9cadc76c10e6962ec5f65ec9db4570f4f')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-amd64.v1.26.0-alpha1.tar.gz")
+sha256sums_x86_64=('0054ded76747d767f2e884ac41296fed2a2e28600fa5a0a316b418a49d764142')
 
 package() {
   # bin
