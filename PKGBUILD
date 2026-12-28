@@ -13,10 +13,10 @@
 # API); its diff line satisfies the -git AUR gate (pkgver/pkgrel-only
 # diffs never pass it).
 
-_commit='06b761649c1aba0dc9a683e9a2b313afbd9e3428'
+_commit='f1133d843ee934f1693dfbbf80526e5ccd29307d'
 pkgname=python-modelscope-git
 _pkgname=modelscope
-pkgver=1.40.3.r2962.g06b7616
+pkgver=1.40.3.r2963.gf1133d8
 pkgrel=1
 pkgdesc='ModelScope: bring the notion of Model-as-a-Service to life (git version)'
 arch=('any')
