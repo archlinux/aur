@@ -1,6 +1,6 @@
 pkgbase = leantube-bin
 	pkgdesc = lightweight native YouTube client for TV and desktop
-	pkgver = 0.21.0
+	pkgver = 0.21.1
 	pkgrel = 1
 	url = https://github.com/hyperpuncher/leantube
 	arch = x86_64
@@ -14,13 +14,13 @@ pkgbase = leantube-bin
 	depends = sdl3_image
 	depends = sdl3_ttf
 	depends = zlib
-	provides = leantube=0.21.0
+	provides = leantube=0.21.1
 	conflicts = leantube
 	options = !strip
 	options = !debug
-	source_x86_64 = leantube-bin-0.21.0-linux-x64.tar.zst::https://github.com/hyperpuncher/leantube/releases/download/v0.21.0/leantube-linux-x64.tar.zst
-	sha256sums_x86_64 = a957ae3124ef2d8e9606bafe1fe7264fdf285a59f079e477ff91c353203ae513
-	source_aarch64 = leantube-bin-0.21.0-linux-arm64.tar.zst::https://github.com/hyperpuncher/leantube/releases/download/v0.21.0/leantube-linux-arm64.tar.zst
-	sha256sums_aarch64 = 78b887cc1806e85bcf0f8030db7e5cb70b2dc224c890d790fc5b17cc2645e15c
+	source_x86_64 = leantube-bin-0.21.1-linux-x64.tar.zst::https://github.com/hyperpuncher/leantube/releases/download/v0.21.1/leantube-linux-x64.tar.zst
+	sha256sums_x86_64 = c5a79ffc1c6fb7b060e8733ee9100e13af017280e60017e7247be93606773e8c
+	source_aarch64 = leantube-bin-0.21.1-linux-arm64.tar.zst::https://github.com/hyperpuncher/leantube/releases/download/v0.21.1/leantube-linux-arm64.tar.zst
+	sha256sums_aarch64 = ae0ec00cf1171aaab2f1773cfabddf6339bc8831fc1ebc7fab2eb99ae57f3702
 
 pkgname = leantube-bin
