@@ -4,7 +4,7 @@
 # the version and checksum and pushes it with its .SRCINFO.
 
 pkgname=uqexec
-pkgver=0.1.21
+pkgver=0.1.22
 pkgrel=1
 pkgdesc="uQ's Windows app support: install and run .exe and .msi programs in their own sandbox, with app menu entries"
 arch=('x86_64')
@@ -20,10 +20,12 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon
          'oysterav')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 optdepends=('umu-launcher: run apps and games on Proton (multilib)'
+            'gamescope: upscaling (FSR 1, NIS), a choice on each app'
+            'mangohud: frame rate display, a choice on each app'
             'qt6-wayland: run the window natively on Wayland'
             'uq: Windows apps page in uQ Settings')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('955d493dcddc213fb6b8222f8aa80830e993afe181954e2aaa91c54bdb99b3b3')
+sha256sums=('1258adfd13b0923ba625d7844b2d7740965a353f4869feca0d47399290bf8c10')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
