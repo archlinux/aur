@@ -1,15 +1,17 @@
 pkgbase = ffsend
 	pkgdesc = Easily and securely share files from the command line. A Send client.
 	pkgver = 0.2.77
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/timvisee/ffsend
 	arch = x86_64
 	arch = i686
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	makedepends = cmake
-	makedepends = openssl>=1.0
 	depends = ca-certificates
+	depends = glibc
+	depends = libgcc
+	depends = openssl
 	optdepends = xclip: clipboard support
 	options = !lto
 	source = https://gitlab.com/timvisee/ffsend/-/archive/v0.2.77/ffsend-v0.2.77.tar.gz

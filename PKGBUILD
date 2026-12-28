@@ -3,20 +3,25 @@
 
 pkgname=ffsend
 pkgver=0.2.77
-pkgrel=1
+pkgrel=2
 pkgdesc="Easily and securely share files from the command line. A Send client."
 url="https://gitlab.com/timvisee/ffsend"
 license=('GPL-3.0-or-later')
 source=("https://gitlab.com/timvisee/ffsend/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz")
 sha256sums=('c9f94dc548339f516d93ffaa40e305c926cddc4cc0a548e1c13b0ad7a6fecd8d')
 arch=('x86_64' 'i686')
-depends=('ca-certificates')
-makedepends=('cargo' 'cmake' 'openssl>=1.0')
+depends=('ca-certificates' 'glibc' 'libgcc' 'openssl')
+makedepends=('cargo' 'cmake')
 optdepends=('xclip: clipboard support')
 options=(!lto)
 
 prepare() {
     cd "$pkgname-v$pkgver"
+    # Upstream's Cargo.lock pins versions that fail with OpenSSL 4 and current Rust.
+    # Drop these once a new ffsend release updates them.
+    cargo update -p openssl-sys --precise 0.9.119
+    cargo update -p openssl --precise 0.10.82
+    cargo update -p traitobject --precise 0.1.1
     cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
