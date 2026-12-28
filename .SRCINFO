@@ -1,6 +1,6 @@
 pkgbase = corrodex
 	pkgdesc = A native file manager written in Rust with Rune
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/ishaan-jindal/corrodex
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = corrodex
 	depends = libxkbcommon-x11
 	depends = vulkan-icd-loader
 	depends = wayland
-	source = corrodex-0.3.0.tar.gz::https://github.com/ishaan-jindal/corrodex/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 07146db5e0d2383bbfa192d426d251b34f6ab349082bc2b645074fc3dd4d40e0
+	source = corrodex-0.4.0.tar.gz::https://github.com/ishaan-jindal/corrodex/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = c1b9efcc95bbef654d4496d26ed4fcd7da84cbbc78b8b867bcb0fa16ba08eacf
 
 pkgname = corrodex

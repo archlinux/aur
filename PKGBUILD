@@ -1,7 +1,7 @@
 # Maintainer: Ishaan Jindal <ishaanjindal2006@gmail.com>
 
 pkgname=corrodex
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='A native file manager written in Rust with Rune'
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('fontconfig' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libx11' 'libxcb'
          'wayland')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('07146db5e0d2383bbfa192d426d251b34f6ab349082bc2b645074fc3dd4d40e0')
+sha256sums=('c1b9efcc95bbef654d4496d26ed4fcd7da84cbbc78b8b867bcb0fa16ba08eacf')
 
 prepare() {
   cd "$pkgname-$pkgver"
