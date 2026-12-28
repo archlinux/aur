@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 
 pkgname=mirasim
-pkgver=0.0.928
+pkgver=0.0.936
 pkgrel=1
 pkgdesc='Mira (formerly Mirasim) multiplayer AI agent workspace for Claude Code, Codex and more'
 arch=('x86_64' 'aarch64')
@@ -54,10 +54,10 @@ noextract=(
   "Mira-${pkgver}-linux-arm64.deb"
 )
 sha256sums_x86_64=(
-  'd484914331ac6d30716846fa8e96016991d63cb15a2824f6d5cb6767ea9b49b1'
+  '529c1fb4e8cd26a4f5f72885d84fd26e63bcce34d66962518250d9ffb986f5e1'
 )
 sha256sums_aarch64=(
-  'f95a660da2e1776f209673bdbccb40714366dd9d793e2503cdb53f6ddcdfe3e7'
+  'dc52914b1ee9ef3ce2ddf0b7137e5223e0be4403d573d5c06e058a786099ee3d'
 )
 
 package() {
