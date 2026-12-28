@@ -1,7 +1,7 @@
 # Maintainer: Paulo Fino <somepaulo>
 
 pkgname=scribe-bin
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='A native GNOME Markdown editor that renders your document as you type (upstream binary)'
 arch=('x86_64')
@@ -34,7 +34,7 @@ _debrel=1
 _debfile="scribe_${pkgver}-${_debrel}_amd64.deb"
 source=("https://github.com/gnacho/scribe/releases/download/v${pkgver}/${_debfile}")
 noextract=("$_debfile")
-sha256sums=('d211f5a9f3bae02d0cc7f8a2fe610d50eecb7a9e0dee6e6180a335e2424870bd')
+sha256sums=('a3f19c1894c4d61c8e48d509996521838b44270f599b41ee8f56af295427fba5')
 
 package() {
   bsdtar -xf "$srcdir/$_debfile" -C "$srcdir" data.tar.xz
