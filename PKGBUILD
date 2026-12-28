@@ -4,13 +4,13 @@
 pkgname=naiveproxy
 pkgdesc="A Proxy using Chrome's network stack to camouflage traffic with strong censorship resistence and low detectablility."
 pkgver=154.0.8037.49_5
-pkgrel=1
+pkgrel=2
 _pkgver=154.0.8037.49
 _pkgrel=5
 arch=('x86_64')
 url='https://github.com/klzgrad/naiveproxy'
 license=('BSD-3-Clause')
-depends=("gcc-libs" "glibc")
+depends=("glibc" "libgcc")
 makedepends=("ninja" "gn" "ccache" "python")
 checkdepends=("python" "openssl")
 
