@@ -1,7 +1,7 @@
 pkgbase = max-bin
 	pkgdesc = MAX messenger.
 	pkgver = 26.46.0.87845
-	pkgrel = 1
+	pkgrel = 2
 	url = https://max.ru
 	arch = x86_64
 	license = custom:max
@@ -24,6 +24,7 @@ pkgbase = max-bin
 	depends = libglvnd
 	optdepends = gnome-keyring: Fixses startup in Gmome. Store passwords and encryption keys.
 	optdepends = hicolor-icon-theme
+	optdepends = pipewire
 	provides = max
 	conflicts = max
 	options = !strip

@@ -2,7 +2,7 @@
 
 pkgname=max-bin
 pkgver=26.46.0.87845
-pkgrel=1
+pkgrel=2
 
 pkgdesc="MAX messenger."
 arch=("x86_64")
@@ -29,7 +29,7 @@ depends=(
          "libxres"
          "libglvnd"
         )
-optdepends=('gnome-keyring: Fixses startup in Gmome. Store passwords and encryption keys.' 'hicolor-icon-theme')
+optdepends=('gnome-keyring: Fixses startup in Gmome. Store passwords and encryption keys.' 'hicolor-icon-theme' 'pipewire')
 options=('!strip' '!debug')
 
 _app_name="MAX"
@@ -47,6 +47,6 @@ package() {
     mkdir -p "${pkgdir}/usr/bin/"
     ln -sf "/usr/share/max/bin/max" "${pkgdir}/usr/bin/max"
     #Temporary fix for the app to work with calls (rename the libraries that come with the app so that the system ones are used instead).
-    mv "${pkgdir}/usr/share/max/bin/max-service/lib64/libsystemd.so.0" "${pkgdir}/usr/share/max/bin/max-service/lib64/libsystemd.so.0.bak"
-    mv "${pkgdir}/usr/share/max/bin/max-service/lib64/libpcre2-8.so.0" "${pkgdir}/usr/share/max/bin/max-service/lib64/libpcre2-8.so.0.bak"
+    #mv "${pkgdir}/usr/share/max/bin/max-service/lib64/libsystemd.so.0" "${pkgdir}/usr/share/max/bin/max-service/lib64/libsystemd.so.0.bak"
+    #mv "${pkgdir}/usr/share/max/bin/max-service/lib64/libpcre2-8.so.0" "${pkgdir}/usr/share/max/bin/max-service/lib64/libpcre2-8.so.0.bak"
 }
