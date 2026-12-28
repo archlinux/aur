@@ -1,6 +1,6 @@
 pkgbase = soroi-rove
 	pkgdesc = Chromium browser that blocks ads and cookie banners, and that AI apps can use over MCP
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = soroi-rove
 	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
-	source = soroi-rove-0.3.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/rove-v0.3.0.tar.gz
-	sha256sums = 7c942dfeceeb4205c761e50453a97d40cac183ab51265bb1bcae3bc32b4a6d15
+	source = soroi-rove-0.3.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/rove-v0.3.1.tar.gz
+	sha256sums = 21e35937c935d0654faa62c0b92e1bc19e0f1c58d21a4e613da524a24791ec7f
 
 pkgname = soroi-rove
