@@ -36,6 +36,9 @@ makedepends=(
   'pnpm'
   'nodejs'
 )
+checkdepends=(
+  'procps-ng'
+)
 _node="seed.radicle.dev"
 _rid="rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5"
 source=(

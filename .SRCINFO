@@ -6,6 +6,7 @@ pkgbase = radicle-desktop-git
 	url = https://desktop.radicle.dev/
 	arch = x86_64
 	license = GPL-3.0-only
+	checkdepends = procps-ng
 	makedepends = git
 	makedepends = jq
 	makedepends = openssl
