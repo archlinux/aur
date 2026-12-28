@@ -1,6 +1,6 @@
 pkgbase = fava-dashboards
 	pkgdesc = Custom Dashboards for Beancount in Fava
-	pkgver = 2.1.0
+	pkgver = 2.1.1
 	pkgrel = 1
 	url = https://github.com/andreasgerstmayr/fava-dashboards
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = fava-dashboards
 	depends = python
 	depends = python-flask
 	depends = python-yaml
-	source = fava-dashboards-2.1.0.tar.gz::https://github.com/andreasgerstmayr/fava-dashboards/archive/refs/tags/v2.1.0.tar.gz
-	sha256sums = f97884ec31d787c6ffb5d5a93abe7ba4f554de3d92e80ae9c6c362cc18cc2e77
+	source = fava-dashboards-2.1.1.tar.gz::https://github.com/andreasgerstmayr/fava-dashboards/archive/refs/tags/v2.1.1.tar.gz
+	sha256sums = e547d40e0edaf35e1fd00f59ae3b5a1cbfe9fb8dd7ef32a17e48a3a52157dcf2
 
 pkgname = fava-dashboards

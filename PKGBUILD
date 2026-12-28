@@ -1,7 +1,7 @@
 # Maintainer: AlphaJack <alphajack at tuta dot io>
 
 pkgname="fava-dashboards"
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="Custom Dashboards for Beancount in Fava"
 arch=("any")
@@ -10,7 +10,7 @@ license=("MIT")
 depends=("beanquery" "fava" "python" "python-flask" "python-yaml")
 makedepends=("esbuild" "npm" "python-build" "python-hatch-vcs" "python-hatchling" "python-installer" "python-wheel")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f97884ec31d787c6ffb5d5a93abe7ba4f554de3d92e80ae9c6c362cc18cc2e77')
+sha256sums=('e547d40e0edaf35e1fd00f59ae3b5a1cbfe9fb8dd7ef32a17e48a3a52157dcf2')
 
 build(){
  cd "$pkgname-$pkgver/frontend"
