@@ -1,12 +1,16 @@
 pkgbase = sloth-bin
 	pkgdesc = Easy and simple Prometheus SLO (service level objectives) generator
 	pkgver = 0.16.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/slok/sloth
 	arch = x86_64
 	arch = aarch64
 	arch = armv7h
-	license = Apache
+	license = Apache-2.0
+	provides = sloth=0.16.0
+	conflicts = sloth
+	options = !strip
+	options = !debug
 	source_x86_64 = sloth-0.16.0-x86_64::https://github.com/slok/sloth/releases/download/v0.16.0/sloth-linux-amd64
 	sha256sums_x86_64 = 1cecaa50853abbb3669a928612b523df8174d258ea6f2a3c8f048e5fc5af90b2
 	source_aarch64 = sloth-0.16.0-aarch64::https://github.com/slok/sloth/releases/download/v0.16.0/sloth-linux-arm64
