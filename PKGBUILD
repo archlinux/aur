@@ -1,5 +1,5 @@
 pkgname=tamery-bin
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="AI-powered tool for working with Postgres, MySQL, MSSQL, ClickHouse and SQLite."
 arch=('x86_64')
@@ -36,7 +36,7 @@ conflicts=('tamery')
 options=('!strip' '!emptydirs')
 source=('LICENSE')
 sha256sums=('6e2b4f63c7804f533a01a4341929a82fc51ca58e843d134f7556c9cfa057a1a3')
-sha256sums_x86_64=('7631a862ffa9aff50fa31209df795233c0e78615fbed9dacd913a3dce354ac0c')
+sha256sums_x86_64=('983e2eedbe04398349a55d789d336862d341a3d2e774ae8dc4533945fce7f7ba')
 source_x86_64=("tamery-${pkgver}.deb::https://download.tamery.app/versions/${pkgver}/linux/deb/x64")
 
 package() {
