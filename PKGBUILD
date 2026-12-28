@@ -11,7 +11,7 @@ _mingw_commit=6bbf64ca2c67b4571e8bd46024f6cdfe2f9c4875
 _lldbmi_commit=f1fea743bf06a99b6e7f74085bd8c8db47999df5
 _archs="i686 x86_64 armv7 aarch64 arm64ec"
 pkgver="${_llvmver}+${_tag}"
-pkgrel=1
+pkgrel=2
 pkgdesc="A self-contained LLVM/Clang/LLD based mingw-w64 toolchain targeting i686, x86-64, armv7, aarch64, and arm64ec"
 arch=('x86_64')
 url="https://github.com/mstorsjo/llvm-mingw"
@@ -27,9 +27,10 @@ license=(
   'LGPL-2.1-or-later'              # widl
 )
 depends=(
-  'gcc-libs'
   'glibc'
   'libedit'
+  'libgcc'
+  'libstdc++'
   'libxml2'
   'ncurses'
   'sh'
