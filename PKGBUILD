@@ -1,4 +1,4 @@
-# Maintainer: ar4499 <ar4499@gmx.com>
+# Maintainer: ar4499 <ar4499@noreply.codeberg.org>
 _model=dcpj928n
 _device_name=DCP-J928N
 pkgname=brother-dcpj928n
