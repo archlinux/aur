@@ -1,7 +1,7 @@
 # Maintainer: Youcef NAFA <youcef.nafa@gmail.com>
 
 pkgname=python-vastai
-pkgver=1.14.0
+pkgver=1.15.1
 pkgrel=1
 pkgdesc=" Vast.ai Python and CLI API client ."
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python' 'python-xdg' 'python-argcomplete' 'python-requests' 'python-da
 makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel' 'python-poetry-dynamic-versioning')
 optdepends=()
 source=("vastai-${pkgver}.tar.gz::https://pypi.io/packages/source/v/vastai/vastai-${pkgver}.tar.gz")
-sha256sums=('32daeae17eb3b52361a822da4aebf5fa377edd6d93cd3312bd0a76e60d0f5fdf')
+sha256sums=('2401b857207c9abcaa5ee32aee880a5930d5de3c54420ea369cfedf647fd74ce')
 
 prepare() {
   cd "${srcdir}/vastai-${pkgver}"
