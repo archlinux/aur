@@ -1,13 +1,13 @@
 # Maintainer: Marco Ziliani (rylos)
 pkgname=ryface-git
 _pkgname=ryface
-pkgver=0.8.0.r0.g0000000
+pkgver=1.0.0.r0.g0000000
 pkgrel=1
 pkgdesc='Windows Hello-style face login in pure Rust: IR liveness, neural recognition on the CPU (development version)'
 arch=(x86_64 aarch64)
 url='https://github.com/rylos/ryface'
 license=('MIT OR Apache-2.0')
-depends=(pam dbus polkit gcc-libs glibc)
+depends=(pam dbus polkit libgcc glibc)
 makedepends=(cargo git)
 provides=(ryface)
 conflicts=(ryface)
