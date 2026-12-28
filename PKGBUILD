@@ -3,7 +3,7 @@
 # Upstream author: Umputun <https://github.com/umputun>
 
 pkgname=revdiff-bin
-pkgver=1.15.0
+pkgver=1.16.0
 pkgrel=1
 pkgdesc="TUI for reviewing diffs, files, and documents with inline annotations"
 arch=(x86_64 aarch64)
@@ -18,10 +18,10 @@ source=("LICENSE-MIT-$pkgver::$url/raw/v$pkgver/LICENSE"
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/revdiff_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/revdiff_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('155d97114b2d9b7f66181d0ba258aca57f97b8b957dd1662745bf57218c41ef3'
-            'e3ee80484911e8756fe5646d5ca0a4dd9c2b3fc8abe06963ce2417cb5e6c004b'
-            '193c14b77d1ef8dccb2c01362894f91932684191adb2bb2b7768d787422c7a34')
-sha256sums_x86_64=('d2bfcdeb5bd14011d487d57d4c9dc061a2c5e6fbda9658aa4636f3eaa3aefbe8')
-sha256sums_aarch64=('25015da7ed2f34cbf04b543013f5345b6de36c5b7c9e53aba7931e54aabcbf4e')
+            '94ed2f226aab516e259377df879b2dce0d6bdc72984672eabe1e371274f22c33'
+            '05b42d130c8fbf63a373fc1b0cb8ff0c4f3ab0a5785584c9cb34f2ac0c07998c')
+sha256sums_x86_64=('040b37cb3f36c28b99e7cee432fba5b6e03e1cf62b44bbd1a0d333088bde6c69')
+sha256sums_aarch64=('a9c3398353bf688c8219726080df897232f3606f30ff6a96b317ca5ee8ad8d44')
 
 package() {
     install -Dm755 revdiff -t "$pkgdir/usr/bin/"
