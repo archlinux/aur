@@ -22,11 +22,11 @@
 # installation providing them works. The dashboard itself is pure Python and
 # is tested without a GPU; no model weights are bundled.
 pkgname=project-maya-rocm-git
-_tag=v1.2.44
+_tag=v1.2.45
 # Must match LLAMA_CPP_COMMIT in upstream setup.py. build() verifies this,
 # because the vision/engine source stamps hash the same commit string.
 _llama_commit=3cf03257f219afbe7334045ff7c6a06ac68c627d
-pkgver=1.2.44
+pkgver=1.2.45
 pkgrel=1
 pkgdesc='Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)'
 arch=('x86_64')
