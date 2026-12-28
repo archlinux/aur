@@ -2,7 +2,7 @@
 # Place the reviewed vendor archive beside this recipe before building.
 pkgname=mtgpu-s30-dkms
 pkgver=3.1.0
-pkgrel=7
+pkgrel=9
 pkgdesc='Moore Threads MTT S30 kernel module and firmware (Linux 7.x+ DKMS port)'
 arch=('x86_64')
 install='mtgpu-s30-dkms.install'
@@ -26,7 +26,7 @@ source=(
 )
 noextract=("musa_3.1.0-pc_x86.deb")
 sha256sums=('04c286ba452fe0cfbea2c47465f0c48b0659c09b896f05f363feba680dd8efda'
-            '7789b7d085a44cc7d45a27893ea59067382f510a38cc30deb7f652bc4347c0dc'
+            'ce6d6199f70d846525abae3824c6d303d9d470af52c227d2c77bd9e671b266a6'
             '0547f7df55232f6c4fa8999408efbd304ecf6f2bc78d06a3d7648f8f709cf0d9'
             '9a8cdb9d8f7337ff929c751466fb60c0f1195230c826310f9fdda5e091858430'
             'da086117751aa39c9cff0fefb7f4e1c5348a25ead5b2ec4a8d3a328026b3ddc4'
