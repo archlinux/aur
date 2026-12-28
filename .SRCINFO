@@ -1,0 +1,13 @@
+pkgbase = gnome-shell-extension-nowplaying-card
+	pkgdesc = GNOME shell extension to display an animated equalizer in the top panel and a media card for any MPRIS player.
+	pkgver = 1.0.24
+	pkgrel = 1
+	url = https://github.com/epogonii/nowplaying-card
+	arch = any
+	license = GPL-2.0-or-later
+	depends = gnome-shell
+	optdepends = gst-plugins-good: audio spectrum analyzer support
+	source = gnome-shell-extension-nowplaying-card-1.0.24.tar.gz::https://github.com/epogonii/nowplaying-card/archive/refs/tags/v1.0.24.tar.gz
+	sha256sums = 2269ba4d99b07a1a2934f8dc980aea372c0c98820b0c58161b7a4897915c65cc
+
+pkgname = gnome-shell-extension-nowplaying-card
