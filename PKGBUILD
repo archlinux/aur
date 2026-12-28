@@ -1,7 +1,7 @@
 # Maintainer: Capricornus007 <sihaogang at gmail dot com>
 pkgname=xfce4-systemload-plugin-git
 _pkgname=${pkgname%-git}
-pkgver=1.4.1.r4.g7d891ba
+pkgver=1.4.1.r59.gf009405
 pkgrel=1
 pkgdesc='System load plugin for the Xfce panel'
 arch=('i686' 'x86_64')
