@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=net-merge-bin
-pkgver=0.4.7
+pkgver=0.4.8
 pkgrel=1
 pkgdesc="Use all your internet connections at once on Windows, macOS, Linux and Android: per-connection load balancing over Wi-Fi, Ethernet, mobile data and phone tethers"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/net-merge-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/net-merge-linux-aarch64.tar.gz")
-sha256sums_x86_64=('355dbc7c13dcfa13ae467a71a2d33be733cba2acaf948a6296cc70b90299f52c')
-sha256sums_aarch64=('b55c2a579400177c376c834a24df72741529a9e0a27103e74e45a46d6a5e3831')
+sha256sums_x86_64=('8716208bf27a077a1f31eb9b4fb8ec31b43fa97e8be86bf585759395f102cb33')
+sha256sums_aarch64=('acdfb5fec119ad18a824c7b5492b65e4724f91bbba09b2919b1d8f4390e55ef9')
 
 package() {
   install -Dm755 "net-merge" "${pkgdir}/usr/bin/net-merge"
