@@ -1,8 +1,8 @@
 # Maintainer: injiniero <sslapp at gmail dot com>
 pkgname=scid-vs-qt-git
-pkgver=r287.2af8d45
+pkgver=5.0.r287.2af8d45
 pkgrel=1
-pkgdesc="Shane's Chess Information Database"
+pkgdesc="Chess database and analysis program, a Qt 6 version of Scid vs PC"
 arch=(x86_64)
 url="https://sourceforge.net/projects/scid-vs-qt"
 license=('GPL-2.0-or-later')
@@ -15,7 +15,7 @@ sha256sums=('SKIP')
 
 pkgver() {
 	cd "$pkgname"
-	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+	printf "5.0.r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
