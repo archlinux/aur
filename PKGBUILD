@@ -1,7 +1,7 @@
 # Maintainer: Ross Ceb aur@roceb.xyz
 pkgname=glide-browser-bin
 _binaryname=glide-bin
-pkgver=0.1.67a
+pkgver=0.1.68a
 pkgrel=1
 pkgdesc="An extensible and keyboard-focused web browser built on Firefox"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ optdepends=('ffmpeg: H264/AAC/MP3 decoding'
             'pulse-native-provider: Audio support')
 source_x86_64=("glide.linux-x86_64-${pkgver}.tar.xz::${url}/releases/download/${pkgver}/glide.linux-x86_64.tar.xz")
 source_aarch64=("glide.linux-aarch64-${pkgver}.tar.xz::${url}/releases/download/${pkgver}/glide.linux-aarch64.tar.xz")
-sha256sums_x86_64=('1bf55738176c35660e6e26baa264437ee7e46b3f7393fca04e4bf630bb203d90')
-sha256sums_aarch64=('05b9818094ab99ba12e6c0ad783908d0a106b6f62c78737bfad18492d8880733')
+sha256sums_x86_64=('a2a438f6c8fe74b97d6b2dd4b18a9d92502b94cfe9afebc1e70779e3fcfb823c')
+sha256sums_aarch64=('09f6ad611f2f88e178f03cfd5a772f132eae299495e91ed2c3738c9b78749dca')
 
 package() {
 # Create directories
