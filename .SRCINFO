@@ -1,6 +1,6 @@
 pkgbase = threadgrep-bin
 	pkgdesc = Find old AI coding-agent conversations by what was said in them
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/GeiserX/threadgrep
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = threadgrep-bin
 	conflicts = threadgrep
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/GeiserX/threadgrep/releases/download/v0.1.0/threadgrep-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 7e079d4c0b08807137ec6cb730b1d69a897091e03ebbda3688b112241e287d9b
-	source_aarch64 = https://github.com/GeiserX/threadgrep/releases/download/v0.1.0/threadgrep-v0.1.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 9f000c5e5325ec49be040c50bb822bbc585e7dc7ba2b7f115fbdf87d5e39925c
+	source_x86_64 = https://github.com/GeiserX/threadgrep/releases/download/v0.2.0/threadgrep-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 713fa429a67c8ead2c9e95d8e13836b5bac3c67a4e96382b9c3ef27407590d9d
+	source_aarch64 = https://github.com/GeiserX/threadgrep/releases/download/v0.2.0/threadgrep-v0.2.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 7d29b86b721fb56aefa31f4b5050366e1c3f064e344b805cbfb57ff0f9925325
 
 pkgname = threadgrep-bin
