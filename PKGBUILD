@@ -1,21 +1,19 @@
 # Maintainer: hzxiaxz <hzxiaxz at gmail dot com>
-pkgname='koushi-matrix-bin'
-_pkgver='0.42.6'
-pkgver='0.42.6'
-pkgrel='1'
-pkgdesc='Koushi — a Matrix desktop client.'
-arch=('x86_64')
-url='https://github.com/matrix-org/matrix-rust-sdk'
+pkgname=koushi-matrix-bin
+_pkgver='0.43.0-beta.6'
+# Attach the prerelease suffix so vercmp sorts the beta below the final version.
+pkgver=${_pkgver/-/}
+pkgrel=1
+pkgdesc='Koushi — a Matrix desktop client'
+arch=(x86_64)
+url='https://github.com/shinaoka/koushi-matrix'
 license=('MIT OR Apache-2.0')
-depends=('dbus' 'libsecret' 'openssl' 'cairo' 'gdk-pixbuf2' 'glib2' 'hicolor-icon-theme' 'org.freedesktop.secrets' 'hunspell' 'hunspell-dictionary' 'xdg-utils' 'libayatana-appindicator' 'webkit2gtk-4.1' 'gtk3' 'libgcc')
-optdepends=('gst-plugins-good: audio and video playback' 'gst-libav: H.264 and AAC playback')
-provides=('koushi-desktop' 'koushi-matrix')
-conflicts=('koushi-desktop' 'koushi-matrix')
-replaces=()
-# the binaries are already built, makepkg must not strip them or split their debug symbols
-options=('!strip' '!debug')
-source_x86_64=("Koushi_0.42.6_x86_64.tar.gz::https://github.com/shinaoka/koushi-matrix/releases/download/v${_pkgver}/Koushi-linux-x64-pacman.tar.gz")
-sha512sums_x86_64=('bbf1d297cb955ab4ccbc5cba31e08d8af025a88764e366d10df6d073674ff374f5436a65a600ce3e5755b344296357736ce18c14faae2ba6a478ba622353ea34')
+depends=('alsa-lib' 'dbus' 'fontconfig' 'glibc' 'hicolor-icon-theme' 'libx11' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'openssl' 'org.freedesktop.secrets' 'vulkan-icd-loader' 'wayland' 'xdg-utils' 'zstd' 'libgcc')
+provides=(koushi-desktop koushi-matrix)
+conflicts=(koushi-desktop koushi-matrix)
+options=(!strip !debug)
+source_x86_64=("Koushi_${_pkgver}_x86_64.tar.gz::$url/releases/download/v${_pkgver}/Koushi-linux-x64-pacman.tar.gz")
+sha512sums_x86_64=('e5a9187a9311e79b2f8140917d082547cc99916da8a0cb6fba4913098d6ad69e26b978e44e8bd2358d10c2ccb913456f583eea1101af01294c291c58000e122d')
 
 package() {
   cp -a "$srcdir/data/." "$pkgdir/"
