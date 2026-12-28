@@ -12,7 +12,8 @@ _asm_migrate_gui_unit() {
     XDG_RUNTIME_DIR="/run/user/$REAL_UID"
     [ -S "$XDG_RUNTIME_DIR/bus" ] || return 0
 
-    su -l "$REAL_USER" -c "
+    # -s /bin/sh: this is sh syntax, and the login shell may be fish.
+    su -s /bin/sh -l "$REAL_USER" -c "
         XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR
         DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
         export XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS
@@ -106,80 +107,13 @@ post_upgrade() {
     echo ""
 }
 
+# Before the files go: the script is one of them.
+pre_remove() {
+    [ -x /usr/lib/arctis-sound-manager/cleanup-user-session.sh ] && \
+        /usr/lib/arctis-sound-manager/cleanup-user-session.sh || true
+}
+
 post_remove() {
     udevadm control --reload-rules 2>/dev/null || true
-
-    # Clean up the user-level PipeWire virtual sinks and filter-chain configs
-    # that asm-setup deployed to ~/.config/pipewire/. Without this step the
-    # "ghost" Arctis virtual sinks (Game/Chat/Media) keep being loaded by
-    # PipeWire on every login because the .conf files in pipewire.conf.d/
-    # outlive the package — this is what issue #24 reported.
-    #
-    # Audio profiles in ~/.config/arctis_manager/profiles/ are PRESERVED
-    # (matches the `scripts/uninstall.sh --purge` contract) so a future
-    # reinstall picks them back up. To wipe them too, run the standalone
-    # uninstaller:
-    #   curl -fsSL https://raw.githubusercontent.com/loteran/Arctis-Sound-Manager/main/scripts/uninstall.sh | bash -s -- --all --purge
-
-    REAL_USER="${SUDO_USER:-}"
-    if [ -z "$REAL_USER" ]; then
-        echo "==> No SUDO_USER detected — skipping user-level cleanup."
-        echo "    Run as the regular user to finish removing ghost virtual sinks:"
-        echo "    curl -fsSL https://raw.githubusercontent.com/loteran/Arctis-Sound-Manager/main/scripts/uninstall.sh | bash -s -- --purge --yes"
-        return 0
-    fi
-
-    REAL_UID=$(id -u "$REAL_USER")
-    XDG_RUNTIME_DIR="/run/user/$REAL_UID"
-    DBUS_SOCKET="$XDG_RUNTIME_DIR/bus"
-
-    echo "==> Cleaning up user-level configs for ${REAL_USER} (audio profiles preserved)..."
-
-    # Run as the real user; redirect to /dev/null so makepkg's noisy output
-    # doesn't drown the install summary.
-    su -l "$REAL_USER" -c "
-        XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$DBUS_SOCKET
-        export XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS
-
-        # Stop services (best-effort — units may already be gone with the package)
-        for unit in arctis-manager.service arctis-video-router.service arctis-stream-guard.service app-ArctisManager.service arctis-gui.service filter-chain.service; do
-            systemctl --user disable --now \"\$unit\" >/dev/null 2>&1 || true
-        done
-
-        # Remove the PipeWire configs that create ghost virtual sinks
-        rm -f \"\$HOME/.config/pipewire/pipewire.conf.d/10-arctis-virtual-sinks.conf\"
-        rm -f \"\$HOME/.config/pipewire/filter-chain.conf.d/sink-virtual-surround-7.1-hesuvi.conf\"
-        rm -f \"\$HOME/.config/pipewire/filter-chain.conf.d\"/sonar-*.conf
-
-        # Stale user-level systemd unit copies left over from older installs
-        rm -f \"\$HOME/.config/systemd/user/arctis-manager.service\"
-        rm -f \"\$HOME/.config/systemd/user/arctis-video-router.service\"
-                rm -f \"\$HOME/.config/systemd/user/arctis-stream-guard.service\"
-        rm -f \"\$HOME/.config/systemd/user/app-ArctisManager.service\"
-        rm -f \"\$HOME/.config/systemd/user/arctis-gui.service\"
-
-        # The user-level desktop entry asm-setup writes (it shadows the
-        # packaged one by design), otherwise a ghost launcher entry pointing at
-        # a removed asm-gui survives the uninstall.
-        rm -f \"\$HOME/.local/share/applications/ArctisManager.desktop\"
-        rm -f \"\$HOME/.local/share/applications/ArctisManagerSystray.desktop\"
-        update-desktop-database \"\$HOME/.local/share/applications\" >/dev/null 2>&1 || true
-
-        # Disable dinit services if on a dinit system
-        if command -v dinitctl >/dev/null 2>&1; then
-            for svc in arctis-manager arctis-video-router arctis-stream-guard arctis-gui pipewire-filter-chain; do
-                dinitctl disable "$svc" 2>/dev/null || true
-            done
-        fi
-
-        # Reload PipeWire so the ghost sinks disappear immediately,
-        # not on next login
-        if [ -S \"\$DBUS_SOCKET\" ]; then
-            systemctl --user daemon-reload >/dev/null 2>&1 || true
-            systemctl --user restart pipewire pipewire-pulse >/dev/null 2>&1 || true
-        fi
-    " 2>/dev/null || echo "  [!] cleanup as ${REAL_USER} returned non-zero (probably already gone) — safe to ignore."
-
-    echo "  [ok] ghost Arctis virtual sinks removed."
-    echo "  Profiles kept in ~/.config/arctis_manager/profiles/ — delete manually if you want a clean slate."
+    echo "==> Settings and audio profiles kept in ~/.config/arctis_manager/ — delete it for a clean slate."
 }

@@ -1,6 +1,6 @@
 # Maintainer: loteran <https://github.com/loteran>
 pkgname=arctis-sound-manager
-pkgver=1.7.24
+pkgver=1.7.25
 pkgrel=1
 pkgdesc="Linux GUI for SteelSeries Arctis headsets — all GG/Sonar features: mixer, EQ, ANC, mic processing, surround"
 arch=('any')
@@ -76,7 +76,7 @@ optdepends=(
 makedepends=('python-installer' 'uv' 'python-ruamel-yaml')
 install=arctis-sound-manager.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/loteran/Arctis-Sound-Manager/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('47af17d82f6abb100decb3cfccfbe273e135e940ccb3c5015f1bc198bf642878')
+sha256sums=('ddb9887b64c3141214acb234ab56347e37d40bba0f56eb1eba4ea242fc84ad0a')
 
 build() {
     cd "Arctis-Sound-Manager-$pkgver"
@@ -176,6 +176,8 @@ package() {
     # command users are meant to invoke.
     install -Dm755 scripts/restart-user-services.sh \
         "$pkgdir/usr/lib/$pkgname/restart-user-services.sh"
+    install -Dm755 scripts/cleanup-user-session.sh \
+        "$pkgdir/usr/lib/$pkgname/cleanup-user-session.sh"
 
     # PipeWire configs (shared, copied to user dir on first run by asm-setup)
     install -Dm644 scripts/pipewire/10-arctis-virtual-sinks.conf \
