@@ -1,8 +1,8 @@
 # Maintainer: Kostiantyn Kushnir <chpock@gmail.com>
 
 pkgname=repowise
-pkgver=0.65.0
-pkgrel=2
+pkgver=0.66.0
+pkgrel=1
 pkgdesc='Codebase intelligence, CLI, MCP server and web dashboard for AI coding agents'
 arch=('x86_64')
 url='https://github.com/repowise-dev/repowise'
@@ -19,7 +19,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         'collect-web-licenses.py'
         "${_grammars_url}")
 noextract=("${_grammars_wheel}")
-sha256sums=('5701e51b8333aab5b3b2ebaadeaf3ebd8b9b1dc2c04461430ad4d0101e0132ba'
+sha256sums=('04ad39f82b027390ea11f3d2af4d2307ba8a892180afe66ab633ee61a1e3f705'
             '1c6316c1cd1dce80446e855da07199c472cf975d2cf89b8eef8cc23a592bf01c'
             '38d150a56e1f1c4d011b91f167656e2093e872123d1dbb44ce6795bd985f2f74'
             'b8eb4bfabc15976ccac077c97a7d3be8b03edc52ff7636c8c6fd13d10d03deda'
