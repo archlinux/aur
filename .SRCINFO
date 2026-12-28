@@ -1,6 +1,6 @@
 pkgbase = waterfox-bin
 	pkgdesc = Current/modern generation of customizable privacy-conscious web browser.
-	pkgver = 6.7.10
+	pkgver = 6.7.11
 	pkgrel = 1
 	epoch = 1
 	url = https://www.waterfox.net
@@ -20,11 +20,11 @@ pkgbase = waterfox-bin
 	optdepends = alsa-lib: Audio support
 	optdepends = speech-dispatcher: Text-to-Speech
 	optdepends = hunspell-en_US: Spell checking, American English
-	provides = waterfox=6.7.10
+	provides = waterfox=6.7.11
 	conflicts = waterfox
-	source = waterfox-6.7.10-1.tar.bz2::https://cdn.waterfox.com/waterfox/releases/6.7.10/Linux_x86_64/waterfox-6.7.10.tar.bz2
+	source = waterfox-6.7.11-1.tar.bz2::https://cdn.waterfox.com/waterfox/releases/6.7.11/Linux_x86_64/waterfox-6.7.11.tar.bz2
 	source = waterfox.desktop
-	sha512sums = 18a240ded5c17fe5297747186e55ae8afc9eb7d44c28a1478795962ce239523bda23303d7c2e808d32ddfea350620686c310ecaabc9f4fed1e73e525607cf00d
+	sha512sums = c28f3a48cf6974aaf0321bb1885c32e1421a2667f795396c72f48c1439c0285882117a6324d985a704719bb5a1a92efea61d60df54167716aae54e1b4790135c
 	sha512sums = d0237cffceb1f22bcef3479ee192360c069052534cbe6f452bf88e671ba26b7d8d04f6cdbb4f34647277b64136093d703b5f9ac8071fe0d3c80d70b1e1395a84
 
 pkgname = waterfox-bin
