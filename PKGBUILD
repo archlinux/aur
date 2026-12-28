@@ -1,8 +1,8 @@
 # Maintainer: delta-whiplash <delta@delta-net.ovh>
 
 pkgname=compass-browser-bin
-pkgver=20261224.0134
-pkgrel=3
+pkgver=20261226.1200
+pkgrel=1
 pkgdesc="Open-source Arc alternative built on Chromium: spaces, pinned tabs and account-free sync (prebuilt)"
 arch=('x86_64')
 url="https://compassbrowser.org"
@@ -23,7 +23,7 @@ source=(
     "Compass-${pkgver}-linux-x64.tar.xz::https://github.com/Compass-Browser/Compass/releases/download/v${pkgver}/Compass-${pkgver}-linux-x64.tar.xz"
     "LICENSE-${pkgver}::https://raw.githubusercontent.com/Compass-Browser/Compass/main/LICENSE"
 )
-sha256sums=('129a11dcbe1209a1bf4b4a7564d13b5b6d968d43cf49eae80b9e24b37aa59445'
+sha256sums=('a3f69363011cf7305fb9e72d18a2d190904abbbfaac1bad418528b1fe891f4b8'
             '1f131ef0b54360dddad4bad4e9b3e6715c7fe4e93b27720a09136df95c3113a1')
 
 package() {

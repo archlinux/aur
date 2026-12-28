@@ -1,7 +1,7 @@
 pkgbase = compass-browser-bin
 	pkgdesc = Open-source Arc alternative built on Chromium: spaces, pinned tabs and account-free sync (prebuilt)
-	pkgver = 20261224.0134
-	pkgrel = 3
+	pkgver = 20261226.1200
+	pkgrel = 1
 	url = https://compassbrowser.org
 	arch = x86_64
 	license = BSD-3-Clause
@@ -39,9 +39,9 @@ pkgbase = compass-browser-bin
 	provides = compass-browser
 	conflicts = compass-browser
 	options = !strip
-	source = Compass-20261224.0134-linux-x64.tar.xz::https://github.com/Compass-Browser/Compass/releases/download/v20261224.0134/Compass-20261224.0134-linux-x64.tar.xz
-	source = LICENSE-20261224.0134::https://raw.githubusercontent.com/Compass-Browser/Compass/main/LICENSE
-	sha256sums = 129a11dcbe1209a1bf4b4a7564d13b5b6d968d43cf49eae80b9e24b37aa59445
+	source = Compass-20261226.1200-linux-x64.tar.xz::https://github.com/Compass-Browser/Compass/releases/download/v20261226.1200/Compass-20261226.1200-linux-x64.tar.xz
+	source = LICENSE-20261226.1200::https://raw.githubusercontent.com/Compass-Browser/Compass/main/LICENSE
+	sha256sums = a3f69363011cf7305fb9e72d18a2d190904abbbfaac1bad418528b1fe891f4b8
 	sha256sums = 1f131ef0b54360dddad4bad4e9b3e6715c7fe4e93b27720a09136df95c3113a1
 
 pkgname = compass-browser-bin
