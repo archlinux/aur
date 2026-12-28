@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=3code-bin
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 pkgdesc="Economical coding agent"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/3code-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/3code-linux-arm64.tar.gz")
-sha256sums_x86_64=('15e8fc1d4796193c2ea95583e87dbb8392d68646e04ab7ac573f536cfca5126e')
-sha256sums_aarch64=('7a2ddca7bd97491d96be4d5c691a66cfb240cb0a1f2bcbb5aa5dd206c408912f')
+sha256sums_x86_64=('b024809c496a0f59d6fa30a344cfea19e04319e1d02c239ec3fcf70820e4446c')
+sha256sums_aarch64=('e73beade01867e7949842affe569bd23e02b9850eee63e178931f53241324923')
 
 package() {
   install -Dm755 "3code" "${pkgdir}/usr/bin/3code"
