@@ -1,6 +1,6 @@
 pkgbase = iron-proxy-bin
 	pkgdesc = Egress firewall for untrusted workloads
-	pkgver = 0.65.0
+	pkgver = 0.66.1
 	pkgrel = 1
 	url = https://github.com/paradigmxyz/iron-proxy
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = iron-proxy-bin
 	provides = iron-proxy
 	conflicts = iron-proxy
 	options = !debug
-	source_x86_64 = iron-proxy-bin-0.65.0-x86_64.tar.gz::https://github.com/paradigmxyz/iron-proxy/releases/download/v0.65.0/iron-proxy_0.65.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 85df37d1a916216366e32d519a2771b35025dbceb30314850d1086dc4392962e
-	source_aarch64 = iron-proxy-bin-0.65.0-aarch64.tar.gz::https://github.com/paradigmxyz/iron-proxy/releases/download/v0.65.0/iron-proxy_0.65.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 995d37cf04fa5b90e7be872a86dc01b0c3232cf7b224382266bcf3fe888de2bb
+	source_x86_64 = iron-proxy-bin-0.66.1-x86_64.tar.gz::https://github.com/paradigmxyz/iron-proxy/releases/download/v0.66.1/iron-proxy_0.66.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = a688a8981022b57ae04e62fad5253562dbcab106eb6dff514b3b31f0bbfd1a0e
+	source_aarch64 = iron-proxy-bin-0.66.1-aarch64.tar.gz::https://github.com/paradigmxyz/iron-proxy/releases/download/v0.66.1/iron-proxy_0.66.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 6b747e1228d8ad8692cce578f15c3ff354d6ca55704df2cb17cb13b84cb8bb7e
 
 pkgname = iron-proxy-bin
