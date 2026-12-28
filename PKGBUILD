@@ -1,7 +1,7 @@
 # Maintainer: thadah <thadahdenyse@protonmail.com>
 pkgname=commet-bin
 pkgver=0.5.2
-pkgrel=1
+pkgrel=2
 pkgdesc="A client for Matrix focused on providing a feature rich experience while maintaining a simple interface"
 url="https://commet.chat"
 license=('AGPL-3.0-only')
@@ -11,7 +11,6 @@ depends=(
   'at-spi2-core'
   'cairo'
   'fontconfig'
-  'gcc-libs'
   'gdk-pixbuf2'
   'glib2'
   'glibc'
@@ -19,8 +18,10 @@ depends=(
   'harfbuzz'
   'libdrm'
   'libepoxy'
+  'libgcc'
   'libkeybinder3'
   'libsoup3'
+  'libstdc++'
   'libx11'
   'libxcomposite'
   'libxdamage'
