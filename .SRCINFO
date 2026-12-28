@@ -1,6 +1,6 @@
 pkgbase = metapac
 	pkgdesc = multi-backend declarative package manager
-	pkgver = 0.10.3
+	pkgver = 0.10.4
 	pkgrel = 1
 	url = https://github.com/ripytide/metapac
 	arch = i686
@@ -13,7 +13,7 @@ pkgbase = metapac
 	conflicts = metapac
 	options = !debug
 	options = !lto
-	source = metapac-0.10.3.tar.gz::https://static.crates.io/crates/metapac/metapac-0.10.3.crate
-	sha256sums = fefc376b4a916273392890c44b1fa0ee6b191eb832aa59b0de7de8161ee18f04
+	source = metapac-0.10.4.tar.gz::https://static.crates.io/crates/metapac/metapac-0.10.4.crate
+	sha256sums = 0430fa20771991561a3381cf7115dc2ec0b6b6ab5ddd2440366803d595f7b97c
 
 pkgname = metapac

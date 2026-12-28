@@ -1,7 +1,7 @@
 # Maintainer: James Forster <james.forsterer@gmail.com>
 
 pkgname=metapac
-pkgver=0.10.3
+pkgver=0.10.4
 pkgrel=1
 pkgdesc="multi-backend declarative package manager"
 url="https://github.com/ripytide/${pkgname}"
@@ -12,7 +12,7 @@ makedepends=('cargo')
 arch=('i686' 'x86_64' 'armv6h' 'armv7h')
 source=("${pkgname}-${pkgver}.tar.gz::https://static.crates.io/crates/${pkgname}/${pkgname}-${pkgver}.crate")
 options=(!debug !lto)
-sha256sums=('fefc376b4a916273392890c44b1fa0ee6b191eb832aa59b0de7de8161ee18f04')
+sha256sums=('0430fa20771991561a3381cf7115dc2ec0b6b6ab5ddd2440366803d595f7b97c')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
