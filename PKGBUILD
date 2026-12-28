@@ -10,6 +10,7 @@ url="https://codeberg.org/lunacb/${_pkgname}"
 license=('MIT')
 depends=('hare')
 makedepends=('git')
+checkdepends=('hare-json')
 provides=("hare-toml=${pkgver}")
 conflicts=('hare-toml')
 source=("git+${url}")

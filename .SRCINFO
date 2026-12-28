@@ -5,6 +5,7 @@ pkgbase = hare-toml-git
 	url = https://codeberg.org/lunacb/hare-toml
 	arch = any
 	license = MIT
+	checkdepends = hare-json
 	makedepends = git
 	depends = hare
 	provides = hare-toml=0.2.0.r1.gad5daee
