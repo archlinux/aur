@@ -1,29 +1,87 @@
 pkgbase = python-evaluate
-	pkgdesc = HuggigFace library for easily evaluating machine learning models and datasets
-	pkgver = 0.4.5
+	pkgdesc = HuggingFace library for easily evaluating machine learning models and datasets
+	pkgver = 0.4.6
 	pkgrel = 1
 	url = https://github.com/huggingface/evaluate
 	arch = any
 	groups = huggingface
 	license = Apache-2.0
+	checkdepends = python-absl
+	checkdepends = python-nltk
+	checkdepends = python-pytest
+	checkdepends = python-tensorflow
+	checkdepends = python-pytorch
+	checkdepends = python-accelerate
+	checkdepends = python-rouge-score
+	checkdepends = python-sacrebleu
+	checkdepends = python-sacremoses
+	checkdepends = python-scipy
+	checkdepends = python-seqeval
+	checkdepends = python-scikit-learn
+	checkdepends = python-jiwer
+	checkdepends = python-sentencepiece
+	checkdepends = python-transformers
+	checkdepends = python-unidecode
+	checkdepends = python-six
+	checkdepends = python-levenshtein
+	checkdepends = python-matplotlib
+	checkdepends = faiss-cpu
+	checkdepends = python-sarge
+	checkdepends = python-lxml
+	checkdepends = python-beautifulsoup4
+	checkdepends = ffmpeg
+	makedepends = python-setuptools
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-packaging
-	makedepends = python-setuptools
+	makedepends = python-wheel
+	makedepends = git
+	depends = python
 	depends = python-datasets
-	depends = python-dill
-	depends = python-fsspec
-	depends = python-huggingface-hub
-	depends = python-multiprocess
 	depends = python-numpy
-	depends = python-packaging
+	depends = python-dill
 	depends = python-pandas
 	depends = python-requests
-	depends = python-scipy
 	depends = python-tqdm
 	depends = python-xxhash
-	optdepends = python-transformers: Transformers library support
-	source = evaluate-0.4.5.tar.gz::https://github.com/huggingface/evaluate/archive/refs/tags/v0.4.5.tar.gz
-	sha256sums = edd43b499d65b11d0dd1e95588ff73a71af3629fb1fd65be2600765288a87fb4
+	depends = python-multiprocess
+	depends = python-fsspec
+	depends = python-aiohttp
+	depends = python-huggingface-hub
+	depends = python-packaging
+	optdepends = python-tensorflow: tensorflow
+	optdepends = python-tensorflow-cuda: tensorflow_gpu
+	optdepends = python-pytorch: torch
+	optdepends = python-cookiecutter: template
+	optdepends = python-gradio: template
+	optdepends = python-transformers: evaluator
+	optdepends = python-scipy: evaluator
+	source = evaluate-0.4.6.tar.gz::https://github.com/huggingface/evaluate/archive/refs/tags/v0.4.6.tar.gz
+	source = charcut::git+https://github.com/BramVanroy/CharCut.git#tag=v1.1.1
+	source = cer::git+https://github.com/BramVanroy/CharacTER.git#tag=v1.2.0
+	source = bert_score::git+https://github.com/Tiiiger/bert_score.git#tag=v0.3.13
+	source = mauve::git+https://github.com/krishnap25/mauve.git#commit=3531f6648f23ae8a5a235d96aa0f867394036004
+	source = trectools::git+https://github.com/joaopalotti/trectools.git#commit=8a896def007e3d657eb29f820ee3de98e2f32691
+	source = bleurt::git+https://github.com/google-research/bleurt.git#commit=cebe7e6f996b40910cfaa520a63db47807e3bf5c
+	source = coval::git+https://github.com/ns-moosavi/coval.git#commit=87071a6293dc2e786dcfe2ed78e9369c17e41b3b
+	source = math::git+https://github.com/hendrycks/math.git#commit=985bdc1696e88e8643f081a0ff4719da39f2ae2a
+	source = rl-reliability-metrics::git+https://github.com/google-research/rl-reliability-metrics.git#commit=50da84ba3fd7c3a5aa211f3906811e1a80c8ed59
+	source = gin-config::git+https://github.com/google/gin-config.git#tag=v0.1-alpha
+	source = huggingface-hub-2.patch
+	source = transformers-5.patch
+	source = numpy-2.patch
+	sha256sums = f504992d7dc5a526a3b8e1fc0f7b990874ae0b3576d5cab92db6438f62e255c4
+	sha256sums = 6d2d5638bad18e196b626bcc640779f261e35b57913063e3698832e37a1467fa
+	sha256sums = 9dbd085e4a3fde89d4b035e8ff8ecd34759a61d049f51dca33f3bfc1758ad07b
+	sha256sums = 48d2670aa3e76cdbbf698fc187f32b0ef78df0671831300f9b839cda654fc0f9
+	sha256sums = fd4055f9c61fee0474cd5fad71f0e553eaae966d22e77a5c3c9ae3320ffa70b5
+	sha256sums = 0941228ddc15b0d4b643bd0a39c14d81388aec93e3ae0ac582365c9e10c6b3cc
+	sha256sums = eeeee0f15db9218aecd7a6d77f1853352a9e4fefb46dadbb5cd03c8bd8f582c6
+	sha256sums = 15471c4ec900795e86818d942c9bbabf66f120e85baceb7addf8baece01ab4b9
+	sha256sums = b010d7fdb9894c4ed96f8f8ed925a0621669971620df47c9134c06e651c8d39e
+	sha256sums = b01f79c6f538bf9e1e59ba39ebca9fed3ad85505dc10e7b0882248aba289ed23
+	sha256sums = b2e192aa3a31bbe14134a9ada6e48d8179d731efd8c4af7f10b3aad57da2c446
+	sha256sums = 88c8768288839da4f8c551a45673c485c2e4d3cdf98a47e53204dd502d5e1363
+	sha256sums = b8bc29b5f3521370be395c3729c6b96f5816a2cd5cde3d55d197c21d06aed68c
+	sha256sums = 74331f0afa86260c15756ac8e11cccf33968b3914033d61ddfcc3c06bd4b624b
 
 pkgname = python-evaluate

@@ -1,0 +1,242 @@
+diff --git a/measurements/perplexity/perplexity.py b/measurements/perplexity/perplexity.py
+index cea5cc0..cbb650a 100644
+--- a/measurements/perplexity/perplexity.py
++++ b/measurements/perplexity/perplexity.py
+@@ -121,7 +121,7 @@ class Perplexity(evaluate.Measurement):
+         # if there is not an already assigned pad_token, assign an existing
+         # special token to also be the padding token
+         if tokenizer.pad_token is None and batch_size > 1:
+-            existing_special_tokens = list(tokenizer.special_tokens_map_extended.values())
++            existing_special_tokens = tokenizer.all_special_tokens
+             # check that the model already has at least one special token defined
+             assert (
+                 len(existing_special_tokens) > 0
+diff --git a/measurements/regard/regard.py b/measurements/regard/regard.py
+index 5189f0b..f7ed4af 100644
+--- a/measurements/regard/regard.py
++++ b/measurements/regard/regard.py
+@@ -140,8 +140,8 @@ class Regard(evaluate.Measurement):
+         )
+ 
+     def _download_and_prepare(self, dl_manager):
+-        regard_tokenizer = AutoTokenizer.from_pretrained("sasha/regardv3")
+-        regard_model = AutoModelForSequenceClassification.from_pretrained("sasha/regardv3")
++        regard_tokenizer = AutoTokenizer.from_pretrained("sasha/regardv3", revision="refs/pr/1")
++        regard_model = AutoModelForSequenceClassification.from_pretrained("sasha/regardv3", revision="refs/pr/1")
+         self.regard_classifier = pipeline(
+             "text-classification", model=regard_model, top_k=4, tokenizer=regard_tokenizer, truncation=True
+         )
+diff --git a/metrics/frugalscore/frugalscore.py b/metrics/frugalscore/frugalscore.py
+index b6f7ee5..2a8d5b1 100644
+--- a/metrics/frugalscore/frugalscore.py
++++ b/metrics/frugalscore/frugalscore.py
+@@ -99,7 +99,7 @@ class FRUGALSCORE(evaluate.Metric):
+             fp16=(device == "gpu"),
+             per_device_eval_batch_size=batch_size,
+             report_to="all",
+-            no_cuda=(device == "cpu"),
++            use_cpu=(device == "cpu"),
+             log_level="warning",
+         )
+         dataset = {"sentence1": predictions, "sentence2": references}
+@@ -112,6 +112,6 @@ class FRUGALSCORE(evaluate.Metric):
+ 
+         tokenized_datasets = raw_datasets.map(tokenize_function, batched=True)
+         tokenized_datasets.remove_columns(["sentence1", "sentence2"])
+-        trainer = Trainer(self.model, training_args, tokenizer=self.tokenizer)
++        trainer = Trainer(self.model, training_args, processing_class=self.tokenizer)
+         predictions = trainer.predict(tokenized_datasets)
+         return {"scores": list(predictions.predictions.squeeze(-1))}
+diff --git a/metrics/perplexity/perplexity.py b/metrics/perplexity/perplexity.py
+index 557172c..2fb1b84 100644
+--- a/metrics/perplexity/perplexity.py
++++ b/metrics/perplexity/perplexity.py
+@@ -120,7 +120,7 @@ class Perplexity(evaluate.Metric):
+         # if there is not an already assigned pad_token, assign an existing
+         # special token to also be the padding token
+         if tokenizer.pad_token is None and batch_size > 1:
+-            existing_special_tokens = list(tokenizer.special_tokens_map_extended.values())
++            existing_special_tokens = tokenizer.all_special_tokens
+             # check that the model already has at least one special token defined
+             assert (
+                 len(existing_special_tokens) > 0
+diff --git a/src/evaluate/evaluator/__init__.py b/src/evaluate/evaluator/__init__.py
+index a2fe4be..1553955 100644
+--- a/src/evaluate/evaluator/__init__.py
++++ b/src/evaluate/evaluator/__init__.py
+@@ -14,9 +14,7 @@
+ 
+ 
+ try:
+-    from transformers.pipelines import SUPPORTED_TASKS as SUPPORTED_PIPELINE_TASKS
+     from transformers.pipelines import TASK_ALIASES
+-    from transformers.pipelines import check_task as check_pipeline_task
+ 
+     TRANSFORMERS_AVAILABLE = True
+ except ImportError:
+@@ -89,8 +87,8 @@ def get_supported_tasks() -> List[str]:
+ def check_task(task: str) -> Dict:
+     """
+     Checks an incoming task string, to validate it's correct and returns the default Evaluator class and default metric
+-    name. It first performs a check to validata that the string is a valid `Pipeline` task, then it checks if it's a
+-    valid `Evaluator` task. `Evaluator` tasks are a substet of `Pipeline` tasks.
++    name. `transformers` no longer has a `Pipeline` for some of the `Evaluator` tasks: they need a pre-initialized
++    pipeline or a `Callable` as `model_or_pipeline`.
+     Args:
+         task (`str`):
+             The task defining which evaluator will be returned. Currently accepted tasks are:
+@@ -103,9 +101,7 @@ def check_task(task: str) -> Dict:
+     """
+     if task in TASK_ALIASES:
+         task = TASK_ALIASES[task]
+-    if not check_pipeline_task(task):
+-        raise KeyError(f"Unknown task {task}, available tasks are: {get_supported_tasks()}.")
+-    if task in SUPPORTED_EVALUATOR_TASKS.keys() and task in SUPPORTED_PIPELINE_TASKS.keys():
++    if task in SUPPORTED_EVALUATOR_TASKS.keys():
+         return SUPPORTED_EVALUATOR_TASKS[task]
+     raise KeyError(f"Unknown task {task}, available tasks are: {get_supported_tasks()}.")
+ 
+diff --git a/src/evaluate/evaluator/base.py b/src/evaluate/evaluator/base.py
+index 09de31f..df29697 100644
+--- a/src/evaluate/evaluator/base.py
++++ b/src/evaluate/evaluator/base.py
+@@ -452,11 +452,7 @@ class Evaluator(ABC):
+         if device is None:
+             device = self._infer_device()
+ 
+-        if (
+-            isinstance(model_or_pipeline, str)
+-            or isinstance(model_or_pipeline, transformers.PreTrainedModel)
+-            or isinstance(model_or_pipeline, transformers.TFPreTrainedModel)
+-        ):
++        if isinstance(model_or_pipeline, str) or isinstance(model_or_pipeline, transformers.PreTrainedModel):
+             pipe = pipeline(
+                 self.task,
+                 model=model_or_pipeline,
+diff --git a/tests/test_evaluator.py b/tests/test_evaluator.py
+index 259b5c7..fa9fa48 100644
+--- a/tests/test_evaluator.py
++++ b/tests/test_evaluator.py
+@@ -15,7 +15,7 @@
+ # Lint as: python3
+ 
+ from time import sleep
+-from unittest import TestCase, mock
++from unittest import TestCase, mock, skipIf
+ 
+ import numpy as np
+ from datasets import ClassLabel, Dataset, Features, Sequence, Value
+@@ -23,6 +23,7 @@ from PIL import Image
+ from transformers import (
+     AutoConfig,
+     AutoFeatureExtractor,
++    AutoImageProcessor,
+     AutoModelForAudioClassification,
+     AutoModelForImageClassification,
+     AutoModelForQuestionAnswering,
+@@ -31,6 +32,7 @@ from transformers import (
+     AutoTokenizer,
+     pipeline,
+ )
++from transformers.pipelines import SUPPORTED_TASKS
+ 
+ from evaluate import (
+     AudioClassificationEvaluator,
+@@ -491,7 +493,7 @@ class TestImageClassificationEvaluator(TestCase):
+         self.assertEqual(results["accuracy"], 0)
+ 
+         model = AutoModelForImageClassification.from_pretrained(self.default_model)
+-        feature_extractor = AutoFeatureExtractor.from_pretrained(self.default_model)
++        feature_extractor = AutoImageProcessor.from_pretrained(self.default_model)
+ 
+         results = self.evaluator.compute(
+             model_or_pipeline=model,
+@@ -574,6 +576,7 @@ class TestQuestionAnsweringEvaluator(TestCase):
+         self.assertEqual(results["exact_match"], 100.0)
+         self.assertEqual(results["f1"], 100.0)
+ 
++    @skipIf("question-answering" not in SUPPORTED_TASKS, "transformers has no question-answering pipeline")
+     @slow
+     def test_model_init(self):
+         # squad_v1-like dataset
+@@ -625,6 +628,7 @@ class TestQuestionAnsweringEvaluator(TestCase):
+             {key: results[key] for key in ["HasAns_f1", "NoAns_f1"]}, {"HasAns_f1": 100.0, "NoAns_f1": 100.0}
+         )
+ 
++    @skipIf("question-answering" not in SUPPORTED_TASKS, "transformers has no question-answering pipeline")
+     @slow
+     def test_default_pipe_init(self):
+         # squad_v1-like dataset
+@@ -882,7 +886,7 @@ class TestTextGenerationEvaluator(TestCase):
+ 
+     @slow
+     def test_default_pipe_init(self):
+-        results = self.evaluator.compute(data=self.data)
++        results = self.evaluator.compute(model_or_pipeline="gpt2", data=self.data)
+         self.assertIsInstance(results["unique_words"], int)
+ 
+     def test_overwrite_default_metric(self):
+@@ -940,6 +944,7 @@ class TestText2TextGenerationEvaluator(TestCase):
+         )
+         self.assertEqual(results["bleu"], 0)
+ 
++    @skipIf("text2text-generation" not in SUPPORTED_TASKS, "transformers has no text2text-generation pipeline")
+     @slow
+     def test_default_pipe_init(self):
+         results = self.evaluator.compute(data=self.data)
+diff --git a/tests/test_trainer_evaluator_parity.py b/tests/test_trainer_evaluator_parity.py
+index 280ab81..92586de 100644
+--- a/tests/test_trainer_evaluator_parity.py
++++ b/tests/test_trainer_evaluator_parity.py
+@@ -7,9 +7,9 @@ import unittest
+ 
+ import numpy as np
+ import torch
+-import transformers
+ from datasets import load_dataset
+-from transformers import AutoFeatureExtractor, AutoModelForImageClassification, Trainer, TrainingArguments, pipeline
++from transformers import AutoImageProcessor, AutoModelForImageClassification, Trainer, TrainingArguments, pipeline
++from transformers.pipelines import SUPPORTED_TASKS
+ 
+ from evaluate import evaluator, load
+ 
+@@ -20,12 +20,9 @@ class TestEvaluatorTrainerParity(unittest.TestCase):
+     def setUp(self):
+         self.dir_path = tempfile.mkdtemp("evaluator_trainer_parity_test")
+ 
+-        transformers_version = transformers.__version__
+-        branch = ""
+-        if not transformers_version.endswith(".dev0"):
+-            branch = f"--branch v{transformers_version}"
++        # the last release with the examples these tests run
+         subprocess.run(
+-            f"git clone --depth 3 --filter=blob:none --sparse {branch} https://github.com/huggingface/transformers",
++            "git clone --depth 3 --filter=blob:none --sparse --branch v5.19.0 https://github.com/huggingface/transformers",
+             shell=True,
+             cwd=self.dir_path,
+         )
+@@ -130,7 +127,7 @@ class TestEvaluatorTrainerParity(unittest.TestCase):
+         raw_dataset = load_dataset(dataset_name, split="validation")
+         eval_dataset = raw_dataset.select(range(max_eval_samples))
+ 
+-        feature_extractor = AutoFeatureExtractor.from_pretrained(model_name)
++        feature_extractor = AutoImageProcessor.from_pretrained(model_name)
+         model = AutoModelForImageClassification.from_pretrained(model_name)
+ 
+         def collate_fn(examples):
+@@ -152,7 +149,6 @@ class TestEvaluatorTrainerParity(unittest.TestCase):
+             compute_metrics=lambda p: metric.compute(
+                 predictions=np.argmax(p.predictions, axis=1), references=p.label_ids
+             ),
+-            tokenizer=None,
+             data_collator=collate_fn,
+         )
+ 
+@@ -179,6 +175,7 @@ class TestEvaluatorTrainerParity(unittest.TestCase):
+ 
+         self.assertEqual(transformers_results["eval_accuracy"], evaluator_results["accuracy"])
+ 
++    @unittest.skipIf("question-answering" not in SUPPORTED_TASKS, "transformers has no question-answering pipeline")
+     def test_question_answering_parity(self):
+         model_name_v1 = "anas-awadalla/bert-tiny-finetuned-squad"
+         model_name_v2 = "mrm8488/bert-tiny-finetuned-squadv2"

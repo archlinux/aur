@@ -1,0 +1,54 @@
+diff --git a/metrics/cuad/compute_score.py b/metrics/cuad/compute_score.py
+index f35a086..947c40d 100644
+--- a/metrics/cuad/compute_score.py
++++ b/metrics/cuad/compute_score.py
+@@ -114,7 +114,7 @@ def process_precisions(precisions):
+ 
+ def get_aupr(precisions, recalls):
+     processed_precisions = process_precisions(precisions)
+-    aupr = np.trapz(processed_precisions, recalls)
++    aupr = np.trapezoid(processed_precisions, recalls)
+     if np.isnan(aupr):
+         return 0
+     return aupr
+diff --git a/metrics/smape/smape.py b/metrics/smape/smape.py
+index b8292c3..424983b 100644
+--- a/metrics/smape/smape.py
++++ b/metrics/smape/smape.py
+@@ -108,7 +108,7 @@ def symmetric_mean_absolute_percentage_error(y_true, y_pred, *, sample_weight=No
+         weighted average of all output errors is returned.
+         sMAPE output is non-negative floating point. The best value is 0.0.
+     """
+-    y_type, y_true, y_pred, multioutput = _check_reg_targets(y_true, y_pred, multioutput)
++    _, y_true, y_pred, sample_weight, multioutput = _check_reg_targets(y_true, y_pred, sample_weight, multioutput)
+     check_consistent_length(y_true, y_pred, sample_weight)
+     epsilon = np.finfo(np.float64).eps
+     smape = 2 * np.abs(y_pred - y_true) / (np.maximum(np.abs(y_true), epsilon) + np.maximum(np.abs(y_pred), epsilon))
+diff --git a/tests/test_metric_common.py b/tests/test_metric_common.py
+index 014dc0b..726c52d 100644
+--- a/tests/test_metric_common.py
++++ b/tests/test_metric_common.py
+@@ -35,6 +35,9 @@ from .utils import _run_slow_tests, for_all_test_methods, local, slow
+ REQUIRE_FAIRSEQ = {"comet"}
+ _has_fairseq = importlib.util.find_spec("fairseq") is not None
+ 
++# the doctests expect the scalars as NumPy 1 prints them
++np.set_printoptions(legacy="1.25")
++
+ UNSUPPORTED_ON_WINDOWS = {"code_eval"}
+ _on_windows = os.name == "nt"
+ 
+@@ -125,11 +128,11 @@ class LocalModuleTest(parameterized.TestCase):
+         doctest.ELLIPSIS_MARKER = "[...]"
+         metric_module = importlib.import_module(
+             evaluate.loading.evaluation_module_factory(
+-                os.path.join(evaluation_module_type, evaluation_module_name)
++                os.path.join(evaluation_module_type + "s", evaluation_module_name), module_type=evaluation_module_type
+             ).module_path
+         )
+         # run doctest
+-        with self.use_local_metrics():
++        with self.use_local_metrics(evaluation_module_type):
+             results = doctest.testmod(metric_module, verbose=True, raise_on_error=True)
+         self.assertEqual(results.failed, 0)
+         self.assertGreater(results.attempted, 1)

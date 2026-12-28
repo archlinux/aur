@@ -1,0 +1,142 @@
+diff --git a/src/evaluate/commands/evaluate_cli.py b/src/evaluate/commands/evaluate_cli.py
+index 80593c4..b725886 100644
+--- a/src/evaluate/commands/evaluate_cli.py
++++ b/src/evaluate/commands/evaluate_cli.py
+@@ -1,10 +1,11 @@
+ import argparse
+ import os
+ import subprocess
++import tempfile
+ from pathlib import Path
+ 
+ from cookiecutter.main import cookiecutter
+-from huggingface_hub import HfApi, Repository, create_repo
++from huggingface_hub import HfApi, create_repo, upload_folder
+ 
+ from evaluate.utils.logging import get_logger
+ 
+@@ -94,6 +95,22 @@ def main():
+             f"Could not create Space for module at hf.co/spaces/{namespace}/{module_slug}. Make sure this space does not exist already."
+         )
+         raise exception
++
++    with tempfile.TemporaryDirectory() as template_dir:
++        cookiecutter(
++            "https://github.com/huggingface/evaluate/",
++            directory="templates",
++            no_input=True,
++            extra_context=args,
++            output_dir=template_dir,
++        )
++        upload_folder(
++            repo_id=f"{namespace}/{module_slug}",
++            repo_type="space",
++            folder_path=Path(template_dir) / module_slug,
++            commit_message="add module default template",
++        )
++
+     subprocess.run(
+         f"git clone {repo_url}".split(),
+         stderr=subprocess.PIPE,
+@@ -104,23 +121,6 @@ def main():
+         env=os.environ.copy(),
+     )
+ 
+-    repo = Repository(
+-        local_dir=output_dir / module_slug,
+-    )
+-
+-    cookiecutter(
+-        "https://github.com/huggingface/evaluate/",
+-        directory="templates",
+-        no_input=True,
+-        extra_context=args,
+-        output_dir=output_dir,
+-        overwrite_if_exists=True,
+-    )
+-
+-    repo.git_add()
+-    repo.git_commit("add module default template")
+-    repo.git_push()
+-
+     print(
+         INSTRUCTIONS.format(
+             module_name=args["module_name"],
+diff --git a/src/evaluate/hub.py b/src/evaluate/hub.py
+index 8611833..4d0ab64 100644
+--- a/src/evaluate/hub.py
++++ b/src/evaluate/hub.py
+@@ -1,7 +1,7 @@
+ from typing import Dict
+ 
+-import requests
+ from huggingface_hub import dataset_info, model_info
++from huggingface_hub.errors import HfHubHTTPError
+ from huggingface_hub.repocard import metadata_update
+ 
+ from .config import HF_HUB_ALLOWED_TASKS
+@@ -85,12 +85,12 @@ def push_to_hub(
+ 
+     try:
+         dataset_info(dataset_type)
+-    except requests.exceptions.HTTPError:
++    except HfHubHTTPError:
+         logger.warning(f"Dataset {dataset_type} not found on the Hub at hf.co/datasets/{dataset_type}")
+ 
+     try:
+         model_info(model_id)
+-    except requests.exceptions.HTTPError:
++    except HfHubHTTPError:
+         raise ValueError(f"Model {model_id} not found on the Hub at hf.co/{model_id}")
+ 
+     result = {
+diff --git a/tests/test_evaluation_suite.py b/tests/test_evaluation_suite.py
+index ad77c9d..4ea07d6 100644
+--- a/tests/test_evaluation_suite.py
++++ b/tests/test_evaluation_suite.py
+@@ -9,6 +9,10 @@ class TestEvaluationSuite(TestCase):
+         # Check that the EvaluationSuite loads successfully
+         self.evaluation_suite = EvaluationSuite.load("evaluate/evaluation-suite-ci")
+ 
++        # The suite uses the dataset's old name, without its namespace
++        for task in self.evaluation_suite.suite:
++            task.data = "stanfordnlp/imdb"
++
+         # Setup a dummy model for usage with the EvaluationSuite
+         self.dummy_model = DummyTextClassificationPipeline()
+ 
+diff --git a/tests/test_hub.py b/tests/test_hub.py
+index 055996b..ed524eb 100644
+--- a/tests/test_hub.py
++++ b/tests/test_hub.py
+@@ -1,10 +1,10 @@
+ import glob
+ from unittest import TestCase
+-from unittest.mock import patch
++from unittest.mock import Mock, patch
+ 
+ import pytest
+-import requests
+ import yaml
++from huggingface_hub.errors import HfHubHTTPError
+ 
+ from evaluate.hub import push_to_hub
+ from tests.test_metric import DummyMetric
+@@ -142,7 +142,7 @@ class TestHub(TestCase):
+ 
+     def test_push_metric_invalid_dataset_type(self, metadata_update):
+         with patch("evaluate.hub.dataset_info") as mock_dataset_info:
+-            mock_dataset_info.side_effect = requests.HTTPError()
++            mock_dataset_info.side_effect = HfHubHTTPError("404 Client Error", response=Mock())
+             push_to_hub(
+                 model_id="username/repo",
+                 metric_value=self.result["accuracy"],
+@@ -160,7 +160,7 @@ class TestHub(TestCase):
+ 
+     def test_push_metric_invalid_model_id(self, metadata_update):
+         with patch("evaluate.hub.model_info") as mock_model_info:
+-            mock_model_info.side_effect = requests.HTTPError()
++            mock_model_info.side_effect = HfHubHTTPError("404 Client Error", response=Mock())
+             with pytest.raises(ValueError):
+                 push_to_hub(
+                     model_id="username/bad-repo",
