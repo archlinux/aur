@@ -2,7 +2,7 @@
 # pkgver is rewritten from the git tag by .github/workflows/release.yml.
 
 pkgname=archtoys
-pkgver=1.3.1
+pkgver=1.3.2
 pkgrel=1
 pkgdesc="PowerToys-style tools for Linux: color picker, text extractor, screen ruler"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('tesseract: Text Extractor (Archtoys can also install it when you tu
             'tesseract-data-osd: lets Text Extractor find the writing system by itself')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Mujtaba1i/Archtoys/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e9a75504ac8355b25c7b99beab57ce06a8fe1d181d424db9c4378128e5903aea')
+sha256sums=('2b299b4bceeebef4d3564b5bf832459511e8f66d7abf8faf993a10ab6b6f0b5e')
 
 prepare() {
   cd "Archtoys-${pkgver}"
