@@ -2,7 +2,7 @@ pkgbase = markr-bin
 	pkgdesc = Fast screenshot annotation tool for Wayland (prebuilt)
 	pkgver = 1.2.0
 	pkgrel = 1
-	url = https://git.arch-box.net/LukasVH/markr
+	url = https://git.arch-box.net/fastr/markr
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = fontconfig
@@ -22,7 +22,7 @@ pkgbase = markr-bin
 	conflicts = markr
 	options = !strip
 	options = !debug
-	source = https://git.arch-box.net/LukasVH/markr/releases/download/v1.2.0/markr-1.2.0-x86_64-linux.tar.gz
+	source = https://git.arch-box.net/fastr/markr/releases/download/v1.2.0/markr-1.2.0-x86_64-linux.tar.gz
 	sha256sums = bb05886fd77306e59c0637d7524d67dc506211f30973ecc4a43525481ee90b93
 
 pkgname = markr-bin
