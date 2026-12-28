@@ -1,7 +1,7 @@
 # Maintainer: JoveYu <yushijun110@126.com>
 
 pkgname=orca-slicer-bin
-pkgver=2.5.4
+pkgver=2.5.5
 pkgrel=1
 pkgdesc="G-code generator for 3D printers"
 arch=('x86_64')
@@ -15,7 +15,7 @@ conflicts=("orca-slicer")
 options=(!strip !zipman !debug)
 appimage="OrcaSlicer_Linux_AppImage_Ubuntu2404_V${pkgver}.AppImage"
 source=("${url}/releases/download/v${pkgver}/${appimage}")
-sha512sums=('95f3b50cc21c50cb5ba67cf1bf2869bdbcd52d0a6a0654a1d1c8832b5a8495e731e3fc801b8f9b8a29246b6b74035fd555392900ab2637d07e39eb32055caf8f')
+sha512sums=('155c4050566a63e637ee450e91b27aa2abd2c9382d49d0d765734162dd1ab3ced631641781652745fd42cede2f8577b41190d196e2bb71423b7aa49f3a813156')
 
 prepare() {
   chmod +x ${appimage}
