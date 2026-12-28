@@ -1,12 +1,12 @@
 pkgbase = php-codesniffer-phpcsutils
 	pkgdesc = A set of utilities to aid developers of sniffs for PHP_CodeSniffer
-	pkgver = 1.2.3
+	pkgver = 1.2.4
 	pkgrel = 1
 	url = https://github.com/PHPCSStandards/PHPCSUtils
 	arch = any
-	license = LGPL
+	license = LGPL-3.0-only
 	depends = php-codesniffer
-	source = php-codesniffer-phpcsutils-1.2.3.tar.gz::https://github.com/PHPCSStandards/PHPCSUtils/archive/refs/tags/1.2.3.tar.gz
-	b2sums = 575b0fa8286f11b2a0aa4f09f6c183e80e203ba974eb685da34968d86dd8732bbb394224e6e09d1a4654bf3df53613745226e40967b86c111437a37166de6745
+	source = php-codesniffer-phpcsutils-1.2.4.tar.gz::https://github.com/PHPCSStandards/PHPCSUtils/archive/refs/tags/1.2.4.tar.gz
+	b2sums = 0e7713f69458e452671dcfd319d45fa55658144f1ecece6f25e3b6cc30a50fd4b58807b6e58bff340481a2a2774170378cf08d007c3a0fcab58fc18635faeccc
 
 pkgname = php-codesniffer-phpcsutils
