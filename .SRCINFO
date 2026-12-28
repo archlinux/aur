@@ -1,6 +1,6 @@
 pkgbase = edex-de
 	pkgdesc = eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop
-	pkgver = 4.16.4
+	pkgver = 4.16.5
 	pkgrel = 1
 	url = https://github.com/eDEX-OS/eDEX-DE
 	install = edex-de.install
@@ -79,7 +79,7 @@ pkgbase = edex-de
 	optdepends = libpulse: eDEX Link "find my laptop" ring (paplay)
 	options = !lto
 	backup = etc/edex-greeter/greeter.toml
-	source = edex-de-4.16.4.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v4.16.4.tar.gz
-	sha256sums = 41c52416b1dc5412925cf8afa7bf176facd97add3ad87769a4ce9477255b2b04
+	source = edex-de-4.16.5.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v4.16.5.tar.gz
+	sha256sums = 9041e672386d355d14eca42d98e6081f7884d36bab11e78acf145554f726c949
 
 pkgname = edex-de
