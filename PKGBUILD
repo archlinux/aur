@@ -3,7 +3,7 @@
 
 pkgname=tcltls
 pkgver=2.0.1
-pkgrel=2
+pkgrel=3
 pkgdesc="OpenSSL extension to Tcl providing TLS/SSL channel capabilities"
 arch=('x86_64' 'aarch64')
 url="https://core.tcl-lang.org/tcltls/home"
@@ -22,7 +22,6 @@ build() {
 		--libdir=/usr/lib \
 		--mandir=/usr/share/man \
 		--enable-64bit \
-		--enable-ssl-fastpath \
 		--enable-hardening \
 		--disable-rpath \
 		--disable-ssl3 \

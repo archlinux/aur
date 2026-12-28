@@ -1,7 +1,7 @@
 pkgbase = tcltls
 	pkgdesc = OpenSSL extension to Tcl providing TLS/SSL channel capabilities
 	pkgver = 2.0.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://core.tcl-lang.org/tcltls/home
 	arch = x86_64
 	arch = aarch64
