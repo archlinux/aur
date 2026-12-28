@@ -2,7 +2,7 @@
 # Made from packaging/aur/PKGBUILD in https://github.com/backmeupplz/riftdoor: packaging/publish.sh fills in the version
 # and the sums from the release's signed SHA256SUMS, and pushes it here.
 pkgname=riftdoor-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Post-quantum private network for all your devices'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -17,9 +17,9 @@ _release=https://github.com/backmeupplz/riftdoor/releases/download/v$pkgver
 source_x86_64=("$_release/riftdoor-$pkgver-amd64.deb")
 source_aarch64=("$_release/riftdoor-$pkgver-arm64.deb")
 source_armv7h=("$_release/riftdoor-$pkgver-armhf.deb")
-sha256sums_x86_64=('f99f6777cf79c941327d39769b63d7b6380511599aba5aaba9e72e57d58fbb37')
-sha256sums_aarch64=('0d24b64f7565aab9f5d34f3098d57ee61963c2f005d7d2ced506a79688e4b38e')
-sha256sums_armv7h=('35d6d2972f44285883fdbdfdf55b029bb7c0f6b5c7a44bf5d0b4123fc6b82aa1')
+sha256sums_x86_64=('7d6aba7f8baf2dc6a6522ab7355a947495f04eaa97d650180c1fba9c114da6bf')
+sha256sums_aarch64=('add5c93ab10cd1183e8d1161bd65737f15bf4d531e27a79177488b5415724279')
+sha256sums_armv7h=('d2f27e78df546f96d943b5a680174499dd99ba0b06546c205446807bd9921c7c')
 
 package() {
   tar -xf data.tar.gz -C "$pkgdir"
