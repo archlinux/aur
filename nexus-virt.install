@@ -1,6 +1,8 @@
 # Privileged helpers carry file capabilities, so only root and members of the
 # "nexus" group may execute them (root:nexus, mode 0750). chgrp must run before
-# setcap: changing ownership clears file capabilities.
+# setcap: changing ownership clears file capabilities. No helper may carry
+# cap_dac_override or cap_dac_read_search (they would let it read any user's
+# home); dist/packaging_test.go enforces this.
 _nexus_helpers() {
     local bin caps
     systemd-sysusers usr/lib/sysusers.d/nexus-virt.conf
@@ -17,6 +19,33 @@ nexus-btrfs cap_sys_admin,cap_fowner+ep
 nexus-dns cap_net_bind_service+ep
 nexus-nft cap_net_admin+ep
 HELPERS
+}
+
+# Directories of the dedicated "nexus" account (/etc/nexus, /etc/nexus/private,
+# /var/lib/nexus). pacman's systemd hook also runs tmpfiles, but the helpers
+# need the account now; never fail the transaction (e.g. in a chroot without a
+# running systemd).
+_nexus_tmpfiles() {
+    systemd-tmpfiles --create usr/lib/tmpfiles.d/nexus-virt.conf 2>/dev/null ||
+        echo ">>> systemd-tmpfiles --create nexus-virt.conf did not finish; run it after boot"
+}
+
+_nexus_setup_help() {
+    echo ">>> Two ways to run Nexus:"
+    echo ">>>"
+    echo ">>> 1. Dedicated 'nexus' account (shared desktops, cluster nodes):"
+    echo ">>>      put config in /etc/nexus/config.yaml (keys/tokens in /etc/nexus/private, 0600)"
+    echo ">>>      usermod --add-subuids 100000-165535 --add-subgids 100000-165535 nexus"
+    echo ">>>      loginctl enable-linger nexus"
+    echo ">>>      systemctl --user -M nexus@ enable --now nexus.service"
+    echo ">>>    Audit 'getent group nexus' and see /usr/share/doc/nexus-virt or"
+    echo ">>>    docs/dedicated-account.md for the hardening checklist."
+    echo ">>>"
+    echo ">>> 2. Personal single-user install: the helpers in /usr/bin are executable"
+    echo ">>>    only by root and the 'nexus' group. Add your user:"
+    echo ">>>      usermod -aG nexus <user>"
+    echo ">>>    log out and back in (or restart the user manager), then"
+    echo ">>>      systemctl --user enable --now nexus.service"
 }
 
 # Earlier versions of this package created the polkit rules directory as
@@ -44,22 +73,19 @@ _nexus_polkit_rule() {
 
 post_install() {
     _nexus_helpers
+    _nexus_tmpfiles
     _nexus_polkit_dir
-    echo ">>> The Nexus privileged helpers in /usr/bin are executable only by root"
-    echo ">>> and the 'nexus' group. Add the user that runs the nexus daemon:"
-    echo ">>>     usermod -aG nexus <user>"
-    echo ">>> then log that user out and back in (or restart its user manager)"
-    echo ">>> before starting nexus.service."
+    _nexus_setup_help
 }
 
 post_upgrade() {
     _nexus_helpers
+    _nexus_tmpfiles
     _nexus_polkit_dir
     _nexus_polkit_rule
-    if [ -z "$(getent group nexus | cut -d: -f4)" ]; then
+    if [ -z "$(getent group nexus | cut -d: -f4)" ] && ! loginctl show-user nexus >/dev/null 2>&1; then
         echo ">>> The Nexus privileged helpers are restricted to the 'nexus' group"
-        echo ">>> (root:nexus, mode 0750) and the group has no members. Add the"
-        echo ">>> user that runs the nexus daemon with 'usermod -aG nexus <user>',"
-        echo ">>> log it out and back in, then restart nexus.service."
+        echo ">>> (root:nexus, mode 0750) and the group has no extra members."
+        _nexus_setup_help
     fi
 }
