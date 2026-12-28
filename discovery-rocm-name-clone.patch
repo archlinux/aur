@@ -1,0 +1,9 @@
+diff --git a/hanzo-engine/src/autotune/discovery.rs b/hanzo-engine/src/autotune/discovery.rs
+--- a/hanzo-engine/src/autotune/discovery.rs
++++ b/hanzo-engine/src/autotune/discovery.rs
+@@ -353,4 +353,4 @@
+         let (device_name, arch) = info.map_or_else(
+             || ("AMD ROCm GPU".into(), "rocm-unknown".into()),
+-            |i| (i.name, i.short_gcn_arch().into()),
++            |i| (i.name.clone(), i.short_gcn_arch().into()),
+         );
