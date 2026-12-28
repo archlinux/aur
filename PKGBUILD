@@ -1,14 +1,14 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=shinymeta
-_pkgver=0.2.1
+_pkgver=0.2.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
 pkgdesc="Export Domain Logic from Shiny using Meta-Programming"
 arch=(any)
 url="https://cran.r-project.org/package=$_pkgname"
-license=('GPL-3.0-only')
+license=('MIT')
 depends=(
   r-callr
   r-fastmap
@@ -40,8 +40,8 @@ optdepends=(
   r-zoo
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e037bae6ddfd43052402e2fc50a2faf4')
-b2sums=('d2448f521d3301da5248758921ef4bde75e1459b073e3498ebeb673a3c73702ed8431574070723c10f026a8988ed9f17d9ae5944f4d311a6c2b3c3dbe3625fbe')
+md5sums=('b4e3731a5cc4371e2e0dd81018ed6409')
+b2sums=('cd17196ae9f3d987cc14e6b7eb5a37adc9e172c2119a5f244bfbba48d9804e453feaca74393dd85695e0d807058b5d390c7c8613a6b82686e3203511afc6e153')
 
 build() {
   mkdir build
@@ -56,4 +56,7 @@ check() {
 package() {
   install -d "$pkgdir/usr/lib/R/library"
   cp -a --no-preserve=ownership "build/$_pkgname" "$pkgdir/usr/lib/R/library"
+
+  install -d "$pkgdir/usr/share/licenses/$pkgname"
+  ln -s "/usr/lib/R/library/$_pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname"
 }

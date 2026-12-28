@@ -1,10 +1,10 @@
 pkgbase = r-shinymeta
 	pkgdesc = Export Domain Logic from Shiny using Meta-Programming
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://cran.r-project.org/package=shinymeta
 	arch = any
-	license = GPL-3.0-only
+	license = MIT
 	checkdepends = r-knitr
 	checkdepends = r-rmarkdown
 	checkdepends = r-stringr
@@ -29,8 +29,8 @@ pkgbase = r-shinymeta
 	optdepends = r-testthat
 	optdepends = r-xfun
 	optdepends = r-zoo
-	source = https://cran.r-project.org/src/contrib/shinymeta_0.2.1.tar.gz
-	md5sums = e037bae6ddfd43052402e2fc50a2faf4
-	b2sums = d2448f521d3301da5248758921ef4bde75e1459b073e3498ebeb673a3c73702ed8431574070723c10f026a8988ed9f17d9ae5944f4d311a6c2b3c3dbe3625fbe
+	source = https://cran.r-project.org/src/contrib/shinymeta_0.2.2.tar.gz
+	md5sums = b4e3731a5cc4371e2e0dd81018ed6409
+	b2sums = cd17196ae9f3d987cc14e6b7eb5a37adc9e172c2119a5f244bfbba48d9804e453feaca74393dd85695e0d807058b5d390c7c8613a6b82686e3203511afc6e153
 
 pkgname = r-shinymeta
