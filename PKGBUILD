@@ -2,7 +2,7 @@
 
 _pkgname="ntsync-iocp"
 pkgname="${_pkgname}-dkms-git"
-pkgver=r272.g58b5ef5
+pkgver=r424.ge9199d9
 pkgrel=1
 pkgdesc="Salkim ntsync kernel module with IOCP support (DKMS)"
 arch=("any")
