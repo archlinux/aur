@@ -1,6 +1,6 @@
 pkgbase = arcmd-bin
 	pkgdesc = Native Markdown editor with a rich-text canvas
-	pkgver = 0.9.5
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/Ciao1019/ArcMD
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = arcmd-bin
 	provides = arcmd
 	conflicts = arcmd
 	options = !debug
-	source_x86_64 = arcmd-bin-0.9.5-x86_64.tar.gz::https://github.com/Ciao1019/ArcMD/releases/download/v0.9.5/arcmd-0.9.5-linux-amd64.tar.gz
-	sha256sums_x86_64 = 7ac0b2d4509005c0b9e5fca0044cdebe0788b2138b6d9a3033ceba04367dcb53
-	source_aarch64 = arcmd-bin-0.9.5-aarch64.tar.gz::https://github.com/Ciao1019/ArcMD/releases/download/v0.9.5/arcmd-0.9.5-linux-arm64.tar.gz
-	sha256sums_aarch64 = 5f2b92400edb9cb5d8583bb8375a382d748bb75703b44fbea2be0abec1390344
+	source_x86_64 = arcmd-bin-1.0.0-x86_64.tar.gz::https://github.com/Ciao1019/ArcMD/releases/download/v1.0.0/arcmd-1.0.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 467a98a5f182c597d2d500838efa94bad4830070ce25a1abb7ed987c1a016e88
+	source_aarch64 = arcmd-bin-1.0.0-aarch64.tar.gz::https://github.com/Ciao1019/ArcMD/releases/download/v1.0.0/arcmd-1.0.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = fab3cc8ca3c4defeca7504528d8f4b5588b420ba08d04cfdef5b8f309aaf3a31
 
 pkgname = arcmd-bin
