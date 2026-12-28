@@ -7,9 +7,9 @@
 # pkgver() regenerates r<revcnt>.<shortsha> at build time; lilac only moves
 # the pinned _commit forward (see lilac.yaml).
 pkgname=douyin-spider-git
-_commit='024e4dc9677dfb1329831c97513e215cd61ee33d'
-pkgver=r147.024e4dc
-pkgrel=4
+_commit='4fa9c6328b37b759d91f7c3d2f75423d9cb8b706'
+pkgver=r148.4fa9c63
+pkgrel=1
 pkgdesc='Douyin (TikTok China) data crawler: works/comments/search, live-room monitoring, private messaging and creator publishing'
 arch=('any')
 url='https://github.com/cv-cat/DouYin_Spider'
@@ -58,7 +58,10 @@ source=(
   'douyin-spider-live-wrapper'
   'douyin-spider-cli.py'
 )
-sha512sums=('b411912e469c31353479ce4d5996a62fb2c87f05ae975e7fad4d23473811eb2a27bae9e0f4c3420f8e73269fd8f9b90feb3869d3c44f02331c1f4f5dab66a211'
+# The git source is validated by the pinned #commit=; per Arch conventions
+# VCS sources use SKIP. A real checksum would break on every _commit bump
+# (lilac moves _commit forward without touching the sums).
+sha512sums=('SKIP'
             '71aa2131f0adcadaecb32abdb86c224df9b43f7f6c269196e9e7993a6b89407c2a62b6ae18c55ce5afecb964537810459289949cebced697490fe4cc420f74d2'
             '577a5908755969932a48227529ad8f266f2815fa6abc2c5436bec2ecc2ef4fce78b8dc9c0df8c0b46e2b75d0c917ae6a989a26ff38970f4829622cad41e0741e'
             '0bd4ee8ca7f7ad80fd365f2129141c56ab163ca8bfcf6c94a87024589f7307cc821bd9a00ee80c9b640666f70c5c0fcd56a971c3c12dbd02b7ca32841c1f5d4a'
