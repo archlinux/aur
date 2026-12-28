@@ -2,7 +2,7 @@
 pkgname=mootool-next-bin
 _pkgname=MooTool-Next-Electron
 _debname=com.rememberber.mootool.next.electron
-pkgver=1.4.2
+pkgver=1.5.1
 _electronversion=43
 pkgrel=1
 pkgdesc="Handy tool set for developers."
@@ -25,7 +25,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('5b608df2148df151167c3d93ed6bb0c7cdb42a63b945d34a10128ac1301cf089'
+sha256sums=('e3bd912e93649da7934cb4cd6023f0da2672f1bf005d2612d79c09180845f55b'
             '91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333'
             '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
             '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
