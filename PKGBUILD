@@ -1,7 +1,7 @@
 #Maintainer: Dmytro Aleksandrov <alkersan@gmail.com>
 
 pkgname=ookla-speedtest-bin
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="Speedtest CLI by Ookla"
 depends=("ca-certificates")
@@ -18,12 +18,12 @@ source_arm=("https://install.speedtest.net/app/cli/ookla-speedtest-${pkgver}-lin
 source_armv6h=("https://install.speedtest.net/app/cli/ookla-speedtest-${pkgver}-linux-armel.tgz")
 source_armv7h=("https://install.speedtest.net/app/cli/ookla-speedtest-${pkgver}-linux-armhf.tgz")
 
-sha256sums_x86_64=('5690596c54ff9bed63fa3732f818a05dbc2db19ad36ed68f21ca5f64d5cfeeb7')
-sha256sums_i686=('9ff7e18dbae7ee0e03c66108445a2fb6ceea6c86f66482e1392f55881b772fe8')
-sha256sums_aarch64=('3953d231da3783e2bf8904b6dd72767c5c6e533e163d3742fd0437affa431bd3')
-sha256sums_arm=('629a455a2879224bd0dbd4b36d8c721dda540717937e4660b4d2c966029466bf')
-sha256sums_armv6h=('629a455a2879224bd0dbd4b36d8c721dda540717937e4660b4d2c966029466bf')
-sha256sums_armv7h=('e45fcdebbd8a185553535533dd032d6b10bc8c64eee4139b1147b9c09835d08d')
+sha256sums_x86_64=('e0ab79b62393c1d8950ac35cbf49385544b7bc515b6d2c354475dbccca055a7d')
+sha256sums_i686=('97356b34b36f81a0bb943c199c138dc58f7b030dc7c5d0251ef7ef44c1e4b1a7')
+sha256sums_aarch64=('ef97c6f3c3717744e71ea986452599251c2f66105b84186fe7a364ebcb2279a6')
+sha256sums_arm=('674354a1a2dbb52a5d4d91391307ab03a4956ba1b7cb8bd822631ae228b8d364')
+sha256sums_armv6h=('674354a1a2dbb52a5d4d91391307ab03a4956ba1b7cb8bd822631ae228b8d364')
+sha256sums_armv7h=('bc184230c0597b5c6c29c92d8087f517064697ee002d529143d6a65ed6fb373c')
 
 package() {
   install -Dm755 "${srcdir}/speedtest" "${pkgdir}/usr/bin/speedtest"
