@@ -1,7 +1,7 @@
 # Maintainer: platun0v <me@platun0v.ru>
 # Contributor: archsal <account@salvanwezel.be>
 pkgname=statlocker-companion
-pkgver=1.2.7
+pkgver=1.2.10
 pkgrel=1
 # Earlier releases were versioned by date (20261110), which sorts above 1.x.
 epoch=1
@@ -17,7 +17,7 @@ source=(
   'statlocker-companion'
   'statlocker-companion.desktop'
 )
-sha256sums=('5551281d15c29655c21d423e4cafc7d0060bea4558607b1cd8ebb10dda38425a'
+sha256sums=('d9ed639d9dcb39793716a185536007b1abee661dc18ddf9d7bb78fbb8985b251'
             '5291ee2cfd48631089ee436d142257db1387720e696e1d2abe5a5278b88256f6'
             '4dbb9c53f625570f1d2efcd5cb5286a8e71b7ce15cb8c5fef9f1438c1da7bc52')
 
