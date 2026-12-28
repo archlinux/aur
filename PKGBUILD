@@ -3,7 +3,7 @@
 # Contributor: Robert Kubosz <kubosz.robert@gmail.com>
 _base=uqbar
 pkgname=python-${_base}
-pkgver=0.10.2
+pkgver=0.10.5
 pkgrel=1
 pkgdesc="Tools for building documentation with Sphinx, Graphviz and LaTeX"
 arch=(any)
@@ -13,7 +13,7 @@ depends=(python-sphinx python-unidecode python-black)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest-cov graphviz)
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('13e6444fd9ccc6e5b4ad9eb6af8aab75b7d215f285176d0c008e6cb3c3e8e57c8bdc131fc25432b71471fb6c06d5d07954bf2288fa58b6980b1ec6bcc501cbb7')
+sha512sums=('2441edb8b46436cd95f2c9a71e39b2861af792e22ecca5d86feae89dd038326bc25fa3537ca40db981369b676a99f2a810258551f70e556f5d3ae21cbdfd2b02')
 
 prepare() {
   cd ${_base}-${pkgver}
