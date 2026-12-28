@@ -1,13 +1,14 @@
 pkgbase = choria
 	pkgdesc = Finally, an MMORPG that's all about grinding and doing chores
 	pkgver = 1.1.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://choria.gitlab.io
 	arch = i686
 	arch = x86_64
 	license = GPL3
 	makedepends = cmake
-	depends = gcc-libs
+	depends = libstdc++
+	depends = libgcc
 	depends = sdl3
 	depends = openal
 	depends = libvorbis
@@ -17,6 +18,8 @@ pkgbase = choria
 	depends = sqlite
 	depends = zlib
 	source = https://gitlab.com/jazztickets/uploads/-/raw/main/choria-1.1.2-17cca1e3-src.tar.gz
+	source = sstream.patch
 	sha256sums = 09dd4460be84fddb6c0d070bc3e3e90b21bd420dd99c43be07df1a7f4b06bfbe
+	sha256sums = 8a74b902d9bf4a0e4b71f1d34e3dc02586f06d0c651b1c60132ef34218c3c297
 
 pkgname = choria

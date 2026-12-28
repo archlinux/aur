@@ -1,0 +1,12 @@
+diff --git a/ext/ae/ae/ui.cpp b/ext/ae/ae/ui.cpp
+index a9b46b8..660ce9f 100644
+--- a/ext/ae/ae/ui.cpp
++++ b/ext/ae/ae/ui.cpp
+@@ -29,6 +29,7 @@
+ #include <tinyxml2/tinyxml2.h>
+ #include <algorithm>
+ #include <regex>
++#include <sstream>
+ 
+ namespace ae {
+ 
