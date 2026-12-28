@@ -1,6 +1,6 @@
 pkgbase = machinist-bin
 	pkgdesc = Software factory infrastructure for AI coding workflows
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/owainlewis/machinist
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = machinist-bin
 	provides = machinist
 	conflicts = machinist
 	options = !debug
-	source_x86_64 = machinist-bin-0.6.0-x86_64.tar.gz::https://github.com/owainlewis/machinist/releases/download/v0.6.0/machinist_0.6.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 7c737c56e9d1ae22642e10a0f4cf678374a5a61853277dbd6f445fa9e42ead04
-	source_aarch64 = machinist-bin-0.6.0-aarch64.tar.gz::https://github.com/owainlewis/machinist/releases/download/v0.6.0/machinist_0.6.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 5babd2c66e09aa079f52e25cba283304dbd208015e76a1f136cab15ecdd95e6e
+	source_x86_64 = machinist-bin-0.7.0-x86_64.tar.gz::https://github.com/owainlewis/machinist/releases/download/v0.7.0/machinist_0.7.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 49905de8b6ee7448904d46484c6ee501e7061a9524f634d78552bc29d0b2fdc0
+	source_aarch64 = machinist-bin-0.7.0-aarch64.tar.gz::https://github.com/owainlewis/machinist/releases/download/v0.7.0/machinist_0.7.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = fc56ef10e597e32eed19e62ac7312d5f56ad86af61d9b446f80cf5d54ee6ebfb
 
 pkgname = machinist-bin
