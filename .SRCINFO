@@ -1,6 +1,6 @@
 pkgbase = uu-linux-hybrid
-	pkgdesc = Unofficial Linux client for NetEase UU using Rust and Wine
-	pkgver = 20261227.1
+	pkgdesc = Unofficial Linux client for NetEase UU Game Booster using Rust and Wine
+	pkgver = 20261229.1
 	pkgrel = 1
 	url = https://github.com/Scarecrow928/uu-linux-hybrid
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = uu-linux-hybrid
 	depends = util-linux
 	options = !debug
 	options = !lto
-	source = uu-linux-hybrid-20261227.1.tar.gz::https://github.com/Scarecrow928/uu-linux-hybrid/archive/refs/tags/v20261227.1.tar.gz
-	sha256sums = eb9936b1b5af3f2e69a940e17b3c44961309ecf1bae701105f15a3a169eb86e9
+	source = uu-linux-hybrid-20261229.1.tar.gz::https://github.com/Scarecrow928/uu-linux-hybrid/archive/refs/tags/v20261229.1.tar.gz
+	sha256sums = 8ed10a601ee22d3f87fb63efdbb10ea4bc6ac800bc1d5b184b92714806b91423
 
 pkgname = uu-linux-hybrid
