@@ -10,7 +10,7 @@
 # the uploaded helper.
 _pkgname=muxflow
 pkgname=muxflow-teejer-git
-pkgver=0.1.58.r2003.gd6a253b9
+pkgver=0.1.58.r2022.g035a9769
 pkgrel=1
 pkgdesc='Graphical IDE for local and remote tmux sessions (Teejer fork, source build)'
 url='https://github.com/Teejer/muxflow'
@@ -22,7 +22,7 @@ provides=('muxflow')
 conflicts=('muxflow')
 options=('!lto' '!debug') # the repo's own Cargo profile controls LTO
 _gitroot='https://github.com/Teejer/muxflow'
-_gitref='v0.1.58-1'
+_gitref='v0.1.58-2'
 source=("${_pkgname}::git+${_gitroot}#tag=${_gitref}")
 sha256sums=('SKIP')
 
