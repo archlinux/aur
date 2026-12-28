@@ -8,9 +8,10 @@ pkgbase = foreman
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
+	depends = bzip2
 	depends = glibc
 	depends = libgcc
-	options = !lto
+	depends = openssl-3
 	source = foreman-1.7.3.tar.gz::https://github.com/Roblox/foreman/archive/v1.7.3.tar.gz
 	b2sums = d092bfeac883e8b5e7d381cfadc2896f2dde63e31d1508678968cf8027a0b4c6f7c6c03917a0898aa039a902d9972e07dfa799ae4745256028baf34a6e46c89f
 
