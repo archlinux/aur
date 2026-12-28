@@ -2,7 +2,7 @@
 
 pkgname=hare-toml
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='TOML implementation for Hare'
 arch=('any')
 url="https://codeberg.org/lunacb/${pkgname}"

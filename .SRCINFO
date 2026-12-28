@@ -1,7 +1,7 @@
 pkgbase = hare-toml
 	pkgdesc = TOML implementation for Hare
 	pkgver = 0.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codeberg.org/lunacb/hare-toml
 	arch = any
 	license = MIT
