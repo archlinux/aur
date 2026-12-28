@@ -3,7 +3,7 @@
 _name=rfc3161-client
 pkgname=python-$_name
 pkgver=1.0.9
-pkgrel=1
+pkgrel=2
 pkgdesc='A Python client for the Time-Stamp Protocol (RFC 3161).'
 arch=('x86_64' 'aarch64')
 url="https://github.com/trailofbits/$_name"
@@ -15,17 +15,12 @@ depends=('python'
          'openssl')
 makedepends=('python-maturin'
              'python-build'
-             'python-installer')
+             'python-installer'
+             'git')
 checkdepends=('python-pytest'
               'python-pretend')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('91dcbf65bc1c9053a857f804cf8b5f1d69e80b0ec11ab37d2364e87b6ef85fa5')
-
-prepare() {
-  cd "$_name-$pkgver"
-  # Use the maturin version shipped by Arch
-  sed -i '/^requires = /s/"maturin *[<>=!~][^"]*"/"maturin"/' pyproject.toml
-}
 
 build() {
   cd "$_name-$pkgver"
