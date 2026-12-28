@@ -1,0 +1,53 @@
+# Native KBUILD.kl recipe for maur-tangled-bin:
+#   - `maur` synthesizes online `download`, offline `verify` (sealed memfd
+#     sha256sum), and offline `extract` (unpacking the prebuilt release
+#     tarball into `$MAUR_SRCDIR/maur-tangled-<ver>-x86_64-linux`).
+#   - `entry package` runs strictly offline (`net:none`, `pivot_root`, Landlock,
+#     hardened seccomp, `map_root=true`) and stages the prebuilt binary,
+#     `tangled-maur` symlink, and license into `$MAUR_PKGDIR`.
+#   - `maur` synthesizes `entry pack` and compiles `PKGBUILD` + `.SRCINFO`
+#     via `maur export`.
+
+meta {
+  name        = "maur-tangled-bin"
+  version     = "0.2.1"
+  release     = 1
+  maintainer  = "s-k <aur at kzhrv most-common gtld>"
+  description = "Tangled / AT Protocol companion bridge for maur (prebuilt binary)"
+  url         = "https://tangled.org/kzhrv.tngl.sh/maur"
+  arch        = ["x86_64"]
+  license     = ["Apache-2.0"]
+  depends     = [
+    "git",
+    "glibc",
+    "libgcc"
+  ]
+  optdepends  = [
+    "maur: sandboxed Arch Linux multi-forge package orchestrator"
+  ]
+  provides    = ["maur-tangled=0.2.1"]
+  conflicts   = ["maur-tangled"]
+  options     = ["!debug", "!strip"]
+  sources     = [
+    "maur-tangled-0.2.1-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v0.2.1/maur-tangled-0.2.1-x86_64-linux.tar.zst"
+  ]
+  sha256sums  = [
+    "1a0e04c08f421c392be4e85153c69416e480d55b89b96b3f34d908dc833288e0"
+  ]
+  feedback_title = "package-feedback"
+  feedback_uri = "at://did:plc:5f755ovzxomwok2cqimzvjfn/org.tangled.track.ticket/1"
+}
+
+entry package {
+  let {
+    NAME   = meta.get name
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+    PKGDIR = env.get MAUR_PKGDIR
+    STAGE  = "$SRCDIR/maur-tangled-${VER}-x86_64-linux"
+  }
+
+  run install -Dm755 "$STAGE/bin/maur-tangled" "$PKGDIR/usr/bin/maur-tangled"
+  run ln -s maur-tangled "$PKGDIR/usr/bin/tangled-maur"
+  run install -Dm644 "$STAGE/share/licenses/maur-tangled/LICENSE" "$PKGDIR/usr/share/licenses/$NAME/LICENSE"
+}
