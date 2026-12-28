@@ -1,10 +1,10 @@
 # Maintainer: eslachance <eslachance@users.noreply.github.com>
 pkgname=winmiddle
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Windows-faithful middle-click autoscroll for Linux (Plasma/Wayland)"
-arch=('any')
-url="https://github.com/eslachance/winscroll"
+arch=('x86_64')
+url="https://github.com/eslachance/winmiddle"
 license=('MIT')
 depends=(
   'python'
@@ -17,23 +17,30 @@ makedepends=(
   'python-installer'
   'python-wheel'
   'python-hatchling'
+  'cmake'
+  'kwin'
 )
 optdepends=(
-  'kwin: focus/cursor helper script (recommended on Plasma)'
+  'kwin: focus/cursor helper script + cursor-hiding effect (recommended on Plasma)'
   'python-gobject: AT-SPI scrollable-under-cursor probing'
   'at-spi2-core: accessibility bus for scroll probing'
 )
 install=winmiddle.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0345ddde37331a952bad271dbbcdc2e049dfc44fc95dc39fa16d55ff319f3f47')
+sha256sums=('1b96d0e062fd0144556d1393b2616457d9f4ddc92e75e2065e098723b210910a')
 
 build() {
-  cd "$srcdir/winscroll-$pkgver"
+  cd "$srcdir/winmiddle-$pkgver"
   python -m build --wheel --no-isolation
+  # KWin effect: hides the real pointer while autoscroll pins it. Tied to the
+  # exact KWin version (KWin skips it after an upgrade) — rebuild this package then.
+  cmake -S kwin-effect -B build-effect -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build-effect
 }
 
 package() {
-  cd "$srcdir/winscroll-$pkgver"
+  cd "$srcdir/winmiddle-$pkgver"
   python -m installer --destdir="$pkgdir" --prefix=/usr dist/*.whl
   bash packaging/install-data.sh "$pkgdir"
+  DESTDIR="$pkgdir" cmake --install build-effect
 }
