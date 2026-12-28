@@ -5,12 +5,12 @@
 _reponame=asid
 pkgname=a-sid
 pkgver=1.0.4
-pkgrel=2
+pkgrel=3
 pkgdesc="Emulation of the C64 MOS 8580 SID analog filter as a VST3 plugin"
 arch=(x86_64 aarch64)
 url='https://www.orastron.com/asid'
-license=(GPL3 MIT)
-depends=(glibc gcc-libs libxcb)
+license=(GPL-3.0-only MIT)
+depends=(glibc libgcc libstdc++ libxcb)
 makedepends=(vst3sdk)
 optdepends=('vst3-host: for loading the VST3 plugin')
 groups=(pro-audio vst3-plugins)
