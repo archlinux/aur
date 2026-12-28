@@ -1,6 +1,6 @@
 # Maintainer: Isaías Rodríguez <isurwars@gmail.com>
 pkgname=correlation
-pkgver=5.0.0
+pkgver=5.1.0
 pkgrel=1
 pkgdesc="Analysis tool for liquid and amorphous solid structures"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('AGPL-3.0-only')
 depends=('intel-oneapi-tbb' 'hdf5' 'arrow' 'fontconfig' 'freetype2' 'libxcb' 'fftw' 'vulkan-icd-loader')
 makedepends=('cmake' 'ninja' 'rust' 'pkgconf' 'vulkan-headers')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c0e9617bb291bace9fcbe16c727985e6610239cc480cc091f678584f5fbd657b')
+sha256sums=('788cbf81adf175aec2247ab0434d509d7ff92905bddbbf90f31c933f855c8b1e')
 
 prepare() {
   cmake -B build -S "Correlation-${pkgver}" \
