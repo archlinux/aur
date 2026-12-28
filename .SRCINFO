@@ -1,0 +1,31 @@
+pkgbase = python-qiskit-sqd
+	pkgdesc = Sample-based Quantum Diagonalization
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Qiskit/qiskit-sqd
+	arch = x86_64
+	license = Apache-2.0
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = nanobind
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-scikit-build-core
+	depends = libgcc
+	depends = libquadmath
+	depends = libstdc++
+	depends = python-coheriq
+	depends = python-jax
+	depends = python-jaxlib
+	depends = python-numpy
+	depends = python-pyscf
+	depends = python-qiskit
+	depends = python-scipy
+	conflicts = python-qiskit-addon-sqd
+	replaces = python-qiskit-addon-sqd
+	source = qiskit-sqd::git+https://github.com/Qiskit/qiskit-sqd.git#tag=1.0.0
+	source = qiskit-sqd-hpc::git+https://github.com/Qiskit/qiskit-sqd-hpc.git#commit=2cfc67c4c955dacec4aaa16dce1c1456ba4c2dba
+	b2sums = 60e1299a82afae6674ba5c9e3f357dfb5222e804128a0d4d2cd062d1712cee0cd933a2c02da98f309424682a8930a67ae94cd2618e125eb30af06e84a614bd8b
+	b2sums = d15b2cfff80391cbe53065765417f7afb9381a85c96081730283b414723e8745c139817da7bdc87a7e32c09a1ba7b60a50ce82bb65bde1f3e2f9cd288e1077c6
+
+pkgname = python-qiskit-sqd
