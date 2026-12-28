@@ -1,6 +1,6 @@
 pkgbase = mithka-bin
 	pkgdesc = A fast, compact Telegram client built with Flutter and TDLib
-	pkgver = 1.16.11
+	pkgver = 1.17.7
 	pkgrel = 1
 	url = https://mithka.ieb.app
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = mithka-bin
 	conflicts = mithka
 	options = !strip
 	options = !debug
-	source = mithka-1.16.11-LICENSE::https://raw.githubusercontent.com/iebb/mithka/v1.16.11/LICENSE
-	source = mithka-1.16.11-icon::https://raw.githubusercontent.com/iebb/mithka/v1.16.11/assets/app_icon.png
+	source = mithka-1.17.7-LICENSE::https://raw.githubusercontent.com/iebb/mithka/v1.17.7/LICENSE
+	source = mithka-1.17.7-icon::https://raw.githubusercontent.com/iebb/mithka/v1.17.7/assets/app_icon.png
 	sha256sums = 8320bc58c5839b20a4e9f7531d13082336a9ff0a2599fe2a9d9a6faf4bee47fa
 	sha256sums = 8010ea96d90e816f8c080597bf6616466d475395610c749e3bea311519fec7fc
-	source_x86_64 = mithka-1.16.11-20261220-linux-x64.tar.gz::https://github.com/iebb/mithka/releases/download/v1.16.11/mithka-1.16.11-20261220-linux-x64.tar.gz
-	sha256sums_x86_64 = 185a40dbe274c83f4971930127ad8199c464347acb04266ff1a55dd477cedbb7
-	source_aarch64 = mithka-1.16.11-20261220-linux-arm64.tar.gz::https://github.com/iebb/mithka/releases/download/v1.16.11/mithka-1.16.11-20261220-linux-arm64.tar.gz
-	sha256sums_aarch64 = 882860af0b982557f4e11e379e3d07460e7bd05f31a2308ca110ac5cfd346aa5
+	source_x86_64 = mithka-1.17.7-20261228-linux-x64.tar.gz::https://github.com/iebb/mithka/releases/download/v1.17.7/mithka-1.17.7-20261228-linux-x64.tar.gz
+	sha256sums_x86_64 = d214178d124b483d7adfc9e5fd5df0fdac052240b1897b0de18edbb0283f2954
+	source_aarch64 = mithka-1.17.7-20261228-linux-arm64.tar.gz::https://github.com/iebb/mithka/releases/download/v1.17.7/mithka-1.17.7-20261228-linux-arm64.tar.gz
+	sha256sums_aarch64 = c6cf105fb9a6c9d2d7a5637c0aba8e914e2d328fd3c3dc1d1a11a295ad2d7d3d
 
 pkgname = mithka-bin

@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=mithka-bin
-pkgver=1.16.11
+pkgver=1.17.7
 pkgrel=1
 pkgdesc="A fast, compact Telegram client built with Flutter and TDLib"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ conflicts=('mithka')
 options=('!strip' '!debug')
 
 # The release date (20261115) is part of the asset file names.
-_tagdate=20261220
+_tagdate=20261228
 source=(
     "mithka-${pkgver}-LICENSE::https://raw.githubusercontent.com/iebb/mithka/v${pkgver}/LICENSE"
     "mithka-${pkgver}-icon::https://raw.githubusercontent.com/iebb/mithka/v${pkgver}/assets/app_icon.png"
@@ -22,8 +22,8 @@ source_x86_64=("mithka-${pkgver}-${_tagdate}-linux-x64.tar.gz::https://github.co
 source_aarch64=("mithka-${pkgver}-${_tagdate}-linux-arm64.tar.gz::https://github.com/iebb/mithka/releases/download/v${pkgver}/mithka-${pkgver}-${_tagdate}-linux-arm64.tar.gz")
 sha256sums=('8320bc58c5839b20a4e9f7531d13082336a9ff0a2599fe2a9d9a6faf4bee47fa'
             '8010ea96d90e816f8c080597bf6616466d475395610c749e3bea311519fec7fc')
-sha256sums_x86_64=('185a40dbe274c83f4971930127ad8199c464347acb04266ff1a55dd477cedbb7')
-sha256sums_aarch64=('882860af0b982557f4e11e379e3d07460e7bd05f31a2308ca110ac5cfd346aa5')
+sha256sums_x86_64=('d214178d124b483d7adfc9e5fd5df0fdac052240b1897b0de18edbb0283f2954')
+sha256sums_aarch64=('c6cf105fb9a6c9d2d7a5637c0aba8e914e2d328fd3c3dc1d1a11a295ad2d7d3d')
 
 package() {
     local _arch
