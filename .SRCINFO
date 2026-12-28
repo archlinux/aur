@@ -1,0 +1,29 @@
+pkgbase = plugged-bin
+	pkgdesc = Inspect hardware and see how it is connected and at what speed
+	pkgver = 0.9.9
+	pkgrel = 1
+	url = https://github.com/TriptoAfsin/plugged
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	depends = fontconfig
+	depends = glibc
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = hicolor-icon-theme
+	depends = ttf-dejavu
+	depends = vulkan-icd-loader
+	depends = vulkan-driver
+	provides = plugged=0.9.9
+	conflicts = plugged
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/TriptoAfsin/plugged/releases/download/v0.9.9/Plugged_0.9.9_x86_64.tar.gz
+	sha256sums_x86_64 = fb019be5946aca8a40e17bd0a166ea56e8639be076b9c4d05bc184cfc10ab1de
+	source_aarch64 = https://github.com/TriptoAfsin/plugged/releases/download/v0.9.9/Plugged_0.9.9_aarch64.tar.gz
+	sha256sums_aarch64 = 6de9860e02399cdf2b3d0dca45a8a2b2842ff65d30825b0ee5921661b82a8c26
+
+pkgname = plugged-bin
