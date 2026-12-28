@@ -1,11 +1,13 @@
+# Maintainer: kralonur
+
 pkgname=hp-charge-limit-rs
 pkgver=0.6.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Battery charge limiter for HP laptops via ACPI WMI"
-url="https://github.com/kralonur/hp-charge-limit-rs"
 arch=('x86_64')
+url="https://github.com/kralonur/hp-charge-limit-rs"
 license=('MIT OR Apache-2.0')
-depends=('acpi_call' 'acpica' 'gcc-libs' 'glibc')
+depends=('acpi_call' 'acpica' 'glibc' 'libgcc')
 makedepends=('cargo')
 backup=('etc/hp-charge-limit-rs.conf')
 options=('!debug')
@@ -14,16 +16,25 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('312c6dc66d5c02e7015908c9a5922553424646b8802eaef63324010328ce3db0')
 
 prepare() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+  cargo fetch --locked --target host-tuple
 }
 
 build() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo test --frozen
+  # This offline fixture test needs iasl from the acpica dependency.
+  cargo test --frozen --lib discovers_compiled_fixtures_offline -- --ignored
 }
 
 _install_completions() {
@@ -43,7 +54,7 @@ _install_completions() {
 }
 
 package() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "$pkgname-$pkgver"
   install -Dm755 target/release/hp-charge-limit-rs "$pkgdir/usr/bin/hp-charge-limit-rs"
   install -Dm644 packaging/hp-charge-limit-rs.service \
     "$pkgdir/usr/lib/systemd/system/hp-charge-limit-rs.service"

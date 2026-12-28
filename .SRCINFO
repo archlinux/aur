@@ -1,15 +1,15 @@
 pkgbase = hp-charge-limit-rs
 	pkgdesc = Battery charge limiter for HP laptops via ACPI WMI
 	pkgver = 0.6.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/kralonur/hp-charge-limit-rs
 	arch = x86_64
 	license = MIT OR Apache-2.0
 	makedepends = cargo
 	depends = acpi_call
 	depends = acpica
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	options = !debug
 	backup = etc/hp-charge-limit-rs.conf
 	source = hp-charge-limit-rs-0.6.4.tar.gz::https://github.com/kralonur/hp-charge-limit-rs/archive/refs/tags/v0.6.4.tar.gz
