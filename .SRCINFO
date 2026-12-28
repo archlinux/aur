@@ -1,6 +1,6 @@
 pkgbase = arctis-sound-manager
 	pkgdesc = Linux GUI for SteelSeries Arctis headsets — all GG/Sonar features: mixer, EQ, ANC, mic processing, surround
-	pkgver = 1.7.23
+	pkgver = 1.7.24
 	pkgrel = 1
 	url = https://github.com/loteran/Arctis-Sound-Manager
 	install = arctis-sound-manager.install
@@ -38,7 +38,7 @@ pkgbase = arctis-sound-manager
 	optdepends = ffmpeg: clip thumbnails, track levels and export
 	optdepends = gst-plugin-va: hardware H.264 encoding on Intel/AMD GPUs
 	optdepends = gst-plugins-bad: hardware H.264 encoding on NVIDIA GPUs (nvcodec)
-	source = arctis-sound-manager-1.7.23.tar.gz::https://github.com/loteran/Arctis-Sound-Manager/releases/download/v1.7.23/arctis-sound-manager-1.7.23.tar.gz
-	sha256sums = ba425609ce03d075cf28108a875eaf6e937650f1d6e6b68c2f64d7443b6090ce
+	source = arctis-sound-manager-1.7.24.tar.gz::https://github.com/loteran/Arctis-Sound-Manager/releases/download/v1.7.24/arctis-sound-manager-1.7.24.tar.gz
+	sha256sums = 47af17d82f6abb100decb3cfccfbe273e135e940ccb3c5015f1bc198bf642878
 
 pkgname = arctis-sound-manager
