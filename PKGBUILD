@@ -120,7 +120,7 @@
 
 # ————————————————————————————— PKGBUILD —————————————————————————————————
 pkgname=chatto-bin
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='A fully-featured team and group chat application that you can easily selfhost'
 arch=('x86_64' 'aarch64')
@@ -136,8 +136,8 @@ source_aarch64=("chatto-${pkgver}-aarch64.tar.gz::https://github.com/chattocorp/
 sha256sums=('2e8c3410f6696282ec05717c2c750ee4f290bdd6eabe9739375332ca79e036fb'
             '2468ea54a783718006cf1b6905be254e40d002681ca9250a2ef8563281f5f2ef'
             '1a912741109c62a8947c72de2d428e08cf1290d4dc3fea984df8a8726ead2536')
-sha256sums_x86_64=('3238b16ed4af95b0daa77a798983f12561dff4fd6e3c70a443d41fa9160d5485')
-sha256sums_aarch64=('729c0d8711f9220fa7d0e49d8c75f8ac6c64f479dbe6819c2dd201bb522e11c9')
+sha256sums_x86_64=('6cbbcce1cf473e17c31135acab7687d0d876eef181ad9db6c7a5adafe0ad13fb')
+sha256sums_aarch64=('aa1b7bed838e0c0ee00ed2a3aede85ff4eca0b315d9f54fee99907963fb4e9d7')
 
 # First start:
 #   sudo chatto init -c /etc/chatto/chatto.toml
