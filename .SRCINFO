@@ -1,6 +1,6 @@
 pkgbase = bencher-cli
 	pkgdesc = Detect and prevent performance regressions before they make it to production with continuous benchmarking
-	pkgver = 0.6.23
+	pkgver = 0.6.24
 	pkgrel = 1
 	url = https://github.com/bencherdev/bencher-cli
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = bencher-cli
 	provides = bencher
 	options = !lto
 	options = !strip
-	source = bencher-cli-0.6.23.tgz::https://github.com/bencherdev/bencher/archive/v0.6.23.tar.gz
-	sha256sums = 5d4df4c658a01415501ca77119e8d339f2cd1be46679f125f9e8fee9b4763acb
+	source = bencher-cli-0.6.24.tgz::https://github.com/bencherdev/bencher/archive/v0.6.24.tar.gz
+	sha256sums = a226bb1db5cc9935ac39c9552d7125f63f0b789c9333b1817f512c36a07cd9fa
 
 pkgname = bencher-cli
