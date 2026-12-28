@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=go-camo-bin
-pkgver=3.3
+pkgver=3.4
 pkgrel=1
 pkgdesc="Secure image proxy server"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/cactus/
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/go-camo-${pkgver}.${_gover}.linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/go-camo-${pkgver}.${_gover}.linux-arm64.tar.gz")
 sha256sums=('4d6ddf005ea9b925c44a1725a89e6b8510e98179f1aee6f1081d1315bfe3cba7')
-sha256sums_x86_64=('42f7230b2d3d7dd97c20ef4e604d7f251b7e2a045da36eef1815a25e71d9fb50')
-sha256sums_aarch64=('6b6fcd1dea9962bb64fc6c296b998c787c47f8575cfec4d867a027811865a122')
+sha256sums_x86_64=('1f574a0ca8c3686178a4cdb92ab82d5c2c369c1fbdab63e9e535818263b5b02e')
+sha256sums_aarch64=('f7b6f4f5d8d18780db82d2dc04e17df11c51cd516f833507ae99e7c1adb95601')
 
 package() {
   install -Dm755 "go-camo-${pkgver}/bin/go-camo" "${pkgdir}/usr/bin/go-camo"
