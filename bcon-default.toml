@@ -123,7 +123,6 @@ join_tab_down = []
 #   Text too thick       -> lcd_gamma = 1.15
 #   Vertical monitor in LCD mode -> lcd_subpixel = "vrgb" or "vbgr"
 
-
 # =============================================================================
 # Appearance (Optional)
 # =============================================================================
@@ -131,7 +130,7 @@ join_tab_down = []
 # background = "000000"
 # foreground = "ffffff"
 # cursor = "ffffff"
-# selection = "44475a"
+# selection = "4d7aa8"
 # scale = 1.0               # Display scale (1.0, 1.25, 1.5, 1.75, 2.0 for HiDPI)
 
 # =============================================================================

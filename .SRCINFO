@@ -1,6 +1,6 @@
 pkgbase = bcon
 	pkgdesc = GPU-accelerated terminal emulator for Linux console (DRM/KMS)
-	pkgver = 1.11.0
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/sanohiro/bcon
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = bcon
 	options = !lto
 	options = !debug
 	backup = etc/bcon/config.toml
-	source = bcon-1.11.0.tar.gz::https://github.com/sanohiro/bcon/archive/refs/tags/v1.11.0.tar.gz
+	source = bcon-1.12.0.tar.gz::https://github.com/sanohiro/bcon/archive/refs/tags/v1.12.0.tar.gz
 	source = bcon-default.toml
-	sha256sums = 1217f36f5016339a62fdf351f8e29cab1da18a1d1c7e4ad678c7a700b8969b45
-	sha256sums = 4672ca362d7c792ddc37aaae33d1c29459bbb371eb88d67d368d0e9cebc06c43
+	sha256sums = d26358b06de5e256a8f4b02673b22cc6d8f8a687b840db02b153ff6035af623e
+	sha256sums = ac02ab83a8f7a66ea8c102b06e4bf1a5cb3da770b4be154f2e77063a211872de
 
 pkgname = bcon
