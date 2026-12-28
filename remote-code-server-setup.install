@@ -1,0 +1,11 @@
+post_install() {
+  echo "==> To configure your isolated service user, schedule timers, and desktop applet,"
+  echo "    run as your normal desktop user (not root):"
+  echo ""
+  echo "      vscode-stack-setup"
+  echo ""
+}
+
+post_upgrade() {
+  post_install
+}
