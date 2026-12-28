@@ -2,3 +2,4 @@ pkg/
 src/
 *.pkg.tar*
 *.tar.gz
+fastermp-server-[0-9]*
