@@ -2,12 +2,12 @@
 
 pkgname=datafusion-dft
 pkgver=0.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc="CLI and TUI for querying data with Apache DataFusion"
 arch=('x86_64' 'aarch64')
 url="https://github.com/datafusion-contrib/datafusion-dft"
 license=('Apache-2.0')
-depends=('glibc' 'libgcc')
+depends=('bzip2' 'glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
