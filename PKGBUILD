@@ -2,7 +2,7 @@
 
 _pkgname="hyprscreenshot"
 pkgname="$_pkgname"
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="A hyprtoolkit-based screenshot utility"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('hyprscreenshot' 'hyprscreenshot-bin' 'hyprscreenshot-git')
 
 depends=(
   cairo
-  hyprtoolkit
-  hyprutils
+  'hyprtoolkit>=0.9.0'
+  'hyprutils>=0.14.3'
   libdrm
   libpng
   libxkbcommon
@@ -25,10 +25,9 @@ makedepends=(
   ninja
 )
 
-_commit=eb9d03e997cdec3547cd3c44841855a2322c6ac2
-_pkgsrc="$_pkgname-$_commit"
-source=("$_pkgsrc.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('SKIP')
+_pkgsrc="$_pkgname-$pkgver"
+source=("$_pkgsrc.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('c59f3da203bab9666d83baf9fbc433d918a65bd25481dddc9e5a2277381a21db')
 
 build() {
   local cmake_options=(
