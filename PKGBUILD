@@ -2,12 +2,12 @@
 
 pkgname=desktop-tui
 pkgver=0.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop environment in the terminal"
 arch=('x86_64' 'aarch64')
 url="https://github.com/julien-cpsn/desktop-tui"
 license=('MIT')
-depends=('glibc' 'libgcc')
+depends=('glibc' 'libgcc' 'ncurses')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
