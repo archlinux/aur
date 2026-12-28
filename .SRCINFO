@@ -1,6 +1,6 @@
 pkgbase = intuneme-bin
 	pkgdesc = Run Microsoft Intune on an immutable Linux host (Binary)
-	pkgver = 0.19.0
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://github.com/frostyard/intuneme
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = intuneme-bin
 	depends = dbus
 	provides = intuneme
 	conflicts = intuneme
-	source = intuneme-0.19.0-linux-amd64.tar.gz::https://github.com/frostyard/intuneme/releases/download/v0.19.0/intuneme_0.19.0_linux_amd64.tar.gz
-	sha256sums = 2236588a8a3e0a6e280a28a814255f630326e1dca539229d85450cb29187ca2d
+	source = intuneme-0.26.0-linux-amd64.tar.gz::https://github.com/frostyard/intuneme/releases/download/v0.26.0/intuneme_0.26.0_linux_amd64.tar.gz
+	sha256sums = 37a01961e20db4ccac845852fc368e09038c16de64bda055ceaa179f4c14567c
 
 pkgname = intuneme-bin
