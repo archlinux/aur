@@ -1,6 +1,6 @@
 pkgbase = joyint-app-bin
 	pkgdesc = Joyint App, the Joyint desktop app
-	pkgver = 0.9.6
+	pkgver = 0.9.7
 	pkgrel = 1
 	url = https://joyint.com/app
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = joyint-app-bin
 	depends = zlib
 	provides = joyint-app
 	conflicts = joyint-app
-	noextract = joyint-app_0.9.6_amd64.deb
+	noextract = joyint-app_0.9.7_amd64.deb
 	options = !strip
 	options = !debug
-	source = joyint-app_0.9.6_amd64.deb::https://github.com/joyint/app-releases/releases/download/v0.9.6/joyint-app_0.9.6_amd64.deb
+	source = joyint-app_0.9.7_amd64.deb::https://github.com/joyint/app-releases/releases/download/v0.9.7/joyint-app_0.9.7_amd64.deb
 	source = LICENSE
-	sha256sums = ea8de3f9a37f89c6dc963fd278e9907aac2f031207595b4989a781eb2625fc64
+	sha256sums = d4bb7d5bbe3ef3408602bed60de52255c59e953edfc30325067c37e93f60802c
 	sha256sums = 9782c4c756f5ca8377020a36c6f26634746eea57c1219fb657ee48f4ac58898e
 
 pkgname = joyint-app-bin
