@@ -1,6 +1,6 @@
 pkgbase = lapse-appimage
 	pkgdesc = A spaced repetition flashcard app built with Flutter
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/Pairadux/lapse
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = lapse-appimage
 	depends = fuse2
 	provides = lapse
 	conflicts = lapse
-	noextract = lapse-appimage-0.6.0.AppImage
+	noextract = lapse-appimage-0.7.0.AppImage
 	options = !strip
 	options = !debug
-	source = lapse-appimage-0.6.0.AppImage::https://github.com/Pairadux/lapse/releases/download/v0.6.0/lapse-0.6.0-linux-x86_64.AppImage
-	source = lapse.desktop::https://raw.githubusercontent.com/Pairadux/lapse/v0.6.0/linux/packaging/co.lapseapp.Lapse.desktop
-	source = lapse.png::https://raw.githubusercontent.com/Pairadux/lapse/v0.6.0/assets/icons/icon-other.png
-	sha256sums = 8fc2b440b75621c18fc52a59e54636a709dcbb005f1ec482dd1c053bf0f03653
+	source = lapse-appimage-0.7.0.AppImage::https://github.com/Pairadux/lapse/releases/download/v0.7.0/lapse-0.7.0-linux-x86_64.AppImage
+	source = lapse.desktop::https://raw.githubusercontent.com/Pairadux/lapse/v0.7.0/linux/packaging/co.lapseapp.Lapse.desktop
+	source = lapse.png::https://raw.githubusercontent.com/Pairadux/lapse/v0.7.0/assets/icons/icon-other.png
+	sha256sums = d3cc6e2427a6e89816702d35b49fe9b8b75962ebc77e41e834ba0ffde5c7f68b
 	sha256sums = SKIP
 	sha256sums = SKIP
 

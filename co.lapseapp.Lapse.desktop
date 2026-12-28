@@ -8,4 +8,5 @@ Icon=lapse
 Categories=Education;
 Keywords=flashcards;spaced repetition;study;
 StartupNotify=true
+StartupWMClass=co.lapseapp.lapse
 Terminal=false
