@@ -1,4 +1,5 @@
 # Maintainer: lpt <aur AT lucapetrucci DOT net>
+# Contributor: yan12125
 pkgname=sequoia-keystore
 pkgver='0.7.3'
 pkgrel=2
@@ -14,7 +15,9 @@ validpgpkeys=(
 sha256sums=('710f220d91512530d89326a40ef44684066eddecf0dba80ecd1a24ba08c65fff')
 arch=('x86_64')
 depends=('glibc' 'libgcc' 'openssl' 'libcrypto.so')
-makedepends=('cargo' 'capnproto' 'pkgconf' 'clang')
+makedepends=('cargo' 'capnproto' 'pkgconf' 'clang' 'pcsclite' 'git')
+# Workspace test dependencies explicitly enable Nettle, even with OpenSSL selected.
+checkdepends=('nettle3')
 
 prepare() {
   cd "$pkgname"
@@ -32,11 +35,12 @@ build() {
 }
 
 check() {
-  # cd "$pkgname"
+  cd "$pkgname"
 
-  # export RUSTUP_TOOLCHAIN=stable
-  # cargo test --frozen --no-default-features --features crypto-openssl
-  true
+  export RUSTUP_TOOLCHAIN=stable
+  export PKG_CONFIG_PATH=/usr/lib/nettle3/pkgconfig
+  export RUSTFLAGS="$RUSTFLAGS -L/usr/lib/nettle3"
+  cargo test --frozen --no-default-features --features crypto-openssl
 }
 
 package() {
