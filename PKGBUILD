@@ -1,6 +1,6 @@
 # Maintainer: shreudi
 pkgname=matus-shell-git
-pkgver=r105.4ccee6f
+pkgver=r114.01cac70
 pkgrel=1
 pkgdesc="Material 3 Expressive Quickshell desktop shell for Hyprland (git)"
 arch=('x86_64')
@@ -123,8 +123,6 @@ package() {
     "${pkgdir}/usr/share/fonts/matus/GoogleSansFlex.ttf"
   install -Dm644 quickshell/assets/fonts/TitanOne-Regular.ttf \
     "${pkgdir}/usr/share/fonts/matus/TitanOne-Regular.ttf"
-  install -Dm644 quickshell/assets/fonts/LucidPoster.ttf \
-    "${pkgdir}/usr/share/fonts/matus/LucidPoster.ttf"
 
   # License
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
