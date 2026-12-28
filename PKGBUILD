@@ -2,7 +2,7 @@
 
 _pluginname=obs-draw
 pkgname=$_pluginname
-pkgver=0.3.1
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="The Draw plugin for OBS Studio allows you to draw on your stream output in a dock."
 arch=("x86_64" "aarch64")
@@ -11,14 +11,11 @@ license=(GPL-2.0-or-later)
 depends=("obs-studio>=28" "glibc" "gcc-libs" "qt6-base")
 makedepends=("cmake")
 options=('debug')
-source=("$_pluginname-$pkgver.tar.gz"::"https://github.com/exeldro/$_pluginname/archive/refs/tags/$pkgver.tar.gz"
-        "qtprivate.patch")
-sha256sums=("f36447129a12bc374778af4c7cc5479c53871eae8bc6dfc98b3a676348641fd0"
-            "9f04e9ef23bac1e57148985a81497dc6252075cceea9b119aa9a1a491358d88d")
+source=("$_pluginname-$pkgver.tar.gz"::"https://github.com/exeldro/$_pluginname/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=("c5f4cdba944ea252680d6dd472e91d197508bfeb7db8117074d460b5858ee1dd")
 
 prepare() {
   cd $pkgname-$pkgver
-  patch -Np1 -i ../qtprivate.patch
 }
 
 build() {
