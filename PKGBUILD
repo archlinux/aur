@@ -1,7 +1,7 @@
 # Maintainer: Gowtham2003 <me at gowthamg dot com>
 
 pkgname=yankit
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Clipboard history for Wayland, made for KDE Plasma, with search and Lua scripts'
 arch=('x86_64')
@@ -30,7 +30,7 @@ install=$pkgname.install
 # The C and C++ parts do not link with makepkg's LTO flags.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ae60742995bd1eefbd3e5e8c822ececff0e99fc21691e2d16c58950d054938ea')
+sha256sums=('1fd4378a30b05a5fd05780249e941972bc44f9a2b760e19044fcbf02688375a8')
 
 # Also keeps the folders of whoever builds it out of the programs.
 _env() {
