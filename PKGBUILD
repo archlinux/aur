@@ -34,6 +34,7 @@ makedepends=(
   lib32-readline
   lib32-systemd
 )
+# soundfont-synthesizer is the program, which is not shipped here
 provides=(
   libfluidsynth.so
 )
@@ -59,7 +60,7 @@ build() {
 
   export CC='gcc -m32'
   export CXX='g++ -m32'
-  export PKG_CONFIG_PATH='/usr/lib32/pkgconfig'
+  export PKG_CONFIG=i686-pc-linux-gnu-pkg-config
 
   cmake "${cmake_options[@]}"
   cmake --build build --verbose
@@ -70,6 +71,8 @@ check() {
 }
 
 package() {
+  # lib32-libpulse and lib32-readline do not provide their sonames
+  # lib32-systemd is not linked, but fluidsynth.pc requires it
   depends+=(
     lib32-alsa-lib libasound.so
     lib32-dbus libdbus-1.so
