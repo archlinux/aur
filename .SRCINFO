@@ -1,16 +1,18 @@
 pkgbase = canfigger
 	pkgdesc = Lightweight configuration file parser library with XDG path helpers
-	pkgver = 0.3.2
+	pkgver = 0.3.3
 	pkgrel = 1
 	url = https://andy5995.github.io/canfigger/
 	arch = x86_64
 	license = MIT
+	makedepends = doxygen
 	makedepends = meson
-	makedepends = ninja
-	source = https://github.com/andy5995/canfigger/releases/download/v0.3.2/canfigger-0.3.2.tar.xz
-	sha256sums = f128a62cec50cce16e1e8c87012f8564d972b663316b27358d1d7f6b4486bec8
+	source = https://github.com/andy5995/canfigger/releases/download/v0.3.3/canfigger-0.3.3.tar.xz
+	sha256sums = 0e129328a76a793842a0c3bd213fb6bf21d2e319bb34ffd947f859f77abd6d06
 
 pkgname = canfigger
+	depends = glibc
+	provides = libcanfigger.so
 
 pkgname = canfigger-docs
 	pkgdesc = HTML API documentation for canfigger
