@@ -1,6 +1,6 @@
 pkgbase = tokenrouter-bin
 	pkgdesc = tokenrouter is the next generation llm gateway
-	pkgver = 0.10.3
+	pkgver = 0.10.4
 	pkgrel = 1
 	url = https://github.com/TokenFlux/TokenRouter
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = tokenrouter-bin
 	provides = tokenrouter
 	conflicts = tokenrouter
 	options = !debug
-	source_x86_64 = tokenrouter-bin-0.10.3-x86_64.tar.gz::https://github.com/TokenFlux/TokenRouter/releases/download/v0.10.3/tokenrouter_0.10.3_linux_amd64.tar.gz
-	sha256sums_x86_64 = 06fccff56229fec3d3322aa0733666114e18011331cf6c718d226f83bcabd080
-	source_aarch64 = tokenrouter-bin-0.10.3-aarch64.tar.gz::https://github.com/TokenFlux/TokenRouter/releases/download/v0.10.3/tokenrouter_0.10.3_linux_arm64.tar.gz
-	sha256sums_aarch64 = bb9977461f65a0e22de971953b1fafb49de413bfdc96c24a89cf13c9c6c242cc
+	source_x86_64 = tokenrouter-bin-0.10.4-x86_64.tar.gz::https://github.com/TokenFlux/TokenRouter/releases/download/v0.10.4/tokenrouter_0.10.4_linux_amd64.tar.gz
+	sha256sums_x86_64 = 7e7f197afd81149fec4be368f3684ae28ae9cf4e7bdd857d87b722541c759574
+	source_aarch64 = tokenrouter-bin-0.10.4-aarch64.tar.gz::https://github.com/TokenFlux/TokenRouter/releases/download/v0.10.4/tokenrouter_0.10.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = cd7219ce27adbe9b9b98ad511e5c05991b9cccbae566c9d82bff1a8af9a4e9a7
 
 pkgname = tokenrouter-bin
