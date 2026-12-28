@@ -7,7 +7,7 @@ export ZVM_PATH
 
 _pkgname="river-classic"
 pkgname="$_pkgname-git"
-pkgver=0.3.17.r2.gb1af960
+pkgver=0.3.18.r3.gbcfea48
 pkgrel=1
 pkgdesc="A dynamic tiling wayland compositor"
 url='https://codeberg.org/river/river-classic'
@@ -49,21 +49,20 @@ source=("$_pkgsrc"::"git+$url.git")
 sha256sums=('SKIP')
 
 _zig_setup() {
+  export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache"
+
   local _zigver _zigpath _target
-  _zigver="$(grep -Pom1 '(?<=-)[0-9.]+(?=\.tar\.xz)' "$_pkgsrc/.builds/archlinux.yml")"
+  _zigver="$(grep -Pom1 '_zig_version=\K[0-9.]+' "$srcdir/$_pkgsrc/.builds/archlinux.yml")"
   _zigpath="$ZVM_PATH/${_zigver:?zig version not found}"
 
   [ ! -e "$_zigpath" ] && zvm install "$_zigver"
   export PATH="$_zigpath:$PATH"
 
-  _target="$CARCH-linux.6.6-gnu.2.40"
-
   _zig_options=(
     --summary all
     --prefix /usr
     --search-prefix /usr
-    --global-cache-dir "$srcdir"/zig-global-cache
-    -Dtarget="${_target}"
+    -Dtarget="$CARCH-linux.6.12-gnu.2.42"
     -Dcpu=baseline
     -Dpie
     -Doptimize=ReleaseSafe
@@ -74,13 +73,12 @@ _zig_setup() {
 prepare() {
   _zig_setup
 
-  # PACKAGING.md -> build.zig.zon
   cd "$_pkgsrc"
-  local i
-  for i in $(grep '\.url' build.zig.zon | sed -E 's&^.* = "(\S+)".*$&\1&'); do
-    echo "zig fetch ... $i..."
-    zig fetch --global-cache-dir "$srcdir"/zig-global-cache "$i"
-  done
+
+  # translate-c does not search /usr/include for an explicit target (same as the Arch patch)
+  sed -i '/\.link_system_libs = &\.{/i .extra_args = \&.{"-I/usr/include"},' build.zig
+
+  zig build --fetch=all
 }
 
 pkgver() {
@@ -93,7 +91,7 @@ build() {
   _zig_setup
 
   cd "$_pkgsrc"
-  DESTDIR="build" zig build "${_zig_options[@]}"
+  DESTDIR="out" zig build "${_zig_options[@]}"
 }
 
 check() {
@@ -105,7 +103,7 @@ check() {
 
 package() {
   cd "$_pkgsrc"
-  cp -a build/* "$pkgdir"
+  cp -a out/* "$pkgdir"
   install -Dm644 contrib/river.desktop -t "$pkgdir/usr/share/wayland-sessions/"
 
   mkdir -pm755 "$pkgdir/usr/share/$_pkgname"
