@@ -1,6 +1,6 @@
 pkgbase = gefach-bin
 	pkgdesc = Lightweight pure-Rust Wayland stacking compositor (custom DRM/GBM/EGL/GLES2 stack, zero libxkbcommon) (prebuilt binary)
-	pkgver = 1.0.2
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/Gefach
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = gefach-bin
 	backup = etc/xdg/gefach/rc.xml
 	backup = etc/xdg/gefach/menu.xml
 	backup = etc/xdg/gefach/themerc-override
-	source = gefach-1.0.2-linux-x86_64.tar.gz::https://github.com/BlucherSKK/Gefach/releases/download/1.0.2/gefach-1.0.2-linux-x86_64.tar.gz
-	sha256sums = b9d0d191db5acdfd6aa02901e01f93483d9cf821a65d3e5e467b2f9ac53b5ce8
+	source = gefach-1.0.3-linux-x86_64.tar.gz::https://github.com/BlucherSKK/Gefach/releases/download/1.0.3/gefach-1.0.3-linux-x86_64.tar.gz
+	sha256sums = 862c687b60636e41dbeea0a2919dd905e8f52afd4db40eb037bc866dc6fddb6f
 
 pkgname = gefach-bin
