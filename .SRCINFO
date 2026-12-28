@@ -1,0 +1,17 @@
+pkgbase = jetbrains-air-cli-bin
+	pkgdesc = JetBrains Air CLI (stable) - Connect AI agents to JetBrains AI Platform
+	pkgver = 3.3.0
+	pkgrel = 1
+	url = https://www.jetbrains.com/air/cli/
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-JetBrains-Air-Platform
+	options = !debug
+	source = LICENSE
+	sha256sums = 30798554f30cd138e9088b33d94ed3c88a23f30f8c6f5170c625e043ab2b230f
+	source_x86_64 = https://download.jetbrains.com/air-cli/3.3.0/air-cli_3.3.0_linux_x86_64.tar.gz
+	sha256sums_x86_64 = b0542dea4db3a4f2ee85fc56ca850591c844e580df921ebe6e02d23ee7ad1b06
+	source_aarch64 = https://download.jetbrains.com/air-cli/3.3.0/air-cli_3.3.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = eaf75ba045146adeeaec5aa1206f230d57740d6d7186853d240015e6ae965632
+
+pkgname = jetbrains-air-cli-bin
