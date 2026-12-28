@@ -8,7 +8,16 @@ post_install() {
     # actually runs AppArmor (Arch does not by default). apparmor_parser is
     # absent unless the user opted in, so this is a no-op on a stock install.
     if command -v apparmor_parser >/dev/null 2>&1; then
-        apparmor_parser -r /etc/apparmor.d/usr.bin.irlumed 2>/dev/null || true
+        if [ -r /sys/module/apparmor/parameters/enabled ] &&
+            [ "$(cat /sys/module/apparmor/parameters/enabled 2>/dev/null)" = Y ]; then
+            if ! apparmor_parser -r /etc/apparmor.d/usr.bin.irlumed; then
+                echo "irlume: WARNING: the AppArmor profile did not load; irlumed may" >&2
+                echo "irlume: run unconfined. Report the parser error above at" >&2
+                echo "irlume: https://github.com/archledger/irlume/issues/new/choose" >&2
+            fi
+        else
+            apparmor_parser -r /etc/apparmor.d/usr.bin.irlumed 2>/dev/null || true
+        fi
     fi
     # The socket first: it is what makes /run/irlume.sock exist before the
     # greeter authenticates (#244).
@@ -52,7 +61,16 @@ post_upgrade() {
     # yet, and the restarted daemon below must find it group-video setgid.
     systemd-tmpfiles --create irlume.conf || true
     if command -v apparmor_parser >/dev/null 2>&1; then
-        apparmor_parser -r /etc/apparmor.d/usr.bin.irlumed 2>/dev/null || true
+        if [ -r /sys/module/apparmor/parameters/enabled ] &&
+            [ "$(cat /sys/module/apparmor/parameters/enabled 2>/dev/null)" = Y ]; then
+            if ! apparmor_parser -r /etc/apparmor.d/usr.bin.irlumed; then
+                echo "irlume: WARNING: the AppArmor profile did not load; irlumed may" >&2
+                echo "irlume: run unconfined. Report the parser error above at" >&2
+                echo "irlume: https://github.com/archledger/irlume/issues/new/choose" >&2
+            fi
+        else
+            apparmor_parser -r /etc/apparmor.d/usr.bin.irlumed 2>/dev/null || true
+        fi
     fi
     # The socket first shipped in 0.8.1. Migrate older releases only: repeating
     # this on modern upgrades would undo an administrator's socket disable/stop.

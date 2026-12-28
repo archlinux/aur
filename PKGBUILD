@@ -4,11 +4,11 @@
 # The nightly channel (docs/architecture/adr/0037-nightly-channel.md): builds main.
 pkgbase=irlume-git
 pkgname=(irlume-git irlume-kcm-git)
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Face authentication for Linux: IR cameras, consent-gated, photo-spoofing resistant, TPM-sealed, password always works (nightly: builds main)"
 arch=('x86_64')
-url="https://github.com/archledger/irlume"
+url="https://irlume.org/"
 license=('GPL-3.0-or-later')
 # Arch ships onnxruntime 1.24+ but SPLIT into onnxruntime-cpu / -cuda / -rocm,
 # each Provides=onnxruntime. Depend on the virtual 'onnxruntime' so any variant
@@ -110,7 +110,15 @@ build() {
     if [[ ${IRLUME_LITERT_CAPABLE:-} == 1 ]]; then
         features=(--features irlume-daemon/litert-backend)
     fi
-    cargo build --release --locked "${features[@]}"
+    local cargo_target="x86_64-unknown-linux-gnu"
+    if [[ -n "${CARGO_BUILD_TARGET:-}" && "$CARGO_BUILD_TARGET" != "$cargo_target" ]]; then
+        printf '==> ERROR: unsupported CARGO_BUILD_TARGET=%s (expected %s)\n' "$CARGO_BUILD_TARGET" "$cargo_target" >&2
+        return 1
+    fi
+    # Bind Cargo's output directory and target triple explicitly so neither an
+    # inherited CARGO_TARGET_DIR nor CARGO_BUILD_TARGET / build.target can
+    # redirect compilation while package_irlume() collects stale flat binaries.
+    CARGO_TARGET_DIR="$srcdir/irlume/target" cargo build --release --locked --target "$cargo_target" "${features[@]}"
     # Plasma System Settings module (split package irlume-kcm).
     cmake -S kcm -B kcm-build
     cmake --build kcm-build
@@ -156,18 +164,18 @@ package_irlume-git() {
     # irlumed while irlume stays installed.
     install=irlume.install
     cd "$srcdir/irlume"
-    install -Dm0755 target/release/irlumed "$pkgdir/usr/bin/irlumed"
-    install -Dm0755 target/release/irlume  "$pkgdir/usr/bin/irlume"
+    install -Dm0755 target/x86_64-unknown-linux-gnu/release/irlumed "$pkgdir/usr/bin/irlumed"
+    install -Dm0755 target/x86_64-unknown-linux-gnu/release/irlume  "$pkgdir/usr/bin/irlume"
     install -Dm0644 packaging/desktop/io.github.archledger.Irlume.desktop "$pkgdir/usr/share/applications/io.github.archledger.Irlume.desktop"
     install -Dm0644 packaging/desktop/io.github.archledger.Irlume.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.archledger.Irlume.svg"
-    install -Dm0644 target/release/libpam_irlume.so "$pkgdir/usr/lib/security/pam_irlume.so"
-    install -Dm0644 target/release/libpam_irlume_view.so "$pkgdir/usr/lib/security/pam_irlume_view.so"
+    install -Dm0644 target/x86_64-unknown-linux-gnu/release/libpam_irlume.so "$pkgdir/usr/lib/security/pam_irlume.so"
+    install -Dm0644 target/x86_64-unknown-linux-gnu/release/libpam_irlume_view.so "$pkgdir/usr/lib/security/pam_irlume_view.so"
     # KDE wallet handoff helper. Not in /usr/bin: it is not a command a user
     # runs, it takes a secret on stdin, and it is only meaningful inside a PAM
     # transaction.
-    install -Dm0755 target/release/irlume-kwallet-init "$pkgdir/usr/libexec/irlume/irlume-kwallet-init"
-    install -Dm0755 target/release/irlume-gkr-unlock "$pkgdir/usr/libexec/irlume/irlume-gkr-unlock"
-    install -Dm0755 target/release/irlume-password-verify "$pkgdir/usr/libexec/irlume-password-verify"
+    install -Dm0755 target/x86_64-unknown-linux-gnu/release/irlume-kwallet-init "$pkgdir/usr/libexec/irlume/irlume-kwallet-init"
+    install -Dm0755 target/x86_64-unknown-linux-gnu/release/irlume-gkr-unlock "$pkgdir/usr/libexec/irlume/irlume-gkr-unlock"
+    install -Dm0755 target/x86_64-unknown-linux-gnu/release/irlume-password-verify "$pkgdir/usr/libexec/irlume-password-verify"
     install -Dm0644 packaging/pam/irlume-retry-reset "$pkgdir/etc/pam.d/irlume-retry-reset"
     # One line per model, deliberately not a loop over basenames. The loop that
     # used to be here was keyed on ".onnx", so the mesh model could not join it
@@ -191,6 +199,18 @@ package_irlume-git() {
         "$pkgdir/usr/share/irlume/models/liveness_vit.onnx"
     install -Dm0644 models/flir.onnx \
         "$pkgdir/usr/share/irlume/models/flir.onnx"
+    # Shipped per-camera profiles (ADR-0023): 0755 directory plus any regular
+    # cameras.d/*.toml files at 0644 (never README.md).
+    install -d -m0755 "$pkgdir/usr/share/irlume/cameras.d"
+    local profile
+    for profile in cameras.d/*.toml; do
+        [[ -e "$profile" || -L "$profile" ]] || continue
+        if [[ -L "$profile" || ! -f "$profile" ]]; then
+            printf '==> ERROR: non-regular cameras.d profile: %s\n' "$profile" >&2
+            return 1
+        fi
+        install -m0644 "$profile" "$pkgdir/usr/share/irlume/cameras.d/"
+    done
     install -Dm0755 "$srcdir/libtensorflowlite_c-v2.19.0-linux-x64/lib/libtensorflowlite_c.so" \
         "$pkgdir/usr/share/irlume/tflite/libtensorflowlite_c.so"
     install -Dm0644 "$srcdir/libtensorflowlite_c-v2.19.0-linux-x64/LICENSE.tensorflow" \
