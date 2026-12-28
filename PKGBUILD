@@ -1,12 +1,14 @@
+# Maintainer: kralonur
+
 pkgname=tlp-ui-rs
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop editor for TLP power management settings"
-url="https://github.com/kralonur/tlp-ui-rs"
 arch=('x86_64')
+url="https://github.com/kralonur/tlp-ui-rs"
 license=('MIT OR Apache-2.0')
-depends=('tlp' 'polkit' 'gcc-libs' 'glibc' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
-         'vulkan-icd-loader' 'wayland')
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libxcb' 'libxkbcommon'
+         'libxkbcommon-x11' 'polkit' 'tlp' 'vulkan-icd-loader' 'wayland')
 makedepends=('cargo' 'fontconfig')
 options=('!debug' '!lto')
 
@@ -14,20 +16,29 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('5c951cbb88ae7dca28800f4cb0164b617d106ad58cf9d4771802dd09337042a3')
 
 prepare() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+  cargo fetch --locked --target host-tuple
 }
 
 build() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  # Keep generated Rust source paths independent of the build directory.
+  export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
   cargo build --frozen --release
 }
 
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo test --frozen
+}
+
 package() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "$pkgname-$pkgver"
   install -Dm755 target/release/tlp-ui-rs "$pkgdir/usr/bin/tlp-ui-rs"
   sed 's|^Exec=.*|Exec=/usr/bin/tlp-ui-rs|' packaging/io.github.tlp_ui_rs.desktop |
     install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/io.github.tlp_ui_rs.desktop"
