@@ -1,6 +1,6 @@
 pkgbase = webs-tray-git
 	pkgdesc = 📌Inspired by WebStay. WebsTray allows you to pin any web apps to system tray.
-	pkgver = 1.3.2.r2.g3b850b4
+	pkgver = 1.3.3.r2.g92566da
 	pkgrel = 1
 	url = https://github.com/symant233/WebsTray
 	arch = aarch64
@@ -13,12 +13,15 @@ pkgbase = webs-tray-git
 	makedepends = git
 	makedepends = jq
 	makedepends = zip
-	depends = electron41
-	provides = webs-tray=1.3.2
+	makedepends = imagemagick
+	depends = electron42
+	provides = webs-tray=1.3.3
 	conflicts = webs-tray
 	source = webs-tray.git::git+https://github.com/symant233/WebsTray.git
+	source = webs-tray.js
 	source = webs-tray.sh
 	sha256sums = SKIP
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = webs-tray-git
