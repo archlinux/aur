@@ -1,14 +1,15 @@
 pkgname=('phono3py')
-pkgver=4.15.0
+pkgver=4.16.0
 pkgrel=1
 pkgdesc="A simulation package of phonon-phonon interaction related properties"
 arch=('any')
 url="https://github.com/phonopy/phono3py"
 license=('BSD-3-Clause')
 depends=(
-    'python-phonopy>=4.15.0'
-    'python-phonopy<4.16.0'
-    'phonors>=0.9.1'
+    'python-phonopy>=4.16.0'
+    'python-phonopy<4.17.0'
+    'phonors>=0.10.0'
+    'phonors<0.11'
     'python-scipy'
 )
 makedepends=(
