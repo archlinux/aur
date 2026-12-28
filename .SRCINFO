@@ -1,6 +1,6 @@
 pkgbase = mxr-bin
 	pkgdesc = Local-first email client with Vim-style navigation, multi-account sync, and full-text search
-	pkgver = 0.6.405
+	pkgver = 0.6.410
 	pkgrel = 1
 	url = https://github.com/planetaryescape/mxr
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = mxr-bin
 	provides = mxr
 	conflicts = mxr
 	options = !debug
-	source_x86_64 = mxr-bin-0.6.405-x86_64.tar.gz::https://github.com/planetaryescape/mxr/releases/download/v0.6.405/mxr-v0.6.405-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 6bf452f875dce4860c06a7ec16dec61b0e981fe8dcab15f5f0953dc2b09383e2
+	source_x86_64 = mxr-bin-0.6.410-x86_64.tar.gz::https://github.com/planetaryescape/mxr/releases/download/v0.6.410/mxr-v0.6.410-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ec45265123813fa7b36b0b5946145e7f8c8541dc913830edf5ad0bc4eec2b88d
 
 pkgname = mxr-bin
