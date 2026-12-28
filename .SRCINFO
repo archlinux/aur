@@ -22,6 +22,7 @@ pkgbase = windscribe-v2-bin
 	depends = libxkbcommon
 	depends = libxcb
 	depends = net-tools
+	depends = xcb-util-cursor
 	depends = xcb-util-wm
 	depends = xcb-util-image
 	depends = xcb-util-keysyms
