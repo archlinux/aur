@@ -1,18 +1,18 @@
 pkgbase = image-metahub-bin
 	pkgdesc = Local-first AI image organizer and generative media library manager for ComfyUI, A1111, InvokeAI & more. Search huge output folders by prompt, model, LoRA, metadata or visual similarity.
-	pkgver = 0.24.2
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://imagemetahub.com/
 	arch = x86_64
 	license = MPL-2.0
-	provides = image-metahub=0.24.2
+	depends = electron45
+	provides = image-metahub=0.25.0
 	conflicts = image-metahub
-	source = image-metahub-0.24.2-x86_64.AppImage::https://github.com/LuqP2/Image-MetaHub/releases/download/v0.24.2/Image.MetaHub-0.24.2.AppImage
+	source = image-metahub-0.25.0-x86_64.AppImage::https://github.com/LuqP2/Image-MetaHub/releases/download/v0.25.0/Image.MetaHub-0.25.0.AppImage
 	source = image-metahub.js
 	source = image-metahub.sh
-	sha256sums = 2ad85291e8dd881bbcb837090d7cebddb515ea7a6f7548e61727ca4b4effe9d6
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = c135511944fe69ce619570b64804c8e7ca3affbd031bc661f266099dc384e00f
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = image-metahub-bin
-	depends = electron
