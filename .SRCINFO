@@ -1,6 +1,6 @@
 pkgbase = phonebox-bin
 	pkgdesc = Turn an old Android phone into a desk panel: PC stats, media and touch controls over USB or Wi-Fi (desktop agent)
-	pkgver = 0.13.0
+	pkgver = 0.13.5
 	pkgrel = 1
 	url = https://github.com/ersinkoc/phonebox
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = phonebox-bin
 	options = !strip
 	source = phonebox.png
 	sha256sums = 4048d51d6c94e80efbec083eb144f7e113428c6b1715c019f80abc7a47e1392f
-	source_x86_64 = phonebox-bin-0.13.0.zip::https://github.com/ersinkoc/phonebox/releases/download/v0.13.0/PhoneBoxAgent-0.13.0-linux-x64.zip
-	source_x86_64 = LICENSE::https://raw.githubusercontent.com/ersinkoc/phonebox/v0.13.0/LICENSE
-	sha256sums_x86_64 = 0b7dca3fd35c4f18558214ab2bea98f58c20326f2b8f1aeacb055b0bf38cad00
+	source_x86_64 = phonebox-bin-0.13.5.zip::https://github.com/ersinkoc/phonebox/releases/download/v0.13.5/PhoneBoxAgent-0.13.5-linux-x64.zip
+	source_x86_64 = LICENSE::https://raw.githubusercontent.com/ersinkoc/phonebox/v0.13.5/LICENSE
+	sha256sums_x86_64 = 8311e848620bd9a8d39c57ae34702f02678b12c7b63c43e6b1e394c03bd4f68f
 	sha256sums_x86_64 = e3cfb97b744f8391177244cd991b126875adac85d13b76d526a5fd603fcb548b
-	source_aarch64 = phonebox-bin-0.13.0.zip::https://github.com/ersinkoc/phonebox/releases/download/v0.13.0/PhoneBoxAgent-0.13.0-linux-arm64.zip
-	source_aarch64 = LICENSE::https://raw.githubusercontent.com/ersinkoc/phonebox/v0.13.0/LICENSE
-	sha256sums_aarch64 = f264d8a8828c98dad8f388cef6189fc5feb782aabc404358a5f5cb855189f586
+	source_aarch64 = phonebox-bin-0.13.5.zip::https://github.com/ersinkoc/phonebox/releases/download/v0.13.5/PhoneBoxAgent-0.13.5-linux-arm64.zip
+	source_aarch64 = LICENSE::https://raw.githubusercontent.com/ersinkoc/phonebox/v0.13.5/LICENSE
+	sha256sums_aarch64 = 2b69e2a3c70979865f6d7824738d89bf525cab404a745396ee78cb1d57267bcd
 	sha256sums_aarch64 = e3cfb97b744f8391177244cd991b126875adac85d13b76d526a5fd603fcb548b
 
 pkgname = phonebox-bin
