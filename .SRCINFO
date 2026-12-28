@@ -1,6 +1,6 @@
 pkgbase = tca-calendar
 	pkgdesc = Desktop calendar for CalDAV with clocko:do time tracking
-	pkgver = 0.10.0
+	pkgver = 0.10.1
 	pkgrel = 1
 	url = https://github.com/hrzlgnm/tca
 	arch = x86_64
@@ -32,10 +32,10 @@ pkgbase = tca-calendar
 	conflicts = tca-calendar-bin
 	options = !strip
 	options = !emptydirs
-	source = tca-calendar-v0.10.0.tar.gz::https://github.com/hrzlgnm/tca/archive/refs/tags/v0.10.0.tar.gz
-	source = tca-calendar-v0.10.0.tar.gz.sig::https://github.com/hrzlgnm/tca/releases/download/v0.10.0/v0.10.0.tar.gz.asc
+	source = tca-calendar-v0.10.1.tar.gz::https://github.com/hrzlgnm/tca/archive/refs/tags/v0.10.1.tar.gz
+	source = tca-calendar-v0.10.1.tar.gz.sig::https://github.com/hrzlgnm/tca/releases/download/v0.10.1/v0.10.1.tar.gz.asc
 	validpgpkeys = 030E86C19549819CB9BA36B8A97DB931AA7EFF13
-	sha256sums = f3162d9cdacf193a6675ac48a858e8f76e8ee0401c4f1559d1af134005a4976c
+	sha256sums = 6b0b51ffbe82a22074520931e9d015663dbbe0a2525407001840a22fbb267c81
 	sha256sums = SKIP
 
 pkgname = tca-calendar
