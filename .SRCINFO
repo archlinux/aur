@@ -1,0 +1,18 @@
+pkgbase = pqsniff
+	pkgdesc = Passive TLS, QUIC and SSH handshake logger that shows post-quantum key exchange
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/xydac/pqsniff
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
+	arch = armv6h
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	source = pqsniff-0.3.0.tar.gz::https://github.com/xydac/pqsniff/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = be6a315de01abead33e0a90c9df65a668ceb0261f919e0d56b61d3572fa993c0
+
+pkgname = pqsniff
