@@ -1,6 +1,6 @@
 # Maintainer: Gilbert Gilb's <gilbsgilbert@gmail.com>
 pkgname=riscv32-gnu-toolchain-elf-llvm-bin
-pkgver=2025.09.14
+pkgver=2026.12.25
 pkgrel=1
 pkgdesc="GNU toolchain for riscv32 ELF, including GCC and clang."
 arch=('x86_64')
@@ -16,10 +16,10 @@ optdepends=()
 makedepends=()
 options=(!strip)
 source=(
-  "https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/2025.09.14/riscv32-elf-ubuntu-24.04-llvm-nightly-2025.09.14-nightly.tar.xz"
+  "riscv32-gnu-toolchain-elf-llvm-bin-2026.12.25-riscv32-elf-ubuntu-24.04-llvm.tar.xz::https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/2026.12.25/riscv32-elf-ubuntu-24.04-llvm.tar.xz"
 )
 sha512sums=(
-  "bdf87fd151143f3a758bc2375b6d75960e6a20270fc7ba3c5e2ccb31d03b7f6e5b33e21789ddfbbfb11d0d750cd5561ece79d8cbd4e3374fae9bdbde9511696e"
+  "349ae2a225f4e4ed0a65210ca84c028113c71c86d6167cd7e5184ebedc2ccfae559991c8ed3341a7a34155dcd2e8fc057290f333609e342621610404db86a4d7"
 )
 
 package() {
@@ -51,6 +51,9 @@ package() {
     -name riscv32-unknown-elf \
     -type d \
     -exec /bin/sh -c 'ln -s riscv32-unknown-elf "$(dirname "$0")"/riscv32-unknown-unknown-elf' {} \;
+
+  # clang only defaults to libgcc and libstdc++ when --gcc-toolchain is explicit.
+  echo '--gcc-toolchain=<CFGDIR>/..' > "${pkgdir}"/opt/riscv32-gnu-toolchain-elf-llvm-bin/bin/riscv32-unknown-unknown-elf.cfg
 
   # Strip
   find \
