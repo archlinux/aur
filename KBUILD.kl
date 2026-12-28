@@ -1,0 +1,104 @@
+# Native KBUILD.kl recipe for aur-diff-check (built offline from source):
+#   - `maur` synthesizes online `download`, offline `verify` (sealed memfd
+#     sha256sum), and offline `extract` (unpacking `aur-diff-check-<ver>` into
+#     `$MAUR_SRCDIR`).
+#   - `entry prepare` prefetches Go module dependencies into `$GOMODCACHE`.
+#   - `entry build` compiles `aur-diff-check`, `aur-diff-review`, and
+#     `aur-diff-hook` strictly offline (`GOPROXY=off`, `GOSUMDB=off`,
+#     `-trimpath`, `-ldflags="-s -w"`).
+#   - `entry check` runs offline unit test packages inside the `net:none`
+#     sandbox.
+#   - `entry package` stages the binaries, Lua hook, README, and license into
+#     `$MAUR_PKGDIR`.
+#   - `maur` synthesizes `entry pack` and compiles `PKGBUILD` + `.SRCINFO`
+#     via `maur export`.
+
+meta {
+  name           = "aur-diff-check"
+  version        = "0.1.0"
+  release        = 1
+  maintainer     = "s-k <aur at kzhrv most-common gtld>"
+  description    = "Review AUR and Tangled packaging diffs with Jev through OpenRouter"
+  url            = "https://tangled.org/kzhrv.tngl.sh/aur-diff-check"
+  arch           = ["x86_64"]
+  license        = ["Apache-2.0"]
+  depends        = ["glibc"]
+  makedepends    = ["go"]
+  options        = ["!debug", "!strip"]
+  sources        = [
+    "aur-diff-check-0.1.0.tar.gz::https://github.com/kzhrv/aur-diff-check/archive/refs/tags/v0.1.0.tar.gz"
+  ]
+  sha256sums     = [
+    "aa640b800d06ee0f275873318998c2049d16d577a98feedfd65fd41f3fefbedc"
+  ]
+  feedback_title = "package-feedback"
+  feedback_uri   = "at://did:plc:uyc6uznwijiknub7oem4uksn/org.tangled.track.ticket/1"
+}
+
+entry prepare {
+  let {
+    VER      = meta.get version
+    SRCDIR   = env.get MAUR_SRCDIR default=".kbuild/src"
+    MODCACHE = env.get GOMODCACHE default="$SRCDIR/.gomodcache"
+  }
+
+  fs.mkdir "$SRCDIR/.gocache"
+  fs.mkdir $MODCACHE
+  env.set GOCACHE "$SRCDIR/.gocache"
+  env.set GOMODCACHE $MODCACHE
+  env.set GOFLAGS "-modcacherw"
+  cd "$SRCDIR/aur-diff-check-${VER}"
+  run go mod download
+}
+
+entry build {
+  let {
+    VER      = meta.get version
+    SRCDIR   = env.get MAUR_SRCDIR default=".kbuild/src"
+    MODCACHE = env.get GOMODCACHE default="$SRCDIR/.gomodcache"
+  }
+
+  fs.mkdir "$SRCDIR/.gocache"
+  fs.mkdir "$SRCDIR/out"
+  env.set GOCACHE "$SRCDIR/.gocache"
+  env.set GOMODCACHE $MODCACHE
+  env.set GOPROXY "off"
+  env.set GOSUMDB "off"
+  cd "$SRCDIR/aur-diff-check-${VER}"
+  run go build -buildvcs=false -trimpath "-ldflags=-s -w" -o "$SRCDIR/out/aur-diff-check" ./cmd/aur-diff-check
+  run go build -buildvcs=false -trimpath "-ldflags=-s -w" -o "$SRCDIR/out/aur-diff-review" ./cmd/aur-diff-review
+  run go build -buildvcs=false -trimpath "-ldflags=-s -w" -o "$SRCDIR/out/aur-diff-hook" ./cmd/aur-diff-hook
+}
+
+entry check {
+  let {
+    VER      = meta.get version
+    SRCDIR   = env.get MAUR_SRCDIR default=".kbuild/src"
+    MODCACHE = env.get GOMODCACHE default="$SRCDIR/.gomodcache"
+  }
+
+  fs.mkdir "$SRCDIR/.gocache"
+  env.set GOCACHE "$SRCDIR/.gocache"
+  env.set GOMODCACHE $MODCACHE
+  env.set GOPROXY "off"
+  env.set GOSUMDB "off"
+  cd "$SRCDIR/aur-diff-check-${VER}"
+  go test ./hooks ./internal/hookinstall ./internal/render ./internal/review
+}
+
+entry package {
+  let {
+    NAME   = meta.get name
+    VER    = meta.get version
+    SRCDIR = env.get MAUR_SRCDIR default=".kbuild/src"
+    PKGDIR = env.get MAUR_PKGDIR
+    SRC    = "$SRCDIR/aur-diff-check-${VER}"
+  }
+
+  run install -Dm755 "$SRCDIR/out/aur-diff-check" "$PKGDIR/usr/bin/aur-diff-check"
+  run install -Dm755 "$SRCDIR/out/aur-diff-review" "$PKGDIR/usr/bin/aur-diff-review"
+  run install -Dm755 "$SRCDIR/out/aur-diff-hook" "$PKGDIR/usr/bin/aur-diff-hook"
+  run install -Dm644 "$SRC/hooks/aur_diff_check.lua" "$PKGDIR/usr/share/$NAME/aur_diff_check.lua"
+  run install -Dm644 "$SRC/README.md" "$PKGDIR/usr/share/doc/$NAME/README.md"
+  run install -Dm644 "$SRC/LICENSE" "$PKGDIR/usr/share/licenses/$NAME/LICENSE"
+}

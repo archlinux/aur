@@ -1,0 +1,5 @@
+[aur-diff-check]
+source = "github"
+github = "kzhrv/aur-diff-check"
+use_max_release = true
+prefix = "v"

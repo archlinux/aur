@@ -1,0 +1,8 @@
+/.home/
+/.kbuild/
+/.maur.lock
+/.maur-packagelist
+/pkg/
+/src/
+/*.pkg.tar.*
+/*.tar.gz
