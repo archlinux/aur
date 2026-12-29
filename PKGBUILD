@@ -6,7 +6,7 @@
 # scripts/aur-files.sh vX.Y.Z in an Arch container, or makepkg from a copy.
 
 pkgname=emobie
-pkgver=0.11.13
+pkgver=0.11.14
 pkgrel=1
 pkgdesc="Compact emoji palette with macros and optional text expansion"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
   'noto-fonts: characters for every font style (script, fraktur, circled and the rest)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6a1e0a2f93d4fba9fbe6020482639dfc59203a3da9489de87c1ca2de66f40d1c')
+sha256sums=('dd66dc2f844379be4da0f068b9e63c72410320382ab71834ee8793112f56f525')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
