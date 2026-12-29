@@ -2,7 +2,7 @@
 
 _name=ddgs
 pkgname=python-$_name
-pkgver=9.16.1
+pkgver=9.16.3
 pkgrel=1
 pkgdesc="Dux Distributed Global Search. A metasearch library that aggregates results from diverse web search services."
 arch=('any')
@@ -28,7 +28,7 @@ optdepends=('python-mcp: mcp'
             'python-watchfiles: api'
             'python-websockets: api')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3a936fdbc91fe93398e76c06eeb853aa6e45c1326f56a205c484e3f5fc9f6b89')
+sha256sums=('b91e778fb96f8596c10edcd5ff35f752e4563c2fc63b675602f8cf3af8220bc6')
 
 build() {
   cd "$_name-$pkgver"
@@ -39,9 +39,6 @@ check() {
   local pytest_options=(
     -vv
     --disable-warnings
-    --deselect tests/cli_test.py::test_books_command
-    --deselect tests/ddgs_test.py::test_videos_search
-    --deselect tests/ddgs_test.py::test_books_search
   )
   cd "$_name-$pkgver"
   PYTHONPATH=$PWD pytest "${pytest_options[@]}" tests

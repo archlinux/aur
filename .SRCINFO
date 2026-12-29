@@ -1,6 +1,6 @@
 pkgbase = python-ddgs
 	pkgdesc = Dux Distributed Global Search. A metasearch library that aggregates results from diverse web search services.
-	pkgver = 9.16.1
+	pkgver = 9.16.3
 	pkgrel = 1
 	url = https://github.com/deedy5/ddgs
 	arch = any
@@ -23,7 +23,7 @@ pkgbase = python-ddgs
 	optdepends = python-uvloop: api
 	optdepends = python-watchfiles: api
 	optdepends = python-websockets: api
-	source = ddgs-9.16.1.tar.gz::https://github.com/deedy5/ddgs/archive/refs/tags/v9.16.1.tar.gz
-	sha256sums = 3a936fdbc91fe93398e76c06eeb853aa6e45c1326f56a205c484e3f5fc9f6b89
+	source = ddgs-9.16.3.tar.gz::https://github.com/deedy5/ddgs/archive/refs/tags/v9.16.3.tar.gz
+	sha256sums = b91e778fb96f8596c10edcd5ff35f752e4563c2fc63b675602f8cf3af8220bc6
 
 pkgname = python-ddgs
