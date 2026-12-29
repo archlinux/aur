@@ -8,8 +8,8 @@ arch=('x86_64')
 url="https://github.com/Helion-Engine/Helion"
 license=(' GPL-3.0-or-later')
 # Might be a good idea investigating if we can ignore most of the dependencies or not.
-depends=('libsndfile' 'mpg123' 'gcc-libs' 'alsa-lib' 'glibc' 'glib2')
-makedepends=('dotnet-sdk>=10.0' 'clang')
+depends=('libsndfile' 'mpg123' 'libgcc' 'libstdc++' 'alsa-lib' 'glibc' 'glib2')
+makedepends=('dotnet-sdk=10.0' 'clang')
 source=("https://github.com/Helion-Engine/Helion/archive/refs/tags/${pkgver}.tar.gz")
 sha256sums=('601498d327a1eb919934f87d5a909075835d611cf0b938fed2558da2f03ef006')
 build() {
