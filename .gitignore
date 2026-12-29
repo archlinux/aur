@@ -1,0 +1,6 @@
+# Keep makepkg build artifacts and downloaded sources out of the AUR repo.
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!LICENSE

@@ -1,0 +1,23 @@
+pkgbase = air-messenger-bin
+	pkgdesc = Easy-to-use, secure messenger for 1:1 and group chats
+	pkgver = 0.29.0
+	pkgrel = 1
+	url = https://air.ms
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	depends = gtk3
+	provides = air-messenger
+	conflicts = air-messenger
+	options = !strip
+	options = !debug
+	source = https://raw.githubusercontent.com/phnx-im/air/v0.29.0/LICENSES/AGPL-3.0-or-later.txt
+	source = https://raw.githubusercontent.com/phnx-im/air/v0.29.0/app/linux/ms.air.Air.metainfo.xml
+	sha256sums = d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee
+	sha256sums = 1cb56e23e108c21052168f71c9388048cd6c02df0d59cbc2fec700dd3c7ad03a
+	source_x86_64 = https://packages.air.ms/deb/pool/stable/main/air_0.29.0-1698_amd64.deb
+	sha256sums_x86_64 = 393726745b0b59fb442c9ccbacf30afe3087c1b25f69f14aaa904a8087f2b4fc
+	source_aarch64 = https://packages.air.ms/deb/pool/stable/main/air_0.29.0-1698_arm64.deb
+	sha256sums_aarch64 = 1f93b91d012a9a62b61143df68bd44e481a92507fe2f5161df8d69029b56a1d4
+
+pkgname = air-messenger-bin
