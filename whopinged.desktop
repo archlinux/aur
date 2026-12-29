@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=WhoPinged
+Comment=See where Discord notifications came from
+Exec=whopinged gui
+Icon=whopinged
+Terminal=false
+Categories=Utility;
+Keywords=discord;notification;ping;history;
+StartupWMClass=whopinged

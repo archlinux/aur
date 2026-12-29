@@ -1,0 +1,8 @@
+post_install() {
+  echo "Open WhoPinged and press Start recording, or run: whopinged setup"
+}
+
+pre_remove() {
+  echo "To also stop the recorder and remove the login entry, each user can run:"
+  echo "  systemctl --user disable --now whopinged; rm -f ~/.config/systemd/user/whopinged.service ~/.config/autostart/whopinged.desktop ~/.local/share/applications/whopinged.desktop"
+}
