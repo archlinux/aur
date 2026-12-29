@@ -1,6 +1,6 @@
 pkgbase = tnftp6
 	pkgdesc = NetBSD FTP client with several advanced features. Built with IPv6 support.
-	pkgver = 20230507
+	pkgver = 20260211
 	pkgrel = 1
 	url = ftp://ftp.netbsd.org/pub/NetBSD/misc/tnftp/
 	arch = x86_64
@@ -13,11 +13,10 @@ pkgbase = tnftp6
 	depends = glibc
 	depends = ncurses
 	depends = libncursesw.so
-	depends = dante
 	depends = openssl
 	provides = tnftp
 	conflicts = tnftp
-	source = ftp://ftp.netbsd.org/pub/NetBSD/misc/tnftp/tnftp-20230507.tar.gz
-	sha256sums = be0134394bd7d418a3b34892b0709eeb848557e86474e1786f0d1a887d3a6580
+	source = ftp://ftp.netbsd.org/pub/NetBSD/misc/tnftp/tnftp-20260211.tar.gz
+	sha256sums = 101cda6927e5de4338ad9d4b264304d7d15d6a78b435968a7b95093e0a2efe03
 
 pkgname = tnftp6

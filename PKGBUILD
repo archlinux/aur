@@ -4,24 +4,24 @@
 # Previous Contributor: Baptiste Daroussin <baptiste.daroussin@gmail.com>
 
 pkgname=tnftp6
-pkgver=20230507
+pkgver=20260211
 pkgrel=1
 pkgdesc="NetBSD FTP client with several advanced features. Built with IPv6 support."
 arch=('x86_64' 'i686' 'arm' 'armv6h' 'armv7h' 'aarch64')
 url="ftp://ftp.netbsd.org/pub/NetBSD/misc/tnftp/"
 license=('BSD')
-depends=('glibc' 'ncurses' 'libncursesw.so' 'dante' 'openssl')
+depends=('glibc' 'ncurses' 'libncursesw.so' 'openssl')
 provides=('tnftp')
 conflicts=('tnftp')
 source=(ftp://ftp.netbsd.org/pub/NetBSD/misc/tnftp/tnftp-$pkgver.tar.gz)
-sha256sums=('be0134394bd7d418a3b34892b0709eeb848557e86474e1786f0d1a887d3a6580')
+sha256sums=('101cda6927e5de4338ad9d4b264304d7d15d6a78b435968a7b95093e0a2efe03')
 
 build() {
   cd "$srcdir/tnftp-$pkgver"
   ./configure \
     --prefix=/usr \
     --with-socks=no \
-    --enable-editcomplete \
+    --with-local-libedit=yes \
     --enable-ssl \
     --enable-ipv6
   make
