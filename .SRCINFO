@@ -1,0 +1,22 @@
+pkgbase = nymphalis
+	pkgdesc = Command-line download manager for gelbooru, desu.uno, mangadex, patreon, and kodik
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/BlucherSKK/nymphalis
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = cmake
+	depends = glibc
+	depends = gcc-libs
+	optdepends = sqlite: read browser session cookies for desu.uno and patreon.com
+	optdepends = ffmpeg: remux and tag audio tracks for kodik downloads
+	optdepends = xdg-utils: open browser automatically during login
+	provides = nymphalis
+	conflicts = nymphalis-bin
+	options = !lto
+	source = nymphalis-0.1.0.tar.gz::https://github.com/BlucherSKK/nymphalis/archive/refs/tags/0.1.0.tar.gz
+	sha256sums = eac649fcbb54c7360cf3d87dcad2f716e80b0a22ecc5b8822c2e2bc5d67504b4
+
+pkgname = nymphalis
