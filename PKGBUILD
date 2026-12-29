@@ -1,8 +1,8 @@
 # Maintainer: MLM Games <dev@mlm.games>
 pkgname=sages-bin
 _pkgname=sages
-pkgver=0.3.17
-_tag=v0.3.17
+pkgver=0.3.18
+_tag=v0.3.18
 pkgrel=1
 pkgdesc='Matrix chat client built with Repose'
 arch=('x86_64' 'aarch64')
@@ -12,19 +12,19 @@ depends=()
 provides=(sages)
 conflicts=(sages)
 options=(!strip)
-source_x86_64=("sages-0.3.17-x86_64-unknown-linux-gnu.tar.gz::https://github.com/mlm-games/sages/releases/download/${_tag}/sages-0.3.17-x86_64-unknown-linux-gnu.tar.gz")
-source_aarch64=("sages-0.3.17-aarch64-unknown-linux-gnu.tar.gz::https://github.com/mlm-games/sages/releases/download/${_tag}/sages-0.3.17-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1e58e5cfdf59b032e521de06ab9ff519e5338d2ec4be42a3ad632486689874f6')
-sha256sums_aarch64=('d86c7dd72a41da19abe3fee4418353da1b42cbc2f1acb2bdc482f8529a703832')
+source_x86_64=("sages-0.3.18-x86_64-unknown-linux-gnu.tar.gz::https://github.com/mlm-games/sages/releases/download/${_tag}/sages-0.3.18-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("sages-0.3.18-aarch64-unknown-linux-gnu.tar.gz::https://github.com/mlm-games/sages/releases/download/${_tag}/sages-0.3.18-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('70e46e8931488a33dfc0a159c34de6c111f37f892059bc23064dc55fb650ad99')
+sha256sums_aarch64=('1fa2cbb5c09b8ffd2fed227393cea61ce6ea24ebd68e832b9f8bd185da2a20d5')
 source+=("icon.svg::https://raw.githubusercontent.com/mlm-games/sages/main/packaging/icon.svg")
 sha256sums+=('SKIP')
 
 package() {
   local dir
   if [[ "$CARCH" == "x86_64" ]]; then
-    dir="${srcdir}/sages-0.3.17-x86_64-unknown-linux-gnu"
+    dir="${srcdir}/sages-0.3.18-x86_64-unknown-linux-gnu"
   else
-    dir="${srcdir}/sages-0.3.17-aarch64-unknown-linux-gnu"
+    dir="${srcdir}/sages-0.3.18-aarch64-unknown-linux-gnu"
   fi
   install -Dm755 "${dir}/sages" "${pkgdir}/usr/bin/sages"
 
