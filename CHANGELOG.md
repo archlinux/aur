@@ -9,6 +9,20 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 
 <!-- ## [Unreleased] -->
 
+## [2.29.0] - 2026-12-28
+
+### Added
+- Realtime Active Unit time delay
+- Realtime Trigger delay
+
+### Changed
+- German translation
+- Russian translation
+
+### Fixed
+- Daemon Reload in the Toast Message
+- Some not displayed properties in the browser
+
 ## [2.28.2] - 2026-12-18
 
 ### Fixed
@@ -70,7 +84,7 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 ## [2.27.0] - 2026-12-01
 
 ### Added
-- Can edit the Systemd Manger folloing items : Log Leveol, Log Target, and Environmental Variables
+- Can edit the Systemd Manger folloing items : Log Level, Log Target, and Environmental Variables
 
 ### Changed
 - Polish translation

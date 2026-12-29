@@ -1,6 +1,6 @@
 pkgbase = sysd-manager
 	pkgdesc = A systemd GUI to manage service, timer, socket and other units.
-	pkgver = 2.28.2
+	pkgver = 2.29.0
 	pkgrel = 1
 	url = https://github.com/plrigaux/sysd-manager
 	install = sysd-manager.install
@@ -17,7 +17,7 @@ pkgbase = sysd-manager
 	depends = systemd-libs
 	depends = gtksourceview5
 	depends = gettext
-	source = sysd-manager-2.28.2.tar.gz::https://github.com/plrigaux/sysd-manager/archive/refs/tags/v2.28.2.tar.gz
-	sha256sums = 0d472866405eac641971ffb8fa47addfe442d872f585d1bbb2bb8ae10017c995
+	source = sysd-manager-2.29.0.tar.gz::https://github.com/plrigaux/sysd-manager/archive/refs/tags/v2.29.0.tar.gz
+	sha256sums = 972f25cdd7c576f3bcabb8a23a5a37074e6b9e96e865df2f8573eb9a99677077
 
 pkgname = sysd-manager
