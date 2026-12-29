@@ -3,12 +3,12 @@ PACKAGER="Laurent Brock <incognito0135@protonmail.com>"
 _pkgname=edge-tts
 _pkgname_us="${_pkgname/-/_}" # Package name might have underscore in DL link
 pkgname=python-${_pkgname}
-pkgver=7.3.1
+pkgver=7.4.3
 pkgrel=1
 pkgdesc="Use Microsoft Edge's online text-to-speech service from within your Python code or using the provided edge-tts or edge-playback command"
 arch=(any)
 url=https://github.com/rany2/edge-tts
-license=(GPL3)
+license=(LGPL-3.0 MIT)
 depends=(python python-aiohttp python-yarl python-typing_extensions python-srt python-tabulate python-frozenlist python-multidict python-charset-normalizer python-aiosignal python-attrs python-idna python-certifi)
 makedepends=(
   python-setuptools
@@ -21,7 +21,7 @@ optdepends=(
 )
 
 source=(https://github.com/rany2/${_pkgname}/archive/refs/tags/${pkgver}.tar.gz)
-sha256sums=('3be1094562f6153b5c0bdd866ef86bb6bcd50579608bdbb00267c2cc73ef3e78')
+sha256sums=('723ba965b09030aa9dd73d44307a8924fd81f1ba7d7f52d329adf76c82f0857b')
 
 check() {
   cd ${_pkgname}-${pkgver}

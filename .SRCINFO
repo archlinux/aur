@@ -1,10 +1,11 @@
 pkgbase = python-edge-tts
 	pkgdesc = Use Microsoft Edge's online text-to-speech service from within your Python code or using the provided edge-tts or edge-playback command
-	pkgver = 7.3.1
+	pkgver = 7.4.3
 	pkgrel = 1
 	url = https://github.com/rany2/edge-tts
 	arch = any
-	license = GPL3
+	license = LGPL-3.0
+	license = MIT
 	makedepends = python-setuptools
 	makedepends = python-build
 	makedepends = python-installer
@@ -23,7 +24,7 @@ pkgbase = python-edge-tts
 	depends = python-idna
 	depends = python-certifi
 	optdepends = mpv: immediate tts playback with the provided edge-playback command
-	source = https://github.com/rany2/edge-tts/archive/refs/tags/7.3.1.tar.gz
-	sha256sums = 3be1094562f6153b5c0bdd866ef86bb6bcd50579608bdbb00267c2cc73ef3e78
+	source = https://github.com/rany2/edge-tts/archive/refs/tags/7.4.3.tar.gz
+	sha256sums = 723ba965b09030aa9dd73d44307a8924fd81f1ba7d7f52d329adf76c82f0857b
 
 pkgname = python-edge-tts
