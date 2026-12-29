@@ -2,13 +2,13 @@
 _pkgname=digital-fish-tank
 pkgname=${_pkgname}-git
 # Bootstrap only; makepkg replaces this with the source's Git version.
-pkgver=0.5.2.r0.gde77023
+pkgver=0.8.0.r1.g2debb03
 pkgrel=1
 pkgdesc='A living alien ecosystem with Vulkan graphics and desktop wallpaper modes'
 arch=('x86_64')
 url='https://github.com/rabfulton/digital-fish-tank'
-license=('MIT')
-depends=('gcc-libs' 'glibc' 'sdl2' 'sdl2_ttf' 'vulkan-icd-loader' 'libx11' 'libxext' 'wayland>=1.20' 'ttf-dejavu')
+license=('MIT' 'CC-BY-4.0')
+depends=('glibc' 'libgcc' 'libstdc++' 'sdl2' 'sdl2_ttf' 'vulkan-icd-loader' 'libx11' 'libxext' 'wayland>=1.20' 'ttf-dejavu')
 makedepends=('cmake' 'ninja' 'pkgconf' 'git' 'shaderc' 'vulkan-headers' 'wayland-protocols>=1.31')
 optdepends=('vulkan-driver: a Vulkan driver for your GPU')
 provides=('digital-fish-tank')

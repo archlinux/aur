@@ -1,10 +1,11 @@
 pkgbase = digital-fish-tank-git
 	pkgdesc = A living alien ecosystem with Vulkan graphics and desktop wallpaper modes
-	pkgver = 0.5.2.r0.gde77023
+	pkgver = 0.8.0.r1.g2debb03
 	pkgrel = 1
 	url = https://github.com/rabfulton/digital-fish-tank
 	arch = x86_64
 	license = MIT
+	license = CC-BY-4.0
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = pkgconf
@@ -12,8 +13,9 @@ pkgbase = digital-fish-tank-git
 	makedepends = shaderc
 	makedepends = vulkan-headers
 	makedepends = wayland-protocols>=1.31
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = sdl2
 	depends = sdl2_ttf
 	depends = vulkan-icd-loader
