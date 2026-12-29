@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=hypr-recover-git
 _pkgname=hypr-recover
-pkgver=0.1.0_r1_g286e41e
+pkgver=0.1.0_r2_g61810b0
 pkgrel=1
 pkgdesc='Recover Hyprland from safe mode after a crash and restart crashed apps (git version)'
 arch=('x86_64')
