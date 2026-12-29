@@ -1,0 +1,69 @@
+diff -Naur a/pammodem/meas.c b/pammodem/meas.c
+--- a/pammodem/meas.c	2026-12-28 19:37:11.299319451 -0500
++++ b/pammodem/meas.c	2026-12-28 19:45:25.612585480 -0500
+@@ -306,7 +306,7 @@
+ 
+ /* ---------------------------------------------------------------------- */
+ 
+-RETSIGTYPE sigterm()
++RETSIGTYPE sigterm(int)
+ {
+ 	done = 1;
+ }
+diff -Naur a/pskmodem/measpsk.c b/pskmodem/measpsk.c
+--- a/pskmodem/measpsk.c	2026-12-28 19:37:11.302227801 -0500
++++ b/pskmodem/measpsk.c	2026-12-28 19:45:05.855319580 -0500
+@@ -366,7 +366,7 @@
+ 
+ /* ---------------------------------------------------------------------- */
+ 
+-RETSIGTYPE sigterm()
++RETSIGTYPE sigterm(int)
+ {
+ 	done = 1;
+ }
+diff -Naur a/soundcard/kisspkt.c b/soundcard/kisspkt.c
+--- a/soundcard/kisspkt.c	2026-12-28 19:37:11.304265852 -0500
++++ b/soundcard/kisspkt.c	2026-12-28 19:44:54.660394095 -0500
+@@ -539,7 +539,7 @@
+ 	return 0;
+ }
+ 
+-static RETSIGTYPE sigusr1()
++static RETSIGTYPE sigusr1(int)
+ {
+ 	struct modemchannel *chan;
+ 
+@@ -552,7 +552,7 @@
+ 	}
+ }
+ 
+-static RETSIGTYPE sigterm()
++static RETSIGTYPE sigterm(int)
+ {
+ 	terminate = 1;
+ }
+diff -Naur a/soundcard/pktberr.c b/soundcard/pktberr.c
+--- a/soundcard/pktberr.c	2026-12-28 19:37:11.304497378 -0500
++++ b/soundcard/pktberr.c	2026-12-28 19:44:41.759480114 -0500
+@@ -55,7 +55,7 @@
+ 	0, 30, -2, 6, 100000, 0, 0, 0, 0, 1
+ };
+ 
+-static RETSIGTYPE sigterm()
++static RETSIGTYPE sigterm(int)
+ {
+ 	simstate.terminate = 1;
+ }
+diff -Naur a/soundcard/pktsimple.c b/soundcard/pktsimple.c
+--- a/soundcard/pktsimple.c	2026-12-28 19:37:11.304788827 -0500
++++ b/soundcard/pktsimple.c	2026-12-28 19:45:00.772353398 -0500
+@@ -43,7 +43,7 @@
+ 
+ static unsigned int terminate = 0;
+ 
+-static RETSIGTYPE sigterm()
++static RETSIGTYPE sigterm(int)
+ {
+ 	terminate = 1;
+ }
