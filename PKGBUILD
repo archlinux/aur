@@ -5,8 +5,8 @@
 pkgname=rmail-bin
 # The release as Cargo and the download name spell it. pkgver cannot hold a dash,
 # and drops it, so that 0.1.0alpha.7 sorts before 0.1.0 (an underscore would not).
-_version=0.1.0-alpha.10
-pkgver=0.1.0alpha.10
+_version=0.1.0-alpha.11
+pkgver=0.1.0alpha.11
 pkgrel=1
 pkgdesc="Native, offline-first email, calendar and contacts client (pre-built binary)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ conflicts=('rmail')
 # Prebuilt binaries: no debug package to split and nothing for makepkg to strip.
 options=('!debug' '!strip')
 source=("rmail-${_version}-linux-x64.tar.gz::https://github.com/denisotree/rmail/releases/download/v${_version}/rmail-${_version}-linux-x64.tar.gz")
-sha256sums=('00da683551f953ed3670657a2bcbabf991ef4190061c2dd317bcac955bcf8528')
+sha256sums=('ded8e1cd7f8e3e716908cd0f4da7371c2e462ce212d21b1c22686a9a8dca7fa5')
 
 package() {
     # The tarball is the install tree: bin/, lib/rmail/ (PDFium, which the

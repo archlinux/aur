@@ -1,6 +1,6 @@
 pkgbase = rmail-bin
 	pkgdesc = Native, offline-first email, calendar and contacts client (pre-built binary)
-	pkgver = 0.1.0alpha.10
+	pkgver = 0.1.0alpha.11
 	pkgrel = 1
 	url = https://github.com/denisotree/rmail
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = rmail-bin
 	conflicts = rmail
 	options = !debug
 	options = !strip
-	source = rmail-0.1.0-alpha.10-linux-x64.tar.gz::https://github.com/denisotree/rmail/releases/download/v0.1.0-alpha.10/rmail-0.1.0-alpha.10-linux-x64.tar.gz
-	sha256sums = 00da683551f953ed3670657a2bcbabf991ef4190061c2dd317bcac955bcf8528
+	source = rmail-0.1.0-alpha.11-linux-x64.tar.gz::https://github.com/denisotree/rmail/releases/download/v0.1.0-alpha.11/rmail-0.1.0-alpha.11-linux-x64.tar.gz
+	sha256sums = ded8e1cd7f8e3e716908cd0f4da7371c2e462ce212d21b1c22686a9a8dca7fa5
 
 pkgname = rmail-bin
