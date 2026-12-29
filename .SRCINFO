@@ -1,6 +1,6 @@
 pkgbase = paperling
 	pkgdesc = A minimal, distraction-free markdown editor
-	pkgver = 1.5.0
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/Razee4315/Paperling
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = paperling
 	depends = webkit2gtk-4.1
 	depends = hicolor-icon-theme
 	options = !lto
-	source = paperling-1.5.0.tar.gz::https://github.com/Razee4315/Paperling/archive/v1.5.0.tar.gz
-	sha256sums = 6d82615b582a4fea9c6b5c31f5cb643db9f870795e787036c55e92e5062d4908
+	source = paperling-1.6.0.tar.gz::https://github.com/Razee4315/Paperling/archive/v1.6.0.tar.gz
+	sha256sums = e0e6f1c58391c44eb0e413f7b948e6904341778188dc0c3dfc14a2a2775ea301
 
 pkgname = paperling
