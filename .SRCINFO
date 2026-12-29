@@ -1,6 +1,6 @@
 pkgbase = liney-bin
 	pkgdesc = Unofficial LINE desktop client for Linux, packaged from the upstream Liney release
-	pkgver = 1.3.43
+	pkgver = 1.3.44
 	pkgrel = 1
 	url = https://github.com/Cytech-Team/Liney
 	arch = x86_64
@@ -41,14 +41,14 @@ pkgbase = liney-bin
 	optdepends = kwallet: persist credentials using KDE Wallet
 	optdepends = libayatana-appindicator: tray integration on supported desktops
 	optdepends = xdg-desktop-portal: screen sharing on supported desktops
-	provides = liney=1.3.43
+	provides = liney=1.3.44
 	conflicts = liney
-	noextract = Liney-1.3.43-amd64.deb
+	noextract = Liney-1.3.44-amd64.deb
 	options = !strip
 	options = !debug
-	source = https://github.com/Cytech-Team/Liney/releases/download/v1.3.43/Liney-1.3.43-amd64.deb
-	source = Liney-1.3.43-LICENSE::https://raw.githubusercontent.com/Cytech-Team/Liney/v1.3.43/LICENSE
-	sha256sums = 6a272d1e3233bae0b1ad624b68cd27d30e1fc1a65d846566d343cef9f856a0cd
+	source = https://github.com/Cytech-Team/Liney/releases/download/v1.3.44/Liney-1.3.44-amd64.deb
+	source = Liney-1.3.44-LICENSE::https://raw.githubusercontent.com/Cytech-Team/Liney/v1.3.44/LICENSE
+	sha256sums = 99b1d0e17c64a8d3e28d3fe9e71f134102dba0a0450f567cb6c1947df88c7770
 	sha256sums = b5097c45019b7a75b1f95772aef9a58445ff0e0882f49bec19b17ebfc6fbb103
 
 pkgname = liney-bin
