@@ -1,7 +1,7 @@
-# Maintainer: Ateles
+# Maintainer: Ateles <mutablethings@riseup.net>
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=sdrtop-git
-pkgver=0.8.5.r39.g19bcd91
+pkgver=0.8.6.r17.gbdafd3a
 pkgrel=1
 pkgdesc='Terminal monitor for SDR hardware'
 arch=('x86_64' 'aarch64')
