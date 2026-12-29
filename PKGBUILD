@@ -3,11 +3,12 @@
 _pkgname=system76-scheduler-niri
 pkgname="$_pkgname-git"
 pkgver=r6.g9fe30d7
-pkgrel=1
+pkgrel=2
 pkgdesc="Niri integration for system76-scheduler"
 arch=("x86_64")
 url="https://github.com/Kirottu/system76-scheduler-niri"
 license=("MIT")
+depends=(libgcc)
 makedepends=(cargo git)
 conflicts=("$_pkgname")
 source=("git+$url.git")

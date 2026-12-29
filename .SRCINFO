@@ -1,12 +1,13 @@
 pkgbase = system76-scheduler-niri-git
 	pkgdesc = Niri integration for system76-scheduler
 	pkgver = r6.g9fe30d7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Kirottu/system76-scheduler-niri
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
+	depends = libgcc
 	conflicts = system76-scheduler-niri
 	source = git+https://github.com/Kirottu/system76-scheduler-niri.git
 	sha256sums = SKIP
