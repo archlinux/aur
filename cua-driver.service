@@ -28,6 +28,12 @@ NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
 ProtectHome=read-only
+# Have systemd create the cache directory before setting up the mount
+# namespace. Otherwise the ReadWritePaths entry below points at a missing
+# path on a fresh install or after clearing the cache, and the service fails
+# with 226/NAMESPACE before cua-driver ever starts.
+CacheDirectory=cua-driver
+CacheDirectoryMode=0700
 ReadWritePaths=/usr/lib/cua-driver %h/.cache/cua-driver
 
 [Install]
