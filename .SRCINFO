@@ -1,15 +1,15 @@
 pkgbase = arch-ppa-push
 	pkgdesc = Build, GPG-sign, and upload Debian/Ubuntu source packages to Launchpad PPAs from Arch Linux via rootless Podman
 	pkgver = 0.1.0
-	pkgrel = 1
-	url = https://github.com/mithereal/arch-ppa-push
+	pkgrel = 2
+	url = https://github.commithereal/arch-ppa-push
 	arch = any
 	license = MIT
 	depends = bash
 	depends = gnupg
 	depends = podman
 	depends = tar
-	source = arch-ppa-push-0.1.0.tar.gz::https://github.com/mithereal/arch-ppa-push/archive/refs/tags/v0.1.0.tar.gz
+	source = arch-ppa-push-0.1.0.tar.gz::https://github.commithereal/arch-ppa-push/archive/refs/tags/v0.1.0.tar.gz
 	sha256sums = 7b182aabfacdc5e0b494657f93353edd50578b4b4f5f4acd9a46dd05c06da324
 
 pkgname = arch-ppa-push
