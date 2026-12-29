@@ -16,22 +16,50 @@ remove_deprecated_patches() {
     fi
 }
 
-post_install() {
-    if [ -n "$SUDO_USER" ]; then
-        USER_HOME=$(getent passwd "$SUDO_USER" | cut -d: -f6)
-    else
-        USER_HOME="$HOME"
+# Calls "$1 <home> <user>" for every user who has Steam, so it also works without sudo
+for_each_steam_user() {
+    local callback="$1"
+    getent passwd | while IFS=: read -r user _ uid _ _ home _; do
+        [ "$uid" -ge 1000 ] || continue
+        [ -d "$home/.local/share/Steam" ] || continue
+        "$callback" "$home" "$user"
+    done
+}
+
+link_millennium() {
+    local steam="$1/.local/share/Steam"
+    local user="$2"
+
+    # 32-bit client
+    if [ -d "$steam/ubuntu12_32" ]; then
+        runuser -u "$user" -- ln -sf /usr/lib/millennium/libmillennium_bootstrap_x86.so "$steam/ubuntu12_32/libXtst.so.6"
     fi
-    
+    if [ -d "$steam/ubuntu12_64" ]; then
+        runuser -u "$user" -- ln -sf /usr/lib/millennium/libmillennium_bootstrap_hhx64.so "$steam/ubuntu12_64/libXtst.so.6"
+    fi
+
+    # 64-bit client: it runs in a container that has the /usr of this system in /run/host.
+    # Linked even if the folder is missing, for users who get the 64-bit client later.
+    runuser -u "$user" -- mkdir -p "$steam/steamrt64"
+    runuser -u "$user" -- ln -sf /run/host/usr/lib/millennium/libmillennium_bootstrap_x64.so "$steam/steamrt64/libXtst.so.6"
+}
+
+unlink_millennium() {
+    local steam="$1/.local/share/Steam"
+    local user="$2"
+
+    runuser -u "$user" -- rm -f \
+        "$steam/ubuntu12_32/libXtst.so.6" \
+        "$steam/ubuntu12_64/libXtst.so.6" \
+        "$steam/steamrt64/libXtst.so.6" \
+        "$steam/.cef-enable-remote-debugging"
+}
+
+post_install() {
     # Remove any deprecated patches from the Steam binary
     remove_deprecated_patches
-    
-    # Link millennium to the Steam runtime
-    rm -f "${USER_HOME}/.local/share/Steam/ubuntu12_32/libXtst.so.6"
-    ln -s /usr/lib/millennium/libmillennium_bootstrap_x86.so "${USER_HOME}/.local/share/Steam/ubuntu12_32/libXtst.so.6"
 
-    # Setup Steam remote debugging
-    touch "${USER_HOME}/.steam/steam/.cef-enable-remote-debugging"
+    for_each_steam_user link_millennium
 }
 
 post_upgrade() {
@@ -39,15 +67,5 @@ post_upgrade() {
 }
 
 post_remove() {
-    if [ -n "$SUDO_USER" ]; then
-        USER_HOME=$(getent passwd "$SUDO_USER" | cut -d: -f6)
-    else
-        USER_HOME="$HOME"
-    fi
-    
-    # Remove the symlink created during post_install
-    rm -f "${USER_HOME}/.local/share/Steam/ubuntu12_32/libXtst.so.6"
-
-    # Disable Steam remote debugging
-    rm -f "${USER_HOME}/.steam/steam/.cef-enable-remote-debugging"
+    for_each_steam_user unlink_millennium
 }

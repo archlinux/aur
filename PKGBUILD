@@ -2,7 +2,7 @@
 
 pkgname="millennium-bin"
 pkgdesc="Open-source modding framework for creating and managing Steam Client themes and plugins"
-pkgrel=1
+pkgrel=2
 
 # Commented out pkgver function and makedepends as users report failing to package due to curl missing
 # as it is not in `base` package group.
@@ -47,11 +47,7 @@ verify() {
 
 package() {
   install -Dm644 "${srcdir}/LICENSE.md" "${pkgdir}/usr/share/licenses/millennium/LICENSE.md"
+  # Everything the release ships, so that files added upstream are not left out
   install -d "${pkgdir}/usr/lib/millennium"
-  install -m755 "${srcdir}/usr/lib/millennium/libmillennium_bootstrap_hhx64.so" "${pkgdir}/usr/lib/millennium/"
-  install -m755 "${srcdir}/usr/lib/millennium/libmillennium_bootstrap_x86.so" "${pkgdir}/usr/lib/millennium/"
-  install -m755 "${srcdir}/usr/lib/millennium/libmillennium_hhx64.so" "${pkgdir}/usr/lib/millennium/"
-  install -m755 "${srcdir}/usr/lib/millennium/libmillennium_luavm_x86" "${pkgdir}/usr/lib/millennium/"
-  install -m755 "${srcdir}/usr/lib/millennium/libmillennium_pvs64" "${pkgdir}/usr/lib/millennium/"
-  install -m755 "${srcdir}/usr/lib/millennium/libmillennium_x86.so" "${pkgdir}/usr/lib/millennium/"
+  install -m755 "${srcdir}"/usr/lib/millennium/* "${pkgdir}/usr/lib/millennium/"
 }
