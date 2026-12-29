@@ -10,13 +10,13 @@ pkgbase = linux-trackpad-driver-app-git
 	makedepends = cargo
 	makedepends = git
 	depends = cairo
-	depends = gcc-libs
 	depends = glib2
 	depends = glibc
 	depends = graphene
 	depends = gtk4
 	depends = hicolor-icon-theme
 	depends = libadwaita
+	depends = libgcc
 	depends = linux-trackpad-driver-git>=0.1.7
 	depends = pango
 	provides = linux-trackpad-driver-app=0.1.10.r0
