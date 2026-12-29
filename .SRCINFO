@@ -1,0 +1,31 @@
+pkgbase = mesmerize-widgets
+	pkgdesc = Desktop widgets you drag, resize and set up with the mouse (drawn by eww), with calendar reminders
+	pkgver = 0.6.3
+	pkgrel = 1
+	url = https://github.com/TheAssFoundation/Mesmerize
+	arch = x86_64
+	license = GPL-3.0-only
+	checkdepends = desktop-file-utils
+	makedepends = git
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = eww
+	depends = gtk3
+	depends = gtk-layer-shell
+	depends = python
+	depends = python-gobject
+	depends = python-cairo
+	depends = gdk-pixbuf2
+	depends = libnotify
+	depends = systemd
+	depends = wireplumber
+	depends = libpulse
+	optdepends = mesmerize-cosmic-files: "Edit widgets" in the desktop menu
+	optdepends = mesmerize-videos: moving wallpapers for the wallpaper widget
+	optdepends = noto-fonts: the moon in "Sun and moon"
+	optdepends = steam: the recent games
+	source = git+https://github.com/TheAssFoundation/Mesmerize.git#commit=2bdbd83de332e9b9331843ca12e4c2dc9d1d911d
+	sha256sums = SKIP
+
+pkgname = mesmerize-widgets
