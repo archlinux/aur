@@ -1,0 +1,19 @@
+pkgbase = ham-radar-git
+	pkgdesc = Finds new amateur radio software on the web by Costantino IC8TEM (precompiled)
+	pkgver = 1.1.1
+	pkgrel = 1
+	url = https://github.com/ic8tem/HAM-RADAR
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	provides = ham-radar
+	conflicts = ham-radar
+	noextract = ham-radar-1.1.1-1-x86_64.pkg.tar.zst
+	noextract = ham-radar-1.1.1-1-aarch64.pkg.tar.zst
+	options = !strip
+	source_x86_64 = https://github.com/ic8tem/HAM-RADAR/releases/download/v1.1.1/ham-radar-1.1.1-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 0f8c86d2473f5883198ba210377e40ee147accd27496e4eab3902c1a30cc85ad
+	source_aarch64 = https://github.com/ic8tem/HAM-RADAR/releases/download/v1.1.1/ham-radar-1.1.1-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = 645d9b2e932b94a35dc9b56f435761540848bb2b51a15a33458416a8d640a817
+
+pkgname = ham-radar-git
