@@ -5,16 +5,28 @@
 # Maintainer: cvnb
 pkgname=gerbil-scheme
 _pkgname=gerbil
-pkgver=0.18.2
-pkgrel=2
+pkgver=0.19
+pkgrel=1
 pkgdesc="Opinionated dialect of Scheme designed for systems programming, on the Gambit runtime."
 arch=(x86_64 i686)
 url="https://github.com/mighty-gerbils/gerbil"
 license=('LGPLv2.1' 'Apache 2.0')
 depends=('openssl' 'zlib' 'sqlite')
+makedepends=('git')
 conflicts=('gerbil-scheme-git')
-source=("git+$url#tag=v$pkgver")
-sha512sums=('SKIP')
+source=(
+  "git+$url#tag=v$pkgver"
+  "gambit::git+https://git.cons.io/mighty-gerbils/gambit.git"
+)
+sha512sums=('SKIP' 'SKIP')
+
+prepare() {
+  cd "$_pkgname"
+  git submodule init
+  git config submodule.src/gambit.url "$srcdir/gambit"
+  git -c protocol.file.allow=always submodule update
+  touch src/gambit/configure
+}
 
 build() {
   export GERBIL_PATH="$srcdir/.gerbil-build"
