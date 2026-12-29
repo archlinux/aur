@@ -1,18 +1,24 @@
 pkgbase = gerbil-scheme-bin
 	pkgdesc = Gerbil is an opinionated dialect of Scheme designed for Systems Programming, with a state of the art macro and module system on top of the Gambit runtime.
-	pkgver = 0.18.1
+	pkgver = 0.19
 	pkgrel = 1
 	url = https://cons.io
 	arch = x86_64
-	license = LGPLv2.1
-	license = Apache 2.0
-	makedepends = git
+	license = Apache-2.0 OR LGPL-2.1-or-later
+	depends = gcc
+	depends = git
+	depends = glibc
+	depends = make
 	depends = openssl
-	depends = zlib
+	depends = pkgconf
 	depends = sqlite
-	provides = gerbil-scheme
+	depends = zlib
+	provides = gerbil-scheme=0.19
 	conflicts = gerbil-scheme
-	source_x86_64 = https://github.com/mighty-gerbils/gerbil/releases/download/v0.18.1/gerbil-v0.18.1-linux-x86-64.tar.gz
-	sha256sums_x86_64 = 96c72dbf73d8de3e8ebdecf08b78a87d0570ea1e8ac8d638a8dc1be70a731227
+	noextract = gerbil-scheme-0.19-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/mighty-gerbils/gerbil/releases/download/v0.19/gerbil-scheme-0.19-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 85d1a64fe6d4debe2f23689189bc03b00bfbd6242ae47abd024f37878052458a
 
 pkgname = gerbil-scheme-bin
