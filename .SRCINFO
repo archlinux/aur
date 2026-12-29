@@ -1,6 +1,6 @@
 pkgbase = python-chibi-command
 	pkgdesc = run terminal commands
-	pkgver = 2.8.0
+	pkgver = 2.9.0
 	pkgrel = 1
 	url = https://pypi.org/project/chibi-command/
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-chibi-command
 	depends = python-chibi-hybrid
 	depends = python-chibi-atlas
 	depends = python-chibi-requests
-	source = https://files.pythonhosted.org/packages/source/c/chibi_command/chibi_command-2.8.0.tar.gz
-	sha256sums = 07aa4d187d23731faf0f8d72145ba6291767a651f584179e531dc758e50f64ce
+	source = https://files.pythonhosted.org/packages/source/c/chibi_command/chibi_command-2.9.0.tar.gz
+	sha256sums = 4e3d35bb729b0319c8658a50889ca98c0f064834ebe90afcd4ad315fcff6f5e9
 
 pkgname = python-chibi-command
