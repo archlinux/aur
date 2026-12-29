@@ -1,3 +1,4 @@
+# Maintainer: Daniel Kozak <kozzi11@gmail.com>
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=python-agent-client-protocol
