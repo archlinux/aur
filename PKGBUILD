@@ -26,7 +26,7 @@ package_libnetceiver() {
   conflicts=('libmcli')
 
   cd "${srcdir}/$pkgbase-$pkgver/lib"
-  make PREFIX="/usr" DESTDIR="${pkgdir}" install
+  make -j1 PREFIX="/usr" DESTDIR="${pkgdir}" install
 }
 
 package_libnetceiver-tools() {
@@ -34,5 +34,5 @@ package_libnetceiver-tools() {
   depends=('libnetceiver' 'glibc' 'tnftp6')
 
   cd "${srcdir}/$pkgbase-$pkgver/tools"
-  make PREFIX="/usr" DESTDIR="${pkgdir}" install
+  make -j1 PREFIX="/usr" DESTDIR="${pkgdir}" install
 }
