@@ -1,6 +1,6 @@
 pkgbase = tidgi-desktop-bin
 	pkgdesc = An privatcy-in-mind, automated, auto-git-backup, freely-deployed Tiddlywiki knowledge management Desktop note app, with local REST API.
-	pkgver = 0.19.0
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://tidgi.fun/
 	arch = aarch64
@@ -10,7 +10,7 @@ pkgbase = tidgi-desktop-bin
 	depends = electron43
 	depends = nodejs
 	depends = perl
-	provides = tidgi-desktop=0.19.0
+	provides = tidgi-desktop=0.20.0
 	conflicts = tidgi-desktop
 	conflicts = tidgi
 	options = !strip
@@ -19,9 +19,9 @@ pkgbase = tidgi-desktop-bin
 	source = tidgi-desktop.sh
 	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
 	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
-	source_aarch64 = tidgi-desktop-0.19.0-aarch64.deb::https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v0.19.0/tidgi_0.19.0_arm64.deb
-	sha256sums_aarch64 = 7ad331badcbd169e3f64bc2d9b8edfb4a8bd641cbeec91e3ab49d54beb437100
-	source_x86_64 = tidgi-desktop-0.19.0-x86_64.deb::https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v0.19.0/tidgi_0.19.0_amd64.deb
-	sha256sums_x86_64 = 28c6e926ea5e256b354445db0900c7c284a08388571bd7838b3e4f10608e936c
+	source_aarch64 = tidgi-desktop-0.20.0-aarch64.deb::https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v0.20.0/tidgi_0.20.0_arm64.deb
+	sha256sums_aarch64 = fb3b3c3f062890bf1a84cb62c48a83d1b452bcbc5c22595db82e11efa4f42d33
+	source_x86_64 = tidgi-desktop-0.20.0-x86_64.deb::https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v0.20.0/tidgi_0.20.0_amd64.deb
+	sha256sums_x86_64 = 733aebe45a2e874b53919102494f2d5516a1b47db37bd258db0ee932feed2a64
 
 pkgname = tidgi-desktop-bin
