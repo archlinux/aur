@@ -6,7 +6,7 @@
 # Contributor: Manuel Mazzuola <origin.of@gmail.com>
 
 pkgname=brave-beta-bin
-pkgver=1.103.53
+pkgver=1.103.58
 pkgrel=1
 pkgdesc='Web browser that blocks ads and trackers by default (beta binary release).'
 arch=(x86_64 aarch64)
@@ -23,8 +23,8 @@ source=("brave-beta-bin.sh")
 source_x86_64=("https://github.com/brave/brave-browser/releases/download/v${pkgver}/brave-browser-beta_${pkgver}_amd64.deb")
 source_aarch64=("https://github.com/brave/brave-browser/releases/download/v${pkgver}/brave-browser-beta_${pkgver}_arm64.deb")
 sha512sums=('56be4daa8294c7c3d4b3f1ce7169ac575be0faa623d7cd977eb135e971914b90e3f596ecad72d89178de04e65cd3d49c138e8518d1dccf9fc814d0858b38767e')
-sha512sums_x86_64=('fd66d69181112ab8f960df94d55245542915723a0c3ba292b36b730308fcf30f121b213ff4349733f5ba05f21b6553e27dc67fe39b3705505e94e6d9e250d778')
-sha512sums_aarch64=('ca202ce7a051b485a3d371cc42182a768ba1d5fb00d7c62be41d546f9786e172161bb40c588f83ec44576d86929bdd048c4229fe920f1e11f39c693df5c849a2')
+sha512sums_x86_64=('2a7c155a7380ac1cd576e1c7acf1cc81ba3ec7a19476619752d84debc8887e46e7c2ca852423b70ac3a29c73f86d1f530b305c2ba493167fb10589120f4ee8c4')
+sha512sums_aarch64=('bc03a64405388a54f02eef9c27f3d3639d1ff690ea8c829d29a542a79512248f00c7c7f534826f92d8239f22e520d4debdd6487291ac5a03136e096a89f1a946')
 
 options=(!strip)
 
