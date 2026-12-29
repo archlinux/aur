@@ -1,6 +1,6 @@
 pkgbase = veshell-git
 	pkgdesc = An innovative Not-Desktop environment for Linux built with Flutter and Rust
-	pkgver = v0.3.0.r1.g345e978c
+	pkgver = v0.3.1.r0.g478508e6
 	pkgrel = 1
 	url = https://github.com/free-explorers/veshell
 	arch = x86_64
