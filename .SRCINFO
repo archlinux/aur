@@ -1,18 +1,19 @@
 pkgbase = dxfaktura
-	pkgdesc = Program pro fakturaci (for czech invocing)
-	pkgver = 1.00.0
+	pkgdesc = Program pro fakturaci (for czech invoicing)
+	pkgver = 1.10.0
 	pkgrel = 1
-	url = http://dxfaktura.dxsolutions.org
-	install = dxfaktura.install
-	arch = i686
+	url = https://dxfaktura.dxsolutions.org
 	arch = x86_64
-	license = GPL
+	license = GPL-3.0-or-later
 	makedepends = cmake
-	depends = qt5-base
-	depends = qt5-tools
-	depends = qt5-webkit
-	source = http://files.dxsolutions.org/dxfaktura-1.00.0.tar.gz
-	md5sums = 4a9d7264d43080b8c22fa20af3925f02
+	makedepends = ninja
+	depends = qt6-base
+	depends = qt6-tools
+	depends = qt6-translations
+	depends = openssl
+	depends = curl
+	depends = hicolor-icon-theme
+	source = https://files.dxsolutions.org/dxfaktura-1.10.0.tar.gz
+	sha256sums = a31585463970a95164b4367c0d9f123552a936df4463314d732539fd3be62b35
 
 pkgname = dxfaktura
-

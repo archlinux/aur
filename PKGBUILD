@@ -1,25 +1,22 @@
-# Contributor: David Vachulka <arch_dvx@users.sourceforge.net>
+# Contributor: David Vachulka <archdvx@dxsolutions.org>
 
 pkgname=dxfaktura
-pkgver=1.00.0
+pkgver=1.10.0
 pkgrel=1
-pkgdesc="Program pro fakturaci (for czech invocing)"
-arch=('i686' 'x86_64')
-url="http://dxfaktura.dxsolutions.org"
-license=('GPL')
-depends=('qt5-base' 'qt5-tools' 'qt5-webkit')
-makedepends=('cmake')
-install=${pkgname}.install
-source=(http://files.dxsolutions.org/$pkgname-$pkgver.tar.gz)
-md5sums=('4a9d7264d43080b8c22fa20af3925f02')
+pkgdesc="Program pro fakturaci (for czech invoicing)"
+arch=('x86_64')
+url="https://dxfaktura.dxsolutions.org"
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-tools' 'qt6-translations' 'openssl' 'curl' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja')
+source=(https://files.dxsolutions.org/$pkgname-$pkgver.tar.gz)
+sha256sums=('a31585463970a95164b4367c0d9f123552a936df4463314d732539fd3be62b35')
 
 build() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  cmake -DCMAKE_INSTALL_PREFIX=/usr
-  make
+  cmake -S $pkgname-$pkgver -B build -G Ninja -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX='/usr' -DCMAKE_SKIP_INSTALL_RPATH=ON
+  cmake --build build
 }
 
 package() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  make DESTDIR="$pkgdir" install
+  DESTDIR="$pkgdir" cmake --install build
 }
