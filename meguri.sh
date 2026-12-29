@@ -1,4 +1,4 @@
 #!/usr/bin/sh
 
-exec electron42 /usr/lib/meguri "\$@"
+exec electron45 /usr/lib/meguri "\$@"
 
