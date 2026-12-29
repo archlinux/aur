@@ -25,7 +25,7 @@ pkgver() {
 prepare() {
   cd "$_name"
   export GOPATH="$srcdir/gopath"
-  go mod download
+  go mod download -modcacherw
 }
 
 build() {
