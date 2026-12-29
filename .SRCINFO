@@ -1,6 +1,6 @@
 pkgbase = gentle-shell-gpui-bin
 	pkgdesc = Gentle Shell Desktop for Arch Linux (community package, upstream binaries)
-	pkgver = 0.1.37
+	pkgver = 0.1.40
 	pkgrel = 1
 	url = https://github.com/Gentleman-Programming/gentle-shell-gpui
 	arch = x86_64
@@ -23,13 +23,13 @@ pkgbase = gentle-shell-gpui-bin
 	optdepends = gst-plugins-good: WebM video backgrounds
 	optdepends = gst-libav: H.264 and HEVC video backgrounds
 	optdepends = xorg-xwayland: X11 integration on Wayland
-	provides = gentle-shell-gpui=0.1.37
+	provides = gentle-shell-gpui=0.1.40
 	conflicts = gentle-shell-gpui
 	options = !strip
 	options = !debug
-	source = https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/download/v0.1.37/gentle-shell-gpui-0.1.37-linux-x86_64.tar.gz
+	source = https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/download/v0.1.40/gentle-shell-gpui-0.1.40-linux-x86_64.tar.gz
 	source = LICENSE.gpui
-	sha256sums = e3056a117a69199fc37af87e349aa42fa5135a476a9c10fd07628562cd0c33d1
-	sha256sums = 8eac401c1eb950ec8d3dd06904d88caac9ae90ddf5fd3f80db103a0b91c0fc28
+	sha256sums = 92955b69b995caba441417457865ea5d3af2b311c251edee94a6b6b432c4c79d
+	sha256sums = 48c9cc4f0f48812c4efb17e1e335e90fa7f39b8d81fe36ebbfc261f7b9e128bc
 
 pkgname = gentle-shell-gpui-bin
