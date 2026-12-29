@@ -3,7 +3,7 @@
 
 _basename=jitsi-meet
 _pkgname=turnserver
-_version=1.0.9442
+_version=1.0.9754
 
 _pkgbase=${_basename}-${_pkgname}
 _debname=${_basename}-${_pkgname}
@@ -44,4 +44,4 @@ package() {
 	# install -Dm644 -t "${pkgdir}/usr/share/doc/${pkgname}" doc/debian/jitsi-meet-turn/turnserver.conf doc/debian/jitsi-meet/jitsi-meet.conf doc/debian/jitsi-meet-turn/coturn-certbot-deploy.sh
         chown -R root:root "${pkgdir}"
 }
-sha256sums=('ff2fdea0c55a85995bcd5dd67b5bf5ab55edf64085fd570c88a6f7edcfa5c534')
+sha256sums=('e24ff8986c1ccf4432581b2aa1a7811d73f03eb3d84a5a61320939af44f049cd')
