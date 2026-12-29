@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="CLI / TUI that lists listening TCP/UDP ports"
 
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ provides=("${_appname}")
 options=('!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('13357a333afe2b5da2ee676d9cb5197d5fc7706d36e2a70f6fbc95dbfde2c514')
+sha256sums=('1d82823b8767ea5a996cb1cacb57fc8c327a934ef4fd33ec7e8e993986da1da9')
 
 
 prepare() {
