@@ -1,24 +1,22 @@
 # Maintainer: Zynix <crossmacro@zynix.net>
 pkgname=crossmacro
-pkgver=1.5.3
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Mouse and keyboard macro recorder with hotkeys, scheduling, and text expansion"
 arch=('x86_64' 'aarch64')
 url="https://github.com/alper-han/CrossMacro"
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'zlib' 'openssl' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxi' 'libxcursor' 'libxrandr' 'polkit' 'libxtst' 'shadow' 'systemd' 'systemd-libs' 'libxkbcommon' 'icu')
-makedepends=('dotnet-sdk>=10.0' 'clang' 'zlib')
+depends=('glibc' 'libgcc' 'zlib' 'openssl' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxi' 'libxcursor' 'libxrandr' 'polkit' 'libxtst' 'shadow' 'systemd' 'systemd-libs' 'libxkbcommon' 'icu')
+makedepends=('dotnet-sdk-10.0' 'clang' 'zlib')
 options=('!strip')
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/alper-han/CrossMacro/archive/bcb2e9dcfbc250a87c7eb40a52a97cadc6632ef0.tar.gz"
-        "crossmacro.sysusers"
-        "crossmacro-modules.conf")
-sha256sums=('c4c7671619ce937269114b9703e20f49d82e78a0014508bb852aad0ec3327a1b'
-            'SKIP'
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/alper-han/CrossMacro/archive/94ed2afcde21c2b287cdfe47ff55fe37be42fcfb.tar.gz"
+        "crossmacro.sysusers")
+sha256sums=('6ff770d1461b3166b017d7e6eb49eed221f8234ed7039d6b129c5fe844f59b52'
             'SKIP')
 install=crossmacro.install
 
 build() {
-    cd "CrossMacro-bcb2e9dcfbc250a87c7eb40a52a97cadc6632ef0"
+    cd "CrossMacro-94ed2afcde21c2b287cdfe47ff55fe37be42fcfb"
     local target_rid
     case "${CARCH}" in
         x86_64)
@@ -32,17 +30,17 @@ build() {
             return 1
             ;;
     esac
-    
+
     export DOTNET_SKIP_WORKLOAD_INTEGRITY_CHECK=1
     dotnet restore -r "$target_rid"
-    
+
     # Build UI
     dotnet publish src/CrossMacro.UI.Linux/CrossMacro.UI.Linux.csproj \
         -c Release \
         -r "$target_rid" \
         -p:CrossMacroPublishProfile=native-aot \
         -o publish/
-        
+
     # Build Daemon
     dotnet publish src/CrossMacro.Daemon/CrossMacro.Daemon.csproj \
         -c Release \
@@ -52,56 +50,56 @@ build() {
 }
 
 package() {
-    cd "CrossMacro-bcb2e9dcfbc250a87c7eb40a52a97cadc6632ef0"
-    
+    cd "CrossMacro-94ed2afcde21c2b287cdfe47ff55fe37be42fcfb"
+
     # Install UI files
     install -dm755 "$pkgdir/usr/lib/$pkgname"
     cp -r publish/* "$pkgdir/usr/lib/$pkgname/"
-    
+
     # Install Daemon files
     install -dm755 "$pkgdir/usr/lib/$pkgname/daemon"
     cp -r publish-daemon/* "$pkgdir/usr/lib/$pkgname/daemon/"
-    
+
     # Ensure binaries have executable permissions
     chmod +x "$pkgdir/usr/lib/$pkgname/CrossMacro.UI"
     chmod +x "$pkgdir/usr/lib/$pkgname/daemon/CrossMacro.Daemon"
-    
+
     # Install Service File
     install -dm755 "$pkgdir/usr/lib/systemd/system"
     install -Dm644 "scripts/daemon/crossmacro.service" \
         "$pkgdir/usr/lib/systemd/system/crossmacro.service"
-        
 
-        
+
+
     # Install sysusers config
     install -Dm644 "$srcdir/crossmacro.sysusers" \
         "$pkgdir/usr/lib/sysusers.d/crossmacro.conf"
 
     # Install modules-load config
-    install -Dm644 "$srcdir/crossmacro-modules.conf" \
+    install -Dm644 "scripts/assets/crossmacro-modules.conf" \
         "$pkgdir/usr/lib/modules-load.d/crossmacro.conf"
-    
+
     # Install udev rules
     install -Dm644 "scripts/assets/99-crossmacro.rules" \
         "$pkgdir/usr/lib/udev/rules.d/99-crossmacro.rules"
-        
+
     # Install Polkit Policy
     install -Dm644 "scripts/assets/io.github.alper_han.crossmacro.policy" \
         "$pkgdir/usr/share/polkit-1/actions/io.github.alper_han.crossmacro.policy"
-        
+
     # Install Polkit Rules
     install -dm755 "$pkgdir/usr/share/polkit-1/rules.d"
     install -Dm644 "scripts/assets/50-crossmacro.rules" \
         "$pkgdir/usr/share/polkit-1/rules.d/50-crossmacro.rules"
-    
+
     # Create executable symlink for UI
     install -dm755 "$pkgdir/usr/bin"
     ln -s "/usr/lib/$pkgname/CrossMacro.UI" "$pkgdir/usr/bin/$pkgname"
-    
+
     # Install icons
     install -dm755 "$pkgdir/usr/share/icons/hicolor"
     cp -r "src/CrossMacro.UI/Assets/icons/"* "$pkgdir/usr/share/icons/hicolor/"
-    
+
     # Install desktop file
     install -Dm644 "scripts/assets/CrossMacro.desktop" \
         "$pkgdir/usr/share/applications/CrossMacro.desktop"
@@ -111,7 +109,7 @@ package() {
     # Install man page
     install -Dm644 "docs/man/crossmacro.1" \
         "$pkgdir/usr/share/man/man1/crossmacro.1"
-    
+
     # Install license
     install -Dm644 "LICENSE" \
         "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

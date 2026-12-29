@@ -1,17 +1,17 @@
 pkgbase = crossmacro
 	pkgdesc = Mouse and keyboard macro recorder with hotkeys, scheduling, and text expansion
-	pkgver = 1.5.3
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/alper-han/CrossMacro
 	install = crossmacro.install
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-only
-	makedepends = dotnet-sdk>=10.0
+	makedepends = dotnet-sdk-10.0
 	makedepends = clang
 	makedepends = zlib
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = zlib
 	depends = openssl
 	depends = fontconfig
@@ -29,11 +29,9 @@ pkgbase = crossmacro
 	depends = libxkbcommon
 	depends = icu
 	options = !strip
-	source = crossmacro-1.5.3.tar.gz::https://github.com/alper-han/CrossMacro/archive/bcb2e9dcfbc250a87c7eb40a52a97cadc6632ef0.tar.gz
+	source = crossmacro-1.6.0.tar.gz::https://github.com/alper-han/CrossMacro/archive/94ed2afcde21c2b287cdfe47ff55fe37be42fcfb.tar.gz
 	source = crossmacro.sysusers
-	source = crossmacro-modules.conf
-	sha256sums = c4c7671619ce937269114b9703e20f49d82e78a0014508bb852aad0ec3327a1b
-	sha256sums = SKIP
+	sha256sums = 6ff770d1461b3166b017d7e6eb49eed221f8234ed7039d6b129c5fe844f59b52
 	sha256sums = SKIP
 
 pkgname = crossmacro
