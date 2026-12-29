@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-oc
 	pkgdesc = Occitan language pack for Firefox Nightly
-	pkgver = 164.0a1.20261228.092813
+	pkgver = 164.0a1.20261228.214803
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-oc
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-oc-164.0a1.20261228.092813.xpi
-	source = firefox-nightly-i18n-oc-164.0a1.20261228.092813.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.oc.langpack.xpi
-	sha256sums = 35bd0401fb5d23cf450261f1fc60346cba7827fada919aabeeadc1f878fe7d2a
+	noextract = firefox-nightly-i18n-oc-164.0a1.20261228.214803.xpi
+	source = firefox-nightly-i18n-oc-164.0a1.20261228.214803.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.oc.langpack.xpi
+	sha256sums = 55f565006cf6eefc95723a5475bca7fb068de75ec4d51f7e16bf148bd24ab6e4
 
 pkgname = firefox-nightly-i18n-oc
