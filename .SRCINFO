@@ -1,6 +1,6 @@
 pkgbase = getyaak-bin
 	pkgdesc = Translate natural language to bash commands using any OpenAI-compatible LLM (prebuilt binary)
-	pkgver = 0.2.3
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/hanneshapke/yaak
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = getyaak-bin
 	provides = getyaak
 	conflicts = getyaak
 	conflicts = yaak-cli
-	source = yaak-0.2.3-x86_64.tar.gz::https://github.com/hanneshapke/yaak/releases/download/v0.2.3/yaak-v0.2.3-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 9e0c7e36a3471e4112cb1400d061f5905992b3d45503106f212791ce984cc174
+	source = yaak-0.2.4-x86_64.tar.gz::https://github.com/hanneshapke/yaak/releases/download/v0.2.4/yaak-v0.2.4-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 60792e3e482722bdeb75a3ca7b95160bd26fb61b1bdc0f7fe38a46a2e1e712ce
 
 pkgname = getyaak-bin
