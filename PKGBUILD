@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=bazel-diff-bin
-pkgver=87.0.0
+pkgver=88.0.0
 pkgrel=1
 pkgdesc='Determine impacted Bazel targets between two revisions (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("bazel-diff-${pkgver}-LICENSE::https://raw.githubusercontent.com/Tinder/
 source_x86_64=("bazel-diff-rust-${pkgver}-x86_64::${_release}/bazel-diff-rust-linux-amd64")
 source_aarch64=("bazel-diff-rust-${pkgver}-aarch64::${_release}/bazel-diff-rust-linux-arm64")
 sha256sums=('74ea95dab7744942b7fdbb94e296bc1c391862a62081c092d965cd873c0457ed')
-sha256sums_x86_64=('9c99f09a83d5afcfeac816e0c0ff5d4ddaee207a878ee9a0916d2a113a0a850a')
-sha256sums_aarch64=('25b3fa410aedb1560c8d82167248759ee6d3db92b138cc858f8fc308b75d46d6')
+sha256sums_x86_64=('675284c5b0ce0c1a079d0ed2aaf7f551adafbd8231f803b7634bd55321aa2a9d')
+sha256sums_aarch64=('c2a2aa638512b4ebe73f4d74760c71e531e325a74005e654832d0ba3e8ffb40b')
 
 package() {
   install -Dm755 bazel-diff-rust-"${pkgver}"-"${CARCH}" "${pkgdir}/usr/bin/bazel-diff"
