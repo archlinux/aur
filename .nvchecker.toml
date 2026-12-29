@@ -1,0 +1,5 @@
+[ansible-security-scanner]
+source = "github"
+github = "cpeoples/ansible-security-scanner"
+prefix = "v"
+use_latest_release = true
