@@ -32,8 +32,8 @@ pkgbase = sc-sim-bin
 	source = sc-sim.sh
 	source = sc-sim.desktop
 	source = sc-sim.png
-	sha256sums = SKIP
-	sha256sums = 2df3e6cc44662b7bcb8d5b703567508eca905e2a3bc4858a40e5e12c2f28ecc9
+	sha256sums = 054588d2fda335a34c60bc13062dd573df6377fa9761585b403218c8626b84c2
+	sha256sums = 00e8c04653972bec6c63d4c61ba3fd4606be705d280d56d951b0d49ddaea5191
 	sha256sums = 17f7731ed2b6a0ca59b0e00d3441915e360012ff3b9acf926c7e784240c42279
 	sha256sums = 29dd9baab7433af39dd51570fe3629bc9700c37f60ee598f6d6f900716edc595
 
