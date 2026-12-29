@@ -1,6 +1,6 @@
 # Maintainer: Yves Motteux <yvesmotteux@gmail.com>
 pkgname=ficflow-bin
-pkgver=2.0.1
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="Track and organize your fanfiction reading list"
 arch=('x86_64')
@@ -21,7 +21,7 @@ source=(
     "LICENSE-$pkgver::$url/raw/v$pkgver/LICENSE"
     "ficflow.desktop"
 )
-sha256sums=('d3bbe389aeffdae84a8ab0eb16cb24d76f49759a4ea5f8d38217aa17b42eaee9'
+sha256sums=('c7a199a58825dc89a19e7c708a91757f77b346d8084da231964ab4cbe6a3274c'
             'dd43ed1ab15872dc0176283c90316eb5cdcff4c207194578d14cb45a97d1ab3f'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '6b208aae52b09a4716c788d1aa5d43addc8ff9b55154df459cf9f96f601e6835')
