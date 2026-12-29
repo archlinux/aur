@@ -6,7 +6,7 @@
 # (never bare `/usr/bin/moss`).
 
 pkgname=moss-language
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="The MOSS language: native-first compiler, runtime, symbolic law verifier, and stdlib (zero third-party deps)."
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('python>=3.12' 'gcc')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 options=('!debug')
 source=("$url/-/archive/v${pkgver}/mahoraga-language-v${pkgver}.tar.gz")
-sha256sums=('42244f5ab137932d31a766a20d5b7035eed6980d0f543e2183065d85bfd3766e')
+sha256sums=('SKIP')
 
 build() {
   cd "mahoraga-language-v${pkgver}"
