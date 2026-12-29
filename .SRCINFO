@@ -1,0 +1,55 @@
+pkgbase = paperboat
+	pkgdesc = An unofficial port of Paper Mario 64
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/HarbourMasters/PaperBoat
+	install = paperboat.install
+	arch = x86_64
+	arch = aarch64
+	license = CC0-1.0
+	makedepends = cmake
+	makedepends = gendesk
+	makedepends = git
+	makedepends = ninja
+	makedepends = nlohmann-json
+	makedepends = python
+	makedepends = vulkan-headers
+	depends = libgcc
+	depends = libstdc++
+	depends = libzip
+	depends = sdl2
+	depends = spdlog
+	depends = shaderc
+	depends = tinyxml2
+	depends = vulkan-icd-loader
+	depends = zenity
+	optdepends = vulkan-driver: Vulkan backend (recommended)
+	options = !lto
+	source = git+https://github.com/HarbourMasters/PaperBoat.git#tag=1.0.3
+	source = git+https://github.com/HarbourMasters/Torch.git#tag=72960ca16f4723f96aaf4037b76072c230af8c11
+	source = git+https://github.com/JeodC/libultraship.git#commit=7f1bd60e9442d83acd3bee00c9d8a07270d0777e
+	source = imgui-v1.91.9b-docking.tar.gz::https://github.com/ocornut/imgui/archive/v1.91.9b-docking.tar.gz
+	source = stb_image-0bc88af4de5fb022db643c2d8e549a0927749354.h::https://github.com/nothings/stb/raw/0bc88af4de5fb022db643c2d8e549a0927749354/stb_image.h
+	source = thread-pool-v4.1.0.tar.gz::https://github.com/bshoshany/thread-pool/archive/v4.1.0.tar.gz
+	source = prism-processor-862a22cf1a1d5cd9a3a0284d51876547cbfe076f.tar.gz::https://github.com/KiritoDv/prism-processor/archive/862a22cf1a1d5cd9a3a0284d51876547cbfe076f.tar.gz
+	source = Monocypher-0d85f98c9d9b0227e42cf795cb527dff372b40a4.tar.gz::https://github.com/LoupVaillant/Monocypher/archive/0d85f98c9d9b0227e42cf795cb527dff372b40a4.tar.gz
+	source = dr_libs-da35f9d6c7374a95353fd1df1d394d44ab66cf01.tar.gz::https://github.com/mackron/dr_libs/archive/da35f9d6c7374a95353fd1df1d394d44ab66cf01.tar.gz
+	source = yaml-cpp-yaml-cpp-0.9.0.tar.gz::https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.9.0.tar.gz
+	source = tinyxml2-10.0.0.tar.gz::https://github.com/leethomason/tinyxml2/archive/10.0.0.tar.gz
+	source = zlib-v1.3.1.tar.gz::https://github.com/madler/zlib/archive/v1.3.1.tar.gz
+	source = gamecontrollerdb-ad9777100860e892d4970b7061e0efddd08f9f8a.txt::https://raw.githubusercontent.com/mdqinc/SDL_GameControllerDB/ad9777100860e892d4970b7061e0efddd08f9f8a/gamecontrollerdb.txt
+	sha256sums = 0f61fa46c71451a876ec8bc4ee44907ed3bb260e3d2d3023611a0d9cf9445790
+	sha256sums = 608903565e9520a45defd55ddea58be58ec517885b317380efa91f85a60d29f9
+	sha256sums = 91090651e65d9226ea0f9c12e31c55b99205ef16ebe295d5c7cec8564c4636d4
+	sha256sums = 466fdef9b18de15f0bb6e288e3d00ffa3d82200ec458ce5e4f724a161d9528a5
+	sha256sums = c54b15a689e6a1f32c75e2ec23afa442e3e0e37e894b73c1974d08679b20dd5c
+	sha256sums = be7abecbc420bb87919eeef729b13ff7c29d5ce547bdae284923296c695415bd
+	sha256sums = af792a7e18713911d83090f7dcd06b02b1664d1b8a1f4bfd471c562c97a59a10
+	sha256sums = 7339f8a4729d5339ad6df61ba11937f8d5d163ba5a49edf5fdf3d8717b73d1a9
+	sha256sums = 2704d347f480ca1bc92233fb01747e4550cc8031735b6ea62ca9990ebb8851ae
+	sha256sums = 25cb043240f828a8c51beb830569634bc7ac603978e0f69d6b63558dadefd49a
+	sha256sums = 3bdf15128ba16686e69bce256cc468e76c7b94ff2c7f391cc5ec09e40bff3839
+	sha256sums = 17e88863f3600672ab49182f217281b6fc4d3c762bde361935e436a95214d05c
+	sha256sums = c1f20cc2d80da42dcd056aaa95b4f1f1faa40eee7bb1bc8584b9633919b913b8
+
+pkgname = paperboat

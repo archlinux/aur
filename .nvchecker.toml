@@ -1,0 +1,3 @@
+[paperboat]
+source = "git"
+git = "https://github.com/HarbourMasters/PaperBoat.git"
