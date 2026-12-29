@@ -4,14 +4,14 @@
 _pkgname=footage
 pkgname="$_pkgname-git"
 pkgver=r146.gb351d5c
-pkgrel=1
+pkgrel=2
 pkgdesc="Polish your videos"
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/adhami3310/Footage"
 license=('GPL-3.0-only')
 depends=('a52dec' 'ffmpeg' 'gst-plugin-gtk4' 'gst-editing-services'
          'gst-plugins-bad' 'gst-plugins-ugly' 'gstreamer-svt-av1-git' 'gst-plugin-va'
-         'libadwaita' 'libmpeg2' 'svt-av1' 'x264' 'x265')
+         'libadwaita' 'libgcc' 'libmpeg2' 'svt-av1' 'x264' 'x265')
 makedepends=('blueprint-compiler' 'cargo' 'git' 'meson')
 checkdepends=('appstream-glib')
 conflicts=(footage)

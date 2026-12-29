@@ -1,7 +1,7 @@
 pkgbase = footage-git
 	pkgdesc = Polish your videos
 	pkgver = r146.gb351d5c
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/adhami3310/Footage
 	arch = x86_64
 	arch = aarch64
@@ -20,6 +20,7 @@ pkgbase = footage-git
 	depends = gstreamer-svt-av1-git
 	depends = gst-plugin-va
 	depends = libadwaita
+	depends = libgcc
 	depends = libmpeg2
 	depends = svt-av1
 	depends = x264
