@@ -1,16 +1,17 @@
-# Maintainer: Coelacanthus <coelacanthus@outlook.com>
+# Maintainer: Majorana Oedipus <majoranaoedipus@posteo.org>
+# Contributor: Coelacanthus <coelacanthus@outlook.com>
 
 pkgname=otf-fandol
-pkgver=0.3
-pkgrel=3
+pkgver=0.4
+pkgrel=1
 pkgdesc='Four basic fonts for Chinese typesetting: Song, Hei, Kai, Fang'
 license=('GPL3')
 depends=()
 makedepends=()
 arch=('any')
 url='https://www.ctan.org/pkg/fandol'
-source=('http://mirrors.ctan.org/fonts/fandol.zip')
-b2sums=('f2125af3ee7d5a25a693e439d53a7d3f65fbd01b435d0ef86ca59a3a8cfd9b5873ec727f9dd121f87ab19d493e3a5fa1150e1c68f6d3ada20c1097a93bdb9dd5')
+source=('https://mirrors.ctan.org/obsolete/fonts/fandol.zip')
+b2sums=('417b3d808d16dac796ad005e540135a5af7bf93ef256ddabbad63c05c0df053695e7f3044db54434ebaaf7e4d9eb1a02e93eccbea13b99d7a1954c30cce23a41')
 
 package() {
 	cd "$srcdir"
