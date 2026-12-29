@@ -1,6 +1,6 @@
 pkgbase = cast-helper-bin
 	pkgdesc = Chromecast and AirPlay mirroring and media playback, shared by the Dux Shell Cast plugin and other apps (prebuilt binary)
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/Conava/cast-helper
 	arch = x86_64
@@ -19,15 +19,15 @@ pkgbase = cast-helper-bin
 	optdepends = gst-libav: converting videos
 	optdepends = libheif: HEIC photos
 	optdepends = doubletake-bin: AirPlay mirroring
-	provides = cast-helper=0.4.0
+	provides = cast-helper=0.5.0
 	conflicts = cast-helper
 	options = !strip
 	options = !debug
-	source = LICENSE-0.4.0::https://raw.githubusercontent.com/Conava/cast-helper/v0.4.0/LICENSE
+	source = LICENSE-0.5.0::https://raw.githubusercontent.com/Conava/cast-helper/v0.5.0/LICENSE
 	sha256sums = fb33b89e664985fce73ca1a81265b63c3d741593ef8a4dd94f70d00490a5fdd1
-	source_x86_64 = cast-helper-0.4.0-x86_64::https://github.com/Conava/cast-helper/releases/download/v0.4.0/cast-helper-x86_64
-	sha256sums_x86_64 = 42d1eb83c86450e165b91b0c94c1cb3e7b12a0693b09a3d2fc1318d217c7aa5a
-	source_aarch64 = cast-helper-0.4.0-aarch64::https://github.com/Conava/cast-helper/releases/download/v0.4.0/cast-helper-aarch64
-	sha256sums_aarch64 = c6e4ebc3c261e5b708c305d6dac466207f030779f3fc10bd1123ec97fe34d458
+	source_x86_64 = cast-helper-0.5.0-x86_64::https://github.com/Conava/cast-helper/releases/download/v0.5.0/cast-helper-x86_64
+	sha256sums_x86_64 = 2373362b7166a280ecd3917e6d97bfd86439ee93e5c7ccd17a7ee52080d9c6cd
+	source_aarch64 = cast-helper-0.5.0-aarch64::https://github.com/Conava/cast-helper/releases/download/v0.5.0/cast-helper-aarch64
+	sha256sums_aarch64 = e6297b14cb111ea644e0c2240ec51d8c49ee6a099c95a8529c5d1b42f1b62040
 
 pkgname = cast-helper-bin
