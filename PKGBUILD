@@ -5,7 +5,7 @@
 
 _pkgname=motty
 pkgname="$_pkgname-git"
-pkgver=0.5.18.r14.g9dd4688
+pkgver=0.5.19.r0.ge47fcd3
 pkgrel=1
 pkgdesc='SSH, SFTP, port forwarding, VNC/RDP and AI assistant in one native window (git version)'
 arch=('x86_64' 'aarch64')
