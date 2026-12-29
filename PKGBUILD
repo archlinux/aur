@@ -1,5 +1,5 @@
 pkgname=openssh-gui-bin
-pkgver=3.4.1 # x-release-please-version
+pkgver=3.4.2 # x-release-please-version
 pkgrel=1
 pkgdesc="A GUI for OpenSSH configuration and management (Binary version)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v${pkgver}/LICENSE"
 )
 
-sha256sums=('30420f533d3f8cd9f133c565a5b2dbc8e81d659cd46546f7d64de09088242bb1'
+sha256sums=('5f809c008a17389a5033e072764457436f71c6133226dc0242b5eee1b59b7a2b'
             '19d7c119dcd8aaf1b2bac47325ebf73ac4b32bb3f757e62276a154845be49774'
             '0f53f092ae5b6a8547d016d3c4130c9352fe4af688e0eaaee7c94efdadb78470'
             '04765b5ced4962532281a4c40754d25380df5e89e49bf3f0ea9054f05a6ee34a')
