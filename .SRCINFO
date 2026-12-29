@@ -1,6 +1,6 @@
 pkgbase = rgy-search-bin
 	pkgdesc = Whole-filesystem name search and content search in one stack (portable binary release)
-	pkgver = 0.9.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	url = https://github.com/danalec/rgy
 	install = rgy-search-bin.install
@@ -19,7 +19,6 @@ pkgbase = rgy-search-bin
 	optdepends = fontconfig: system font discovery for the CAS font picker
 	optdepends = libglvnd: optional hardware-accelerated 2D/3D plots (calc.plot_gpu = true)
 	optdepends = mesa: OpenGL/EGL drivers for optional GPU plots (calc.plot_gpu = true)
-	optdepends = glib2: provides gdbus for Wayland GlobalShortcuts portal support
 	optdepends = xdg-desktop-portal: Wayland GlobalShortcuts portal backend (KDE, GNOME, Hyprland)
 	provides = rgy-search
 	conflicts = rgy-search
@@ -28,9 +27,9 @@ pkgbase = rgy-search-bin
 	conflicts = rgy-search-git
 	options = !strip
 	options = !debug
-	source_x86_64 = rgy-v0.9.1-x86_64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.1/rgy-v0.9.1-x86_64-linux.tar.gz
-	sha256sums_x86_64 = ee78336f9c5c1d7134c0e1923e7d5a791d13a72b28cf36cc2c0da63a1282e7e9
-	source_aarch64 = rgy-v0.9.1-aarch64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.1/rgy-v0.9.1-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 5695160ccf8a69abdbafa7d259de29ec7a5cd5ca42b8f7640f519486d4f6bad0
+	source_x86_64 = rgy-v0.9.2-x86_64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.2/rgy-v0.9.2-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 2bf304b035de7783d2fd8152ea18bd6481cae042a24676c206a9df47e450e5cb
+	source_aarch64 = rgy-v0.9.2-aarch64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.2/rgy-v0.9.2-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 46ba39bc66732d89457495e41627828cd0a25cedf687ba4dbcb408ed8e003d6b
 
 pkgname = rgy-search-bin
