@@ -15,7 +15,7 @@
 
 pkgname=zotero-pdf2zh
 pkgver=4.3.6
-pkgrel=1
+pkgrel=2
 pkgdesc='Local translation server for the Zotero PDF2zh plugin (pdf2zh / pdf2zh_next)'
 arch=('any')
 url='https://github.com/guaguastandup/zotero-pdf2zh'
@@ -36,7 +36,7 @@ sha256sums=('6ea5c7f30420db141ee735e04ee573b5424f331e4679be30db18ec5807392fc5'
             'c1d64aee7a7504396087e51adddb80ebd4dcf72f37fa1d478078a898b173789f'
             '8e7c4f78c646faa853089c36af1d3b3c7c2e47b31c31b6f8ea211045f62bc69f'
             '1e244726ae9f6f3aa64c286de5b1a77b824d5a54e76c330597aaf44daace5d3d'
-            'e700543cd37c598cc717f620b726767d7f8ad416ca8ba7636348495829f0e151'
+            '8a3b25b244e63cb9b7b37345a1c66f91e381d93861aecf4bfdf0d1502d118312'
             '71b17cf04d9b32b8b663486c1d95d08ba1a1e02822acd225081700b7ff47fd16')
 
 _appdir=/usr/lib/$pkgname
