@@ -6,7 +6,7 @@
 #
 # CI bumps and pushes it after every release (zero's .github/workflows/publish.yml).
 pkgname=zero-term-bin
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc='Terminal tabs that survive, with your terminal'\''s own scrollback (a tmux alternative)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/1ay1/zero/v$pkgver/L
 source_x86_64=("zero-$pkgver-x86_64::https://github.com/1ay1/zero/releases/download/v$pkgver/zero-linux-x86_64")
 source_aarch64=("zero-$pkgver-aarch64::https://github.com/1ay1/zero/releases/download/v$pkgver/zero-linux-aarch64")
 sha256sums=('cfae02110e712488faf7ff7b2cb1f95131452887d7ed3fb784b51646d7c6b7d5')
-sha256sums_x86_64=('e5f76524e19bd39fc5d5201973d1031878818b4c092afe9ae448b5b7a86dc73d')
-sha256sums_aarch64=('9a397a20d883b0249c641f2a9a0dd761cf9396c8d8cadbaf4237e6f82c55835d')
+sha256sums_x86_64=('27ac2d6d891ea9923eaa1133ddd1c300af95dd0e4c97278a5e7bcd8e1a10206a')
+sha256sums_aarch64=('5587e2b62f06f1cf909b4884c95be8c4e77e5b67fcc5f113926a26e155230ef7')
 options=('!strip' '!debug')
 
 package() {
