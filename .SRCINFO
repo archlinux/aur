@@ -1,0 +1,18 @@
+pkgbase = pinel
+	pkgdesc = (somewhat) fast text editor written in rust (stable release)
+	pkgver = 0.12.0
+	pkgrel = 1
+	url = https://github.com/kashsuks/Pinel
+	arch = x86_64
+	arch = aarch64
+	license = GPL3
+	makedepends = rust
+	makedepends = cargo
+	depends = alsa-lib
+	provides = pinel
+	conflicts = pinel
+	conflicts = pinel-dev
+	source = pinel-0.12.0.tar.gz::https://github.com/kashsuks/Pinel/archive/refs/tags/v0.12.0.tar.gz
+	sha256sums = 403ae8d222eba667adf29bae82cffab11f2f4c406e39170dd2a50bd5d31b0999
+
+pkgname = pinel
