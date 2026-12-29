@@ -1,6 +1,6 @@
 pkgname=irori-bin
-pkgver=1.6.8
-pkgrel=4
+pkgver=1.7.0
+pkgrel=1
 pkgdesc="Every game you own, around one fire - native game launcher"
 arch=(x86_64 aarch64)
 url="https://irori.app"
@@ -14,10 +14,10 @@ provides=(irori)
 
 _appimage_x86_64="Irori-${pkgver}-x86_64.AppImage"
 source_x86_64=("https://github.com/irori-app/irori/releases/download/v${pkgver}/${_appimage_x86_64}")
-sha256sums_x86_64=('ac24b1e9b82a4b4ad8f5498eb76b0ceca00b0e3ba8fa19d2584d3880574317f3')
+sha256sums_x86_64=('df49c5f4dc55c2add14b21e88789b5d52c637230cbde2f4dee0ac1898831e4e4')
 _appimage_aarch64="Irori-${pkgver}-aarch64.AppImage"
 source_aarch64=("https://github.com/irori-app/irori/releases/download/v${pkgver}/${_appimage_aarch64}")
-sha256sums_aarch64=('efc2688b8b802278e4bed41b2697a0b7b230e26a8b0d0768b4a63ef6d27d89ce')
+sha256sums_aarch64=('70c6e257ac204acfcac39897dd9409519298bdea4b7cb32dcfbb76b807b8688b')
 case "${CARCH}" in
     x86_64) _appimage="${_appimage_x86_64}" ;;
     aarch64) _appimage="${_appimage_aarch64}" ;;
