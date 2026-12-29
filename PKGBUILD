@@ -1,7 +1,7 @@
 # Maintainer: Stefanie Jane <stef@hyperbliss.tech>
 
 pkgname=sibyl
-pkgver=1.9.1
+pkgver=1.10.0
 pkgrel=1
 pkgdesc="Cross-agent memory, tasks and messages for a whole team"
 arch=('any')
@@ -35,12 +35,12 @@ makedepends=(
     'python-wheel'
 )
 source=(
-    "sibyl-dev-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/ed/06/7ec6d98af6eacea94693fc26d2831d5d4d0c44ab78e1b49a4667e26db586/sibyl_dev-1.9.1.tar.gz"
-    "sibyl-core-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/97/8f/71b93f75b5000086142d7b1fad6770a480c2da4ff04687d5894182205b52/sibyl_core-1.9.1.tar.gz"
+    "sibyl-dev-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/92/89/ced8c4cb218f05e76447ac9e667886fa3ca11964531e7e9173c98b056ea5/sibyl_dev-1.10.0.tar.gz"
+    "sibyl-core-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/6e/86/ae02bbfb0c7697af2f197d4af8909dd21ab26f8a73545a30ecc7b20d7555/sibyl_core-1.10.0.tar.gz"
 )
 sha256sums=(
-    '12e809667fbc259cf0abf7125bda0246fe1af58931de5612560352d506785305'
-    '3ff5a2cb3051b8a8a087832e8fdc6865647109874041d21d088b260a72ae736d'
+    '601217327ca33348b53206522156c744e93747f18b19fc5c8ad066bd91ef3799'
+    '3182dcda495cc9bb61076574c2a060fcda2c9f75e65a4e54fd91f3751993ed23'
 )
 
 build() {
