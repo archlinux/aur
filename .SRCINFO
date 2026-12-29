@@ -1,6 +1,6 @@
 pkgbase = et-rs-bin
 	pkgdesc = Single telemetry-free EternalTerminal binary (Rust port)
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/minpeter/et.rs
 	install = et-systemd.install
@@ -14,9 +14,9 @@ pkgbase = et-rs-bin
 	options = !strip
 	options = !debug
 	backup = etc/et.cfg
-	source_x86_64 = et-rs-bin-0.1.0-x86_64.tar.gz::https://github.com/minpeter/et.rs/releases/download/et@0.1.0/et-0.1.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 876bba7ddd01faf93920540d1c40967063e5795589ed94c86bf0f40e4d42ae59
-	source_aarch64 = et-rs-bin-0.1.0-aarch64.tar.gz::https://github.com/minpeter/et.rs/releases/download/et@0.1.0/et-0.1.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 6fe16bcc900ec645e16461c2f887cbb3ba36aa4bfaa811ab9512778dfe5886f2
+	source_x86_64 = et-rs-bin-0.2.0-x86_64.tar.gz::https://github.com/minpeter/et.rs/releases/download/et@0.2.0/et-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = a6e558534c87990113498f8e18de44a4a52df275ecbed12464a8a29f903730cb
+	source_aarch64 = et-rs-bin-0.2.0-aarch64.tar.gz::https://github.com/minpeter/et.rs/releases/download/et@0.2.0/et-0.2.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = d7abf1dcf4d929855de266de457f201ba986246523f200fd116250ff3c3fbe40
 
 pkgname = et-rs-bin
