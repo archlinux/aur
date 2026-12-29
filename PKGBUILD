@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=etherpad-lite-bin
-pkgver=3.4.0
+pkgver=3.5.0
 # Debian revision of the upstream .deb asset for this pkgver.
 _debrel=1
 pkgrel=1
@@ -22,8 +22,8 @@ source_x86_64=("etherpad_${pkgver}-${_debrel}_amd64.deb::https://github.com/ethe
 source_aarch64=("etherpad_${pkgver}-${_debrel}_arm64.deb::https://github.com/ether/etherpad-lite/releases/download/v${pkgver}/etherpad_${pkgver}-${_debrel}_arm64.deb")
 sha256sums=('ecb57e3ac038f09b9f593e920d73e13a9b2dd54659fdc68195e121c9da9fcf97'
             '4f5b24e9b4a1d73309d9b02ef52dd1417b26c2cda16249699280fa93453d5401')
-sha256sums_x86_64=('39fc208c63b59233be2515f6b6ce46f6fe1c0ca822859ae2122a32ac481d4e47')
-sha256sums_aarch64=('b9e9e4eec4e4e2e91280480cecd2cebfd00febe3a19d8f1721f9a9736fbfa2ae')
+sha256sums_x86_64=('091d31cbae1387339d8744ea2e4a857a34c95752c3ad4e026bee9daaa452cf73')
+sha256sums_aarch64=('0d3373565a9ad6a47a6f709593e865986a6914b941dd26c818b271a2239a3bfe')
 
 package() {
     bsdtar -xf "${srcdir}/data.tar.gz" -C "${pkgdir}" --no-same-owner
