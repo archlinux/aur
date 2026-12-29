@@ -1,12 +1,14 @@
 pkgbase = libtiff4
 	pkgdesc = Library for manipulation of TIFF images - Interface version (SONAME) 4
 	pkgver = 3.9.7
-	pkgrel = 8
+	pkgrel = 9
 	url = http://www.simplesystems.org/libtiff/
 	arch = x86_64
 	license = custom
 	makedepends = git
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = jbigkit
 	depends = libjpeg-turbo
 	depends = zlib
