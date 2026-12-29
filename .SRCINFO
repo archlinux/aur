@@ -1,0 +1,36 @@
+pkgbase = ttf-comfortaa-hinted
+	pkgdesc = Comfortaa variable font (wght 300-700, Latin/Greek/Cyrillic) by Johan Aakerlund, tuned with fonttune, optionally static / Nerd Fonts patched
+	pkgver = 3.105
+	pkgrel = 1
+	url = https://fonts.google.com/specimen/Comfortaa
+	arch = any
+	license = OFL-1.1
+	makedepends = git
+	makedepends = python
+	makedepends = python-fonttools
+	makedepends = python-freetype-py
+	makedepends = python-skia-pathops
+	makedepends = fontforge
+	makedepends = parallel
+	makedepends = ttfautohint
+	makedepends = libarchive
+	depends = fontconfig
+	provides = ttf-comfortaa
+	conflicts = ttf-comfortaa
+	noextract = font-patcher-3.5.1.zip
+	options = !strip
+	options = !zipman
+	source = Comfortaa-d50d12f.ttf::https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/comfortaa/Comfortaa%5Bwght%5D.ttf
+	source = OFL-d50d12f.txt::https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/comfortaa/OFL.txt
+	source = font-patcher-3.5.1.zip::https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/FontPatcher.zip
+	source = fonttune::git+https://github.com/gaou-piou/fonttune.git#branch=main
+	source = README.md
+	source = FEATURES.md
+	sha256sums = 0fc3f45dc48b614db9c39181502544b37217ecbf8bee2fb35886992bc96c5bd3
+	sha256sums = bc85bae0b512b799bbfb2b916e4d0a34cfd963d09778cd783e248b479e67760a
+	sha256sums = 42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a
+	sha256sums = SKIP
+	sha256sums = b99ade670b8d723aa5f47406f654f3bb59d20d6ddffbffd5974172024f47d5ce
+	sha256sums = 2ac7cf12bac12f125735788e8822acb523445067345a7a2ca91acebf55b75675
+
+pkgname = ttf-comfortaa-hinted
