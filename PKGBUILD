@@ -5,12 +5,12 @@
 
 pkgname=scalar-desktop-bin
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Scalar on Desktop"
 arch=('x86_64')
 url="https://scalar.com/"
 license=('custom')
-depends=(bash glibc gcc-libs libsecret glib2 hicolor-icon-theme)
+depends=(bash glibc libgcc libsecret glib2 hicolor-icon-theme gtk3 nss alsa-lib mesa)
 provides=('scalar-desktop')
 source=(
   "scalar_v${pkgver}.deb::https://download.scalar.com/versions/${pkgver}/linux/deb"
