@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="A universal programming language and toolchain"
 
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ _pkgsrc="${_appname}-${pkgver}"
 
 source_x86_64=("${_pkgsrc}-${arch[0]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_pkgsrc}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgsrc}-${arch[1]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_pkgsrc}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('821968bb9625fc0a20d94e9c6860c3db01673a9c497b161e0e2e03694ce0c6fe')
-sha256sums_aarch64=('447515a1b3b6722476f8ea9e078ce880fa3dba94e6394531324543db284b755c')
+sha256sums_x86_64=('eb7b52e2285c1ca443a9ef237609454bbf9da4074f5aaca96782078ea03707c4')
+sha256sums_aarch64=('d5ccae38b5270b9fb6d443c1070f3aaf93b23feb996cb7741452b737b2eb8a3d')
 
 
 prepare() {
