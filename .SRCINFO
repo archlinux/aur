@@ -1,6 +1,6 @@
 pkgbase = kirocrew-bin
 	pkgdesc = Persistent workspace for development work that self-improves across sessions (prebuilt)
-	pkgver = 0.17.0
+	pkgver = 0.17.1
 	pkgrel = 1
 	url = https://github.com/kirodotdev/KiroCrew
 	install = kirocrew.install
@@ -37,13 +37,13 @@ pkgbase = kirocrew-bin
 	depends = xdg-utils
 	depends = zlib
 	optdepends = libsecret: keep the saved sign-in in the desktop keyring
-	provides = kirocrew=0.17.0
+	provides = kirocrew=0.17.1
 	conflicts = kirocrew
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/kirodotdev/KiroCrew/releases/download/v0.17.0/KiroCrew-0.17.0-x86_64.rpm
-	sha256sums_x86_64 = 7d04ada2d6bf48390519f1439c968a068950eda48cd3bd90a5cfc9b716629e3b
-	source_aarch64 = https://github.com/kirodotdev/KiroCrew/releases/download/v0.17.0/KiroCrew-0.17.0-aarch64.rpm
-	sha256sums_aarch64 = 9653abade012d9ebcd6841232a07ee8d0244a9d46a09e159022de67421933111
+	source_x86_64 = https://github.com/kirodotdev/KiroCrew/releases/download/v0.17.1/KiroCrew-0.17.1-x86_64.rpm
+	sha256sums_x86_64 = 8021404752c19f655aba42b115a2d5e331b6d92748c8b104441bf892ddbab42f
+	source_aarch64 = https://github.com/kirodotdev/KiroCrew/releases/download/v0.17.1/KiroCrew-0.17.1-aarch64.rpm
+	sha256sums_aarch64 = b4b0d89b2861065827ac54e15e2774aa5746ad8af7a5665c4f110ffb16e5fe23
 
 pkgname = kirocrew-bin
