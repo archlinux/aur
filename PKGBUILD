@@ -2,7 +2,7 @@
 
 pkgname=python-tomlrt
 _pkgname=tomlrt
-pkgver=2.4.0
+pkgver=2.4.1
 pkgrel=1
 pkgdesc="A format-preserving TOML reader and writer for Python"
 url="https://github.com/dimbleby/tomlrt/"
@@ -12,7 +12,7 @@ checkdepends=(python-pytest python-hypothesis python-tomli)
 license=('MIT')
 arch=('any')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dimbleby/$_pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2b8d2638dd68b4db31f53eb55e33d34903fbd492f6e9582000d4369669353552')
+sha256sums=('71241a054355b7ee605116c6861984dbdc5a57f6f6dba825cc2c75f167f711b8')
 
 build() {
     cd "$srcdir/$_pkgname-$pkgver"
