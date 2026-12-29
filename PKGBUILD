@@ -1,7 +1,7 @@
 # Maintainer:  Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
 
 pkgname="vtm"
-pkgver=2026.12.28
+pkgver=2026.12.29
 pkgrel=1
 pkgdesc="Terminal multiplexer with window manager and session sharing"
 arch=('aarch64' 'armv7h' 'i686' 'x86_64')
@@ -12,7 +12,7 @@ makedepends=('cmake>=3.24' 'lunasvg' 'stb')
 # backup=("etc/${pkgname}/settings.xml")
 _pkgsrc="${pkgname}-${pkgver}"
 source=("${_pkgsrc}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('0b22067d0360457a41a5dc008c056562302cc8d6b77c63e685e2adc8cb936ea5ba8963ffec1ce63cb6911d1a606510d2a710fce85f261e630ce0ca69b8d989b6')
+b2sums=('887144f125f1dc689bc4bf094905208e7bd4cd62b44a6b0f2614858e8189bfa3d59d4ca1707eda00eac3333cf64e8535a6fb95250bf51e07863098eeecf97c10')
 
 build() {
   local cmake_options=(
