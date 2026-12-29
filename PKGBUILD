@@ -1,7 +1,7 @@
 pkgbase=zestlogin
 pkgname=('zestlogin' 'zestsecrets')
-pkgver=0.1.1
-_tag=v0.1.1
+pkgver=0.1.2
+_tag=v0.1.2
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/lemonxah/zestlogin"
@@ -18,7 +18,7 @@ makedepends=(
   'wayland'
 )
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('bb72db312ed6e060c1ffd732b4d98c8ed7ab27dab83b00d3f7039a42a9d6453e')
+sha256sums=('0a7745630df411efe15f6d1f06cc887571d2a5ef8fb906f63aadc0ce50329851')
 
 prepare() {
   cd "$pkgbase-${_tag#v}"
@@ -34,7 +34,8 @@ build() {
 }
 
 package_zestlogin() {
-  pkgdesc="Login service with a graphical login screen"
+  pkgdesc="Login manager with a graphical login screen and a lock screen"
+  provides=('display-manager')
   depends=(
     'gcc-libs'
     'glibc'
@@ -55,10 +56,14 @@ package_zestlogin() {
   optdepends=(
     'accountsservice: pictures of users'
     'bubblewrap: GIFs and videos as background, together with ffmpeg'
+    'espeak-ng: speech on the login and lock screen'
     'ffmpeg: GIFs and videos as background, together with bubblewrap'
+    'fprintd: log in and unlock with a fingerprint'
     'gnome-keyring: keyring that is unlocked by logging in'
     'kwallet-pam: unlock KWallet by logging in'
     'ttf-fira-sans: light and medium weights of the default font'
+    'xorg-server: X11 sessions'
+    'xorg-xrdb: ~/.Xresources in X11 sessions'
     'zestsecrets: keyring that is unlocked by logging in'
     'zestterm: terminal session without a desktop'
   )
@@ -68,7 +73,8 @@ package_zestlogin() {
 }
 
 package_zestsecrets() {
-  pkgdesc="Keyring that is unlocked by logging in"
+  pkgdesc="Keyring (Secret Service) that is unlocked by logging in"
+  provides=('org.freedesktop.secrets')
   depends=(
     'dbus'
     'gcc-libs'
@@ -77,7 +83,11 @@ package_zestsecrets() {
     'pinentry'
     'systemd'
   )
-  optdepends=('zestlogin: unlock by logging in')
+  optdepends=(
+    'polkit: unlock when logging in without a password'
+    'xdg-desktop-portal: secrets for Flatpak programs'
+    'zestlogin: unlock by logging in'
+  )
   cd "$pkgbase-${_tag#v}"
   ZESTSECRETS_MODULES=lib/security pkg/stage-zestsecrets.sh "$pkgdir/usr" target/release
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
