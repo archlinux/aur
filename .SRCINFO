@@ -1,7 +1,7 @@
 pkgbase = charles-bundled-java
 	pkgdesc = Web debugging proxy application (Standalone version using bundled Java)
-	pkgver = 5.2.3
-	pkgrel = 2
+	pkgver = 5.2.4
+	pkgrel = 1
 	url = https://www.charlesproxy.com
 	arch = x86_64
 	license = LicenseRef-Charles
@@ -10,7 +10,7 @@ pkgbase = charles-bundled-java
 	depends = libstdc++
 	provides = charles
 	conflicts = charles
-	source = https://www.charlesproxy.com/packages/apt/pool/main/c/charles-proxy5/charles-proxy5_5.2.3_amd64.deb
-	sha256sums = c136b8602a23c6f9011b1add51fda34f689ecd14b682c94c58b6c6a5493b5106
+	source = https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4_x86_64.tar.gz
+	sha256sums = d52fbfd2e0d0d266927ce024bcdf6f90408d0a194d40101e854fdf1bdf22c138
 
 pkgname = charles-bundled-java
