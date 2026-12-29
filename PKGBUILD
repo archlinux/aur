@@ -1,6 +1,6 @@
 # Maintainer: blucher <rus.bondarenko2007@gmail.com>
 pkgname=kaltvox-bin
-pkgver=0.0.1
+pkgver=0.0.2
 pkgrel=1
 pkgdesc='Fast local desktop music player built with Rust and egui (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ provides=('kaltvox')
 conflicts=('kaltvox')
 source_x86_64=("https://github.com/BlucherSKK/KaltVox/releases/download/v${pkgver}/kaltvox-v${pkgver}-linux-x86_64-gnu.tar.gz")
 source_aarch64=("https://github.com/BlucherSKK/KaltVox/releases/download/v${pkgver}/kaltvox-v${pkgver}-linux-aarch64-gnu.tar.gz")
-sha256sums_x86_64=('244f7b167f882b02895d5115f290239b92b36019ef99aa4113180798bc2272db')
-sha256sums_aarch64=('71656d758bac7e531673bfb2da1f3fb6a6ffca1a1ed64f974d34e957b5ee0373')
+sha256sums_x86_64=('c059f4260d1de67fb6d52c29cd2982eb4be569838b611bbcbab880d6cb4ba6bb')
+sha256sums_aarch64=('aafb82f3f3b44315dbc5b10e4f82dbbfc75e64b231fd8d1e2990b68909dacd81')
 
 package() {
     local dir="kaltvox-v${pkgver}-linux-${CARCH}-gnu"
