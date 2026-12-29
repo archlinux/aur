@@ -4,7 +4,7 @@
 # fills in the version and checksum placeholders and pushes the result (with a
 # regenerated .SRCINFO) to the AUR on every release.
 pkgname=chatpane
-pkgver=3.5.0
+pkgver=3.6.0
 pkgrel=1
 pkgdesc="Unofficial desktop app for Facebook Messenger"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/kristofferR/Chatpa
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://github.com/kristofferR/Chatpane/releases/download/v${pkgver}/Chatpane_${pkgver}_lin_x64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://github.com/kristofferR/Chatpane/releases/download/v${pkgver}/Chatpane_${pkgver}_lin_arm.deb")
 sha256sums=('957e3579dea42e66b0d3cdea831c3b93edaaa8a3566e4115efd11959f60c0d9d')
-sha256sums_x86_64=('39ae2e231867050747d7e90a3b900b980d7f83505645e4c307b8a05b6178fac5')
-sha256sums_aarch64=('5880557efe975acabc8dd72098032c349229427cf9ddf7a407d524092cbc272a')
+sha256sums_x86_64=('a5c0d049e94f5fe8dde58cc7648fc4f9bf328ad435e280e4b6a6c4355d4fd469')
+sha256sums_aarch64=('032157b8798bff45759d9eba229cf3a4746beeeb6a3fb3a17a8882485cece14f')
 
 package() {
     # makepkg already extracted the .deb into srcdir; unpack its payload.
