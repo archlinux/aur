@@ -1,12 +1,12 @@
 pkgbase = pi-ext-background
 	pkgdesc = Run long commands in the background and wake the Pi coding agent when they finish
-	pkgver = 0.4.19
+	pkgver = 0.4.22
 	pkgrel = 1
 	url = https://github.com/Pringled/pi-extensions
 	install = pi-ext-background.install
 	arch = any
 	license = MIT
-	source = pi-background-0.4.19.tgz::https://registry.npmjs.org/pi-background/-/pi-background-0.4.19.tgz
-	sha256sums = 5c30882471f8790cd8a8878999de9ce14bc61eb963cb62f7cfc2fd2ba8f22a43
+	source = pi-background-0.4.22.tgz::https://registry.npmjs.org/pi-background/-/pi-background-0.4.22.tgz
+	sha256sums = 317c6b615991d289e29aab7643c2e5d7b8ea99a64a9f05ff3827f8dbea635eba
 
 pkgname = pi-ext-background
