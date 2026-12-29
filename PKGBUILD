@@ -6,10 +6,11 @@
 # pkgver is replaced by prepare-aur.sh before publication
 
 pkgname=system-bridge-git
-pkgver=5.34.2.r8172.gbe2da35
+pkgver=5.34.2.r8173.g9e277af
 pkgrel=1
 pkgdesc="A bridge for your systems (git version)"
-makedepends=('git' 'mise')
+# mise's Node.js build links against libatomic
+makedepends=('git' 'libatomic' 'mise')
 source=("$pkgname::git+https://github.com/timmo001/system-bridge.git")
 md5sums=('SKIP')
 conflicts=('system-bridge' 'system-bridge-debug')
