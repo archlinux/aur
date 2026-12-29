@@ -1,0 +1,27 @@
+pkgbase = pastemill
+	pkgdesc = Paste text, get it converted: a developer toolbox for the terminal and the tray
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/koenhendriks/pastemill
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	checkdepends = prettier
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = foot
+	depends = wl-clipboard
+	depends = hicolor-icon-theme
+	optdepends = prettier: format YAML, HTML, CSS, JavaScript, GraphQL, Markdown, and JSON5
+	optdepends = taplo-cli: format TOML
+	optdepends = libxml2: format XML
+	optdepends = python-sqlparse: format SQL
+	optdepends = shfmt: format shell scripts
+	optdepends = mago: format PHP
+	optdepends = hyprland: the panel that hangs from the bar
+	options = !debug
+	source = pastemill-0.2.0.tar.gz::https://github.com/koenhendriks/pastemill/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 94cf68545aeee1f36366c5b33e2591b49f13f0939640ea3b44ca9b96a58b1537
+
+pkgname = pastemill
