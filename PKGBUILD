@@ -1,6 +1,6 @@
 # Maintainer: Christoph Langner <mail@christoph-langner.de>
 pkgname=histreel
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Your terminal year, rewound: shell history wrapped as a TUI with SVG, PNG and HTML export"
 arch=('any')
@@ -15,7 +15,7 @@ optdepends=('librsvg: PNG export'
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('python-pytest')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fffc43129be3dbcdad6fcc84c94830f033e4ec293ff07ee3881ba4911c760522')
+sha256sums=('b16284f8224391e9926f8874487fe44c201ebf5276732542a5e5840850aee7a6')
 
 build() {
   cd "$pkgname-$pkgver"

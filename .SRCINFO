@@ -1,6 +1,6 @@
 pkgbase = histreel
 	pkgdesc = Your terminal year, rewound: shell history wrapped as a TUI with SVG, PNG and HTML export
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/freiversum/histreel
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = histreel
 	optdepends = git: commit counts
 	optdepends = gitleaks: find more passwords and tokens
 	optdepends = tealdeer: tldr examples for frequent commands
-	source = histreel-0.5.1.tar.gz::https://github.com/freiversum/histreel/archive/refs/tags/v0.5.1.tar.gz
-	sha256sums = fffc43129be3dbcdad6fcc84c94830f033e4ec293ff07ee3881ba4911c760522
+	source = histreel-0.5.2.tar.gz::https://github.com/freiversum/histreel/archive/refs/tags/v0.5.2.tar.gz
+	sha256sums = b16284f8224391e9926f8874487fe44c201ebf5276732542a5e5840850aee7a6
 
 pkgname = histreel
