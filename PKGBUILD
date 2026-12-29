@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="A TUI server monitoring and management dashboard for Linux. Real-time metrics, logs, and remote control from your terminal"
 
-pkgver=0.0.49
+pkgver=0.0.50
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,11 +30,11 @@ source=("WIDGETS-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/widge
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('f1ae73346671816069834cf6503741249b8ba7d4d59ddc5bb2f478ba2908ba4e'
+sha256sums=('dbd9701f50898ddb4dd602e6631b5c4be5d373808aeb27df4f8cd8f82fe37d77'
             '48c9224eaad0665d4e645c25e8f571c31706eab1009ad7a6d388a1ed7cd30e87'
             '2c10c21061c318db599bce29e1a1ed265f1e91bb7a84c6a852e39b359b24539f')
-sha256sums_x86_64=('55f2240f37221876675f0237c4c5c74a2e06f46888d377e1ffb943d0687fa60f')
-sha256sums_aarch64=('77770d53c8247b6917aa667e006f6a48daad9303e1db0df8112fdef9c8b383b2')
+sha256sums_x86_64=('e8cd0e69745bcf82027d274ff2c24ef5afc3e150ae6e3ccce3cf6102cec91f20')
+sha256sums_aarch64=('516e298a04303fb42a763fcf3a7fd69eab794830814440639be495c2871cebb9')
 
 
 package() {
