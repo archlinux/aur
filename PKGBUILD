@@ -1,6 +1,6 @@
 # Maintainer: Wasylq <wasylq@protonmail.com>
 pkgname=fss
-pkgver=1.36.0
+pkgver=1.37.0
 pkgrel=1
 pkgdesc='Scrapes all scenes and metadata from a studio URL'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Anastylosis/FSS/archive
 # The real sha256 is populated by `updpkgsums` in the release workflow before
 # the package is committed to AUR — see .github/workflows/release.yml. The
 # 'SKIP' placeholder lets makepkg parse the file locally without the source.
-sha256sums=('e2da757add5bd1387f17c4bc7e5ab4a8c051109a9422a957a131b81f9b83e641')
+sha256sums=('34ddfe0c9fa2b853b642181d3f6c6df44b050f37c309348a09d07bef63b94e9a')
 
 build() {
   cd "FSS-${pkgver}"
