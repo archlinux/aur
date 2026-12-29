@@ -6,7 +6,7 @@
 ### 
 # Maintainer: Ganyu_Genshin XianYuPigeon@outlook.com
 pkgname=tempest-desktop-bin
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc="Cross-platform remote access client for SSH, RDP, VNC, SFTP and K8s (official binary)"
 arch=('x86_64' 'aarch64')
@@ -20,13 +20,13 @@ conflicts=('tempest-desktop')
 options=('!strip' '!debug')
 source_x86_64=("tempest-desktop_${pkgver}_amd64.deb::https://download.gotempest.app/tempest-desktop_${pkgver}_amd64.deb")
 # 上游公布值（Base64 格式的 SHA-512）:
-#   VqhEQrgh3cfHirTvlpOVBSQM6hZ9Xt7/Ldmoj7XNvtLVMyMQwk16n+gaU4LqEEOzqU67ckGY7tJhV524vS1ffA==
-sha512sums_x86_64=('56a84442b821ddc7c78ab4ef96939505240cea167d5edeff2dd9a88fb5cdbed2d5332310c24d7a9fe81a5382ea1043b3a94ebb724198eed261579db8bd2d5f7c')
+#   pJJ8SSdcVPP4lCRIxv53leNgTEsRxUL8GT5HhVSWA0WZCDTyVtqGnEwj62cXl3xrhxeW44dYBxEMIkoVuwMtSQ==
+sha512sums_x86_64=('a4927c49275c54f3f8942448c6fe7795e3604c4b11c542fc193e478554960345990834f256da869c4c23eb6717977c6b871796e3875807110c224a15bb032d49')
 
 source_aarch64=("tempest-desktop_${pkgver}_arm64.deb::https://download.gotempest.app/tempest-desktop_${pkgver}_arm64.deb")
 # 上游公布值（Base64 格式的 SHA-512）:
-#   1v2vAMWpFVYr1/qExak5e8I6x4BhsvctLNp7/QeNmc9zAG5TVzwwTjwjJVnqzeUZaA4P5sTAp2uQxcjGp/X62A==
-sha512sums_aarch64=('d6fdaf00c5a915562bd7fa84c5a9397bc23ac78061b2f72d2cda7bfd078d99cf73006e53573c304e3c232559eacde519680e0fe6c4c0a76b90c5c8c6a7f5fad8')
+#   JVtBVxv7+nk8kNmF/Itk5BZsNibaKimeA7LmEW+8KK3+rhwACrCmRt+irkSKI1DBFbSfOxTceaHX69UvWgz+fA==
+sha512sums_aarch64=('255b41571bfbfa793c90d985fc8b64e4166c3626da2a299e03b2e6116fbc28adfeae1c000ab0a646dfa2ae448a2350c115b49f3b14dc79a1d7ebd52f5a0cfe7c')
 
 package() {
     # .deb 已在解包阶段由 makepkg 用 bsdtar 展开, 这里只取 data.tar.* 装入 pkgdir
