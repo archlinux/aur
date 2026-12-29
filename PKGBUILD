@@ -1,7 +1,7 @@
 # Maintainer: paypur <pieceofpaypur at gmail dot com>
 
 pkgname=xpflasher
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 epoch=
 pkgdesc="A command-line tool for flashing Sony Xperia devices using firmware files downloaded with XperiFirm"
@@ -11,7 +11,7 @@ license=("MIT")
 depends=("glibc" "libgcc")
 makedepends=("cargo" "git")
 source=("git+https://github.com/paypur/xpflasher.git#tag=v$pkgver")
-sha256sums=('d36bbdf554bbf9ad3fe07ead33d237f45fc807f5369e374ffa3848cf54fdeef7') # generate with "makepkg -g"
+sha256sums=('3009691c164b551d6e89413823038642ca74dc5fae5b291d5c92f0fe578ed7eb') # generate with "makepkg -g"
 
 prepare() {
     cd "$srcdir/$pkgname"
