@@ -1,14 +1,14 @@
 # Maintainer: Josh Forer <banana-bred@posteo.net>
 pkgname=openmolcas
 pkgver=26.10
-pkgrel=1
+pkgrel=2
 pkgdesc="Multiconfigurational quantum chemistry package"
 arch=('x86_64')
 url="https://gitlab.com/Molcas/OpenMolcas"
 license=('LGPL-2.1-only')
-depends=('hdf5' 'openblas64' 'python' 'python-pyparsing' 'libxc')
+depends=(glibc libgfortran libgcc libgomp hdf5 openblas64 python python-pyparsing libxc)
 options=('!lto')
-makedepends=('cmake' 'gcc-fortran' 'git')
+makedepends=(cmake gcc-fortran git libquadmath)
 optdepends=('python-h5py: reading HDF5 output from Python'
             'python-lxml: input validation in pymolcas')
 source=("git+https://gitlab.com/Molcas/OpenMolcas.git#tag=v${pkgver}")
