@@ -1,6 +1,6 @@
 pkgbase = moss-language-git
 	pkgdesc = The MOSS language (git): native-first compiler, runtime, symbolic law verifier, and stdlib.
-	pkgver = 0.7.0.r0.g2121bd7
+	pkgver = 0.7.1.r0.gc8c1557
 	pkgrel = 1
 	url = https://gitlab.com/Bingusfan360/mahoraga-language
 	arch = x86_64

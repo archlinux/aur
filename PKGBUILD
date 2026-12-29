@@ -3,7 +3,7 @@
 # Rolling git build of `moss-language` (installs `moss-lang`, never `/usr/bin/moss`).
 
 pkgname=moss-language-git
-pkgver=0.7.0.r0.g2121bd7
+pkgver=0.7.1.r0.gc8c1557
 pkgrel=1
 pkgdesc="The MOSS language (git): native-first compiler, runtime, symbolic law verifier, and stdlib."
 arch=('x86_64')
@@ -19,7 +19,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "mahoraga-language"
-  git describe --long --tags --abbrev=7 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' || printf "0.7.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  git describe --long --tags --abbrev=7 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' || printf "0.7.1.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
