@@ -5,9 +5,9 @@
 #   https://api2.cursor.sh/updates/api/update/linux-x64/sand/0.0.0/00000000-0000-0000-0000-000000000000/stable
 
 pkgname=grok-bot
-pkgver=1.16.0
+pkgver=1.16.1
 pkgrel=1
-_commit=8b9b7c38bb27eb38f9da586a5eadc449e23b2b12
+_commit=00e3ed6e569372081204582f384585191ba2436e
 pkgdesc='Grok Bot desktop app (official upstream build)'
 arch=('x86_64' 'aarch64')
 url='https://grok.com/product/bot'
@@ -48,8 +48,8 @@ noextract=(
     "${pkgname}_${pkgver}_arm64.deb"
 )
 sha256sums=('b7de857d8eba06cb9c71ac38ec0032beefac0956b405f2c7be88cecf0cf5c1fa')
-sha256sums_x86_64=('2a36cd7c68dc5258a3bf36dab5f6ed8d878b59ad7b60c5440cb5fcf9aae3c15c')
-sha256sums_aarch64=('5a349f58a03aff601d79df3ae7dc09e4d35baa7ab67104a5fb994260629cdc6b')
+sha256sums_x86_64=('079f57e290566ef2b710051966ba34dcba44f299c666b0f0ff7e71aef8dd8b58')
+sha256sums_aarch64=('acd2d5670ccee4a29647fbe1332ec8fdf3499f77c052af3a594f29cf83aee927')
 
 package() {
     local _deb_arch
