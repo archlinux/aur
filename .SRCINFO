@@ -1,6 +1,6 @@
 pkgbase = cockpit-tools-bin
 	pkgdesc = Universal AI IDE account manager for Antigravity / Codex / GitHub Copilot / Windsurf / Kiro / Cursor / Gemini-cli / CodeBuddy
-	pkgver = 1.7.1
+	pkgver = 1.7.2
 	pkgrel = 1
 	url = https://github.com/jlcodes99/cockpit-tools
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = cockpit-tools-bin
 	depends = libayatana-appindicator
 	provides = cockpit-tools
 	conflicts = cockpit-tools
-	source = cockpit-tools-bin-1.7.1.deb::https://github.com/jlcodes99/cockpit-tools/releases/download/v1.7.1/Cockpit.Tools_1.7.1_amd64.deb
-	sha256sums = a98caa439bf0b1edb8b23a6dfdf17db62f578e7c435b318034d6ee8cabcdd2d4
+	source = cockpit-tools-bin-1.7.2.deb::https://github.com/jlcodes99/cockpit-tools/releases/download/v1.7.2/Cockpit.Tools_1.7.2_amd64.deb
+	sha256sums = 6dce8715d86c8a2e041ab291fbbe9a7c90ce8b0328ec908d5cf2df57ab7300ed
 
 pkgname = cockpit-tools-bin
