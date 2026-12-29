@@ -1,6 +1,6 @@
 # Maintainer: Pol Rivero <aur at polrivero dot com>
 pkgname=pkgstate-bin
-pkgver=0.2.6
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="The perfect companion your dotfiles repo: declaratively define your installed packages, systemd services, and user groups (binary release)"
 arch=('x86_64' 'aarch64')
@@ -16,10 +16,10 @@ optdepends=(
     'paru: To be able to install AUR packages'
 )
 
-source_x86_64=("$pkgname-$pkgver-linux-x86_64::https://github.com/pol-rivero/pkgstate/releases/download/0.2.6/pkgstate-linux-x86_64")
-sha256sums_x86_64=('aadd2f2a61397c960be586db5eca7aac12fc7877ed478af4d49807f4b11b4e64')
-source_aarch64=("$pkgname-$pkgver-linux-arm64::https://github.com/pol-rivero/pkgstate/releases/download/0.2.6/pkgstate-linux-arm64")
-sha256sums_aarch64=('e0c92ef8710bf6abadb0d6dbdd1dbfd7bcbabdd1ff73787d88aeb1d50e17ffee')
+source_x86_64=("$pkgname-$pkgver-linux-x86_64::https://github.com/pol-rivero/pkgstate/releases/download/0.3.0/pkgstate-linux-x86_64")
+sha256sums_x86_64=('091ae5fc51b9047eaac7119979847507023e1b327c4da08060e9045865e123f7')
+source_aarch64=("$pkgname-$pkgver-linux-arm64::https://github.com/pol-rivero/pkgstate/releases/download/0.3.0/pkgstate-linux-arm64")
+sha256sums_aarch64=('2a8477883f1ba924ad4ceb295897fcd8f9edb64a47a0827d10c35459c55acab3')
 
 package() {
     # Install binary
