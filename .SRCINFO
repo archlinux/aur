@@ -1,6 +1,6 @@
 pkgbase = zcode-redminote11tech
 	pkgdesc = ZCode desktop app repackaged from official Linux release
-	pkgver = 4.2.3
+	pkgver = 4.2.4
 	pkgrel = 1
 	url = https://zcode.z.ai/en
 	install = zcode-redminote11tech.install
@@ -20,17 +20,17 @@ pkgbase = zcode-redminote11tech
 	depends = util-linux-libs
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: system tray indicator support
-	provides = zcode=4.2.3
+	provides = zcode=4.2.4
 	conflicts = zcode
-	noextract = ZCode-4.2.3-linux-x64.deb
-	noextract = ZCode-4.2.3-linux-arm64.deb
+	noextract = ZCode-4.2.4-linux-x64.deb
+	noextract = ZCode-4.2.4-linux-arm64.deb
 	options = !strip
 	options = !lto
 	source = zcode.desktop
 	sha256sums = 510fb413274334e05901d65b28df618b1fb7216d690c136ab55173f9bf1a75e6
-	source_x86_64 = ZCode-4.2.3-linux-x64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.3/linux-x64/ZCode-4.2.3-linux-x64.deb
-	sha256sums_x86_64 = 1d7dd15f8325d431b03d3a91591168d7753c9c8322b7a333ae700d601ca8cc0e
-	source_aarch64 = ZCode-4.2.3-linux-arm64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.3/linux-arm64/ZCode-4.2.3-linux-arm64.deb
-	sha256sums_aarch64 = 100f49306a3df619b6d2bb556bf7555e2a899eb1ebc2b8cac277ac2178916d01
+	source_x86_64 = ZCode-4.2.4-linux-x64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.4/linux-x64/ZCode-4.2.4-linux-x64.deb
+	sha256sums_x86_64 = 8011443a4128d26c1624fe89f30705853114da752d60c1dc36c7b07cdd086599
+	source_aarch64 = ZCode-4.2.4-linux-arm64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.4/linux-arm64/ZCode-4.2.4-linux-arm64.deb
+	sha256sums_aarch64 = c32064bd2bbc0c65c2c2b1000ddccbe353385c3912b89b4720d418f604983e3c
 
 pkgname = zcode-redminote11tech
