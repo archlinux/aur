@@ -1,0 +1,16 @@
+pkgbase = python-coherent-licensed
+	pkgdesc = library built for coherent.build and skeleton projects to inject a license file at build time to reflect the license declared in the License Expression.
+	pkgver = 0.5.2
+	pkgrel = 1
+	url = https://github.com/jaraco/configparser/
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	depends = python-flit-core
+	source = https://files.pythonhosted.org/packages/source/c/coherent_licensed/coherent_licensed-0.5.2.tar.gz
+	sha256sums = d8071403ce742d3ac3592ddc4fb7057a46caffb415b928b4d52802e5f208416d
+
+pkgname = python-coherent-licensed
