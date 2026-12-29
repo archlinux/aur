@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Sync the packaged NextKDE shell QML into the per-user Quickshell config
+# dir. Adapted from upstream packaging/nix/sync-shell.nix for a /usr layout;
+# run by kos-shell-init.service before kos-shell.service starts.
+set -euo pipefail
+
+shell_config="${1:-$HOME/.config/quickshell/kos}"
+pkg_root=/usr/share/kos-desktop
+
+# Check the packaged tree before removing the previous deployment.
+test -f "$pkg_root/shell/shell.qml"
+test -f /usr/share/shared/Icons/NextKdeIcons.ttf
+test -d /usr/share/shared/qml
+test -d /usr/lib/qt6/qml/Kos/SurfaceShape
+
+if [[ -d "$shell_config" ]]; then
+  find "$shell_config" -type d -exec chmod u+w {} + 2>/dev/null || true
+  find "$shell_config" -type f -exec chmod u+w {} + 2>/dev/null || true
+  rm -rf "$shell_config"
+fi
+
+mkdir -p "$shell_config/shared/qml" "$shell_config/Kos"
+cp -rL --no-preserve=mode "$pkg_root/shell/." "$shell_config/"
+cp -rL --no-preserve=mode /usr/share/shared/qml/. "$shell_config/shared/qml/"
+rm -rf "$shell_config/shared/Icons" "$shell_config/Kos/Icons"
+cp -rL --no-preserve=mode /usr/share/shared/Icons "$shell_config/shared/Icons"
+ln -s ../shared/Icons "$shell_config/Kos/Icons"
+cp -rL --no-preserve=mode /usr/lib/qt6/qml/Kos/SurfaceShape "$shell_config/Kos/"
+# Spatial3D is only present when built with KOS_BUILD_SPATIAL=ON.
+if [[ -d /usr/lib/qt6/qml/Kos/Spatial3D ]]; then
+  cp -rL --no-preserve=mode /usr/lib/qt6/qml/Kos/Spatial3D "$shell_config/Kos/"
+fi

@@ -1,0 +1,26 @@
+post_install() {
+  cat <<'EOF'
+NextKDE is installed but NOT enabled. It replaces parts of your Plasma
+desktop, so enabling it is a per-user, opt-in step:
+
+  systemctl --user enable kos-shell-init kos-platform kos-data kos-shell
+
+Then log out and back in. KWin effects (glass, bridge, dock animation)
+and the KOS window decoration can be selected in System Settings /
+kos-settings. To restore plain Plasma:
+
+  systemctl --user disable kos-shell-init kos-platform kos-data kos-shell
+
+Note: the KWin effect plugins are built against one exact KWin ABI.
+After a KWin upgrade, rebuild this package (pkgrel bump) before
+logging into a NextKDE session.
+EOF
+}
+
+post_upgrade() {
+  cat <<'EOF'
+NextKDE upgraded. Log out and back in to load the new shell and KWin
+plugins. If KWin was upgraded at the same time and this package was
+not rebuilt against it, the glass/bridge effects will not load.
+EOF
+}
