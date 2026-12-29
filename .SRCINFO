@@ -1,7 +1,7 @@
 pkgbase = qtengine
 	pkgdesc = QT Platform Theme made easy
 	pkgver = 0.2.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/kossLAN/qtengine
 	install = qtengine.install
 	arch = x86_64
@@ -16,6 +16,8 @@ pkgbase = qtengine
 	depends = kconfigwidgets
 	depends = kconfigwidgets5
 	depends = kiconthemes5
+	depends = libgcc
+	depends = libstdc++
 	depends = qt6-base
 	depends = qt5-base
 	provides = qtengine
