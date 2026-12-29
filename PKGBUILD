@@ -2,7 +2,7 @@
 # Contributor: Adam Brenner <adam@aeb.io>
 
 pkgname=pulsar
-pkgver=5.0.1
+pkgver=5.0.2
 pkgrel=1
 pkgdesc='Distributed pub-sub messaging system'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('java-environment=21'
 )
 depends=('java-runtime=21' 'python')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/apache/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('2940a27da1f26dbac3e2cf7ef5d7c63a116bb364ad318f542d19dcf1c61d9a49')
+sha256sums=('1fcdd16f314f3ed1b970da02a411caa89b4984666f797f7026bb5dab10b47a81')
 
 build() {
     cd ${pkgname}-${pkgver}
