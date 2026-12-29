@@ -273,28 +273,28 @@
                   '("exchange" "equilibrium_phases" "gas_phase"
                     "solid_solution" "solution" "surface") t)
                  "[ \t]+\\([0-9-]+\\)")
-         '(1 font-lock-keyword-face)
-         '(2 font-lock-function-name-face nil t)
-         '(3 font-lock-type-face nil t))
+         '(1 'font-lock-keyword-face)
+         '(2 'font-lock-function-name-face nil t)
+         '(3 'font-lock-type-face nil t))
    (list (concat ".*\\(USE\\)[ \t]*" 
                  (regexp-opt 
                   '("equilibrium_phases" "exchange" "gas_phase"
                     "kinetics" "mix" "reaction" "reaction_temperature"
                     "solid_solutions" "solution" "surface") t)
                  "[ \t]+\\([0-9-]+\\)")
-         '(1 font-lock-keyword-face)
-         '(2 font-lock-function-name-face nil t)
-         '(3 font-lock-type-face nil t))
+         '(1 'font-lock-keyword-face)
+         '(2 'font-lock-function-name-face nil t)
+         '(3 'font-lock-type-face nil t))
    (list phreeqc-keyword-matcher
-         '(1 font-lock-keyword-face)
-         '(2 font-lock-type-face nil t))
+         '(1 'font-lock-keyword-face)
+         '(2 'font-lock-type-face nil t))
    (list phreeqc-builtin-matcher
-         '(1 font-lock-builtin-face))
+         '(1 'font-lock-builtin-face))
    (list phreeqc-basic-keyword-matcher
-         '(1 font-lock-keyword-face))
+         '(1 'font-lock-keyword-face))
    ;;      '(2 font-lock-keyword-face nil t)
    (list phreeqc-basic-function-matcher
-         '(1 font-lock-function-name-face))
+         '(1 'font-lock-function-name-face))
    ;;       '(2 font-lock-constant-face nil t))
    )
   "Default expressions to highlight in PHREEQC mode.")
@@ -303,7 +303,7 @@
 (defvar phreeqc-output-font-lock-keywords
   (list
    (list "\\(ERROR:\\)"
-         '(1 font-lock-warning-face))
+         '(1 'font-lock-warning-face))
    )
    "Default expressions to highlight in PHREEQC output mode.")
 
