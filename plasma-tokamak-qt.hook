@@ -1,0 +1,9 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = qt6-base
+
+[Action]
+Description = Checking Qt version for the Tokamak session...
+When = PostTransaction
+Exec = /usr/share/libalpm/scripts/plasma-tokamak-qt-check

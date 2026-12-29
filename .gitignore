@@ -1,0 +1,7 @@
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!*.install
+!*.hook
+!plasma-tokamak-qt-check

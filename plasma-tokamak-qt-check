@@ -1,0 +1,12 @@
+#!/bin/bash
+# Warn when the installed Qt no longer matches the one Tokamak was built for.
+built=$(< /usr/share/plasma-tokamak/qt-version)
+current=$(pacman -Q qt6-base)
+current=${current#* }
+current=${current%-*}
+if [[ $current != "$built" ]]; then
+  echo "warning: Tokamak was built for Qt $built, but Qt $current is installed."
+  echo "         The Tokamak session may not start until plasma-tokamak-bin is updated."
+  echo "         The regular Plasma session is not affected."
+fi
+exit 0

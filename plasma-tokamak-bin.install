@@ -1,0 +1,15 @@
+post_install() {
+  cat <<'MSG'
+==> Log out and choose "Tokamak" on the login screen, then apply
+    "Tokamak" or "Tokamak Dark" in System Settings > Colors & Themes > Global Theme.
+==> Tokamak shares ~/.config with your regular Plasma session, so theme changes
+    carry over. Back up ~/.config or use a separate user for testing.
+==> This is an experimental build and not meant for daily use.
+MSG
+}
+
+post_remove() {
+  cat <<'MSG'
+==> If the Tokamak theme is still active, set the Global Theme back to Breeze.
+MSG
+}
