@@ -1,6 +1,6 @@
 pkgbase = switchhosts-git
 	pkgdesc = An app for managing hosts file,and switch hosts quickly !
-	pkgver = 5.0.3.r2.ga43172f
+	pkgver = 5.0.4.r0.g51c4d9a
 	pkgrel = 1
 	url = https://switchhosts.app/
 	arch = any
@@ -12,12 +12,13 @@ pkgbase = switchhosts-git
 	makedepends = git
 	makedepends = librsvg
 	makedepends = patchelf
+	makedepends = imagemagick
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
 	depends = libappindicator
 	depends = libayatana-appindicator
-	provides = switchhosts=5.0.3
+	provides = switchhosts=5.0.4
 	conflicts = switchhosts
 	source = switchhosts.git::git+https://github.com/oldj/SwitchHosts.git
 	sha256sums = SKIP
