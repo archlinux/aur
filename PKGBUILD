@@ -2,12 +2,12 @@
 # Contributor: LycheeSlicer
 pkgname=lycheeslicer
 pkgver=8.0.8
-pkgrel=1
+pkgrel=2
 pkgdesc="Lychee Slicer"
 arch=('x86_64')
 url="http://mango3d.io"
 license=('custom')
-depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'glibc' 'libcups'
+depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2' 'glibc' 'libcups' 'libgcc' 'libstdc++'
 	'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon'
 	'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'systemd-libs' 'xdg-utils')
 makedepends=('squashfs-tools')
