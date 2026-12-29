@@ -10,6 +10,7 @@ pkgbase = spindle-git
 	makedepends = git
 	makedepends = vulkan-headers
 	makedepends = svgo
+	makedepends = oxipng
 	makedepends = esbuild
 	depends = qt6-base
 	depends = qt6-speech
