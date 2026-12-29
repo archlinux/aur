@@ -1,6 +1,6 @@
 # Maintainer: robertfoster
 pkgname=openspec
-pkgver=2.4.2 # renovate: datasource=github-tags depName=Fission-AI/OpenSpec
+pkgver=2.5.0 # renovate: datasource=github-tags depName=Fission-AI/OpenSpec
 pkgrel=1
 pkgdesc="AI-native system for spec-driven development"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('nodejs')
 makedepends=('pnpm')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Fission-AI/OpenSpec/archive/v${pkgver}.tar.gz")
-sha256sums=('ae492033541e37be83a2e575ddab006eeea29133cddc7269a9eee8cb7a2ed7fb')
+sha256sums=('9db3d9da97235530d422771294066546871d3dcf5995b9cd6f84807ef1298028')
 
 prepare() {
   cd "${srcdir}/OpenSpec-${pkgver}"
