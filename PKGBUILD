@@ -1,7 +1,7 @@
 # Maintainer: Teejer <teej.d.man@gmail.com>
 pkgname=opencode-teejer-git
-_upstream=dd14a178cea51da1a3ac3a581ad4776750fc555c
-pkgver=2.6.7.r2.ge91d140
+_upstream=82a625b195d75b854c432d9579602d0deaf07ad0
+pkgver=2.7.0.r2.ge5de961
 pkgrel=1
 pkgdesc='Teejer OpenCode fork with message, thought, and tool-run timestamp PR'
 url='https://github.com/Teejer/opencode'
