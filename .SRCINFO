@@ -1,6 +1,6 @@
 pkgbase = zestwm
-	pkgdesc = Tiling Wayland compositor
-	pkgver = 0.1.5
+	pkgdesc = Tiling Wayland compositor with HDR, screen capture and a colour picker
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestwm
 	arch = x86_64
@@ -29,10 +29,11 @@ pkgbase = zestwm
 	optdepends = xdg-desktop-portal-wlr: screen sharing
 	optdepends = zestshell: bar, launcher and settings app
 	optdepends = zestterm: the terminal that Super+Return opens
+	provides = wayland-compositor
 	options = !lto
 	options = !debug
 	backup = etc/xdg/xdg-desktop-portal-wlr/zestwm
-	source = zestwm-0.1.5.tar.gz::https://github.com/lemonxah/zestwm/archive/refs/tags/v0.1.5.tar.gz
-	sha256sums = ee2b6a35c62b6c336323472a8f1157b2eecc0881d2fdaccc8f87075ae6b9d015
+	source = zestwm-0.1.6.tar.gz::https://github.com/lemonxah/zestwm/archive/refs/tags/v0.1.6.tar.gz
+	sha256sums = 27ffe3f1d262ee9fe8c97a91b1f4351d5b64f30918c686a271f5d768fe501c18
 
 pkgname = zestwm
