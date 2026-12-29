@@ -1,6 +1,6 @@
 pkgbase = chainloop-cli
 	pkgdesc = CLI for signed, policy-checked records of AI coding agents and CI/CD pipelines
-	pkgver = 1.143.0
+	pkgver = 1.144.1
 	pkgrel = 1
 	url = https://github.com/chainloop-dev/chainloop
 	install = chainloop-cli.install
@@ -9,7 +9,7 @@ pkgbase = chainloop-cli
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	source = chainloop-1.143.0.tar.gz::https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.143.0.tar.gz
-	sha256sums = 5e185af9bb334aaf8ddeeeedd46a66d6150380c8a4a4b2057d5e5da382de2658
+	source = chainloop-1.144.1.tar.gz::https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.144.1.tar.gz
+	sha256sums = 2ee0b2b1cfe33cbc3c54436af5c1e32b0c61d02490efd25bc47858ff894b3446
 
 pkgname = chainloop-cli
