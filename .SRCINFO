@@ -1,0 +1,43 @@
+pkgbase = hem-git
+	pkgdesc = Desktop shell for Hyprland: bar, panels, notifications, launcher, popup, power menu and password prompt
+	pkgver = r24.8e89351
+	pkgrel = 1
+	url = https://github.com/dimgerasimou/hem
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = BSD-3-Clause
+	license = Apache-2.0
+	license = MIT
+	makedepends = git
+	depends = quickshell>=0.3
+	depends = pipewire-audio
+	depends = polkit
+	depends = qt6-declarative
+	depends = wireplumber
+	optdepends = bluez: Bluetooth
+	optdepends = bluez-utils: turn on Bluetooth that is blocked
+	optdepends = cliphist: clipboard in the launcher
+	optdepends = hyprland>=0.55: tags, layouts, the overview and the rest hem asks of the compositor
+	optdepends = hyprsunset: night light
+	optdepends = kitty: default terminal, for updates, nmtui and terminal programs
+	optdepends = libnotify: show mistakes in the settings
+	optdepends = libqalculate: calculator in the launcher
+	optdepends = networkmanager: network and Wi-Fi
+	optdepends = noto-fonts-emoji: emoji in the launcher
+	optdepends = pacman-contrib: updates from the repositories
+	optdepends = fakeroot: needed by checkupdates from pacman-contrib
+	optdepends = paru: updates from the AUR, and installing them
+	optdepends = power-profiles-daemon: power profiles
+	optdepends = qsgreet: lock screen and login screen
+	optdepends = qt6-imageformats: WebP and TIFF pictures
+	optdepends = ttf-nerd-fonts-symbols: Nerd Font icons
+	optdepends = upower: battery and charger
+	optdepends = wl-clipboard: copy from the launcher and notifications
+	optdepends = xdg-utils: open links in notifications
+	provides = hem
+	conflicts = hem
+	options = !debug
+	source = hem::git+https://github.com/dimgerasimou/hem.git
+	sha256sums = SKIP
+
+pkgname = hem-git
