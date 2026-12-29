@@ -1,6 +1,6 @@
 pkgbase = python-browserforge
 	pkgdesc = Browser header and fingerprint generator that mimics the frequency of different browsers, operating systems, and devices found in the wild..
-	pkgver = 2.0.1
+	pkgver = 2.1.1
 	pkgrel = 1
 	url = https://pypi.org/project/browserforge/
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-browserforge
 	makedepends = python-wheel
 	makedepends = python-hatchling
 	depends = python
-	source = https://pypi.org/packages/source/b/browserforge/browserforge-2.0.1.tar.gz
-	sha256sums = a002eb31f47a20f897123917fe5147a6955264f43f1c59fac6ae26ef0c3dc3b4
+	source = https://pypi.org/packages/source/b/browserforge/browserforge-2.1.1.tar.gz
+	sha256sums = e79e3c0a8fa14a934944dc0f815cf880411761a325f0b73e42de35cf59425f2b
 
 pkgname = python-browserforge
