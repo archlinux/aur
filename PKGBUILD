@@ -6,10 +6,10 @@
 # That _commit diff line is also what satisfies the -git AUR gate (diffs
 # containing only pkgver=/pkgrel= are never pushed to AUR).
 
-_commit='6651c7a0890ee97b89336e46a4b025a5e6bc5ed1'
+_commit='9cbaf2f04a527dcc1108b7ca9519bc43f29724a6'
 _pkgname='justoneapi-python'
 pkgname=justoneapi-python-git
-pkgver=3.0.147.r149.g6651c7a0
+pkgver=3.0.147.r198.g9cbaf2f0
 pkgrel=1
 pkgdesc='OpenAPI-driven Python SDK for JustOneAPI (git version)'
 arch=('any')
