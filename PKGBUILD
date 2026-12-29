@@ -5,8 +5,8 @@
 # Contributor: Saghm Rossi <aur@saghm.com>
 
 pkgname=curseforge
-pkgver=1.342.0_45837
-pkgrel=2
+pkgver=1.343.0_46619
+pkgrel=1
 pkgdesc="CurseForge desktop client for Linux"
 arch=('x86_64')
 depends=(
@@ -43,7 +43,7 @@ source=(
   "CurseForge_${pkgver/_/-}_amd64.deb::https://curseforge.overwolf.com/electron/linux/CurseForge_${pkgver/_/-}_amd64.deb"
   'overwolf.license'
 )
-sha256sums=('cb0008d24e05580dc86c5a4f2b2d8d2edef53e07d1d87075750bda372e89396d'
+sha256sums=('fb4117c6f361688ed4fc56660512c539265c17bf59ab0d47a863b58a696b8311'
             '135c7ffeb81f4a7ee95a5879651b679e0d1ef9d13c7aa7c262386ad97b48d62f')
 
 package() {
