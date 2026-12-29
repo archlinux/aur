@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=droast-git
-pkgver=r284.3d23728
+pkgver=r291.84a53b9
 pkgrel=1
 pkgdesc='Dockerfile linter that actually has opinions (git version)'
 arch=('x86_64' 'aarch64')

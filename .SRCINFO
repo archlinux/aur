@@ -1,6 +1,6 @@
 pkgbase = droast-git
 	pkgdesc = Dockerfile linter that actually has opinions (git version)
-	pkgver = r284.3d23728
+	pkgver = r291.84a53b9
 	pkgrel = 1
 	url = https://github.com/immanuwell/dockerfile-roast
 	arch = x86_64
