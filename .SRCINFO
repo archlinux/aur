@@ -1,18 +1,18 @@
 pkgbase = cargo-steward-bin
 	pkgdesc = Cargo build-output manager: debug-artifact removal and stale build-directory cleanup
-	pkgver = 0.2.7
+	pkgver = 0.2.8
 	pkgrel = 1
 	url = https://github.com/0xdoublesharp/cargo-steward
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = libgcc
-	provides = cargo-steward=0.2.7
+	provides = cargo-steward=0.2.8
 	conflicts = cargo-steward
 	options = !debug
-	source_x86_64 = cargo-steward-0.2.7-x86_64.tar.gz::https://github.com/0xdoublesharp/cargo-steward/releases/download/v0.2.7/cargo-steward-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 114078148a2edce8e2b6483204f00f094a7fde74eb3353c0d3b5ac782f5a519f
-	source_aarch64 = cargo-steward-0.2.7-aarch64.tar.gz::https://github.com/0xdoublesharp/cargo-steward/releases/download/v0.2.7/cargo-steward-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = b4a38a848d67a06980155fba33e2dfe0f104ceb57b160400a62068ca58565ceb
+	source_x86_64 = cargo-steward-0.2.8-x86_64.tar.gz::https://github.com/0xdoublesharp/cargo-steward/releases/download/v0.2.8/cargo-steward-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 6141d80a2bb973a6798c4154618cdcc4be8935889624bae223965d6ace6e65c9
+	source_aarch64 = cargo-steward-0.2.8-aarch64.tar.gz::https://github.com/0xdoublesharp/cargo-steward/releases/download/v0.2.8/cargo-steward-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 6427714e1c0fc407fd6450d26b698806c168785c2d72ccc8abde4b3f086c7689
 
 pkgname = cargo-steward-bin
