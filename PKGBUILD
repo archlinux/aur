@@ -6,7 +6,7 @@
 # maintained by Heftig for the 'linux' package in the Arch 'Core' repo.
 
 pkgbase=linux-stub
-pkgver=7.3.9.arch1
+pkgver=7.3.10.arch1
 pkgrel=1
 # pkgdesc
   _oldpkgdesc='Linux'
@@ -61,17 +61,17 @@ validpgpkeys=(
 )
 
 # https://www.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc
-# https://gitlab.archlinux.org/packaging/packages/linux/blob/7.3.9.arch1-1/PKGBUILD
-sha256sums=('0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae'
+# https://gitlab.archlinux.org/packaging/packages/linux/blob/7.3.10.arch1-1/PKGBUILD
+sha256sums=('42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1'
             'SKIP'
-            'c9cf57a470d6a2bd2151929e0f74e78364629221f567ee61b957f12134d64b2e'
+            '5ef4ab6dbfb48dcf58a43f61c560d94b2c6ad3358aa200bcadd90f9388141305'
             'SKIP')
-sha256sums_x86_64=('fb840cc8fc71666d5c8c65b194737d773e9b8a3667ea563ac713972c1c66205a')
-b2sums=('bbf6ef24a9c9b334dc8d2c8cbc58c804ba03a1dd925de5d8c23e9e7cc40d48496269da3b668b8e2be6d9ea92100d55e14c5feaa5ef81b4da6ff2cf6c9630a324'
+sha256sums_x86_64=('2c2c01664b1ad474413a9c1ba1df1c27d59d099905defa31c2db4eaf215b3433')
+b2sums=('85a6e43a858680c26554ec38459a12e7d87baa6c0c2a8e91e3ea596ec0b5f763ef54812702cb25b5f46284c5060f5e3c927068c974d8fdf0c2ccac9b55033b68'
         'SKIP'
-        '541e2ef4fc3da2365a6b4cd5dbf920116abc17b33d0eeb6278d9f7068b47e3e3e0c96cca992a8a2dea364fa886a370ba87c117aa401838a7a7842a322c5969a3'
+        'a3380946d2ac58f5c272a4599522505c74bdf5c0e5040bd485bf4d0affe111a5d31ff9dc19e35b7becda12e6b680e37b8d5f49b1642b358de8749c1c89b38aae'
         'SKIP')
-b2sums_x86_64=('7e7452ec5f232eea0bd2e85a9bfc6efa18829948e9bf0a44d1fbe3e4d2047bb31e309bbc91d18046abac8d6fdd09df09c7795520f93897eebbb0df78b5a18e69')
+b2sums_x86_64=('db102f8eb818053f009ad885c279c06820c78d26683fcd3bf23bd4eeb4ae5395b75592ff2f4d7ab44728d943a5542272f1677be1ddf930c4759b8c24f1be77ba')
 
 export KBUILD_BUILD_HOST=archlinux
 export KBUILD_BUILD_USER=$pkgbase
