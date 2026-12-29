@@ -1,17 +1,19 @@
 pkgbase = libgammamm
 	pkgdesc = Display server abstraction layer for gamma ramps and C++
 	pkgver = 1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codeberg.org/maandree/libgammamm
 	arch = i686
 	arch = x86_64
 	license = custom:ISC
 	makedepends = libgamma>=0.9
 	makedepends = glibc
-	makedepends = gcc-libs
+	makedepends = libgcc
+	makedepends = libstdc++
 	depends = libgamma>=0.9
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	source = libgammamm-1.1.tar.gz::https://codeberg.org/maandree/libgammamm/archive/1.1.tar.gz
 	sha256sums = 9d988d730d0d4c36d7f35e8fc131709b8e57c87b57a31f9086d1ad74866dd169
 
