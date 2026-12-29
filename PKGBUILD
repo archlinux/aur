@@ -2,7 +2,7 @@
 
 _name=fasta2a
 pkgname=python-$_name
-pkgver=2.1.3
+pkgver=2.1.4
 pkgrel=1
 pkgdesc="Convert an AI Agent into a A2A server! ✨"
 arch=('any')
@@ -26,13 +26,7 @@ optdepends=('python-logfire: logfire'
 
             'python-pydantic-ai-slim: pydantic-ai')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ca293abdfd980dd3e146160708ce9de71087026d10e2e9a7c9995c86acad6128')
-
-prepare() {
-  cd "$_name-$pkgver"
-  # Use the uv-dynamic-versioning version shipped by Arch
-  sed -i '/^requires = /s/"uv-dynamic-versioning[<>=!~][^"]*"/"uv-dynamic-versioning"/' pyproject.toml
-}
+sha256sums=('4826a7d6bd6e12b4a4d971db6bc1293a1b2fd112b74a647a53ee397a487ba93e')
 
 build() {
   cd "$_name-$pkgver"
