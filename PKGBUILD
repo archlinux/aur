@@ -1,6 +1,6 @@
 # Maintainer: Marlon Kranz <dev@marlonkranz.com>
 pkgname=dux-music
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell"
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ conflicts=('dux-player' 'dmusic')
 # the binary is linked with -s -w, so there are no symbols for a debug package
 options=('!debug')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('cde6b6dbe12faea52959c1d1baaadff53748b0c1c0528954b96897f24bbd17c1')
+sha256sums=('3c37beb249a141c0060aef5be0a121a526f4b540d454449c1999400190e19cf0')
 
 _goflags() {
   export GOPATH="$srcdir/gopath" GOPROXY=off
