@@ -2,7 +2,7 @@
 # Upstream: https://github.com/mrtoadie/go-kubecontext-switcher
 
 pkgname=kubecontext
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Interactive Kubernetes context switcher built with Charm huh (binary release)'
 arch=('x86_64')
