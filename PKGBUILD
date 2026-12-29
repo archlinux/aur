@@ -3,7 +3,7 @@
 pkgname=koito
 _pkgname=Koito
 pkgver=0.3.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Modern, themeable scrobbler that you can use with any program that scrobbles to ListenBrainz'
 arch=('x86_64')
 url='https://koito.io/'
@@ -39,7 +39,12 @@ build() {
   export CGO_CPPFLAGS="${CPPFLAGS}"
   export CGO_CXXFLAGS="${CXXFLAGS}"
 
-  export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+  # Backport https://github.com/h2non/bimg/pull/436 for libvips 8.19.
+  go mod vendor
+  sed -i '/#include <vips\/vips7compat.h>/d' vendor/github.com/h2non/bimg/vips.h
+  sed -i 's/C.im__print_all()/C.vips_object_print_all()/' vendor/github.com/h2non/bimg/vips.go
+
+  export GOFLAGS="-buildmode=pie -trimpath -mod=vendor -modcacherw"
 
   sed -i "s/-ldflags='-s -w'/-ldflags='-linkmode=external -X main.Version=$pkgver'/g" Makefile
 
