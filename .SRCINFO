@@ -1,0 +1,11 @@
+pkgbase = mesmerize-edid-type7
+	pkgdesc = EDID patch for Linux 7.4: reads the CTA-861 Type VII video timings (144 Hz and 288 Hz modes on HDMI 2.1 TVs)
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/TheAssFoundation/Mesmerize
+	arch = any
+	license = GPL-2.0-only
+	source = mesmerize::git+https://github.com/TheAssFoundation/Mesmerize.git#commit=59b7b026ef33b2025d86a899ee856e7cce8edbd7
+	sha256sums = SKIP
+
+pkgname = mesmerize-edid-type7
