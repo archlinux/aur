@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 pkgdesc='Local-first task and workflow manager with command-line and terminal interfaces'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ provides=('mcbtodo-workspace-ipc-13-segments-v2.plan-set-v2.vault-v1.errors-v1')
 # GCC LTO objects from bundled SQLite cannot be linked by Rust's LLD.
 options=('!lto')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('6efda684da1fd9cd095d89402b3630611e4573732432d160f9f332fda181022f')
+sha256sums=('429b10df287cc05d93faed4ed70d6b76a765203d6d4488360cc1e898b4257f6a')
 
 build() {
   # Let cc-rs select per-file optimization. A trailing -O2 overrides the
