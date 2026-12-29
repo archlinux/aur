@@ -3,7 +3,7 @@
 
 _name=flake8-bugbear
 pkgname=python-flake8-bugbear
-pkgver=26.12.21
+pkgver=26.12.28
 pkgrel=1
 pkgdesc='Plugin for Flake8 finding likely bugs and design problems in your program'
 arch=('any')
@@ -13,7 +13,7 @@ depends=('flake8' 'python-attrs')
 makedepends=('flake8' 'python-attrs' 'python-setuptools' 'python-build' 'python-installer' 'python-wheel')
 checkdepends=('python-hypothesmith')
 source=("${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a453cf5fc87113036fc4464e263f37220f09da8ab78029c119c36ca849305f6a')
+sha256sums=('a68bce2f660f58a63e79505d1bda4bf9482e9c3c8ac29aaa1c06b542c7afbdd1')
 
 build() {
   cd $_name-$pkgver
