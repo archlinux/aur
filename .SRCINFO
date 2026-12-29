@@ -1,6 +1,6 @@
 pkgbase = python-pybv
 	pkgdesc = A lightweight I/O utility for the BrainVision data format
-	pkgver = 0.9.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/bids-standard/pybv
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-pybv
 	makedepends = python-installer
 	depends = python
 	depends = python-numpy
-	source = https://files.pythonhosted.org/packages/source/p/pybv/pybv-0.9.0.tar.gz
-	sha256sums = 42d69939132f7e48057156ecece21ed73efc19d8e4c9eec4ee42654a9da57569
+	source = https://files.pythonhosted.org/packages/source/p/pybv/pybv-1.0.0.tar.gz
+	sha256sums = 17762ea5ebf6bc8ac15533d46ae567541beb8abac59c0932ff67dcbcaf05f790
 
 pkgname = python-pybv
