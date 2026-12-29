@@ -1,35 +1,35 @@
 # Maintainer: VConet <v-conet@outlook.com>
 
 pkgbase=kemu-git
-pkgname=('kemu-git' 'kemu-agent-git' 'kemu-agent-bundle-git')
-pkgver=r684.ged9193b
+pkgname=(
+    'kemu-git'
+    'kemu-agent-git'
+    'kemu-agent-bundle-git'
+)
+pkgver=r690.gfc76001
 pkgrel=1
 pkgdesc="A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessly into the Linux desktop -- without libvirt."
 arch=('x86_64' 'aarch64')
 url="https://invent.kde.org/marcon/kemu"
 license=('GPL-3.0-or-later')
-options=(!lto)
+#options=(!lto)
 
-makedepends=(
-    'cmake'
-    'extra-cmake-modules'
-    'git'
-    'docker' # kemu-agent bundle
-    'krunner' # KRunner plugin
-    'wayland-protocols'
+depends=(
+    'krunner'
     'glib2'
     'libglvnd'
-    'hicolor-icon-theme'
-    'qemu-full'
     'qt6-base'
     'qt6-svg'
     'qt6-multimedia'
     'qt6-wayland'
+    'kcolorscheme'
     'kcoreaddons'
     'kconfig'
     'kconfigwidgets'
     'kcrash'
     'kdbusaddons'
+    'kguiaddons'
+    'hicolor-icon-theme'
     'ki18n'
     'kiconthemes'
     'kjobwidgets'
@@ -45,12 +45,20 @@ makedepends=(
     'libarchive'
     'libslirp'
     'libisofs'
+    'qemu-full'
     'systemd-libs'
     'wayland'
 )
 
+makedepends=(
+    'cmake'
+    'extra-cmake-modules'
+    'git'
+    'wayland-protocols'
+)
+
 source=(
-    "${pkgbase}::git+${url}.git#branch=master"
+    "${pkgbase}::git+${url}.git"
     '90-qemu-usb.rules'
 )
 sha256sums=(
@@ -60,68 +68,34 @@ sha256sums=(
 
 
 pkgver() {
-    cd "$srcdir/$pkgbase"
+    cd "$pkgbase"
     printf 'r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 build() {
-    cd "$srcdir/$pkgbase"
-
-    local cmake_flags=(
-        -DCMAKE_INSTALL_PREFIX=/usr
-        -DCMAKE_BUILD_TYPE=Release
-        -DBUILD_TESTING=OFF
-    )
+    cd "$pkgbase"
 
     # KEMU
-    cmake -S . -B build "${cmake_flags[@]}" -DKEMU_KRUNNER_PLUGIN=ON
-    # kemu-agent bundle
-    cmake -S agent/packaging/bundle -B build-bundle -DCMAKE_INSTALL_PREFIX=/usr
+    cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr \
+        -DBUILD_TESTING=OFF \
+        -DCMAKE_BUILD_TYPE=None \
+        -DKEMU_KRUNNER_PLUGIN=ON
+    
     # kemu-agent
-    cmake -S agent -B build-agent "${cmake_flags[@]}"
+    cmake -S agent -B build-agent -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_BUILD_TYPE=None \
+        -DBUILD_TESTING=OFF
+
+    # kemu-agent-bundle
+    cmake -S agent/packaging/bundle -B build-bundle -DCMAKE_INSTALL_PREFIX=/usr
 
     cmake --build build
-    cmake --build build-bundle
     cmake --build build-agent
+    cmake --build build-bundle
 }
 
 package_kemu-git() {
     pkgdesc="A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessly into the Linux desktop -- without libvirt."
-    depends=(
-        'glib2'
-        'kcolorscheme'
-        'kconfig'
-        'kconfigwidgets'
-        'kcoreaddons'
-        'kcrash'
-        'kdbusaddons'
-        'kguiaddons'
-        'hicolor-icon-theme'
-        'ki18n'
-        'kiconthemes'
-        'kjobwidgets'
-        'kio'
-        'knotifications'
-        'knotifyconfig'
-        'krunner'
-        'kstatusnotifieritem'
-        'ktexttemplate'
-        'kwallet'
-        'kwidgetsaddons'
-        'kwindowsystem'
-        'kxmlgui'
-        'libarchive'
-        'libglvnd'
-        'libisofs'
-        'libslirp'
-        'qemu-full'
-        'qt6-base'
-        'qt6-multimedia'
-        'qt6-svg'
-        'qt6-wayland'
-        'systemd-libs'
-        'wayland'
-    )
     optdepends=(
         'edk2-ovmf: UEFI and Secure Boot'
         'swtpm: TPM 2.0 and encrypted VMs with a TPM'
@@ -129,10 +103,9 @@ package_kemu-git() {
         'kemu-agent-bundle-git: kemu-agent CD image for guests'
     )
 
-    cd "$srcdir/$pkgbase"
+    cd "$pkgbase"
     DESTDIR="$pkgdir" cmake --install build
     install -Dm644 "$srcdir/90-qemu-usb.rules" "$pkgdir/usr/lib/udev/rules.d/90-qemu-usb.rules"
-    install -Dm644 LICENSES/GPL-3.0-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
 package_kemu-agent-git() {
@@ -145,16 +118,15 @@ package_kemu-agent-git() {
         'mesa: EGL implementation for reporting guest graphics'
     )
 
-    cd "$srcdir/$pkgbase"
+    cd "$pkgbase"
     DESTDIR="$pkgdir" cmake --install build-agent
-    install -Dm644 LICENSES/GPL-3.0-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
 package_kemu-agent-bundle-git() {
     pkgdesc="Portable kemu-agent bundle for KEMU guests"
-    options=('!lto' '!strip' '!debug')
+    depends=()
+    options=('!strip' '!debug')
 
     cd "$srcdir/$pkgbase"
     DESTDIR="$pkgdir" cmake --install build-bundle
-    install -Dm644 LICENSES/GPL-3.0-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
