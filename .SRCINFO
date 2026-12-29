@@ -1,12 +1,13 @@
 pkgbase = tems-git
 	pkgdesc = Terminal ElectroMagnetic Spectrum reference
 	pkgver = r5.ae820b4
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/banana-bred/tems
 	arch = x86_64
 	license = MIT
 	makedepends = gcc-fortran
 	makedepends = git
+	makedepends = libquadmath
 	depends = libgfortran
 	depends = libgcc
 	depends = glibc

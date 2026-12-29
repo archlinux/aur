@@ -2,14 +2,14 @@
 pkgname=tems-git
 _name="${pkgname%*-git}"
 pkgver=r5.ae820b4
-pkgrel=2
+pkgrel=3
 epoch=
 pkgdesc="Terminal ElectroMagnetic Spectrum reference"
 arch=('x86_64')
 url="https://github.com/banana-bred/tems"
 license=('MIT')
 depends=(libgfortran libgcc glibc)
-makedepends=(gcc-fortran git)
+makedepends=(gcc-fortran git libquadmath)
 provides=(tems)
 conflicts=(tems)
 source=("git+${url}.git")
