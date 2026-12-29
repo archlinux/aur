@@ -3,7 +3,7 @@
 pkgname=ttf-iosevka-charon-hinted
 _nfver=3.5.1
 pkgver=34.801
-pkgrel=1
+pkgrel=2
 pkgdesc='Iosevka Charon, a quasi-proportional Iosevka variant with programming ligatures, tuned with fonttune (optionally Nerd Fonts patched)'
 url='https://github.com/jul-sh/iosevka-charon'
 arch=('any')
@@ -17,6 +17,7 @@ source=(
   "iosevka-charon-${pkgver}.zip::https://github.com/jul-sh/iosevka-charon/releases/download/v${pkgver}/iosevka-charon.zip"
   "font-patcher-${_nfver}.zip::https://github.com/ryanoasis/nerd-fonts/releases/download/v${_nfver}/FontPatcher.zip"
   "fonttune::git+${FONTTUNE_REPO:-https://github.com/gaou-piou/fonttune.git}#${FONTTUNE_REF:-branch=main}"
+  "graft_nerd.py"
   "README.md"
   "FEATURES.md"
 )
@@ -24,8 +25,9 @@ noextract=("font-patcher-${_nfver}.zip")
 sha256sums=('e00b1c41d69f045be34eda028959bf94367d0b053fe7e2bd4ccab8b1aa58ed32'
             '42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a'
             'SKIP'
-            '65c0558e30e0ce1be7274efcb3f5015466bdc2057cd33d327461ac8a4dd6cf1f'
-            'e0de9848a49531c05144ac87d4d8fd931cfc72abcb07856924faf33d2f17c2c8')
+            '2c1b44cb2c5748cffd82e780863bb1ada259d3bbffd04f299bb721c2ff9993e5'
+            'd72d6ed1047e9baa62ddd27d4cf326b51a8d851fcf71069f15b033db6e680291'
+            '30743881fc349152bfbdcf87bbad736ad23643e1fce8c92a495e4d83f4ce95aa')
 
 # Iosevka Charon (Juliette Pluto, built on Iosevka by Belleve Invis, OFL) is a
 # quasi-proportional cut of Iosevka: Light, Regular, Medium and Bold, each with
@@ -118,8 +120,16 @@ build() {
     rm -rf "$srcdir/patched"; mkdir -p "$srcdir/patched"
     find "$srcdir/selected" -name '*.ttf' | sort | \
       parallel --will-cite -j"$(nproc)" python "$srcdir/font-patcher/font-patcher" \
-        --variable-width-glyphs -q -c {} -out "$srcdir/patched" '>/dev/null'
-    compgen -G "$srcdir/patched/*.ttf" >/dev/null || { echo "Error: font-patcher produced no output." >&2; exit 1; }
+        --variable-width-glyphs -q -c {} -out "$srcdir/patched/{/.}" '>/dev/null'
+    # one directory per input, to pair each patched file with its original
+    local _f; local -a _out
+    for _f in "$srcdir/selected/"*.ttf; do
+      _out=("$srcdir/patched/$(basename "$_f" .ttf)/"*.ttf)
+      [[ -f "${_out[0]}" ]] || { echo "Error: font-patcher produced no output for ${_f##*/}." >&2; exit 1; }
+      # keeps the upstream GPOS, which the patched file has lost (see graft_nerd.py)
+      python "$srcdir/graft_nerd.py" "$_f" "${_out[0]}"
+      mv "${_out[0]}" "$srcdir/patched/"
+    done
     parallel --will-cite -j"$(nproc)" python "$(_ft)/fonttune/steps/fix_names.py" ::: "$srcdir/patched/"*.ttf
     _src="$srcdir/patched"
   fi

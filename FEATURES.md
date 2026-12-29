@@ -7,7 +7,7 @@ HarfBuzz (uharfbuzz).
 ## Δομή
 
 - Οκτώ static TrueType: Light, Regular, Medium, Bold, όρθια και italic.
-- 11.653 glyphs, 1000 upem, με bytecode από το upstream.
+- 11.653 glyphs (11.669 στα italic), 1000 upem, με bytecode από το upstream.
 - Όχι monospace (quasi-proportional). Τα ψηφία έχουν σταθερό πλάτος (500).
 
 ## Κάλυψη
@@ -18,21 +18,21 @@ Latin, Latin Extended, Vietnamese, Ελληνικά μονοτονικά και 
 
 | feature | τι κάνει |
 |---|---|
-| `kern` `calt` `ccmp` `locl` `mark` `mkmk` | πάντα ενεργά. `calt` ενώνει μόνο `:: ::: || // ... .. ?. ?: ?? !! ;;` |
-| `dlig` | όλες οι ligatures προγραμματισμού (`-> => != === >= <= |> <!--` κ.λπ.) |
+| `kern` `calt` `ccmp` `locl` `mark` `mkmk` | πάντα ενεργά. Το `calt` προσαρμόζει την απόσταση σε ζεύγη στίξης (`. , : ; ! ?`) και σε `\|\| // \\`, κρατώντας τα στο πλέγμα· δεν ανοίγει ligatures προγραμματισμού |
+| `dlig` | όλες οι ligatures προγραμματισμού (`-> => != === >= <= |> <!--` κ.λπ.). Μερικές υπάρχουν μόνο σε set γλώσσας: `/=` `=/=` στα HSKL/PURS/ELMX/IDRS, `~=` στο MTLB, `:\|` `\|:` στο DFNY |
 | `JSPT` `PHPX` | set για JavaScript, PHP |
 | `CLIK` `SWFT` `RAKU` `JLIA` | set για C-like, Swift, Raku, Julia |
 | `HSKL` `PURS` `ELMX` `IDRS` | set για Haskell, PureScript, Elm, Idris |
 | `MLXX` `FSHP` `FSTA` `COQX` `ERLA` | set για ML, F#, F*, Coq, Erlang |
 | `DFNY` `VRLG` `WFLM` `MTLB` | set για Dafny, Verilog, Wolfram, Matlab |
-| `zero` | εναλλακτικό μηδέν |
+| `zero` | καμία ορατή αλλαγή (το μηδέν είναι ήδη το ίδιο) |
 | `onum` | oldstyle ψηφία |
 | `lnum` | καμία αλλαγή: τα ψηφία είναι ήδη lining |
 | `frac` `numr` `dnom` | κλάσματα, αριθμητές, παρονομαστές |
 | `NWID` `WWID` | στενές / φαρδιές μορφές συμβόλων (— … → ─) |
 | `APLF` | μορφές APL (στενά ← ∆ ⋯) |
 | `MOSC` | εναλλακτικά τρίγωνα ▲ ▶ ▼ ◀ |
-| `THND` | καμία ορατή αλλαγή στα δείγματα (01/2_|) |
+| `THND` | υπογραμμίζει εναλλάξ τις τριάδες ψηφίων (διαχωρισμός χιλιάδων) |
 
 ## Σημειώσεις
 
