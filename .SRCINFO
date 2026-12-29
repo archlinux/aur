@@ -1,6 +1,6 @@
 pkgbase = uefitool-ng-git
 	pkgdesc = UEFI firmware image viewer and editor and utilities (new engine)
-	pkgver = r718.906a80d
+	pkgver = r1787.326f87d2
 	pkgrel = 1
 	url = https://github.com/LongSoft/UEFITool
 	arch = x86_64
@@ -11,10 +11,11 @@ pkgbase = uefitool-ng-git
 	depends = qt6-base
 	depends = hicolor-icon-theme
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	provides = uefitool-ng
 	conflicts = uefitool-ng
-	source = uefitool-ng::git+https://github.com/LongSoft/UEFITool#branch=new_engine
+	source = uefitool-ng::git+https://github.com/LongSoft/UEFITool
 	sha256sums = SKIP
 
 pkgname = uefitool-ng-git

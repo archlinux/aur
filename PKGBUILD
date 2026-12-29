@@ -2,17 +2,17 @@
 
 pkgname=uefitool-ng-git
 _pkgname=uefitool-ng
-pkgver=r718.906a80d
+pkgver=r1787.326f87d2
 pkgrel=1
 pkgdesc='UEFI firmware image viewer and editor and utilities (new engine)'
 arch=('x86_64' 'i686')
 url='https://github.com/LongSoft/UEFITool'
 license=('BSD-2-Clause')
-depends=('qt6-base' 'hicolor-icon-theme' 'glibc' 'gcc-libs')
+depends=('qt6-base' 'hicolor-icon-theme' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('git' 'cmake')
 provides=($_pkgname)
 conflicts=($_pkgname)
-source=("${_pkgname}::git+${url}#branch=new_engine")
+source=("${_pkgname}::git+${url}")
 sha256sums=('SKIP')
 
 pkgver() {
