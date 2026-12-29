@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-docs binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-docs-bin
 _app=soroi-docs
-pkgver=0.7.2
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Docs: documents on real pages on this computer, .docx and PDF, with optional Soroi sync (prebuilt binary)"
 arch=('x86_64')
@@ -11,12 +11,13 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
 optdepends=('xdg-utils: open the Soroi sign-in in the browser'
             'zenity: open .docx files and save .docx and PDF files'
+            'wl-clipboard: copy a document as a file'
             'ttf-liberation: look-alikes for Arial, Times New Roman and Courier New')
 provides=('soroi-docs')
 conflicts=('soroi-docs')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3f0a811d4275f526f533531a0d3502c25c98913ca5b99a68b80c37a94a12f788')
+sha256sums_x86_64=('3007b71d3f724ee57b0eb1b4478dd067921dada76a37f0ba1519f95fe4c5b48c')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
