@@ -2,7 +2,7 @@
 
 _basename=jitsi-meet
 _pkgname=prosody
-_version=1.0.9616
+_version=1.0.9770
 
 _pkgbase=${_basename}-${_pkgname}-nightly
 _debname=${_basename}-${_pkgname}
@@ -46,4 +46,4 @@ package() {
 	
 
 }
-sha256sums=('484c58aab48d44032e0d8d6eef3b5435937e4e94aa7eee7602a83cebb6d61e7c')
+sha256sums=('8be92d491ac67ec4482dcd888010ec40f94dfa29530b02b92dfb5849b93e7b5f')

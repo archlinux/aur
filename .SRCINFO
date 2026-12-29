@@ -1,6 +1,6 @@
 pkgbase = jitsi-meet-prosody-nightly-bin
 	pkgdesc = Jitsi Meet Prosody Plugins nightly binary
-	pkgver = 1.0.9616
+	pkgver = 1.0.9770
 	pkgrel = 1
 	url = https://jitsi.org/jitsi-meet/
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = jitsi-meet-prosody-nightly-bin
 	provides = jitsi-meet-prosody-nightly
 	conflicts = jitsi-meet-prosody-nightly
 	options = !strip
-	source = https://download.jitsi.org/unstable/jitsi-meet-prosody_1.0.9616-1_all.deb
-	sha256sums = 484c58aab48d44032e0d8d6eef3b5435937e4e94aa7eee7602a83cebb6d61e7c
+	source = https://download.jitsi.org/unstable/jitsi-meet-prosody_1.0.9770-1_all.deb
+	sha256sums = 8be92d491ac67ec4482dcd888010ec40f94dfa29530b02b92dfb5849b93e7b5f
 
 pkgname = jitsi-meet-prosody-nightly-bin
