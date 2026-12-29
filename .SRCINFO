@@ -1,6 +1,6 @@
 pkgbase = hem-git
 	pkgdesc = Desktop shell for Hyprland: bar, panels, notifications, launcher, popup, power menu and password prompt
-	pkgver = r24.8e89351
+	pkgver = r29.e0b3cc2
 	pkgrel = 1
 	url = https://github.com/dimgerasimou/hem
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = hem-git
 	optdepends = qt6-imageformats: WebP and TIFF pictures
 	optdepends = ttf-nerd-fonts-symbols: Nerd Font icons
 	optdepends = upower: battery and charger
-	optdepends = wl-clipboard: copy from the launcher and notifications
+	optdepends = wl-clipboard: copy screenshots, and from the launcher and notifications
 	optdepends = xdg-utils: open links in notifications
 	provides = hem
 	conflicts = hem
