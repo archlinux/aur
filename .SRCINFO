@@ -1,6 +1,6 @@
 pkgbase = mirasim
 	pkgdesc = Mira (formerly Mirasim) multiplayer AI agent workspace for Claude Code, Codex and more
-	pkgver = 0.0.936
+	pkgver = 0.0.937
 	pkgrel = 1
 	url = https://mira.pro/
 	arch = x86_64
@@ -37,12 +37,12 @@ pkgbase = mirasim
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: system tray icon support
 	conflicts = mirasim-bin
-	noextract = Mira-0.0.936-linux-amd64.deb
-	noextract = Mira-0.0.936-linux-arm64.deb
+	noextract = Mira-0.0.937-linux-amd64.deb
+	noextract = Mira-0.0.937-linux-arm64.deb
 	options = !strip
-	source_x86_64 = Mira-0.0.936-linux-amd64.deb::https://cdn-assets.mirasim.ai/mirasim/releases/v0.0.936/Mira-0.0.936-linux-amd64.deb
-	sha256sums_x86_64 = 529c1fb4e8cd26a4f5f72885d84fd26e63bcce34d66962518250d9ffb986f5e1
-	source_aarch64 = Mira-0.0.936-linux-arm64.deb::https://cdn-assets.mirasim.ai/mirasim/releases/v0.0.936/Mira-0.0.936-linux-arm64.deb
-	sha256sums_aarch64 = dc52914b1ee9ef3ce2ddf0b7137e5223e0be4403d573d5c06e058a786099ee3d
+	source_x86_64 = Mira-0.0.937-linux-amd64.deb::https://cdn-assets.mirasim.ai/mirasim/releases/v0.0.937/Mira-0.0.937-linux-amd64.deb
+	sha256sums_x86_64 = 3f792df3fe5776f7f1b24fc6bfee3df3daea0598836b11343fa6fe657002038a
+	source_aarch64 = Mira-0.0.937-linux-arm64.deb::https://cdn-assets.mirasim.ai/mirasim/releases/v0.0.937/Mira-0.0.937-linux-arm64.deb
+	sha256sums_aarch64 = a5eb073236aa025045564e0e6e06d9168bb3662fd096529e6f397377cef0f2e9
 
 pkgname = mirasim
