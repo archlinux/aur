@@ -3,7 +3,7 @@
 
 pkgname=steamcmd
 pkgver=latest
-pkgrel=7
+pkgrel=8
 pkgdesc="Steam Command Line Tools"
 arch=('i686' 'x86_64')
 license=('LicenseRef-Steam-Subscriber-Agreement')
@@ -19,7 +19,7 @@ depends_x86_64=('lib32-glibc' 'lib32-gcc-libs'
 		#Steamcmd now installs a linux64 available for use with STEAM_PLATFORM=linux64
 		'glibc'
 	)
-depends_i686=('glibc' 'gcc-libs')
+depends_i686=('glibc' 'libgcc')
 
 package() {
   # sh script

@@ -1,7 +1,7 @@
 pkgbase = steamcmd
 	pkgdesc = Steam Command Line Tools
 	pkgver = latest
-	pkgrel = 7
+	pkgrel = 8
 	url = http://developer.valvesoftware.com/wiki/SteamCMD
 	install = steamcmd.install
 	arch = i686
@@ -15,7 +15,7 @@ pkgbase = steamcmd
 	sha256sums = 5d8683ec3c528045e11625105cd7060dadd2c9eecf5a6c41dc65790e67612e66
 	sha256sums = 2ea6eb367cee67bff2f47ed6483d74b7b7e041e5754893f7aca115cb290354fc
 	depends_i686 = glibc
-	depends_i686 = gcc-libs
+	depends_i686 = libgcc
 	depends_x86_64 = lib32-glibc
 	depends_x86_64 = lib32-gcc-libs
 	depends_x86_64 = glibc
