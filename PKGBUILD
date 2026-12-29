@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=noop-jin
-pkgver=1.4.8
+pkgver=1.4.9
 pkgrel=1
 pkgdesc="Your own AI team: daemon and CLI running a fleet of coding agents (jinzhongjia's fork), with primary and worker services"
 arch=('x86_64' 'aarch64')
@@ -35,7 +35,7 @@ source=(
     'noop-primary.service'
     'noop-worker.service'
 )
-sha256sums=('1284c5b2fb81f2a8823d22e2def499f08021fd20c6ab0c32f374b771f43c3f93'
+sha256sums=('0384ac81da8fbc55e05e05341165a2bb24aff1490d4628987894871c36e8299f'
             '92bf93ef6ad3dde7efb05c9d975aabf6c64b655d7326a83bedf88827a816e7c3'
             'a48cc4bb2aa9b81b86a26ffa738d2c022d6e74765ae767ca0d4a3451b66fb0b4'
             '2e8d02bcd5fa51a4c846b893393b858fc997c655a60d91f72f0fe2e3a0e6fac8')
@@ -47,7 +47,9 @@ build() {
     built_at=$(date -u -d "@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y-%m-%dT%H:%M:%SZ)
 
     cd "noop-$pkgver"
-    # same as upstream's build:daemon task, for this machine only; there are no runtime npm dependencies
+    # since 1.4.9 the daemon bundles npm dependencies (genui), installed from the lockfile
+    bun install --frozen-lockfile
+    # same as upstream's build:daemon task, for this machine only
     bun build --compile --minify --sourcemap \
         --define "NOOP_VERSION=\"v$pkgver\"" \
         --define "NOOP_REV=\"$rev\"" \
