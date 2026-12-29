@@ -1,0 +1,47 @@
+--- a/nemo/collections/asr/inference/model_wrappers/asr_inference_wrapper.py
++++ b/nemo/collections/asr/inference/model_wrappers/asr_inference_wrapper.py
+@@ -71,7 +71,7 @@
+         self.device_str, self.device_id, self.compute_dtype = setup_device(device.strip(), device_id, compute_dtype)
+         self.device = torch.device(self.device_str)
+         self.use_amp = use_amp
+-        self.asr_model = self.load_model(model_name, self.device)
++        self.asr_model = self.load_model(model_name, torch.device("cpu"))
+         self.asr_model_cfg = self.asr_model._cfg
+         self.set_dither_to_zero()
+         self.tokenizer = self.asr_model.tokenizer
+@@ -82,6 +82,7 @@
+ 
+         # after `__post_init__`, which checks that the model type matches the wrapper
+         self._check_not_end_of_utterance_model()
++        self.asr_model.to(self.device)
+ 
+     @staticmethod
+     def load_model(model_name: str, map_location: torch.device) -> ASRModel:
+--- a/nemo/collections/asr/inference/pipelines/base_pipeline.py
++++ b/nemo/collections/asr/inference/pipelines/base_pipeline.py
+@@ -65,6 +65,7 @@
+     # It is finalized transcript, optionally punctuated and ITN-normalized. It's not subject to further modifications.
+     # Final segments contains metadata for each word/segment in the final transcript.
+     final_transcript: str = ""
++    is_final: bool = False
+     final_segments: list[TextSegment] | None = None
+     final_translation: str = ""
+     # Partial transcript is the transcript generated started from the previous EoU up to the current frame
+@@ -102,6 +103,7 @@
+                 final_segments[0].text = separator + final_segments[0].text
+         return cls(
+             stream_id=request.stream_id,
++            is_final=state.eou_detected_before,
+             final_transcript=final_transcript,
+             final_segments=final_segments,
+             partial_transcript=state.partial_transcript,
+--- a/nemo/collections/asr/inference/streaming/state/state.py
++++ b/nemo/collections/asr/inference/streaming/state/state.py
+@@ -196,6 +196,7 @@
+         """
+ 
+         if len(completed_output) == 0 or len(completed_output["tokens"]) == 0:
++            self.eou_detected_before = eou_detected
+             self.last_token = None
+             self.last_token_idx = None
+             return

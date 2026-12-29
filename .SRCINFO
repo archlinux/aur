@@ -1,7 +1,7 @@
 pkgbase = python-nemo-toolkit
 	pkgdesc = NeMo - a toolkit for Conversational AI and Speech/NLP processing by NVIDIA
-	pkgver = 2.7.3
-	pkgrel = 5
+	pkgver = 3.1.0
+	pkgrel = 1
 	url = https://github.com/nvidia/nemo
 	arch = any
 	license = Apache-2.0
@@ -37,17 +37,19 @@ pkgbase = python-nemo-toolkit
 	depends = python-librosa
 	depends = python-einops
 	depends = python-torchvision
+	depends = python-filelock
+	depends = python-smart_open
+	depends = python-text-unidecode
 	optdepends = python-numba: GPU/CPU acceleration
-	optdepends = python-text-unidecode: text normalization utilities
 	optdepends = python-transformers: NLP models (core extra)
 	optdepends = python-hydra-core: config management (core extra)
 	optdepends = python-omegaconf: structured config (core extra)
 	optdepends = python-torchmetrics: metrics tracking (AUR: python-torchmetrics)
 	optdepends = python-webdataset: streaming dataset support (AUR: python-webdataset)
 	optdepends = python-lightning>=2.6.6: Lightning-based collections such as ASR
-	source = https://files.pythonhosted.org/packages/e2/30/c385006f44cf6267592c38e16e9d84aa4770a39d55f347d9d8fcc6ee1df5/nemo_toolkit-2.7.3.tar.gz
-	source = nemo-lightning-2.6.patch
-	sha256sums = 083240dd24b7534eeb6da5b3bc88fa930da625b2a6a8c071c23fb16919783224
-	sha256sums = 82aa8751a127dc1a99eb5d31eee9d2ad99ddb94a8a2c68d4941b4dbca12eb93b
+	source = https://files.pythonhosted.org/packages/fe/1c/17582d9d066a18b774cdcf612ed762ae904155439bbf35a74d34c07fe1b4/nemo_toolkit-3.1.0.tar.gz
+	source = streaming.patch
+	sha256sums = cf1b895b208e66357215155521bed873cdf712094f14400fc99660f28c1c8495
+	sha256sums = eb4a5216c933ad91b2efc97170996afa574c4ed512879c468e5c050f2dcfd86a
 
 pkgname = python-nemo-toolkit
