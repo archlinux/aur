@@ -1,15 +1,14 @@
 # Maintainer: M1829 <m1829js@gmail.com>
 pkgname=mxset
-pkgver=1.11.2
+pkgver=2.2.0
 pkgrel=0
-pkgdesc='An optimized hashset in GNU C99, using a SwissTable style open-addressing architecture.'
+pkgdesc='An C utility library for C99+'
 arch=('x86_64' 'i686' 'aarch64')
 url='https://codeberg.org/Muhamix/mxset'
 license=('LGPL-3.0-or-later')
 source=("$pkgname-$pkgver::https://codeberg.org/Muhamix/mxset/archive/v$pkgver.tar.gz")
-sha256sums=('beff87483d07e9e77c351451255b31be2bcf1a33d8404d696422f81a09151205')
+sha256sums=('55d2ad6b81e5bf7413db525e4dc35679715db65c886a16305f92f1efd2dc224a')
 options=('staticlibs')
-conflicts=('mxset-cpp')
 
 package() {
 	cd "$srcdir/$pkgname"
