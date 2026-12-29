@@ -1,5 +1,5 @@
 pkgname=hyprlab-mote
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="GNOME-native RDP and VNC client"
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=(
 conflicts=('hyprlab-mote-bin' 'hyprlab-mote-git')
 options=('!debug' '!lto')
 source=("https://github.com/hyprlab/mote/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3521a7c908edb73674fae63fe40e5f2de669a7ca16fd3c76b0a12beb3dbce595')
+sha256sums=('68a396f5676876e9bffb5a27895ff242bdeeb838655f1854a39e38b0e40a6df8')
 
 prepare() {
   cd "mote-${pkgver}"
