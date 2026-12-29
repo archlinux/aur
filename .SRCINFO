@@ -1,6 +1,6 @@
 pkgbase = kikoplay-bin
 	pkgdesc = linux danmaku player
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/KikoPlayProject/KikoPlay
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = kikoplay-bin
 	source = git+https://github.com/KikoPlayProject/KikoPlayApp
 	sha256sums = SKIP
 	sha256sums = SKIP
-	source_x86_64 = https://github.com/KikoPlayProject/KikoPlay/releases/download/2.0.0/kikoplay-amd64-full.deb
-	sha256sums_x86_64 = 172e512e56dae33f1f0daf0559f7776e1724a79174bc18f2c79f75d91ef5eecf
-	source_aarch64 = https://github.com/KikoPlayProject/KikoPlay/releases/download/2.0.0/kikoplay-arm64-full.deb
-	sha256sums_aarch64 = e3e6f4a2d682656d91a4a2952982dee8306b644417db06735ac66dc3732d8a7b
+	source_x86_64 = https://github.com/KikoPlayProject/KikoPlay/releases/download/2.1.0/kikoplay-amd64-full.deb
+	sha256sums_x86_64 = 5bc27bd5ffb420b512400e3e4c389ce9fcd7d2e4f000a070804a085720af51b5
+	source_aarch64 = https://github.com/KikoPlayProject/KikoPlay/releases/download/2.1.0/kikoplay-arm64-full.deb
+	sha256sums_aarch64 = c3c870043c73c85de1b6b7769187be4b8b92cb24a39fca764e025aaa289f0ca4
 
 pkgname = kikoplay-bin
