@@ -2,15 +2,15 @@
 
 pkgname=dano
 pkgver=0.10.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A hashdeep/md5tree (but much more) for media files'
 arch=('x86_64')
 url='https://github.com/kimono-koans/dano'
 license=('MPL-2.0')
 groups=()
 depends=('ffmpeg'
-         'gcc-libs'
-         'glibc')
+         'glibc'
+         'libgcc')
 makedepends=('cargo'
              'git')
 optdepends=("flac: to import FLAC file's checksums")
