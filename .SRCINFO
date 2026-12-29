@@ -1,6 +1,6 @@
 pkgbase = subx-bin
 	pkgdesc = All-in-one fansub toolkit: extract/clean/shift/mux/convert/translate subs (prebuilt static binary)
-	pkgver = 1.3.10
+	pkgver = 1.3.11
 	pkgrel = 1
 	url = https://github.com/andrizan/subx
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = subx-bin
 	conflicts = subx
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/andrizan/subx/releases/download/v1.3.10/subx-1.3.10-x86_64-unknown-linux-musl.tar.xz
-	sha256sums_x86_64 = 0e2b13da1dfe6be9dd39e6481ccb6332ed9ded7c1cf9de67e4e5aa92d20c0bfe
-	source_aarch64 = https://github.com/andrizan/subx/releases/download/v1.3.10/subx-1.3.10-aarch64-unknown-linux-musl.tar.xz
-	sha256sums_aarch64 = 494ee27a4846f26eff5ad8c54660acdc1d1528877961f4f59f8a9bcf70e0ca79
+	source_x86_64 = https://github.com/andrizan/subx/releases/download/v1.3.11/subx-1.3.11-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = efb86a2c3a47249478cc4fc109d9e4596f2006f5e17b3ba339ccb3a3d5eb1412
+	source_aarch64 = https://github.com/andrizan/subx/releases/download/v1.3.11/subx-1.3.11-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = d93acb490525e5ac0032ef36bab13f729f6850fc41767b2060ca2ca069895362
 
 pkgname = subx-bin

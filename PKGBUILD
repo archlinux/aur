@@ -1,12 +1,12 @@
 # Maintainer: andrizan <me@andrizan.com>
 #
 # Source of truth: pkg/aur/PKGBUILD in https://github.com/andrizan/subx.
-# release.yml sets pkgver and the checksums from every v* tag and pushes the
+# release.yml sets pkgver and the checksums for every release and pushes the
 # result to the AUR, so edit it in the repo, not on the AUR.
 
 pkgname=subx-bin
 _pkgname=subx
-pkgver=1.3.10
+pkgver=1.3.11
 pkgrel=1
 pkgdesc='All-in-one fansub toolkit: extract/clean/shift/mux/convert/translate subs (prebuilt static binary)'
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-musl.tar.xz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-musl.tar.xz")
-sha256sums_x86_64=('0e2b13da1dfe6be9dd39e6481ccb6332ed9ded7c1cf9de67e4e5aa92d20c0bfe')
-sha256sums_aarch64=('494ee27a4846f26eff5ad8c54660acdc1d1528877961f4f59f8a9bcf70e0ca79')
+sha256sums_x86_64=('efb86a2c3a47249478cc4fc109d9e4596f2006f5e17b3ba339ccb3a3d5eb1412')
+sha256sums_aarch64=('d93acb490525e5ac0032ef36bab13f729f6850fc41767b2060ca2ca069895362')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-musl"
