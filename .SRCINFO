@@ -1,18 +1,18 @@
 pkgbase = xzram-bin
 	pkgdesc = CLI, helper, and D-Bus daemon for Linux swap management (prebuilt)
-	pkgver = 0.7.19
+	pkgver = 0.7.20
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/XZram
 	arch = x86_64
 	license = GPL-3.0-or-later
-	noextract = xzram-0.7.19-1-x86_64.pkg.tar.zst
-	noextract = xzram-gui-0.7.19-1-x86_64.pkg.tar.zst
+	noextract = xzram-0.7.20-1-x86_64.pkg.tar.zst
+	noextract = xzram-gui-0.7.20-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = xzram-0.7.19-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/XZram/releases/download/v0.7.19/xzram-0.7.19-1-x86_64.pkg.tar.zst
-	source = xzram-gui-0.7.19-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/XZram/releases/download/v0.7.19/xzram-gui-0.7.19-1-x86_64.pkg.tar.zst
-	sha256sums = f3cc13071e7ebe4971065469c6c2b805ac902a71607dcf66cf6ac21e6bf4414c
-	sha256sums = 7bab8c52e0e781d41b4e482bed4055ccea87c786ef35e48da9891da6706d227d
+	source = xzram-0.7.20-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/XZram/releases/download/v0.7.20/xzram-0.7.20-1-x86_64.pkg.tar.zst
+	source = xzram-gui-0.7.20-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/XZram/releases/download/v0.7.20/xzram-gui-0.7.20-1-x86_64.pkg.tar.zst
+	sha256sums = 2b74ad8477784ad110f4140ae8b7652b17433a361876b4fb0882fb19756cfbb7
+	sha256sums = f269c20b24e8cb01574dbcdba5f7640608dad893c1e9ce61d8a1ad95119fd885
 
 pkgname = xzram-bin
 	pkgdesc = CLI, helper, and D-Bus daemon for Linux swap management (prebuilt)
@@ -25,16 +25,16 @@ pkgname = xzram-bin
 	optdepends = btrfs-progs: swapfiles on btrfs
 	optdepends = xzram-gui: Qt6 desktop GUI
 	optdepends = uq: the Memory and swap page in uQ Settings
-	provides = xzram=0.7.19
+	provides = xzram=0.7.20
 	conflicts = xzram
 	conflicts = uq<0.3.41
 
 pkgname = xzram-gui-bin
 	pkgdesc = Qt6 GUI for XZram swap management (prebuilt)
 	license = GPL-3.0-or-later
-	depends = xzram=0.7.19-1
+	depends = xzram=0.7.20
 	depends = qt6-base
 	depends = hicolor-icon-theme
-	provides = xzram-gui=0.7.19
+	provides = xzram-gui=0.7.20
 	conflicts = xzram-gui
 	conflicts = uq<0.3.41
