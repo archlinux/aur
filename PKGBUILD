@@ -3,11 +3,12 @@
 _pkgname=keystroke
 pkgname="$_pkgname-git"
 pkgver=r15.gedab945
-pkgrel=1
+pkgrel=2
 pkgdesc="Keystroke visualizer for Wayland compositors"
-arch=(any)
+arch=(x86_64 aarch64)
 url="https://github.com/linuxmobile/keystroke"
 license=(Apache-2.0)
+depends=(libgcc)
 makedepends=(cargo git)
 conflicts=(keystroke)
 source=(
@@ -38,7 +39,6 @@ build() {
 package() {
   install -Dm0644 -t "$pkgdir/usr/share/applications/" "$srcdir/${_pkgname}.desktop"
   cd "${srcdir}/${_pkgname}" || exit
-  install -Dm0755 -t "$pkgdir/usr/bin/" target/release/keystroke
   install -Dm0755 -t "$pkgdir/usr/bin/" target/release/keystroke
   install -Dm0644 -t "$pkgdir/usr/share/icons/hicolor/scalable/apps/" src/assets/logo-symbolic.svg
 }

@@ -1,12 +1,14 @@
 pkgbase = keystroke-git
 	pkgdesc = Keystroke visualizer for Wayland compositors
 	pkgver = r15.gedab945
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/linuxmobile/keystroke
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
 	makedepends = git
+	depends = libgcc
 	conflicts = keystroke
 	source = git+https://github.com/linuxmobile/keystroke.git
 	source = keystroke.desktop
