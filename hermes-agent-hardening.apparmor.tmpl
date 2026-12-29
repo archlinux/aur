@@ -28,8 +28,9 @@ profile hermes-agent-hardening-$INSTANCE flags=(attach_disconnected$MODE_FLAGS) 
   /usr/share/hermes-webui/** r,
 
   # Hermes-owned state: config, memory, sessions, WebUI state, SSH key,
-  # known_hosts, and its dedicated workspace.
-  owner /var/lib/$INSTANCE/** rwkm,
+  # known_hosts, and its dedicated workspace. Execution is allowed here so
+  # the agent can run binaries and scripts it builds itself.
+  owner /var/lib/$INSTANCE/** rwklmix,
   owner /var/lib/$INSTANCE/.cache/uv/archive-v0/*/bin/semble rix,
   owner /var/lib/$INSTANCE/.cache/uv/archive-v0/*/bin/serena rix,
   /var/lib/$INSTANCE/ r,
@@ -43,16 +44,24 @@ profile hermes-agent-hardening-$INSTANCE flags=(attach_disconnected$MODE_FLAGS) 
   /var/lib/$INSTANCE/.local/share/uv/tools/*/bin/* ix,
 
 $EXTRA_RULES
+  # System libraries, headers, and data. Helpers such as gcc's cc1/collect2,
+  # git-core, JVM, and LLVM tools live outside /usr/bin and need execute.
   /usr/lib/ r,
-  /usr/lib/** mrx,
+  /usr/lib/** mrix,
+  /usr/libexec/ r,
+  /usr/libexec/** mrix,
   /usr/include/ r,
   /usr/include/** mr,
   /usr/share/ r,
   /usr/share/** mr,
+  /usr/local/include/ r,
+  /usr/local/include/** mr,
+  /usr/local/lib/ r,
+  /usr/local/lib/** mrix,
   /lib/ r,
-  /lib/** mr,
+  /lib/** mrix,
   /lib64/ r,
-  /lib64/** mr,
+  /lib64/** mrix,
   /usr/lib/git-core/git-remote-http ix,
   /usr/lib/git-core/git-submodule ix,
 
@@ -61,13 +70,17 @@ $EXTRA_RULES
   # Tools that enumerate PATH (pip, shutil.which) also read the directories
   # themselves, not just the executables inside them.
   /usr/bin/ r,
+  /usr/local/bin/ r,
   /bin/ r,
   /usr/sbin/ r,
+  /usr/local/sbin/ r,
   /sbin/ r,
-  /usr/bin/** rix,
-  /bin/** rix,
-  /usr/sbin/** rix,
-  /sbin/** rix,
+  /usr/bin/** mrix,
+  /usr/local/bin/** mrix,
+  /bin/** mrix,
+  /usr/sbin/** mrix,
+  /usr/local/sbin/** mrix,
+  /sbin/** mrix,
 
   # TTY access for interactive shell operations.
   /dev/tty rw,
@@ -82,9 +95,18 @@ $EXTRA_RULES
   /proc/** r,
   /sys/** r,
 
-  # Temporary working files.
+  # Temporary working files and build/test artifacts. Execution is limited
+  # to files owned by the instance rather than anything in world-writable dirs.
+  /tmp/ r,
   /tmp/** rwk,
+  owner /tmp/** rwklmix,
+  /var/tmp/ r,
   /var/tmp/** rwk,
+  owner /var/tmp/** rwklmix,
+
+  # Shared memory used by some compilers and runtimes (instance-owned only).
+  /dev/shm/ r,
+  owner /dev/shm/** rwklm,
 
   /usr/lib/hermes-local-stt/ r,
   /usr/lib/hermes-local-stt/** mr,

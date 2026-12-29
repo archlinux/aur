@@ -125,6 +125,23 @@ def limit_line(limits, key, systemd_key=None, default=None):
     return f"{systemd_key or key}={value}\n"
 
 
+def validate_apparmor_profile(profile):
+    """Return apparmor_parser's error output for an invalid profile, else None."""
+    if not shutil.which("apparmor_parser"):
+        return None
+    with tempfile.TemporaryDirectory() as tmpdir:
+        path = Path(tmpdir) / "profile"
+        path.write_text(profile)
+        result = subprocess.run(
+            ["apparmor_parser", "-Q", str(path)],
+            capture_output=True,
+            text=True,
+        )
+    if result.returncode != 0:
+        return result.stderr.strip()
+    return None
+
+
 def generate_apparmor(instance, cfg):
     mode = cfg["AppArmor"].get("Mode", "complain")
     if mode not in ("complain", "enforce"):
@@ -149,6 +166,11 @@ def generate_apparmor(instance, cfg):
         MODE_FLAGS=mode_flags,
         EXTRA_RULES=extra_rules,
     )
+    error = validate_apparmor_profile(profile)
+    if error:
+        print(f"error: invalid AppArmor profile for '{instance}':\n{error}",
+              file=sys.stderr)
+        sys.exit(1)
     write(f"/etc/apparmor.d/hermes-agent-hardening-{instance}", profile)
     run(f"apparmor_parser -r {rooted(f'/etc/apparmor.d/hermes-agent-hardening-{instance}')}")
 
@@ -399,7 +421,8 @@ def remove(instance):
 
 def check_config():
     default = DEFAULT_CONF if DEFAULT_CONF.exists() else Path("default.conf")
-    tmpl = APPARMOR_TMPL if APPARMOR_TMPL.exists() else Path("hermes-agent-hardening.apparmor.tmpl")
+    local_tmpl = Path("hermes-agent-hardening.apparmor.tmpl")
+    tmpl = local_tmpl if local_tmpl.exists() else APPARMOR_TMPL
 
     errors = 0
     sections = parse_conf(default)
@@ -416,8 +439,14 @@ def check_config():
         print(f"  template: {tmpl} OK")
         try:
             t = Template(tmpl.read_text())
-            t.substitute(INSTANCE="test", MODE_FLAGS="", EXTRA_RULES="")
+            profile = t.substitute(INSTANCE="test", MODE_FLAGS="", EXTRA_RULES="")
             print("  template substitution: OK")
+            error = validate_apparmor_profile(profile)
+            if error:
+                print(f"  ERROR: template syntax invalid: {error}")
+                errors += 1
+            elif shutil.which("apparmor_parser"):
+                print("  template syntax: OK")
         except Exception as e:
             print(f"  ERROR: template substitution failed: {e}")
             errors += 1
