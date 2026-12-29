@@ -1,6 +1,6 @@
 pkgbase = iosmux-bin
 	pkgdesc = Linux-first Apple dev toolkit and MCP server for coding agents (x86sim, remote xcodebuild, USB devices, QA)
-	pkgver = 0.17.2
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/minpeter/iosmux
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = iosmux-bin
 	provides = iosmux
 	conflicts = iosmux
 	options = !debug
-	source_x86_64 = iosmux-bin-0.17.2-x86_64.tar.gz::https://github.com/minpeter/iosmux/releases/download/v0.17.2/iosmux-v0.17.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = c9d50ee5e2d730601f784723200e4e306ffc04d9f1959a2c2cbde7d440a3513c
-	source_aarch64 = iosmux-bin-0.17.2-aarch64.tar.gz::https://github.com/minpeter/iosmux/releases/download/v0.17.2/iosmux-v0.17.2-linux-arm64.tar.gz
-	sha256sums_aarch64 = 7068b185f3e2335b2256903eb92fae491b3496cc464a03ad288e9d5a4bc8726d
+	source_x86_64 = iosmux-bin-0.18.0-x86_64.tar.gz::https://github.com/minpeter/iosmux/releases/download/v0.18.0/iosmux-v0.18.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 24f98836433e1566a00ca9e63f025bc02c7ae055cebec6247e3a3e4f2b1533a8
+	source_aarch64 = iosmux-bin-0.18.0-aarch64.tar.gz::https://github.com/minpeter/iosmux/releases/download/v0.18.0/iosmux-v0.18.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 93348ae8d6242e1c7542b7c72dbdb329d43c6906fccb371d18d9d7acd02cddb9
 
 pkgname = iosmux-bin

@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=iosmux-bin
-pkgver=0.17.2
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="Linux-first Apple dev toolkit and MCP server for coding agents (x86sim, remote xcodebuild, USB devices, QA)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=('iosmux')
 options=('!debug')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/minpeter/iosmux/releases/download/v${pkgver}/iosmux-v${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/minpeter/iosmux/releases/download/v${pkgver}/iosmux-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('c9d50ee5e2d730601f784723200e4e306ffc04d9f1959a2c2cbde7d440a3513c')
-sha256sums_aarch64=('7068b185f3e2335b2256903eb92fae491b3496cc464a03ad288e9d5a4bc8726d')
+sha256sums_x86_64=('24f98836433e1566a00ca9e63f025bc02c7ae055cebec6247e3a3e4f2b1533a8')
+sha256sums_aarch64=('93348ae8d6242e1c7542b7c72dbdb329d43c6906fccb371d18d9d7acd02cddb9')
 
 package() {
     local _uarch
