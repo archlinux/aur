@@ -16,7 +16,7 @@ pkgdesc="Extensible userspace Linux driver for enhanced trackpad functionality, 
 arch=('x86_64' 'aarch64')
 url="https://github.com/aaronroquefonseca/linux-trackpad-driver"
 license=('MIT' 'Apache-2.0')
-depends=('gcc-libs' 'glibc' 'systemd')
+depends=('glibc' 'libgcc' 'systemd')
 makedepends=('cargo' 'git')
 optdepends=('libinput: pointer/palm processing for passthrough events and hwdb quirks (see INSTALL.md "hwdb note")'
             'linux-trackpad-driver-app: Trackpad Studio, a settings app')
