@@ -2,7 +2,7 @@
 # Builds jukebox from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-jukebox
 _app=jukebox
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A small player for Spotify: search, playlists, mixes that sort your songs, the queue and devices, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('xdg-utils: open the Spotify sign-in in the browser' 'procps-ng: sto
 makedepends=('cargo')
 conflicts=('jukebox')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('8b0cd2a2066fd37c5b9fab594be87b0b71a1406e269b2d32471a9886b614c570')
+sha256sums=('9163700ee3184c65ec1849856cf165f08f64b8dcdc87db71b4969902b3f80d2d')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
