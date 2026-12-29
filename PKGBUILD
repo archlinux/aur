@@ -1,5 +1,5 @@
 pkgname=trackr-server
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc='Server for trackr: collects, ranks and translates news on the subjects you follow'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ makedepends=('python-pip')
 conflicts=('trackr<0.2.0')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('38a9acef541ed21570d375cd43202dcde0af925b892ed830e9dd4edf020706a8')
+sha256sums=('8a13c966f4a34cd196755eed2f719515faf514c0e54e7a544ba12ba62c4ddd61')
 
 build() {
   cd "trackr-$pkgver/backend"
