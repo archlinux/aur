@@ -2,11 +2,11 @@
 # Contributor: Epix <epixtm@protonmail.com>
 pkgbase=ce-toolchain
 pkgname=ce-toolchain-bin
-pkgver=15.0
-pkgrel=2
+pkgver=16.0
+pkgrel=1
 pkgdesc="Toolchain and libraries for C/C++ programming on the TI-84+ CE calculator series"
 install=$pkgname.install
-depends=("glibc" "zlib" "libstdc++" "libgcc" "zstd" "gmp" "expat" "mpfr" "python")
+depends=("glibc" "zlib" "libstdc++" "libgcc" "xz" "bash" "gmp" "expat" "mpfr" "python")
 options=("!strip" "!staticlibs")
 provides=("ce-toolchain")
 conflicts=("ce-toolchain")
@@ -14,7 +14,7 @@ arch=('i686' 'x86_64')
 url="https://ce-programming.github.io/toolchain/index.html"
 license=('LGPL-3.0-only')
 source=("CEdev-Linux-${pkgver}.tar.gz::https://github.com/CE-Programming/toolchain/releases/download/v${pkgver}/CEdev-Linux.tar.gz")
-sha256sums=('85f4794a617b134249a9cba8a084414e86e16d2a68377b1d72ace30c636dbdf9')
+sha256sums=('820dfac1bcd5dc14ae1e7c0707538df7e4d2ed7e5df76f5cfe152452bb2ed78a')
 
 package_ce-toolchain-bin() {
         cd "$srcdir/CEdev"
