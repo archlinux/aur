@@ -2,7 +2,7 @@
 # Builds R3DBrowser from a release tag.
 # pacman keeps a copy installed this way up to date; it never replaces itself.
 pkgname=r3dbrowser
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="A fast, light web browser built on WebKitGTK"
 arch=('x86_64' 'aarch64')
