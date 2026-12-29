@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=docmd-git
-pkgver=r1922.52a79b6
+pkgver=r1943.746d486
 pkgrel=1
 pkgdesc='Documentation generator that builds a website, search and AI context from Markdown (git version)'
 arch=('x86_64' 'aarch64')
