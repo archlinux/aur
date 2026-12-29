@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=codeburn
-pkgver=0.9.29
+pkgver=0.10.1
 pkgrel=1
 pkgdesc='See where your AI coding tokens go - interactive TUI dashboard for Claude Code, Codex, and Cursor cost observability'
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('nodejs')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('7ac5268110cd8df5e1053e5082554f1c56fa3a98c5b055db6c2e3631137b7a5d')
+sha256sums=('2790731c438da88430bd931ff91cc0599da5858e25458309ec856ead5c78aa12')
 
 package() {
     cd "${srcdir}/package"
