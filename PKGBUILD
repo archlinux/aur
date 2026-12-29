@@ -1,7 +1,7 @@
 # Maintainer: Gunther Schulz <dev@guntherschulz.de>
 
 pkgname=rclone-bisync-manager-git
-pkgver=0.4.0b6.r0.g9fe8212
+pkgver=0.4.0b7.r0.gaf0d466
 pkgrel=1
 pkgdesc="A daemon-based solution for automated, bidirectional synchronization of files using RClone (window and tray icon included)"
 arch=('any')

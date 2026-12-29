@@ -1,6 +1,6 @@
 pkgbase = rclone-bisync-manager-git
 	pkgdesc = A daemon-based solution for automated, bidirectional synchronization of files using RClone (window and tray icon included)
-	pkgver = 0.4.0b6.r0.g9fe8212
+	pkgver = 0.4.0b7.r0.gaf0d466
 	pkgrel = 1
 	url = https://github.com/Gunther-Schulz/rclone-bisync-manager
 	install = rclone-bisync-manager.install
