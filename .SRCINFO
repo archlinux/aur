@@ -1,0 +1,21 @@
+pkgbase = ansible-security-scanner
+	pkgdesc = Static security scanner (SAST) for Ansible playbooks, roles, and collections.
+	pkgver = 0.1.45
+	pkgrel = 1
+	url = https://github.com/cpeoples/ansible-security-scanner
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	makedepends = python-hatchling
+	makedepends = python-hatch-vcs
+	depends = python
+	depends = python-jinja
+	depends = python-yaml
+	optdepends = python-httpx: for --github-comment / --gitlab-comment support
+	source = https://files.pythonhosted.org/packages/source/a/ansible_security_scanner/ansible_security_scanner-0.1.45.tar.gz
+	sha256sums = f687ec3d670ba26a886f2526b72dbbeed1c0dcb17c6d536cc4750fe5490986b6
+
+pkgname = ansible-security-scanner
