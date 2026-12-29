@@ -1,0 +1,19 @@
+pkgbase = zteplus
+	pkgdesc = Zero-flash enhancement for stock ZTE routers
+	pkgver = 2.3.9
+	pkgrel = 1
+	url = https://github.com/MiohalationM/zteplus
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = go
+	makedepends = git
+	depends = hicolor-icon-theme
+	provides = zteplus
+	conflicts = zteplus
+	options = !debug
+	options = !strip
+	options = !lto
+	source = zteplus::git+https://github.com/MiohalationM/zteplus.git#tag=v2.3.9
+	sha256sums = 0254a8e7ed2d14c90f9d930b841075ce01298470309d534945870fdc1b2a0531
+
+pkgname = zteplus
