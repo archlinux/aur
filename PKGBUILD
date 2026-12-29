@@ -1,7 +1,7 @@
 # Maintainer: Mikata Riko <sanbikappa at qq dot com>
 
 pkgname='mouseless'
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A replacement for the mouse in Linux"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ source=(
     "https://github.com/jbensmann/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz"
 )
 sha256sums=(
-    "741b85049f6c9ac0e15c0e68b88b655cbe592fe4110eb7594c1d21b1d6d04dc8"
+    "aa57756fd80a663a543c3c60876248797f539a3d03508570eddbc814c4b7d48c"
 )
 install="${pkgname}.install"
 

@@ -1,6 +1,6 @@
 pkgbase = mouseless
 	pkgdesc = A replacement for the mouse in Linux
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/jbensmann/mouseless
 	install = mouseless.install
@@ -10,7 +10,7 @@ pkgbase = mouseless
 	makedepends = go
 	makedepends = git
 	conflicts = mouseless-bin
-	source = https://github.com/jbensmann/mouseless/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 741b85049f6c9ac0e15c0e68b88b655cbe592fe4110eb7594c1d21b1d6d04dc8
+	source = https://github.com/jbensmann/mouseless/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = aa57756fd80a663a543c3c60876248797f539a3d03508570eddbc814c4b7d48c
 
 pkgname = mouseless
