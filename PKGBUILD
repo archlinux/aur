@@ -2,8 +2,8 @@
 
 _basename=jitsi-meet
 _pkgname=prosody
-_tag=9616
-_version=1.0.9616
+_tag=9770
+_version=1.0.9770
 
 pkgname=${_basename}-${_pkgname}-nightly
 pkgver=${_version}
@@ -32,4 +32,4 @@ package() {
         install -d "${pkgdir}/usr/lib"
         cp -Rv "resources/prosody-plugins" "${pkgdir}/usr/lib/${pkgname}"
 }
-sha256sums=('62a69edf15c736e47411b2da2261bc8bb0b1de9b807ef7eec19b2ac6dc2b73e5')
+sha256sums=('b713dd975d9da8f18209452b2d14d44690134b289b4c08bb482e8ee1452a7fcf')
