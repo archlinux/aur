@@ -1,6 +1,6 @@
 pkgbase = firedragon-bin
 	pkgdesc = FireDragon is a cross-platform, feature-rich and privacy-focused web browser
-	pkgver = 13.15.2
+	pkgver = 13.15.3
 	pkgrel = 1
 	epoch = 2
 	url = https://gitlab.com/garuda-linux/firedragon/firedragon13
@@ -47,14 +47,14 @@ pkgbase = firedragon-bin
 	provides = firedragon
 	conflicts = firedragon
 	replaces = firedragon-next-bin
-	noextract = firedragon-v13.15.2.linux-x64.tar.xz
-	noextract = firedragon-v13.15.2.linux-arm64.tar.xz
+	noextract = firedragon-v13.15.3.linux-x64.tar.xz
+	noextract = firedragon-v13.15.3.linux-arm64.tar.xz
 	options = !emptydirs
-	source = firedragon::git+https://gitlab.com/garuda-linux/firedragon/firedragon13.git#tag=v13.15.2
-	sha256sums = ba70136ca6f1e3a72e3ff2dc5996835c64163de7ef67d708dbc902d347e11d5f
-	source_x86_64 = firedragon-v13.15.2.linux-x64.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.2/downloads/firedragon.linux-x64.tar.xz
-	sha256sums_x86_64 = c2770cf41f8a2121cc8bbb1e3e585a6f4f7c772a042b2a7e508d8d5008c049fe
-	source_aarch64 = firedragon-v13.15.2.linux-arm64.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.2/downloads/firedragon.linux-arm64.tar.xz
-	sha256sums_aarch64 = 8244536f464fbaf4e11050d0b68d219b2aba2b12891b3127170b4e96eb3a2864
+	source = firedragon::git+https://gitlab.com/garuda-linux/firedragon/firedragon13.git#tag=v13.15.3
+	sha256sums = 0ed75b4b620e43a84a4880c7bda97cc6a8b3e495201e5b4d4b49d528fdd2baf3
+	source_x86_64 = firedragon-v13.15.3.linux-x64.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.3/downloads/firedragon.linux-x64.tar.xz
+	sha256sums_x86_64 = b8312394f474d1ea435d512e24eaa9b9e085588fa134ea638bfe1b70281e7926
+	source_aarch64 = firedragon-v13.15.3.linux-arm64.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.3/downloads/firedragon.linux-arm64.tar.xz
+	sha256sums_aarch64 = 3f06454cee66373fb6ca24402b262bffafd914b368dda00b272d82b2a3e6ca1e
 
 pkgname = firedragon-bin
