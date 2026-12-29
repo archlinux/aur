@@ -26,13 +26,11 @@ makedepends=(
 )
 source=(
 	"heartwood::git+https://$_node/${_rid#rad:}.git"
-	"0001-build-work-around-sccache-do-not-read-SOURCE_DATE_EP.patch"
 	"radicle-node.system."{service,socket}
 	"radicle-node.user."{service,socket}
 	"radicle-node.dnssd"
 )
 b2sums=('SKIP'
-        '864190b259d2269ca412d11ca3998a2e35cdce72cd0b9127cda7788ad63ede1d8196a55aaf9df9b91805c6546d0dae81522dd2bb615aa787454687516e914086'
         '14d3033ff232682b35d3f3a94436b86ad57f3be767e4681c18d1a8a4435968c31e0c36b5b617734035e75be144c99db7447be70741430962c614f0c17a59fecd'
         'ef60f99e65177accd1b34447dab134ad26b576050ff15c9bfd6483bacaef801106a6ff5694383b7446b366818b1545c6506ccd6d1b153532b99b15361ddd8e41'
         '18ade1de3d3195e8b4cfcb0c479d2f597b53cbb83bde559d69abd34587c8c45371c12e242621c92607c3202f2f4ee3fb21b462fc5150939f50744cc045baccff'
@@ -46,9 +44,6 @@ pkgver() {
 
 prepare() {
 	cd heartwood
-
-	# work around sccache brokenness around $SOURCE_DATE_EPOCH
-	git apply -3 "$srcdir/0001-build-work-around-sccache-do-not-read-SOURCE_DATE_EP.patch"
 
 	cargo fetch --locked --target host-tuple
 }
