@@ -9,7 +9,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="CLI tool to filter JSON and JSON Lines data with Python syntax. (Similar to jq)"
 
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,7 +29,7 @@ depends=('python' 'python-pygments')
 options=('!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('7ec84455c455a6a2b602fffff15b841be77c8a76a328bcc7b1d72f421641b60a')
+sha256sums=('d863938e8b0e6fe0c30685f46c5956209c460d4baf5181bb89a58be2017978c9')
 
 
 prepare() {
