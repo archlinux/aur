@@ -1,6 +1,6 @@
 pkgbase = back-limit
 	pkgdesc = A helper to schedule background applications
-	pkgver = 0.0.1
+	pkgver = 20261229.144256
 	pkgrel = 1
 	url = https://github.com/Kimiblock/back-limit
 	arch = x86_64
