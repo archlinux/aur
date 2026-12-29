@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=telemt-bin
-pkgver=3.5.17
-pkgrel=2
+pkgver=3.5.18
+pkgrel=1
 epoch=1
 pkgdesc='MTProxy for Telegram on Rust + Tokio'
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ sha256sums=('c18e6fce5574fb3c5a19c38e2cc875e9101172c98a67aa1b87004752325994e1'
             '24a9a6c5804d970753641643eaa8f4514886892f3e415cf06fe6d693cda353fb'
             '2caa1b711c8d16cbdb4276bde9160b113f4c0e4d360953b14aa464a55bfa7a3b'
             'd2e5d0a178037def566afb5edfb62325de98ecf85c76fe4852200b85b0d36637')
-sha256sums_x86_64=('0570762ddcd79530d666b09e955b955bb52c9e134cc8b8ed1a0f50ad28d58a0e')
-sha256sums_aarch64=('f0d3d06d029f2b21dc66a44069bcc7bd20d32fcb34b5867c5250cee647785de6')
+sha256sums_x86_64=('16abb06714e39a55b53adda8da120edab7d69b260086b26036ad1c764656b7c5')
+sha256sums_aarch64=('efc194e992322bb3ff59151b66c28d71ede1b61e2c79cdad3d631157d86dcc7b')
 
 latestver() {
     gh api --paginate repos/telemt/telemt/releases \
