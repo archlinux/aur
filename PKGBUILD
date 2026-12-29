@@ -1,6 +1,6 @@
 # Maintainer: Sheyiyuan <sheyiyuantan90@qq.com>
 pkgname=zero-beat-git
-pkgver=1.0.2rc3.r55.gb11073a
+pkgver=1.0.2rc4.r59.g96809ba
 pkgrel=1
 pkgdesc="AI-native Linux music daemon, TUI, CLI, and MCP player for NetEase Cloud Music, Bilibili, and local library"
 arch=('x86_64' 'aarch64')

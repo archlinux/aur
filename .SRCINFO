@@ -1,6 +1,6 @@
 pkgbase = zero-beat-git
 	pkgdesc = AI-native Linux music daemon, TUI, CLI, and MCP player for NetEase Cloud Music, Bilibili, and local library
-	pkgver = 1.0.2rc3.r55.gb11073a
+	pkgver = 1.0.2rc4.r59.g96809ba
 	pkgrel = 1
 	url = https://github.com/Sheyiyuan/zero-beat
 	arch = x86_64
