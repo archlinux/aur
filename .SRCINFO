@@ -1,6 +1,6 @@
 pkgbase = regenschirm
 	pkgdesc = Weather app for GNOME with official national forecasts, rain radar and warnings
-	pkgver = 1.10.0
+	pkgver = 1.11.0
 	pkgrel = 1
 	url = https://github.com/bartkrauler/Regenschirm
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = regenschirm
 	optdepends = geoclue: automatic location
 	optdepends = gnome-shell: search provider and notification center widget
 	options = !lto
-	source = regenschirm-1.10.0.tar.gz::https://github.com/bartkrauler/Regenschirm/archive/refs/tags/v1.10.0.tar.gz
-	sha256sums = 07679dd55035465895bc4292d60f28d89d700dfc7c6efbc272e2c70a16c94214
+	source = regenschirm-1.11.0.tar.gz::https://github.com/bartkrauler/Regenschirm/archive/refs/tags/v1.11.0.tar.gz
+	sha256sums = 2b2d332842b5cc83e8c18a6421e316919002a50142adf329c9ad24c3c7e40db8
 
 pkgname = regenschirm

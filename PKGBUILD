@@ -2,7 +2,7 @@
 
 pkgname=regenschirm
 _name=Regenschirm
-pkgver=1.10.0
+pkgver=1.11.0
 pkgrel=1
 _appid=io.github.bartkrauler.Regenschirm
 pkgdesc='Weather app for GNOME with official national forecasts, rain radar and warnings'
@@ -31,7 +31,7 @@ optdepends=(
 # upstream's release profile already enables thin LTO for the Rust code
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('07679dd55035465895bc4292d60f28d89d700dfc7c6efbc272e2c70a16c94214')
+sha256sums=('2b2d332842b5cc83e8c18a6421e316919002a50142adf329c9ad24c3c7e40db8')
 
 prepare() {
   cd "$_name-$pkgver"
