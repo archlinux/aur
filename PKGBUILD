@@ -3,7 +3,7 @@
 # and sha256sums_x86_64 from the approved immutable release tag before
 # verification, build, and publication. Placeholders must never reach the AUR.
 pkgname=herdr-previewd-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Decoupled Rust sidecar daemon for secure remote browser previews in Herdr (prebuilt binary)"
 arch=('x86_64')
@@ -22,7 +22,7 @@ provides=('herdr-previewd')
 conflicts=('herdr-previewd')
 options=('!debug' '!strip')
 source_x86_64=("herdr-previewd-bin-$pkgver-x86_64.tar.gz::https://get.izoone.com/herdr-previewd/v$pkgver/herdr-previewd_${pkgver}_linux_x86_64.tar.gz")
-sha256sums_x86_64=('eae9522ce63cff86c6e077222ae3bb5149f9751f558f6d09b9e91e40f210c9a3')
+sha256sums_x86_64=('c0c0cb33c9ce292e9bcebbca4e44446ed8a62a6f3e3b0506b358ac0dce3c9f0a')
 
 package() {
   cd "herdr-previewd_${pkgver}_linux_x86_64"
