@@ -4,14 +4,14 @@
 pkgname=prometheus-snmp-exporter-git
 _pkgname=snmp_exporter
 pkgver=r1001.337d524
-pkgrel=1
+pkgrel=2
 pkgdesc='Prometheus exporter for SNMP metrics'
 arch=('x86_64')
 url='https://github.com/prometheus/snmp_exporter'
 license=('Apache-2.0')
 depends=('glibc' 'net-snmp')
 makedepends=('git' 'go')
-backup=("etc/conf.d/$pkgname")
+backup=("etc/conf.d/${pkgname/-git/}" "etc/${pkgname/-git/}/snmp.yml")
 install='package.install'
 options=('!lto')
 source=(
@@ -77,10 +77,12 @@ build() {
 package() {
   # systemd integration
   install -vDm644 systemd.service "$pkgdir/usr/lib/systemd/system/${pkgname/-git/}.service"
+  sed -i "/^\[Service\]$/a WorkingDirectory=/etc/${pkgname/-git/}" "$pkgdir/usr/lib/systemd/system/${pkgname/-git/}.service"
   install -vDm644 sysusers.conf "$pkgdir/usr/lib/sysusers.d/${pkgname/-git/}.conf"
   install -vDm644 config.env "$pkgdir/etc/conf.d/${pkgname/-git/}"
 
   cd "${_pkgname}"
+  install -vDm644 snmp.yml "$pkgdir/etc/${pkgname/-git/}/snmp.yml"
 
   # binaries
   install -vDm755 "build/$_pkgname" "$pkgdir/usr/bin/${pkgname/-git/}"
