@@ -1,7 +1,7 @@
 # Maintainer: Nebulosa <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=atch
-pkgver=0.6
+pkgver=0.7
 pkgrel=1
 pkgdesc="Lets you attach and detach terminal sessions"
 arch=(x86_64)
@@ -12,9 +12,10 @@ makedepends=(
   bash
   lowdown
 )
+optdepends=('bash-completion: shell completion')
 options=(!debug)
 source=($url/archive/$pkgver/$pkgname-$pkgver.tar.gz)
-b2sums=('91fd05ddab3ec5089f980a784b1b152cf4e45e98ca88dab524c6ab9f6589b3d08a24991f13a14b0b30d48103eba0ccf31705971ddee0e873ab54b7213f1151df')
+b2sums=('43dc7973386822d2399be1da648bf05f037e5053ce2716f576f7d9a21ebf73163acdd36ff0a1566ba260cac4f72db02713af370f98a254fd5352e90b598225e1')
 
 prepare() {
   cd $pkgname-$pkgver
@@ -29,6 +30,5 @@ build() {
 
 package() {
   cd $pkgname-$pkgver
-  install -vDm 755 $pkgname -t "$pkgdir"/usr/bin/
-  install -vDm 644 atch.1   -t "$pkgdir"/usr/share/man/man1/
+  make DESTDIR="$pkgdir" PREFIX=/usr install
 }
