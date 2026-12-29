@@ -1,7 +1,7 @@
 # Maintainer: Petar Margetic (Mel34)
 _pkgname=rediwm
 pkgname=rediwm
-pkgver=0.4.4
+pkgver=0.4.5
 pkgrel=1
 pkgdesc='Independent Wayland desktop environment written in Zig'
 arch=('x86_64')
@@ -72,7 +72,7 @@ optdepends=(
 )
 conflicts=('rediwm-git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('81f9dff635bb26a8037864d421a4b6a0808d80aee0cc118ac035e3fec97eb8a1')
+sha256sums=('4a97b2684c2b2d807fb25d72f16bfc12b5a881244725fc1653aceb1e03dd2dec')
 
 backup=('etc/rediwm/dm.conf'
         'etc/pam.d/rediwm-greeter'
