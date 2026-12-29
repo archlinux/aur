@@ -1,6 +1,6 @@
 pkgbase = qsgreet-git
-	pkgdesc = A greetd greeter built with Quickshell, running in Hyprland
-	pkgver = r17.45437ae
+	pkgdesc = A login screen for greetd and a lock screen, built with Quickshell
+	pkgver = r32.17f41a2
 	pkgrel = 1
 	url = https://github.com/dimgerasimou/qsgreet
 	arch = any
@@ -13,10 +13,12 @@ pkgbase = qsgreet-git
 	depends = quickshell
 	depends = ttf-nerd-fonts-symbols
 	optdepends = qt6-multimedia: video backgrounds
-	provides = qsgreet=r17.45437ae
+	optdepends = grim: blurred desktop behind the lock screen
+	optdepends = hem: change the settings in a window
+	provides = qsgreet
 	conflicts = qsgreet
 	options = !debug
-	backup = etc/qsgreet/config.json
+	backup = etc/qsgreet/greeter.toml
 	backup = etc/qsgreet/hyprland.lua
 	source = qsgreet::git+https://github.com/dimgerasimou/qsgreet.git
 	sha256sums = SKIP

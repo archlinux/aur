@@ -1,19 +1,21 @@
 # Maintainer: Dimitris Gerasimou <gerasimou.dev at posteo dot net>
 pkgname=qsgreet-git
 _pkgname=qsgreet
-pkgver=r17.45437ae
+pkgver=r32.17f41a2
 pkgrel=1
-pkgdesc="A greetd greeter built with Quickshell, running in Hyprland"
+pkgdesc="A login screen for greetd and a lock screen, built with Quickshell"
 arch=(any)
 url="https://github.com/dimgerasimou/qsgreet"
 license=(GPL-3.0-or-later)
 depends=(greetd hyprland qt6-declarative quickshell ttf-nerd-fonts-symbols)
-optdepends=('qt6-multimedia: video backgrounds')
+optdepends=('qt6-multimedia: video backgrounds'
+            'grim: blurred desktop behind the lock screen'
+            'hem: change the settings in a window')
 makedepends=(git qt6-shadertools)
 options=(!debug)
-provides=("$_pkgname=$pkgver")
+provides=("$_pkgname")
 conflicts=("$_pkgname")
-backup=(etc/qsgreet/config.json etc/qsgreet/hyprland.lua)
+backup=(etc/qsgreet/greeter.toml etc/qsgreet/hyprland.lua)
 source=("$_pkgname::git+$url.git")
 sha256sums=(SKIP)
 
