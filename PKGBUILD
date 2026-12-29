@@ -1,5 +1,5 @@
 pkgname=multica-desktop-bin
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="The open-source managed agents platform. Turn coding agents into real teammates — assign tasks, track progress, compound skills - Desktop GUI"
 arch=(x86_64 aarch64)
@@ -13,10 +13,10 @@ provides=(multica-desktop)
 
 _appimage_x86_64="multica-desktop-${pkgver}-linux-x86_64.AppImage"
 source_x86_64=("${url}/releases/download/v${pkgver}/${_appimage_x86_64}")
-sha256sums_x86_64=('caa0dbfdcf0ce70285dcb12624b68b94eded58fd737bcf91f9508e5f3dde9b1c')
+sha256sums_x86_64=('c5e0db8d6d68097f4937c0db3dcfe34327deb614ece19851d5ad95947730b78f')
 _appimage_aarch64="multica-desktop-${pkgver}-linux-arm64.AppImage"
 source_aarch64=("${url}/releases/download/v${pkgver}/${_appimage_aarch64}")
-sha256sums_aarch64=('7ed449da54c70fd6f59026081c03baa344dad31229d965546ceecd498ea6993f')
+sha256sums_aarch64=('cb6842b5e91ce18a3498d06171574ad4e9d6cb72f27eeb4bf20e7a1a7c1ef5e6')
 case "${CARCH}" in
     x86_64) _appimage="${_appimage_x86_64}" ;;
     aarch64) _appimage="${_appimage_aarch64}" ;;

@@ -1,6 +1,6 @@
 pkgbase = multica-desktop-bin
 	pkgdesc = The open-source managed agents platform. Turn coding agents into real teammates — assign tasks, track progress, compound skills - Desktop GUI
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://github.com/multica-ai/multica
 	arch = x86_64
@@ -9,12 +9,12 @@ pkgbase = multica-desktop-bin
 	depends = fuse2
 	provides = multica-desktop
 	conflicts = multica-desktop
-	noextract = multica-desktop-0.18.0-linux-x86_64.AppImage
+	noextract = multica-desktop-0.19.0-linux-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/multica-ai/multica/releases/download/v0.18.0/multica-desktop-0.18.0-linux-x86_64.AppImage
-	sha256sums_x86_64 = caa0dbfdcf0ce70285dcb12624b68b94eded58fd737bcf91f9508e5f3dde9b1c
-	source_aarch64 = https://github.com/multica-ai/multica/releases/download/v0.18.0/multica-desktop-0.18.0-linux-arm64.AppImage
-	sha256sums_aarch64 = 7ed449da54c70fd6f59026081c03baa344dad31229d965546ceecd498ea6993f
+	source_x86_64 = https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-x86_64.AppImage
+	sha256sums_x86_64 = c5e0db8d6d68097f4937c0db3dcfe34327deb614ece19851d5ad95947730b78f
+	source_aarch64 = https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-arm64.AppImage
+	sha256sums_aarch64 = cb6842b5e91ce18a3498d06171574ad4e9d6cb72f27eeb4bf20e7a1a7c1ef5e6
 
 pkgname = multica-desktop-bin
