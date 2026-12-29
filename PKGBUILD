@@ -1,7 +1,7 @@
 # Maintainer: kupitman <kupitmanz@proton.me>
 
 pkgname=streamtube
-pkgver=1.2.0
+pkgver=1.2.5
 pkgrel=1
 pkgdesc='Native desktop YouTube client with SponsorBlock, DeArrow and Return YouTube Dislike'
 arch=('x86_64')
@@ -33,7 +33,7 @@ optdepends=(
 )
 conflicts=('streamtube-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cd0646070de8b4674a7e29ea7b3ec29802bb9d64f5ff448ef0ec21d4d529cb62')
+sha256sums=('c8f4e90be0f37be178549c57a147bba5d8baa3c0ccbbbab5d3bb8e7e326ead07')
 
 build() {
   cd "${srcdir}/Stream-Tube-Desktop-${pkgver}"
