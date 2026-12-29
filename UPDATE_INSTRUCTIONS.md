@@ -34,7 +34,7 @@ git push
 
 ## What Happens During Update
 
-1. Downloads the .deb package from mango3d CDN
+1. Resolves the "Linux App Img" URL for the version from the download page and downloads the AppImage from mango3d CDN (file name contains a GLIBC suffix, stored in `_appimage` in PKGBUILD)
 2. Calculates SHA512 checksum
 3. Updates PKGBUILD with new version and checksum
 4. Generates .SRCINFO
@@ -46,4 +46,4 @@ git push
 
 Visit: https://mango3d.io/download-lychee-slicer
 
-Current version: 7.5.2
+Current version: 8.0.0

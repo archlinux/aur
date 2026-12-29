@@ -10,10 +10,11 @@ if [[ ! $VERSION =~ $VERSION_REGEX ]]; then
 fi
 if [ -z "$URL" ]; then
     echo "Resolving AppImage URL for $VERSION"
-    # Release JSON is embedded (escaped) in the page; pick the "Linux App Img" build of given version
+    # Release JSON is embedded (escaped) in the page; pick the Linux (non-Deb) build of given version
+    # (target label varies between releases: "Linux App Img", "Linux ", ...)
     SHORT_URL=$(curl -Ls "https://mango3d.io/download-lychee-slicer" | \
         grep -oP "\\\\\"version\\\\\":\\\\\"${VERSION//./\\.}\\\\\".*?\\]" | head -1 | \
-        grep -oP 'Linux App Img[^}]*?\\"url\\":\\"\K[^\\]+' | head -1 | tr -d ' ')
+        grep -oP 'Linux(?! Deb)[^}]*?\\"url\\":\\"\K[^\\]+' | head -1 | tr -d ' ')
     if [ -z "$SHORT_URL" ]; then
         echo "AppImage for version $VERSION not found on download page"
         exit 1
