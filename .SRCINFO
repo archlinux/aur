@@ -1,6 +1,6 @@
 pkgbase = redragon-m811-linux
 	pkgdesc = Native GTK4 configurator for the Redragon Aatrox Pro (M811RGB-PRO) mouse: DPI, buttons, macros, lighting, battery
-	pkgver = 0.5.5
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/rhayannss/redragon-m811-linux
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = redragon-m811-linux
 	depends = python-gobject
 	depends = gtk4
 	depends = libadwaita
-	source = redragon-m811-linux-0.5.5.tar.gz::https://github.com/rhayannss/redragon-m811-linux/archive/refs/tags/v0.5.5.tar.gz
-	sha256sums = 48c97e082cfa4169cf0cb7068fe22da613afa9b0062a6a0ce10c5c50f85fc0bf
+	source = redragon-m811-linux-0.6.0.tar.gz::https://github.com/rhayannss/redragon-m811-linux/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = e3064c71e4e3a00f24c1a783d699ce720bf6caf5b412339517cda033ee9a264a
 
 pkgname = redragon-m811-linux
