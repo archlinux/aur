@@ -1,6 +1,6 @@
 pkgbase = cockpit-compose
 	pkgdesc = Docker Compose management plugin for Cockpit
-	pkgver = 1.0.2
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/RXTX4816/cockpit-compose
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = cockpit-compose
 	license = OFL-1.1
 	depends = cockpit
 	optdepends = docker: container runtime with Compose plugin
-	source = cockpit-compose-1.0.2.tar.gz::https://github.com/RXTX4816/cockpit-compose/releases/download/v1.0.2/cockpit-compose-1.0.2.tar.gz
-	sha256sums = a1f9206d676bf304eda6adedc0ed12528d73f015929a8577c9e635ee836bc86f
+	source = cockpit-compose-1.1.0.tar.gz::https://github.com/RXTX4816/cockpit-compose/releases/download/v1.1.0/cockpit-compose-1.1.0.tar.gz
+	sha256sums = 5080908d1f90c22ceea9bd46c097872d2184e3660047c61e7987a7999feb6c16
 
 pkgname = cockpit-compose
