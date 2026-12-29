@@ -1,6 +1,6 @@
 pkgbase = lsoff-bin
 	pkgdesc = CLI / TUI that lists listening TCP/UDP ports
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/yutat23/lsoff
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = lsoff-bin
 	provides = lsoff
 	conflicts = lsoff
 	options = !strip
-	source = README-0.1.7.md::https://raw.githubusercontent.com/yutat23/lsoff/v0.1.7/README.md
-	source = LICENSE-0.1.7::https://raw.githubusercontent.com/yutat23/lsoff/v0.1.7/LICENSE
+	source = README-0.1.8.md::https://raw.githubusercontent.com/yutat23/lsoff/v0.1.8/README.md
+	source = LICENSE-0.1.8::https://raw.githubusercontent.com/yutat23/lsoff/v0.1.8/LICENSE
 	sha256sums = 083b347269680ac2f9942e938aca7319347eaa1dde184748fe9c170f9b482509
 	sha256sums = 8fa6650c7c9bea4113c2981b4859e8b547ef5ceae3747d5aa3f5d2d7e6a5bad1
-	source_x86_64 = lsoff-x86_64-0.1.7::https://github.com/yutat23/lsoff/releases/download/v0.1.7/lsoff-linux-amd64
-	sha256sums_x86_64 = 99dba2c2453fc54e5c7fba33dcfa0846e0925a75167b0012ae76aa7ce98b5c3f
-	source_aarch64 = lsoff-aarch64-0.1.7::https://github.com/yutat23/lsoff/releases/download/v0.1.7/lsoff-linux-arm64
-	sha256sums_aarch64 = aed497ec7648fd1a672cc52796962eda0e7b99a4ebaad6d57ee1d8226849efb2
+	source_x86_64 = lsoff-x86_64-0.1.8::https://github.com/yutat23/lsoff/releases/download/v0.1.8/lsoff-linux-amd64
+	sha256sums_x86_64 = 1b6971556e60bd03c9b716e14a25788d9f08ae65ba4d35a9999f2710457e947a
+	source_aarch64 = lsoff-aarch64-0.1.8::https://github.com/yutat23/lsoff/releases/download/v0.1.8/lsoff-linux-arm64
+	sha256sums_aarch64 = da30bad888a72ae72e469f0406f729df6f73c1735d6077cd381e073a77128ca7
 
 pkgname = lsoff-bin

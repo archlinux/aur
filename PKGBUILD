@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="CLI / TUI that lists listening TCP/UDP ports"
 
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('083b347269680ac2f9942e938aca7319347eaa1dde184748fe9c170f9b482509'
             '8fa6650c7c9bea4113c2981b4859e8b547ef5ceae3747d5aa3f5d2d7e6a5bad1')
-sha256sums_x86_64=('99dba2c2453fc54e5c7fba33dcfa0846e0925a75167b0012ae76aa7ce98b5c3f')
-sha256sums_aarch64=('aed497ec7648fd1a672cc52796962eda0e7b99a4ebaad6d57ee1d8226849efb2')
+sha256sums_x86_64=('1b6971556e60bd03c9b716e14a25788d9f08ae65ba4d35a9999f2710457e947a')
+sha256sums_aarch64=('da30bad888a72ae72e469f0406f729df6f73c1735d6077cd381e073a77128ca7')
 
 
 package() {
