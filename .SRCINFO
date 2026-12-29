@@ -1,6 +1,6 @@
 pkgbase = enneagram-git
 	pkgdesc = An exploration into the enneagram. (git version)
-	pkgver = 1.3.1.ffff919
+	pkgver = 1.3.1.4230eaa
 	pkgrel = 1
 	url = https://github.com/sigurd4/enneagram
 	arch = x86_64

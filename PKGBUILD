@@ -2,7 +2,7 @@
 
 _pkgname=enneagram
 pkgname="$_pkgname-git"
-pkgver=1.3.1.ffff919
+pkgver=1.3.1.4230eaa
 pkgrel=1
 pkgdesc="An exploration into the enneagram. (git version)"
 url="https://github.com/sigurd4/$_pkgname"
@@ -44,5 +44,7 @@ check() {
 
 package() {
   cd "$srcdir/$_pkgname"
-  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$_pkgname"
+  install -Dm0755 "target/release/$_pkgname" -t "$pkgdir/usr/bin/"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$_pkgname/"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$_pkgname/"
 }
