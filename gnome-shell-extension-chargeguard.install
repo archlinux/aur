@@ -1,0 +1,6 @@
+post_upgrade() {
+    if (( $(vercmp "$2" '1.0.0-1') < 0 )); then
+        echo 'ChargeGuard now uses UPower directly. Sign out and back in to load the new extension.'
+        echo 'If you no longer use the old CLI, stop chargeguardd.service and remove the chargeguard package.'
+    fi
+}

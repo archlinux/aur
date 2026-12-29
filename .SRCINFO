@@ -1,25 +1,14 @@
 pkgbase = chargeguard
-	pkgdesc = Native battery charge modes and battery diagnostics for GNOME Quick Settings and CLI
-	pkgver = 0.1.2
+	pkgdesc = Switch firmware charging modes and view battery health in GNOME Quick Settings using UPower
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/Ca11back/ChargeGuard
-	arch = x86_64
+	install = gnome-shell-extension-chargeguard.install
+	arch = any
 	license = MIT
-	makedepends = cargo
-	makedepends = gettext
-	source = chargeguard-0.1.2.tar.gz::https://github.com/Ca11back/ChargeGuard/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = 0ff848aeb9b28cfe69a95b1c821d69d77d4c83afa2ced6587bb21590a60797e8
-
-pkgname = chargeguard
-	pkgdesc = Native battery charge modes and battery diagnostics for GNOME Quick Settings and CLI
-	install = chargeguard.install
-	depends = dbus
-	depends = gcc-libs
-	depends = glibc
-	depends = polkit
-	depends = systemd
+	depends = gnome-shell>=1:50
+	depends = upower>=1.91.6
+	source = gnome-shell-extension-chargeguard-1.0.0.zip::https://github.com/Ca11back/ChargeGuard/releases/download/v1.0.0/chargeguard%40github.com.shell-extension.zip
+	sha256sums = 206d78e899c54f866ef57ef34143262e11692ce173f236d92ebf95b6528bff59
 
 pkgname = gnome-shell-extension-chargeguard
-	pkgdesc = Native battery charge modes and battery diagnostics for GNOME Quick Settings and CLI
-	depends = chargeguard=0.1.2-1
-	depends = gnome-shell
