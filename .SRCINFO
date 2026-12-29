@@ -1,6 +1,6 @@
 pkgbase = rustle-bin
 	pkgdesc = A modern music player built with Rust and iced, supporting NetEase Cloud Music (prebuilt binary)
-	pkgver = 0.6.5
+	pkgver = 0.6.6
 	pkgrel = 1
 	url = https://github.com/Fei-xiangShi/Rustle
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = rustle-bin
 	provides = rustle
 	conflicts = rustle
 	options = !strip
-	source = rustle-bin-0.6.5.AppImage::https://github.com/Fei-xiangShi/Rustle/releases/download/v0.6.5/rustle-x86_64.AppImage
-	sha256sums = 0f1e865708c88ef03e4290c3a71734101ba724bf3bf75aa2c56b857817343996
+	source = rustle-bin-0.6.6.AppImage::https://github.com/Fei-xiangShi/Rustle/releases/download/v0.6.6/rustle-x86_64.AppImage
+	sha256sums = 17a1a8c2ec25e199e5a2f1a39f6d6a565d8971de5b2adc23e94cd7b6ced7dc08
 
 pkgname = rustle-bin
