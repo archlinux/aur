@@ -2,7 +2,7 @@
 # Builds nib from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-nib
 _app=nib
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="A minimal code editor with Vim keys, made to review the code your AI agent writes"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('git: change marks, blame, diffs and the git graph'
             'xclip: share the clipboard on X11')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('da46c6b44fd5b5b5daf795c4b777bd74cea260813bcfc6be967184ed2f21d520')
+sha256sums=('1f43821f41166869f33f95f91440d1d61d8602cec774aa758351ab4af2eba66e')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
