@@ -1,6 +1,6 @@
 pkgbase = koushi-matrix-bin
 	pkgdesc = Koushi — a Matrix desktop client
-	pkgver = 0.43.0beta.6
+	pkgver = 0.43.0beta.7
 	pkgrel = 1
 	url = https://github.com/shinaoka/koushi-matrix
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = koushi-matrix-bin
 	conflicts = koushi-matrix
 	options = !strip
 	options = !debug
-	source_x86_64 = Koushi_0.43.0-beta.6_x86_64.tar.gz::https://github.com/shinaoka/koushi-matrix/releases/download/v0.43.0-beta.6/Koushi-linux-x64-pacman.tar.gz
-	sha512sums_x86_64 = e5a9187a9311e79b2f8140917d082547cc99916da8a0cb6fba4913098d6ad69e26b978e44e8bd2358d10c2ccb913456f583eea1101af01294c291c58000e122d
+	source_x86_64 = Koushi_0.43.0-beta.7_x86_64.tar.gz::https://github.com/shinaoka/koushi-matrix/releases/download/v0.43.0-beta.7/Koushi-linux-x64-pacman.tar.gz
+	sha512sums_x86_64 = 7f9c15e3f3e7b51d62f459a98c69ed18b30cb752a63c126bc02cca4c69c13c4ec57bccee97762f77f6e5276cf36bace1c97f55407884cf5dcff9f3c6d9da24db
 
 pkgname = koushi-matrix-bin
