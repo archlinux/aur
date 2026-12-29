@@ -1,6 +1,6 @@
 pkgbase = itarmykit-bin
 	pkgdesc = Desktop shell for BaseTool load-testing workflows
-	pkgver = 2.7.3
+	pkgver = 2.7.4
 	pkgrel = 1
 	url = https://itarmy.com.ua
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = itarmykit-bin
 	provides = itarmykit
 	conflicts = itarmykit
 	options = !debug
-	source = itarmykit-2.7.3-amd64.deb::https://download.itarmy.com.ua/releases/2.7.3/itarmykit-linux-amd64.deb
-	sha256sums = ad67a6cafa79638008433a0d470f2517f71f1f4e8217f8892bab91210de00401
+	source = itarmykit-2.7.4-amd64.deb::https://download.itarmy.com.ua/releases/2.7.4/itarmykit-linux-amd64.deb
+	sha256sums = 56109d12d66fa497fb7228fe2d3ef62ba30c8063a903eb15cb1cab7b9a6db1d6
 
 pkgname = itarmykit-bin
