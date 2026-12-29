@@ -1,6 +1,6 @@
 pkgbase = toa-player-bin
 	pkgdesc = Desktop player for local music and podcasts
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/LimbatusDev/toa-player
 	arch = x86_64
@@ -20,14 +20,14 @@ pkgbase = toa-player-bin
 	depends = wayland
 	optdepends = xdg-desktop-portal: file and folder selection
 	optdepends = org.freedesktop.secrets: store credentials for connected services
-	provides = toa-player=0.1.1
+	provides = toa-player=0.1.2
 	conflicts = toa
 	conflicts = toa-player
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/LimbatusDev/toa-player/releases/download/v0.1.1/toa_0.1.1_amd64.deb
-	sha256sums_x86_64 = bf613d2f6b8108ca4efff3fa598389f7eef954c21060386e662594591012aade
-	source_aarch64 = https://github.com/LimbatusDev/toa-player/releases/download/v0.1.1/toa_0.1.1_arm64.deb
-	sha256sums_aarch64 = e87761f85cc01e84022a7df0296fc93158eb31e439377b3808c4a019bfe6be5e
+	source_x86_64 = https://github.com/LimbatusDev/toa-player/releases/download/v0.1.2/toa_0.1.2_amd64.deb
+	sha256sums_x86_64 = b1b5e31e2638c5f64e021d59405f83886b8f8da1dd9faf5716b2361f7d9136c5
+	source_aarch64 = https://github.com/LimbatusDev/toa-player/releases/download/v0.1.2/toa_0.1.2_arm64.deb
+	sha256sums_aarch64 = 5092400fd8c75ba429aeb975d07ad411efc590740611eac076626d8ff6320a9b
 
 pkgname = toa-player-bin
