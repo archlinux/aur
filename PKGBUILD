@@ -1,5 +1,5 @@
 pkgname=lightflow-bin
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Photo correction and colour grading (binary release)"
 arch=('x86_64')
@@ -47,7 +47,7 @@ provides=("lightflow=${pkgver}")
 conflicts=('lightflow')
 options=('!debug' '!strip')
 source=("https://updates.lightflow.dev/releases/${pkgver}/LightFlow-${pkgver}-linux-amd64.deb")
-sha256sums=('cc3a13741b8d60febfea9d76764524044446963aff613f3ef9b7b60879444cb5')
+sha256sums=('8c44bcafcd5b1ba18bb470a93a650c669ceb2bf875b037dd600ee11706b488c8')
 
 prepare() {
   local app=app/opt/LightFlow
