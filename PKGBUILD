@@ -1,7 +1,7 @@
 # Maintainer: Ordoban <dirk dot langer at vvovgonik dot de>
 
 pkgname=gagnastjori
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc='Web-based PostgreSQL administration, built with Perl and Mojolicious'
 arch=(any)
@@ -24,6 +24,8 @@ depends=(
   'sqlite'
 )
 makedepends=(git)
+# Without it Mojo::JSON decodes booleans that the tests of 1.1.1 do not accept
+checkdepends=('perl-cpanel-json-xs>=4.20')
 optdepends=(
   'postgresql-libs: psql for the browser terminal'
   'bubblewrap: sandbox of the browser terminal (required unless sandbox: none)'

@@ -1,11 +1,12 @@
 pkgbase = gagnastjori
 	pkgdesc = Web-based PostgreSQL administration, built with Perl and Mojolicious
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/vvovgonik/Gagnastjori
 	install = gagnastjori.install
 	arch = any
 	license = AGPL-3.0-or-later
+	checkdepends = perl-cpanel-json-xs>=4.20
 	makedepends = git
 	depends = perl>=5.40
 	depends = perl-mojolicious>=9.34
@@ -25,7 +26,7 @@ pkgbase = gagnastjori
 	optdepends = bubblewrap: sandbox of the browser terminal (required unless sandbox: none)
 	optdepends = nginx: TLS-terminating reverse proxy
 	backup = etc/gagnastjori/gagnastjori.yml
-	source = git+https://github.com/vvovgonik/Gagnastjori.git#tag=v1.1.1
+	source = git+https://github.com/vvovgonik/Gagnastjori.git#tag=v1.1.2
 	source = gagnastjori.service
 	source = gagnastjori.sysusers
 	source = gagnastjori.tmpfiles
