@@ -3,8 +3,8 @@
 
 pkgname=dream-nox
 _pkgname=dream
-pkgver=2.2.4
-pkgrel=4
+pkgver=2.2.5
+pkgrel=1
 pkgdesc="A software radio for AM and Digital Radio Mondiale (DRM), w/o GUI"
 arch=(i686 x86_64 aarch64)
 url="https://github.com/wwek/dream"
@@ -15,7 +15,7 @@ provides=('dream')
 conflicts=('dream')
 
 source=("$_pkgname"::"git+https://github.com/wwek/${_pkgname}#tag=v${pkgver}")
-sha256sums=('5830ec297aa0c7e725e72b1b3ff49218acf0840dce756adc58246b122305ab6d')
+sha256sums=('1da6673ae8db012fc6939dca55bc6ca2af829d24c027a024a4f70559b67527df')
 
 build() {
     cd "${srcdir}/${_pkgname}"
