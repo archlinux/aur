@@ -1,7 +1,7 @@
 pkgbase = libfprint-goodix53x5
-	pkgdesc = libfprint with Goodix HTK32 (27c6:5335/5385/5395) driver - Dell XPS 13 9305 / XPS 13 7390 / XPS 15 9570
+	pkgdesc = libfprint with Goodix HTK32 (27c6:5335/5385/5395) driver - Dell XPS 13 9305/7390, XPS 15 7590/9570/9575
 	pkgver = 1.94.10
-	pkgrel = 11
+	pkgrel = 12
 	url = https://github.com/AndyHazz/goodix53x5-libfprint
 	install = libfprint-goodix53x5.install
 	arch = x86_64
@@ -16,6 +16,7 @@ pkgbase = libfprint-goodix53x5
 	makedepends = gobject-introspection
 	depends = libusb
 	depends = libgusb
+	depends = libgudev
 	depends = pixman
 	depends = cairo
 	depends = glib2
@@ -31,7 +32,7 @@ pkgbase = libfprint-goodix53x5
 	conflicts = libfprint-2
 	options = !debug
 	source = git+https://gitlab.freedesktop.org/libfprint/libfprint.git#tag=v1.94.10
-	source = git+https://github.com/AndyHazz/goodix53x5-libfprint.git#commit=d37cf8cb002db8030b97badd044ffef4f36ff347
+	source = git+https://github.com/AndyHazz/goodix53x5-libfprint.git#commit=99c33abcae79fed2126ecf101704577c61655b91
 	sha256sums = SKIP
 	sha256sums = SKIP
 
