@@ -1,6 +1,6 @@
 pkgbase = python-lhotse
 	pkgdesc = Tools for handling speech data in machine-learning projects (NVIDIA / Lhotse Speech)
-	pkgver = 1.33.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/lhotse-speech/lhotse
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = python-lhotse
 	depends = python-tabulate
 	depends = python-pytorch
 	depends = python-tqdm
-	source = https://files.pythonhosted.org/packages/source/l/lhotse/lhotse-1.33.0.tar.gz
-	sha256sums = 3e91fca8531fc4c1798d0a6de1b3c7ea6bf2e181df70e5985927a131761c67f5
+	source = https://files.pythonhosted.org/packages/source/l/lhotse/lhotse-2.0.1.tar.gz
+	sha256sums = 156f3b745b47509d07e36ed9881a50ce310ccf62e9806de44a2a55bf73d312df
 
 pkgname = python-lhotse
