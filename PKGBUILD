@@ -3,7 +3,7 @@
 _pkgauthor=wcampbell0x2a
 _pkgname=zerus
 pkgname=${_pkgname}-bin
-pkgver=0.16.3
+pkgver=0.16.4
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="Lightweight binary to download only project required crates for offline crates.io mirror"
@@ -23,7 +23,7 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${url}/releases/downloa
 sha256sums=('804350017809c6684d34a2fb83acbb8d165fd69da440d3b5dd2f95d3adb5e6b9'
             '23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3'
             'fd26644b0118c8ae84a8770bdbbe18f7db14387b5cc19d1de670ad2d98a7ad42')
-sha256sums_x86_64=('9b15d21bb21fbf1f5718cd3a5aba4cec286787944c75ebb9529c8cfd88e940d2')
+sha256sums_x86_64=('00944a15bdd914321329129b45af7ddde50f8ac69fc9f569c860e720232e8bb4')
 
 
 package() {
