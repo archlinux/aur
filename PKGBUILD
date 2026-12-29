@@ -2,7 +2,7 @@
 # Installs the program that the project builds and signs for each release.
 # pacman keeps a copy installed this way up to date; it never replaces itself.
 pkgname=r3dbrowser-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="A fast, light web browser built on WebKitGTK (the project's own build)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('r3dbrowser')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/R3DBrowser-linux-x86_64.tar.gz")
 # From the release's signed SHA256SUMS. packaging/aur/update.sh fills it in.
-sha256sums=('c7e5dc74efe637294894406d347576ef188c61a2d1a7f3dc9dfc439e1892c364')
+sha256sums=('2cea0ca4c78b1ae649b34ae21281c9db17e207e00b1aaa9425010b56fce7bb73')
 
 package() {
     cd R3DBrowser-linux-x86_64
