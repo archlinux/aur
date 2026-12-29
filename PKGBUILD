@@ -1,6 +1,6 @@
 pkgname=terax-ai-bin
-pkgver=1.0.1
-pkgrel=2
+pkgver=1.0.2
+pkgrel=1
 pkgdesc="Modern AI terminal powered by Tauri"
 arch=(x86_64)
 url="https://github.com/crynta/terax-ai"
@@ -13,7 +13,7 @@ provides=(terax)
 
 _appimage="Terax_${pkgver}_amd64.AppImage"
 source=("${url}/releases/download/v${pkgver}/${_appimage}")
-sha256sums=('d728b46d1fe6c6555a0a66f4a90ad976486f93770107b74bc280f771eb99243e')
+sha256sums=('caa13f74f2fea52d8cfcd7b5998a7b2b4da1eb22a16c9896c3cba17c7a73c739')
 noextract=("${_appimage}")
 
 prepare() {
