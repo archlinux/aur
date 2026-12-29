@@ -1,6 +1,6 @@
 pkgbase = switchhosts
 	pkgdesc = An app for managing hosts file,and switch hosts quickly !
-	pkgver = 5.0.3
+	pkgver = 5.0.4
 	pkgrel = 1
 	url = https://switchhosts.app/
 	arch = any
@@ -12,13 +12,14 @@ pkgbase = switchhosts
 	makedepends = jq
 	makedepends = librsvg
 	makedepends = patchelf
+	makedepends = imagemagick
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
 	depends = libappindicator
 	depends = libayatana-appindicator
 	conflicts = switchhosts
-	source = switchhosts-5.0.3.tar.gz::https://github.com/oldj/SwitchHosts/archive/refs/tags/v5.0.3.tar.gz
-	sha256sums = 29a8dcbe4633e855cd45a641024c69d7825ea184b70641d4d991023a1ab77351
+	source = switchhosts-5.0.4.tar.gz::https://github.com/oldj/SwitchHosts/archive/refs/tags/v5.0.4.tar.gz
+	sha256sums = 451a043eb77dc398ff3ec49e21ea42ef80f3baf87889a3c03b532c555763d2a0
 
 pkgname = switchhosts
