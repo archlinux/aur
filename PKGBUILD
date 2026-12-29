@@ -10,11 +10,11 @@
 _name=xray
 pkgname=${_name}-bin
 pkgver=26.12.22
-pkgrel=1
+pkgrel=2
 pkgdesc='The best v2ray-core, with XTLS support'
 url='https://github.com/XTLS/Xray-core'
 license=('MPL2')
-optdepends=('xray-assets-symlinks')
+depends=('xray-assets-symlinks')
 options=('!strip') # don't modify prebuilt binaries
 provides=("${_name}")
 conflicts=("${_name}")

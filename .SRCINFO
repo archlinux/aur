@@ -1,7 +1,7 @@
 pkgbase = xray-bin
 	pkgdesc = The best v2ray-core, with XTLS support
 	pkgver = 26.12.22
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/XTLS/Xray-core
 	arch = aarch64
 	arch = i686
@@ -17,7 +17,7 @@ pkgbase = xray-bin
 	arch = s390x
 	arch = mips
 	license = MPL2
-	optdepends = xray-assets-symlinks
+	depends = xray-assets-symlinks
 	provides = xray
 	conflicts = xray
 	options = !strip
