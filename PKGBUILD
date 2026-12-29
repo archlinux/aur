@@ -2,7 +2,7 @@
 # Builds soroi-pdf from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-pdf
 _app=soroi-pdf
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="PDF: read, mark up, fill in and rearrange PDFs on this computer, with optional Soroi sync"
 arch=('x86_64' 'aarch64')
@@ -11,6 +11,7 @@ license=('MIT' 'BSD-3-Clause' 'Apache-2.0')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
 optdepends=('xdg-utils: open the Soroi sign-in in the browser'
             'zenity: open and save PDF files'
+            'wl-clipboard: copy a PDF as a file'
             'cups: print')
 makedepends=('cargo')
 # PDF renders and writes PDFs with PDFium. pdfium-render expects the API of this build.
@@ -18,7 +19,7 @@ _pdfium="https://github.com/bblanchon/pdfium-binaries/releases/download/chromium
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
 source_x86_64=("pdfium-linux-x64-8179.tgz::$_pdfium/pdfium-linux-x64.tgz")
 source_aarch64=("pdfium-linux-arm64-8179.tgz::$_pdfium/pdfium-linux-arm64.tgz")
-sha256sums=('ad4271060d44b67e492ecfaabe257c8b6dad21b839c86ae90bf02e5004a17fb1')
+sha256sums=('b6a4c6f9795d3e94448fc4774addc18d05e160cbb5414ea430dd63c27d2a0e8a')
 sha256sums_x86_64=('b4766a6bf2856efbcc6c3cc7d6ae9022bdc6bb36ddc1acdd92d1f1873f773f4b')
 sha256sums_aarch64=('18bb6d568257b28d14f6c3b8bfb48caf73d4615b319ca4d43b424c2a03431d9f')
 
