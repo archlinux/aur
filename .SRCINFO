@@ -1,6 +1,6 @@
 pkgbase = rakkomik-bin
 	pkgdesc = Manga and comic downloader (prebuilt)
-	pkgver = 1.5.0
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/akn19/rakkomik
 	arch = any
@@ -8,10 +8,10 @@ pkgbase = rakkomik-bin
 	depends = bash
 	depends = electron
 	depends = hicolor-icon-theme
-	provides = rakkomik=1.5.0
+	provides = rakkomik=1.6.0
 	conflicts = rakkomik
-	noextract = rakkomik-1.5.0-1-any.pkg.tar.zst
-	source = https://github.com/akn19/rakkomik/releases/download/v1.5.0/rakkomik-1.5.0-1-any.pkg.tar.zst
-	sha256sums = 5621e440487a39b7d3ff8a9b0226d2fd60dd41d7dd67c50b160ac08f7eca77f3
+	noextract = rakkomik-1.6.0-1-any.pkg.tar.zst
+	source = https://github.com/akn19/rakkomik/releases/download/v1.6.0/rakkomik-1.6.0-1-any.pkg.tar.zst
+	sha256sums = 4074fb7321e4fde0c0f5e810d8579a7354943042ede0bac0eaa6f507fe54fb0b
 
 pkgname = rakkomik-bin
