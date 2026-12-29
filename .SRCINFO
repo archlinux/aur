@@ -1,15 +1,16 @@
 pkgbase = python-libloot
 	pkgdesc = An experimental Python wrapper around libloot
-	pkgver = 0.29.8
+	pkgver = 0.29.9
 	pkgrel = 1
 	url = https://loot.github.io
 	arch = any
 	license = GPL-3.0-only
 	makedepends = cargo
-	makedepends = maturin
+	makedepends = maturin>=1.8
+	makedepends = maturin<2.0
 	makedepends = python-installer
 	depends = python>=3.8
-	source = python-libloot-0.29.8.tar.gz::https://github.com/loot/libloot/archive/0.29.8.tar.gz
-	sha256sums = 34c17c7606200b69df242f05fc4ea9446dc4c34ef813f84ae0c76c21cf631b7d
+	source = python-libloot-0.29.9.tar.gz::https://github.com/loot/libloot/archive/refs/tags/0.29.9.tar.gz
+	sha256sums = 3a3bdb6fb1b770e1d2344f013842cebbd1971c87328627421ce8b23ebdb1e36b
 
 pkgname = python-libloot

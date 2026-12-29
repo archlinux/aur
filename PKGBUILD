@@ -2,16 +2,16 @@
 
 _pkgname=libloot
 pkgname="python-${_pkgname}"
-pkgver=0.29.8
+pkgver=0.29.9
 pkgrel=1
-pkgdesc='An experimental Python wrapper around libloot'
+pkgdesc="An experimental Python wrapper around ${_pkgname}"
 arch=('any')
 url="https://loot.github.io"
 license=('GPL-3.0-only')
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/loot/${_pkgname}/archive/${pkgver}.tar.gz")
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/loot/${_pkgname}/archive/refs/tags/${pkgver}.tar.gz")
 depends=('python>=3.8')
-makedepends=('cargo' 'maturin' 'python-installer')
-sha256sums=('34c17c7606200b69df242f05fc4ea9446dc4c34ef813f84ae0c76c21cf631b7d')
+makedepends=('cargo' 'maturin>=1.8' 'maturin<2.0' 'python-installer')
+sha256sums=('3a3bdb6fb1b770e1d2344f013842cebbd1971c87328627421ce8b23ebdb1e36b')
 
 prepare() {
     cd "${_pkgname}-${pkgver}/python"
@@ -25,7 +25,7 @@ build() {
 
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
-    maturin build --locked --release --target "$(rustc --print host-tuple)" --strip --compatibility linux
+    maturin build --locked --release --all-features --target "$(rustc --print host-tuple)" --strip --compatibility linux
 }
 
 package() {
