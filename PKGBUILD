@@ -3,13 +3,13 @@
 _pkgname=tsunami-security-scanner
 pkgname=google-tsunami-security-scanner-git
 pkgver=r357.cf01854
-pkgrel=1
+pkgrel=2
 pkgdesc="A general purpose network security scanner with an extensible plugin system for detecting high severity vulnerabilities with high confidence"
 arch=(any)
 conflicts=('google-tsunami-security-scanner')
 url="https://github.com/google/tsunami-security-scanner"
 license=('Apache-2.0')
-makedepends=("git" "gradle")
+makedepends=("git" "jdk21-openjdk" "gradle8")
 depends=('nmap>=7.80' 'ncrack>=0.7' 'java-runtime=21')
 source=("git+${url}.git")
 
@@ -22,7 +22,7 @@ pkgver() {
 
 build() {
     cd ${srcdir}/${_pkgname}
-    gradle shadowJar
+    JAVA_HOME=/usr/lib/jvm/java-21-openjdk gradle8 shadowJar
 }
 package() {
     appdir="${pkgdir}/opt/${_pkgname}"
