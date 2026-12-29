@@ -2,7 +2,7 @@
 # Co-Maintainer: Mikata Riko <sanbikappa@qq.com>
 
 pkgname='kikoplay-bin'
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="linux danmaku player"
 arch=('x86_64' 'aarch64')
@@ -23,10 +23,10 @@ source=(
     "git+https://github.com/KikoPlayProject/KikoPlayApp"
 )
 sha256sums_x86_64=(
-    "5bc27bd5ffb420b512400e3e4c389ce9fcd7d2e4f000a070804a085720af51b5"
+    "6a384345fc81a895908f6aed77aa2a28b2f27c5c0f7575f460df15aa7b3ad87d"
 )
 sha256sums_aarch64=(
-    "c3c870043c73c85de1b6b7769187be4b8b92cb24a39fca764e025aaa289f0ca4"
+    "1e29c044c00d5082cd9f066162dd4a60296333dac34093edaf4be659efe12e34"
 )
 sha256sums=(
     SKIP
