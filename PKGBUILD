@@ -6,7 +6,7 @@
 # Contributor: rodrigo21
 
 pkgname='lib32-vkpost'
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='A Vulkan and OpenGL Post Processing Layer For Linux (32-bit). Next Gen vkBasalt.'
 arch=('x86_64')
@@ -21,7 +21,7 @@ optdepends=('reshade-shaders-git: collection of shaders to use with vkPost'
 # GitHub's source archive of the release's tag ("Source code (tar.gz)" on the release page)
 source=("vkPost-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 # updated with updpkgsums when releasing, the release workflow does it automatically
-b2sums=('b74ba0906fb4b829385320f1a670f2828d055e459568d08e6179a0a2106421eb66dde23f61de46b7802994dd5957aaca193745ed8138dd497b165cd285f06926')
+b2sums=('365e0f927db9e99ad485da1a20823107afcd376316b9865ae647144399f33fedcc050a41b0b297f3eb243a95352f53bb63287593d4d63818f06a259e2bc1e5b8')
 
 build() {
   cd "${srcdir}/vkPost-${pkgver}"
