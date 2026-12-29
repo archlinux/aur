@@ -3,7 +3,7 @@
 # Dependencies and build steps match ../arch-git/PKGBUILD: change them together.
 
 pkgname=ferrune
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Native Matrix chat client built with Rune"
 arch=('x86_64')
@@ -58,7 +58,7 @@ source=(
   "webrtc-linux-x64-release.zip::https://github.com/livekit/rust-sdks/releases/download/webrtc-a6e4448/webrtc-linux-x64-release.zip"
 )
 sha256sums=(
-  '63faae119aa8823042281f41408db99325b27796505ef3f80b35a403ecdbdea8'
+  'b8d0809b8162c460463c13e047cd13f342c80c6d51a1172d2b372236663e12ff'
   'f132b5744dc5b3d0a4a5cf5e06b8331a0a71fc955e73901cacb9f0ca027031fa'
 )
 
