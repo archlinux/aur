@@ -1,7 +1,7 @@
 # Maintainer: vani-tty1 <giovannirafanan609@gmail.com>
 pkgname=bitrate
 pkgver=0.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A speedtest app for Linux"
 arch=('x86_64' 'aarch64')
 url="https://github.com/vani-tty1/bitrate"
@@ -19,23 +19,24 @@ makedepends=(
   'meson'
   'ninja'
 )
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e012a3566de6e5b52cfeba60ab45b7687465b658574ce8fc162d4197487b38ee')
 
+source=("$pkgname::git+https://github.com/vani-tty1/bitrate.git#tag=v${pkgver/[a-z]/.&}")
+sha256sums=('862c39756c89aa0f2b9b0fa01744dcda42e6c9b6ebd436fe5aa108ffa146fb39')
+
+prepare() {
+  cd $pkgname
+}
 
 build() {
-  cd "${pkgname}-${pkgver}"
-  arch-meson build
+  arch-meson $pkgname build
   meson compile -C build
 }
 
 check() {
-  cd "${pkgname}-${pkgver}"
   meson test -C build --print-errorlogs
 }
 
 package() {
-  cd "${pkgname}-${pkgver}"
-  meson install -C build --destdir="${pkgdir}"
+  meson install -C build --no-rebuild --destdir="${pkgdir}"
 }
 
