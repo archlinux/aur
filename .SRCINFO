@@ -1,24 +1,24 @@
 pkgbase = postybirb-bin
 	pkgdesc = An application that helps artists post art and other multimedia to multiple websites more quickly.
-	pkgver = 4.1.12
+	pkgver = 4.1.13
 	pkgrel = 1
 	url = https://www.postybirb.com/
 	arch = aarch64
 	arch = x86_64
 	license = BSD-3-Clause
 	depends = electron42
-	provides = postybirb=4.1.12
+	provides = postybirb=4.1.13
 	conflicts = postybirb
 	conflicts = postybirb-plus
-	source = LICENSE-4.1.12::https://raw.githubusercontent.com/mvdicarlo/postybirb/v4.1.12/LICENSE
+	source = LICENSE-4.1.13::https://raw.githubusercontent.com/mvdicarlo/postybirb/v4.1.13/LICENSE
 	source = postybirb.js
 	source = postybirb.sh
 	sha256sums = f549ac630b1a4e0e8a80ae21c37d1c7d63f00e1cd155d5f747a5315b54ae2e31
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = postybirb-4.1.12-aarch64.deb::https://github.com/mvdicarlo/postybirb/releases/download/v4.1.12/PostyBirb-4.1.12-linux-deb-arm64.deb
-	sha256sums_aarch64 = 8ba6496eaa2f28f59c22a0e3a26b3d0a6e4120c080594433e92a3a2a5f006051
-	source_x86_64 = postybirb-4.1.12-x86_64.deb::https://github.com/mvdicarlo/postybirb/releases/download/v4.1.12/PostyBirb-4.1.12-linux-deb-amd64.deb
-	sha256sums_x86_64 = f7c92dd75d2ca628f680c7f61ba0bc81f6454844125cf506a4d3edf43a928db0
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
+	source_aarch64 = postybirb-4.1.13-aarch64.deb::https://github.com/mvdicarlo/postybirb/releases/download/v4.1.13/PostyBirb-4.1.13-linux-deb-arm64.deb
+	sha256sums_aarch64 = 86a04ff896645bcb885eea798980f3f184d3cfcba2fc993784bae3effa6ba9b0
+	source_x86_64 = postybirb-4.1.13-x86_64.deb::https://github.com/mvdicarlo/postybirb/releases/download/v4.1.13/PostyBirb-4.1.13-linux-deb-amd64.deb
+	sha256sums_x86_64 = d91fbc4d11530f9ebdb8ab1fa716df453a4726cd84ebc3e98a6cb0fc9777b969
 
 pkgname = postybirb-bin
