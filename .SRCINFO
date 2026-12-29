@@ -1,6 +1,6 @@
 pkgbase = jicofo
 	pkgdesc = JItsi Meet COnference FOcus
-	pkgver = 1.0.1205
+	pkgver = 1.0.1251
 	pkgrel = 1
 	url = https://jitsi.org/jitsi-meet/
 	install = install
@@ -17,13 +17,13 @@ pkgbase = jicofo
 	backup = etc/jicofo/config
 	backup = etc/jicofo/logging.properties
 	backup = etc/jicofo/jicofo.conf
-	source = jicofo::git+https://github.com/jitsi/jicofo#tag=1205
+	source = jicofo::git+https://github.com/jitsi/jicofo#tag=1251
 	source = jicofo.conf
 	source = config
 	source = service
 	source = sysusers.conf
 	source = tmpfiles.conf
-	sha256sums = 5c30f0f85173c88011706b45a62a27ebd4c7d48935859213c838b597fc73e312
+	sha256sums = 51f81d4f57b8017940971861d78f7008d7aadc4eaa8784858ecc0fd123b137a9
 	sha256sums = 77f2e2d62e9fe38188f41b063496cc10970cc989ed620a64a2251d986d6ac253
 	sha256sums = b69f9485ba55b53fe6d1a8b5e4a37c542641cb205c6f5c0b2cf89d236cc6b562
 	sha256sums = 902229d135e9b949da318f539cbe8f266bdd4e32e514f37d8782ad4562dc791b
