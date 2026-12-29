@@ -1,19 +1,19 @@
 pkgbase = ccusage
 	pkgdesc = Analyze coding agent CLI token usage and costs from local data
-	pkgver = 20.1.5
+	pkgver = 20.1.7
 	pkgrel = 1
 	url = https://github.com/ryoppippi/ccusage
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	noextract = ccusage-20.1.5-main.tgz
+	noextract = ccusage-20.1.7-main.tgz
 	options = !strip
 	options = !debug
-	source = ccusage-20.1.5-main.tgz::https://registry.npmjs.org/ccusage/-/ccusage-20.1.5.tgz
-	sha256sums = 1d428b80d1b1dac379b9dc6fbe77b0bf4745910fef2ad02bb0eb5e895484e89f
-	source_x86_64 = ccusage-20.1.5-x86_64.tgz::https://registry.npmjs.org/@ccusage/ccusage-linux-x64/-/ccusage-linux-x64-20.1.5.tgz
-	sha256sums_x86_64 = c1cb9df121e40d5f5c56f8cfc5dc95e8e3f42b82c058e62386235b3bcdeabebb
-	source_aarch64 = ccusage-20.1.5-aarch64.tgz::https://registry.npmjs.org/@ccusage/ccusage-linux-arm64/-/ccusage-linux-arm64-20.1.5.tgz
-	sha256sums_aarch64 = 2160fb2bf12592f652c0b72adbd8b4d18276c2714a975b065505e966e073453b
+	source = ccusage-20.1.7-main.tgz::https://registry.npmjs.org/ccusage/-/ccusage-20.1.7.tgz
+	sha256sums = 936c0bd1aa27f1afc2034072b386bcf033d61c2acea8c9c3a4af5e1ede57e801
+	source_x86_64 = ccusage-20.1.7-x86_64.tgz::https://registry.npmjs.org/@ccusage/ccusage-linux-x64/-/ccusage-linux-x64-20.1.7.tgz
+	sha256sums_x86_64 = 813479c86f4ac5986610c986682cd90d54f05e3ed6a6a910dc64c4a3966ce931
+	source_aarch64 = ccusage-20.1.7-aarch64.tgz::https://registry.npmjs.org/@ccusage/ccusage-linux-arm64/-/ccusage-linux-arm64-20.1.7.tgz
+	sha256sums_aarch64 = f313114a8d95648f324bcda74707cb012394b8fe7df35447e1e0b2cc24e36d07
 
 pkgname = ccusage
