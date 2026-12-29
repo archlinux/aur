@@ -12,7 +12,7 @@
 # helper does not offer this package as an upgrade of the image viewer.
 pkgbase=vv
 pkgname=('vv' 'vv-gui')
-pkgver=1.41.0
+pkgver=1.41.1
 pkgrel=1
 pkgdesc="Universal data/genomic file viewer (Parquet, Arrow, HDF5, BAM, VCF, BED, …)"
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,7 @@ source=("$pkgbase-$pkgver.tar.gz::https://github.com/balwierz/$pkgbase/archive/r
 # Regenerate after every pkgver bump — `updpkgsums` (from pacman-contrib)
 # rewrites this line in place. Do NOT use SKIP: this is a network-fetched
 # release tarball, and the checksum is the only thing pinning it.
-sha256sums=('576514083179256ecf115d8d73ad73811ec250168b3e4b5e23324c53178fbe40')
+sha256sums=('83a7aaed5f77c7d513c9280752a24461e43d6a34281df33d1b407db37e5ebbbc')
 
 build() {
     cmake -S "$pkgbase-$pkgver" -B build \
