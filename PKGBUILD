@@ -1,10 +1,10 @@
 # Maintainer: Charles Dong <chardon_cs@proton.me>
 
 pkgname=shuvarie-bin
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 epoch=
-pkgdesc="sha256sums=('7bd9469d493584c6097da3030cc517c54cf9a7cd8282effa474797e223203183')"
+pkgdesc="The Rust coding agent TUI for chivalrous people"
 arch=("x86_64" "aarch64")
 url="https://github.com/shuvarie/shuvarie"
 license=('MIT')
@@ -28,8 +28,8 @@ source_aarch64=(
     "shuvarie-aarch64-v${pkgver}.tar.gz::${_repourl}/releases/download/v${pkgver}/shuvarie-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
 )
 noextract=()
-sha256sums_x86_64=('4c33297b5365914ee7bbc429b52f7d8dc6474b18c646c347ca78a28567d5afff')
-sha256sums_aarch64=('4ad9ec5aea583b8c7591cf0c044fc4d81f4e70b0c35a51403e3072e68c6c8ecf')
+sha256sums_x86_64=('90c0b47852c7f9c8c0d77211c5e73ac44470216c46a2ab9c495e726d9a60021d')
+sha256sums_aarch64=('d45d9b52dbe6e6f7cde81738a776c8cb50a2341f1798939923625db430ab8868')
 validpgpkeys=()
 
 _dirname="shuvarie-$pkgver"
