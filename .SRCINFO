@@ -1,5 +1,5 @@
 pkgbase = vdr-epg-daemon
-	pkgver = 1.3.29
+	pkgver = 1.4.42
 	pkgrel = 1
 	url = https://github.com/horchi/vdr-epg-daemon
 	arch = x86_64
@@ -13,15 +13,13 @@ pkgbase = vdr-epg-daemon
 	makedepends = imlib2
 	makedepends = jansson
 	makedepends = libarchive
-	makedepends = libjpeg
+	makedepends = libjpeg-turbo
 	makedepends = libmariadbclient
 	makedepends = libmicrohttpd
 	makedepends = libxslt
 	makedepends = python
-	source = vdr-epg-daemon-1.3.29.tar.gz::https://github.com/horchi/vdr-epg-daemon/archive/refs/tags/1.3.29.tar.gz
-	source = vdr-epg-daemon-eloAlways-not-declared.patch::https://github.com/horchi/vdr-epg-daemon/compare/fb049718...7b81d71f.patch
-	sha256sums = 735adc4610af68b35cf3b8a54559ac8d79de28ac1373b0630f3def659d190f35
-	sha256sums = 2ab7f85d6f86ad0efc9b223d5807900186e56aa910921a83964dfcccd459363f
+	source = vdr-epg-daemon-1.4.42.tar.gz::https://github.com/horchi/vdr-epg-daemon/archive/refs/tags/1.4.42.tar.gz
+	sha256sums = ca6ef91576d19fd8ca500845715b7162cb9c3adc902f701ce00f46dd861183c5
 
 pkgname = epgd
 	pkgdesc = write epg data to a mysql database
@@ -34,7 +32,6 @@ pkgname = epgd
 	depends = libxslt
 	depends = python
 	depends = perl
-	backup = 
 
 pkgname = mariadb-epglv
 	pkgdesc = epglv plugin for mysql/mariadb
