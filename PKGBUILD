@@ -1,6 +1,6 @@
 # Maintainer: buding <1259085392z@gmail.com>
 pkgname=pixelterm-c
-pkgver=1.9.7
+pkgver=1.9.8
 pkgrel=1
 pkgdesc="A high-performance terminal image/video/book browser written in C, based on the Chafa library"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('pkgconf')
 provides=('pixelterm-c')
 options=('!debug' '!strip')
 source=("pixelterm-c-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a03e04641db1e6427e05728abdee8a25cdf545c6a38364918e3420c223d7b7e0')
+sha256sums=('b0ff6871930e7684ccaa14f0a6731faef53186613d1b02021afa1bb140ad2a50')
 
 build() {
   cd "${srcdir}/PixelTerm-C-${pkgver}"
