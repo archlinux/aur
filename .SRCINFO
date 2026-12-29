@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-son
 	pkgdesc = Songhai language pack for Firefox Nightly
-	pkgver = 164.0a1.20261228.092813
+	pkgver = 164.0a1.20261228.214803
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-son
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-son-164.0a1.20261228.092813.xpi
-	source = firefox-nightly-i18n-son-164.0a1.20261228.092813.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.son.langpack.xpi
-	sha256sums = 269220ae91064b6ffc6d0b537bfd8f19c32ddf8d3b72070c17a5de3180431710
+	noextract = firefox-nightly-i18n-son-164.0a1.20261228.214803.xpi
+	source = firefox-nightly-i18n-son-164.0a1.20261228.214803.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.son.langpack.xpi
+	sha256sums = 48df3643276af59dbe5ebb267ef0c13244298e187159da7fd0fd3d9c11115b29
 
 pkgname = firefox-nightly-i18n-son
