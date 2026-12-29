@@ -1,6 +1,6 @@
 pkgbase = atch
 	pkgdesc = Lets you attach and detach terminal sessions
-	pkgver = 0.7
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/mobydeck/atch
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = atch
 	depends = glibc
 	optdepends = bash-completion: shell completion
 	options = !debug
-	source = https://github.com/mobydeck/atch/archive/0.7/atch-0.7.tar.gz
-	b2sums = 43dc7973386822d2399be1da648bf05f037e5053ce2716f576f7d9a21ebf73163acdd36ff0a1566ba260cac4f72db02713af370f98a254fd5352e90b598225e1
+	source = https://github.com/mobydeck/atch/archive/0.7.1/atch-0.7.1.tar.gz
+	b2sums = 9ca3e14fd1ad5f9e3941c013379decd19fae17401e117d594ca8fd3d0ca2007c78234b3362d71185a268b176ff5bcd6797bd716ad909a4a7c5fdd55fb5de3631
 
 pkgname = atch

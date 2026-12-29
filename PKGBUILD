@@ -1,7 +1,7 @@
 # Maintainer: Nebulosa <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=atch
-pkgver=0.7
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Lets you attach and detach terminal sessions"
 arch=(x86_64)
@@ -15,7 +15,7 @@ makedepends=(
 optdepends=('bash-completion: shell completion')
 options=(!debug)
 source=($url/archive/$pkgver/$pkgname-$pkgver.tar.gz)
-b2sums=('43dc7973386822d2399be1da648bf05f037e5053ce2716f576f7d9a21ebf73163acdd36ff0a1566ba260cac4f72db02713af370f98a254fd5352e90b598225e1')
+b2sums=('9ca3e14fd1ad5f9e3941c013379decd19fae17401e117d594ca8fd3d0ca2007c78234b3362d71185a268b176ff5bcd6797bd716ad909a4a7c5fdd55fb5de3631')
 
 prepare() {
   cd $pkgname-$pkgver
