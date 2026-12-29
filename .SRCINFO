@@ -1,0 +1,17 @@
+pkgbase = processanalyzer
+	pkgdesc = List, filter and rank Linux processes, inspect one in detail, and report system figures as text or JSON
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/eserlxl/processAnalyzer
+	arch = x86_64
+	license = GPL-3.0-or-later
+	checkdepends = gtest
+	makedepends = cmake
+	makedepends = ninja
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	source = processanalyzer-1.0.0.tar.gz::https://github.com/eserlxl/processAnalyzer/archive/refs/tags/v1.0.0.tar.gz
+	b2sums = 28b5b8dd5cfe32319010d29a7cd1c6d1fbf6743a4708c563decc0c5e552668ccb3fc8fb025f7d3fdb083c8c281b32634a17d79e6608e4628d33779ae3bb66c73
+
+pkgname = processanalyzer
