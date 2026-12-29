@@ -3,7 +3,7 @@
 _pkgname="qtengine"
 pkgname="$_pkgname-git"
 pkgver=r21.g59b83cd
-pkgrel=2
+pkgrel=3
 pkgdesc="QT Platform Theme made easy"
 url="https://github.com/kossLAN/qtengine"
 license=('BSD-2-Clause')
@@ -15,6 +15,8 @@ depends=(
   kconfigwidgets
   kconfigwidgets5
   kiconthemes5
+  libgcc
+  libstdc++
   qt6-base
   qt5-base
 )
