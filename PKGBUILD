@@ -1,6 +1,6 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=crazy-diamond-bin
-pkgver=1.6.0
+pkgver=1.6.1
 pkgrel=1
 pkgdesc='Native download manager with segmented downloads, video, torrents and queues (a Slint/Qt fork of Prism, no web view)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=("crazy-diamond=$pkgver")
 conflicts=('crazy-diamond')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/crazy-diamond-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('eb9dc37c6663e7f681b9c0a9cda1d3db282d7a80be41a98c90bc6385b9b13546')
+sha256sums=('2109a14d7469de2254cb49a8beb582e724e82f2c4ae70460db037300f52b743c')
 
 package() {
   cd "$srcdir/crazy-diamond-$pkgver-linux-x86_64"
