@@ -5,6 +5,7 @@ pkgbase = lxqt-archiver-git
 	url = https://lxqt.org
 	arch = i686
 	arch = x86_64
+	arch = aarch64
 	license = GPL2
 	makedepends = git
 	makedepends = cmake
