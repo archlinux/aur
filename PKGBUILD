@@ -2,7 +2,7 @@
 
 pkgname=koito
 _pkgname=Koito
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc='Modern, themeable scrobbler that you can use with any program that scrobbles to ListenBrainz'
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=(
   "koito.service"
   "koito.env"
 )
-sha256sums=('9f6eaf521f875629cf0cb5021a5665d242d63243100cd92b5320a1d710be9f11'
+sha256sums=('c133f1d482120032da4d5c0f2d196ab4f2bc189a5fe6d8804d43ad2f671acbd7'
             'f82dc31307d11b402dc1a3466aee6b5cb8a4560105e3595ef411e7f4e1fdea43'
             'd9cc7b0adcf4ee0094388697ddd5645cc8c76252985fd71a03c1d4d7a904bcfd')
 
