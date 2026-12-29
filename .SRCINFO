@@ -1,9 +1,10 @@
 pkgbase = trilith-bin
 	pkgdesc = Widgets for the desktop that run in a WebAssembly sandbox
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/MegalithOfficial/trilith
 	arch = x86_64
+	arch = aarch64
 	license = GPL-3.0-only
 	license = MIT
 	license = OFL-1.1
@@ -21,7 +22,9 @@ pkgbase = trilith-bin
 	conflicts = trilith
 	options = !strip
 	options = !debug
-	source = https://github.com/MegalithOfficial/trilith/releases/download/v0.1.0/trilith-0.1.0-linux-x86_64.tar.gz
-	sha256sums = a769fc700b76c6cac00a8d574a0eb0f9cfbee89837239b285c6b4bc2793a1b85
+	source_x86_64 = https://github.com/MegalithOfficial/trilith/releases/download/v0.2.0/trilith-0.2.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = be22c7cf42aeebc97c8736581d94a087b07102ad822f6f7b50fb2b581489ef6a
+	source_aarch64 = https://github.com/MegalithOfficial/trilith/releases/download/v0.2.0/trilith-0.2.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = e96ccf4e2e2289655d87209839d2bb3efa0d46927fe45fc1a5a8ad05b5d855e9
 
 pkgname = trilith-bin
