@@ -1,7 +1,7 @@
 # Maintainer: Dimitris Gerasimou <gerasimou.dev at posteo dot net>
 pkgname=hem-git
 _pkgname=hem
-pkgver=r29.e0b3cc2
+pkgver=r30.f7267f4
 pkgrel=1
 pkgdesc="Desktop shell for Hyprland: bar, panels, notifications, launcher, popup, power menu and password prompt"
 arch=(x86_64)
@@ -34,6 +34,7 @@ optdepends=(
 	'power-profiles-daemon: power profiles'
 	'qsgreet: lock screen and login screen'
 	'qt6-imageformats: WebP and TIFF pictures'
+	'tesseract: copy text from the screen, with the tesseract-data of your languages'
 	'ttf-nerd-fonts-symbols: Nerd Font icons'
 	'upower: battery and charger'
 	'wl-clipboard: copy screenshots, and from the launcher and notifications'
