@@ -2,20 +2,20 @@
 # Maintainer: parhelia
 
 pkgname=throne
-pkgver=1.4.7
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Cross-platform GUI proxy utility (Empowered by sing-box)"
 arch=('i686' 'pentium4' 'x86_64' 'armv7h' 'aarch64' 'loongarch64' 'riscv64')
 url="https://throneproj.github.io"
 license=('GPL-3.0-or-later')
 conflicts=(throne-bin throne-git throne-sysqt-bin)
-depends=('glibc' 'qt6-base')
+depends=('glibc' 'qt6-base' 'wayland')
 makedepends=('cmake' 'gendesk' 'git' 'go' 'lld' 'protobuf' 'qt6-tools' 'vulkan-headers')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/throneproj/Throne/archive/${pkgver}.tar.gz"
         "${pkgname}.sh"
         "git+https://github.com/throneproj/routeprofiles.git#branch=rule-set")
-sha256sums=('da3b1963035cd1485f858e3c211ce4860cf3560178b986b8f91b13470075b306'
-            '3bb765a93afa8c4f3b4fbf4440507c79ba32e4e4600e94706ccd7705209e0c34'
+sha256sums=('2375876db7230c00ec0638a32fd84662d26b4bc90e422fccbbe1115cf493ab87'
+            '73564d84532a5383524e7652a839226a9741afa12b3461430d3ff99521e909c6'
             'SKIP')
 
 prepare() {
@@ -44,6 +44,7 @@ build() {
     cmake -B build -S "${pkgname^}-${pkgver}" \
         -D CMAKE_BUILD_TYPE=Release \
         -D CMAKE_INSTALL_PREFIX=/usr \
+        -D NKR_PACKAGE=ON \
         -W no-dev
     cmake --build build
 
@@ -53,14 +54,14 @@ build() {
     export CGO_CXXFLAGS="${CXXFLAGS} -fno-lto"
     export CGO_LDFLAGS="${LDFLAGS} -fuse-ld=lld -fno-lto"
 
-    VERSION_SINGBOX=$(go list -m -f '{{.Version}}' github.com/sagernet/sing-box)
+    source ../script/go_core.sh
     go build -o "${srcdir}/build" \
         -trimpath \
         -buildmode=pie \
         -mod=readonly \
         -modcacherw \
-        -ldflags="-linkmode=external -w -s -X 'github.com/sagernet/sing-box/constant.Version=${VERSION_SINGBOX}' -X 'runtime.godebugDefault=multipathtcp=0,tlsdemote256ecc=0' -checklinkname=0" \
-        -tags="with_clash_api,with_quic,with_wireguard,with_utls,with_dhcp,with_tailscale,with_openvpn,with_openconnect,with_ikev2,badlinkname,tfogo_checklinkname0,with_naive_outbound"
+        -ldflags="-linkmode=external ${CORE_LDFLAGS}" \
+        -tags="${CORE_DESKTOP_TAGS},with_naive_outbound"
 }
 
 package() {
