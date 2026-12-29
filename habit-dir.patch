@@ -1,0 +1,15 @@
+diff --git a/src/habit.rs b/src/habit.rs
+index e26605b..72017a1 100644
+--- a/src/habit.rs
++++ b/src/habit.rs
+@@ -85,7 +85,9 @@ impl Notes {
+     pub fn open(experts: usize, size: (usize, usize)) -> Option<Notes> {
+         if !ON.load(Relaxed) { return None; }
+         let model = crate::keep::model_of(&crate::keep::FILES.lock().unwrap()).ok()?;
+-        Some(Self::at(std::env::current_exe().ok()?.with_file_name(FOLDER).join(format!("{model}.bin")), experts, size))
++        let home = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast").join(FOLDER));
++        let dir = home.or_else(|| std::env::current_exe().ok().map(|e| e.with_file_name(FOLDER)))?;
++        Some(Self::at(dir.join(format!("{model}.bin")), experts, size))
+     }
+     fn at(file: PathBuf, experts: usize, size: (usize, usize)) -> Notes {
+         let before = std::fs::read(&file).ok().and_then(|b| Habit::parse(&b, experts)).unwrap_or_else(|| Habit::new(experts));

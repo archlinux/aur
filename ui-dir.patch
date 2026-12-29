@@ -16,7 +16,7 @@ index 12b0039..80d159f 100644
      let (tx, rx) = channel();
      let ui = Arc::new(Ui { port, engine, root, extra, card: pc::card(), keeper: Mutex::new(tx), own: Mutex::default(), seen: Mutex::default(), scan: Mutex::default(), kept: Mutex::new(kept), asked: Mutex::default(), connections: AtomicUsize::new(0), hub: Default::default(), jobs: Default::default(), link: Mutex::new(link) });
 diff --git a/src/ui/models.rs b/src/ui/models.rs
-index 489a1c2..df3f47b 100644
+index 9937270..4cb88b8 100644
 --- a/src/ui/models.rs
 +++ b/src/ui/models.rs
 @@ -52,7 +52,11 @@ impl Found {
