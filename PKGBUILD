@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=emobie-bin
-pkgver=0.11.13
+pkgver=0.11.14
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/emobie'
@@ -15,9 +15,9 @@ provides=("emobie=$pkgver")
 conflicts=('emobie' 'uq<0.3.41')
 install='emobie-bin.install'
 options=('!strip' '!debug')
-source=('emobie-0.11.13-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/emobie/releases/download/v0.11.13/emobie-0.11.13-1-x86_64.pkg.tar.zst')
+source=('emobie-0.11.14-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/emobie/releases/download/v0.11.14/emobie-0.11.14-1-x86_64.pkg.tar.zst')
 noextract=("${source[@]%%::*}")
-sha256sums=('5c9d85dcb746ab4305b13f322a4edd143de4400b27b60f7002ca6bedf0fac58d')
+sha256sums=('681d89f2d0473e4b55c41173153c25df6a63c931c5756ec2f64db83ce9b01612')
 
 package() {
     bsdtar -xpf "$srcdir/${source[0]%%::*}" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
