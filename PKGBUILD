@@ -2,7 +2,7 @@
 
 pkgname=enneagram
 pkgver=1.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="An exploration into the enneagram."
 url="https://github.com/sigurd4/enneagram"
 arch=('x86_64' 'armv7h' 'aarch64')
