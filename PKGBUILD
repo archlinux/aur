@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo-desktop
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='Desktop client for mcbtodo workspaces'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('mcbtodo-workspace-ipc-13-segments-v2.plan-set-v2.vault-v1.errors-v1' '
 makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('40be467abbfb22fd0a6d01ec0eac33ad93f6b3fec4e6a4d20223a49abfc24744')
+sha256sums=('f7407ce578ab7b0c8d574ea9ad4e01d7e3b0c79186c4aba77d8afd2a607662ed')
 
 build() {
   # Keep original Cargo flags and avoid embedding the local builder's paths.
@@ -30,13 +30,13 @@ build() {
   export CARGO_ENCODED_RUSTFLAGS="${flags[*]}"
   cd "$srcdir/$pkgname-$pkgver"
   cargo build --locked --release --target-dir target --bin mcbtodo-desktop
-  [[ $(target/release/mcbtodo-desktop --build-info) == '{"version":"0.13.0","sdk":"0.13.0","workspace_ipc":13,"workspace_contract":"segments-v2.plan-set-v2.vault-v1.errors-v1"}' ]]
+  [[ $(target/release/mcbtodo-desktop --build-info) == '{"version":"0.14.0","sdk":"0.14.0","workspace_ipc":13,"workspace_contract":"segments-v2.plan-set-v2.vault-v1.errors-v1"}' ]]
 }
 
 check() {
   cd "$srcdir/$pkgname-$pkgver/target/release"
   [[ $(./mcbtodo-desktop --version) == "mcbtodo-desktop $pkgver" ]] &&
-    [[ $(./mcbtodo-desktop --build-info) == '{"version":"0.13.0","sdk":"0.13.0","workspace_ipc":13,"workspace_contract":"segments-v2.plan-set-v2.vault-v1.errors-v1"}' ]]
+    [[ $(./mcbtodo-desktop --build-info) == '{"version":"0.14.0","sdk":"0.14.0","workspace_ipc":13,"workspace_contract":"segments-v2.plan-set-v2.vault-v1.errors-v1"}' ]]
 }
 
 package() {
