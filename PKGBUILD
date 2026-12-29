@@ -2,7 +2,7 @@
 
 _pkgname=cinnabar
 pkgname=$_pkgname-git
-pkgver=0.4.1.r158.g52a5a53
+pkgver=0.4.4.r38.g724597a
 pkgrel=1
 pkgdesc='Unofficial client compatible with Minecraft: Bedrock Edition, written in Rust'
 arch=('x86_64')
@@ -56,6 +56,7 @@ prepare() {
 build() {
   cd "$_pkgname"
 
+  export CINNABAR_PACKAGED_BUILD=1
   export CINNABAR_BUILD_COMMIT=$(git rev-parse HEAD)
 
   export RUSTUP_TOOLCHAIN=stable
