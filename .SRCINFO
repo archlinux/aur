@@ -1,0 +1,21 @@
+pkgbase = hydra-cli-bin
+	pkgdesc = Transfer files over many connections and mirrors at once (precompiled static binary)
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/Sensifai-BV/hydra
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	provides = hydra-cli
+	conflicts = hydra
+	conflicts = hydra-cli
+	conflicts = hydra-download-manager
+	conflicts = hydra-download-manager-bin
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/Sensifai-BV/hydra/releases/download/v2.0.0/hydra-cli-2.0.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = SKIP
+	source_aarch64 = https://github.com/Sensifai-BV/hydra/releases/download/v2.0.0/hydra-cli-2.0.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = SKIP
+
+pkgname = hydra-cli-bin
