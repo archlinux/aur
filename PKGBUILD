@@ -1,6 +1,6 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 pkgname=bootimus
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A Complete enhanced version of the PXE server"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ source=(
   bootimus.sysusers
   bootimus.tmpfiles
 )
-sha256sums=('88fa8607834978972cd3c93fe2668487bcbbc06c5c9248cc4e1402abc4439e53'
+sha256sums=('b1e3d7dfe2e4f0f1edda2a5ab518e9e6f007e38fa630dad18f42c05a44c5aafe'
             '7c459b9b60f0ee7659ee0a319191aacf5f3bcfc7ac12bb4f59ce0eb9dfe20087'
             '6a725ce5fa5b20e624f2694331cfd53f0696d0e5b5aa88ab2fc23ebf99e1bd9b'
             '1a3d47f5480778994f3359de2a8b9d90665fba1d98e7557b8bf6a2118b61f1bb')
