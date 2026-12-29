@@ -1,13 +1,13 @@
-# Maintainer: Ateles
+# Maintainer: Ateles <mutablethings@riseup.net>
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=llm-visuals-git
-pkgver=0.14.0.r58.g084bf00
+pkgver=0.14.0.r72.g661fdab
 pkgrel=1
 pkgdesc='Live truecolor terminal dashboard for a locally running LLM'
 arch=('x86_64' 'aarch64')
 url='https://github.com/DingoOz/llm-visuals/'
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 optdepends=(
 )
 makedepends=('cargo' 'git')
