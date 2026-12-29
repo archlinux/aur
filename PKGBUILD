@@ -1,6 +1,6 @@
 # Maintainer: Marlon Kranz <dev@marlonkranz.com>
 pkgname=dux-music-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ options=('!strip' '!debug')
 _release="$url/releases/download/v$pkgver"
 source_x86_64=("$_release/dmusic-$pkgver-x86_64.tar.gz")
 source_aarch64=("$_release/dmusic-$pkgver-aarch64.tar.gz")
-sha256sums_x86_64=('5a2b4d0caca645c3f3397e5b5529d4da322263a7307543565f8060f1091ab419')
-sha256sums_aarch64=('4f8d3fce34b5fec14583a218e84b27c1ad4a2fa9615ac3f9104607255696440b')
+sha256sums_x86_64=('dec93048cc8babb693671d1c37c3add6e02c0043c76f56667c8ac81c212598d0')
+sha256sums_aarch64=('6fc657216e384783ce62a6b57efef50c110792c3f4e4a9ecdd0cf46572348fbc')
 
 package() {
   cp -r --no-preserve=ownership "$srcdir/usr" "$pkgdir/"
