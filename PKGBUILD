@@ -1,7 +1,7 @@
 # Maintainer: Kainoa Kanter <kainoa@t1c.dev>
 
 pkgname=rive-cli-bin
-pkgver=1.8.0
+pkgver=1.16.0
 pkgrel=1
 pkgdesc='Command-line tools for creating, previewing, and publishing Rive graphics'
 arch=('x86_64')
@@ -22,7 +22,7 @@ provides=("rive-cli=${pkgver}")
 conflicts=('rive-cli')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}-linux-x64.tar.gz::https://releases.rive.app/cli/v${pkgver}/rive-linux-x64.tar.gz")
-sha256sums=('9d67bdb77e33db2daa7ce80df51579212ff0cf55a9d6ae3696e4608a248847af')
+sha256sums=('5a8746d5aadbeebfca98d5bf78bd49e4ebfce8aea5b766171af5e2c9c33f5169')
 
 package() {
   cd "${srcdir}"
