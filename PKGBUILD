@@ -1,7 +1,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=python-agent-client-protocol
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Python SDK for ACP clients and agents'
 arch=('any')
@@ -27,7 +27,7 @@ checkdepends=(
     "uvicorn"
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/agentclientprotocol/python-sdk/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=('46ca0ccd6783a232974d25581bcf1bef810ac2a7c9f4d8df8545dd0c844f9848df46790106cd5155e4d6f35334ee9ba76ed8e36154db7fdd68f347868371dc16')
+b2sums=('58030497ab6b2254f6e688a56672d8a0dd3d64451c493b10b2f6a4a4ef03ce9c2200a8743fdf9eeb8778e3e58953fbbdc9dbdd11285052e068c50beea727b7f5')
 
 prepare() {
     cd "python-sdk-${pkgver}"
@@ -41,9 +41,14 @@ build() {
 
 check() {
     cd "python-sdk-${pkgver}"
-    PYTHONPATH="$PWD/src" python -m pytest \
-        --ignore=tests/test_gen_all.py \
-        --deselect tests/test_rpc.py::test_spawn_agent_process_roundtrip
+    # Tests spawn child processes via spawn_stdio_transport(), which strips
+    # PYTHONPATH from the child environment, so children import acp from
+    # site-packages. Install the built wheel into a venv and run pytest with
+    # that python so both parent and children test the code being packaged.
+    python -m venv --system-site-packages --without-pip "$srcdir/.check-venv"
+    "$srcdir/.check-venv/bin/python" -m installer dist/*.whl
+    "$srcdir/.check-venv/bin/python" -m pytest \
+        --ignore=tests/test_gen_all.py
 }
 
 package() {
