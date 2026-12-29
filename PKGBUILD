@@ -1,7 +1,7 @@
 # Maintainer: Celogeek <arch-aur-f5d67e@celogeek.com>
 
 _basename=jicofo
-_version=1.0+1229
+_version=1.0+1253
 
 _pkgbase=${_basename}-nightly
 pkgname=${_pkgbase}-bin
@@ -68,11 +68,11 @@ package() {
         install -Dm644 "sysusers.conf" "${pkgdir}/usr/lib/sysusers.d/${_pkgbase}.conf"
         install -Dm644 "tmpfiles.conf" "${pkgdir}/usr/lib/tmpfiles.d/${_pkgbase}.conf"
 }
-sha256sums=('116f7be24d6849d78ef0896b4ca60445cbacfa95135188d8b0d67c64d88f695c'
+sha256sums=('2746f56555130b4ce7ac045405c545ba40cd08ba3f9b36fcc122803fa189fb43'
             '77f2e2d62e9fe38188f41b063496cc10970cc989ed620a64a2251d986d6ac253'
-            '63eed3842b5fa378b033bca902aed909c97ef57edec6f7a58fffb2f089f632b1'
-            'fbfae44453955076b949bf3bd58f97f384b2124ab645cae12500286a2d30a696'
-            '69463ac16dd39427de0c85c52fb3194b3dfbfdb0d1cafc7b6ba07e679f65c389'
+            '90e00e8b91a9449b375ceb6e3373365a0f8ad84a94105f44b515a0719b4452f8'
+            'a1bac594dacecc99505c7870f052877f5b0e01896cd92e4fc08481fa456ccaf4'
+            '167245974f06a67f98f8a07876799d03e14ed9c631249f3f0c9b827d97b95bd3'
             'c258808de5031c0d72df0aedfd521d07e6c442cd152e75737bdc1d758545521e'
             '548d307aa9f4ffae64b4c9c3e891f4332a8454bd7b271e5b76932c705697ee74'
             '0681e97ca1e06d8ea7bdec0a874c6fc7a6ea84628923005130cd444547a1b440'
