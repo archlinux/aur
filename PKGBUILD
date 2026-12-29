@@ -11,7 +11,7 @@ url='https://github.com/fukuyori/Spindle'
 source=("git+$url.git" "system-miniz.patch")
 depends=(qt6-base qt6-speech qt6-multimedia qt6-webengine qt6-webchannel qt6-positioning qt6-declarative miniz libglvnd)
 makedepends=(cmake pkgconf git vulkan-headers svgo esbuild)
-optdepends=('libspeechd: TTS' 'flite: TTS')
+optdepends=('libspeechd: TTS' 'flite: TTS' 'piper-tts: TTS' 'ffmpeg: mp3/m4a export')
 provides=(${pkgname%-*})
 sha256sums=('SKIP'
             'd9e72bc439df6673071e43c49b26fb4e637dbf3b0a8f0003f16cc84aed0b7935')
