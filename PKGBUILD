@@ -3,9 +3,10 @@
 # AUR PKGBUILD for the `dot` CLI from
 # https://github.com/sebastienrousseau/dotfiles
 #
-# This file is the template the release pipeline rewrites per tag:
-# `release-distribute-aur.yml` sets `pkgver` and `sha256sums` from the
-# release's dot-<version>.tar.gz and pushes it to the AUR.
+# This file is a template and does not build as it is: no archive has the
+# checksum below, so makepkg stops. For each release `release-distribute-aur.yml`
+# runs `tools/ci/render-route.sh aur`, which sets `pkgver` and `sha256sums` from
+# dot-<version>.tar.gz, and pushes the result to the AUR.
 #
 # The package builds that release archive, not the git head, so the
 # `-git` suffix is a misnomer kept because the AUR repo carries it
@@ -14,13 +15,13 @@
 # Publication target: aur.archlinux.org/packages/dot-cli-git
 
 pkgname=dot-cli-git
-pkgver=0.2.576
+pkgver=0.2.577
 pkgrel=1
 pkgdesc='Declarative dotfiles CLI for macOS, Linux, WSL, and PowerShell'
 arch=('any')
 url='https://github.com/sebastienrousseau/dotfiles'
 license=('Apache-2.0 OR MIT')
-depends=('bash' 'chezmoi' 'git' 'curl')
+depends=('bash' 'chezmoi' 'git' 'curl' 'python')
 optdepends=(
   'gum: gorgeous tables and prompts in dot commands'
   'jq: JSON-mode output for every dot command'
@@ -31,7 +32,7 @@ makedepends=('make')
 provides=('dot' 'dotfiles')
 conflicts=('dot' 'dotfiles')
 source=("dot-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/dot-${pkgver}.tar.gz")
-sha256sums=('09655a67ee725ccd534c3a4fad2825ac7e0a96f67424ea8ec3c3ee2affa06cd2')
+sha256sums=('7ccde86ee1b293dcb0c7d09510aa932ce953ebfd0423ddc76e5edb29a2f03f7e')
 
 package() {
   cd "${srcdir}/dot-${pkgver}" || return 1

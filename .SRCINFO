@@ -1,6 +1,6 @@
 pkgbase = dot-cli-git
 	pkgdesc = Declarative dotfiles CLI for macOS, Linux, WSL, and PowerShell
-	pkgver = 0.2.576
+	pkgver = 0.2.577
 	pkgrel = 1
 	url = https://github.com/sebastienrousseau/dotfiles
 	arch = any
@@ -10,6 +10,7 @@ pkgbase = dot-cli-git
 	depends = chezmoi
 	depends = git
 	depends = curl
+	depends = python
 	optdepends = gum: gorgeous tables and prompts in dot commands
 	optdepends = jq: JSON-mode output for every dot command
 	optdepends = starship: themed shell prompt integration
@@ -18,7 +19,7 @@ pkgbase = dot-cli-git
 	provides = dotfiles
 	conflicts = dot
 	conflicts = dotfiles
-	source = dot-0.2.576.tar.gz::https://github.com/sebastienrousseau/dotfiles/releases/download/v0.2.576/dot-0.2.576.tar.gz
-	sha256sums = 09655a67ee725ccd534c3a4fad2825ac7e0a96f67424ea8ec3c3ee2affa06cd2
+	source = dot-0.2.577.tar.gz::https://github.com/sebastienrousseau/dotfiles/releases/download/v0.2.577/dot-0.2.577.tar.gz
+	sha256sums = 7ccde86ee1b293dcb0c7d09510aa932ce953ebfd0423ddc76e5edb29a2f03f7e
 
 pkgname = dot-cli-git
