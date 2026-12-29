@@ -2,7 +2,7 @@
 # Installs the prebuilt jukebox binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-jukebox-bin
 _app=jukebox
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A small player for Spotify: search, playlists, mixes that sort your songs, the queue and devices, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-jukebox')
 conflicts=('soroi-jukebox' 'jukebox')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b39e50a3d3f26bb9038dffb655da7f9ab29d6504fcaf2bd16d94c11863d10de0')
+sha256sums_x86_64=('e76a9e6689d89fa198011cdd2b4e7f63b407c86ba407d0eb1dca814a0ec8f394')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
