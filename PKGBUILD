@@ -7,7 +7,7 @@
 
 pkgbase=linux-stub
 pkgver=7.3.11.arch1
-pkgrel=1
+pkgrel=2
 # pkgdesc
   _oldpkgdesc='Linux'
   _newpkgdesc="with initramfs dependency made optional and CONFIG_DEV_BLK_NVME=y"
@@ -61,7 +61,7 @@ validpgpkeys=(
 )
 
 # https://www.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc
-# https://gitlab.archlinux.org/packaging/packages/linux/blob/7.3.11.arch1-1/PKGBUILD
+# https://gitlab.archlinux.org/packaging/packages/linux/blob/7.3.11.arch1-2/PKGBUILD
 sha256sums=('8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e'
             'SKIP'
             '14785d889ab2fca72ad3ecb28ea4b6ffb8bce42f9b7bc58a4d6b27c245c98887'

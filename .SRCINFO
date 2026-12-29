@@ -1,7 +1,7 @@
 pkgbase = linux-stub
 	pkgdesc = Linux, with initramfs dependency made optional and CONFIG_DEV_BLK_NVME=y.
 	pkgver = 7.3.11.arch1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/archlinux/linux
 	arch = x86_64
 	license = GPL-2.0-only
@@ -41,7 +41,7 @@ pkgbase = linux-stub
 	b2sums = SKIP
 	b2sums = 35da2aadc36735e5895efeaecd5c34ae43c22e27a102613217f4ca323c0c00f2d5eb8b45ea27456596a43bfa9ef6611eefb4c54c8c5eb5004b81d6359df517ee
 	b2sums = SKIP
-	source_x86_64 = config-7.3.11.arch1-1.x86_64::https://gitlab.archlinux.org/api/v4/projects/42594/repository/files/config.x86_64/raw/?ref=7.3.11.arch1-1
+	source_x86_64 = config-7.3.11.arch1-2.x86_64::https://gitlab.archlinux.org/api/v4/projects/42594/repository/files/config.x86_64/raw/?ref=7.3.11.arch1-2
 	sha256sums_x86_64 = 8e739a0709bb257d9b6fc5311d314417c80ffb54b493ea9986f27865cfe15a23
 	b2sums_x86_64 = 5c6d37995ea2016220876beee7e609e10347219f2decfccbf46bee3a3b46714aad83b37421e7e7deee7a912275e11310ec4847220ab1aa20d9026c3e134f80c0
 
