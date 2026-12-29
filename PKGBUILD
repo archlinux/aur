@@ -2,12 +2,12 @@
 # Old Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 pkgname=cork-rs-bin
 pkgver=0.2.6
-pkgrel=2
+pkgrel=3
 pkgdesc="Command-line calculator for hex-lovers"
 arch=('x86_64')
 url="https://github.com/reddocmd/cork"
-license=('GPL')
-depends=('gcc-libs')
+license=('GPL-2.0-only')
+depends=('libgcc')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}" "cork-rs-git")
 source=("$pkgname-$pkgver::$url/releases/download/v$pkgver/cork"

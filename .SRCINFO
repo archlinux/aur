@@ -1,11 +1,11 @@
 pkgbase = cork-rs-bin
 	pkgdesc = Command-line calculator for hex-lovers
 	pkgver = 0.2.6
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/reddocmd/cork
 	arch = x86_64
-	license = GPL
-	depends = gcc-libs
+	license = GPL-2.0-only
+	depends = libgcc
 	provides = cork-rs
 	conflicts = cork-rs
 	conflicts = cork-rs-git
