@@ -1,6 +1,6 @@
 pkgbase = patchy-image-editor-bin
 	pkgdesc = Open-source image editor focused on PSD compatibility (binary release)
-	pkgver = 1.62
+	pkgver = 1.63
 	pkgrel = 1
 	url = https://github.com/SethRobinson/Patchy
 	arch = x86_64
@@ -24,14 +24,14 @@ pkgbase = patchy-image-editor-bin
 	optdepends = onnxruntime-cpu: Object Selection
 	optdepends = pipewire: sound effects through PipeWire
 	optdepends = sane: import from scanners
-	provides = patchy-image-editor=1.62
+	provides = patchy-image-editor=1.63
 	conflicts = patchy-image-editor
 	conflicts = patchy-image-editor-git
 	options = !debug
 	options = !strip
-	source = https://github.com/SethRobinson/Patchy/releases/download/v1.62/PatchyLinux.flatpak
+	source = https://github.com/SethRobinson/Patchy/releases/download/v1.63/PatchyLinux.flatpak
 	source = LICENSE
-	sha256sums = f2a729b66021c56ea1ee0f2af4eccc96aab742c03f879e7e9ebb6d4c5f56ac3f
+	sha256sums = e4e1e8963c4c070f26fbf01ec0a5a14464b442d69b5beaaf063a8521f95ec4fe
 	sha256sums = bbc50c8c376e0e5980939be7df6769feed1a30289c7efc6391b204dfb15de88d
 
 pkgname = patchy-image-editor-bin
