@@ -3,10 +3,10 @@
 pkgname=python-fastapi-offline
 _name=fastapi_offline
 pkgver=1.7.7
-pkgrel=3
+pkgrel=4
 pkgdesc='FastAPI without reliance on CDNs for documentation assets'
 arch=('any')
-url='https://github.com/tomaszmichalak/fastapi-offline'
+url='https://github.com/turettn/fastapi_offline'
 license=('MIT')
 depends=('python' 'python-fastapi')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
