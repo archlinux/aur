@@ -1,6 +1,6 @@
 pkgbase = s
 	pkgdesc = Web search from the terminal. Supports over 50 providers including google, github, and stackoverflow.
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/zquestz/s
 	arch = i686
@@ -11,7 +11,7 @@ pkgbase = s
 	provides = s
 	options = !strip
 	options = !emptydirs
-	source = https://github.com/zquestz/s/archive/v0.8.1.tar.gz
-	sha256sums = 9dd80e19b2287abf2689b8f9fd424fdfad9abdc51b69e3a550579db69d6c8f6f
+	source = https://github.com/zquestz/s/archive/v0.8.2.tar.gz
+	sha256sums = 11c0566d9162cea0e20415a5205291c3397a04f75830e7c43d9344277cf2667d
 
 pkgname = s
