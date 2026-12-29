@@ -1,8 +1,8 @@
 diff --git a/src/ui/mod.rs b/src/ui/mod.rs
-index 12b0039..80d159f 100644
+index 6cf6da6..9da5444 100644
 --- a/src/ui/mod.rs
 +++ b/src/ui/mod.rs
-@@ -82,7 +82,11 @@ pub fn run(a: &crate::Args) -> Result<(), String> {
+@@ -83,7 +83,11 @@ pub fn run(a: &crate::Args) -> Result<(), String> {
          Err(e) => return Err(format!("port {port}: {e}\nAnother program uses it. Choose another one with --port N")),
      };
      let exe = std::env::current_exe().map_err(|e| e.to_string())?;
