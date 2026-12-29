@@ -1,6 +1,6 @@
 pkgbase = nextpnr-generic-nightly
 	pkgdesc = nextpnr portable FPGA place and route tool - generic
-	pkgver = 20261228_nextpnr_0.11.1_247_g1d2a4934
+	pkgver = 20261229_nextpnr_0.11.1_254_ga746d13b
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/YosysHQ/nextpnr
@@ -23,7 +23,7 @@ pkgbase = nextpnr-generic-nightly
 	conflicts = nextpnr-git
 	conflicts = nextpnr-all-nightly
 	options = !strip
-	source = nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=1d2a4934
+	source = nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=a746d13b
 	sha256sums = SKIP
 
 pkgname = nextpnr-generic-nightly
