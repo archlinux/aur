@@ -1,23 +1,28 @@
 # SPDX-License-Identifier: 0BSD
+# Maintainer: alvarosdev
 pkgname=gentle-shell-gpui-git
 _pkgname=gentle-shell-gpui
 pkgver=0.1.36.r253.g74f7c3300e
-pkgrel=1
-pkgdesc='Desktop app for Gentle Shell coding agents (development branch)'
+pkgrel=2
+pkgdesc='Gentle Shell Desktop for Arch Linux (community package, development branch)'
 arch=('x86_64')
 url='https://github.com/Gentleman-Programming/gentle-shell-gpui'
 license=('MIT')
-depends=('cairo' 'glib2' 'glibc' 'gst-plugins-base-libs' 'gstreamer' 'gtk3'
-         'libgcc' 'libsoup3' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
+depends=('cairo' 'glib2' 'glibc' 'gst-plugins-base-libs' 'gstreamer' 'gtk3' 'hicolor-icon-theme'
+         'libgcc' 'libsoup3' 'libstdc++' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
          'vulkan-icd-loader' 'webkit2gtk-4.1')
 makedepends=('fontconfig' 'freetype2' 'git' 'libx11' 'pkgconf' 'rust'
              'vulkan-headers' 'wayland')
+optdepends=('git: Git repository integration'
+            'gst-plugins-good: WebM video backgrounds'
+            'gst-libav: H.264 and HEVC video backgrounds'
+            'xorg-xwayland: X11 integration on Wayland')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=('!lto')
 source=("$_pkgname::git+$url.git#branch=main" 'LICENSE.gpui')
 sha256sums=('SKIP'
-            '8eac401c1eb950ec8d3dd06904d88caac9ae90ddf5fd3f80db103a0b91c0fc28')
+            '48c9cc4f0f48812c4efb17e1e335e90fa7f39b8d81fe36ebbfc261f7b9e128bc')
 
 pkgver() {
   cd "$srcdir/$_pkgname"
@@ -27,7 +32,7 @@ pkgver() {
 
 prepare() {
   cd "$srcdir/$_pkgname"
-  cargo fetch --locked --target x86_64-unknown-linux-gnu
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {

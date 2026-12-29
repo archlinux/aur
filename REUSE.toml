@@ -7,5 +7,5 @@ SPDX-License-Identifier = "0BSD"
 
 [[annotations]]
 path = "LICENSE.gpui"
-SPDX-FileCopyrightText = "Gentle Shell GPUI contributors"
+SPDX-FileCopyrightText = "2026 Gentleman Programming and the Gentle Shell GPUI contributors"
 SPDX-License-Identifier = "MIT"

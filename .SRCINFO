@@ -1,7 +1,7 @@
 pkgbase = gentle-shell-gpui-git
-	pkgdesc = Desktop app for Gentle Shell coding agents (development branch)
+	pkgdesc = Gentle Shell Desktop for Arch Linux (community package, development branch)
 	pkgver = 0.1.36.r253.g74f7c3300e
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Gentleman-Programming/gentle-shell-gpui
 	arch = x86_64
 	license = MIT
@@ -19,19 +19,25 @@ pkgbase = gentle-shell-gpui-git
 	depends = gst-plugins-base-libs
 	depends = gstreamer
 	depends = gtk3
+	depends = hicolor-icon-theme
 	depends = libgcc
 	depends = libsoup3
+	depends = libstdc++
 	depends = libxcb
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = vulkan-icd-loader
 	depends = webkit2gtk-4.1
+	optdepends = git: Git repository integration
+	optdepends = gst-plugins-good: WebM video backgrounds
+	optdepends = gst-libav: H.264 and HEVC video backgrounds
+	optdepends = xorg-xwayland: X11 integration on Wayland
 	provides = gentle-shell-gpui=0.1.36.r253.g74f7c3300e
 	conflicts = gentle-shell-gpui
 	options = !lto
 	source = gentle-shell-gpui::git+https://github.com/Gentleman-Programming/gentle-shell-gpui.git#branch=main
 	source = LICENSE.gpui
 	sha256sums = SKIP
-	sha256sums = 8eac401c1eb950ec8d3dd06904d88caac9ae90ddf5fd3f80db103a0b91c0fc28
+	sha256sums = 48c9cc4f0f48812c4efb17e1e335e90fa7f39b8d81fe36ebbfc261f7b9e128bc
 
 pkgname = gentle-shell-gpui-git
