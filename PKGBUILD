@@ -8,8 +8,7 @@ pkgdesc="w_scan fork (Small channel scan tool for vdr)"
 url="https://github.com/stefantalpalaru/w_scan2"
 arch=('x86_64' 'i686' 'arm' 'armv6h' 'armv7h' 'aarch64')
 license=('GPL2')
-depends=('gcc-libs' 'glibc')
-#gcc-libs is somehow needed on arm architecture
+depends=('glibc')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/stefantalpalaru/w_scan2/archive/$pkgver.tar.gz")
 sha256sums=('0abf68dc7247eb3a5a3327604f888f18243c57f4abd04d011c1502abdee37ddf')
 
