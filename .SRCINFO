@@ -1,6 +1,6 @@
 pkgbase = whopinged
 	pkgdesc = See which channel that Discord ping came from: a searchable Discord notification history
-	pkgver = 0.2.0beta1
+	pkgver = 0.2.0beta3
 	pkgrel = 1
 	url = https://github.com/BloodshedRomance/whopinged
 	install = whopinged.install
@@ -11,9 +11,9 @@ pkgbase = whopinged
 	depends = pyside6
 	depends = python
 	depends = systemd
-	source = whopinged-0.2.0-beta.1.tar.gz::https://github.com/BloodshedRomance/whopinged/archive/refs/tags/v0.2.0-beta.1.tar.gz
+	source = whopinged-0.2.0-beta.3.tar.gz::https://github.com/BloodshedRomance/whopinged/archive/refs/tags/v0.2.0-beta.3.tar.gz
 	source = whopinged.desktop
-	sha256sums = c298698cd0f047350f543905f7d7e81bb2b9bc4d1f4ca02b410f8de4b5810be6
+	sha256sums = 11e5404c7a568d19f88f49507dbd3011e5d9e5fd344956cebf9cf76f2148a178
 	sha256sums = 66aa8c0c5a1ce2fc9d671637881dcb79e994c17a71e6937cc4acc40ce2e97176
 
 pkgname = whopinged

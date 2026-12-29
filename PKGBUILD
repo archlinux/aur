@@ -1,6 +1,6 @@
 # Maintainer: BloodshedRomance
 pkgname=whopinged
-_tag=0.2.0-beta.1
+_tag=0.2.0-beta.3
 pkgver=${_tag//-beta./beta}
 pkgrel=1
 pkgdesc="See which channel that Discord ping came from: a searchable Discord notification history"
@@ -11,7 +11,7 @@ depends=(hicolor-icon-theme libpulse pyside6 python systemd)
 install=$pkgname.install
 source=("$pkgname-$_tag.tar.gz::$url/archive/refs/tags/v$_tag.tar.gz"
         "$pkgname.desktop")
-sha256sums=('c298698cd0f047350f543905f7d7e81bb2b9bc4d1f4ca02b410f8de4b5810be6'
+sha256sums=('11e5404c7a568d19f88f49507dbd3011e5d9e5fd344956cebf9cf76f2148a178'
             '66aa8c0c5a1ce2fc9d671637881dcb79e994c17a71e6937cc4acc40ce2e97176')
 
 check() {
