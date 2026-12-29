@@ -3,7 +3,7 @@ pkgname=('faiss-cpu' 'faiss-gpu')
 arch=('x86_64' 'aarch64')
 url="https://github.com/facebookresearch/faiss"
 license=('MIT')
-pkgver=1.15.0
+pkgver=1.16.1
 pkgrel=1
 source=("${url}/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('SKIP')
@@ -24,7 +24,7 @@ prepare() {
 	cp -a faiss-${pkgver} faiss-gpu-${pkgver}
 	cd faiss-gpu-${pkgver}
 	# fix macro __noinline__ conflict
-	sed -i '285i target_precompile_headers(faiss_gpu_objs PUBLIC <format>)' \
+	sed -i '298i target_precompile_headers(faiss_gpu_objs PUBLIC <format>)' \
 faiss/gpu/CMakeLists.txt
 }
 
