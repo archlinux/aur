@@ -16,7 +16,7 @@ _sdl_gamecontrollerdb_tag=ad9777100860e892d4970b7061e0efddd08f9f8a
 
 pkgname=paperboat
 pkgver=1.0.3
-pkgrel=1
+pkgrel=2
 pkgdesc="An unofficial port of Paper Mario 64"
 arch=("x86_64" "aarch64")
 url="https://github.com/HarbourMasters/${_reponame}"
@@ -82,8 +82,8 @@ prepare() {
 
 	# Init git submodules
 	git submodule init
-	git config submodule.libultraship.url "${srcdir}/libultraship"
-	git config submodule.torch.url "${srcdir}/Torch"
+	git config submodule.external/libultraship.url "${srcdir}/libultraship"
+	git config submodule.external/torch.url "${srcdir}/Torch"
 	git -c protocol.file.allow=always submodule update
 
 	cd "${srcdir}"

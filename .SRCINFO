@@ -1,7 +1,7 @@
 pkgbase = paperboat
 	pkgdesc = An unofficial port of Paper Mario 64
 	pkgver = 1.0.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/HarbourMasters/PaperBoat
 	install = paperboat.install
 	arch = x86_64
