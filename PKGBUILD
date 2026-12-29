@@ -9,7 +9,7 @@
 #   https://downloads.cursor.com/grokbot/stable/<commit>/linux/x64/grok-bot_<version>_amd64.deb
 
 pkgname=grok-bot-unmodified
-pkgver=1.16.0
+pkgver=1.16.1
 pkgrel=1
 pkgdesc='Grok Bot desktop agent, official upstream build without modifications'
 arch=('x86_64')
@@ -38,13 +38,13 @@ optdepends=(
 provides=('grok-bot' 'sand')
 conflicts=('grok-bot' 'grok-bot-bin' 'sand' 'grokbot-linux-port' 'grokbot-linux-port-bin')
 options=('!strip' '!debug')
-_commit=8b9b7c38bb27eb38f9da586a5eadc449e23b2b12
+_commit=00e3ed6e569372081204582f384585191ba2436e
 source=(
     "grok-bot_${pkgver}_amd64.deb::https://downloads.cursor.com/grokbot/stable/${_commit}/linux/x64/grok-bot_${pkgver}_amd64.deb"
     grok-bot.sh
 )
 sha256sums=(
-    '2a36cd7c68dc5258a3bf36dab5f6ed8d878b59ad7b60c5440cb5fcf9aae3c15c'
+    '079f57e290566ef2b710051966ba34dcba44f299c666b0f0ff7e71aef8dd8b58'
     '9b3cccfada1dbe44ce794177181515aaf328603484327ef72a914234544bfbf8'
 )
 noextract=("grok-bot_${pkgver}_amd64.deb")
