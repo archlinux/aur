@@ -1,12 +1,13 @@
 pkgbase = asus-5606-fan-state-bin
 	pkgdesc = Set the fan state on the ZenBook S 16 UM5606 and Vivobook M5606
 	pkgver = 1.0.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/ThatOneCalculator/asus-5606-fan-state
 	install = asus-5606-fan-state.install
 	arch = x86_64
 	license = MIT
 	depends = dbus
+	depends = libgcc
 	provides = asus-5606-fan-state
 	conflicts = asus-5606-fan-state
 	conflicts = asus-5606-fan-state-git
