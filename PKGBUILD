@@ -1,6 +1,6 @@
 # Maintainer: Joan Bruguera Micó <joanbrugueram@gmail.com>
 pkgname=moc-fluidsynth-plugin
-pkgver=0.0.7
+pkgver=0.0.8
 pkgrel=1
 pkgdesc="Plugin for playing MIDI files with FluidSynth using the MOC (Music on Console) player."
 arch=(x86_64)
