@@ -1,14 +1,18 @@
 pkgbase = epson-inkjet-printer-201601w
 	pkgdesc = Epson inkjet printer driver (L380, L382)
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
-	url = https://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
+	url = https://download.ebz.epson.net/man/linux/escp.html
 	arch = x86_64
 	license = custom:Epson End User Software License Agreement
+	makedepends = curl
 	depends = epson-inkjet-printer-filter
-	depends = gcc-libs
 	depends = glibc
-	source = https://download3.ebz.epson.net/dsc/f/03/00/15/66/51/1046e0a9f8d8ec892806a8d4921335cf6f5fd1ea/epson-inkjet-printer-201601w-1.0.1-1.src.rpm
-	sha256sums = 048d72dd4dc4bd5aaa15f43b6274318ae21bcba189e41d13082da3407d54a2cd
+	depends = libgcc
+	depends = libstdc++
+	provides = libEpson_201601w.so
+	provides = libEpson_201601w.MT.so
+	source = https://download-center.epson.com/f/module/40dafa28-1032-49f9-971a-6c7f8048c2b5/epson-inkjet-printer-201601w-1.0.2-1.src.rpm
+	sha256sums = 7c6ca799fdb4c3c1006b168303e009dcb4740dfb3044a0e5ada6a500071eae14
 
 pkgname = epson-inkjet-printer-201601w
