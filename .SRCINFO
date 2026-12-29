@@ -1,6 +1,6 @@
 pkgbase = bigtube-bin
 	pkgdesc = Universal Multimedia Downloader (GTK4/libadwaita + libmpv)
-	pkgver = 2.5.19
+	pkgver = 2.5.20
 	pkgrel = 1
 	url = https://github.com/eltonfabricio10/bigtube
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = bigtube-bin
 	provides = bigtube
 	conflicts = bigtube
 	conflicts = bigtube-rs
-	source = bigtube-2.5.19-x86_64.tar.gz::https://github.com/eltonfabricio10/bigtube/releases/download/v2.5.19/bigtube-2.5.19-x86_64.tar.gz
-	sha256sums = ca819b41600629ae6555c22b931eebb45f93d98992df10c771fc0cb6c1de008b
+	source = bigtube-2.5.20-x86_64.tar.gz::https://github.com/eltonfabricio10/bigtube/releases/download/v2.5.20/bigtube-2.5.20-x86_64.tar.gz
+	sha256sums = de591dbd8b72f28364d2f0ef4c873633232c5fedaf2cb36be8f4420df3945cfe
 
 pkgname = bigtube-bin
