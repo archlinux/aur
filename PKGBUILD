@@ -3,7 +3,7 @@
 
 _basename=jitsi
 _pkgname=meet
-_version=1.0.9442
+_version=1.0.9754
 
 _pkgbase=${_basename}-${_pkgname}
 _debname=${_basename}-${_pkgname}-web
@@ -66,5 +66,5 @@ package() {
         
         chown -R root:root "${pkgdir}"
 }
-sha256sums=('c2991fd93bd7f5a382b5168ad6e284fd9593cd1fff41220d54f1d21404a3a447'
-            '2c290db91cddf937cf5b67cb3371a08cb5cf06e559dad1b8c35a2971e36616a9')
+sha256sums=('9dc4378207581b1b786020addd85154f96056e46065973540b3e1f52053b1c11'
+            'bbd47af725e19b3e532c263fe235c426889b8a8c7baa7f4030594420bf9f80d3')
