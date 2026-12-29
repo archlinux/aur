@@ -1,6 +1,6 @@
 pkgbase = cinnabar
 	pkgdesc = Unofficial client compatible with Minecraft: Bedrock Edition, written in Rust
-	pkgver = 0.4.1
+	pkgver = 0.4.4
 	pkgrel = 1
 	url = https://github.com/cinnabar-mc/cinnabar
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = cinnabar
 	options = !debug
 	options = !lto
 	options = !strip
-	source = cinnabar-0.4.1.tar.gz::https://github.com/cinnabar-mc/cinnabar/archive/refs/tags/v0.4.1.tar.gz
-	sha256sums = a502168daa597cc06d6a3e2e88b16f49d72402c41f23b607756400f1088ab510
+	source = cinnabar-0.4.4.tar.gz::https://github.com/cinnabar-mc/cinnabar/archive/refs/tags/v0.4.4.tar.gz
+	sha256sums = 7a79859440a472cf463a78773ab701be9712284c284d9c22abc34b1ed4b19e76
 
 pkgname = cinnabar
