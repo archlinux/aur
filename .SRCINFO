@@ -1,6 +1,6 @@
 pkgbase = camv-rnd-svn
 	pkgdesc = free/open source, small, flexible viewer for PCB-related CAM file formats
-	pkgver = r1027
+	pkgver = r1031
 	pkgrel = 1
 	url = http://www.repo.hu/projects/camv-rnd
 	arch = x86_64
