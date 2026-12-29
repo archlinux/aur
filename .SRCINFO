@@ -1,6 +1,6 @@
 pkgbase = bitter-browser-git
 	pkgdesc = Focused, native web browser for the Linux desktop
-	pkgver = 0.9.6.r0.g6e97a2f
+	pkgver = 0.9.7.r0.g76f252a
 	pkgrel = 1
 	url = https://browser.bebitterbebetter.com.br/
 	arch = x86_64
