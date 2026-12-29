@@ -3,12 +3,12 @@
 
 pkgname=jet-bin
 pkgver=0.7.27
-pkgrel=1
+pkgrel=2
 pkgdesc='CLI to transform between JSON, EDN and Transit, powered with a minimal query language.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/borkdude/jet'
 license=('EPL')
-depends=('gcc-libs' 'zlib')
+depends=('libgcc' 'zlib')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 
