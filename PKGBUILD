@@ -4,20 +4,20 @@
 #
 # This PKGBUILD installs the pre-built Bitwarden Secrets Manager WASM
 # provider for rosec from the GitHub release.
-# The release workflow renders this file by substituting 0.2.5 and
+# The release workflow renders this file by substituting 0.2.6 and
 # @WASM_SHA256@ before committing to the AUR.
 #
 # To build manually, replace the placeholders and run makepkg -si.
 
 pkgname=rosec-provider-bitwarden-sm-bin
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 pkgdesc='Bitwarden Secrets Manager sync provider for rosec'
 arch=('any')
 url="https://github.com/jmylchreest/rosec"
 license=('MIT')
 depends=(
-    'rosec>=0.2.5'
+    'rosec>=0.2.6'
 )
 provides=('rosec-provider-bitwarden-sm')
 conflicts=('rosec-provider-bitwarden-sm')
@@ -25,7 +25,7 @@ conflicts=('rosec-provider-bitwarden-sm')
 source=(
     "rosec-provider-bitwarden-sm-${pkgver}.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-provider-bitwarden-sm-${pkgver}.wasm.tar.gz"
 )
-sha256sums=('8c0486ce176c86a0125be8606b252b267f71764b026e7cc954abcdee956f767f')
+sha256sums=('0d8e0f577a22b6fed8fe3df6d07d7279102ef28faacf7d3665d0f795bf5d4c1b')
 
 package() {
     install -Dm644 "${srcdir}/LICENSE" \
