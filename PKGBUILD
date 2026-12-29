@@ -2,7 +2,7 @@
 pkgname=bili-music
 _pkgname='Bili Music'
 _zhsname='午夜黑胶'
-pkgver=2.0.0
+pkgver=2.1.0
 _nodeversion=22
 pkgrel=1
 pkgdesc="A no login, no disk B station music player. Use Bilibili as your music library, listen to music without login, do not have to download.一个免登录、不落盘的 B 站音乐播放器。把哔哩哔哩当作你的曲库，听歌不必登录，不必下载。"
@@ -32,7 +32,7 @@ options=(
 	'!lto'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('aba841598e2d69ea6602fe345ecd210c6436f9761ebe4c1fa0d2ad1f0d2bf551')
+sha256sums=('a3b887720808b1330ebaae24e630df00963b0e1036f74b8446e313dcaf0481f7')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }
@@ -67,7 +67,7 @@ _set_npm_build_env() {
 _set_rust_build_env() {
 	_set_build_cache
 	export RUSTUP_HOME="${HOME}/.rustup"
-	export CARGO_HOME="${HOME}/.cargo"
+	export CARGO_HOME="${CARGO_HOME:-${HOME}/.cargo}"
 	export CARGO_NET_GIT_FETCH_WITH_CLI=true
 	export CARGO_NET_RETRY=5
 	export CARGO_HTTP_MULTIPLEXING=false
