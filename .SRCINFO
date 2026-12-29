@@ -1,6 +1,6 @@
 pkgbase = sudo-mcp
 	pkgdesc = ⚠️ INHERENTLY UNSAFE: MCP server allowing AI models to execute privileged commands via sudo/pkexec
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/hughesjs/sudo-mcp
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = sudo-mcp
 	depends = polkit
 	depends = sudo
 	options = !strip
-	source_x86_64 = sudo-mcp-0.5.2-x64.tar.gz::https://github.com/hughesjs/sudo-mcp/releases/download/v0.5.2/sudo-mcp-x64-v0.5.2.tar.gz
-	sha256sums_x86_64 = f75860cfc37aa8218e564bcbd304d509e632d98f30237da388c3d54380d12472
-	source_aarch64 = sudo-mcp-0.5.2-arm64.tar.gz::https://github.com/hughesjs/sudo-mcp/releases/download/v0.5.2/sudo-mcp-arm64-v0.5.2.tar.gz
-	sha256sums_aarch64 = dba7c4e82f1d6768ea9d2ff06b25a50021243d0d7148c109bfab8a8e0a374de1
+	source_x86_64 = sudo-mcp-0.5.3-x64.tar.gz::https://github.com/hughesjs/sudo-mcp/releases/download/v0.5.3/sudo-mcp-x64-v0.5.3.tar.gz
+	sha256sums_x86_64 = 1c5b6e222a6e1f6b8f5af82ff3dae76b614f453d603dbc568600cf8390ace32e
+	source_aarch64 = sudo-mcp-0.5.3-arm64.tar.gz::https://github.com/hughesjs/sudo-mcp/releases/download/v0.5.3/sudo-mcp-arm64-v0.5.3.tar.gz
+	sha256sums_aarch64 = 034ea32dfb5d3236325ee4814231f999bd410122a28e587b5ed481dadf0f45cd
 
 pkgname = sudo-mcp
