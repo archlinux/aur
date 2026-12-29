@@ -16,7 +16,7 @@ options=(!strip !debug)
 source=("${pkgname}-v${pkgver}.tar.gz::https://github.com/modem-dev/hunk/archive/refs/tags/v${pkgver/_/-}.tar.gz"
         'hunk-embed-envs.patch')
 b2sums=('7de4a590797660df7933c9adb9780a75cf3e3f6270c2f20250f9650503f361784a2c0d603e08aef018553c8f9c9e6d90eaa9f0b3e9a0aea3bf8bfa6555d70150'
-        '019c586f88e91dc67d37962142e425f6f5021826e70a02030ac8f212dc2a12006f001ccae658aa9eb937cbccc064ea804e29279d8645e96f15565ca17b2b4ce0')
+        'ae94f51a15b2b8a3910fff27b094f4bed0e8e56150b3958612674c307a89fc2e61bf960f45861dc4e6f3890f648ab731ab9ba7d5ece64516df7fb81e185795fd')
 
 _install_dir=/usr/lib/hunkdiff
 _skills=(review extensions)
