@@ -1,6 +1,6 @@
 pkgbase = pgpony-bin
 	pkgdesc = OpenPGP on the desktop - encrypt, decrypt, sign, verify, manage keys (prebuilt)
-	pkgver = 3.1.1
+	pkgver = 4.0.0
 	pkgrel = 1
 	url = https://pgpony.app
 	arch = x86_64
@@ -12,13 +12,13 @@ pkgbase = pgpony-bin
 	provides = pgpony
 	conflicts = pgpony
 	options = !strip
-	source = pgpony.desktop::https://raw.githubusercontent.com/norsehorse-dev/PGPonyDesktop/v3.1.1/packaging/aur/pgpony.desktop
-	source = pgpony.png::https://raw.githubusercontent.com/norsehorse-dev/PGPonyDesktop/v3.1.1/packaging/pgpony.png
+	source = pgpony.desktop::https://raw.githubusercontent.com/norsehorse-dev/PGPonyDesktop/v4.0.0/packaging/aur/pgpony.desktop
+	source = pgpony.png::https://raw.githubusercontent.com/norsehorse-dev/PGPonyDesktop/v4.0.0/packaging/pgpony.png
 	sha256sums = 91f9803d60a09b6e61527feb80a80d1c0b2f5807130906fe275d4edf1da23e7e
 	sha256sums = 8fa9b7b80a7061f68a96d9516c8b02ea56e7a2333410d64695c9b7eb4acb8c77
-	source_x86_64 = pgpony-bin-3.1.1-x86_64.tar.gz::https://github.com/norsehorse-dev/PGPonyDesktop/releases/download/v3.1.1/PGPony-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3c77c44e581a1d0f023ececcda3328955eb8ea76d402d7cd33d30fcb193610ab
-	source_aarch64 = pgpony-bin-3.1.1-aarch64.tar.gz::https://github.com/norsehorse-dev/PGPonyDesktop/releases/download/v3.1.1/PGPony-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 7b510a7fbdac17e65069ddfa813f1375cd0b2ace9327171212ba896587b90655
+	source_x86_64 = pgpony-bin-4.0.0-x86_64.tar.gz::https://github.com/norsehorse-dev/PGPonyDesktop/releases/download/v4.0.0/PGPony-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 3f3b622c7bc1dafaf453af3be898ed61f6d047808a70a127133209f85eb8f7b8
+	source_aarch64 = pgpony-bin-4.0.0-aarch64.tar.gz::https://github.com/norsehorse-dev/PGPonyDesktop/releases/download/v4.0.0/PGPony-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a1b3b24b1c36c11e1ba5a85a3b5a006b51fbd07b7cfde75b0608b49bcdb96347
 
 pkgname = pgpony-bin
