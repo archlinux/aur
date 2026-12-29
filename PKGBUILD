@@ -2,7 +2,7 @@
 
 pkgname=crum-bs-bin
 _pkgname=crumbs
-pkgver=0.14.1
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Find and remove app leftovers, caches and system bloat: a command and a window (prebuilt)"
 arch=('x86_64')
@@ -23,8 +23,8 @@ options=('!strip' '!debug')
 source=("$_pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver.tar.gz")
 source_x86_64=("$_pkgname-$pkgver-$CARCH-linux-musl::$url/releases/download/v$pkgver/$_pkgname-$pkgver-$CARCH-linux-musl"
                "$_pkgname-gui-$pkgver-$CARCH-linux::$url/releases/download/v$pkgver/$_pkgname-gui-$pkgver-$CARCH-linux")
-sha256sums=('c0485ab8f20165da040736e0f48899a0b77fbdf411369984342dfefda4693bf7')
-sha256sums_x86_64=('637b7ff95eb8385f93360831ff6d354470f2358b837d25be0296737c87e72189' '7e6cf23c12095f43227e0a448ef98b2e7f391eef707bbdb35b95072b99e6942d')
+sha256sums=('e50bb56c07d6b7e899106a1278f236bbb7ec9815391b401664fdf7fc0fa4981d')
+sha256sums_x86_64=('b40fbec88911662b0e7a8a0e616d7d5a30eee1ed574116eb81c389c065b5ee6c' '77696de4d303afc4f3ff59c56b0dc9b288aa02083015260dc27f627ea60f0a83')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
