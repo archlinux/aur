@@ -1,6 +1,6 @@
 pkgbase = ghostex-bin
 	pkgdesc = Ghostty-based desktop workspace for AI agent CLIs, with persistent terminals, browser panes, and a built-in IDE
-	pkgver = 15.0.1
+	pkgver = 15.0.2
 	pkgrel = 1
 	url = https://ghostex.dev
 	install = ghostex-bin.install
@@ -36,15 +36,15 @@ pkgbase = ghostex-bin
 	depends = nss
 	depends = pango
 	optdepends = wmctrl: raise the running Ghostex window from the ghostex command on X11
-	provides = ghostex=15.0.1
+	provides = ghostex=15.0.2
 	conflicts = ghostex
 	options = !strip
 	options = !debug
-	source = ghostex-15.0.1-LICENSE::https://raw.githubusercontent.com/maddada/Ghostex/v15.0.1/LICENSE
+	source = ghostex-15.0.2-LICENSE::https://raw.githubusercontent.com/maddada/Ghostex/v15.0.2/LICENSE
 	sha256sums = 50c3e6ee30c68e93ebed3e549770999eaee10b88618588d57c9d5355d0996509
-	source_x86_64 = https://github.com/maddada/Ghostex/releases/download/v15.0.1/ghostex-15.0.1-linux-x64.tar.zst
-	sha256sums_x86_64 = 5e08c5decdad5c618bb09ac365292a40448e20ccbcb61096dc78be7b5fb6a2f0
-	source_aarch64 = https://github.com/maddada/Ghostex/releases/download/v15.0.1/ghostex-15.0.1-linux-arm64.tar.zst
-	sha256sums_aarch64 = aff50f1116ab5b395aaca3bf9b93faa78c07134b62f115d75685ab9a906e36eb
+	source_x86_64 = https://github.com/maddada/Ghostex/releases/download/v15.0.2/ghostex-15.0.2-linux-x64.tar.zst
+	sha256sums_x86_64 = 4f1d4f713839f64d232167a397948f85968aca491e5422fdf27e43daf895a2e1
+	source_aarch64 = https://github.com/maddada/Ghostex/releases/download/v15.0.2/ghostex-15.0.2-linux-arm64.tar.zst
+	sha256sums_aarch64 = f7b38cb6c2c30fc93fb0eb4488affd7b59f29b98dbc6e87a5284769e1492d2fa
 
 pkgname = ghostex-bin

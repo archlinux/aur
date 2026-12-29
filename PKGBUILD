@@ -10,7 +10,7 @@
 # that is the only shape the .SRCINFO generator accepts.
 
 pkgname=ghostex-bin
-pkgver=15.0.1
+pkgver=15.0.2
 pkgrel=1
 pkgdesc="Ghostty-based desktop workspace for AI agent CLIs, with persistent terminals, browser panes, and a built-in IDE"
 arch=('x86_64' 'aarch64')
@@ -71,8 +71,8 @@ source=("ghostex-${pkgver}-LICENSE::https://raw.githubusercontent.com/maddada/Gh
 source_x86_64=("https://github.com/maddada/Ghostex/releases/download/v${pkgver}/ghostex-${pkgver}-linux-x64.tar.zst")
 source_aarch64=("https://github.com/maddada/Ghostex/releases/download/v${pkgver}/ghostex-${pkgver}-linux-arm64.tar.zst")
 sha256sums=('50c3e6ee30c68e93ebed3e549770999eaee10b88618588d57c9d5355d0996509')
-sha256sums_x86_64=('5e08c5decdad5c618bb09ac365292a40448e20ccbcb61096dc78be7b5fb6a2f0')
-sha256sums_aarch64=('aff50f1116ab5b395aaca3bf9b93faa78c07134b62f115d75685ab9a906e36eb')
+sha256sums_x86_64=('4f1d4f713839f64d232167a397948f85968aca491e5422fdf27e43daf895a2e1')
+sha256sums_aarch64=('f7b38cb6c2c30fc93fb0eb4488affd7b59f29b98dbc6e87a5284769e1492d2fa')
 
 package() {
   # The release tarball is already a prefix-preserving tree (opt/, usr/) and the
