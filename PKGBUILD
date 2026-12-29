@@ -15,7 +15,7 @@ makedepends=("android-configure")
 options=(!strip !buildflags staticlibs !emptydirs)
 # https://www.gnupg.org/download/integrity_check.html
 source=("https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-${pkgver}.tar.bz2")
-md5sums=('2678e91d8d495c4fdd9be1697869ab6e')
+sha256sums=('e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd')
 
 prepare() {
     cd "$srcdir/libgcrypt-${pkgver}"
