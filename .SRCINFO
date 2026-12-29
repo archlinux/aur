@@ -1,12 +1,12 @@
 pkgbase = lxqt-archiver-git
 	pkgdesc = A simple & lightweight desktop-agnostic Qt file archiver
-	pkgver = 1.0.0.r0.gb903c29
+	pkgver = 1.5.0.r4.gbca9033
 	pkgrel = 1
 	url = https://lxqt.org
 	arch = i686
 	arch = x86_64
 	arch = aarch64
-	license = GPL2
+	license = GPL-2.0-only
 	makedepends = git
 	makedepends = cmake
 	makedepends = qt6-tools
@@ -14,7 +14,7 @@ pkgbase = lxqt-archiver-git
 	depends = libfm-qt-git
 	depends = glib2
 	depends = json-glib
-	provides = lxqt-archiver=1.0.0.r0.gb903c29
+	provides = lxqt-archiver
 	conflicts = lxqt-archiver
 	source = git+https://github.com/lxqt/lxqt-archiver.git
 	sha256sums = SKIP
