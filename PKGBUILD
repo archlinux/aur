@@ -9,7 +9,7 @@
 # system Python. When Arch moves to a new Python, rebuild it: yay -S --rebuild auren.
 
 pkgname=auren
-pkgver=0.1.16
+pkgver=0.1.17
 pkgrel=1
 pkgdesc='Voice assistant for Omarchy: say what you want, and it uses your desktop'
 arch=('x86_64')
@@ -25,7 +25,7 @@ optdepends=('claude-code: the main brain (Claude Code)'
 install=auren.install
 options=('!strip' '!debug')        # the wheels' libraries come as they were built
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0f91412c3b716d662994e5a34495bb34fdd80cc4f0de41d2928b00a4724a49e4')
+sha256sums=('02ed911bcef21dc3dcf0d293d9032d7c5ad7cb1667384b4e1e357db4bbe7060b')
 _src="Auren-$pkgver"
 
 build() {
