@@ -1,0 +1,29 @@
+--- a/livekit-agents/livekit/agents/voice/room_io/_output.py
++++ b/livekit-agents/livekit/agents/voice/room_io/_output.py
+@@ -68,6 +68,7 @@
+         self._flush_task: asyncio.Task[None] | None = None
+         self._interrupted_event = asyncio.Event()
+         self._forwarding_task: asyncio.Task[None] | None = None
++        self._closed = False
+ 
+         self._pushed_duration: float = 0.0
+         self._source_pushed_duration: float = 0.0
+@@ -138,6 +139,7 @@
+         if self._forwarding_task:
+             await utils.aio.cancel_and_wait(self._forwarding_task)
+ 
++        self._closed = True
+         await self._audio_source.aclose()
+ 
+     async def capture_frame(self, frame: rtc.AudioFrame) -> None:
+@@ -283,7 +285,9 @@
+             self._report_run(
+                 offset=self._source_pushed_duration - queued_duration, ended_at=time.time()
+             )
+-            self._audio_source.clear_queue()
++            # a closed source has no queue left to clear
++            if not self._closed:
++                self._audio_source.clear_queue()
+             wait_for_playout.cancel()
+         else:
+             wait_for_interruption.cancel()

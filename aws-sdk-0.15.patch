@@ -1,0 +1,151 @@
+--- a/livekit-plugins/livekit-plugins-aws/livekit/plugins/aws/stt.py
++++ b/livekit-plugins/livekit-plugins-aws/livekit/plugins/aws/stt.py
+@@ -38,10 +38,10 @@
+ from .utils import DEFAULT_REGION
+ 
+ try:
+-    from aws_sdk_transcribe_streaming.client import (
++    from aws_sdk_transcribe_streaming.aio.client import (
+         AsyncTranscribeStreamingClient as TranscribeStreamingClient,
+     )
+-    from aws_sdk_transcribe_streaming.config import AsyncTranscribeStreamingConfig as Config
++    from aws_sdk_transcribe_streaming.aio.config import AsyncTranscribeStreamingConfig as Config
+     from aws_sdk_transcribe_streaming.models import (
+         AudioEvent,
+         AudioStream,
+@@ -55,15 +55,11 @@
+         TranscriptEvent,
+         TranscriptResultStream,
+     )
+-    from smithy_aws_core.identity import (
+-        AWSCredentialsIdentity,
+-        ContainerCredentialsResolver,
+-        EnvironmentCredentialsResolver,
+-        IMDSCredentialsResolver,
+-        StaticCredentialsResolver,
++    from smithy_aws_core.identity import AWSCredentialsIdentity
++    from smithy_core.aio.interfaces.eventstream import (
++        AsyncEventPublisher as EventPublisher,
++        AsyncEventReceiver as EventReceiver,
+     )
+-    from smithy_core.aio.identity import ChainedIdentityResolver
+-    from smithy_core.aio.interfaces.eventstream import EventPublisher, EventReceiver
+     from smithy_core.exceptions import CallError
+     from smithy_http.aio.crt import AWSCRTHTTPClient
+ 
+@@ -281,15 +277,6 @@
+                 config_kwargs["aws_credentials_identity_resolver"] = StaticCredsResolver(
+                     self._credentials
+                 )
+-            else:
+-                config_kwargs["aws_credentials_identity_resolver"] = ChainedIdentityResolver(
+-                    resolvers=(
+-                        StaticCredentialsResolver(),
+-                        EnvironmentCredentialsResolver(),
+-                        ContainerCredentialsResolver(http_client=self._http_client),
+-                        IMDSCredentialsResolver(http_client=self._http_client),
+-                    )
+-                )
+ 
+             client: TranscribeStreamingClient = TranscribeStreamingClient(
+                 config=await Config.resolve(transport=self._http_client, **config_kwargs)
+@@ -347,7 +334,7 @@
+             drain_started = asyncio.Event()
+ 
+             stream = await client.start_stream_transcription(
+-                input=StartStreamTranscriptionInput(**filtered_config)
++                StartStreamTranscriptionInput(**filtered_config)
+             )
+             self._input_ch.restart_provider_clock()
+ 
+--- a/livekit-plugins/livekit-plugins-aws/livekit/plugins/aws/experimental/realtime/realtime_model.py
++++ b/livekit-plugins/livekit-plugins-aws/livekit/plugins/aws/experimental/realtime/realtime_model.py
+@@ -15,24 +15,17 @@
+ 
+ import boto3
+ 
+-try:
+-    from aws_sdk_bedrock_runtime.client import (
+-        AsyncBedrockRuntimeClient as _BedrockRuntimeClient,
+-        InvokeModelWithBidirectionalStreamOperationInput,
+-    )
+-    from aws_sdk_bedrock_runtime.config import AsyncBedrockRuntimeConfig as _BedrockRuntimeConfig
+-
+-    _BEDROCK_CONFIG_USES_RESOLVE = True
+-except ImportError:  # aws-sdk-bedrock-runtime < 0.10
+-    from aws_sdk_bedrock_runtime.client import (
+-        BedrockRuntimeClient as _BedrockRuntimeClient,
+-        InvokeModelWithBidirectionalStreamOperationInput,
+-    )
+-    from aws_sdk_bedrock_runtime.config import Config as _BedrockRuntimeConfig
++from aws_sdk_bedrock_runtime.aio.client import (
++    AsyncBedrockRuntimeClient as _BedrockRuntimeClient,
++)
++from aws_sdk_bedrock_runtime.aio.config import (
++    AsyncBedrockRuntimeConfig as _BedrockRuntimeConfig,
++)
+ 
+-    _BEDROCK_CONFIG_USES_RESOLVE = False
++_BEDROCK_CONFIG_USES_RESOLVE = True
+ from aws_sdk_bedrock_runtime.models import (
+     BidirectionalInputPayloadPart,
++    InvokeModelWithBidirectionalStreamOperationInput,
+     InvokeModelWithBidirectionalStreamInputChunk,
+     ModelErrorException,
+     ModelNotReadyException,
+@@ -43,7 +36,7 @@
+ )
+ from smithy_aws_core.identity import AWSCredentialsIdentity
+ from smithy_aws_event_stream.exceptions import InvalidEventBytes
+-from smithy_core.aio.interfaces.identity import IdentityResolver
++from smithy_core.aio.interfaces.identity import AsyncIdentityResolver as IdentityResolver
+ from smithy_http.aio.crt import AWSCRTHTTPClient
+ 
+ from livekit import rtc
+--- a/livekit-plugins/livekit-plugins-aws/tests/stt_protocol.py
++++ b/livekit-plugins/livekit-plugins-aws/tests/stt_protocol.py
+@@ -38,7 +38,7 @@
+         def __init__(self, **kwargs):
+             pass
+ 
+-        async def start_stream_transcription(self, **kwargs):
++        async def start_stream_transcription(self, request, /):
+             server.connected.set()
+ 
+             async def await_output():
+--- a/livekit-plugins/livekit-plugins-aws/tests/test_nova_sonic_tool_args.py
++++ b/livekit-plugins/livekit-plugins-aws/tests/test_nova_sonic_tool_args.py
+@@ -15,6 +15,7 @@
+ """
+ 
+ import json
++import importlib.util
+ import sys
+ from unittest.mock import MagicMock
+ 
+@@ -36,7 +37,13 @@
+     "smithy_core.aio.interfaces.identity",
+ ]
+ for _mod in _AWS_STUBS:
+-    if _mod not in sys.modules:
++    if _mod in sys.modules:
++        continue
++    try:
++        _installed = importlib.util.find_spec(_mod) is not None
++    except (ImportError, ValueError):
++        _installed = False
++    if not _installed:
+         sys.modules[_mod] = MagicMock()
+ 
+ 
+--- a/tests/test_plugin_aws_stt.py
++++ b/tests/test_plugin_aws_stt.py
+@@ -89,7 +89,7 @@
+         def __init__(self, *, config: Any) -> None:
+             transcribe_stream.configs.append(config)
+ 
+-        async def start_stream_transcription(self, *, input: Any) -> _FakeTranscribeStream:
++        async def start_stream_transcription(self, request: Any, /) -> _FakeTranscribeStream:
+             # each attempt's output ends when that attempt closes its input
+             transcribe_stream.input_stream.closed = asyncio.Event()
+             if len(transcribe_stream.configs) > 1:

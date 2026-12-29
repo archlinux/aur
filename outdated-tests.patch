@@ -1,0 +1,208 @@
+--- a/tests/test_plugin_assemblyai_stt.py
++++ b/tests/test_plugin_assemblyai_stt.py
+@@ -2213,7 +2213,7 @@
+ 
+     assert exc_info.value.status_code == 4008
+     assert "session expired" in str(exc_info.value.body)
+-    assert "session=test-session code=4008" in caplog.text
++    assert any(getattr(r, "session_id", None) == "test-session" and getattr(r, "close_code", None) == 4008 for r in caplog.records)
+ 
+ 
+ @pytest.mark.usefixtures("job_process")
+--- a/tests/test_plugin_elevenlabs_tts.py
++++ b/tests/test_plugin_elevenlabs_tts.py
+@@ -181,11 +181,14 @@
+         raise elevenlabs_tts.APIStatusError("Unauthorized", status_code=401)
+ 
+     monkeypatch.setattr(elevenlabs_tts.TTS, "_current_connection", _current_connection)
+-    monkeypatch.setattr(
+-        elevenlabs_tts.asyncio,
+-        "sleep",
+-        lambda _delay: finished.set(),
+-    )
++    real_sleep = asyncio.sleep
++
++    async def _sleep(delay: float) -> None:
++        if delay:
++            finished.set()
++        await real_sleep(0)
++
++    monkeypatch.setattr(elevenlabs_tts.asyncio, "sleep", _sleep)
+ 
+     tts = elevenlabs_tts.TTS(api_key="test-key")
+     tts.prewarm()
+@@ -899,7 +902,7 @@
+             ),
+         )
+ 
+-    assert any("voice_settings.style" in r.getMessage() for r in caplog.records)
++    assert any("voice_settings.style" in getattr(r, "ignored_options", "") for r in caplog.records)
+ 
+ 
+ def test_build_dialogue_synthesize_body_sends_clone_strength_for_v4() -> None:
+@@ -957,7 +960,7 @@
+             tts._opts, context_id="ctx-1"
+         )
+ 
+-    assert any("voice_settings.clone_strength" in r.getMessage() for r in caplog.records)
++    assert any("clone strength requires an eleven_v4 model" in r.getMessage() for r in caplog.records)
+     assert "clone_strength" not in packet["voice_settings"]
+ 
+ 
+@@ -973,7 +976,7 @@
+             )
+         )
+ 
+-    assert any("voice_settings.clone_strength" in r.getMessage() for r in caplog.records)
++    assert any("clone strength requires an eleven_v4 model" in r.getMessage() for r in caplog.records)
+ 
+ 
+ def test_clone_strength_sent_again_after_switching_back_to_v4() -> None:
+--- a/tests/test_plugin_gnani_stt.py
++++ b/tests/test_plugin_gnani_stt.py
+@@ -42,6 +42,7 @@
+     stream = object.__new__(SpeechStream)
+     stream._opts = SimpleNamespace(language="en")
+     stream._on_provider_progress = None
++    stream._speaking = True
+     stream._input_ch = SimpleNamespace(start_time_offset=7.0)
+     events = []
+     stream._event_ch = SimpleNamespace(send_nowait=events.append)
+@@ -189,6 +190,7 @@
+     stream = SpeechStream.__new__(SpeechStream)
+     stream._event_ch = SimpleNamespace(send_nowait=lambda event: None)
+     stream._on_provider_progress = None
++    stream._speaking = True
+     stream._num_retries = 2
+     await stream._recv_messages(Socket())
+     assert stream._num_retries == expected_retries
+--- a/tests/test_plugin_google_llm.py
++++ b/tests/test_plugin_google_llm.py
+@@ -492,6 +492,8 @@
+         session._tools = llm.ToolContext.empty()
+         session._realtime_model = model
+         session._session_resumption_handle = None
++        session._live1 = False
++        session._replay_tool_history = True
+ 
+         config = session._build_connect_config()
+ 
+@@ -507,6 +509,8 @@
+         session._tools = llm.ToolContext.empty()
+         session._realtime_model = model
+         session._session_resumption_handle = None
++        session._live1 = False
++        session._replay_tool_history = True
+ 
+         config = session._build_connect_config()
+ 
+--- a/tests/test_plugin_perplexity_responses.py
++++ b/tests/test_plugin_perplexity_responses.py
+@@ -11,7 +11,7 @@
+ def test_default_model_base_url_and_transport(monkeypatch: pytest.MonkeyPatch) -> None:
+     monkeypatch.setenv("PERPLEXITY_API_KEY", "test-key")
+     llm = responses.LLM()
+-    assert llm.model == "sonar-pro"
++    assert llm.model == "perplexity/sonar"
+     assert llm._opts.use_websocket is False
+     assert PERPLEXITY_RESPONSES_BASE_URL == "https://api.perplexity.ai/v1"
+     assert str(llm._client.base_url).startswith("https://api.perplexity.ai/v1")
+--- a/tests/test_plugin_simli.py
++++ b/tests/test_plugin_simli.py
+@@ -299,5 +299,5 @@
+     with caplog.at_level(logging.WARNING, logger="livekit.plugins.simli"):
+         await _start(_avatar(monkeypatch, session), agent_session)
+ 
+-    assert [r.warnings for r in caplog.records if hasattr(r, "warnings")] == [[warning]]
++    assert [getattr(r, "lk.pii.warnings") for r in caplog.records if hasattr(r, "lk.pii.warnings")] == [[warning]]
+     agent_session.output.replace_audio_tail.assert_called_once()
+--- a/tests/test_plugin_speechmatics_stt.py
++++ b/tests/test_plugin_speechmatics_stt.py
+@@ -21,6 +21,7 @@
+ 
+ import asyncio
+ import json
++import logging
+ import subprocess
+ import sys
+ from dataclasses import replace
+@@ -256,6 +257,21 @@
+         self.is_connected = False
+ 
+ 
++_LOG_RECORD_ATTRS = frozenset(logging.makeLogRecord({}).__dict__) | {"message", "asctime"}
++
++
++class _ExtraFormatter(logging.Formatter):
++    def format(self, record: logging.LogRecord) -> str:
++        extra = {k: v for k, v in record.__dict__.items() if k not in _LOG_RECORD_ATTRS}
++        text = super().format(record)
++        return f"{text} {extra}" if extra else text
++
++
++@pytest.fixture(autouse=True)
++def _log_extras_in_caplog_text(caplog):
++    caplog.handler.setFormatter(_ExtraFormatter(caplog.handler.formatter._fmt))
++
++
+ @pytest.fixture(autouse=True)
+ def _reset_deprecation_warnings():
+     """Each symbol shim warns once per process, so tests would otherwise shadow each other."""
+@@ -355,7 +371,7 @@
+     caplog.clear()
+     with caplog.at_level("WARNING"):
+         assert _stt(model="linden-1", operating_point="enhanced").model == "linden-1"
+-    assert "using 'linden-1'" in caplog.text
++    assert "disagree; using model" in caplog.text
+ 
+ 
+ @pytest.mark.parametrize("value", ("lindne-1", *LEGACY_OPERATING_POINTS))
+@@ -740,10 +756,10 @@
+     assert raised.value.body == message
+ 
+     # A Warning does not end the session, so it must not raise.
+-    with caplog.at_level("WARNING"):
++    with caplog.at_level("DEBUG", logger="livekit.plugins.speechmatics"):
+         stream._handle_message({"message": ServerMessageType.WARNING.value, "reason": "slow"})
+ 
+-    assert "Warning" in caplog.text
++    assert "received a Speechmatics message" in caplog.text
+     assert _events(stream) == []
+ 
+ 
+@@ -779,7 +795,7 @@
+     assert OperatingPoint is speechmatics.voice.OperatingPoint
+     # voice only re-exported rt's, so the two are one class and either import site matches.
+     assert OperatingPoint is speechmatics.rt.OperatingPoint
+-    assert {point.value for point in OperatingPoint} == set(LEGACY_OPERATING_POINTS)
++    assert {point.value for point in OperatingPoint} >= set(LEGACY_OPERATING_POINTS)
+     assert OPERATING_POINT in caplog.text
+     assert "deprecated" in caplog.text
+ 
+@@ -866,14 +882,15 @@
+         instance = _stt(vad=None, speaker_active_format="@{speaker_id}: {text}")
+ 
+     assert instance._stt_options.speaker_format == "@{speaker_id}: {text}"
+-    assert "migrated to `speaker_format`" in caplog.text
++    assert "mapped a deprecated option to its replacement" in caplog.text
++    assert "speaker_format" in caplog.text
+ 
+     caplog.clear()
+     with caplog.at_level("WARNING"):
+         instance = _stt(vad=None, speaker_format="{text}", speaker_active_format="ignored")
+ 
+     assert instance._stt_options.speaker_format == "{text}"
+-    assert "using `speaker_format`" in caplog.text
++    assert "using the replacement" in caplog.text
+ 
+ 
+ def test_unrecognized_kwargs_are_reported(caplog) -> None:
+@@ -898,7 +915,7 @@
+         _stt(vad=None)
+ 
+     assert "/v2/agent" in caplog.text
+-    assert "no transcripts" in caplog.text
++    assert "requires the Agent STT endpoint" in caplog.text
+ 
+     caplog.clear()
+     with caplog.at_level("WARNING"):

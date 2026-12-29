@@ -1,0 +1,62 @@
+--- a/livekit-agents/livekit/agents/telemetry/pii.py
++++ b/livekit-agents/livekit/agents/telemetry/pii.py
+@@ -244,7 +244,7 @@
+         if _contains_pii(record.attributes):
+             record.attributes = filter_attributes(record.attributes)
+ 
+-    def shutdown(self) -> None:
++    def shutdown(self, timeout_millis: float = 30_000) -> None:
+         pass
+ 
+     def force_flush(self, timeout_millis: int = 30000) -> bool:
+--- a/livekit-agents/livekit/agents/telemetry/traces.py
++++ b/livekit-agents/livekit/agents/telemetry/traces.py
+@@ -33,9 +33,9 @@
+ # pinned <1.45, where this import is stable).
+ from opentelemetry.metrics._internal import _ProxyMeterProvider
+ from opentelemetry.sdk import trace as trace_sdk
++from opentelemetry.instrumentation.logging.handler import LoggingHandler
+ from opentelemetry.sdk._logs import (
+     LoggerProvider,
+-    LoggingHandler,
+     LogRecordProcessor,
+     ReadableLogRecord,
+     ReadWriteLogRecord,
+@@ -428,7 +428,7 @@
+                 {"logger.name": log_data.instrumentation_scope.name}
+             )
+ 
+-    def shutdown(self) -> None:
++    def shutdown(self, timeout_millis: float = 30_000) -> None:
+         pass
+ 
+     def force_flush(self, timeout_millis: int = 30000) -> bool:
+@@ -564,7 +564,7 @@
+     def force_flush(self, timeout_millis: int = 30000) -> bool:
+         return True
+ 
+-    def shutdown(self) -> None:
++    def shutdown(self, timeout_millis: float = 30_000) -> None:
+         # LogRecordExporter.shutdown is untyped in the OTel SDK
+         self._inner.shutdown()  # type: ignore[no-untyped-call]
+ 
+--- a/tests/test_recording.py
++++ b/tests/test_recording.py
+@@ -1492,7 +1492,7 @@
+ 
+ def test_shutdown_telemetry_leaves_foreign_log_handlers_attached() -> None:
+     """Only the framework's own OTLP handler is detached from the root logger."""
+-    from opentelemetry.sdk._logs import LoggingHandler
++    from opentelemetry.instrumentation.logging.handler import LoggingHandler
+ 
+     from livekit.agents.telemetry import traces as traces_mod
+     from livekit.agents.telemetry.traces import _shutdown_telemetry
+@@ -1516,7 +1516,7 @@
+ def test_flush_early_log_buffer_replays_into_framework_handler() -> None:
+     """Buffered crash logs replay into the framework's own OTLP handler — not
+     into an integrator's LoggingHandler that was installed on root first."""
+-    from opentelemetry.sdk._logs import LoggingHandler
++    from opentelemetry.instrumentation.logging.handler import LoggingHandler
+ 
+     from livekit.agents.job import JobContext
+     from livekit.agents.telemetry.traces import _BufferingHandler

@@ -1,0 +1,50 @@
+--- a/livekit-plugins/livekit-plugins-sarvam/tests/test_language_probability.py
++++ b/livekit-plugins/livekit-plugins-sarvam/tests/test_language_probability.py
+@@ -8,6 +8,8 @@
+ 
+ from __future__ import annotations
+ 
++import asyncio
++from types import SimpleNamespace
+ from typing import Any
+ from unittest.mock import MagicMock
+ 
+@@ -39,6 +41,27 @@
+     instance._build_log_context = lambda: {}  # type: ignore[attr-defined]
+     instance._server_request_id = None  # type: ignore[attr-defined]
+     instance._opts = MagicMock(language="en-IN")  # type: ignore[attr-defined]
++    instance._speaking = False  # type: ignore[attr-defined]
++    instance._should_flush = False  # type: ignore[attr-defined]
++    instance._input_ch = SimpleNamespace(start_time_offset=0.0)  # type: ignore[attr-defined]
++    instance._utterance_speech_start_wall = None  # type: ignore[attr-defined]
++    instance._pending_final_data = None  # type: ignore[attr-defined]
++    instance._pending_eos = False  # type: ignore[attr-defined]
++    instance._eos_fallback_task = None  # type: ignore[attr-defined]
++    instance._eos_fallback_timeout = 0.01  # type: ignore[attr-defined]
++    instance._final_received_for_utterance = False  # type: ignore[attr-defined]
++    instance._eos_emitted_for_utterance = False  # type: ignore[attr-defined]
++    instance._utterance_settled = asyncio.Event()  # type: ignore[attr-defined]
++    instance._utterance_settled.set()
++    instance._utterance_resolved = asyncio.Event()  # type: ignore[attr-defined]
++    instance._settling_for_reconnect = False  # type: ignore[attr-defined]
++    instance._sent_samples = 0  # type: ignore[attr-defined]
++    instance._end_speech_sample = None  # type: ignore[attr-defined]
++    instance._release_at_end_speech = False  # type: ignore[attr-defined]
++    instance._connection_offset = None  # type: ignore[attr-defined]
++    instance._recent_audio = bytearray()  # type: ignore[attr-defined]
++    instance._drain_started = asyncio.Event()  # type: ignore[attr-defined]
++    instance._utterance_open = asyncio.Event()  # type: ignore[attr-defined]
+     return instance, captured
+ 
+ 
+--- a/livekit-plugins/livekit-plugins-sarvam/tests/test_speech_timing.py
++++ b/livekit-plugins/livekit-plugins-sarvam/tests/test_speech_timing.py
+@@ -46,6 +46,8 @@
+     instance._release_at_end_speech = False  # type: ignore[attr-defined]
+     instance._connection_offset = None  # type: ignore[attr-defined]
+     instance._recent_audio = bytearray()  # type: ignore[attr-defined]
++    instance._drain_started = asyncio.Event()  # type: ignore[attr-defined]
++    instance._utterance_open = asyncio.Event()  # type: ignore[attr-defined]
+     return instance, captured
+ 
+ 

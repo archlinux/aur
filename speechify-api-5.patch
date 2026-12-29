@@ -1,0 +1,20 @@
+--- a/livekit-plugins/livekit-plugins-speechify/livekit/plugins/speechify/tts.py
++++ b/livekit-plugins/livekit-plugins-speechify/livekit/plugins/speechify/tts.py
+@@ -163,7 +163,7 @@
+ 
+         self._owns_client = client is None
+         self._prewarm_task: asyncio.Task[None] | None = None
+-        self._base_url = base_url if is_given(base_url) else SpeechifyEnvironment.DEFAULT.value
++        self._base_url = base_url if is_given(base_url) else SpeechifyEnvironment.DEFAULT.base
+         if client is not None:
+             self._client = client
+         else:
+@@ -190,7 +190,7 @@
+             )
+             self._client = AsyncSpeechify(
+                 token=resolved_key,
+-                base_url=self._base_url,
++                environment=SpeechifyEnvironment(base=self._base_url, websocket=SpeechifyEnvironment.DEFAULT.websocket),
+                 httpx_client=self._httpx_client,  # type: ignore[arg-type]
+             )
+ 

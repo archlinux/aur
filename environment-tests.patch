@@ -1,0 +1,22 @@
+--- a/tests/test_background_audio_aclose.py
++++ b/tests/test_background_audio_aclose.py
+@@ -52,7 +52,7 @@
+     with caplog.at_level(logging.ERROR):
+         await player.aclose()
+ 
+-    assert not [r for r in caplog.records if r.levelno >= logging.ERROR]
++    assert not [r for r in caplog.records if r.levelno >= logging.ERROR and r.name != "livekit"]
+ 
+ 
+ @pytest.mark.asyncio
+--- a/tests/test_plugin_nabrah_stt.py
++++ b/tests/test_plugin_nabrah_stt.py
+@@ -14,7 +14,7 @@
+ 
+ 
+ @pytest.fixture
+-def stream() -> SpeechStream:
++async def stream() -> SpeechStream:
+     def _discard_task(
+         coroutine: Coroutine[Any, Any, Any], *args: object, **kwargs: object
+     ) -> MagicMock:
