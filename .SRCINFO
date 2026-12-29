@@ -1,0 +1,23 @@
+pkgbase = kestray-git
+	pkgdesc = Local desktop full-text search software.一款完全运行在本机的桌面搜索客户端
+	pkgver = 0.0.4.r0.g8f0821e
+	pkgrel = 1
+	url = https://kestray.wl.do
+	arch = aarch64
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = git
+	makedepends = go>=1.27.3
+	makedepends = imagemagick
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = webkitgtk-6.0
+	optdepends = ffmpeg
+	optdepends = gtk4-layer-shell
+	optdepends = ollama
+	provides = kestray=0.0.4
+	conflicts = kestray
+	source = kestray.git::git+https://github.com/Ciao1019/kestray.git
+	sha256sums = SKIP
+
+pkgname = kestray-git
