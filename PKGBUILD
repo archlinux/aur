@@ -1,7 +1,7 @@
 # Maintainer: Maverick <owsmyf@gmail.com>
 
 pkgname=ai-toolbox-appimage
-pkgver=1.2.7
+pkgver=1.2.8
 pkgrel=1
 pkgdesc="AI Toolbox 是一个跨平台桌面应用，旨在帮助开发者高效管理各类 AI 编程助手的配置。"
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=(
     "ai-toolbox.desktop"
     "ai-toolbox.png"
 )
-sha256sums=('f3dceec272476735a2338e515fb358e4e4fa93bbca8b987eea3f0005c0d04c8d'
+sha256sums=('fa275bf06edc8c319a546ff9494327912d9c47f66f845e34d18f44af5c3383c9'
             'c46aa7b5143e820fbbaafad346a73a951271728c2e3d8c77d656870ac7b05810'
             '3866168546a4b43df7c9024fa72dd5fba4c20c3e4372165bc29b525570e1a9e7')
 
