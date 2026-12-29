@@ -9,8 +9,8 @@ _pkgname=${pkgname}
 pkgdesc="A super \"coolorful\" shell for Hyprland!"
 license=('BSD-3-Clause')
 url="https://github.com/retrozinndev/colorshell"
-pkgrel=3
-pkgver=2.1.3
+pkgrel=1
+pkgver=2.1.4
 arch=('any')
 sha256sums=('SKIP')
 provides=("$_pkgname")
@@ -20,26 +20,14 @@ source=(
 )
 makedepends=(
     'git'
-    'pnpm'
+    'bun'
     'jq'
-    'aylurs-gtk-shell'
 )
 depends=(
-    'libadwaita'
     'gjs'
-    'hyprland'
-    'hyprpaper'
-    'procps-ng'
-    'cliphist'
-    'socat'
+    'gtk4'
     'gobject-introspection-runtime'
-    'wireplumber'
-    'glycin'
-    'glycin-gtk4'
-    'networkmanager'
-    'pipewire'
-    'python-pywal16'
-    'bash'
+    'libadwaita'
     'libastal-4'
     'libastal-io'
     'libastal-apps'
@@ -51,7 +39,19 @@ depends=(
     'libastal-notifd'
     'libastal-tray'
     'libastal-wireplumber'
+    'wireplumber'
+    'glycin'
+    'glycin-gtk4'
+    'python-pywal16'
+    'networkmanager'
+    'pipewire'
     'adwaita-fonts'
+    'hyprland'
+    'hyprpaper'
+    'procps-ng'
+    'cliphist'
+    'socat'
+    'bash'
 )
 optdepends=(
     'hyprlock: for the "colorshell lock" command'
@@ -70,12 +70,12 @@ pkgver() {
 
 prepare() {
     cd "$_pkgname"
-    pnpm install
+    bun install
 }
 
 build() {
     cd "$_pkgname"
-    pnpm build -rg "/usr/share/colorshell/resources.gresource" -o build
+    bun run build -rg "/usr/share/colorshell/resources.gresource" -o build
 }
 
 package() {
