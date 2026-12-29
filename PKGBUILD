@@ -3,7 +3,7 @@
 # The widgets are drawn by eww; the source is widgets/ of the Mesmerize repository, pinned below.
 # Standalone copy of packaging/mesmerize-widgets/PKGBUILD for the AUR: the source is fetched from GitHub, nothing local is needed.
 pkgname=mesmerize-widgets
-pkgver=0.6.3
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Desktop widgets you drag, resize and set up with the mouse (drawn by eww), with calendar reminders'
 arch=(x86_64)
@@ -16,7 +16,7 @@ optdepends=('mesmerize-cosmic-files: "Edit widgets" in the desktop menu'
             'mesmerize-videos: moving wallpapers for the wallpaper widget'
             'noto-fonts: the moon in "Sun and moon"'
             'steam: the recent games')
-_commit=2bdbd83de332e9b9331843ca12e4c2dc9d1d911d
+_commit=71de0657282df024d5a1072f1768d8af39f5bb0c
 source=("git+https://github.com/TheAssFoundation/Mesmerize.git#commit=$_commit")
 sha256sums=('SKIP')
 

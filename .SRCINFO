@@ -1,6 +1,6 @@
 pkgbase = mesmerize-widgets
 	pkgdesc = Desktop widgets you drag, resize and set up with the mouse (drawn by eww), with calendar reminders
-	pkgver = 0.6.3
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/TheAssFoundation/Mesmerize
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = mesmerize-widgets
 	optdepends = mesmerize-videos: moving wallpapers for the wallpaper widget
 	optdepends = noto-fonts: the moon in "Sun and moon"
 	optdepends = steam: the recent games
-	source = git+https://github.com/TheAssFoundation/Mesmerize.git#commit=2bdbd83de332e9b9331843ca12e4c2dc9d1d911d
+	source = git+https://github.com/TheAssFoundation/Mesmerize.git#commit=71de0657282df024d5a1072f1768d8af39f5bb0c
 	sha256sums = SKIP
 
 pkgname = mesmerize-widgets
