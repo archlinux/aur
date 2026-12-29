@@ -1,7 +1,7 @@
 pkgbase = invidious
 	pkgdesc = Alternative front-end to YouTube
 	pkgver = 2.20261114.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/iv-org/invidious
 	arch = x86_64
 	arch = aarch64

@@ -3,7 +3,7 @@
 # Contributor: Arkadiusz Dzięgielewski <arek.dzski@gmail.com>
 pkgname=invidious
 pkgver=2.20261114.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Alternative front-end to YouTube"
 arch=('x86_64' 'aarch64')
 url="https://github.com/iv-org/invidious"
@@ -27,6 +27,7 @@ prepare() {
 	# Installing to /home is unfunny joke
 	sed -i -e 's/home\/invidious/usr\/lib/' -e 's/-o.*$//' \
 		 "$srcdir/invidious-$pkgver/invidious.service"
+
 }
 
 build() {
@@ -42,6 +43,10 @@ package() {
 		 "$pkgdir/usr/lib/invidious/"
 	install -Dm 644 "$srcdir/invidious-$pkgver/invidious.service" "$pkgdir/usr/lib/systemd/system/invidious.service"
 	install -Dm 644 "$srcdir/invidious.sysusers" "$pkgdir/usr/lib/sysusers.d/$pkgname.conf"
+	sed -i 's/^#\s*check_tables:\s*false$/check_tables: true/' "$pkgdir/usr/lib/invidious/config/config.example.yml"
+	sed -i 's/^#\s*invidious_companion:/invidious_companion:/' "$pkgdir/usr/lib/invidious/config/config.example.yml"
+	sed -i '/private_url/ s/^#[[:space:]]\{0,1\}//' "$pkgdir/usr/lib/invidious/config/config.example.yml"
+	sed -i '/invidious_companion_key/ s/^#[[:space:]]\{0,1\}//' "$pkgdir/usr/lib/invidious/config/config.example.yml"
 	mv "$pkgdir/usr/lib/invidious/config/config.example.yml" "$pkgdir/etc/invidious.yml"
 
 	ln -s /etc/invidious.yml "$pkgdir/usr/lib/invidious/config/config.yml"
