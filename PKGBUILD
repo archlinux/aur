@@ -1,4 +1,5 @@
-# Maintainer: Duncan X Simpson <duncan@k7dxs.net>
+# Maintainer: Lily Anatia Wilson <hotaru at thinkindifferent dot net>
+# Contributor: Duncan X Simpson <duncan@k7dxs.net>
 # Contributor: Andreas Schreiner <andreas.schreiner@sonnenmulde.at>
 # Contributor: Ruslan Nabioullin <rnabioullin at gmail dot com>
 # Contributor: Gordon JC Pearce <gordon at gjcp dot net>
