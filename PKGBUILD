@@ -9,7 +9,7 @@
 # you want a fully verifiable source build.
 
 pkgname=veshell-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="An innovative Not-Desktop environment for Linux built with Flutter and Rust"
 arch=('x86_64')
@@ -19,7 +19,7 @@ depends=(
   'fontconfig' 'ttf-roboto' 'noto-fonts' 'noto-fonts-cjk' 'noto-fonts-emoji'
   'libglvnd' 'mesa'
   'libinput' 'seatd' 'systemd-libs' 'libxkbcommon' 'libxkbcommon-x11'
-  'libdisplay-info' 'wayland'
+  'wayland'
   'pipewire' 'libpulse'
   'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good'
   'gtk4' 'webkitgtk-6.0'
@@ -38,11 +38,11 @@ backup=('etc/pam.d/veshell' 'etc/pam.d/veshell-fingerprint')
 provides=('veshell' 'wayland-compositor')
 conflicts=('veshell' 'veshell-git')
 
-source=("veshell-0.3.0-x86_64.tar.zst::https://github.com/free-explorers/veshell-packaging/releases/download/v0.3.0/veshell-0.3.0-x86_64.tar.zst")
-sha256sums=('5e9475998a635a029c8b828e4c6c6b57cd92340109bc57f891b550a917214424')
+source=("veshell-0.3.1-x86_64.tar.zst::https://github.com/free-explorers/veshell-packaging/releases/download/v0.3.1/veshell-0.3.1-x86_64.tar.zst")
+sha256sums=('f23c3add842e1ba23bbfdaf0c2a2a7c4c8e0e406e862f697c99533a582699303')
 
 package() {
-  bsdtar -xf "$srcdir/veshell-0.3.0-x86_64.tar.zst" -C "$pkgdir"
+  bsdtar -xf "$srcdir/veshell-0.3.1-x86_64.tar.zst" -C "$pkgdir"
   install -Dm644 "$pkgdir/usr/share/licenses/veshell/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE" 2>/dev/null || true
 }
