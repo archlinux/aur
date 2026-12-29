@@ -1,12 +1,12 @@
 # Maintainer: Andy Locks <jandylokc@gmail.com>
 pkgname=stringp
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A "key-value" utility for UNIX-like systems. Allows to conveniently store values and retrieve them by key.'
 arch=('x86_64')
 url="https://github.com/AndyLocks/string-pool"
 license=('GPL-3.0-or-later')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$url/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
 sha256sums=('26bbc91567123fd0f52ddf443f7b57c90667e7ae66535893900f88a5b66afc0f')
