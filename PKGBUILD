@@ -1,6 +1,6 @@
 # Maintainer: Novaturiente
 pkgname=novabrowser
-pkgver=0.1.27
+pkgver=0.1.28
 pkgrel=1
 pkgdesc="AVX2-optimized keyboard-driven web browser on Chromium (CEF), configured in TypeScript"
 arch=(x86_64)
@@ -22,7 +22,7 @@ options=(strip !lto !debug)
 _cef=cef-158.0.3-novabrowser-x86_64-v3
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$_cef.tar.zst::$url/releases/download/cef-158.0.3-nova1/$_cef.tar.zst")
-sha256sums=('dc7f6c3205a43dd31b9eb1fb29c05f6c82d1f3af2bd44dd81a8de59ba2c37a27'
+sha256sums=('4d201432fcc7b1bdd9ae19ad75da2957934a74a4847dd9f5b7654f7b1955aec6'
             '51288605db103cb5454322cc54228e5ee993fe4490f8cbacb6c80745b051441a')
 _src=nova-browser-$pkgver
 
@@ -45,6 +45,9 @@ _env() {
 build() {
   cd "$_src"
   _env
+  # cargo 1.101 nests OUT_DIR deeper, so cef-dll-sys no longer copies these to target/release
+  mkdir -p target/release
+  cp -r --reflink=auto "$CEF_PATH"/. target/release/
   cargo build --release --frozen
 }
 
