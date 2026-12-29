@@ -1,7 +1,7 @@
 pkgbase = intel-ledmon
 	pkgdesc = Enclosure LED Utilities
-	pkgver = 1.1.0
-	pkgrel = 3
+	pkgver = 1.2.0
+	pkgrel = 1
 	url = https://github.com/md-raid-utilities/ledmon
 	arch = x86_64
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = intel-ledmon
 	depends = sg3_utils
 	depends = systemd-libs
 	depends = pciutils
-	source = ledmon-1.1.0.tar.gz::https://codeload.github.com/md-raid-utilities/ledmon/tar.gz/refs/tags/v1.1.0
-	sha256sums = 4f626400e41ab1e4317b886db5b5df1afa517e8e4faa80fd4378fd22b0bcd055
+	source = ledmon-1.2.0.tar.gz::https://codeload.github.com/md-raid-utilities/ledmon/tar.gz/refs/tags/v1.2.0
+	sha256sums = 15ccc0e0ff6ff378cb17b9f5f6f41b20f88a7ad7f37624c90c99b7c23cc2ec59
 
 pkgname = ledmon

@@ -3,8 +3,8 @@
 
 pkgbase='intel-ledmon'
 pkgname='ledmon'
-pkgver='1.1.0'
-pkgrel='3'
+pkgver='1.2.0'
+pkgrel='1'
 pkgdesc='Enclosure LED Utilities'
 arch=('x86_64' 'aarch64')
 _uri="github.com/md-raid-utilities/${pkgname}"
@@ -14,7 +14,7 @@ depends=('sg3_utils' 'systemd-libs' 'pciutils')
 makedepends=('autoconf-archive')
 checkdepends=('check' 'python-pytest')
 source=("${pkgname}-${pkgver}.tar.gz::https://codeload.${_uri}/tar.gz/refs/tags/v${pkgver}")
-sha256sums=('4f626400e41ab1e4317b886db5b5df1afa517e8e4faa80fd4378fd22b0bcd055')
+sha256sums=('15ccc0e0ff6ff378cb17b9f5f6f41b20f88a7ad7f37624c90c99b7c23cc2ec59')
 
 prepare() {
   sed --in-place \
