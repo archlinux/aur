@@ -1,6 +1,6 @@
 pkgbase = zcode
 	pkgdesc = ZCode desktop app repackaged from official Linux release
-	pkgver = 4.2.1
+	pkgver = 4.2.3
 	pkgrel = 1
 	url = https://zcode.z.ai/en
 	install = zcode.install
@@ -20,16 +20,16 @@ pkgbase = zcode
 	depends = util-linux-libs
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: system tray indicator support
-	provides = zcode-desktop-bin=4.2.1
-	noextract = ZCode-4.2.1-linux-x64.deb
-	noextract = ZCode-4.2.1-linux-arm64.deb
+	provides = zcode-desktop-bin=4.2.3
+	noextract = ZCode-4.2.3-linux-x64.deb
+	noextract = ZCode-4.2.3-linux-arm64.deb
 	options = !strip
 	options = !lto
 	source = zcode.desktop
 	sha256sums = 510fb413274334e05901d65b28df618b1fb7216d690c136ab55173f9bf1a75e6
-	source_x86_64 = ZCode-4.2.1-linux-x64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/linux-x64/ZCode-4.2.1-linux-x64.deb
-	sha256sums_x86_64 = 0459ab8d321affa6df302b283997637c097a343a17ff8de9bdd8d0081e5fb087
-	source_aarch64 = ZCode-4.2.1-linux-arm64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/linux-arm64/ZCode-4.2.1-linux-arm64.deb
-	sha256sums_aarch64 = 6038ff0b7a92e846fe5b6b81c9f4f4fd87a2d92de59e184691d9739fd88832a4
+	source_x86_64 = ZCode-4.2.3-linux-x64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.3/linux-x64/ZCode-4.2.3-linux-x64.deb
+	sha256sums_x86_64 = 1d7dd15f8325d431b03d3a91591168d7753c9c8322b7a333ae700d601ca8cc0e
+	source_aarch64 = ZCode-4.2.3-linux-arm64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.3/linux-arm64/ZCode-4.2.3-linux-arm64.deb
+	sha256sums_aarch64 = 100f49306a3df619b6d2bb556bf7555e2a899eb1ebc2b8cac277ac2178916d01
 
 pkgname = zcode
