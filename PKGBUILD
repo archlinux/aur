@@ -1,7 +1,7 @@
 # Maintainer: mtnezm <https://aur.archlinux.org/account/mtnezm>
 
 pkgname=quorate
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Desktop client for Proxmox VE clusters"
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=('org.freedesktop.secrets: store API tokens (required to add clusters
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Filled in when a release is published to the AUR (.github/workflows/aur.yml).
-sha256sums=('d04fc225547d66b039423379c24023af6ab008970f8ea9debf3939e0846e8358')
+sha256sums=('5b4a58b17f03cc2de3ac64a4af1dbfa93a15358819fdf86d9ccc1d0d44c55bf7')
 
 prepare() {
   cd "$pkgname-$pkgver"

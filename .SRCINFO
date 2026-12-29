@@ -1,6 +1,6 @@
 pkgbase = quorate
 	pkgdesc = Desktop client for Proxmox VE clusters
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/mtnezm/quorate
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = quorate
 	optdepends = org.freedesktop.secrets: store API tokens (required to add clusters)
 	options = !lto
 	options = !debug
-	source = quorate-0.1.0.tar.gz::https://github.com/mtnezm/quorate/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = d04fc225547d66b039423379c24023af6ab008970f8ea9debf3939e0846e8358
+	source = quorate-0.1.1.tar.gz::https://github.com/mtnezm/quorate/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = 5b4a58b17f03cc2de3ac64a4af1dbfa93a15358819fdf86d9ccc1d0d44c55bf7
 
 pkgname = quorate
