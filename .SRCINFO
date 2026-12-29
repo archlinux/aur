@@ -1,0 +1,16 @@
+pkgbase = python-chibi-lxc
+	pkgdesc = definition of lxc containers using python class and manage lxc similar to vagrant
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://pypi.org/project/chibi-lxc/
+	arch = any
+	license = WTFPL
+	makedepends = python-setuptools
+	depends = python-chibi
+	depends = python-chibi-donkey
+	depends = python-chibi-command
+	depends = python-hosts
+	source = https://files.pythonhosted.org/packages/source/c/chibi_lxc/chibi_lxc-1.0.1.tar.gz
+	sha256sums = 390b8c51812c386529b44253f57e07992d32558a553d2ee79bf068265541bf66
+
+pkgname = python-chibi-lxc
