@@ -1,6 +1,6 @@
 pkgbase = diffle
 	pkgdesc = Keyboard-first diff viewer with LSP support and GitHub integration
-	pkgver = 0.5.7
+	pkgver = 0.5.8
 	pkgrel = 1
 	url = https://github.com/moritzwilksch/diffle
 	install = diffle.install
@@ -16,7 +16,7 @@ pkgbase = diffle
 	optdepends = github-cli: use the token of gh auth for pull requests
 	optdepends = xdg-utils: open the review in the browser
 	options = !lto
-	source = diffle-0.5.7.tar.gz::https://github.com/moritzwilksch/diffle/archive/refs/tags/v0.5.7.tar.gz
-	sha256sums = 4bed867631ec87006f5059b397c382323519b5579e82de5ac16007396ab0a301
+	source = diffle-0.5.8.tar.gz::https://github.com/moritzwilksch/diffle/archive/refs/tags/v0.5.8.tar.gz
+	sha256sums = 14898980e731e2d6b9128ae1290482ab9111f12034f4f942a722d921315318f7
 
 pkgname = diffle

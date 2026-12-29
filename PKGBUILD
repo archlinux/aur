@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=diffle
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc='Keyboard-first diff viewer with LSP support and GitHub integration'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('github-cli: use the token of gh auth for pull requests'
 options=('!lto')
 install=diffle.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4bed867631ec87006f5059b397c382323519b5579e82de5ac16007396ab0a301')
+sha256sums=('14898980e731e2d6b9128ae1290482ab9111f12034f4f942a722d921315318f7')
 
 _diffle_env() {
   export HOME="${srcdir}/home"
