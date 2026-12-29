@@ -1,6 +1,6 @@
 pkgbase = vpx-studio-bin
 	pkgdesc = Browse, install and play tables for Visual Pinball X
-	pkgver = 0.0.5
+	pkgver = 0.0.6
 	pkgrel = 1
 	url = https://github.com/codingncaffeine/VPX-Studio
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = vpx-studio-bin
 	provides = vpx-studio
 	conflicts = vpx-studio
 	options = !strip
-	source = https://github.com/codingncaffeine/VPX-Studio/releases/download/v0.0.5/VPXStudio-0.0.5-linux-x64.tar.gz
-	sha256sums = 38134a67400da2ad0f66e7e0386244159d2da4096ffed49210091ae1140d17a6
+	source = https://github.com/codingncaffeine/VPX-Studio/releases/download/v0.0.6/VPXStudio-0.0.6-linux-x64.tar.gz
+	sha256sums = bf564eaa78d1328a2523923ea41432d9cab480fc4b3e27f08de83371b73ced34
 
 pkgname = vpx-studio-bin
