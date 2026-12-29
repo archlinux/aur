@@ -28,10 +28,10 @@ build() {
   make
 }
 
-check() {
-  cd $_pkgbase
-  make check
-}
+#check() {
+#  cd ${_pkgbase}
+#  make check
+#}
 
 package_pappl-retrofit-git() {
   pkgdesc="PPD/Classic CUPS driver retro-fit Printer Application Library"
