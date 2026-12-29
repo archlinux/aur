@@ -1,6 +1,6 @@
 # Maintainer: steven (yakuda) <yakuda@outlook.de>
 pkgname=yakuda-connect
-pkgver=2.0.1
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="Manage WiVRn, VR games and controller bindings on Linux (Rust)"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=('wivrn-server: VR streaming server (core function)'
 provides=('yakuda-connect')
 conflicts=('yakuda-connect-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v${pkgver/_/-}.tar.gz")
-sha256sums=('8fec32bc3aa4c7e3fc42bfea17135f0f72a6e4e2e11ddecde6e3194a974ca281')
+sha256sums=('38cc92023090c0c3f90aacfb4dff6f3926545f561e3df218799c8c75037a504d')
 
 prepare() {
     cd "$pkgname-${pkgver/_/-}"
