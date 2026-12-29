@@ -3,10 +3,10 @@
 
 pkgname=kalker
 pkgver=2.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc="A calculator program that supports user-defined variables, functions, derivation, and integration."
 url="https://github.com/PaddiM8/kalker"
-depends=('gcc-libs' 'mpfr' 'gmp' 'libmpc' 'glibc')
+depends=('libgcc' 'mpfr' 'gmp' 'libmpc' 'glibc')
 makedepends=('cargo')
 arch=('i686' 'x86_64' 'aarch64')
 license=('MIT')
