@@ -4,7 +4,7 @@
 pkgname=jaggermail-bin
 _pkgname=jaggermail
 _upstreamrel=1
-pkgver=2.2.20beta263561000
+pkgver=2.2.20beta263631654
 pkgrel=1
 pkgdesc='Mail, calendar, contacts and tasks for Microsoft 365, Gmail and IMAP (beta)'
 arch=('x86_64')
@@ -48,7 +48,7 @@ conflicts=("$_pkgname")
 # The Native AOT executable and the bundled libraries are already stripped; makepkg must not alter them.
 options=('!strip' '!debug' '!zipman' '!emptydirs' '!lto')
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_upstreamrel-x86_64.pkg.tar.zst")
-sha256sums=('818785fd505afa14715fbc0b72c6fb26c990398fd4ce4d8da50209793928f328')
+sha256sums=('5f11b3059e70df74505e351c5148458d87bfc4bf9338eeed2176a588e4a0427b')
 
 package() {
   cp -a --no-preserve=ownership "$srcdir/usr" "$pkgdir/"

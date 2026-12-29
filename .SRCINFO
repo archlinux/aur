@@ -1,6 +1,6 @@
 pkgbase = jaggermail-bin
 	pkgdesc = Mail, calendar, contacts and tasks for Microsoft 365, Gmail and IMAP (beta)
-	pkgver = 2.2.20beta263561000
+	pkgver = 2.2.20beta263631654
 	pkgrel = 1
 	url = https://github.com/NeySlim/jaggermail
 	arch = x86_64
@@ -34,14 +34,14 @@ pkgbase = jaggermail-bin
 	optdepends = enchant: spell checking in the composer
 	optdepends = hunspell-en_us: English dictionary for spell checking
 	optdepends = krb5: Kerberos (GSSAPI) sign-in
-	provides = jaggermail=2.2.20beta263561000
+	provides = jaggermail=2.2.20beta263631654
 	conflicts = jaggermail
 	options = !strip
 	options = !debug
 	options = !zipman
 	options = !emptydirs
 	options = !lto
-	source = https://github.com/NeySlim/jaggermail/releases/download/v2.2.20beta263561000/jaggermail-2.2.20beta263561000-1-x86_64.pkg.tar.zst
-	sha256sums = 818785fd505afa14715fbc0b72c6fb26c990398fd4ce4d8da50209793928f328
+	source = https://github.com/NeySlim/jaggermail/releases/download/v2.2.20beta263631654/jaggermail-2.2.20beta263631654-1-x86_64.pkg.tar.zst
+	sha256sums = 5f11b3059e70df74505e351c5148458d87bfc4bf9338eeed2176a588e4a0427b
 
 pkgname = jaggermail-bin
