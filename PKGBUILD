@@ -2,14 +2,14 @@
 pkgname=rustman-bin
 pkgver=0.4.1dev54
 _tag="v0.4.1-dev.54"
-pkgrel=1
+pkgrel=2
 pkgdesc="Native, lightweight, open-source API testing desktop client built in Rust"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rust-man-org/rustman"
 license=('MIT')
 depends=(
   'glibc'
-  'gcc-libs'
+  'libgcc'
   'zlib'
   'hicolor-icon-theme'
 )

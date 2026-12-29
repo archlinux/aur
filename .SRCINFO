@@ -1,13 +1,13 @@
 pkgbase = rustman-bin
 	pkgdesc = Native, lightweight, open-source API testing desktop client built in Rust
 	pkgver = 0.4.1dev54
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/rust-man-org/rustman
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = zlib
 	depends = hicolor-icon-theme
 	provides = rustman
