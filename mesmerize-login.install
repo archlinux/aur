@@ -1,0 +1,12 @@
+post_install() {
+  cat <<'EOF'
+==> The Mesmerize login screen is installed and still OFF.
+    Switch it on:   sudo mesmer-login on     (SDDM must be your login manager; the command says so if it is not)
+    Back:           sudo mesmer-login off    (puts back exactly what was there before)
+EOF
+}
+
+pre_remove() {
+  # SDDM must not be left with a theme that is gone
+  /usr/bin/mesmer-login off || true
+}

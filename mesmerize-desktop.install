@@ -1,0 +1,39 @@
+post_install() {
+  cat <<'EOF'
+==> Mesmerize is installed. Log out and pick "Mesmerize" in your login screen's list of sessions.
+    Your other desktops are untouched; stock COSMIC packages were replaced by Mesmerize's.
+
+==> AMD FSR 4 (upscaling of games and video, frame generation) needs AMD's own library, which is not
+    part of Mesmerize. Run this once as your normal user; it shows AMD's terms, asks, and fetches it from AMD:
+        mesmerize-fsr-setup
+    Without it everything else works and the Auto FSR switches in Settings > Displays stay off.
+
+==> An offer: the Mesmerize login screen. It puts your wallpaper video and the glass behind the
+    name-and-password box, in HDR where the screen has it, with the same pointer as the desktop; it waits
+    for a screen that is switched on late. It is a theme and a small compositor setup for SDDM, nothing else
+    is changed, and it is off until you say so:
+        mesmerize-login-bin                  the second package of this recipe: `makepkg -si` has installed it
+                                             already, an AUR helper installs it by this name
+        sudo mesmer-login on                 back to what you had: sudo mesmer-login off
+
+==> GTK programs get the desktop's one title bar only inside the Mesmerize session.
+    Before removing Mesmerize run `mesmer-gtk off` once as your user (it takes back its Flatpak settings).
+EOF
+}
+
+post_upgrade() {
+  [ -e /var/lib/mesmerize/fsr/amd_fidelityfx_upscaler_vk.dll ] || echo '==> AMD FSR is not set up yet: run mesmerize-fsr-setup (see the notes of the first install).'
+}
+
+post_remove() {
+  rm -rf /var/lib/mesmer-gtk
+  # pacman's icon hook leaves its cache file behind in the folders of the icon themes that were ours alone
+  for d in /usr/share/icons/Cosmic "/usr/share/icons/Universe - "*; do
+    [ -d "$d" ] && [ -z "$(ls -A "$d" | grep -vx icon-theme.cache)" ] && rm -rf "$d"
+  done
+  if [ -d /var/lib/mesmerize/fsr ]; then
+    rm -f /var/lib/mesmerize/fsr/amd_fidelityfx_upscaler_vk.dll /var/lib/mesmerize/fsr/AMD-FidelityFX-SDK-*-license.md
+    rmdir /var/lib/mesmerize/fsr /var/lib/mesmerize 2>/dev/null || true
+  fi
+  echo '==> Mesmerize is removed. Settings of yours stay in ~/.config/cosmic and ~/.config/mesmerize; delete them if you like.'
+}
