@@ -1,18 +1,18 @@
 # Maintainer: CPT-Dawn <ping@cptdawn.dev>
 pkgname=vellum
-pkgver=2.0.3
+pkgver=2.0.4
 pkgrel=1
-pkgdesc="Featherweight wallpaper manager for Wayland: a tiny daemon, CLI and TUI"
+pkgdesc="Featherweight Wayland wallpaper daemon: 2.5 MiB idle, zero wakeups, smooth transitions, rotation and a TUI"
 arch=('x86_64' 'aarch64')
 url="https://github.com/CPT-Dawn/Vellum"
 license=('MIT OR Apache-2.0')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 conflicts=('vellum-bin' 'vellum-git')
-_tag=v2.0.3
-_srcdir=Vellum-2.0.3
+_tag=v2.0.4
+_srcdir=Vellum-2.0.4
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('aaae24d27c03c7075993501e2963918ee24e170c27eb9808a174d9655484f703')
+sha256sums=('42d02fb47033b664b31c0ab7f401eace871f6a9efe3874f15a6ef0e5439797fe')
 
 prepare() {
   cd "$_srcdir"
