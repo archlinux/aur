@@ -3,7 +3,7 @@
 # This PKGBUILD is heavily inspired by the cudatext-gtk2-bin package by ragouel
 pkgname=cudatext-qt5-bin
 _pkgname=cudatext
-pkgver=1.242.1.5
+pkgver=1.242.3.1
 pkgrel=0
 pkgdesc="Cross-platform text editor, written in Lazarus. Qt5 edition."
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('cudatext')
 conflicts=('cudatext')
 options=('!strip')
 source=("https://sourceforge.net/projects/cudatext/files/release/${pkgver}/cudatext-linux-qt5-amd64-${pkgver}.tar.xz")
-sha256sums=('cf4828b36bda6206d45f422e89430cb822e7b2ac1eccb4ad33cb34002201c791')
+sha256sums=('7f6a49f83026f5979b041c0d42fc2f2be54ccf5ac2e80dd648b3d547bbc8eb8f')
 
 prepare() {
 	echo "Creating desktop file"
