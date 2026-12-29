@@ -1,7 +1,7 @@
 # Maintainer: jagrat7 <https://github.com/jagrat7>
 
 pkgname=argghh-bin
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="AUR helper that asks one question, a port of yay written in Blood"
 arch=(x86_64)
@@ -14,7 +14,7 @@ provides=("argghh=$pkgver")
 conflicts=(argghh)
 options=(!strip !debug)
 source=("$url/releases/download/v$pkgver/argghh-$pkgver-x86_64.tar.gz")
-sha256sums=('f948b1776b699de69c41942c40aa3e29d5d2cd1cf092be7488553a296b1cbaec')
+sha256sums=('42db356297cad3c2f431a69335d09fd6187d304842379a57a63aa5be3dea3d9e')
 
 package() {
   cp -r "argghh-$pkgver/usr" "$pkgdir/"

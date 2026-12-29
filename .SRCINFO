@@ -1,6 +1,6 @@
 pkgbase = argghh-bin
 	pkgdesc = AUR helper that asks one question, a port of yay written in Blood
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/jagrat7/argghh
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = argghh-bin
 	depends = pacman
 	optdepends = sudo: to install and remove packages
 	optdepends = base-devel: to build AUR packages
-	provides = argghh=0.1.2
+	provides = argghh=0.1.3
 	conflicts = argghh
 	options = !strip
 	options = !debug
-	source = https://github.com/jagrat7/argghh/releases/download/v0.1.2/argghh-0.1.2-x86_64.tar.gz
-	sha256sums = f948b1776b699de69c41942c40aa3e29d5d2cd1cf092be7488553a296b1cbaec
+	source = https://github.com/jagrat7/argghh/releases/download/v0.1.3/argghh-0.1.3-x86_64.tar.gz
+	sha256sums = 42db356297cad3c2f431a69335d09fd6187d304842379a57a63aa5be3dea3d9e
 
 pkgname = argghh-bin
