@@ -1,7 +1,7 @@
 # Maintainer: danalec
 pkgname=rgy-search-git
 install='rgy-search-git.install'
-pkgver=0.9.1.r0
+pkgver=0.9.2.r0
 pkgrel=1
 pkgdesc="Whole-filesystem name search and content search in one stack (built from source, local SIMD)"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,6 @@ optdepends=(
     'fontconfig: system font discovery for the CAS font picker'
     'libglvnd: optional hardware-accelerated 2D/3D plots (calc.plot_gpu = true)'
     'mesa: OpenGL/EGL drivers for optional GPU plots (calc.plot_gpu = true)'
-    'glib2: provides gdbus for Wayland GlobalShortcuts portal support'
     'xdg-desktop-portal: Wayland GlobalShortcuts portal backend (KDE, GNOME, Hyprland)'
 )
 provides=('rgy-search' 'rgy-search-bin')
@@ -78,6 +77,9 @@ package() {
     install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
     install -Dm644 MANUAL.md "${pkgdir}/usr/share/doc/${pkgname}/MANUAL.md"
     install -Dm644 FORMATS.md "${pkgdir}/usr/share/doc/${pkgname}/FORMATS.md"
+    if [[ -f PRIVACY.md ]]; then
+        install -Dm644 PRIVACY.md "${pkgdir}/usr/share/doc/${pkgname}/PRIVACY.md"
+    fi
     if [[ -d docs ]]; then
         install -d "${pkgdir}/usr/share/doc/${pkgname}/docs"
         cp -a docs/. "${pkgdir}/usr/share/doc/${pkgname}/docs/"
