@@ -4,7 +4,7 @@
 # shellcheck shell=bash
 
 pkgname=ghidra-mcp
-pkgver=7.2.0
+pkgver=7.3.0
 pkgrel=1
 pkgdesc="MCP server for Ghidra: a Ghidra extension with an HTTP API for reverse engineering, and the MCP bridge to it"
 arch=(any)
@@ -41,8 +41,8 @@ checkdepends=(
 optdepends=('python-rich: coloured log output of the bridge')
 conflicts=(ghidra-mcp-git)
 source=("git+$url.git#tag=v$pkgver")
-sha512sums=('68f45a34c025c36c0c6bfbf26f9b6d8c0212bdfee22e745868b1a53d2289ab589eee9e2fee37fb910a13cbaf7412700a44fc24b28fa8ad5212d8c37e242e4c52')
-b2sums=('0528d714157f80c790d2090fb3f9e92c4a96e12ec2f8a88541e725be9dc1abc78c3d4779495fb5011b1772bddaac582fd247fb3f066290c12cff4373167448f5')
+sha512sums=('9039b5591a3e361e190d48d61a6b45e2a5e3ea80024a243696107b4fc9757569f88cc5347550d93a7e507a43554f98b8c2579ea92cf4720550fb95878d319bfc')
+b2sums=('6b10b9b71760339c71fccbbdd63552228b7e20a8326ff225ef04b62d8bb7d3f7bef43ef79605ef76f17bba715f56fe0b164eb90d4b3745b95110ce6cb58921b8')
 
 prepare() {
   cd "$pkgname" || exit
