@@ -1,7 +1,7 @@
 # Maintainer: gimgiwer <gimgiwer@gmail.com>
 
 pkgname=wayfix-bin
-pkgver=2.5.0
+pkgver=3.0.0
 pkgrel=1
 pkgdesc="Fix text typed in the wrong keyboard layout on Wayland with a single hotkey"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ conflicts=('wayfix' 'wayfix-git' 'layout-switcher' 'layout-switcher-git')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/wayfix-v$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/wayfix-v$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('7ab3e0b6e5ac0a4fca744dd04945ac9ced40b1d4f7ded91dcd4a68d68ce273f0')
-sha256sums_aarch64=('1a4eb2825898f380302021446d3867a5eb6cf3082dc59daea197811a8e58c9cd')
+sha256sums_x86_64=('48645b4c3ef069d3235a0ff847148efa85e269da8bcc4fd4f816cf3989d15cbe')
+sha256sums_aarch64=('ad36e419acce0cdb2f29e9a837b00e0dccd96e0fac1dc14b5cd03d5f2208a07c')
 install=wayfix.install
 
 package() {
@@ -30,6 +30,9 @@ package() {
   sed -i 's|^ExecStart=%h/.local/bin/|ExecStart=/usr/bin/|' "$pkgdir/usr/lib/systemd/user/wayfix.service"
   ln -s wayfix.service "$pkgdir/usr/lib/systemd/user/layout-switcher.service"
   install -Dm644 README.md "$pkgdir/usr/share/doc/wayfix/README.md"
+  if [[ -f README-ru.md ]]; then
+    install -Dm644 README-ru.md "$pkgdir/usr/share/doc/wayfix/README-ru.md"
+  fi
   install -Dm644 layouts/*.toml -t "$pkgdir/usr/share/doc/wayfix/layouts"
   install -Dm644 LICENSE *.COPYING -t "$pkgdir/usr/share/licenses/$pkgname"
 }
