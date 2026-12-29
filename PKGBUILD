@@ -3,12 +3,12 @@
 _gpuarch=gfx110X
 pkgname="rocm-nightly-${_gpuarch,,}-bin"
 pkgver=10.4.0a20261229
-pkgrel=1
+pkgrel=2
 pkgdesc="AMD ROCm Nightly Release (${_gpuarch}) - Monolithic Install"
 arch=('x86_64')
 url="https://nightly.repo.amd.com"
 license=('MIT' 'custom:LicenseRef-ROCm-EULA')
-depends=('glibc' 'gcc-libs' 'python-pyelftools' 'python')
+depends=('glibc' 'libgcc' 'libstdc++' 'libatomic' 'libquadmath' 'python-pyelftools' 'python')
 
 # 官方源冲突列表：涵盖了 Core, Compilers, HIP, Math Libs, ML, Tools 等
 _rocm_packages=(
