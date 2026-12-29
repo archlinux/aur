@@ -6,7 +6,7 @@ _appname=pstr
 pkgname=${_pkgname}-bin
 pkgdesc="A modern open-source terminal email client designed for productivity"
 
-pkgver=1.0.2
+pkgver=1.1.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,8 +25,8 @@ options=('!strip')
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_Linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_Linux_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('8650749ac7d0d4ef953cab75e1e41146170adf5a17fa4b84952b1a9035cad82b')
-sha256sums_aarch64=('ff00fb1677c86586580d271d89788f7014e4fde9419e82f8a7c4dab5f09bb915')
+sha256sums_x86_64=('32f82b810550fea2104447fef969afc51011fd89d9db82daeb432dc028b5262c')
+sha256sums_aarch64=('95efeaf70ce3cc06d247647531d5cf212b4e41260afd8dc35dca091ca040f5a3')
 
 
 package() {
