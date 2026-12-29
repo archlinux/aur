@@ -1,0 +1,19 @@
+pkgbase = ya-contest-git
+	pkgdesc = Logger for HF and VHF contests, multi-platform. A single window that adapts to the screen. by Costantino IC8TEM (precompiled)
+	pkgver = 0.9.3
+	pkgrel = 1
+	url = https://github.com/ic8tem/YA-CONTEST
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	provides = ya-contest
+	conflicts = ya-contest
+	noextract = ya-contest-0.9.3-1-x86_64.pkg.tar.zst
+	noextract = ya-contest-0.9.3-1-aarch64.pkg.tar.zst
+	options = !strip
+	source_x86_64 = https://github.com/ic8tem/YA-CONTEST/releases/download/v0.9.3/ya-contest-0.9.3-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 772a99533715fccdde1aea0f0b7ef45767875a76448c43ca37d0aafc7370b170
+	source_aarch64 = https://github.com/ic8tem/YA-CONTEST/releases/download/v0.9.3/ya-contest-0.9.3-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = a4faad25597faf306c7a28daf8050ad511917aa9c91f56e7420f7b243c109dd8
+
+pkgname = ya-contest-git
