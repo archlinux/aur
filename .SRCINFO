@@ -1,6 +1,6 @@
 pkgbase = lib32-vkpost
 	pkgdesc = A Vulkan and OpenGL Post Processing Layer For Linux (32-bit). Next Gen vkBasalt.
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/KowabungaOfficial/vkPost
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = lib32-vkpost
 	optdepends = lib32-wayland: key bindings in native Wayland games
 	optdepends = lib32-libxkbcommon: key bindings in native Wayland games
 	optdepends = vkpost: default config at /etc/vkPost.conf and the vkpost launcher
-	source = vkPost-1.3.0.tar.gz::https://github.com/KowabungaOfficial/vkPost/archive/refs/tags/v1.3.0.tar.gz
-	b2sums = 365e0f927db9e99ad485da1a20823107afcd376316b9865ae647144399f33fedcc050a41b0b297f3eb243a95352f53bb63287593d4d63818f06a259e2bc1e5b8
+	source = vkPost-1.3.1.tar.gz::https://github.com/KowabungaOfficial/vkPost/archive/refs/tags/v1.3.1.tar.gz
+	b2sums = 88824191f866b78501e77c59cbfb4aea8df02625890eb93bbb975bc172e69b9fb5e495e417dcd40322600e348ef5d57821771984ce3973ef7661db7cad27425e
 
 pkgname = lib32-vkpost
