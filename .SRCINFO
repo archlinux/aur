@@ -1,6 +1,6 @@
 pkgbase = openssh-gui-git
 	pkgdesc = SSH key manager with a GUI: keys, SSH config, known_hosts, authorized_keys and SSH agent (built from the latest source)
-	pkgver = 3.6.0
+	pkgver = 3.7.0
 	pkgrel = 1
 	url = https://frequency403.github.io/OpenSSH-GUI/
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = openssh-gui-git
 	depends = libxrandr
 	depends = openssl
 	optdepends = openssh: SSH agent
-	provides = openssh-gui=3.6.0
+	provides = openssh-gui=3.7.0
 	conflicts = openssh-gui
 	options = !strip
 	options = !debug
