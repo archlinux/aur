@@ -3,7 +3,7 @@
 
 pkgname=inventcraft-bin
 pkgver=0.6.9
-pkgrel=2
+pkgrel=1
 pkgdesc='Parametric CAD for design and metal fabrication; familiar for Autodesk Inventor users'
 arch=('x86_64')
 url='https://github.com/Artis-98/inventcraft'
@@ -48,7 +48,6 @@ source_x86_64=(
   "InventCraft-${pkgver}-linux-x86_64.tar.gz::https://github.com/Artis-98/inventcraft/releases/download/v${pkgver}/InventCraft-${pkgver}-linux-x86_64.tar.gz"
 )
 sha256sums_x86_64=('2a47e03c5fad5e94a8ad10a53595d0436aa7af70f36587c862c1921d3872b035')
-
 package() {
   local appdir="${srcdir}/InventCraft"
 
