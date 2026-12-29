@@ -1,7 +1,7 @@
 pkgbase = qualcomm-software-center
 	pkgdesc = Qualcomm Software Center - Discover and download software distributions, service tasks, tools and change requests
 	pkgver = 1.35.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.qualcomm.com/developer/software/qualcomm-software-center
 	install = qualcomm-software-center.install
 	arch = x86_64
@@ -15,6 +15,6 @@ pkgbase = qualcomm-software-center
 	source = qualcomm-software-center.install
 	sha256sums = 7a7c02b8309a8188d59f94bca7922dea4f391eb0c16f459b9ab04d2401d3570a
 	sha256sums = 0fc617df91468164544287aefecc2ed2d46be6883ae391df23d56c1c00b02d44
-	sha256sums = 98afada75658fbd6b03a53f0e09120b18b236b09965a8acecbf14aceead081f5
+	sha256sums = 78271a26954a5a13635a1964a37fda8daf85ebe9ab359e1dc53331a452f86088
 
 pkgname = qualcomm-software-center
