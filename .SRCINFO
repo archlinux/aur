@@ -1,7 +1,7 @@
 pkgbase = quorate
 	pkgdesc = Desktop client for Proxmox VE clusters
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mtnezm/quorate
 	arch = x86_64
 	license = MIT
