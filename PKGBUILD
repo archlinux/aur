@@ -2,7 +2,7 @@
 # Contributor: Gaoyang Zhang <gy@blurgy.xyz>
 
 pkgname=wakapi-bin
-pkgver=2.20.1
+pkgver=2.20.2
 pkgrel=1
 pkgdesc='Minimalist, self-hosted WakaTime-compatible backend for coding statistics (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ sha256sums=('852bcc033a46c62f99fb5ffd43b3241ba2c0c440c6034aa2114505f2c4f03c4a'
             '296f68749d74cade4a3ec57fc58f88685a5f0343b5f945b463f5d8cab43b6f57'
             '043203cae2a37ef0f1133b16a1b6c27c93669bde84824992304c0b355636dcbe'
             '8709709b8a3f1d7be8e2a33f663377369c128f0c8125cfec817f581b16110551')
-sha256sums_x86_64=('f555d5abb6b8c307e40d3a68e74e88cf360254a7a05b7dbae44519a29ffd6030')
-sha256sums_aarch64=('5250269214c4e2d2a7f68d18b19b5dc76cfaf15644b0b062c142af89c2f33350')
+sha256sums_x86_64=('e855e5e4332acfc50677415e85f75e191dbf2ea1a98ddc6730e78af369a4542c')
+sha256sums_aarch64=('0f3245dc00322f42abb3546b31bd42df9e9c57796b4122f9eafe863fb3ae67b2')
 
 package() {
   install -Dm755 wakapi -t "${pkgdir}/usr/bin"
