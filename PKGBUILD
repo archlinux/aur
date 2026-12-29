@@ -2,7 +2,7 @@
 # Contributor: Nebulosa  <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=xwayland-satellite-nosystemd
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 pkgdesc="Xwayland outside your Wayland (without systemd feature)"
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(
   'libxcb'
   'xcb-util-cursor'
   'xorg-xwayland'
-  'gcc-libs'
+  'libgcc'
   'glibc'
 )
 makedepends=(
@@ -23,9 +23,9 @@ makedepends=(
 provides=("xwayland-satellite=$pkgver")
 conflicts=("xwayland-satellite")
 options=()
-_tag=8d135d3b2854b30fd01ea6cd6c27e523dd50a839 # git rev-parse v${pkgver}
+_tag=7d22204b40fa1273630a1f29cf49fb3e33a4d2ee # git rev-parse v${pkgver}
 source=("git+${url}.git#tag=${_tag}")
-sha256sums=('fcc2e476f5eb5ab3fbcc61fd3992b2a39144f63f3ae78a60cd5eac0383f09f98')
+sha256sums=('a5eb27a15a80a616b40ecb1b36375f1722da084208d86bce54bc2c270c19b0df')
 
 prepare() {
   cd "$srcdir/xwayland-satellite"
