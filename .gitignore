@@ -3,3 +3,4 @@ pkg/*
 *.tar.gz
 *.zst
 *.zip
+*.save
