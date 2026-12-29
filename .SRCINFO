@@ -1,14 +1,15 @@
 pkgbase = python-nemo-toolkit
 	pkgdesc = NeMo - a toolkit for Conversational AI and Speech/NLP processing by NVIDIA
 	pkgver = 3.1.0
-	pkgrel = 2
-	url = https://github.com/nvidia/nemo
+	pkgrel = 3
+	url = https://github.com/NVIDIA-NeMo/Speech
 	arch = any
 	license = Apache-2.0
+	checkdepends = python-pytest
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
-	depends = python
+	depends = python>=3.12
 	depends = python-numpy
 	depends = python-pytorch
 	depends = python-tqdm
@@ -17,43 +18,41 @@ pkgbase = python-nemo-toolkit
 	depends = python-huggingface-hub
 	depends = python-fsspec
 	depends = python-onnx
-	depends = python-numexpr
-	depends = python-dateutil
-	depends = python-ruamel-yaml
 	depends = python-setuptools
 	depends = tensorboard
 	depends = python-wrapt
-	depends = wget
-	depends = python-pytest
 	depends = python-datasets
-	depends = python-onnxruntime
 	depends = python-sentencepiece
-	depends = python-websockets
-	depends = python-h5py
-	depends = python-tiktoken
 	depends = python-soundfile
 	depends = python-psutil
 	depends = python-torchaudio
 	depends = python-librosa
 	depends = python-einops
-	depends = python-torchvision
 	depends = python-filelock
 	depends = python-smart_open
 	depends = python-text-unidecode
 	depends = python-lhotse>=2
+	depends = python-cuda-bindings
+	depends = python-braceexpand
+	depends = python-kaldialign
+	depends = python-pandas
+	depends = python-scipy
+	depends = python-hydra-core
+	depends = python-omegaconf
+	depends = python-numba
+	depends = python-transformers
+	depends = python-pytorch-lightning
+	depends = python-torchmetrics
+	depends = python-webdataset
+	depends = python-lightning>=2.6.6
 	optdepends = python-nv-one-logger-core>=2.3.1: Lightning telemetry
 	optdepends = python-nv-one-logger-training-telemetry>=2.3.1: Lightning telemetry
 	optdepends = python-nv-one-logger-pytorch-lightning-integration>=2.3.1: Lightning telemetry
-	optdepends = python-numba: GPU/CPU acceleration
-	optdepends = python-transformers: NLP models (core extra)
-	optdepends = python-hydra-core: config management (core extra)
-	optdepends = python-omegaconf: structured config (core extra)
-	optdepends = python-torchmetrics: metrics tracking (AUR: python-torchmetrics)
-	optdepends = python-webdataset: streaming dataset support (AUR: python-webdataset)
-	optdepends = python-lightning>=2.6.6: Lightning-based collections such as ASR
 	source = https://files.pythonhosted.org/packages/fe/1c/17582d9d066a18b774cdcf612ed762ae904155439bbf35a74d34c07fe1b4/nemo_toolkit-3.1.0.tar.gz
 	source = streaming.patch
+	source = test_eou_output.py
 	sha256sums = cf1b895b208e66357215155521bed873cdf712094f14400fc99660f28c1c8495
 	sha256sums = eb4a5216c933ad91b2efc97170996afa574c4ed512879c468e5c050f2dcfd86a
+	sha256sums = 38cac8c10d5e26dd57ad2d6db2410a3067d3888e99a63e9b1485250d8072f501
 
 pkgname = python-nemo-toolkit
