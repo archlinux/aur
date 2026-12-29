@@ -2,10 +2,9 @@
 
 pkgname=kadenza
 pkgver=0.4.3
-pkgrel=2
+pkgrel=3
 pkgdesc="Native Apple Music client built with Qt 6 and Kirigami"
-# electron45-castlab-bin is only packaged for x86_64.
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url="https://github.com/timpalpant/kadenza"
 license=('GPL-3.0-or-later')
 # electron45-castlab is Electron with Widevine support, which full playback

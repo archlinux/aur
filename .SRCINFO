@@ -1,9 +1,10 @@
 pkgbase = kadenza
 	pkgdesc = Native Apple Music client built with Qt 6 and Kirigami
 	pkgver = 0.4.3
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/timpalpant/kadenza
 	arch = x86_64
+	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cmake
 	makedepends = ninja
