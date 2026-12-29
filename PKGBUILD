@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="GUI regression tests from plain YAML: replay input, compare screens, measure latency"
 
-pkgver=0.16.2
+pkgver=0.17.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ _pkgsrc="${_gitname}-${pkgver}"
 source=("${_pkgsrc}-checksums.txt::${_ghurl}/releases/download/${_gitversion}/checksums.txt")
 source_x86_64=("${_pkgsrc}-${arch[0]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgsrc}-${arch[1]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[1]}.tar.gz")
-sha256sums=('d298bed021b333de48610736b8e9981951c2e1aac2a16c2934811f4995178ab7')
-sha256sums_x86_64=('2572821be6f362d0b3f9d77d6fc49996a029a8131294caa7d192e42efacd8e71')
-sha256sums_aarch64=('5b9b71d83650dda183b9d011a32fdbffe6ff588b79d4f0141f1d397f9b064114')
+sha256sums=('a0b82f3e216b5e067c9faf0e1d5798ce05befd3d2647374742e82bd2cd5d0283')
+sha256sums_x86_64=('a76ebe2246169c20069d85b245015752ac6f664325d987847eb6910a358e8b0d')
+sha256sums_aarch64=('a7559c658437bd885bca5a3281af537d11d8805be8c1ced011d5704e2f68b181')
 
 
 verify() {
