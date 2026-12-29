@@ -3,9 +3,9 @@
 _pkgauthor=yuuki
 _pkgname=tcpulse
 pkgname=${_pkgname}-bin
-pkgdesc="A TCP/UDP load generator that provides fine-grained, flow-level control in Go"
+pkgdesc="A concurrent TCP/UDP load generator that provides fine-grained, flow-level control over connection establishment and data transfer."
 
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -22,8 +22,8 @@ conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('afce81d4fa71d384810754c73eae2b58a395bedc97daad52696c7e68b017c492')
-sha256sums_aarch64=('5f51bbd70eb71cdd9909e044b7bb2f9574f6cf432b384ec06ab01648e0dbbc53')
+sha256sums_x86_64=('7c1a2a385bcbf91024988a6cb95888afbf8362e0f80a9992430a0cc286041873')
+sha256sums_aarch64=('b4cf5d4247fd638a42847964d794a6186f13b54b6365221c836850f201772225')
 
 
 package() {
