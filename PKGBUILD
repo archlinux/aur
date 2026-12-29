@@ -1,0 +1,34 @@
+pkgname=greetd-drmgreet-git
+pkgver=r41.gd021dc0156d7
+pkgrel=1
+pkgdesc='DRM/KMS greeter for greetd'
+arch=('x86_64')
+url='https://github.com/McbeEringi/drmgreet'
+license=('MIT')
+depends=('coreutils' 'fontconfig' 'glibc' 'greetd' 'libgcc' 'libglvnd' 'mesa' 'ttf-font')
+makedepends=('cargo' 'git' 'pkgconf')
+provides=('drmgreet' 'drmgreet-git')
+conflicts=('drmgreet' 'drmgreet-git')
+source=("drmgreet::git+${url}.git#branch=main")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd drmgreet
+    printf 'r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short=12 HEAD)"
+}
+
+prepare() {
+    cd drmgreet
+    cargo fetch --locked --target "${CARCH}-unknown-linux-gnu"
+}
+
+build() {
+    cd drmgreet
+    CARGO_NET_OFFLINE=true make build
+}
+
+package() {
+    cd drmgreet
+    CARGO_NET_OFFLINE=true make install PREFIX=/usr DESTDIR="$pkgdir"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
