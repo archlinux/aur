@@ -1,6 +1,6 @@
 # Maintainer: Boux
 pkgname=vkbasalt-overlay-git
-pkgver=r649.e2eca60
+pkgver=r658.083298f
 pkgrel=1
 pkgdesc="Vulkan post-processing layer with in-game ImGui overlay for real-time effect configuration"
 arch=('x86_64')
@@ -9,8 +9,6 @@ license=('zlib')
 depends=('gcc-libs' 'glslang' 'libx11' 'libxi' 'libxkbcommon' 'wayland')
 makedepends=('git' 'meson' 'ninja' 'spirv-headers' 'vulkan-headers' 'wayland-protocols')
 optdepends=('reshade-shaders-git')
-provides=('vkbasalt')
-conflicts=('vkbasalt' 'vkbasalt-git')
 source=("${pkgname}::git+https://github.com/Boux/vkBasalt_overlay.git")
 sha256sums=('SKIP')
 

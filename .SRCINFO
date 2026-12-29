@@ -1,6 +1,6 @@
 pkgbase = vkbasalt-overlay-git
 	pkgdesc = Vulkan post-processing layer with in-game ImGui overlay for real-time effect configuration
-	pkgver = r649.e2eca60
+	pkgver = r658.083298f
 	pkgrel = 1
 	url = https://github.com/Boux/vkBasalt_overlay
 	arch = x86_64
@@ -18,9 +18,6 @@ pkgbase = vkbasalt-overlay-git
 	depends = libxkbcommon
 	depends = wayland
 	optdepends = reshade-shaders-git
-	provides = vkbasalt
-	conflicts = vkbasalt
-	conflicts = vkbasalt-git
 	source = vkbasalt-overlay-git::git+https://github.com/Boux/vkBasalt_overlay.git
 	sha256sums = SKIP
 
