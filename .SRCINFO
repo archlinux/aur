@@ -1,6 +1,6 @@
 pkgbase = deskfleet-bin
 	pkgdesc = Manage a team's AI agents and working environments across machines
-	pkgver = 0.39.2
+	pkgver = 0.39.3
 	pkgrel = 1
 	url = https://github.com/yet-another-ai/deskfleet
 	arch = x86_64
@@ -43,7 +43,7 @@ pkgbase = deskfleet-bin
 	optdepends = gst-plugin-va: remote desktop VA-API encoding with a compatible driver
 	optdepends = gst-plugin-pipewire: Wayland remote desktop capture
 	optdepends = xdg-desktop-portal: Wayland permissions with a compatible desktop portal backend
-	provides = deskfleet=0.39.2
+	provides = deskfleet=0.39.3
 	conflicts = deskfleet
 	options = !strip
 	options = !debug
@@ -61,9 +61,9 @@ pkgbase = deskfleet-bin
 	sha256sums = 4e0cede1b4c3a9c8395c0a2d908c74883966e4706ca296834844c1e88ce95201
 	sha256sums = dc1810de68504c499ce46ac842fbe4e3e324e5b76c8564c1013ade5dc997dd5e
 	sha256sums = 2b3a66be0c474a6d1af484a17184ac3fd7091bef983744f48cbdabf05533aab8
-	source_x86_64 = https://github.com/yet-another-ai/deskfleet/releases/download/v0.39.2/deskfleet-0.39.2-linux-x64.tar.gz
-	sha256sums_x86_64 = fb5771790eafeee4914a9fe1378b7a2231ced1d02db8cbe2627f7ce3980c6e58
-	source_aarch64 = https://github.com/yet-another-ai/deskfleet/releases/download/v0.39.2/deskfleet-0.39.2-linux-arm64.tar.gz
-	sha256sums_aarch64 = 231b013639a317f57227719d128d8d61a2f14abadf0f9856cc87d2939270ec35
+	source_x86_64 = https://github.com/yet-another-ai/deskfleet/releases/download/v0.39.3/deskfleet-0.39.3-linux-x64.tar.gz
+	sha256sums_x86_64 = 53146af0b3e50dff79e55e5d391416e2b5a1f124a8b3058e164b4e98f3c8677d
+	source_aarch64 = https://github.com/yet-another-ai/deskfleet/releases/download/v0.39.3/deskfleet-0.39.3-linux-arm64.tar.gz
+	sha256sums_aarch64 = 3e9e020fc43e4c8cc2298bfc629fa90a6cf59ff44c1058520ca53d0d5f16c9fe
 
 pkgname = deskfleet-bin
