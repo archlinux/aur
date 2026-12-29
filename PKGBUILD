@@ -3,13 +3,13 @@
 _pkgname=tsunami-security-scanner-plugins
 pkgname=google-tsunami-security-scanner-plugins-git
 pkgver=r1717.ad06b823
-pkgrel=1
+pkgrel=2
 pkgdesc="A central repository for many useful Tsunami Security Scanner plugins"
 arch=(any)
 url="https://github.com/google/tsunami-security-scanner-plugins"
 license=('Apache-2.0')
-makedepends=('git')
-depends=('jre11-openjdk')
+makedepends=('git' 'jdk21-openjdk' 'gradle8' 'protobuf')
+depends=('java-runtime>=21')
 source=("git+${url}.git")
 
 sha256sums=('SKIP')
@@ -19,25 +19,29 @@ pkgver() {
   printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
-build() {
-    for plugin_dir in $(find ${srcdir} -name 'gradlew' -print0 | xargs -0 -n1 dirname | sort --unique) ; do
-      plugin_name="${plugin_dir##*"${srcdir}/"}"
-      printf "\nBuilding ${plugin_name} ...\n"
-    
-      pushd "${plugin_dir}" >/dev/null
-    
-      ./gradlew build -x test
-    
-      popd >/dev/null
-    done
+prepare() {
+  cd "$_pkgname"
+  find community doyensec facebook google govtech templated -name build.gradle \
+    -printf 'includeBuild "%h"\n' > settings.gradle
+
+  cat > build.gradle <<'EOF'
+tasks.register('assemblePlugins', Sync) {
+    into layout.buildDirectory.dir('plugins')
+    gradle.includedBuilds.each { plugin ->
+        dependsOn plugin.task(':jar')
+        from("${plugin.projectDir}/build/libs") { include '*.jar' }
+    }
 }
+EOF
+}
+
+build() {
+  cd "$_pkgname"
+  JAVA_HOME=/usr/lib/jvm/java-21-openjdk gradle8 -Dorg.gradle.jvmargs=-Xmx1g assemblePlugins
+}
+
 package() {
-    appdir="${pkgdir}/opt/${_pkgname}"
-    mkdir -p "${appdir}"
-    readarray -d '' jar < <(find "${srcdir}" -name '*.jar' -print0)
-    for jar_path in "${jar[@]}" ; do
-      jar_filename="${jar_path##*/}"
-      install ${jar_path} "${appdir}/${jar_filename}"
-    done
+  cd "$_pkgname"
+  install -Dm644 -t "$pkgdir/opt/$_pkgname" build/plugins/*.jar
 }
 
