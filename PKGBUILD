@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Unofficial WhatsApp client for the terminal, with vim keys"
 
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('e963f13fb42d2237e6acf11552999534cd6d0832c47adb8fe71e2553b109248a')
-sha256sums_aarch64=('13546c13ee8ede5438f8a27f3d6a56b183d43aba1ed3d3ece91a67c3e412298e')
+sha256sums_x86_64=('eb638ba3eafc031f7208e66aef4802d2efd0f37b43c197fddb7e8f093ecb0c0b')
+sha256sums_aarch64=('38e937c45567fe8e4169c058af6f736e373fc3ec0c3c8b7e079ae649e7d98429')
 
 
 package() {
