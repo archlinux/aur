@@ -1,0 +1,7 @@
+*.sync-conflict-*
+.claude-flow/
+pkg/
+src/
+*.tar.gz
+*.pkg.tar.zst
+*.log
