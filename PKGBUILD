@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=craft-anything-nightly-bin
-pkgver=0.7.0.nightly.20261228.52248794489.1.gcd7cd1389485
+pkgver=0.7.0.nightly.20261229.52473718903.1.g58eb759543b0
 pkgrel=1
 pkgdesc="Craft Anything creative suite tool - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/craft-anything"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/craft-anything/releases/download/v0.7.0-nightly.20261228.52248794489.1.gcd7cd1389485/craft-anything-0.7.0-nightly.20261228.52248794489.1.gcd7cd1389485-linux-x86_64-nightly.tar.gz")
-sha256sums=('a8b62e9dcb88d2dea3f188a80353ae52e7f0ce7269372e5d1a3447d9ab3db4d0')
+source=("https://github.com/storytold/craft-anything/releases/download/v0.7.0-nightly.20261229.52473718903.1.g58eb759543b0/craft-anything-0.7.0-nightly.20261229.52473718903.1.g58eb759543b0-linux-x86_64-nightly.tar.gz")
+sha256sums=('f0c35d48bc47d108c6282339539d8ed4fb866fee3f39040b7e87f708529c205b')
 
 package() {
     install -Dm755 "craft-anything" "$pkgdir/usr/bin/craft-anything-nightly"
