@@ -1,6 +1,6 @@
 pkgbase = openssh-gui-bin
 	pkgdesc = SSH key manager with a GUI: keys, SSH config, known_hosts, authorized_keys and SSH agent (release build)
-	pkgver = 3.5.0
+	pkgver = 3.6.0
 	pkgrel = 1
 	url = https://frequency403.github.io/OpenSSH-GUI/
 	arch = x86_64
@@ -20,16 +20,16 @@ pkgbase = openssh-gui-bin
 	depends = libxrandr
 	depends = openssl
 	optdepends = openssh: SSH agent
-	provides = openssh-gui=3.5.0
+	provides = openssh-gui=3.6.0
 	conflicts = openssh-gui
 	options = !strip
 	options = !debug
-	source = openssh-gui-3.5.0::https://github.com/frequency403/OpenSSH-GUI/releases/download/v3.5.0/OpenSSH-GUI-linux-x64
-	source = openssh-gui-3.5.0.svg::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.5.0/images/openssh-gui.svg
-	source = openssh-gui-3.5.0.png::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.5.0/packaging/appicon.png
-	source = openssh-gui-3.5.0.desktop::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.5.0/openssh-gui.desktop
-	source = LICENSE-3.5.0::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.5.0/LICENSE
-	sha256sums = 527d1914d69c00790a22d66251e8687093bbcdd1dabbe4dfc283b554fd7499c7
+	source = openssh-gui-3.6.0::https://github.com/frequency403/OpenSSH-GUI/releases/download/v3.6.0/OpenSSH-GUI-linux-x64
+	source = openssh-gui-3.6.0.svg::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.6.0/images/openssh-gui.svg
+	source = openssh-gui-3.6.0.png::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.6.0/packaging/appicon.png
+	source = openssh-gui-3.6.0.desktop::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.6.0/openssh-gui.desktop
+	source = LICENSE-3.6.0::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.6.0/LICENSE
+	sha256sums = 0a902a10efa292a677390a3e641785911abbb050b966a91df2f4a17cdf24b275
 	sha256sums = 9c0a7832334523908dd6e23578f093093c702bc1fee3c8069d8d379f474596af
 	sha256sums = 19d7c119dcd8aaf1b2bac47325ebf73ac4b32bb3f757e62276a154845be49774
 	sha256sums = 06b2f0e1639a8ea7195b0df09686e1af0d3a3116115aeeb636fce9fb319677d4
