@@ -5,7 +5,7 @@ pkgrel=1
 pkgdesc="Minimal native GPU terminal emulator written in Blood"
 arch=('x86_64')
 url="https://github.com/0x7C2f/bloodshell"
-license=('LicenseRef-custom')
+license=('MIT')
 depends=(
   'wgpu-native>=29'
   'wayland'
