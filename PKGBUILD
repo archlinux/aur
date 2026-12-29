@@ -2,18 +2,18 @@
 
 pkgname=fortran-fpm
 pkgver=0.14.0
-pkgrel=2
+pkgrel=3
 epoch=
 pkgdesc="A Fortran package manager and build system"
-arch=('any')
+arch=('x86_64')
 url="https://fpm.fortran-lang.org/"
 license=('MIT')
 groups=()
-depends=("git")
-makedepends=("gcc-fortran")
+depends=(git glibc libgfortran libgomp)
+makedepends=(gcc-fortran libquadmath)
 checkdepends=()
-optdepends=()
-provides=("fortran-fpm")
+optdepends=("gcc-fortran: default Fortran compiler")
+provides=(fortran-fpm)
 conflicts=("${pkgname##*-}" "${pkgname}-bin")
 replaces=()
 backup=()
