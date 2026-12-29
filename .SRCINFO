@@ -1,6 +1,6 @@
 pkgbase = firedragon-catppuccin
 	pkgdesc = FireDragon is a cross-platform, feature-rich and privacy-focused web browser
-	pkgver = 13.15.2
+	pkgver = 13.15.3
 	pkgrel = 1
 	epoch = 2
 	url = https://gitlab.com/garuda-linux/firedragon/firedragon13
@@ -73,9 +73,9 @@ pkgbase = firedragon-catppuccin
 	options = !emptydirs
 	options = !lto
 	options = !makeflags
-	source = firedragon-v13.15.2.source.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.2/downloads/firedragon.source.tar.xz
+	source = firedragon-v13.15.3.source.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.3/downloads/firedragon.source.tar.xz
 	source = https://dev.gentoo.org/~juippis/mozilla/patchsets/firefox-162-patches-03.tar.xz
-	sha256sums = e99c4fc82b2948a0009957e1da2416d33072f2e91f5ce9a9e06e77fe8150256b
+	sha256sums = 017d27cb02b5acff5e511538093eaa5ef02583cafe9819a4034527f9021100de
 	sha256sums = cac92e08cd5191350a3e5b005471cec87107eb7cff5ea0ed88ecaf7976aa547d
 
 pkgname = firedragon-catppuccin
