@@ -1,8 +1,8 @@
 # Maintainer: mtnezm <https://aur.archlinux.org/account/mtnezm>
 
 pkgname=quorate-bin
-pkgver=0.3.0
-pkgrel=2
+pkgver=0.4.0
+pkgrel=1
 pkgdesc="Desktop client for Proxmox VE clusters (prebuilt)"
 arch=('x86_64')
 url="https://github.com/mtnezm/quorate"
@@ -22,7 +22,7 @@ provides=("quorate=$pkgver")
 conflicts=('quorate')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/quorate-$pkgver-$pkgrel-x86_64.tar.gz")
-sha256sums=('3c69d3334fc58777043b15b16bfb0b912daa49f99e654dd62686f096c34a4a78')
+sha256sums=('7ad956e73f0e120e8776f16e258ba193d6ad7e604c2fdb3d28f6d7ea0e57d428')
 
 package() {
   cp -r --no-preserve=ownership usr "$pkgdir/"
