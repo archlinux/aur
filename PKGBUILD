@@ -1,5 +1,5 @@
 pkgname=paintdotjs-bin
-pkgver=2.5.5
+pkgver=2.5.6
 pkgrel=1
 pkgdesc='An open source general-purpose raster graphics editor program.'
 arch=('x86_64')
@@ -14,8 +14,8 @@ source=(
 )
 source_x86_64=("paintdotjs-${pkgver}.AppImage::https://github.com/LabyStudio/paintdotjs/releases/download/v${pkgver}/paintdotjs-${pkgver}-linux-x86_64.AppImage")
 noextract=("paintdotjs-${pkgver}.AppImage")
-sha256sums=('751ce05fa21c67c92e56478de4e02b74d12403b3003926f2b088806922688a69')
-sha256sums_x86_64=('053748655a0f4432cbb4cd43e9d93b7275d9f771c19839f5f996527ca820ac04')
+sha256sums=('8f7fa4bf80b01c898620d65087bd4b28180fc12e6dee11e0e22f45054645ce72')
+sha256sums_x86_64=('5ba5a3cba5c505bec57c69fec075f29d3dc4ed45312523aea9d9e15fd9926bd2')
 
 package() {
   local project="paintdotjs-${pkgver}"
