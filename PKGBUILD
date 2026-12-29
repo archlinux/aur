@@ -2,13 +2,13 @@
 
 _pkgname=gitte
 pkgname="$_pkgname-git"
-pkgver=r274.g023ab14
-pkgrel=2
+pkgver=r276.g9e2a3fa
+pkgrel=1
 pkgdesc="A GTK4/libadwaita Git client for the GNOME desktop"
 arch=(x86_64 aarch64)
 url="https://codeberg.org/ckruse/Gitte"
 license=('AGPL-3.0-or-later')
-depends=(git libgit2 gtk4 libadwaita glib2)
+depends=(git libgit2 gtk4 libadwaita glib2 libgcc)
 makedepends=(cargo meson ninja)
 provides=("$_pkgname")
 conflicts=("$_pkgname")
