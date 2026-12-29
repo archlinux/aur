@@ -1,11 +1,12 @@
 # Maintainer: AzPepoze
-# Installs the portable release tarball from GitHub releases. Placeholders 0.3.1 and c972f049c91876f9ef193c3b0649c2206d530c3aa33a640e43251086bdba996c are filled by packaging/arch/aur/render.sh.
+# Installs the portable release tarball from GitHub releases. Placeholders 0.3.2 and 6efe6af79cf4284bdbf3771c8a8e1e99069e5957b1186b4011ef8ee58367a007 are filled by packaging/arch/aur/render.sh.
 
 pkgname=linux-wallpaperengine-azpepoze-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Plays Wallpaper Engine projects as animated wallpapers on Linux (prebuilt)"
 arch=('x86_64')
+options=('!debug')
 url="https://github.com/AzPepoze/linux-wallpaperengine"
 license=('GPL-3.0-only')
 depends=(
@@ -24,7 +25,7 @@ optdepends=('qt6-webengine: web wallpapers')
 provides=('linux-wallpaperengine')
 conflicts=('linux-wallpaperengine')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/linux-wallpaperengine-$pkgver-x86_64.tar.gz")
-sha256sums=('c972f049c91876f9ef193c3b0649c2206d530c3aa33a640e43251086bdba996c')
+sha256sums=('6efe6af79cf4284bdbf3771c8a8e1e99069e5957b1186b4011ef8ee58367a007')
 
 package() {
     local top="$srcdir/linux-wallpaperengine-$pkgver-x86_64"
