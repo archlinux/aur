@@ -23,6 +23,5 @@ pkgbase = twilightmc-git
 	conflicts = twilightmc-bin
 	source = twilightmc::git+https://github.com/BlackCatOfficialytb/TwilightMC-OSS.git#branch=main
 	sha256sums = SKIP
-	sha256sums = SKIP
 
 pkgname = twilightmc-git

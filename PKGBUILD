@@ -16,7 +16,7 @@ options=('!strip' '!debug')
 #   Named:     https://tangled.org/quanvm0501.tngl.sh/TwilightMC-OSS
 #   Permalink: https://tangled.org/did:plc:umos2sv23c6dhocw5kp7em6x  (no .git suffix)
 source=('twilightmc::git+https://github.com/BlackCatOfficialytb/TwilightMC-OSS.git#branch=main')
-sha256sums=('SKIP' 'SKIP')
+sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/twilightmc" || return 1
