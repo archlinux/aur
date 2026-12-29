@@ -1,6 +1,6 @@
 pkgbase = r-geoquery
 	pkgdesc = Get data from NCBI Gene Expression Omnibus (GEO)
-	pkgver = 2.82.0
+	pkgver = 2.82.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/GEOquery
 	arch = any
@@ -30,7 +30,7 @@ pkgbase = r-geoquery
 	optdepends = r-markdown
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/GEOquery_2.82.0.tar.gz
-	sha256sums = 79d95e50d4c9e902d5ea8d3f4ebcb27438ac39ba92021e650a91c5ab157e2681
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/GEOquery_2.82.1.tar.gz
+	sha256sums = 17209757f01ea0f0cb064bce48daf3f1dd67474016dc299ea872fff1625c2645
 
 pkgname = r-geoquery
