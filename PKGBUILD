@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Terminal file explorer built with SharpConsoleUI"
 
-pkgver=0.0.9
+pkgver=0.0.10
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,8 +31,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('b0841376bb59150226c7f44f47506d91a763ae35987456ab6435c50c7146ce56'
             'c5d50f2ab68a8939a4c0986e3ab5f9fe21f5f8b525f013f72680a2198b14ee73')
-sha256sums_x86_64=('0b6681b09319055e90ce2577bffb9067d90091da4147bb7610599a45f6a49bb2')
-sha256sums_aarch64=('8cbe96ff6de049a2a7a2429972f7dd010c77fed206f983a18dba32f9821d02ec')
+sha256sums_x86_64=('66a2455cf91ceecbb4108c8472e1c419f2b5580148b9822b8ef7fea469fa63fd')
+sha256sums_aarch64=('fa2530a226a4dcaac32c1b4b3ce2288f61df60570460b543e1d620b89fda78f2')
 
 
 package() {
