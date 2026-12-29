@@ -2,7 +2,7 @@
 # Maintainer: Kainoa Kanter <kainoa@t1c.dev>
 pkgname=kisel
 pkgver=1.6.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Efficient launch of Windows programs"
 arch=('x86_64')
 url="https://github.com/seinedkoda/kisel"
@@ -15,6 +15,8 @@ depends=(
   'qt6-svg'
   'python'
   'icoutils'
+  'libgcc'
+  'libstdc++'
 )
 
 optdepends=(
