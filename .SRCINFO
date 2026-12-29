@@ -1,6 +1,6 @@
 pkgbase = devinorium-git
 	pkgdesc = Self-hosted web UI for AI coding agents - desktop client (git build)
-	pkgver = 0.145.2.r4.g25e9929e
+	pkgver = 0.146.0.r2.g073b6e24
 	pkgrel = 1
 	url = https://gitlab.com/HttpAnimations/devinorium
 	arch = x86_64
@@ -15,6 +15,7 @@ pkgbase = devinorium-git
 	makedepends = zip
 	makedepends = curl
 	depends = gtk3
+	depends = webkit2gtk-4.1
 	depends = glibc
 	depends = gcc-libs
 	depends = git
