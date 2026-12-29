@@ -3,7 +3,7 @@
 pkgname=zcode-redminote11tech
 _pkgname=zcode
 _appdir=ZCode
-pkgver=4.2.2
+pkgver=4.2.3
 pkgrel=1
 pkgdesc='ZCode desktop app repackaged from official Linux release'
 arch=('x86_64' 'aarch64')
@@ -35,8 +35,8 @@ source_x86_64=("ZCode-${pkgver}-linux-x64.deb::https://cdn-zcode.z.ai/zcode/elec
 source_aarch64=("ZCode-${pkgver}-linux-arm64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/${pkgver}/linux-arm64/ZCode-${pkgver}-linux-arm64.deb")
 noextract=("ZCode-${pkgver}-linux-x64.deb" "ZCode-${pkgver}-linux-arm64.deb")
 sha256sums=('510fb413274334e05901d65b28df618b1fb7216d690c136ab55173f9bf1a75e6')
-sha256sums_x86_64=('a124cb67f6d03506f9e47b36708717858da6082bffd10b3a52d19c315a3d8e5e')
-sha256sums_aarch64=('7d64defeb6070e9f55115dbf2e28bffda30bcf2f371fe16c8a4c7916ee9147bd')
+sha256sums_x86_64=('1d7dd15f8325d431b03d3a91591168d7753c9c8322b7a333ae700d601ca8cc0e')
+sha256sums_aarch64=('100f49306a3df619b6d2bb556bf7555e2a899eb1ebc2b8cac277ac2178916d01')
 
 package() {
   local _extractdir _deb_arch
