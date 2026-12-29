@@ -1,0 +1,10 @@
+post_install() {
+  echo "Well-Laid Plans CLI (wlp) installed to /usr/bin/wlp"
+  echo "Companion Agent Skill installed to:"
+  echo "  /usr/share/well-laid-plans/skills/well-laid-plans/SKILL.md"
+  echo "Link or copy it into your agent skills directory (for example ~/.gemini/config/skills/well-laid-plans/SKILL.md)."
+}
+
+post_upgrade() {
+  post_install
+}
