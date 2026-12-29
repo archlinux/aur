@@ -1,14 +1,14 @@
 pkgbase = framework-tool-tui
 	pkgdesc = TUI for controlling and monitoring Framework Computers hardware built in Rust
 	pkgver = 0.10.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/grouzen/framework-tool-tui
 	arch = x86_64
 	arch = aarch64
 	arch = riscv64
 	license = MIT
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	source = framework-tool-tui-0.10.1.tar.gz::https://github.com/grouzen/framework-tool-tui/archive/refs/tags/v0.10.1.tar.gz
 	sha256sums = 009698f132ea60ab834e853e30f68ddedcda74e800acd1516ff9be876e631c80
 
