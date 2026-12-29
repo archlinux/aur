@@ -1,5 +1,5 @@
 pkgname=mcpelauncher-linux-bin
-pkgver=1.8.7.40934284323.1~bookworm
+pkgver=1.8.9.51441808842.1~bookworm
 pkgrel=3
 pkgdesc="Minecraft Bedrock Launcher for Linux"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=(glibc libgcc libstdc++ openssl qt6-base qt6-declarative qt6-webengine f
 optdepends=('mcpelauncher-ui: GUI for Launcher')
 
 source=("https://minecraft-linux.github.io/pkg/deb/pool/bookworm/main/m/mcpelauncher-manifest/mcpelauncher-manifest_${pkgver}_amd64.deb")
-b2sums=('8f850fdb7ed090b92e4c3cdf1776a6731b67da344e5775bbb8b5c8a1faf5d4fc7beacbb25cb232f1b97a8eb36bc9ec0ad35f5fcba33ee54efa6ab15fb672ed70')
+b2sums=('729d385014f02743470718aaa6ecfbdc69238b4c9cef0963feec50246216e6bd06f3416b2b88fdf21b9ab7daae12fa7434b043bc2721a60297801d94bc0c5498')
 noextract=("mcpelauncher-manifest_${pkgver}_amd64.deb")
 
 package() {
