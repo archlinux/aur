@@ -1,0 +1,32 @@
+[Desktop Entry]
+Version=1.0
+Name=LazyCat Browser (Nightly)
+Name[zh_CN]=懒猫浏览器 (Nightly)
+Name[zh_TW]=懶貓瀏覽器 (Nightly)
+GenericName=Web Browser
+GenericName[zh_CN]=网页浏览器
+GenericName[zh_TW]=網頁瀏覽器
+Comment=Access the Internet (Nightly Channel)
+Comment[zh_CN]=访问互联网（每日构建版）
+Comment[zh_TW]=連線到網際網路（每日建置版）
+Exec=/usr/bin/lzc-browser-nightly %U
+StartupNotify=true
+StartupWMClass=lzc-browser-nightly
+Terminal=false
+Icon=lzc-browser-nightly
+Type=Application
+Categories=Network;WebBrowser;
+MimeType=application/pdf;application/rdf+xml;application/rss+xml;application/xhtml+xml;application/xml;image/gif;image/jpeg;image/png;image/webp;text/html;text/xml;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Name[zh_CN]=新建窗口
+Name[zh_TW]=新增視窗
+Exec=/usr/bin/lzc-browser-nightly
+
+[Desktop Action new-private-window]
+Name=New Incognito Window
+Name[zh_CN]=新建隐身窗口
+Name[zh_TW]=新增無痕式視窗
+Exec=/usr/bin/lzc-browser-nightly --incognito
