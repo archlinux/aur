@@ -3,7 +3,7 @@
 
 pkgname=zero-breach-toolkit-bin
 _pkgname=zero-breach-toolkit
-pkgver=3.0.4
+pkgver=3.0.6
 pkgrel=1
 pkgdesc='Offline checks for known mercenary spyware and other signs of compromise (upstream program build)'
 arch=('x86_64')
@@ -19,8 +19,8 @@ _rel="$url/releases/download/v$pkgver"
 source=("$_pkgname-$pkgver-linux-x64.tar.gz::$_rel/$_pkgname-linux-x64.tar.gz"
         "SHA256SUMS-programs-$pkgver.txt::$_rel/SHA256SUMS-programs.txt"
         "SHA256SUMS-programs-$pkgver.txt.asc::$_rel/SHA256SUMS-programs.txt.asc")
-sha256sums=('0a31d08f1f60a026932222d81fd765c78bcbbc39b7263a04f4576d63a3b06ba6'
-            'f8f2efece8bc878d83193a5b0740cf699a0706c0971a69cc3e27357e172e9d3e'
+sha256sums=('ee0d36aefabcf2e5dbfd8e2c47fcfa3e8a6d74053a3c1bab48a81f1416e38882'
+            '412f5a9259e8e8edf74eab8ece36ea2023a0a69ee7ca9992229e8d9ea24282e6'
             'SKIP')
 # Archive Genocide <archive@archivegenocide.com>; key also in keys/pgp/
 validpgpkeys=('C24EC92B12D6670A2516065F9B4D575499AFA53C')

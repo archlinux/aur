@@ -1,6 +1,6 @@
 pkgbase = zero-breach-toolkit-bin
 	pkgdesc = Offline checks for known mercenary spyware and other signs of compromise (upstream program build)
-	pkgver = 3.0.4
+	pkgver = 3.0.6
 	pkgrel = 1
 	url = https://github.com/interplains/Zero-Breach-Toolkit
 	arch = x86_64
@@ -12,12 +12,12 @@ pkgbase = zero-breach-toolkit-bin
 	conflicts = zero-breach-toolkit
 	options = !strip
 	options = !debug
-	source = zero-breach-toolkit-3.0.4-linux-x64.tar.gz::https://github.com/interplains/Zero-Breach-Toolkit/releases/download/v3.0.4/zero-breach-toolkit-linux-x64.tar.gz
-	source = SHA256SUMS-programs-3.0.4.txt::https://github.com/interplains/Zero-Breach-Toolkit/releases/download/v3.0.4/SHA256SUMS-programs.txt
-	source = SHA256SUMS-programs-3.0.4.txt.asc::https://github.com/interplains/Zero-Breach-Toolkit/releases/download/v3.0.4/SHA256SUMS-programs.txt.asc
+	source = zero-breach-toolkit-3.0.6-linux-x64.tar.gz::https://github.com/interplains/Zero-Breach-Toolkit/releases/download/v3.0.6/zero-breach-toolkit-linux-x64.tar.gz
+	source = SHA256SUMS-programs-3.0.6.txt::https://github.com/interplains/Zero-Breach-Toolkit/releases/download/v3.0.6/SHA256SUMS-programs.txt
+	source = SHA256SUMS-programs-3.0.6.txt.asc::https://github.com/interplains/Zero-Breach-Toolkit/releases/download/v3.0.6/SHA256SUMS-programs.txt.asc
 	validpgpkeys = C24EC92B12D6670A2516065F9B4D575499AFA53C
-	sha256sums = 0a31d08f1f60a026932222d81fd765c78bcbbc39b7263a04f4576d63a3b06ba6
-	sha256sums = f8f2efece8bc878d83193a5b0740cf699a0706c0971a69cc3e27357e172e9d3e
+	sha256sums = ee0d36aefabcf2e5dbfd8e2c47fcfa3e8a6d74053a3c1bab48a81f1416e38882
+	sha256sums = 412f5a9259e8e8edf74eab8ece36ea2023a0a69ee7ca9992229e8d9ea24282e6
 	sha256sums = SKIP
 
 pkgname = zero-breach-toolkit-bin
