@@ -1,20 +1,19 @@
 # Maintainer: banana-bred <j.forer@posteo.net>
 pkgname="molden"
 pkgver=7.3
-pkgrel=7
+pkgrel=8
 pkgdesc="A program for molecular and electronic structure visualization"
 arch=('i686' 'x86_64')
 url="https://www.theochem.ru.nl/molden/"
 license=('custom')
 groups=()
-depends=('mesa' 'glu')
+depends=('mesa' 'glu' 'libx11' 'libxmu' 'libgfortran' )
 makedepends=(
     'vi'
     'gcc-fortran'
+    'libquadmath'
     'xorgproto'
-    'libx11'
     'makedepend'
-    'libxmu'
 )
 optdepends=(
    'openbabel: to create 2D images of the molecules in a .sdf file'
