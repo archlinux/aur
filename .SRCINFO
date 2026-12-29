@@ -1,0 +1,34 @@
+pkgbase = ttf-iosevka-charon-hinted
+	pkgdesc = Iosevka Charon, a quasi-proportional Iosevka variant with programming ligatures, tuned with fonttune (optionally Nerd Fonts patched)
+	pkgver = 34.801
+	pkgrel = 1
+	url = https://github.com/jul-sh/iosevka-charon
+	arch = any
+	license = OFL-1.1
+	makedepends = git
+	makedepends = python
+	makedepends = python-fonttools
+	makedepends = python-freetype-py
+	makedepends = python-skia-pathops
+	makedepends = fontforge
+	makedepends = parallel
+	makedepends = ttfautohint
+	makedepends = libarchive
+	depends = fontconfig
+	provides = ttf-iosevka-charon
+	conflicts = ttf-iosevka-charon
+	noextract = font-patcher-3.5.1.zip
+	options = !strip
+	options = !zipman
+	source = iosevka-charon-34.801.zip::https://github.com/jul-sh/iosevka-charon/releases/download/v34.801/iosevka-charon.zip
+	source = font-patcher-3.5.1.zip::https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/FontPatcher.zip
+	source = fonttune::git+https://github.com/gaou-piou/fonttune.git#branch=main
+	source = README.md
+	source = FEATURES.md
+	sha256sums = e00b1c41d69f045be34eda028959bf94367d0b053fe7e2bd4ccab8b1aa58ed32
+	sha256sums = 42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a
+	sha256sums = SKIP
+	sha256sums = 65c0558e30e0ce1be7274efcb3f5015466bdc2057cd33d327461ac8a4dd6cf1f
+	sha256sums = e0de9848a49531c05144ac87d4d8fd931cfc72abcb07856924faf33d2f17c2c8
+
+pkgname = ttf-iosevka-charon-hinted
