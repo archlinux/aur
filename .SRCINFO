@@ -1,12 +1,13 @@
 pkgbase = linuxdeploy-plugin-qt
 	pkgdesc = Qt plugin for linuxdeploy, bundling Qt resources, plugins, QML files and a lot more
 	pkgver = 1_alpha_20250213_1
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/linuxdeploy/linuxdeploy-plugin-qt
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = linuxdeploy
+	depends = fuse2
 	noextract = linuxdeploy-plugin-qt-*.AppImage
 	options = !strip
 	source = LICENSE.txt::https://github.com/linuxdeploy/linuxdeploy-plugin-qt/raw/1-alpha-20250213-1/LICENSE.txt

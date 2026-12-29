@@ -2,12 +2,14 @@
 
 pkgname=linuxdeploy-plugin-qt
 pkgver=1_alpha_20250213_1
-pkgrel=3
+pkgrel=4
 pkgdesc="Qt plugin for linuxdeploy, bundling Qt resources, plugins, QML files and a lot more"
 arch=('x86_64' 'aarch64')
 url="https://github.com/linuxdeploy/linuxdeploy-plugin-qt"
 license=('MIT')
-depends=('linuxdeploy')
+# 插件是 AppImage，运行时需要 fuse2；linuxdeploy 目前由 AUR 的
+# linuxdeploy-appimage 提供（它已依赖 fuse2），这里显式声明避免依赖传递丢失。
+depends=('linuxdeploy' 'fuse2')
 options=('!strip')
 
 _release_tag="${pkgver//_/-}"
