@@ -1,6 +1,6 @@
 pkgbase = winload-rust-bin
 	pkgdesc = A lightweight, real-time CLI tool for monitoring network bandwidth and traffic
-	pkgver = 0.2.5.rc.1
+	pkgver = 0.2.5.rc.2
 	pkgrel = 1
 	url = https://github.com/VincentZyuApps/winload
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = winload-rust-bin
 	provides = winload
 	conflicts = winload
 	conflicts = winload-rust
-	source_x86_64 = winload-linux-x86_64-v0.2.5-rc.1::https://github.com/VincentZyuApps/winload/releases/download/v0.2.5-rc.1/winload-linux-x86_64-v0.2.5-rc.1
-	sha256sums_x86_64 = 9ef6c052f2b01c02fe5fcf3c2af8c2844ae37e1d27b277d1840b9e91b33522b2
-	source_aarch64 = winload-linux-aarch64-v0.2.5-rc.1::https://github.com/VincentZyuApps/winload/releases/download/v0.2.5-rc.1/winload-linux-aarch64-v0.2.5-rc.1
-	sha256sums_aarch64 = 53825a37e5172144bcfc4697a65fd025961154bdaffbe1f0c9582197a250b357
+	source_x86_64 = winload-linux-x86_64-v0.2.5-rc.2::https://github.com/VincentZyuApps/winload/releases/download/v0.2.5-rc.2/winload-linux-x86_64-v0.2.5-rc.2
+	sha256sums_x86_64 = b2cc41634b9fd5689a0f9e148cd4da51c50ea49a41a4575d6da375c4eabf8e90
+	source_aarch64 = winload-linux-aarch64-v0.2.5-rc.2::https://github.com/VincentZyuApps/winload/releases/download/v0.2.5-rc.2/winload-linux-aarch64-v0.2.5-rc.2
+	sha256sums_aarch64 = ea9876456d633dbfcdd276d5c68d86f8f96ffa379ba1abd0def079153690e546
 
 pkgname = winload-rust-bin
