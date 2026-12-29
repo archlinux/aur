@@ -4,7 +4,7 @@ pkgname=ttf-mplus-1p-hinted
 _nfver=3.5.1
 _gfcommit=d50d12f162efc7bde4ce60f64b03949c56c9f317   # google/fonts: ofl/mplus1p
 pkgver=1.062
-pkgrel=1
+pkgrel=2
 pkgdesc='M PLUS 1p (Google Fonts), a Japanese gothic in seven weights with Latin/Greek/Cyrillic/Hebrew, tuned with fonttune (optionally Nerd Fonts patched)'
 url='https://fonts.google.com/specimen/M+PLUS+1p'
 arch=('any')
@@ -15,14 +15,14 @@ options=(!strip !zipman)
 provides=('ttf-mplus-1p')
 conflicts=('ttf-mplus-1p')
 source=(
-  "MPLUS1p-Thin.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Thin.ttf"
-  "MPLUS1p-Light.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Light.ttf"
-  "MPLUS1p-Regular.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Regular.ttf"
-  "MPLUS1p-Medium.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Medium.ttf"
-  "MPLUS1p-Bold.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Bold.ttf"
-  "MPLUS1p-ExtraBold.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-ExtraBold.ttf"
-  "MPLUS1p-Black.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Black.ttf"
-  "OFL.txt::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/OFL.txt"
+  "MPLUS1p-Thin-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Thin.ttf"
+  "MPLUS1p-Light-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Light.ttf"
+  "MPLUS1p-Regular-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Regular.ttf"
+  "MPLUS1p-Medium-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Medium.ttf"
+  "MPLUS1p-Bold-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Bold.ttf"
+  "MPLUS1p-ExtraBold-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-ExtraBold.ttf"
+  "MPLUS1p-Black-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/MPLUS1p-Black.ttf"
+  "OFL-${_gfcommit:0:7}.txt::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/mplus1p/OFL.txt"
   "font-patcher-${_nfver}.zip::https://github.com/ryanoasis/nerd-fonts/releases/download/v${_nfver}/FontPatcher.zip"
   "fonttune::git+${FONTTUNE_REPO:-https://github.com/gaou-piou/fonttune.git}#${FONTTUNE_REF:-branch=main}"
   "README.md"
@@ -39,8 +39,8 @@ sha256sums=('aa093fe44beb740d2730e0437bdd0bfeb57b526d30e8b2410e29ec6503434dd6'
             'da15da6b1496d4de18f97e2ad1b722ef8a1c121149c2c93b2cf7eac6ac27b35c'
             '42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a'
             'SKIP'
-            '067b3bb412ff50ad417e04cf6ecf1a8f9a0ee6861822828e548629d74378eaff'
-            '89a6af9b98f4f6647790db35239f7d9bc21717b30a20fc231b2b28a777b918aa')
+            '05ae5c36b6018b7e3b993b5fc98497c0a329a7306f8dcf24ca5cbc7d8164cefb'
+            'bdfc9eddfb04519d4ac6e8c4e611da88393a984fce2d0e068052ff959223f01d')
 
 # M PLUS 1p (Coji Morishita, M+ Fonts Project, OFL) is a Japanese gothic with
 # Latin, Greek (with polytonic), Cyrillic and Hebrew, in seven static weights.
@@ -110,7 +110,7 @@ prepare() {
   rm -rf "$srcdir/selected" "$srcdir/font-patcher"; mkdir -p "$srcdir/selected"
   local _w
   for _w in ${WEIGHTS:-Thin Light Regular Medium Bold ExtraBold Black}; do
-    install -m644 "$srcdir/MPLUS1p-$_w.ttf" "$srcdir/selected/" \
+    install -m644 "$srcdir/MPLUS1p-$_w-${_gfcommit:0:7}.ttf" "$srcdir/selected/MPLUS1p-$_w.ttf" \
       || { echo "Error: unknown weight '$_w'" >&2; exit 1; }
   done
   echo "$NERD_PATCH" > "$srcdir/.nerd"
@@ -144,7 +144,7 @@ package() {
   local _src; _src=$(< "$srcdir/.out")
   local _fontdir="$pkgdir/usr/share/fonts/mplus-1p"
   install -Dm644 -t "$_fontdir" "$_src/"*.ttf
-  install -Dm644 "$srcdir/OFL.txt" "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+  install -Dm644 "$srcdir/OFL-${_gfcommit:0:7}.txt" "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
   if [[ "$(< "$srcdir/.nerd")" == true ]]; then
     printf '%s\n' 'Nerd Fonts glyphs are licensed under their respective open-source licenses.' \
       'See https://github.com/ryanoasis/nerd-fonts for details.' \

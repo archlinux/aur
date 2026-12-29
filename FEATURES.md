@@ -24,7 +24,7 @@ Latin, Latin Extended, Vietnamese, Ελληνικά μονοτονικά και 
 
 ## Σημειώσεις
 
-Δεν υπάρχουν προαιρετικά features για Latin/Greek. Τα ψηφία έχουν ήδη σταθερό πλάτος (620).
+Δεν υπάρχουν προαιρετικά features για Latin/Greek. Τα ψηφία έχουν σταθερό πλάτος μέσα σε κάθε βάρος (600 στο Thin έως 660 στο Black).
 
 Το `fontfeatures` του fontconfig φτάνει μόνο σε pango/GTK. Στο web:
 `font-feature-settings`. Για όλες τις εφαρμογές, ψήσιμο στο `calt`
