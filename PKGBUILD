@@ -7,7 +7,7 @@
 
 pkgname=franko-bin
 _name=franko
-pkgver=0.14.1
+pkgver=0.14.2
 pkgrel=1
 pkgdesc='Lean, fast IMAP mail client (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -42,8 +42,8 @@ conflicts=("$_name")
 options=('!debug' '!strip')
 source_x86_64=("https://github.com/rellit/franko/releases/download/v$pkgver/$_name-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/rellit/franko/releases/download/v$pkgver/$_name-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('e311e29cb3c06b061d18be83483d3be8807fd32a56cfb962817b19f64531476c')
-sha256sums_aarch64=('f7713bed8d78a704e26bd3c8aa6d204b38bbd57f3b17af88e82c31511e60d47a')
+sha256sums_x86_64=('bea90e0e3c0575f8b15b6f36f171057ce1e78c88c37750d20f4602db01b001e1')
+sha256sums_aarch64=('ea0c707973fc2a04210b4e366240f7ea6234a119c801e4afbe7d641a90b22f3a')
 
 package() {
   cd "$_name-$pkgver-linux-$CARCH"
