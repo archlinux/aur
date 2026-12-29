@@ -1,6 +1,6 @@
 pkgbase = touchdesigner-linux
 	pkgdesc = Run TouchDesigner on Linux
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/ismail-bahloul/TouchDesigner-Linux
 	install = touchdesigner-linux.install
@@ -47,7 +47,7 @@ pkgbase = touchdesigner-linux
 	optdepends = lib32-nvidia-utils: NVIDIA GPU acceleration
 	optdepends = distrobox: container mode
 	optdepends = git: container mode
-	source = touchdesigner-linux-2.0.0.tar.gz::https://github.com/ismail-bahloul/TouchDesigner-Linux/archive/refs/tags/v2.0.0.tar.gz
+	source = touchdesigner-linux-2.0.1.tar.gz::https://github.com/ismail-bahloul/TouchDesigner-Linux/archive/refs/tags/v2.0.1.tar.gz
 	source = touchdesigner.sh
 	source = touchdesigner.desktop
 	sha256sums = SKIP
