@@ -1,6 +1,6 @@
 pkgbase = kcircle
 	pkgdesc = Circle to Search for KDE Plasma on Wayland: search anything on screen
-	pkgver = 0.3.4
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/athulkrishna2015/kcircle
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = kcircle
 	depends = qt6-wayland
 	depends = spectacle
 	optdepends = python-zxing-cpp: QR code and barcode decoding
-	source = kcircle-0.3.4.tar.gz::https://github.com/athulkrishna2015/kcircle/releases/download/v0.3.4/kcircle-0.3.4.tar.gz
-	sha256sums = 4c65d3faffd53dce74a1481f7bcae2a31857d5c1322b45a2f45897920f12d15a
+	source = kcircle-1.0.0.tar.gz::https://github.com/athulkrishna2015/kcircle/releases/download/v1.0.0/kcircle-1.0.0.tar.gz
+	sha256sums = f64e6ead8466d52c1d7fd69cf86b2362a908df3c5251c23e9a7cc67a9a6f2bff
 
 pkgname = kcircle
