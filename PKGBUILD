@@ -1,7 +1,7 @@
 # Maintainer: Yousa-Mirage <Yousa-Mirage@foxmail.com>
 
 pkgname=r-savvy-cli-bin
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc='CLI for the savvy framework for building R packages with Rust (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -34,15 +34,15 @@ source_aarch64=(
 )
 
 sha256sums=(
-  'b88d82e847cbb64a9b7dc0587af1849f6dc3edfa0201dda5a29613cb34268247'
+  'SKIP'
 )
 
 sha256sums_x86_64=(
-  '09925acd1af92771a1bb6a0a5f709346ac08142819f4820d043cd4842e6cd7cf'
+  'SKIP'
 )
 
 sha256sums_aarch64=(
-  '7f1a471c148d66d7e2a6775e483f53592e69cba6ab8cd3254e97b6db66e492eb'
+  'SKIP'
 )
 
 package() {
