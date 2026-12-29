@@ -1,0 +1,20 @@
+pkgbase = amatl-bin
+	pkgdesc = Transform CommonMark (Markdown) files into HTML and PDF documents
+	pkgver = 0.36.0
+	pkgrel = 1
+	url = https://bornholm.github.io/amatl/
+	license = MIT
+	optdepends = chromium: PDF output
+	conflicts = amatl
+	provides = amatl
+	arch = aarch64
+	source_aarch64 = amatl-bin_0.36.0_aarch64.tar.gz::https://github.com/Bornholm/amatl/releases/download/v0.36.0/amatl_0.36.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 158e6746ae89958c794cd26cf8a43ac48f4a2e5ff8caa1a2a53c98eed2f21967
+	arch = i686
+	source_i686 = amatl-bin_0.36.0_i686.tar.gz::https://github.com/Bornholm/amatl/releases/download/v0.36.0/amatl_0.36.0_linux_386.tar.gz
+	sha256sums_i686 = d6c67ff0b2cfd016345285b3c7f24a7495a483c3c0d89b88278f57d9082a03d5
+	arch = x86_64
+	source_x86_64 = amatl-bin_0.36.0_x86_64.tar.gz::https://github.com/Bornholm/amatl/releases/download/v0.36.0/amatl_0.36.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2936c07731da4972333181c64c531deadb62430413ad04ca472c09cc5e66e972
+	
+pkgname = amatl-bin
