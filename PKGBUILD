@@ -1,71 +1,32 @@
 pkgname=irori-bin
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 pkgdesc="Every game you own, around one fire - native game launcher"
 arch=(x86_64 aarch64)
 url="https://irori.app"
 license=(GPL-3.0-or-later)
 
-depends=("fuse2" "fontconfig" "freetype2" "gcc-libs" "glibc" "libxcb" "systemd-libs" "vulkan-icd-loader" "wayland")
+depends=("libgcc" "glibc" "fontconfig" "freetype2" "libxkbcommon" "libxkbcommon-x11" "libxcb" "wayland" "vulkan-icd-loader" "systemd-libs" "aria2")
 optdepends=("webkit2gtk-4.1: store sign-in window (a Web API key or browser sign-in works without it)" "umu-launcher: run Windows games with umu" "wine: run Windows games with the system Wine" "gamemode: GameMode while playing" "mangohud: MangoHud overlay")
 options=(!strip !debug)
 conflicts=("irori")
 provides=(irori)
+source_x86_64=("https://github.com/irori-app/irori/releases/download/v${pkgver}/Irori-${pkgver}-linux.tar.gz")
+sha256sums_x86_64=('6a319130dd9b7ceeddfa3d782dd2dadbf174ec2f2f91d9cc2498d66652dadfe3')
+source_aarch64=("https://github.com/irori-app/irori/releases/download/v${pkgver}/Irori-${pkgver}-linux-arm64.tar.gz")
+sha256sums_aarch64=('27768d1081613a3bd026c04644d3aa5729ebd0d353a288c4afb4530d0e04f1c2')
 
-_appimage_x86_64="Irori-${pkgver}-x86_64.AppImage"
-source_x86_64=("https://github.com/irori-app/irori/releases/download/v${pkgver}/${_appimage_x86_64}")
-sha256sums_x86_64=('df49c5f4dc55c2add14b21e88789b5d52c637230cbde2f4dee0ac1898831e4e4')
-_appimage_aarch64="Irori-${pkgver}-aarch64.AppImage"
-source_aarch64=("https://github.com/irori-app/irori/releases/download/v${pkgver}/${_appimage_aarch64}")
-sha256sums_aarch64=('70c6e257ac204acfcac39897dd9409519298bdea4b7cb32dcfbb76b807b8688b')
-case "${CARCH}" in
-    x86_64) _appimage="${_appimage_x86_64}" ;;
-    aarch64) _appimage="${_appimage_aarch64}" ;;
-esac
-noextract=("${_appimage}")
-
-prepare() {
-    chmod +x "${_appimage}"
-    ./"${_appimage}" --appimage-extract
-}
 
 package() {
-    install -Dm755 "${srcdir}/${_appimage}" \
-        "${pkgdir}/opt/${pkgname}/${_appimage}"
-
-    install -dm755 "${pkgdir}/usr/bin"
-    ln -s "/opt/${pkgname}/${_appimage}" "${pkgdir}/usr/bin/irori"
-
-    # Install extra files from srcdir (e.g., LICENSE alongside AppImage)
-
-    cd "${srcdir}/squashfs-root"
-    find . -maxdepth 1 -name '*.desktop' -exec \
-        install -Dm644 {} "${pkgdir}/usr/share/applications/irori.desktop" \;
-
-    # Only the first Exec=/Icon= belong to the launcher entry; desktop actions further
-    # down keep their own commands (e.g. `Exec=app --big-picture`).
-    sed -i '0,/^Exec=/s|^Exec=.*|Exec=irori %U|' \
-        "${pkgdir}/usr/share/applications/irori.desktop"
-    sed -i '0,/^Icon=/s|^Icon=.*|Icon=irori|' \
-        "${pkgdir}/usr/share/applications/irori.desktop"
-    if [ -d usr/share/icons ]; then
-        cp -r usr/share/icons "${pkgdir}/usr/share/"
-        find "${pkgdir}/usr/share/icons" -type d -exec chmod 755 {} +
-        find "${pkgdir}/usr/share/icons" -type f -exec chmod 644 {} +
-        find "${pkgdir}/usr/share/icons" -name '*.png' -o -name '*.svg' | while read -r icon; do
-            dir=$(dirname "$icon")
-            base=$(basename "$icon")
-            ext="${base##*.}"
-            name="${base%.*}"
-            [ "$name" = "irori" ] && continue
-            mv "$icon" "${dir}/irori.${ext}"
-        done
-    fi
-    # Install root-level icons to pixmaps (first matching png or svg)
-    for f in *.png *.svg; do
-        [ -f "$f" ] || continue
-        ext="${f##*.}"
-        install -Dm644 "$f" "${pkgdir}/usr/share/pixmaps/irori.${ext}"
-        break
-    done
+    install -Dm755 "Irori/irori" "${pkgdir}/usr/bin/irori"
+    install -Dm755 "Irori/irori-ext-host" "${pkgdir}/usr/bin/irori-ext-host"
+    install -Dm755 "Irori/irori-sign-in" "${pkgdir}/usr/bin/irori-sign-in"
+    install -Dm755 "Irori/irori-session" "${pkgdir}/usr/bin/irori-session"
+    install -Dm755 "Irori/irori-bnet-gamelogin.exe" "${pkgdir}/usr/libexec/irori/irori-bnet-gamelogin.exe"
+    install -Dm755 "Irori/irori-bnet-gamelogin.exe" "${pkgdir}/usr/bin/irori-bnet-gamelogin.exe"
+    install -Dm644 "Irori/app.irori.Irori.desktop" "${pkgdir}/usr/share/applications/app.irori.Irori.desktop"
+    install -Dm644 "Irori/irori-session.desktop" "${pkgdir}/usr/share/wayland-sessions/irori-session.desktop"
+    install -Dm644 "Irori/app.irori.Irori.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/app.irori.Irori.svg"
+    install -Dm644 "Irori/app.irori.Irori.metainfo.xml" "${pkgdir}/usr/share/metainfo/app.irori.Irori.metainfo.xml"
+    install -Dm644 "Irori/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
