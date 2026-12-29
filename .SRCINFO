@@ -1,6 +1,6 @@
 pkgbase = snappea-git
 	pkgdesc = Screenshot and screen recording tool for the COSMIC DE with annotation capabilities
-	pkgver = 0
+	pkgver = 1.6.0.r1.gda0fed0
 	pkgrel = 1
 	url = https://github.com/hojjatabdollahi/snappea
 	arch = x86_64

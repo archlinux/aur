@@ -1,7 +1,7 @@
 # Maintainer: Olaf Wriggers <olaf@olwig.xyz>
 
 pkgname=snappea-git
-pkgver=0
+pkgver=1.6.0.r1.gda0fed0
 pkgrel=1
 pkgdesc="Screenshot and screen recording tool for the COSMIC DE with annotation capabilities"
 arch=('x86_64' 'aarch64')
