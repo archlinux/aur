@@ -1,19 +1,19 @@
 # Maintainer: blucher <rus.bondarenko2007@gmail.com>
 pkgname=kaltvox-bin
-pkgver=0.0.2
+pkgver=0.1.1
 pkgrel=1
-pkgdesc='Fast local desktop music player built with Rust and egui (prebuilt binary)'
+pkgdesc='Fast local desktop music player built with Rust and Tauri (prebuilt binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/BlucherSKK/KaltVox'
 license=('GPL-3.0-or-later')
-depends=('alsa-lib' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+depends=('alsa-lib' 'gcc-libs' 'glibc' 'gtk3' 'hicolor-icon-theme' 'webkit2gtk-4.1')
 optdepends=('xdg-desktop-portal: native folder chooser dialog')
 provides=('kaltvox')
 conflicts=('kaltvox')
 source_x86_64=("https://github.com/BlucherSKK/KaltVox/releases/download/v${pkgver}/kaltvox-v${pkgver}-linux-x86_64-gnu.tar.gz")
 source_aarch64=("https://github.com/BlucherSKK/KaltVox/releases/download/v${pkgver}/kaltvox-v${pkgver}-linux-aarch64-gnu.tar.gz")
-sha256sums_x86_64=('c059f4260d1de67fb6d52c29cd2982eb4be569838b611bbcbab880d6cb4ba6bb')
-sha256sums_aarch64=('aafb82f3f3b44315dbc5b10e4f82dbbfc75e64b231fd8d1e2990b68909dacd81')
+sha256sums_x86_64=('c07fa9b12231423a8cdf1914f4a1d14957941d908d5416edf8d83414770c5d11')
+sha256sums_aarch64=('ad9f423a5caceb24bb1f4d5d4292746fea7785aadd8753523a1470718781adc7')
 
 package() {
     local dir="kaltvox-v${pkgver}-linux-${CARCH}-gnu"
