@@ -1,13 +1,13 @@
 pkgbase = caddy-analyzer
 	pkgdesc = Fast, zero-dependency access log analyzer, security threat inspector, and TUI dashboard for Caddy v2
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/lenny-ts/caddy-analyzer
 	arch = any
 	license = MIT
 	makedepends = go
 	depends = go
-	source = caddy-analyzer-0.11.0.tar.gz::https://github.com/lenny-ts/caddy-analyzer/archive/refs/tags/v0.11.0.tar.gz
-	sha512sums = f31f8ec8919bab1fc0ccf55f98dca2ad420f019a10ecce44c5bb98fac81ec7908dfe92f4bf57edc0b04bdb3c3170771b3e9d1996b5005dd3a74809e2f15e4909
+	source = caddy-analyzer-0.12.0.tar.gz::https://github.com/lenny-ts/caddy-analyzer/archive/refs/tags/v0.12.0.tar.gz
+	sha512sums = 4aa8da7cf5c8ea577a223c78cc982c78357da751b956959613e6a457b8cf2fd04fcc10f9583b129c6c9499b098dfc966141c2569adef69a095d8f537f5ec5774
 
 pkgname = caddy-analyzer
