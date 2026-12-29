@@ -1,7 +1,7 @@
 # Maintainer: xihale <xihale.top@qq.com>
 
 pkgname="v2rayn-bin"
-pkgver=8.0.6
+pkgver=8.0.7
 pkgrel=1
 pkgdesc="A GUI client for Windows and Linux, support Xray core and others"
 arch=("x86_64" "aarch64")
@@ -12,9 +12,9 @@ depends=('fontconfig')
 options=('!strip')
 
 source_x86_64=("v2rayN-linux-64-${pkgver}.zip::${url}/releases/download/${pkgver}/v2rayN-linux-64.zip")
-sha256sums_x86_64=('f3832d591c32a19dc8cebc041319edd34a1aef2817d38c3ab9ebd1b3ea7600d5')
+sha256sums_x86_64=('45bfabc5f345110d507353665f337efd63a30f4d58349791b3389861e228fb3e')
 source_aarch64=("v2rayN-linux-arm64-${pkgver}.zip::${url}/releases/download/${pkgver}/v2rayN-linux-arm64.zip")
-sha256sums_aarch64=('5e88553aa35f0faa8dbe1cc2de9b77f94fdffba1ab52b7a083a459f39986867c')
+sha256sums_aarch64=('e281f2c64719ca5c5934f9cac4ca98af7e1146858f90c06ca6031cd4901aa155')
 
 source=("v2rayN.png" "v2rayN-bin.desktop")
 sha256sums=('f762fd95d93c2287f55ebb742716a54aa6b507ff8c8d75aec7256fabc93192ee'

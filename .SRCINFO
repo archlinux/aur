@@ -1,6 +1,6 @@
 pkgbase = v2rayn-bin
 	pkgdesc = A GUI client for Windows and Linux, support Xray core and others
-	pkgver = 8.0.6
+	pkgver = 8.0.7
 	pkgrel = 1
 	url = https://github.com/2dust/v2rayN
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = v2rayn-bin
 	source = v2rayN-bin.desktop
 	sha256sums = f762fd95d93c2287f55ebb742716a54aa6b507ff8c8d75aec7256fabc93192ee
 	sha256sums = 3ffdcee071758d3a46fe189e332299fc59ad92ecbdbab8fba8927d978e6f2912
-	source_x86_64 = v2rayN-linux-64-8.0.6.zip::https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64.zip
-	sha256sums_x86_64 = f3832d591c32a19dc8cebc041319edd34a1aef2817d38c3ab9ebd1b3ea7600d5
-	source_aarch64 = v2rayN-linux-arm64-8.0.6.zip::https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64.zip
-	sha256sums_aarch64 = 5e88553aa35f0faa8dbe1cc2de9b77f94fdffba1ab52b7a083a459f39986867c
+	source_x86_64 = v2rayN-linux-64-8.0.7.zip::https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64.zip
+	sha256sums_x86_64 = 45bfabc5f345110d507353665f337efd63a30f4d58349791b3389861e228fb3e
+	source_aarch64 = v2rayN-linux-arm64-8.0.7.zip::https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64.zip
+	sha256sums_aarch64 = e281f2c64719ca5c5934f9cac4ca98af7e1146858f90c06ca6031cd4901aa155
 
 pkgname = v2rayn-bin
