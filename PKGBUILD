@@ -3,18 +3,22 @@
 _pkgname="python-libbbf"
 pkgname="$_pkgname"
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Bound Book Format (BBF) Tools & Python Bindings"
 url="https://github.com/ef1500/libbbf-python"
 license=('MIT')
-arch=('any')
+arch=('x86_64' 'aarch64')
 depends=(
   xxhash
   python
+  libgcc
+  libstdc++
 )
 makedepends=(
   gcc
   pybind11
+  python-build
+  python-installer
   python-setuptools
   python-wheel
 )
