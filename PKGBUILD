@@ -3,13 +3,13 @@
 
 pkgname=babashka-bin
 pkgver=1.13.233
-pkgrel=1
+pkgrel=2
 pkgdesc='A Clojure babashka for the grey areas of Bash.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/borkdude/babashka'
 license=('EPL')
 options=(!debug)
-depends=('gcc-libs' 'zlib')
+depends=('libgcc' 'zlib')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 

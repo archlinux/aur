@@ -1,12 +1,12 @@
 pkgbase = babashka-bin
 	pkgdesc = A Clojure babashka for the grey areas of Bash.
 	pkgver = 1.13.233
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/borkdude/babashka
 	arch = x86_64
 	arch = aarch64
 	license = EPL
-	depends = gcc-libs
+	depends = libgcc
 	depends = zlib
 	provides = babashka
 	conflicts = babashka
