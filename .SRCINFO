@@ -1,6 +1,6 @@
 pkgbase = rosec-uhid-bin
 	pkgdesc = Privileged broker for the rosec FIDO2 and WebAuthn virtual authenticator
-	pkgver = 0.2.5
+	pkgver = 0.2.6
 	pkgrel = 1
 	url = https://github.com/jmylchreest/rosec
 	install = rosec-uhid.install
@@ -11,9 +11,9 @@ pkgbase = rosec-uhid-bin
 	provides = rosec-uhid
 	conflicts = rosec-uhid
 	conflicts = rosec-uhid-git
-	source_x86_64 = rosec-0.2.5-x86_64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.5/rosec-0.2.5-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 25d007ec287c411749da9ccff7f782c7c08056d7b1f04738806ea61551c33825
-	source_aarch64 = rosec-0.2.5-aarch64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.5/rosec-0.2.5-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = e08db6ca57ea89aae4b6c33fc66f9e3a16e759b3e076e07261102bd027ff1a9d
+	source_x86_64 = rosec-0.2.6-x86_64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.6/rosec-0.2.6-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e7670b5a5af49539932990b9cbd56dd1989c90e4f88f0d866ed11d13264ce589
+	source_aarch64 = rosec-0.2.6-aarch64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.6/rosec-0.2.6-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ed043a0db062d1f7937ef23569c380b042643aab90c9bbc41724596134111fcd
 
 pkgname = rosec-uhid-bin
