@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu-bin
-pkgver=0.13.18
+pkgver=0.13.19
 pkgrel=1
 pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry (prebuilt binary)"
 arch=('x86_64')
@@ -9,7 +9,7 @@ url="https://github.com/brauliobo/zensmu"
 license=('MIT')
 depends=(
     'polkit'
-    'gcc-libs'
+    'libgcc'
     'glibc'
 )
 optdepends=(
@@ -25,7 +25,7 @@ conflicts=('zensmu' 'zensmu-git')
 install=zensmu.install
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/brauliobo/zensmu/releases/download/v${pkgver}/zensmu-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('001280ca013d8e1adc9ca467a1b73af64011ce31103f7a23daafae5c8937dfe1')
+sha256sums=('8f82c80c669f7f401cbd4d28114be3d76346037df2c99ca7f0147207740e5e72')
 
 package() {
     local root="${srcdir}/zensmu-v${pkgver}-x86_64-unknown-linux-gnu"
