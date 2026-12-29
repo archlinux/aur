@@ -1,12 +1,12 @@
 # Maintainer: Andy Locks <jandylokc@gmail.com>
 pkgname=swhook
 pkgver=0.0.3
-pkgrel=1
+pkgrel=2
 pkgdesc='A minimalistic Webhook server'
 arch=('x86_64')
 url="https://github.com/AndyLocks/swhook"
 license=('GPL-3.0-or-later')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$url/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
 sha256sums=('249a95f485d7c970c4732c37beab0c069810c37fb4176117c7699049621096dd')

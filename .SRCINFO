@@ -1,13 +1,13 @@
 pkgbase = swhook
 	pkgdesc = A minimalistic Webhook server
 	pkgver = 0.0.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AndyLocks/swhook
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	source = https://github.com/AndyLocks/swhook/archive/refs/tags/swhook-v0.0.3.tar.gz
 	sha256sums = 249a95f485d7c970c4732c37beab0c069810c37fb4176117c7699049621096dd
 
