@@ -1,0 +1,24 @@
+pkgbase = lib32-vkbasalt-overlay-git
+	pkgdesc = Vulkan post-processing layer with in-game ImGui overlay for real-time effect configuration (32-bit)
+	pkgver = r663.187f4f6
+	pkgrel = 1
+	url = https://github.com/Boux/vkBasalt_overlay
+	arch = x86_64
+	license = zlib
+	makedepends = git
+	makedepends = glslang
+	makedepends = meson
+	makedepends = ninja
+	makedepends = spirv-headers
+	makedepends = vulkan-headers
+	makedepends = wayland-protocols
+	depends = lib32-gcc-libs
+	depends = lib32-libx11
+	depends = lib32-libxi
+	depends = lib32-libxkbcommon
+	depends = lib32-wayland
+	depends = vkbasalt-overlay-git
+	source = lib32-vkbasalt-overlay-git::git+https://github.com/Boux/vkBasalt_overlay.git
+	sha256sums = SKIP
+
+pkgname = lib32-vkbasalt-overlay-git
