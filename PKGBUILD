@@ -7,7 +7,7 @@
 # Contributor: Jelle van der Waa <jellevdwaa@gmail.com>
 
 pkgname=xmind
-_pkgver=27.01.05089-202611160740
+_pkgver=27.02.04042-202612282018
 pkgver=${_pkgver//-/.}
 pkgrel=1
 pkgdesc="Brainstorming and Mind Mapping Software"
@@ -23,7 +23,7 @@ source_x86_64=(
   "${pkgname}.sh"
 )
 
-sha256sums_x86_64=('5f17a83bfefa96db45c8914a1e43460c594923c15636076c639f5faafc586577'
+sha256sums_x86_64=('3d49f29317b092d87fb0a7f01f6ca16d2fabe8564eb3d890bcac7feab058bd49'
                    '26e0a8e4c7e7bd7f9c46e52f5a80de808566d9619a3df1a83fb4dda916172bae'
                    '686e5f4c0f4b26c9e66903d18550730b7496a155cfe46e2361b7293dd20677eb')
 
