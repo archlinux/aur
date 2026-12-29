@@ -1,0 +1,5 @@
+*.AppImage
+*.pkg.tar*
+LICENSE-*
+pkg/
+src/

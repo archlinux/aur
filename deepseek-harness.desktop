@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: 0BSD
+[Desktop Entry]
+Name=DeepSeek Harness
+GenericName=AI Agent Workbench
+Comment=DeepSeek Harness desktop application with bundled dsh runtime and plugin support
+Comment[zh_CN]=DeepSeek Harness 桌面应用（内置 dsh 运行时与插件支持）
+Exec=/usr/bin/deepseek-harness %U
+Icon=deepseek-harness
+Type=Application
+Terminal=false
+StartupNotify=true
+StartupWMClass=deepseek-harness
+MimeType=x-scheme-handler/dsh;
+Categories=Development;
