@@ -1,0 +1,1084 @@
+#!/usr/bin/env bash
+#
+# winapps-libvirt-vm - create the Windows 11 libvirt virtual machine that
+# WinApps needs, following the WinApps guide (docs/libvirt.md), without the
+# clicking: it prepares the host, defines the machine, installs Windows
+# unattended and applies the WinApps settings inside Windows.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+set -euo pipefail
+# Bash 5.2 gives '&' a meaning in ${var//pattern/replacement}; not wanted here.
+shopt -u patsub_replacement 2>/dev/null || true
+
+readonly PROG=winapps-libvirt-vm
+readonly VERSION=1.0.0
+readonly URI=qemu:///system
+readonly POOL=default
+readonly NETWORK=default
+readonly DATA_DIR=${WINAPPS_LIBVIRT_VM_DATA:-/usr/share/winapps-libvirt-vm}
+readonly OEM_DIR=${WINAPPS_OEM_DIR:-/usr/share/winapps/oem}
+readonly OEM_FILES=(RDPApps.reg install.bat TimeSync.ps1 NetProfileCleanup.ps1)
+readonly GUIDE=/usr/share/doc/winapps-git/docs/libvirt.md
+# Microsoft's generic Windows 11 Pro key. It only tells Windows Setup which
+# edition of a multi-edition ISO to install; it does not activate Windows.
+readonly GENERIC_PRO_KEY=VK7JG-NPHTM-C97JM-9MPGT-3V66T
+# What Windows 11 Setup accepts.
+readonly MIN_CPUS=2 MIN_MEMORY=4096 MIN_DISK=64
+
+VM_NAME=RDPWindows
+ISO=
+VIRTIO_ISO=/var/lib/libvirt/images/virtio-win.iso
+WIN_USER=
+WIN_PASS=
+PASSWORD_FILE=
+CPUS=
+MEMORY=
+DISK_GB=
+PIN=
+AUTOSTART=
+LANGUAGE=
+PRODUCT_KEY=$GENERIC_PRO_KEY
+ASSUME_YES=0
+VIEWER=1
+TIMEOUT_MIN=120
+FINISH_ONLY=0
+
+WORK=
+POOL_PATH=
+NEED_RELOGIN=0
+CREATED_DISK=0
+CREATED_ANSWER=0
+CREATED_DOMAIN=0
+INSTALL_STARTED=0
+USER_NAME=$(id -un)
+readonly USER_NAME
+
+# ---------------------------------------------------------------- output ----
+
+if [[ -t 1 ]]; then
+    B=$'\e[1m' R=$'\e[31m' G=$'\e[32m' Y=$'\e[33m' C=$'\e[36m' N=$'\e[0m'
+else
+    B='' R='' G='' Y='' C='' N=''
+fi
+
+section() { printf '\n%s==> %s%s\n' "$B$C" "$*" "$N"; }
+info()    { printf '    %s\n' "$*"; }
+ok()      { printf '    %sok%s  %s\n' "$G" "$N" "$*"; }
+warn()    { printf '    %swarning:%s %s\n' "$Y" "$N" "$*" >&2; }
+die()     { printf '%serror:%s %s\n' "$R" "$N" "$*" >&2; exit 1; }
+
+usage() {
+    cat <<EOF
+Usage: $PROG [options]
+
+Creates a Windows 11 libvirt/KVM virtual machine for WinApps, following
+$GUIDE.
+Every value that is not given as an option is asked for.
+
+  --name NAME            name of the virtual machine (default: RDPWindows)
+  --iso FILE             Windows 11 installation ISO (Pro, Enterprise or
+                         Education; Home cannot be used with WinApps)
+  --virtio-iso FILE      VirtIO driver ISO (default: $VIRTIO_ISO,
+                         installed by the virtio-win package)
+  --user NAME            name of the Windows account to create
+  --password-file FILE   read the account's password from the first line of FILE
+  --cpus N               virtual CPUs (default: 2)
+  --memory MIB           memory in MiB (default: 4096)
+  --disk-size GIB        largest size of the virtual disk in GiB (default: 64)
+  --pin LIST             pin the virtual CPUs to these host CPUs, e.g. 2,6,3,7
+                         ('auto' picks whole cores, 'none' disables; default: none)
+  --autostart            start the virtual machine when the host boots
+  --language TAG         language of the ISO, e.g. en-US or de-DE (default: read
+                         from the ISO, else en-US)
+  --product-key KEY      install with this product key instead of the generic
+                         Windows 11 Pro key (which selects the Pro edition and
+                         does not activate Windows)
+  --no-product-key       give Windows Setup no key; for single-edition ISOs such
+                         as Enterprise Evaluation
+  --no-viewer            do not open the virtual machine's screen in virt-manager
+  --timeout MINUTES      how long to wait for the installation (default: 120)
+  --finish               resume after an interrupted run: wait for the
+                         installation of an existing machine, then finish it
+  -y, --yes              do not ask; use the defaults for whatever was not given
+                         (needs --iso, --user and --password-file)
+  -h, --help             show this help
+  --version              show the version
+EOF
+}
+
+# ----------------------------------------------------------------- input ----
+
+# ask VARIABLE "question" [default]
+ask() {
+    local -n _out=$1
+    local question=$2 default=${3-} reply
+    if ((ASSUME_YES)); then _out=$default; return; fi
+    read -e -r -p "    $question: " -i "$default" reply || die "no input"
+    # On a terminal the default is already in the line, to edit or accept.
+    # Without one (answers piped in), an empty line means the default.
+    if [[ -z $reply && ! -t 0 ]]; then reply=$default; fi
+    _out=$reply
+}
+
+# confirm "question" [y|n]  -> returns 0 for yes
+confirm() {
+    local question=$1 default=${2:-y} reply hint='[Y/n]'
+    [[ $default == n ]] && hint='[y/N]'
+    if ((ASSUME_YES)); then [[ $default == y ]]; return; fi
+    while :; do
+        read -r -p "    $question $hint " reply || die "no input"
+        case ${reply:-$default} in
+            [Yy]|[Yy][Ee][Ss]) return 0 ;;
+            [Nn]|[Nn][Oo]) return 1 ;;
+        esac
+    done
+}
+
+is_uint() { [[ $1 =~ ^[1-9][0-9]*$ ]]; }
+
+# ------------------------------------------------------------- utilities ----
+
+vsh() { LC_ALL=C virsh --connect "$URI" "$@" </dev/null; }
+
+as_root() {
+    # Show the command the way it could be typed.
+    local arg shown=''
+    for arg in "$@"; do
+        [[ $arg =~ ^[A-Za-z0-9_./:=,+@%-]+$ ]] || arg=\'${arg//\'/\'\\\'\'}\'
+        shown+=" $arg"
+    done
+    printf '    %s#%s%s\n' "$B" "$shown" "$N"
+    if command -v sudo >/dev/null; then
+        sudo -- "$@"
+    elif command -v run0 >/dev/null; then
+        run0 -- "$@"
+    else
+        su root -c "$(printf '%q ' "$@")"
+    fi
+}
+
+net_field()  { vsh net-info "$NETWORK" 2>/dev/null | awk -v k="$1:" '$1 == k { print $2 }'; }
+pool_field() { vsh pool-info "$POOL" 2>/dev/null | awk -v k="$1:" '$1 == k { print $2 }'; }
+domain_exists() { vsh dominfo "$VM_NAME" &>/dev/null; }
+domain_state()  { vsh domstate "$VM_NAME" 2>/dev/null; }
+volume_exists() { vsh vol-info --pool "$POOL" "$1" &>/dev/null; }
+
+cleanup() {
+    local status=$?
+    trap - EXIT
+    [[ -n $WORK && -d $WORK ]] && rm -rf -- "$WORK"
+    if ((status != 0 && !INSTALL_STARTED)); then
+        # Take back only what this run made, and only if Windows never started.
+        if ((CREATED_DOMAIN)); then vsh undefine "$VM_NAME" --nvram --tpm &>/dev/null || true; fi
+        if ((CREATED_DISK)); then vsh vol-delete --pool "$POOL" "$VM_NAME.qcow2" &>/dev/null || true; fi
+        if ((CREATED_ANSWER)); then vsh vol-delete --pool "$POOL" "$VM_NAME-unattend.iso" &>/dev/null || true; fi
+        if ((CREATED_DOMAIN || CREATED_DISK || CREATED_ANSWER)); then
+            info "Removed the unfinished virtual machine '$VM_NAME' again." >&2
+        fi
+    fi
+    exit "$status"
+}
+
+interrupted() {
+    printf '\n'
+    if ((INSTALL_STARTED)); then
+        info "Interrupted. Windows keeps installing in the virtual machine '$VM_NAME'."
+        info "To pick up where this left off:  $PROG --name $VM_NAME --finish"
+    fi
+    exit 130
+}
+
+# ------------------------------------------------------------- preflight ----
+
+preflight() {
+    ((EUID != 0)) || die "run $PROG as your normal user, not as root; it asks for root rights where needed."
+    [[ $(uname -m) == x86_64 ]] || die "only x86_64 hosts are supported."
+    grep -qwE 'vmx|svm' /proc/cpuinfo ||
+        die "this CPU has no hardware virtualisation (Intel VT-x / AMD-V), or it is switched off in the firmware setup."
+    [[ -e /dev/kvm ]] ||
+        die "/dev/kvm does not exist. Enable virtualisation in the firmware setup (see https://wiki.archlinux.org/title/KVM)."
+
+    local cmd missing=()
+    for cmd in virsh virt-install qemu-system-x86_64 qemu-img swtpm dnsmasq xorriso getfacl setfacl iconv blkid lscpu; do
+        command -v "$cmd" >/dev/null || missing+=("$cmd")
+    done
+    ((${#missing[@]} == 0)) || die "missing commands: ${missing[*]}. Reinstall the $PROG package and its dependencies."
+
+    local file
+    for file in "$DATA_DIR/autounattend.xml" "$DATA_DIR/firstlogon.ps1" "${OEM_FILES[@]/#/$OEM_DIR/}"; do
+        [[ -r $file ]] || die "$file is missing. Is the 'winapps' package installed?"
+    done
+}
+
+# ------------------------------------------------------------ host setup ----
+
+# Guide, prerequisite 4.
+setup_groups() {
+    local group missing=()
+    for group in libvirt kvm; do
+        getent group "$group" >/dev/null || die "the group '$group' does not exist; is libvirt installed?"
+        [[ " $(id -nG "$USER_NAME") " == *" $group "* ]] || missing+=("$group")
+    done
+    if ((${#missing[@]} == 0)); then
+        ok "'$USER_NAME' is in the groups libvirt and kvm"
+        return
+    fi
+    info "'$USER_NAME' has to be in the group(s): ${missing[*]}"
+    confirm "Add '$USER_NAME' to them now?" || die "cannot continue without these groups."
+    local list
+    list=$(IFS=,; printf '%s' "${missing[*]}")
+    as_root usermod -a -G "$list" "$USER_NAME"
+    NEED_RELOGIN=1
+}
+
+# Not in the guide, but nothing works without it: pacman starts no services.
+setup_daemon() {
+    local unit enabled=''
+    for unit in libvirtd.service virtqemud.service virtqemud.socket; do
+        [[ $(systemctl is-enabled "$unit" 2>/dev/null) == enabled ]] && enabled=$unit && break
+    done
+    if [[ -z $enabled ]]; then
+        info "The libvirt daemon is not enabled."
+        confirm "Enable and start libvirtd.service now?" || die "cannot continue without the libvirt daemon."
+        as_root systemctl enable --now libvirtd.service
+    fi
+    local _
+    for _ in {1..20}; do
+        vsh version &>/dev/null && { ok "libvirt daemon is running ($URI)"; return; }
+        sleep 0.5
+    done
+    vsh version >/dev/null ||
+        die "cannot connect to $URI. If you were only just added to the 'libvirt' group, log out and in again, then rerun $PROG."
+}
+
+# Not in the guide: the 'default' NAT network exists after installing libvirt
+# but is neither started nor set to start with the daemon.
+setup_network() {
+    if ! vsh net-info "$NETWORK" &>/dev/null; then
+        info "Defining the libvirt network '$NETWORK'"
+        cat > "$WORK/network.xml" <<EOF
+<network>
+  <name>$NETWORK</name>
+  <forward mode='nat'/>
+  <bridge name='virbr0' stp='on' delay='0'/>
+  <ip address='192.168.122.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.122.2' end='192.168.122.254'/>
+    </dhcp>
+  </ip>
+</network>
+EOF
+        vsh net-define "$WORK/network.xml" >/dev/null
+    fi
+    if [[ $(net_field Active) != yes ]]; then
+        info "Starting the libvirt network '$NETWORK'"
+        vsh net-start "$NETWORK" >/dev/null ||
+            die "the network '$NETWORK' did not start; see the message above. (It needs dnsmasq, and a free 192.168.122.0/24 range.)"
+    fi
+    if [[ $(net_field Autostart) != yes ]]; then
+        vsh net-autostart "$NETWORK" >/dev/null
+    fi
+    ok "network '$NETWORK' is active and starts with the daemon"
+}
+
+# Not in the guide: virt-manager creates this pool the first time it runs.
+setup_pool() {
+    if ! vsh pool-info "$POOL" &>/dev/null; then
+        info "Defining the storage pool '$POOL' in /var/lib/libvirt/images"
+        vsh pool-define-as "$POOL" dir --target /var/lib/libvirt/images >/dev/null
+        vsh pool-build "$POOL" >/dev/null
+    fi
+    if [[ $(pool_field State) != running ]]; then
+        vsh pool-start "$POOL" >/dev/null
+    fi
+    if [[ $(pool_field Autostart) != yes ]]; then
+        vsh pool-autostart "$POOL" >/dev/null
+    fi
+    local xml
+    xml=$(vsh pool-dumpxml "$POOL")
+    [[ $xml == *"<pool type='dir'>"* ]] ||
+        die "the storage pool '$POOL' is not a plain directory; $PROG only supports that."
+    POOL_PATH=$(sed -n '/<path>/ { s:.*<path>\(.*\)</path>.*:\1:p; q }' <<<"$xml")
+    [[ -n $POOL_PATH ]] || die "cannot find the directory of the storage pool '$POOL'."
+    vsh pool-refresh "$POOL" >/dev/null || true
+    ok "storage pool '$POOL' ($POOL_PATH)"
+}
+
+# Not in the guide. libvirt keeps the firewall rules of its networks in an
+# nftables table of its own. A packet has to pass every table, so the ufw
+# firewall (deny incoming) still drops the DHCP and DNS requests that the
+# virtual machine sends to the host: Windows then gets no IP address. With
+# its iptables backend, libvirt puts its rules in front of ufw's instead.
+setup_firewall() {
+    if ! grep -qs '^ENABLED=yes' /etc/ufw/ufw.conf || ! systemctl -q is-active ufw.service 2>/dev/null; then
+        return 0
+    fi
+    local conf=/etc/libvirt/network.conf bridge
+    if grep -qsE '^[[:space:]]*firewall_backend[[:space:]]*=[[:space:]]*"iptables"' "$conf"; then
+        ok "ufw is active; libvirt puts its rules in front of ufw's (firewall_backend = \"iptables\")"
+        return
+    fi
+    bridge=$(vsh net-dumpxml "$NETWORK" | sed -n "/<bridge /{ s/.*<bridge name='\([^']*\)'.*/\1/p; q }")
+    if [[ -n $bridge ]] && grep -qs -- "-i $bridge " /etc/ufw/user.rules; then
+        ok "ufw is active and has a rule for $bridge"
+        return
+    fi
+    info "The ufw firewall is active. As things are it blocks the virtual machine's network"
+    info "(${bridge:-virbr0}): Windows would get no IP address and WinApps could not reach it."
+    info "The fix is to set  firewall_backend = \"iptables\"  in $conf and restart the"
+    info "libvirt daemon; running virtual machines are not interrupted."
+    if ! confirm "Do that now?"; then
+        warn "left as it is. (Your own ufw rules for ${bridge:-virbr0} would work too; see the README.)"
+        return
+    fi
+    if grep -qsE '^[[:space:]]*firewall_backend[[:space:]]*=' "$conf"; then
+        as_root sed -i -E 's|^[[:space:]]*firewall_backend[[:space:]]*=.*|firewall_backend = "iptables"|' "$conf"
+    else
+        as_root sh -c "printf '%s\n' '' '# Added by $PROG: ufw is active, so libvirt has to put its rules in front of ufw.' 'firewall_backend = \"iptables\"' >> $conf"
+    fi
+    local unit=libvirtd.service _
+    if systemctl -q is-active virtnetworkd.service 2>/dev/null; then unit=virtnetworkd.service; fi
+    as_root systemctl restart "$unit"
+    for _ in {1..20}; do
+        vsh version &>/dev/null && break
+        sleep 0.5
+    done
+    vsh version >/dev/null || die "the libvirt daemon did not come back after the restart."
+    ok "libvirt now puts its rules in front of ufw's"
+}
+
+# Guide, prerequisite 3 (and its note about /etc/environment).
+setup_environment() {
+    if grep -qsE '^[[:space:]]*LIBVIRT_DEFAULT_URI="?qemu:///system"?[[:space:]]*$' /etc/environment; then
+        ok "LIBVIRT_DEFAULT_URI is set in /etc/environment"
+        return
+    fi
+    if grep -qsE '^[[:space:]]*LIBVIRT_DEFAULT_URI=' /etc/environment; then
+        warn "/etc/environment sets LIBVIRT_DEFAULT_URI to something other than qemu:///system; WinApps will not find the virtual machine."
+        return
+    fi
+    info "WinApps looks for the virtual machine through LIBVIRT_DEFAULT_URI=\"$URI\"."
+    if confirm "Add that line to /etc/environment?"; then
+        as_root sh -c "printf '%s\n' 'LIBVIRT_DEFAULT_URI=\"$URI\"' >> /etc/environment"
+        NEED_RELOGIN=1
+    else
+        warn "not set; add it yourself before using WinApps."
+    fi
+}
+
+# ---------------------------------------------------------------- answers ---
+
+host_cpus()   { nproc --all; }
+host_memory() { awk '/^MemTotal:/ { printf "%d", $2 / 1024 }' /proc/meminfo; }
+
+# List of online host CPUs as "cpu core" lines, in CPU order.
+cpu_table() { lscpu -p=CPU,CORE,SOCKET --online | awk -F, '!/^#/ { print $1, $3 ":" $2 }'; }
+
+# pin_suggestion N -> N host CPUs: whole cores (both threads) where the host
+# has hyper-threading / SMT, as the guide recommends.
+pin_suggestion() {
+    cpu_table | awk -v want="$1" '
+        { if (!($2 in threads)) order[++cores] = $2; threads[$2] = threads[$2] " " $1; count[$2]++ }
+        END {
+            smt = 1
+            for (i = 1; i <= cores; i++) if (count[order[i]] != 2) smt = 0
+            out = ""; got = 0
+            for (i = 1; i <= cores && got < want; i++) {
+                n = split(threads[order[i]], t, " ")
+                use = (smt && want % 2 == 0) ? 2 : 1
+                for (j = 1; j <= use && got < want; j++) { out = out (got ? "," : "") t[j]; got++ }
+            }
+            if (got == want) print out
+        }'
+}
+
+# validate_pin LIST -> sets PIN_CORES and PIN_THREADS for the CPU topology.
+PIN_CORES=
+PIN_THREADS=1
+validate_pin() {
+    local list=$1 cpu core table
+    local -a cpus
+    local -A seen=() core_of=()
+    IFS=, read -r -a cpus <<<"$list"
+    ((${#cpus[@]} == CPUS)) || { warn "$CPUS host CPUs are needed, one for each virtual CPU; got ${#cpus[@]}."; return 1; }
+    table=$(cpu_table)
+    while read -r cpu core; do core_of[$cpu]=$core; done <<<"$table"
+    for cpu in "${cpus[@]}"; do
+        [[ $cpu =~ ^[0-9]+$ && -n ${core_of[$cpu]-} ]] || { warn "'$cpu' is not an online host CPU."; return 1; }
+        [[ -z ${seen[$cpu]-} ]] || { warn "host CPU $cpu is listed twice."; return 1; }
+        seen[$cpu]=1
+    done
+    # Two threads per core if the list is made of pairs that share a core.
+    PIN_THREADS=1
+    PIN_CORES=$CPUS
+    if ((CPUS % 2 == 0)); then
+        local i paired=1
+        for ((i = 0; i < CPUS; i += 2)); do
+            [[ ${core_of[${cpus[i]}]} == "${core_of[${cpus[i + 1]}]}" ]] || paired=0
+        done
+        if ((paired)); then PIN_THREADS=2; PIN_CORES=$((CPUS / 2)); fi
+    fi
+}
+
+iso_language() { # reads e.g. en-US out of the label CCCOMA_X64FRE_EN-US_DV9
+    local label
+    label=$(blkid -o value -s LABEL -- "$1" 2>/dev/null) || return 0
+    if [[ $label =~ _([A-Za-z]{2,3})-([A-Za-z]{2,4})_ ]]; then
+        printf '%s-%s' "${BASH_REMATCH[1],,}" "${BASH_REMATCH[2]^^}"
+    fi
+}
+
+normalise_path() {
+    local path=$1
+    path=${path#\'}; path=${path%\'}; path=${path#\"}; path=${path%\"}
+    path=${path/#\~/$HOME}
+    realpath -m -- "$path"
+}
+
+check_iso() { # check_iso FILE description
+    [[ -f $1 && -r $1 ]] || { warn "$2 '$1' is not a readable file."; return 1; }
+    case $(blkid -o value -s TYPE -- "$1" 2>/dev/null) in
+        udf|iso9660) ;;
+        *) warn "$2 '$1' does not look like an ISO image."; return 1 ;;
+    esac
+}
+
+check_windows_user() {
+    local name=$1
+    [[ $name =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,19}$ && $name != *. ]] ||
+        { warn "use 1 to 20 letters, digits, dots, dashes or underscores, starting with a letter or digit."; return 1; }
+    case ${name,,} in
+        administrator|guest|defaultaccount|wdagutilityaccount|system|none|defaultuser0)
+            warn "'$name' is reserved by Windows."; return 1 ;;
+    esac
+}
+
+gather_answers() {
+    section "Virtual machine"
+
+    [[ $VM_NAME =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || die "invalid virtual machine name '$VM_NAME'."
+    if domain_exists; then
+        die "a virtual machine named '$VM_NAME' already exists. Choose another --name (and set VM_NAME in winapps.conf to match), or remove it first, for example in virt-manager."
+    fi
+    if volume_exists "$VM_NAME.qcow2"; then
+        die "$POOL_PATH/$VM_NAME.qcow2 already exists and will not be overwritten. Move it away, or choose another --name."
+    fi
+    info "Name: $VM_NAME"
+
+    # Guide, prerequisite 6.
+    while :; do
+        if [[ -z $ISO ]]; then
+            ((ASSUME_YES)) && die "--iso is required with --yes."
+            info "Windows 11 ISO: download it from https://www.microsoft.com/software-download/windows11"
+            ask ISO "Path of the Windows 11 ISO"
+        fi
+        [[ -n $ISO ]] && ISO=$(normalise_path "$ISO") && check_iso "$ISO" "the Windows ISO" && break
+        ((ASSUME_YES)) && exit 1
+        ISO=
+    done
+    # virt-install separates the parts of a --disk option with commas.
+    [[ $ISO != *,* ]] || die "the path of the Windows ISO contains a comma; rename or move the file."
+    info "Windows ISO: $ISO"
+
+    # Guide, prerequisite 7.
+    VIRTIO_ISO=$(normalise_path "$VIRTIO_ISO")
+    check_iso "$VIRTIO_ISO" "the VirtIO driver ISO" ||
+        die "install the 'virtio-win' package, or give the driver ISO with --virtio-iso."
+    [[ $VIRTIO_ISO != *,* ]] || die "the path of the VirtIO driver ISO contains a comma; rename or move the file."
+    info "VirtIO driver ISO: $VIRTIO_ISO"
+
+    if [[ -z $LANGUAGE ]]; then
+        LANGUAGE=$(iso_language "$ISO")
+        if [[ -z $LANGUAGE ]]; then
+            ask LANGUAGE "Language of the ISO (for example en-US, en-GB, de-DE)" en-US
+        fi
+    fi
+    [[ $LANGUAGE =~ ^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){1,2}$ ]] || die "'$LANGUAGE' is not a language tag such as en-US."
+    info "Language: $LANGUAGE"
+
+    if [[ -n $PRODUCT_KEY ]]; then
+        PRODUCT_KEY=${PRODUCT_KEY^^}
+        [[ $PRODUCT_KEY =~ ^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$ ]] || die "the product key must look like XXXXX-XXXXX-XXXXX-XXXXX-XXXXX."
+    fi
+
+    # Guide, step 6.
+    while :; do
+        [[ -n $CPUS ]] || ask CPUS "Virtual CPUs (the host has $(host_cpus))" "$MIN_CPUS"
+        if is_uint "$CPUS" && ((CPUS >= MIN_CPUS && CPUS <= $(host_cpus))); then break; fi
+        warn "give a number from $MIN_CPUS to $(host_cpus)."
+        ((ASSUME_YES)) && exit 1
+        CPUS=
+    done
+    while :; do
+        [[ -n $MEMORY ]] || ask MEMORY "Memory in MiB (the host has $(host_memory))" "$MIN_MEMORY"
+        if is_uint "$MEMORY" && ((MEMORY >= MIN_MEMORY && MEMORY < $(host_memory))); then break; fi
+        warn "give a number from $MIN_MEMORY (Windows 11 needs that much) to less than $(host_memory)."
+        ((ASSUME_YES)) && exit 1
+        MEMORY=
+    done
+    # Guide, step 7.
+    while :; do
+        [[ -n $DISK_GB ]] || ask DISK_GB "Largest size of the virtual disk in GiB (space is only used as Windows fills it)" "$MIN_DISK"
+        if is_uint "$DISK_GB" && ((DISK_GB >= MIN_DISK)); then break; fi
+        warn "give a number of at least $MIN_DISK (Windows 11 needs that much)."
+        ((ASSUME_YES)) && exit 1
+        DISK_GB=
+    done
+
+    # Guide, optional section "Assign Specific Physical CPU Cores".
+    if [[ -z $PIN ]] && ((!ASSUME_YES)); then
+        if confirm "Pin the virtual CPUs to specific host CPUs? (optional, see the guide)" n; then
+            info "Online host CPUs, and the core each belongs to (socket:core):"
+            cpu_table | awk '{ printf "      CPU %-3s core %s\n", $1, $2 }'
+            PIN=ask
+        fi
+    fi
+    case ${PIN:-none} in
+        none) PIN= ;;
+        auto)
+            PIN=$(pin_suggestion "$CPUS")
+            [[ -n $PIN ]] || die "the host does not have enough CPUs to pin $CPUS virtual CPUs."
+            validate_pin "$PIN" || exit 1 ;;
+        ask)
+            while :; do
+                ask PIN "Host CPUs for the $CPUS virtual CPUs, separated by commas" "$(pin_suggestion "$CPUS")"
+                [[ -z $PIN ]] && break
+                PIN=${PIN// /}
+                validate_pin "$PIN" && break
+            done ;;
+        *) PIN=${PIN// /}; validate_pin "$PIN" || exit 1 ;;
+    esac
+
+    # Guide, optional step 14.
+    if [[ -z $AUTOSTART ]]; then
+        AUTOSTART=0
+        if ((!ASSUME_YES)) && confirm "Start the virtual machine whenever the host boots? (optional)" n; then
+            AUTOSTART=1
+        fi
+    fi
+
+    section "Windows account"
+    info "WinApps logs in to Windows over Remote Desktop with a local account."
+    local conf_user=''
+    if [[ -r ${XDG_CONFIG_HOME:-$HOME/.config}/winapps/winapps.conf ]]; then
+        conf_user=$(sed -n '/^RDP_USER="\(.*\)"[[:space:]]*$/ { s//\1/p; q }' "${XDG_CONFIG_HOME:-$HOME/.config}/winapps/winapps.conf")
+    fi
+    while :; do
+        if [[ -z $WIN_USER ]]; then
+            ((ASSUME_YES)) && die "--user is required with --yes."
+            ask WIN_USER "Windows user name" "${conf_user:-$USER_NAME}"
+        fi
+        check_windows_user "$WIN_USER" && break
+        ((ASSUME_YES)) && exit 1
+        WIN_USER=
+    done
+    if [[ -n $PASSWORD_FILE ]]; then
+        [[ -r $PASSWORD_FILE ]] || die "cannot read the password file '$PASSWORD_FILE'."
+        IFS= read -r WIN_PASS < "$PASSWORD_FILE" || true
+        [[ -n $WIN_PASS ]] || die "the first line of '$PASSWORD_FILE' is empty."
+    else
+        ((ASSUME_YES)) && die "--password-file is required with --yes."
+        local again
+        while :; do
+            read -r -s -p "    Password for '$WIN_USER' (Remote Desktop needs one): " WIN_PASS || die "no input"
+            printf '\n'
+            [[ -n $WIN_PASS ]] || { warn "the password cannot be empty."; continue; }
+            read -r -s -p "    Again: " again || die "no input"
+            printf '\n'
+            [[ $WIN_PASS == "$again" ]] && break
+            warn "the passwords differ."
+        done
+    fi
+    [[ $WIN_PASS != *$'\r'* ]] || die "the password contains a carriage return (is the password file a Windows text file?)."
+}
+
+# virt-manager offers the same fix when the emulator cannot reach a file.
+ensure_qemu_can_reach() {
+    local file=$1 qemu_user dir mode
+    qemu_user=$(sed -n 's/^[[:space:]]*user[[:space:]]*=[[:space:]]*"\(.*\)".*/\1/p' /etc/libvirt/qemu.conf 2>/dev/null | tail -n 1) || true
+    if [[ -z $qemu_user ]]; then
+        if getent passwd libvirt-qemu >/dev/null; then qemu_user=libvirt-qemu; else qemu_user=qemu; fi
+    fi
+    qemu_user=${qemu_user#+}
+    [[ $qemu_user == root || $qemu_user == 0 ]] && return 0
+    getent passwd "$qemu_user" >/dev/null || return 0
+
+    local -a blocked=()
+    dir=$(dirname -- "$file")
+    while [[ $dir != / ]]; do
+        mode=$(stat -c %A -- "$dir")
+        if [[ ${mode:9:1} != [xt] ]] &&
+            ! grep -qE "^user:$qemu_user:..x" < <(getfacl -cp -- "$dir" 2>/dev/null); then
+            blocked+=("$dir")
+        fi
+        dir=$(dirname -- "$dir")
+    done
+    ((${#blocked[@]})) || return 0
+
+    info "The emulator runs as the user '$qemu_user', which cannot reach"
+    info "  $file"
+    info "because it may not pass through: ${blocked[*]}"
+    confirm "Give '$qemu_user' permission to pass through (not list or read) those folders?" ||
+        die "move the ISO somewhere the emulator can reach, such as $POOL_PATH, and run $PROG again."
+    for dir in "${blocked[@]}"; do
+        if [[ -O $dir ]]; then
+            setfacl -m "u:$qemu_user:x" -- "$dir"
+        else
+            as_root setfacl -m "u:$qemu_user:x" -- "$dir"
+        fi
+    done
+}
+
+show_summary() {
+    section "Summary"
+    info "Virtual machine   $VM_NAME  ($CPUS CPUs, $MEMORY MiB memory, disk up to $DISK_GB GiB)"
+    if [[ -n $PIN ]]; then
+        info "CPU pinning       host CPUs $PIN  ($PIN_CORES cores x $PIN_THREADS threads)"
+    fi
+    info "Disk              $POOL_PATH/$VM_NAME.qcow2"
+    info "Windows ISO       $ISO  ($LANGUAGE)"
+    if [[ $PRODUCT_KEY == "$GENERIC_PRO_KEY" ]]; then
+        info "Edition           Windows 11 Pro (generic key; Windows is not activated)"
+    elif [[ -n $PRODUCT_KEY ]]; then
+        info "Edition           decided by your product key"
+    else
+        info "Edition           whatever the ISO contains (no product key)"
+    fi
+    info "Windows account   $WIN_USER"
+    info "Time zone         $(host_timezone)"
+    info "Start at boot     $( ((AUTOSTART)) && echo yes || echo no)"
+    printf '\n'
+    info "Windows is installed without questions; this takes roughly 10 to 30 minutes."
+    confirm "Create the virtual machine now?" || exit 0
+}
+
+# ------------------------------------------------------------ the machine ---
+
+host_timezone() {
+    local zone
+    zone=$(timedatectl show -p Timezone --value 2>/dev/null) || zone=
+    if [[ -z $zone && -L /etc/localtime ]]; then
+        zone=$(readlink -f /etc/localtime)
+        zone=${zone#*/zoneinfo/}
+    fi
+    printf '%s' "${zone:-UTC}"
+}
+
+build_answer_iso() {
+    local root=$WORK/iso dir=$WORK/iso/winapps-libvirt-vm file
+    mkdir -p "$dir/oem"
+    # Guide: RDPApps.reg, install.bat, TimeSync.ps1 and NetProfileCleanup.ps1,
+    # but not Container.reg, which is for Docker and Podman only.
+    for file in "${OEM_FILES[@]}"; do
+        cp -- "$OEM_DIR/$file" "$dir/oem/"
+    done
+    cp -- "$DATA_DIR/firstlogon.ps1" "$dir/"
+    printf '%s\r\n' "$(host_timezone)" > "$dir/timezone.txt"
+
+    # Windows Setup's encoding of a password: UTF-16LE of password+"Password", in base64.
+    local password_b64 key_block='' computer template
+    password_b64=$(printf '%s' "${WIN_PASS}Password" | iconv -f UTF-8 -t UTF-16LE | base64 -w 0)
+    if [[ -n $PRODUCT_KEY ]]; then
+        key_block="<ProductKey><Key>$PRODUCT_KEY</Key><WillShowUI>OnError</WillShowUI></ProductKey>"
+    fi
+    # A Windows computer name: at most 15 letters, digits and dashes, not only digits.
+    computer=${VM_NAME//[^A-Za-z0-9-]/-}
+    computer=${computer:0:15}
+    computer=${computer%%-}
+    [[ $computer =~ [A-Za-z] ]] || computer=RDPWindows
+
+    template=$(<"$DATA_DIR/autounattend.xml")
+    template=${template//@LANGUAGE@/$LANGUAGE}
+    template=${template//@PRODUCT_KEY_BLOCK@/$key_block}
+    template=${template//@COMPUTER_NAME@/$computer}
+    template=${template//@USER_NAME@/$WIN_USER}
+    template=${template//@PASSWORD_B64@/$password_b64}
+    [[ $template != *@[A-Z_]*@* ]] || die "internal error: placeholder left in the answer file."
+    printf '%s\n' "$template" > "$root/autounattend.xml"
+
+    xorriso -as mkisofs -quiet -V WINAPPSVM -J -joliet-long -r -o "$WORK/unattend.iso" "$root" 2> "$WORK/xorriso.log" ||
+        { cat "$WORK/xorriso.log" >&2; die "could not build the answer-file ISO."; }
+}
+
+create_machine() {
+    section "Creating the virtual machine"
+
+    build_answer_iso
+    # The answer file holds the password, so it goes into the libvirt storage
+    # pool (readable by root and the emulator only) and is deleted afterwards.
+    local answer=$VM_NAME-unattend.iso
+    if volume_exists "$answer"; then vsh vol-delete --pool "$POOL" "$answer" >/dev/null; fi
+    vsh vol-create-as "$POOL" "$answer" "$(stat -c %s "$WORK/unattend.iso")" --format raw >/dev/null
+    CREATED_ANSWER=1
+    vsh vol-upload --pool "$POOL" "$answer" "$WORK/unattend.iso" >/dev/null
+    rm -f -- "$WORK/unattend.iso" "$WORK/iso/autounattend.xml"
+    ok "answer-file ISO"
+
+    # Guide, step 7.
+    vsh vol-create-as "$POOL" "$VM_NAME.qcow2" "${DISK_GB}G" --format qcow2 >/dev/null
+    CREATED_DISK=1
+    ok "virtual disk $POOL_PATH/$VM_NAME.qcow2"
+
+    # Windows Pro uses at most two CPU sockets and libvirt would otherwise
+    # present every virtual CPU as a socket of its own, so say: one socket.
+    local cpu="host-passthrough,topology.sockets=1,topology.cores=$CPUS,topology.threads=1"
+    local -a pinning=()
+    if [[ -n $PIN ]]; then
+        cpu="host-passthrough,topology.sockets=1,topology.cores=$PIN_CORES,topology.threads=$PIN_THREADS"
+        # As virt-manager does: AMD CPUs only show threads to the guest with this.
+        if ((PIN_THREADS > 1)) && grep -qw AuthenticAMD /proc/cpuinfo; then cpu+=",require=topoext"; fi
+        local -a cpus
+        local i tune=''
+        IFS=, read -r -a cpus <<<"$PIN"
+        for i in "${!cpus[@]}"; do
+            tune+="${tune:+,}vcpupin$i.vcpu=$i,vcpupin$i.cpuset=${cpus[i]}"
+        done
+        pinning=(--cputune "$tune")
+    fi
+
+    # shellcheck disable=SC2054  # the commas belong to virt-install's option syntax
+    local -a args=(
+        --connect "$URI"
+        --name "$VM_NAME"
+        --osinfo win11                    # steps 4-5: q35, UEFI, TPM 2.0, Hyper-V defaults
+        --memory "$MEMORY"                # steps 6 and 13 (all of it allocated; see the README)
+        --vcpus "$CPUS"
+        --cpu "$cpu"                      # step 9: copy host CPU configuration
+        "${pinning[@]}"
+        --boot firmware=efi,firmware.feature0.name=secure-boot,firmware.feature0.enabled=yes
+        --tpm model=tpm-crb,backend.type=emulator,backend.version=2.0
+        # step 10: only the Hyper-V clock
+        --clock offset=localtime,rtc_present=no,rtc_tickpolicy=catchup,pit_present=no,pit_tickpolicy=delay,hpet_present=no,kvmclock_present=no,hypervclock_present=yes
+        # step 11: Hyper-V enlightenments
+        --features hyperv.relaxed.state=on,hyperv.vapic.state=on,hyperv.spinlocks.state=on,hyperv.spinlocks.retries=8191,hyperv.vpindex.state=on,hyperv.synic.state=on,hyperv.stimer.state=on,hyperv.stimer.direct.state=on,hyperv.reset.state=on,hyperv.frequencies.state=on,hyperv.reenlightenment.state=on,hyperv.tlbflush.state=on,hyperv.ipi.state=on,vmport.state=off,smm.state=on
+        # step 12: QEMU Guest Agent channel
+        --channel unix,target.type=virtio,target.name=org.qemu.guest_agent.0
+        # step 15: VirtIO disk. It boots first; while it is empty the firmware moves on to the ISO.
+        --disk "vol=$POOL/$VM_NAME.qcow2,bus=virtio,driver.discard=unmap,boot.order=1"
+        --disk "path=$ISO,device=cdrom,bus=sata,boot.order=2"
+        # step 17: VirtIO driver ISO
+        --disk "path=$VIRTIO_ISO,device=cdrom,bus=sata"
+        --disk "vol=$POOL/$answer,device=cdrom,bus=sata"
+        # step 16: VirtIO network card
+        --network "network=$NETWORK,model=virtio"
+        --graphics spice
+        # Not the guide's QXL: the VirtIO card has a current Windows 11 driver
+        # and reaches 4K. firstlogon.ps1 installs its resize helper.
+        --video virtio
+        --sound ich9
+        --import
+        --print-xml
+    )
+    local pools_before pool
+    pools_before=$(vsh pool-list --all --name)
+    virt-install "${args[@]}" > "$WORK/domain.xml" 2> "$WORK/virt-install.log" ||
+        { cat "$WORK/virt-install.log" >&2; die "virt-install could not describe the virtual machine."; }
+    # virt-install registers the folder of an ISO (your Downloads, say) as a
+    # libvirt storage pool. Nothing needs that; take such a new pool out of
+    # libvirt's list again. The folder and its files are not touched.
+    while read -r pool; do
+        [[ -n $pool ]] || continue
+        grep -qxF -- "$pool" <<<"$pools_before" && continue
+        vsh pool-destroy "$pool" &>/dev/null || true
+        vsh pool-undefine "$pool" &>/dev/null || true
+    done < <(vsh pool-list --all --name)
+    vsh define "$WORK/domain.xml" >/dev/null
+    CREATED_DOMAIN=1
+    if ((AUTOSTART)); then vsh autostart "$VM_NAME" >/dev/null; fi
+    ok "virtual machine '$VM_NAME' defined"
+}
+
+disk_writes() {
+    vsh domblkstat "$VM_NAME" vda 2>/dev/null | awk '$2 == "wr_req" { print $3; found = 1 } END { if (!found) print 0 }'
+}
+
+open_viewer() {
+    ((VIEWER)) || return 0
+    [[ -n ${DISPLAY-}${WAYLAND_DISPLAY-} ]] || return 0
+    command -v virt-manager >/dev/null || return 0
+    virt-manager --connect "$URI" --show-domain-console "$VM_NAME" &>/dev/null &
+    disown || true
+    info "The virtual machine's screen is open in virt-manager. Just watch; do not log in."
+}
+
+# Bytes the virtual machine has read from the Windows ISO so far.
+iso_bytes_read() {
+    local device target source
+    while read -r _ device target source; do
+        if [[ $device == cdrom && $source == "$ISO" ]]; then
+            vsh domblkstat "$VM_NAME" "$target" 2>/dev/null |
+                awk '$2 == "rd_bytes" { print $3; found = 1 } END { if (!found) print 0 }'
+            return
+        fi
+    done < <(vsh domblklist "$VM_NAME" --details | tail -n +3)
+    echo 0
+}
+
+# The Windows ISO only boots if a key is pressed while it shows "Press any key
+# to boot from CD or DVD". Press one every second, but stop as soon as the ISO
+# starts to load (the firmware reads a few MiB of it, Windows Setup hundreds),
+# so that no key press ever reaches Windows Setup. Then check that Setup
+# starts writing to the disk.
+start_installation() {
+    section "Installing Windows"
+    local attempt i loading
+    for attempt in 1 2 3; do
+        if ((attempt == 1)); then
+            vsh start "$VM_NAME" >/dev/null
+            INSTALL_STARTED=1
+            open_viewer
+        else
+            warn "Windows Setup has not started; restarting the virtual machine (attempt $attempt of 3)."
+            vsh reset "$VM_NAME" >/dev/null
+        fi
+        info "Booting the Windows ISO..."
+        loading=0
+        for ((i = 0; i < 45; i++)); do
+            sleep 1
+            if (($(iso_bytes_read) > 48 * 1024 * 1024)); then loading=1; break; fi
+            vsh send-key "$VM_NAME" KEY_DOT &>/dev/null || true
+        done
+        ((loading)) || continue
+        for ((i = 0; i < 60; i++)); do
+            sleep 5
+            [[ $(domain_state) == running ]] || die "the virtual machine stopped unexpectedly."
+            if (($(disk_writes) > 0)); then
+                ok "Windows Setup is running"
+                return
+            fi
+        done
+    done
+    warn "Windows Setup does not seem to have started. Look at the virtual machine's screen in virt-manager;"
+    warn "if it asks you to press a key to boot from the CD or DVD, click into it and press one."
+}
+
+wait_for_installation() {
+    local start=$SECONDS state elapsed agent=0 last=-1
+    info "Waiting for Windows to install and shut itself down (Ctrl+C stops waiting, not the installation)."
+    while :; do
+        state=$(domain_state) || die "the virtual machine '$VM_NAME' no longer exists."
+        [[ $state == "shut off" ]] && break
+        [[ $state == crashed ]] && die "the virtual machine crashed."
+        elapsed=$(((SECONDS - start) / 60))
+        if ((elapsed >= TIMEOUT_MIN)); then
+            printf '\n'
+            warn "Windows has not finished after $TIMEOUT_MIN minutes."
+            info "Look at its screen in virt-manager. Once it is done, or to keep waiting:"
+            info "  $PROG --name $VM_NAME --finish"
+            exit 3
+        fi
+        if ((!agent)) && vsh qemu-agent-command "$VM_NAME" '{"execute":"guest-ping"}' --timeout 2 &>/dev/null; then
+            agent=1
+            [[ -t 1 ]] && printf '\r\e[K'
+            ok "Windows is installed; drivers and QEMU Guest Agent are in. Applying WinApps settings..."
+        fi
+        if [[ -t 1 ]]; then
+            printf '\r    %d min ' "$elapsed"
+        elif ((elapsed != last && elapsed % 5 == 0)); then
+            info "$elapsed min"
+        fi
+        last=$elapsed
+        sleep 10
+    done
+    [[ -t 1 ]] && printf '\r\e[K'
+    ok "Windows has shut down after $(((SECONDS - start) / 60)) minutes"
+}
+
+vm_address() {
+    {
+        vsh domifaddr "$VM_NAME" --source lease 2>/dev/null
+        vsh domifaddr "$VM_NAME" --source agent 2>/dev/null
+    } | awk '!found && $3 == "ipv4" && $4 !~ /^(127\.|169\.254\.)/ { sub(/\/.*/, "", $4); print $4; found = 1 }'
+}
+
+rdp_open() { timeout 3 bash -c "exec 3<>/dev/tcp/$1/3389" 2>/dev/null; }
+
+WINDOWS_OK=0
+finish_machine() {
+    section "Finishing"
+
+    # Take out the installation media. The first CD drive stays, empty, as in
+    # the guide's example; the others go.
+    local device target source first=1 answer_path=$POOL_PATH/$VM_NAME-unattend.iso
+    while read -r _ device target source; do
+        [[ $device == cdrom ]] || continue
+        if ((first)); then
+            first=0
+            [[ $source == - ]] || vsh change-media "$VM_NAME" "$target" --eject --config >/dev/null
+        else
+            vsh detach-disk "$VM_NAME" "$target" --config >/dev/null
+        fi
+    done < <(vsh domblklist "$VM_NAME" --details --inactive | tail -n +3)
+    if volume_exists "$VM_NAME-unattend.iso"; then
+        vsh vol-delete --pool "$POOL" "$VM_NAME-unattend.iso" >/dev/null
+    fi
+    [[ ! -e $answer_path ]] || warn "$answer_path still exists; it contains the Windows password, delete it."
+    ok "installation media removed, answer file deleted"
+
+    vsh start "$VM_NAME" >/dev/null
+    info "Starting Windows and checking that it answers..."
+    local i address='' agent=''
+    for ((i = 0; i < 90; i++)); do
+        sleep 4
+        [[ -n $address ]] || address=$(vm_address) || true
+        [[ -n $agent ]] || agent=$(vsh qemu-agent-command "$VM_NAME" '{"execute":"guest-get-osinfo"}' --timeout 2 2>/dev/null |
+            sed -n 's/.*"pretty-name":"\([^"]*\)".*/\1/p') || true
+        if [[ -n $address && -n $agent ]] && rdp_open "$address"; then
+            ok "QEMU Guest Agent answers: $agent"
+            ok "Remote Desktop is listening on $address:3389"
+            WINDOWS_OK=1
+            return
+        fi
+    done
+    warn "Windows did not come up as expected:"
+    [[ -n $agent ]]   || warn "  - the QEMU Guest Agent does not answer (were the VirtIO guest tools installed?)"
+    if [[ -z $address ]]; then
+        warn "  - the virtual machine has no IP address on the network '$NETWORK'."
+        warn "    If Windows itself is up, a firewall on this host is probably dropping its DHCP requests; see the README."
+    fi
+    if [[ -n $address ]] && ! rdp_open "$address"; then
+        warn "  - Remote Desktop is not reachable on $address:3389"
+    fi
+    info "Open the virtual machine in virt-manager; what was done inside Windows is logged in"
+    info "C:\\Windows\\Temp\\winapps-libvirt-vm.log. The manual steps are in the guide ('Final Configuration Steps')."
+    info "When the cause is fixed, check again with:  $PROG --name $VM_NAME --finish"
+}
+
+# Guide: "Ensure WAFLAVOR is set to libvirt in ~/.config/winapps/winapps.conf".
+write_winapps_conf() {
+    local conf=${XDG_CONFIG_HOME:-$HOME/.config}/winapps/winapps.conf
+    section "WinApps configuration"
+    if [[ -z $WIN_USER ]]; then
+        info "Make sure $conf says VM_NAME=\"$VM_NAME\" and WAFLAVOR=\"libvirt\","
+        info "with the Windows account in RDP_USER and RDP_PASS."
+        return
+    fi
+    if [[ -e $conf ]]; then
+        info "$conf exists and was left alone. Make sure it says:"
+        info "  RDP_USER=\"$WIN_USER\""
+        info "  RDP_PASS=\"(the password you chose)\""
+        info "  VM_NAME=\"$VM_NAME\""
+        info "  WAFLAVOR=\"libvirt\""
+        return
+    fi
+    confirm "Create $conf with these settings?" || return 0
+    local pass=${WIN_PASS//\'/\'\\\'\'}
+    (
+        umask 077
+        mkdir -p -- "$(dirname -- "$conf")"
+        cat > "$conf" <<EOF
+# Written by $PROG. All settings: /usr/share/doc/winapps-git/README.md
+RDP_USER="$WIN_USER"
+RDP_PASS='$pass'
+VM_NAME="$VM_NAME"
+WAFLAVOR="libvirt"
+# Sound, microphone and your home folder in Windows. WinApps passes none of
+# these to FreeRDP unless this line is here.
+RDP_FLAGS="/cert:tofu /sound /microphone +home-drive"
+REMOVABLE_MEDIA="/run/media"
+EOF
+    )
+    ok "wrote $conf (readable only by you)"
+}
+
+# ------------------------------------------------------------------ main ----
+
+parse_arguments() {
+    local need_value='--name --iso --virtio-iso --user --password-file --cpus --memory --disk-size --pin --language --product-key --timeout'
+    while (($#)); do
+        if [[ " $need_value " == *" $1 "* ]] && (($# < 2)); then
+            die "option $1 needs a value."
+        fi
+        case $1 in
+            --name) VM_NAME=$2; shift ;;
+            --iso) ISO=$2; shift ;;
+            --virtio-iso) VIRTIO_ISO=$2; shift ;;
+            --user) WIN_USER=$2; shift ;;
+            --password-file) PASSWORD_FILE=$2; shift ;;
+            --cpus) CPUS=$2; shift ;;
+            --memory) MEMORY=$2; shift ;;
+            --disk-size) DISK_GB=$2; shift ;;
+            --pin) PIN=$2; shift ;;
+            --language) LANGUAGE=$2; shift ;;
+            --product-key) PRODUCT_KEY=$2; shift ;;
+            --no-product-key) PRODUCT_KEY= ;;
+            --timeout) TIMEOUT_MIN=$2; shift ;;
+            --autostart) AUTOSTART=1 ;;
+            --no-viewer) VIEWER=0 ;;
+            --finish) FINISH_ONLY=1 ;;
+            -y|--yes) ASSUME_YES=1 ;;
+            -h|--help) usage; exit 0 ;;
+            --version) printf '%s %s\n' "$PROG" "$VERSION"; exit 0 ;;
+            *) usage >&2; die "unknown option '$1'." ;;
+        esac
+        shift
+    done
+    is_uint "$TIMEOUT_MIN" || die "--timeout needs a number of minutes."
+}
+
+main() {
+    parse_arguments "$@"
+    preflight
+
+    WORK=$(umask 077; mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/$PROG.XXXXXXXX")
+    trap cleanup EXIT
+    trap interrupted INT TERM
+
+    printf '%s%s %s%s - a Windows 11 virtual machine for WinApps\n' "$B" "$PROG" "$VERSION" "$N"
+    info "Follows $GUIDE"
+
+    section "Host"
+    setup_groups
+    setup_daemon
+    setup_network
+    setup_firewall
+    setup_pool
+    setup_environment
+
+    if ((FINISH_ONLY)); then
+        domain_exists || die "there is no virtual machine named '$VM_NAME'."
+        INSTALL_STARTED=1
+        section "Installing Windows"
+        if [[ $(domain_state) != "shut off" ]]; then
+            wait_for_installation
+        else
+            ok "the virtual machine is shut off"
+        fi
+    else
+        gather_answers
+        section "Access to the ISO files"
+        ensure_qemu_can_reach "$ISO"
+        ensure_qemu_can_reach "$VIRTIO_ISO"
+        ok "the emulator can reach both ISO files"
+        show_summary
+        create_machine
+        start_installation
+        wait_for_installation
+    fi
+
+    finish_machine
+    write_winapps_conf
+
+    section "Next"
+    if ((WINDOWS_OK)); then
+        info "Windows is running and waiting at its login screen. ${B}Do not log in there${N}; close the virt-manager window."
+    fi
+    if ((NEED_RELOGIN)); then
+        info "${B}Log out and in again (or reboot)${N} so that your new groups and LIBVIRT_DEFAULT_URI apply."
+    fi
+    if ((AUTOSTART)); then
+        info "The virtual machine keeps running when you log out, and starts by itself when the host boots."
+    else
+        info "The virtual machine keeps running when you log out. Only after a reboot does it have to be"
+        info "started again:  virsh start $VM_NAME"
+    fi
+    info "Then install any Windows programs you want, and run the WinApps installer:"
+    info "  winapps-setup --user"
+    ((WINDOWS_OK)) || exit 1
+}
+
+# (Sourcing the file, as the tests do, defines the functions without running them.)
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+    main "$@"
+fi

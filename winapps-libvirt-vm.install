@@ -1,0 +1,10 @@
+post_install() {
+    cat <<'MSG'
+==> To create the Windows 11 virtual machine for WinApps, run as your normal user:
+        winapps-libvirt-vm
+    You need a Windows 11 ISO: https://www.microsoft.com/software-download/windows11
+    It asks before changing anything on the host, installs Windows without
+    questions, and tells you when to run 'winapps-setup --user'.
+    Details: /usr/share/doc/winapps-libvirt-vm/README.md
+MSG
+}
