@@ -1,13 +1,13 @@
 pkgbase = xur
 	pkgdesc = The Xur programming language, plus xur-stub for injecting .xur scripts into processes (prebuilt release)
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://xur.sh/
 	arch = x86_64
 	license = MIT OR Apache-2.0
 	options = !strip
 	options = !debug
-	source = xur-0.2.0-bundle.tar.gz::https://github.com/pigeonhands/xur/releases/download/v0.2.0/xur-0.2.0-bundle.tar.gz
-	sha256sums = f61e55fb6ee6e411ce63153c9575bf4a37b99d89b21bb6582aa15dd6c78018e4
+	source = xur-0.3.0-bundle.tar.gz::https://github.com/pigeonhands/xur/releases/download/v0.3.0/xur-0.3.0-bundle.tar.gz
+	sha256sums = 1854d4818696da4392bb112e034528585e6fe722f1d1aa7fdb18354e4a643cd7
 
 pkgname = xur
