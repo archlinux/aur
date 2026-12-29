@@ -1,0 +1,89 @@
+_neo_js='/usr/share/kaltvox/styles/neo/ui.js'
+
+_collect_users() {
+    local seen=""
+    if [ -n "${SUDO_USER:-}" ] && [ "${SUDO_USER}" != "root" ]; then
+        seen="${SUDO_USER}"
+        printf '%s\n' "${SUDO_USER}"
+    fi
+    for dir in /home/*/.config/kaltvox; do
+        [ -d "${dir}" ] || continue
+        local user
+        user="$(basename "$(dirname "$(dirname "${dir}")")")"
+        case " ${seen} " in
+            *" ${user} "*) continue ;;
+        esac
+        seen="${seen} ${user}"
+        printf '%s\n' "${user}"
+    done
+}
+
+_apply_for_user() {
+    local user="$1"
+    local home
+    home="$(getent passwd "${user}" | cut -d: -f6 || true)"
+    [ -n "${home}" ] && [ -d "${home}" ] || return 0
+
+    local cfg_dir="${home}/.config/kaltvox"
+    local target="${cfg_dir}/ui.js"
+    local backup="${cfg_dir}/ui.js.pre-neo.bak"
+    local group
+    group="$(id -gn "${user}" 2>/dev/null || echo "${user}")"
+
+    mkdir -p "${cfg_dir}"
+    if [ -f "${target}" ] && [ ! -f "${backup}" ] && ! cmp -s "${target}" "${_neo_js}"; then
+        cp -p "${target}" "${backup}"
+    fi
+    cp -f "${_neo_js}" "${target}"
+    chown "${user}:${group}" "${cfg_dir}" "${target}"
+    if [ -f "${backup}" ]; then
+        chown "${user}:${group}" "${backup}"
+    fi
+}
+
+_restore_for_user() {
+    local user="$1"
+    local home
+    home="$(getent passwd "${user}" | cut -d: -f6 || true)"
+    [ -n "${home}" ] && [ -d "${home}" ] || return 0
+
+    local cfg_dir="${home}/.config/kaltvox"
+    local target="${cfg_dir}/ui.js"
+    local backup="${cfg_dir}/ui.js.pre-neo.bak"
+    local group
+    group="$(id -gn "${user}" 2>/dev/null || echo "${user}")"
+
+    if [ -f "${backup}" ]; then
+        mv -f "${backup}" "${target}"
+        chown "${user}:${group}" "${target}"
+    else
+        rm -f "${target}"
+    fi
+}
+
+post_install() {
+    [ -f "${_neo_js}" ] || return 0
+    local applied=0
+    while IFS= read -r user; do
+        [ -n "${user}" ] || continue
+        _apply_for_user "${user}"
+        applied=1
+    done < <(_collect_users)
+    if [ "${applied}" -eq 1 ]; then
+        echo "==> KaltVox Neo style installed to ~/.config/kaltvox/ui.js."
+    else
+        echo "==> Run 'kaltvox-style-neo' as your user to apply the Neo style."
+    fi
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    while IFS= read -r user; do
+        [ -n "${user}" ] || continue
+        _restore_for_user "${user}"
+    done < <(_collect_users)
+    echo "==> KaltVox Neo style removed. Previous ui.js restored (or default will regenerate)."
+}
