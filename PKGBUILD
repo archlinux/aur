@@ -2,7 +2,7 @@
 
 pkgname=seamonkey-bin
 pkgver=2.53.24
-pkgrel=1
+pkgrel=2
 pkgdesc="SeaMonkey internet suite (binary version)"
 arch=('x86_64')
 url="http://www.seamonkey-project.org/"
@@ -15,7 +15,6 @@ depends=(
   dbus-glib
   fontconfig
   freetype2
-  gcc-libs
   gdk-pixbuf2
   glib2
   glibc
@@ -23,7 +22,9 @@ depends=(
   hunspell
   libevent
   libffi
+  libgcc
   libpulse
+  'libstdc++'
   libvpx
   libx11
   libxcb
