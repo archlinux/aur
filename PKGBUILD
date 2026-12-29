@@ -4,7 +4,7 @@ pkgname=ttf-comfortaa-hinted
 _nfver=3.5.1
 _gfcommit=d50d12f162efc7bde4ce60f64b03949c56c9f317   # google/fonts: ofl/comfortaa
 pkgver=3.105
-pkgrel=1
+pkgrel=2
 pkgdesc='Comfortaa variable font (wght 300-700, Latin/Greek/Cyrillic) by Johan Aakerlund, tuned with fonttune, optionally static / Nerd Fonts patched'
 url='https://fonts.google.com/specimen/Comfortaa'
 arch=('any')
@@ -27,8 +27,8 @@ sha256sums=('0fc3f45dc48b614db9c39181502544b37217ecbf8bee2fb35886992bc96c5bd3'
             'bc85bae0b512b799bbfb2b916e4d0a34cfd963d09778cd783e248b479e67760a'
             '42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a'
             'SKIP'
-            'b99ade670b8d723aa5f47406f654f3bb59d20d6ddffbffd5974172024f47d5ce'
-            '2ac7cf12bac12f125735788e8822acb523445067345a7a2ca91acebf55b75675')
+            '94ef0c52f37d04b4f8b26324b997f7da5fdd930cd72268700ad307699a34c9a1'
+            '095aa71cd025cdc182a72154138a674dad421773ca7bbe04e644564b66f21991')
 
 # Comfortaa (Johan Aakerlund, Google Fonts, OFL) is a rounded geometric
 # display sans: one variable font, wght 300-700 (default 400), no italic.
