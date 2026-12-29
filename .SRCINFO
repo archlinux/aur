@@ -1,0 +1,30 @@
+pkgbase = rosark
+	pkgdesc = Local AI desktop control center with chat, tools, VRM avatars and OBS output
+	pkgver = 0.214.45.r61.g8620361
+	pkgrel = 1
+	url = https://github.com/LandRiders7th/Rosark
+	arch = any
+	license = MIT
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita
+	depends = python-cairo
+	depends = gtk3
+	depends = electron
+	depends = pyside6
+	depends = qt6-svg
+	depends = bash
+	depends = jq
+	depends = curl
+	depends = xdg-utils
+	optdepends = pciutils: GPU detection for Model tuning
+	optdepends = gstreamer: PipeWire/Spout2 output for OBS
+	optdepends = pipewire: PipeWire/Spout2 output for OBS
+	optdepends = xdotool: desktop avatar window layering
+	optdepends = ffmpeg: voice playback (ffplay)
+	optdepends = ripgrep: fast file search
+	source = rosark::git+https://github.com/LandRiders7th/Rosark.git#branch=main
+	sha256sums = SKIP
+
+pkgname = rosark
