@@ -1,31 +1,19 @@
 post_install() {
-    echo "To use rclone-bisync-manager:"
-    echo ""
-    echo "1. Set up the configuration:"
-    echo "   - Copy the sample configuration file:"
-    echo "     cp /usr/share/doc/rclone-bisync-manager-git/config.yaml.example ~/.config/rclone-bisync-manager/config.yaml"
-    echo "   - Edit the configuration file to suit your needs:"
-    echo "     nano ~/.config/rclone-bisync-manager/config.yaml"
-    echo ""
-    echo "2. To use as a user service:"
-    echo "   a. Install the service file:"
-    echo "      mkdir -p ~/.config/systemd/user"
-    echo "      cp /usr/lib/systemd/user/rclone-bisync-manager.service ~/.config/systemd/user/"
-    echo ""
-    echo "   b. Reload the systemd user daemon:"
-    echo "      systemctl --user daemon-reload"
-    echo ""
-    echo "   c. Enable and start the service:"
-    echo "      systemctl --user enable --now rclone-bisync-manager.service"
-    echo ""
-    echo "3. To check the status of the service:"
-    echo "   systemctl --user status rclone-bisync-manager.service"
-    echo ""
-    echo "4. (Optional) System tray: run rclone-bisync-manager-tray or start it from your applications menu."
-    echo ""
-    echo "For more information, see: https://github.com/Gunther-Schulz/rclone-bisync-manager#readme"
+    echo "Open \"Rclone Bisync Manager\" from the applications menu. It shows your sync jobs and asks where one needs you."
+    echo "How to set up the first job: https://github.com/Gunther-Schulz/rclone-bisync-manager#quick-start"
 }
 
+# Nothing is printed at an update, unless a version asks something of the user.
 post_upgrade() {
-    post_install
+    # Until 0.4.0b5 the text at the installation had people copy the service file. Such a copy hides every later repair of it.
+    if [ "$(vercmp "$2" 0.4.0b6)" -lt 0 ]; then
+        local copy
+        for copy in /home/*/.config/systemd/user/rclone-bisync-manager.service; do
+            if [ -f "$copy" ] && ! diff -q <(grep -v "^#" "$copy") <(grep -v "^#" /usr/lib/systemd/user/rclone-bisync-manager.service) > /dev/null; then
+                echo "$copy is an older copy of the service file and hides the repaired one of this package."
+                echo "If you did not change it yourself, delete it, then: systemctl --user daemon-reload"
+                echo "                                                    systemctl --user reenable rclone-bisync-manager.service"
+            fi
+        done
+    fi
 }

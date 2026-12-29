@@ -1,13 +1,13 @@
-# Maintainer: Your Name <your.email@example.com>
+# Maintainer: Gunther Schulz <dev@guntherschulz.de>
 
 pkgname=rclone-bisync-manager-git
-pkgver=0.4.0b5.r0.g3fda56e
+pkgver=0.4.0b6.r0.g9fe8212
 pkgrel=1
-pkgdesc="A daemon-based solution for automated, bidirectional synchronization of files using RClone (includes system tray)"
+pkgdesc="A daemon-based solution for automated, bidirectional synchronization of files using RClone (window and tray icon included)"
 arch=('any')
 url="https://github.com/Gunther-Schulz/rclone-bisync-manager"
 license=('MIT')
-depends=('python>=3.12' 'rclone' 'python-croniter-git' 'python-pydantic' 'python-daemon' 'python-yaml' 'python-psutil' 'python-pillow' 'python-gobject' 'python-cairosvg' 'gtk3' 'libappindicator-gtk3' 'libnotify')
+depends=('python' 'rclone' 'python-croniter' 'python-pydantic' 'python-daemon' 'python-yaml' 'python-psutil' 'pyside6' 'qt6-svg' 'qt6-wayland' 'libnotify' 'xdg-utils' 'hicolor-icon-theme')
 optdepends=('cpulimit: for limiting CPU usage of rclone processes')
 makedepends=('git' 'python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 source=("$pkgname::git+$url.git")
@@ -17,12 +17,6 @@ install=rclone-bisync-manager.install
 pkgver() {
     cd "$srcdir/$pkgname"
     git describe --long --tags 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
-}
-
-prepare() {
-    cd "$srcdir/$pkgname"
-    # Remove invalid trove classifier that causes build failure with Python 3.14+
-    sed -i '/"Topic :: System :: Archiving :: Sync"/d' pyproject.toml
 }
 
 # Use system Python so venv in PATH does not break the build (python-build, python-installer from pacman).
