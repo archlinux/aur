@@ -39,6 +39,7 @@ _generate_icons() {
 }
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
+	sed -i "/^Categories=/a Keywords=${_debname};" "${srcdir}/usr/share/applications/${_debname}.desktop"
 }
 package() {
 	install -Dm755 "${srcdir}/usr/bin/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
