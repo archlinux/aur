@@ -1,0 +1,23 @@
+pkgbase = onon-bin
+	pkgdesc = A quiet reader for the keyboard, built on MuPDF and configured with Lua
+	pkgver = 0.15.2
+	pkgrel = 1
+	url = https://github.com/Aethar01/onon
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libstdc++
+	depends = libx11
+	provides = onon
+	conflicts = onon
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/Aethar01/onon/releases/download/0.15.2/onon-0.15.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 8af6bdfc7d356db470142d3ad22f622bc01e2c2828685729107a0e050d039c7b
+	source_aarch64 = https://github.com/Aethar01/onon/releases/download/0.15.2/onon-0.15.2-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 892e626a615753e6a87a8ad4ea0a7204a6ffd68121a3b25f602d18ecfd781f58
+
+pkgname = onon-bin
