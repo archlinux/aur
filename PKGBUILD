@@ -1,17 +1,23 @@
 pkgname=liber-bin
-pkgver=1.0.23
+pkgver=1.0.26
 pkgrel=1
-pkgdesc="A browser-native email client"
+pkgdesc="Fast, local-first native Rust email client"
 arch=('x86_64')
 url="https://liber.sh"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
-depends=('webkit2gtk-4.1' 'gtk3' 'dbus')
+depends=('dbus')
+optdepends=(
+  'chromium: frameless GPU-accelerated app window'
+  'google-chrome: frameless GPU-accelerated app window'
+  'brave-bin: frameless GPU-accelerated app window'
+)
 provides=('liber')
 conflicts=('liber')
-source=("https://github.com/nickheyer/liber-releases/releases/download/v${pkgver}/liber_${pkgver}_amd64.deb")
-sha256sums=('1493202e864fd7308c35e683d0340db2aae2c78d688c98f855c67611987f5123')
+source=("https://github.com/nickheyer/liber-releases/releases/download/v${pkgver}/liber-v${pkgver}-linux-x86_64.tar.gz")
+sha256sums=('c568d3a569f73db7086f31fec802d5c836ee6b120f655eaed1a6a6364a464a7c')
 
 package() {
-  bsdtar -O -xf "liber_${pkgver}_amd64.deb" 'data.tar.*' | bsdtar -xf - -C "${pkgdir}"
-  chmod -R u=rwX,go=rX "${pkgdir}/usr"
+  install -Dm755 "${srcdir}/liber" "${pkgdir}/usr/bin/liber"
+  install -Dm644 "${srcdir}/liber.desktop" "${pkgdir}/usr/share/applications/liber.desktop"
+  install -Dm644 "${srcdir}/liber.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/liber.svg"
 }
