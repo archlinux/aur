@@ -1,13 +1,14 @@
 pkgbase = kittenspaceagency-bin
 	pkgdesc = Kitten Space Agency - EXPERIMENTAL
 	pkgver = 2026.12.7.6067
-	pkgrel = 1
+	pkgrel = 2
 	url = https://files.ksa-archive.net
 	arch = x86_64
 	license = custom
-	depends = glibc
-	depends = gcc-libs
 	depends = dotnet-runtime-10.0
+	depends = libgcc
+	depends = libstdc++
+	depends = glibc
 	options = !strip
 	source = ksa_linux_v2026.12.7.6067.tar.gz::https://files.ksa-archive.net/builds/6067/ksa_linux_v2026.12.7.6067.tar.gz
 	source = kittenspaceagency.png

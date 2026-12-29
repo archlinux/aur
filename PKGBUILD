@@ -2,12 +2,12 @@
 pkgname=kittenspaceagency-bin
 pkgver=2026.12.7.6067
 buildnum="${pkgver##*.}"
-pkgrel=1
+pkgrel=2
 pkgdesc="Kitten Space Agency - EXPERIMENTAL"
 arch=('x86_64')
 url="https://files.ksa-archive.net"
 license=('custom')
-depends=('glibc' 'gcc-libs' 'dotnet-runtime-10.0')
+depends=('dotnet-runtime-10.0' 'libgcc' 'libstdc++' 'glibc')
 options=(!strip)
 source=("ksa_linux_v${pkgver}.tar.gz::$url/builds/${buildnum}/ksa_linux_v${pkgver}.tar.gz"
         "kittenspaceagency.png")
