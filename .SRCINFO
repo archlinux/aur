@@ -1,6 +1,6 @@
 pkgbase = warspear
 	pkgdesc = Warspear Online is a cross-platform massively multiplayer online roleplaying game (MMORPG) for smart phones.
-	pkgver = 13.7.1
+	pkgver = 13.7.2
 	pkgrel = 1
 	url = http://warspear-online.com/
 	arch = i686
@@ -13,9 +13,9 @@ pkgbase = warspear
 	optdepends = xdg-utils: for desktop environment integration
 	optdepends = zenity: for graphical dialog boxes
 	optdepends = nvidia-utils: alternative OpenGL implementation for NVIDIA users
-	source_i686 = http://distr.warspear-online.com/linux/pool/non-free/w/warspear/warspear_13.7.1_i386.deb
-	sha512sums_i686 = 6863ae814cebfa6cfe287b6f39fdeca4d328ac51d833634c4c2994ca245e65d997216454855b1a16843a76c65d2aaddf04b714368b756659ac5d4682beb6a063
-	source_x86_64 = http://distr.warspear-online.com/linux/pool/non-free/w/warspear/warspear_13.7.1_amd64.deb
-	sha512sums_x86_64 = 249915a02890d158158e6cc836067b6b67be3b15015466109b95c14e4eef0d40e98088b4810966c7ebb730a9bdfc24a4477772ffac68730ca678af24f2c46235
+	source_i686 = http://distr.warspear-online.com/linux/pool/non-free/w/warspear/warspear_13.7.2_i386.deb
+	sha512sums_i686 = 7ef6b22e03d707c8e98d60524114785ebd57f19b452c23c74dec6eddfd1fde1ecfa4f911dbb1ce83abd66c2c82e5b1c37bd77e45fec8c05389e6fd6af8ba268b
+	source_x86_64 = http://distr.warspear-online.com/linux/pool/non-free/w/warspear/warspear_13.7.2_amd64.deb
+	sha512sums_x86_64 = f1bc0e27b05b8f37083f55f5915187370cd0ce83b340a3f700dc0970923b992484218f43119bcabd00af209737fe8331e5f372079a78b121a2664e2b740ac9de
 
 pkgname = warspear
