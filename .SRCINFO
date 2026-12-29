@@ -1,6 +1,6 @@
 pkgbase = gust-fm
 	pkgdesc = A fast, calm file manager for Omarchy
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/Zeus-Deus/gust
 	arch = x86_64
@@ -57,7 +57,7 @@ pkgbase = gust-fm
 	optdepends = libreoffice-fresh: sandboxed Office/HTML conversion (capability-gated)
 	conflicts = gust
 	options = !lto
-	source = gust-9df1d746fe36af86213a7ef2dc7948a1f67d87bb.tar.gz::https://codeload.github.com/Zeus-Deus/gust/tar.gz/9df1d746fe36af86213a7ef2dc7948a1f67d87bb
-	sha256sums = bc7b22c94dd003404ecb912f2f6ff44476fb0472fb447e01859fae40a01ec242
+	source = gust-f48037ae7e91a307fc631b33be1378fcec7e87ac.tar.gz::https://codeload.github.com/Zeus-Deus/gust/tar.gz/f48037ae7e91a307fc631b33be1378fcec7e87ac
+	sha256sums = 8c89446ba8bd775d3916f7e3a255a06b2ea42338853ab1d29e745087488e8623
 
 pkgname = gust-fm

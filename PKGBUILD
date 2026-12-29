@@ -7,9 +7,9 @@
 #   gust --file-dialogs on   Open and Save dialogs in other apps
 
 pkgname=gust-fm
-# The commit tagged v0.1.0.
-_commit=9df1d746fe36af86213a7ef2dc7948a1f67d87bb
-pkgver=0.1.0
+# The commit tagged v0.1.1.
+_commit=f48037ae7e91a307fc631b33be1378fcec7e87ac
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="A fast, calm file manager for Omarchy"
 arch=('x86_64' 'aarch64')
@@ -51,7 +51,7 @@ optdepends=(
   'libreoffice-fresh: sandboxed Office/HTML conversion (capability-gated)'
 )
 source=("gust-$_commit.tar.gz::https://codeload.github.com/Zeus-Deus/gust/tar.gz/$_commit")
-sha256sums=('bc7b22c94dd003404ecb912f2f6ff44476fb0472fb447e01859fae40a01ec242')
+sha256sums=('8c89446ba8bd775d3916f7e3a255a06b2ea42338853ab1d29e745087488e8623')
 
 build() {
   cd "gust-$_commit"
@@ -71,12 +71,14 @@ check() {
   cd "gust-$_commit"
   # Library tests only: the desktop QA suite needs a Wayland session and is
   # run by `just qa` against the release artifact, not by makepkg.
+  # Without --required, a test whose optional program is missing (LibreOffice,
+  # libraw) is counted as skipped instead of stopping the install.
   # Keep the tests out of the builder's own Gust settings and state.
   local dir="$srcdir/test-home"
   mkdir -p "$dir"/{config,data,state,cache}
   XDG_CONFIG_HOME="$dir/config" XDG_DATA_HOME="$dir/data" \
   XDG_STATE_HOME="$dir/state" XDG_CACHE_HOME="$dir/cache" TMPDIR=/tmp \
-  ./tests/run-tests.sh --workspace --package-unit --required --release
+  ./tests/run-tests.sh --workspace --package-unit --release
 }
 
 package() {
