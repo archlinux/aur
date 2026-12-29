@@ -1,0 +1,27 @@
+pkgbase = trilith-bin
+	pkgdesc = Widgets for the desktop that run in a WebAssembly sandbox
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/MegalithOfficial/trilith
+	arch = x86_64
+	license = GPL-3.0-only
+	license = MIT
+	license = OFL-1.1
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = rustup: build your own widgets
+	optdepends = xorg-xwayland: show widgets on GNOME
+	provides = trilith
+	conflicts = trilith
+	options = !strip
+	options = !debug
+	source = https://github.com/MegalithOfficial/trilith/releases/download/v0.1.0/trilith-0.1.0-linux-x86_64.tar.gz
+	sha256sums = a769fc700b76c6cac00a8d574a0eb0f9cfbee89837239b285c6b4bc2793a1b85
+
+pkgname = trilith-bin
