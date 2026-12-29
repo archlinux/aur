@@ -1,6 +1,6 @@
 pkgbase = macrohard-todo-bin
 	pkgdesc = MacroHard Todo - a local-first task manager
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/lei-ctyh/MacroHardTodo
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = macrohard-todo-bin
 	depends = libsoup3
 	depends = webkit2gtk-4.1
 	options = !debug
-	source_x86_64 = https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.2/MacroHard.Todo_0.4.2_amd64.deb
+	source_x86_64 = https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.3/MacroHard.Todo_0.4.3_amd64.deb
 	source_x86_64 = license::https://raw.githubusercontent.com/lei-ctyh/MacroHardTodo/refs/heads/master/LICENSE
-	sha256sums_x86_64 = 20e9a9297741da26e9a14886899f47c5d0d277e9ae9880f948259595aefe2a81
+	sha256sums_x86_64 = 9ecfac4385269a8fd72f4808e60d92bf8d521421533aac0aa119cdbf68a4e175
 	sha256sums_x86_64 = 0573f213a04e9aa91c2f54f708ee2e7cfb1a7d311a40fef6aeb4bbd2c28e5a3b
 
 pkgname = macrohard-todo-bin
