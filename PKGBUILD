@@ -1,7 +1,7 @@
 # Maintainer: Simon Paul <simonpaul@mailbox.org>
 
 pkgname=twad
-pkgver=0.41.0
+pkgver=0.42.0
 pkgrel=1
 pkgdesc='Manage DOOM engines and mods with the terminal wad launcher'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 makedepends=('go')
 conflicts=('twad-git' 'twad-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('764175e6279e5a95451c20b8820f068f9e500850a3a595f64babef249361ceef')
+sha256sums=('a403afeca0cb2d3b660d9ed592529f03bbde7ecc646b8b127fe7eaa970e7e94c')
 
 build() {
   cd "$pkgname-$pkgver"
