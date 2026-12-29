@@ -2,7 +2,7 @@
 
 pkgname=educamadrid-correo-bin
 _pkgname=educamadrid-correo
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Buzón: unofficial email client for EducaMadrid (prebuilt binary)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/buzon-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('65930a626bee06b5e57b100ca0a0bdc529d8369747ff95c4ab225b6db8737e03')
+sha256sums=('6b7c7fdfb29d9b448981986929ba8feef32b36ec7b08ea2ba0da3ff1b0f7b16d')
 
 package() {
     cd "buzon-$pkgver-linux-x86_64"
