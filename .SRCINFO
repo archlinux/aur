@@ -1,9 +1,10 @@
 pkgbase = md4x
 	pkgdesc = Fast and small markdown parser and renderer
 	pkgver = 0.0.25
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/unjs/md4x
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = MIT
 	makedepends = zig
 	depends = glibc
