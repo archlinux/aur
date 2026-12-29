@@ -1,6 +1,6 @@
 pkgbase = darkline-bin
 	pkgdesc = Native PDF reader, editor, and CLI built in Rust
-	pkgver = 1.8.2
+	pkgver = 1.9.1
 	pkgrel = 1
 	url = https://github.com/anomalyco/darkline
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = darkline-bin
 	optdepends = libx11: X11 display support
 	optdepends = libxcursor: X11 cursor themes
 	optdepends = xdg-desktop-portal: native file dialogs and printing
-	provides = darkline=1.8.2
+	provides = darkline=1.9.1
 	conflicts = darkline
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/anomalyco/darkline/releases/download/v1.8.2/darkline-1.8.2-linux-x64.tar.gz
-	sha256sums_x86_64 = 757a089c835ddbc64b79867da306e7d8463745ff12ed2c34a6f8be8ab88a44bf
-	source_aarch64 = https://github.com/anomalyco/darkline/releases/download/v1.8.2/darkline-1.8.2-linux-arm64.tar.gz
-	sha256sums_aarch64 = 6ceb590d8f96b3c77c53a7a644da11767e71a8ed90e258fcff2c6707e3c3d848
+	source_x86_64 = https://github.com/anomalyco/darkline/releases/download/v1.9.1/darkline-1.9.1-linux-x64.tar.gz
+	sha256sums_x86_64 = a3776139dc40b2ba4d637f5c9657f92dc457646d485e5e119109b76b0fed6a3a
+	source_aarch64 = https://github.com/anomalyco/darkline/releases/download/v1.9.1/darkline-1.9.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = f2f7fcc00cbe5ca03b4cf1157c40b70402b0b0588e3a2b2b20723021007095f7
 
 pkgname = darkline-bin
