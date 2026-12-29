@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=ghostunnel
-pkgver=1.12.0
+pkgver=1.12.1
 pkgrel=1
 pkgdesc='TLS proxy with mutual authentication for securing non-TLS services'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('10689c101dcbfc2acafac87754aa3fabfdc10ae68db97689826690ce4396b391')
+sha256sums=('a1631efe837b47192c6a2c82a2bbecefc75d16ea44da942310b68270351432c7')
 
 build() {
   cd "${pkgname}-${pkgver}"
