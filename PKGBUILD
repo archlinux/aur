@@ -22,8 +22,8 @@ source=(
 	"${pkgname%-bin}.sh"
 )
 sha256sums=('8b79efb5958a297c0aecadf03244152ae98b8bff62ac89bd0c54cb6e4ef3d589'
-			'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
-			'291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980')
+            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
