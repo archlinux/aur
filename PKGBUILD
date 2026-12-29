@@ -1,39 +1,23 @@
 # Maintainer: raprism <ra.prism@gmail.com>
 
 pkgname=nonpareil-plus
-pkgver=1.0
-pkgrel=2
+pkgver=1.1
+pkgrel=1
 pkgdesc='Microcode-level emulator for pre-Saturn HP calculators (HP-35 to HP-41, Voyagers, HP-75C)'
 arch=('x86_64')
 url='https://github.com/ericrechlin/nonpareil-plus'
 license=('GPL-2.0-or-later'
-         'GPL-2.0-only'
          'GPL-3.0-only'
          'CC-BY-SA-2.5'
          'OFL-1.1'
          'BSD-2-Clause'
          'LicenseRef-nonpareil-plus')
-depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libpulse' 'libstdc++' 'libxml2' 'qt6-base')
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libstdc++' 'libxcb' 'libxml2' 'qt6-base' 'qt6-multimedia')
 makedepends=('cmake' 'ninja' 'python' 'python-pillow')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('776f461105d1bbce474669dc2828ee4c17869f909796a44664c0293d711d03df')
-
-prepare() {
-    cd "${pkgname}-${pkgver}"
-    # libxml2 2.15 ships SAX.h as an empty stub, its contents are in parser.h
-    sed -i 's|<libxml/SAX.h>|<libxml/parser.h>|' src/{calcdef,proc,state_read}.c
-    # Qt sets the user's locale, but the core reads numbers with strtod(): with a
-    # decimal comma most calculators would be missing
-    sed -i -e 's|^#include <csignal>$|&\n#include <clocale>|' \
-        -e 's|^  QApplication app(argc, argv);$|&\n  std::setlocale(LC_NUMERIC, "C");|' native/qt/main.cpp
-    grep -q 'setlocale(LC_NUMERIC' native/qt/main.cpp
-}
+sha256sums=('c18c8730770b5679cbdb863f2fe56c428075e41374c2e7cd8f21aaf4a5f66bc5')
 
 build() {
-    # keep the build path out of __FILE__ strings
-    CFLAGS+=" -fmacro-prefix-map=${srcdir}=."
-    CXXFLAGS+=" -fmacro-prefix-map=${srcdir}=."
-
     # Python3_EXECUTABLE: do not pick up a conda/pyenv python from PATH
     local _options=(
         -G Ninja
@@ -55,6 +39,7 @@ package() {
     # and icons of upstream's .deb packager, in the same layout as the .deb.
     /usr/bin/python - "${pkgname}-${pkgver}" build/native/qt/nonpareil-plus "${pkgdir}" <<'PYTHON'
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 source, exe, pkgdir = (Path(arg).resolve() for arg in sys.argv[1:])
@@ -67,9 +52,8 @@ pl.write_tree(pl.payload(exe, source / 'build/all-calculators'), pkgdir / 'usr/l
 pl.write_tree({
     f'applications/{pl.PROGRAM}.desktop': pl.desktop_entry(pl.PROGRAM),
     f'mime/packages/{pl.PROGRAM}.xml': pl.mime_packages(),
-    **{f'icons/hicolor/{size}x{size}/apps/{pl.PROGRAM}.png': data
-       for size, data in pl.icon_files().items()},
 }, share)
+pl.install_icons(pkgdir, defaultdict(int))  # the Git times are only used for the .deb
 PYTHON
 
     install -d "${pkgdir}"/usr/{bin,share/licenses}
