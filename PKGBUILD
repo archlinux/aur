@@ -2,7 +2,7 @@
 
 pkgname=wolf-lang-bin
 _pkgname=wolf-lang
-pkgver=0.2.48
+pkgver=0.2.49
 pkgrel=1
 pkgdesc='The wolf systems language: the wolfgang compiler, its runtime and the C importer (release archive)'
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,7 @@ url='https://github.com/wolffe-lang/wolf-lang'
 license=('GPL-3.0-or-later')
 # `sh` runs the /usr/bin/wolf exec script; `cc` (gcc) links every
 # program `wolf build` produces, so gcc is a runtime dependency.
-# glibc floor: the 0.2.48 archives import at most GLIBC_2.34 (ELF version needs,
-# x86_64 and aarch64); every Arch glibc meets that, so it stays unversioned.
+# Both release archives are gated on GLIBC 2.35; Arch meets that floor.
 depends=('sh' 'gcc' 'gcc-libs' 'glibc')
 optdepends=(
     'lld: faster linking — wolf prefers ld.lld and says so when it is absent'
@@ -35,8 +34,8 @@ options=('!strip' '!debug')
 # no `+dev` suffix, which a from-tarball rebuild could not manage.
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/wolf-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/wolf-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1014260c459db67110a3f6973a50772313cb972e0bb02b2c4c764ca676fd89bf')
-sha256sums_aarch64=('cdcaa5a45bf2bf209f43648cf961d9ed7df2a3438e5c7368b31fa69494d04da8')
+sha256sums_x86_64=('32b1dd9075a4d7f9675d3856d92128680bc2e5d802737c20b94c6392597b9b6d')
+sha256sums_aarch64=('0515a58752cc5f464c3897a61a678053fdb2b1a98cead8440569568e4ae39f29')
 
 package() {
     local _triple
@@ -74,6 +73,9 @@ package() {
 
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 RUNTIME-NOTICES "$pkgdir/usr/share/licenses/$pkgname/RUNTIME-NOTICES"
+    install -Dm644 THIRD-PARTY-NOTICES "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES"
+    install -Dm644 START-FILE-NOTICES "$pkgdir/usr/share/licenses/$pkgname/START-FILE-NOTICES"
     # The runtime library carries a linking exception: programs compiled
     # with wolf are the author's, under any license they choose.
     install -Dm644 LICENSE-EXCEPTION "$pkgdir/usr/share/licenses/$pkgname/LICENSE-EXCEPTION"
