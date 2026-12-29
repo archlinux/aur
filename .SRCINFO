@@ -1,14 +1,17 @@
 pkgbase = realesrgan-gui-bin
 	pkgdesc = Cross-platform GUI for image upscaler Real-ESRGAN with additional features. Now with Real-CUGAN support!(Prebuilt version)
 	pkgver = 0.2.5.0
-	pkgrel = 3
+	pkgrel = 4
 	url = http://akarin.dev/realesrgan-gui/
 	arch = x86_64
 	license = AGPL-3.0-only
 	makedepends = gendesk
+	makedepends = imagemagick
 	depends = vulkan-icd-loader
 	depends = zlib
-	depends = gcc-libs
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libgomp
 	provides = realesrgan-gui=0.2.5.0
 	conflicts = realesrgan-gui
 	options = !emptydirs
