@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=noti-fi-bin
-pkgver=0.33.7
+pkgver=0.33.8
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/noti-fi'
@@ -14,9 +14,9 @@ optdepends=('qt6-multimedia: audio and video players in popups' 'flatpak: per-ap
 provides=("noti-fi=$pkgver")
 conflicts=('noti-fi' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('noti-fi-0.33.7-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/noti-fi/releases/download/v0.33.7/noti-fi-0.33.7-1-x86_64.pkg.tar.zst')
+source=('noti-fi-0.33.8-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/noti-fi/releases/download/v0.33.8/noti-fi-0.33.8-1-x86_64.pkg.tar.zst')
 noextract=("${source[@]%%::*}")
-sha256sums=('fcb208eaaa38f88d132503b42a3319da3b6b6b1066ebd42c24b20bd5983a71fb')
+sha256sums=('99a76b815d2d15f740b09cf75048729aab88b117687006afcf1861a148aae02a')
 
 package() {
     bsdtar -xpf "$srcdir/${source[0]%%::*}" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
