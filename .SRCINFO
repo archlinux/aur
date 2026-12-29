@@ -1,0 +1,21 @@
+pkgbase = freebuff-git
+	pkgdesc = Free unlimited AI coding agent
+	pkgver = 1.0.679.r7371.g45e047d
+	pkgrel = 1
+	url = https://github.com/CodebuffAI/freebuff
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = bun
+	depends = glibc
+	depends = icu
+	provides = freebuff
+	conflicts = freebuff
+	options = !debug
+	options = !strip
+	source = git+https://github.com/CodebuffAI/freebuff
+	source = freebuff.patch
+	sha256sums = SKIP
+	sha256sums = 23efa123023a69392a74de3c72db5f85900d5ae94d9d31560fbf558b2b32f844
+
+pkgname = freebuff-git
