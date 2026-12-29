@@ -8,7 +8,7 @@
 
 pkgname=claude-desktop
 pkgver=20.3155.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Official Claude AI desktop app from Anthropic — Chat, Cowork, and Claude Code"
 arch=('x86_64' 'aarch64')
 url="https://claude.com/download"
@@ -27,11 +27,11 @@ license=('LicenseRef-Proprietary')
 # to namcap's ELF-header analysis. They are needed.
 depends=('alsa-lib'
          'at-spi2-core'
+         'bash'
          'bubblewrap'
          'cairo'
          'dbus'
          'expat'
-         'gcc-libs'
          'glib2'
          'glibc'
          'gtk3'
@@ -39,10 +39,12 @@ depends=('alsa-lib'
          'libcap-ng'
          'libcups'
          'libdrm'
+         'libgcc'
          'libnotify'
          'libpipewire'
          'libseccomp'
          'libsecret'
+         'libstdc++'
          'libx11'
          'libxcb'
          'libxcomposite'
