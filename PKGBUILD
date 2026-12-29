@@ -3,8 +3,8 @@
 # Maintainer: tpaau <tpaau-17db@tutamail.com>
 
 pkgname=chilen-git
-pkgver=r738.6d6670a
-pkgrel=2
+pkgver=1.0.2.r0.g59405cc
+pkgrel=1
 pkgdesc="Fully offline, blazingly fast music player for your library"
 arch=(x86_64)
 url="https://github.com/Chilen-dev/chilen"
@@ -35,14 +35,14 @@ prepare() {
 
 pkgver() {
 	cd "${srcdir}/chilen"
-	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+	git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
 	cd "${srcdir}/chilen"
 
 	export RUSTUP_TOOLCHAIN=nightly
-	export RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix $srcdir=src"
+	export RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix ${srcdir}=src"
 
 	# The git version can be considered a development build so the `dev-opts` feature is enabled
 	cargo build --release --features mpris --features dev-opts
