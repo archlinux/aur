@@ -1,7 +1,7 @@
 # Maintainer: Andres Perez <aur@andresperezl.com>
 pkgname=dusklight-bin
 pkgver=2.0.4
-pkgrel=1
+pkgrel=2
 _desktop_id=dev.twilitrealm.dusk
 pkgdesc='PC port of a classic adventure game'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,8 @@ depends=(
   'fuse2'
   'hicolor-icon-theme'
   'glibc'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'zlib'
   'gmp'
   'e2fsprogs'
