@@ -1,7 +1,7 @@
 pkgbase = nextkde
 	pkgdesc = Quickshell desktop shell for KDE Plasma 6 Wayland (top bar, dock, launcher, notifications, settings)
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/NextKde/NextKde
 	install = nextkde.install
 	arch = x86_64

@@ -17,6 +17,20 @@ logging into a NextKDE session.
 EOF
 }
 
+post_remove() {
+  cat <<'EOF'
+NextKDE package files are removed. Per-user state is not touched by
+pacman; to clean up completely, each user who enabled it should run:
+
+  systemctl --user disable kos-shell-init kos-platform kos-data kos-shell
+  rm -rf ~/.config/quickshell/kos ~/.local/share/kos
+
+then log out and back in. If the KOS window decoration or KWin
+effects were selected in System Settings, switch back there too;
+stale entries in kwinrc are ignored by KWin but not removed.
+EOF
+}
+
 post_upgrade() {
   cat <<'EOF'
 NextKDE upgraded. Log out and back in to load the new shell and KWin
