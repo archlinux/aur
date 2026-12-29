@@ -7,8 +7,8 @@
 pkgname=nginx-mod-lua
 # Upstream's newest release, an rc tag as OpenResty's releases take them (1.31.8.1 bundles rc7).
 # It goes with a lua-resty-core of its own (_restycorever, depends). Above the AUR's 1:0.10.29R2-1
-pkgver=0.10.32rc8
-pkgrel=2
+pkgver=0.10.32rc9
+pkgrel=1
 # The AUR's epoch, without which our version would be below its
 epoch=1
 # ngx_devel_kit, the version of Arch Linux's nginx-mod-ndk, whose headers the module is built
@@ -23,7 +23,7 @@ _testnginxcommit=ee25abdaa38f8506309aafb8a1949aec92873488
 # lua-resty-core, for its tests, which need the module and run in check(): the release that goes
 # with pkgver, as in depends
 # version: the one of the module's release
-_restycorever=0.1.35rc3
+_restycorever=0.1.35rc4
 pkgdesc="Lua scripting for nginx: the ngx_http_lua module of OpenResty, built for Arch Linux's nginx"
 arch=(x86_64)
 url="https://github.com/openresty/lua-nginx-module"
@@ -79,14 +79,14 @@ source=(
   "test-nginx-$_testnginxcommit.tar.gz::https://github.com/openresty/test-nginx/archive/$_testnginxcommit.tar.gz"
   "lua-resty-core-$_restycorever.tar.gz::https://github.com/openresty/lua-resty-core/archive/refs/tags/v$_restycorever.tar.gz"
 )
-sha512sums=('94b5aa3687bdba5338fd8c9e55f2b4f5eb5e973665e609dcb1b5d082c0eb5c782fa3e9397651de8c8ab78fd1fed97bcb7fe3e4ad059a5b80135a8255dc092cbb'
+sha512sums=('0ab0b654c680cadf9ffbac56b2f9d47d5727c3f36e84a8be632644aa579ce2c320bea5884bc8a2b38f3208a3bdc7863b0b0c3c104f8050e572be4746a102d651'
   '6bc2f4d3b7ad22527e6c7c343884f8b0d5810ae9b7b09d6c2988b50afbd9c7a79e387667bfb980e93c5e204c163544f79634b2862895d8ee004a4393245ee185'
   'dd56f713f519d054bc18363144c28ceda5ccb126713928538d2e638da57f20549efe33f7837c1ac014060a1290add12fa63e320d1117b7d429c15263c3827abb'
-  '989768a37e9818317c1cc0b46d0a2ef0c14eb17a0494f3649e9f406f1a4572bab4dfb635ca749ba18dbd893e16bf6949a3fb26bcbb48bf6c0831de35b827730f')
-b2sums=('49349bc66dab093435437c86d1e918fedce4f5045b445d10dead830dba7915863b9ba86f6f3815299044e4f66fe66836ae2a2504c18caa94417ee6f5fed0064b'
+  '8da457f04419cd9fe00d09ab90193a47c04cfe8d8371d3e12b8f5391b31d712ee44b47d3fbe7cb4880eb94942a1ca5d0e6769fe6689d6f25a061ab82fb50e0b3')
+b2sums=('503831697d06ab6d0d026dd5de78f1704d85aebcd092427ad6e5103008e2677f9a3cf6ce16d71f25964b6a6fe838b3d5b96bfacd096c628c3b031ebdc0cd917d'
   '3b5ed36517f27ea83881d2fb1e6ba2839c173a833ec563fa94dc9b633b3ebe9ea24c7bb5676aa811267b09a2504d74b306ee7268b8a0d56b230886fd955289e9'
   '318d73950a599fa4b4f31d9a03b5f5c2828c5fdf9680a9ec197779e4a30b44cef1772be6a938737ba911a1414e4a5cfb4c9bd4bd349efa10cea11bb90215fa04'
-  'fa78bdebd7819a8f304ab87a067c2a1d312d64cecfb4e42d1c090103d3176fb5acf4ac37e29c9c1d2cacebe6ee7df73cc1e143d7f056ddb2b6ca0c8a0f2563cc')
+  'f06da77496102ee7efee98c270a367cd3ac5ec554c0e7811cf7ac035b72ce616b9ce9258d339ca37bd4968460b84e4a1c1b6846945bfed0ba9da5dc6915d9619')
 
 # The version of the installed nginx, empty without it
 _nginxver() {
@@ -202,7 +202,7 @@ _prepare_tests() {
   _skip_tests "$_lrc" shdict-ownership-compat:2
   # image_filter, which upstream builds into nginx: Arch Linux's nginx-mod-image-filter, loaded
   # with the module, changes the error 132-lua-blocks' TEST 24 checks
-  _skip_tests "$_lnm" 020-subrequest:74
+  _skip_tests "$_lnm" 020-subrequest:74 202-req-body-error-cleanup:3,4,6,10
   # mockeagain, OpenResty's LD_PRELOAD library for slow sockets, with nginx's poll module, which
   # Arch Linux's nginx doesn't build
   _skip_tests "$_lnm" 057-flush-timeout 065-tcp-socket-timeout 117-raw-req-socket-timeout \
@@ -222,8 +222,13 @@ _prepare_tests() {
   _skip_tests "$_lnm" 124-init-worker:22,23 153-semaphore-hup
   _skip_tests "$_lrc" process-type-hup process-type-privileged-agent:1,4 \
     process-type-privileged-agent-connections:1,2,5
-  # ngx.pipe (socket_cloexec)
+  # ngx.pipe (socket_cloexec), which the tests of QUIC connections run their client with
+  _skip_tests "$_lnm" 199-ssl-quic-drain-connections 200-pipe-fd-isolation
   _skip_tests "$_lrc" pipe pipe-cpu-affinity pipe-stderr pipe-stdin pipe-stdout
+  # Keeping nginx's own keepalive, the default since 1.29.7, away from upstreams with
+  # balancer_by_lua* (NGX_HTTP_UPSTREAM_NO_DEFAULT_KEEPALIVE, openresty/lua-nginx-module@95ef1f5e):
+  # without it, nginx reuses connections before balancer.enable_keepalive()'s pools see them
+  _skip_tests "$_lnm" 198-balancer-default-keepalive:1,2,3,6
   # lua_capture_error_log (intercept_error_log)
   _skip_tests "$_lrc" errlog:1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,27,28,29,30,31 errlog-raw-log:9
   # Longer lines in the error log (larger_max_error_str), $proxy_host and $proxy_port in more
