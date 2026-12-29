@@ -2,8 +2,8 @@
 # Maintainer: Syco <sycolth at gmail dot com>
 pkgname=sngrep
 pkgver=1.10.1
-_commit=76b19854eea88bb0ca6df64f33fe8bec08130e6f
-pkgrel=1
+_commit=c1a183ff555636358a827e2cec3595ad10eabe31
+pkgrel=2
 pkgdesc="A tool for displaying SIP call message flows from a terminal"
 arch=('x86_64' 'i386')
 url="https://github.com/irontec/sngrep"

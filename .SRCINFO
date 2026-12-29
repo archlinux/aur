@@ -1,7 +1,7 @@
 pkgbase = sngrep
 	pkgdesc = A tool for displaying SIP call message flows from a terminal
 	pkgver = 1.10.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/irontec/sngrep
 	arch = x86_64
 	arch = i386
@@ -14,7 +14,7 @@ pkgbase = sngrep
 	depends = gnutls
 	provides = sngrep
 	conflicts = sngrep
-	source = sngrep::git+https://github.com/irontec/sngrep.git#commit=76b19854eea88bb0ca6df64f33fe8bec08130e6f
+	source = sngrep::git+https://github.com/irontec/sngrep.git#commit=c1a183ff555636358a827e2cec3595ad10eabe31
 	md5sums = SKIP
 
 pkgname = sngrep
