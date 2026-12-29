@@ -1,6 +1,6 @@
 pkgbase = python-mistralai-vibe-harness
 	pkgdesc = Mistral Vibe Harness runtime & bindings
-	pkgver = 0.1.53
+	pkgver = 0.1.55
 	pkgrel = 1
 	url = https://pypi.org/project/mistralai-vibe-harness/
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = python-mistralai-vibe-harness
 	depends = python-yaml
 	depends = python-structlog
 	depends = python-tenacity
-	source = https://files.pythonhosted.org/packages/b9/d3/d0f7801396f4d80d6dd9e5b2e44c952e3ac8f35019188414ba1723cc6fc9/mistralai_vibe_harness-0.1.53.tar.gz
-	b2sums = 91dc92d8492e0587ea3500688a95f586242e013b0d2ec14bf70e74199b0ffe7c2489b6b30c8783f74bbfdf48b3a8e6ff024c343946fcd2dbc1c51feca7c72215
+	source = https://files.pythonhosted.org/packages/a9/5e/e8bdf94e1bf80749b8a53d4f01e01001d726b7c0caeced382aea5ba0ed87/mistralai_vibe_harness-0.1.55.tar.gz
+	b2sums = bb94d4c7b9ec4dd6b4d21765f8eeaa93261646a0b4e8c05d1c5c600a682de57c05d4d72c7cdcf3e9a53c9376efbc0287b923b2a7da3982a1509268dfe9c465f3
 
 pkgname = python-mistralai-vibe-harness
