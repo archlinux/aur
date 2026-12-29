@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqview-bin
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqview'
@@ -11,15 +11,15 @@ pkgdesc='Fast image and PDF viewer for uQ: view, mark up and set as wallpaper (p
 license=('GPL-3.0-or-later')
 depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-imageformats' 'kimageformats' 'poppler-qt6' 'xdg-utils' 'gcc-libs' 'glibc')
 optdepends=('uq: Set as wallpaper, the uQ theme and the uQview page in uQ Settings' 'xdg-desktop-portal: Print (on uQ, uQportal shows the print window)' 'qt6-wayland: native Wayland window' 'glib2: move pictures on other drives to their trash (gio)')
-provides=('uqview=0.9.0')
+provides=("uqview=$pkgver")
 conflicts=('uqview' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('uqview-0.9.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqview/releases/download/v0.9.0/uqview-0.9.0-1-x86_64.pkg.tar.zst')
-noextract=('uqview-0.9.0-1-x86_64.pkg.tar.zst')
-sha256sums=('a11fc6f2e2904915f677c5818fa3339e5d0733b1884696228b01e3dc6cebd093')
+source=('uqview-0.9.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqview/releases/download/v0.9.1/uqview-0.9.1-1-x86_64.pkg.tar.zst')
+noextract=("${source[@]%%::*}")
+sha256sums=('9c6abc6fe4e8099199a99f1c4ec45f2d0858049fadb92c5758dead21fd705981')
 
 package() {
-    bsdtar -xpf "$srcdir/uqview-0.9.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/${source[0]%%::*}" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/uqview" ] || mv "$pkgdir/usr/share/licenses/uqview" "$pkgdir/usr/share/licenses/uqview-bin"
 }
