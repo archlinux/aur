@@ -42,7 +42,9 @@ provides=(gravecord)
 conflicts=(gravecord gravecord-bin gravecord-git)
 options=(!strip !debug)
 # Upstream keeps only the last three nightly builds, so this pin must be
-# refreshed whenever a newer nightly is pushed.
+# refreshed manually whenever a newer nightly is pushed. Derive the asset name
+# from the nightly release name with '-nightly.' -> '.nightly.' and take the
+# sha256 from the GitHub release API asset .digest. No scheduled updater.
 _archive="$_pkgname-$pkgver-1-x86_64.pkg.tar.zst"
 source=("$_archive::$url/releases/download/nightly/$_archive")
 noextract=("$_archive")
@@ -50,5 +52,13 @@ sha256sums=('3e587bec1b8e2301a4032a3de131c2534dc850d4a7f92a8f7771d0029de178a2')
 
 package() {
   bsdtar --no-same-owner -xf "$_archive" -C "$pkgdir" usr
-  mv "$pkgdir/usr/share/licenses/$_pkgname" "$pkgdir/usr/share/licenses/$pkgname"
+  local upstream_lic="$pkgdir/usr/share/licenses/$_pkgname"
+  local pkg_lic="$pkgdir/usr/share/licenses/$pkgname"
+  if [[ -d "$upstream_lic" && "$upstream_lic" != "$pkg_lic" ]]; then
+    mv "$upstream_lic" "$pkg_lic"
+  fi
+  if [[ ! -f "$pkg_lic/LICENSE" ]]; then
+    printf 'ERROR: LICENSE not found in %s\n' "$_archive" >&2
+    return 1
+  fi
 }
