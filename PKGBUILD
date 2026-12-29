@@ -1,6 +1,6 @@
 _pkgname=gamescope
 pkgname=${_pkgname}-sk
-_tag=3.16.31.sk1
+_tag=3.17.4.sk1
 pkgver="$_tag"
 pkgrel=1
 pkgdesc='SteamOS session compositing window manager'
@@ -8,7 +8,8 @@ arch=(x86_64)
 url=https://github.com/SkorionOS/gamescope
 license=(BSD-2-Clause BSD-3-Clause MIT LicenseRef-Reshade)
 depends=(
-    gcc-libs
+    libgcc
+    libstdc++
     glibc
     hwdata
     glm
@@ -63,7 +64,7 @@ makedepends=(
 source=(
     git+https://github.com/SkorionOS/gamescope.git#tag=${_tag}
     git+https://gitlab.freedesktop.org/emersion/libdisplay-info.git
-    git+https://gitlab.freedesktop.org/emersion/libliftoff.git
+    git+https://gitlab.freedesktop.org/matte-schwartz/libliftoff.git
     git+https://github.com/ValveSoftware/openvr.git
     git+https://github.com/Joshua-Ashton/reshade.git
     git+https://github.com/KhronosGroup/SPIRV-Headers.git
@@ -72,7 +73,7 @@ source=(
 )
 
 
-b2sums=('2b65449da22efcbdcada1956bb4fe9b5855afb32d3265553dfede6cafba6e8f3372d604a97a67b6fb8612016d70985694bacbb7d07c094bef2ed150f4cee5775'
+b2sums=('034ef8883622a42f50efb9a22aca895198fc0103022ea97477d22ee40dc9aa5d18b0c173356d73d9c73e64577376da96f0b81174d2ae8b70c3f60b91cc53d883'
         'SKIP'
         'SKIP'
         'SKIP'

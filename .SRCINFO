@@ -1,6 +1,6 @@
 pkgbase = gamescope-sk
 	pkgdesc = SteamOS session compositing window manager
-	pkgver = 3.16.31.sk1
+	pkgver = 3.17.4.sk1
 	pkgrel = 1
 	url = https://github.com/SkorionOS/gamescope
 	install = gamescope.install
@@ -21,7 +21,8 @@ pkgbase = gamescope-sk
 	makedepends = ninja
 	makedepends = vulkan-headers
 	makedepends = wayland-protocols>=1.47
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = hwdata
 	depends = glm
@@ -60,15 +61,15 @@ pkgbase = gamescope-sk
 	depends = xorg-server-xwayland
 	provides = gamescope
 	conflicts = gamescope
-	source = git+https://github.com/SkorionOS/gamescope.git#tag=3.16.31.sk1
+	source = git+https://github.com/SkorionOS/gamescope.git#tag=3.17.4.sk1
 	source = git+https://gitlab.freedesktop.org/emersion/libdisplay-info.git
-	source = git+https://gitlab.freedesktop.org/emersion/libliftoff.git
+	source = git+https://gitlab.freedesktop.org/matte-schwartz/libliftoff.git
 	source = git+https://github.com/ValveSoftware/openvr.git
 	source = git+https://github.com/Joshua-Ashton/reshade.git
 	source = git+https://github.com/KhronosGroup/SPIRV-Headers.git
 	source = git+https://github.com/Joshua-Ashton/vkroots.git
 	source = git+https://gitlab.freedesktop.org/wlroots/wlroots.git
-	b2sums = 2b65449da22efcbdcada1956bb4fe9b5855afb32d3265553dfede6cafba6e8f3372d604a97a67b6fb8612016d70985694bacbb7d07c094bef2ed150f4cee5775
+	b2sums = 034ef8883622a42f50efb9a22aca895198fc0103022ea97477d22ee40dc9aa5d18b0c173356d73d9c73e64577376da96f0b81174d2ae8b70c3f60b91cc53d883
 	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = SKIP
