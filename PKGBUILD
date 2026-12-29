@@ -5,7 +5,7 @@ pkgver=1.71.1.346
 _pkghash=f62ce923
 _snapid=81OP06hEXlwmMrpMAhe5hyLy5bQ9q6Kz
 _snaprev=73
-pkgrel=1
+pkgrel=2
 pkgdesc="Plex HTPC client for linux"
 arch=('x86_64')
 url='http://plex.tv'
@@ -19,13 +19,14 @@ depends=(libgl
   ffmpeg
   fontconfig
   freetype2
-  gcc-libs
   glib2
   glibc
   harfbuzz
   lcms2
   libdrm
+  libgcc
   libjpeg-turbo
+  libstdc++
   libwebp
   libx11
   libxcb
