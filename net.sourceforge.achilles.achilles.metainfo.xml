@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>net.sourceforge.achilles.achilles</id>
+
+  <name>achilles</name>
+  <summary>Artificial life and evolution simulator</summary>
+
+  <metadata_license>MIT</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+
+  <description>
+    <p>
+     Achilles is an artificial life and evolution simulator that uses Hebbian neural networks and OpenGL/SDL to simulate life in a simplified environment. It is based on Larry Yaeger&apos;s PolyWorld.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">achilles.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>http://achilles.sourceforge.net/screen1.html</image>
+    </screenshot>
+    <screenshot>
+      <image>http://achilles.sourceforge.net/screen2.html</image>
+    </screenshot>
+    <screenshot>
+      <image>http://achilles.sourceforge.net/screen3.html</image>
+    </screenshot>
+  </screenshots>
+</component>

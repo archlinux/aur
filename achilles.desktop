@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=Achilles Life Simulator
+GenericName=Life Simulator
+Comment=Watch a simulation of artificial life and evolution
+Type=Application
+Exec=achilles
+Icon=achilles
+Categories=Application;Education;Science;Biology;Simulation;
+Keywords=evolution;simulator;Hebbian;neural;networks;virtual;organisms
+X-AppStream-Ignore=true
