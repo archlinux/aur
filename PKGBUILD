@@ -1,13 +1,13 @@
 # Maintainer: MieraK <mrkpwnz@gmail.com>
 pkgname=rmpc-git
 _pkgname=rmpc
-pkgver=0.10.0.r52.ge53695b
+pkgver=0.12.0.r23.g48c1a6b
 pkgrel=1
 pkgdesc='A beautiful and configurable TUI client for MPD'
 url='https://rmpc.mierak.dev/'
 arch=('x86_64' 'aarch64')
 license=('BSD-3-Clause')
-depends=(gcc-libs glibc)
+depends=(glibc libgcc)
 optdepends=(
     'yt-dlp: for youtube playback'
     'ffmpeg: for youtube playback'

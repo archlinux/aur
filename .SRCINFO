@@ -1,6 +1,6 @@
 pkgbase = rmpc-git
 	pkgdesc = A beautiful and configurable TUI client for MPD
-	pkgver = 0.10.0.r52.ge53695b
+	pkgver = 0.12.0.r23.g48c1a6b
 	pkgrel = 1
 	url = https://rmpc.mierak.dev/
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = rmpc-git
 	license = BSD-3-Clause
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	optdepends = yt-dlp: for youtube playback
 	optdepends = ffmpeg: for youtube playback
 	optdepends = python-mutagen: for youtube playback
