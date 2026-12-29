@@ -1,5 +1,3 @@
-#Maintainer: zebdo <zebdo [at] posteo [dot] ee>
-
 pkgname=flipflip-bin
 pkgver=3.2.2
 pkgrel=1
