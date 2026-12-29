@@ -1,6 +1,6 @@
 pkgbase = gnome-shell-extension-burn-my-windows-git
 	pkgdesc = Disintegrate your apps the old-school way.
-	pkgver = 49.r53.g7d83cd1
+	pkgver = 49.r60.g32997d8
 	pkgrel = 1
 	url = https://github.com/Schneegans/Burn-My-Windows
 	arch = any

@@ -3,7 +3,7 @@
 
 pkgname=gnome-shell-extension-burn-my-windows-git
 _pkgname=Burn-My-Windows
-pkgver=49.r53.g7d83cd1
+pkgver=49.r60.g32997d8
 pkgrel=1
 pkgdesc="Disintegrate your apps the old-school way."
 arch=('any')
