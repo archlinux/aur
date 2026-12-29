@@ -1,7 +1,7 @@
 pkgbase = i3wsr
 	pkgdesc = A small program to change the name of an i3/sway workspace based on its contents.
 	pkgver = 3.1.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/roosta/i3wsr
 	arch = i686
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = i3wsr
 	makedepends = cargo
 	makedepends = python
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	optdepends = i3-wm
 	optdepends = sway
 	source = i3wsr-3.1.2.tar.gz::https://github.com/roosta/i3wsr/archive/v3.1.2.tar.gz

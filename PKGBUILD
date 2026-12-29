@@ -2,12 +2,12 @@
 
 pkgname=i3wsr
 pkgver=3.1.2
-pkgrel=1
+pkgrel=2
 pkgdesc="A small program to change the name of an i3/sway workspace based on its contents."
 url="https://github.com/roosta/i3wsr"
 depends=(
 	'glibc'
-	'gcc-libs'
+	'libgcc'
 )
 optdepends=(
 	'i3-wm'
