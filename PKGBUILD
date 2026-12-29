@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="network-sandbox-engine"
-pkgver=3.4.0
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="A Linux engine for deterministic nftables firewall testing inside isolated network namespaces"
 
@@ -30,7 +30,7 @@ optdepends=()
 source=("git+${_url_github}.git#tag=${_git_version}")
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/${_git_version}.tar.gz")
-sha256sums=('c106cce251c1eb36c759f53a7f6b0046395d9ffba18e8ff8171e3bbec56fd5c8')
+sha256sums=('8a010c65f1f30f872b8d21608cc62ead30fadd18ce504ed2b32b91ab02364597')
 
 build() {
 	cd "${srcdir}/${_git_name}/" || exit
