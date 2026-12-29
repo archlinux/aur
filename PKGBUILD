@@ -2,14 +2,14 @@
 
 pkgname=aedle
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="An idle management daemon for wayland, written in Rust"
 arch=("any")
 url="https://git.sr.ht/~aeldit/aedle"
 license=("GPL-2.0-only")
 depends=(
     glibc
-    gcc-libs
+    libgcc
 )
 makedepends=(cargo)
 source=("$url/archive/$pkgver.tar.gz")
