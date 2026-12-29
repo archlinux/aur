@@ -5,7 +5,7 @@ _pkgname=siggy
 pkgname=${_pkgname}-bin
 pkgdesc="Terminal-based Signal messenger client with vim keybindings"
 
-pkgver=1.18.0
+pkgver=1.19.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,9 +25,9 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-${_barch[1]}.tar.gz")
-sha256sums=('e62e29bef02d43b313b9b935c2bc192dbbd67403ad870923e3e3dc478f4757de'
+sha256sums=('d167249d02d63d30979cc6b908a0ad5866be2f871833ce268870cfa011310e5e'
             '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('66b941ca752621a7ee336aa8652dc838fc7e9cfdeb10a6c65b0fb5213e7bd0e7')
+sha256sums_x86_64=('f922ac24174b6641363cf8abe92f185b1c11c25fef290451a6ea28e54cbdc9e2')
 
 
 package() {
