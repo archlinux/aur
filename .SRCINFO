@@ -5,9 +5,9 @@ pkgbase = regressi-bin
 	url = http://regressi.fr
 	arch = x86_64
 	license = none
-	source = http://regressi.fr/zip/regressiM
+	source = http://regressi.fr/zip/RegressiL
 	source = regressi.desktop
-	sha512sums = bb8490c86a63580ab40dbac7e504d8f4819a738486db78048ed9f92b44a14cd3a4b892f8417d87c166361a5c9761536bc3c53c6591eea3e9d575a5a44f63fcc1
-	sha512sums = fc7d8ee6337917d7bf23bdec1157cf5bcf90cc90d1bb012374d2da83d519047167778484706a108466eef8c0136f1a4b612adc85b7cef163eec804c4a5cad19c
+	sha512sums = 86d4e9b6aaaaa5ae3d7bdd951a0c98c3930b68d3da1fb40c9d64975292fb923ee506b7fa1cd7cf9dd934d945e2cd2f63a0b55fe44cf144bd9bdb00d19f78c10b
+	sha512sums = SKIP
 
 pkgname = regressi-bin
