@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Switchblade
+Comment=Fast native launcher
+Exec=switchblade %u
+Icon=switchblade
+Terminal=false
+Categories=Utility;
+MimeType=x-scheme-handler/switchblade;
+StartupNotify=false
+StartupWMClass=switchblade
