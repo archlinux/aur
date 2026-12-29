@@ -21,7 +21,7 @@ pkgbase = konaste-linux
 	depends = ffmpeg
 	depends = zenity
 	optdepends = msitools: for silent install (--silent)
-	source = konaste-linux-v0.3.tar.gz
+	source = https://github.com/mizztgc/konaste-linux/releases/download/v0.3/konaste-linux-v0.3.tar.gz
 	sha256sums = b9340686aad1fc8ebba4b1449dd7847d0baebdbcbb6ac3e3da6971507173ee77
 
 pkgname = konaste-linux
