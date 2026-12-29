@@ -6,7 +6,7 @@
 _basename=rex
 _channel=snapshot
 pkgname=rex-snapshot-bin
-pkgver=1.1.0alpha3930
+pkgver=1.1.0alpha3936
 pkgrel=1
 # Release number of Superlogical's own Arch package, which this repackages.
 _upstream_rel=1
@@ -35,8 +35,8 @@ source_x86_64=("${_pkg}-x86_64.pkg.tar.zst::${_repo}/x86_64/${_pkg}-x86_64.pkg.t
 source_aarch64=("${_pkg}-aarch64.pkg.tar.zst::${_repo}/aarch64/${_pkg}-aarch64.pkg.tar.zst")
 noextract=("${_pkg}-x86_64.pkg.tar.zst" "${_pkg}-aarch64.pkg.tar.zst")
 
-sha256sums_x86_64=('81416100fe8c0d7bf874e164e3a089576c550c10ea412f865fd3f545ca8c2fdf')
-sha256sums_aarch64=('4c6882e881c6cfa65e40d701efb0fbe690cfd60c57296795e2918e22085547c9')
+sha256sums_x86_64=('a961e41179c75794b9d4d8208a78ba329d22390e45d40f01fa9eb82183cc4e28')
+sha256sums_aarch64=('645df9bf49dba8fe73ac1f7f57c3d3c73d621c9370c9209dc61f406ad0ae8bd1')
 
 package() {
   bsdtar -xf "$srcdir/${_pkg}-${CARCH}.pkg.tar.zst" -C "$pkgdir" \
