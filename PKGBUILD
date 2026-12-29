@@ -1,7 +1,7 @@
 # Maintainer: fuero <fuerob@gmail.com>
 pkgname=tablecli
 # renovate: datasource=github-releases depName=tablecli/tablecli
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc='Fast, portable terminal UI for browsing databases'
 url='https://github.com/tablecli/tablecli'
@@ -14,7 +14,7 @@ source=(
   #"${pkgname}-${pkgver}.tar.gz::https://static.crates.io/crates/${pkgname}/${pkgname}-${pkgver}.crate"
   "${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/source.tar.gz"
 )
-sha256sums=('fdd76d6f1c0ffa3caafd57eb33f5c7ea0e0f3aff73d01b2cba4d60bab2af8e58')
+sha256sums=('79ac163f9be20f5ea1d6b68e01796dc5d92e451f65087116c043648173aba1ce')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
