@@ -47,5 +47,13 @@ sha256sums=('e73c8e4b15f393bd3acf59abeaac8faaf5f76394d7536a596819ad21c3d3c73c')
 
 package() {
   bsdtar --no-same-owner -xf "$_archive" -C "$pkgdir" usr
-  mv "$pkgdir/usr/share/licenses/gravecord" "$pkgdir/usr/share/licenses/$pkgname"
+  local upstream_lic="$pkgdir/usr/share/licenses/gravecord"
+  local pkg_lic="$pkgdir/usr/share/licenses/$pkgname"
+  if [[ -d "$upstream_lic" && "$upstream_lic" != "$pkg_lic" ]]; then
+    mv "$upstream_lic" "$pkg_lic"
+  fi
+  if [[ ! -f "$pkg_lic/LICENSE" ]]; then
+    printf 'ERROR: LICENSE not found in %s\n' "$_archive" >&2
+    return 1
+  fi
 }
