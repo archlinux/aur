@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=graphicle-bin
-pkgver=0.1.28
+pkgver=0.1.29
 pkgrel=1
 pkgdesc="Code graph and memory for repositories and coding agents, in one Rust program"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ options=('!strip' '!debug')
 
 source_x86_64=("graphicle-${pkgver}-x86_64.tar.gz::https://github.com/Graphicle-AI/graphicle/releases/download/v${pkgver}/graphicle-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("graphicle-${pkgver}-aarch64.tar.gz::https://github.com/Graphicle-AI/graphicle/releases/download/v${pkgver}/graphicle-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('c1c22b65c6394562ea5ba0355ce67db885cdcd754cbbf0ade840b72eea5a97db')
-sha256sums_aarch64=('c2f1ba54f09cb6ea58f926d8464cbb9a93edea46fe53e2e4577b9c72bca3ce82')
+sha256sums_x86_64=('a72a61f61d38de224b12cee6d4bb9f207733360b00d3936bcf7dff270ce83664')
+sha256sums_aarch64=('66bacfb00adc3f5315fef7e4ddd9032b679b34332d04ee3bc59bc172f737f96b')
 
 latestver() {
     curl -fsSLI -o /dev/null -w '%{url_effective}\n' \
