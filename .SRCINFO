@@ -1,0 +1,31 @@
+pkgbase = bar-gtk
+	pkgdesc = A clean GTK4/Libadwaita Wayland status bar and visual studio.
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/marleylinux/bar-gtk
+	arch = any
+	license = GPL-3.0-only
+	depends = python>=3.11
+	depends = python-gobject
+	depends = python-cairo
+	depends = gtk4>=4.16
+	depends = libadwaita>=1.6
+	depends = gtk4-layer-shell
+	optdepends = libpulse: Sound & Volume and Mic controls via pactl (or wireplumber)
+	optdepends = wireplumber: Sound & Volume and Mic controls via wpctl (or libpulse)
+	optdepends = networkmanager: Network module and WiFi switcher via nmcli (or iwd)
+	optdepends = iwd: Network module via iwctl (or networkmanager)
+	optdepends = bluez-utils: Bluetooth module and paired device controls via bluetoothctl
+	optdepends = playerctl: Media Player module and Now Playing wallpaper widget
+	optdepends = brightnessctl: Brightness module scroll and slider controls (or light)
+	optdepends = swaync: Notifications & DND module (or mako, dunst, fnott)
+	optdepends = power-profiles-daemon: Power Profiles in Quick Settings
+	optdepends = hyprsunset: Night Light toggle in Quick Settings on Hyprland (or wlsunset, gammastep)
+	optdepends = nvidia-utils: NVIDIA GPU usage, clock speed, and temperature telemetry via nvidia-smi
+	optdepends = wlr-randr: Monitor detection on wlroots compositors (River, Labwc, Wayfire, MangoWC, dwl)
+	optdepends = lswt: Active Window and Window Taskbar on wlroots compositors
+	optdepends = wlrctl: Clickable Window Taskbar actions on wlroots compositors
+	source = bar-gtk-1.0.0.tar.gz::https://github.com/marleylinux/bar-gtk/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 356d5f4448fd8511bbe29517a25cbc81bf3665fe70764d86bcedbd99a01197f8
+
+pkgname = bar-gtk
