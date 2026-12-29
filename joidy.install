@@ -11,6 +11,8 @@ post_install() {
   echo "    - OBSIDIAN_VAULT_PATH: path to your Obsidian vault (supports ~, e.g. ~/Documentos/notas/mi-vault)"
   echo ""
   echo "  Then run: joidy up"
+  echo "  ('joidy up' offers to pull newer Docker images on interactive terminals;"
+  echo "   run 'joidy update' to pull and recreate the stack after upgrades.)"
   echo ""
   echo "  Optional — start Joidy automatically at login (opt-in):"
   echo "    systemctl --user enable --now joidy"
@@ -20,5 +22,14 @@ post_install() {
 }
 
 post_upgrade() {
+  echo ""
+  echo "  Joidy upgraded to the new package version."
+  echo ""
+  echo "  Apply the new release to your running Docker stack:"
+  echo "    joidy update    # pull new images and recreate all containers"
+  echo ""
+  echo "  ('joidy up' and 'joidy restart' also detect updated images and prompt"
+  echo "   before pulling on interactive terminals.)"
+  echo ""
   post_install
 }
