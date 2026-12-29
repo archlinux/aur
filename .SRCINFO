@@ -1,6 +1,6 @@
 pkgbase = lovable-oj-bin
 	pkgdesc = Experimental next generation frontend tooling (prebuilt)
-	pkgver = 0.5.20
+	pkgver = 0.5.21
 	pkgrel = 1
 	url = https://github.com/lovablelabs/oj
 	arch = x86_64
@@ -9,14 +9,14 @@ pkgbase = lovable-oj-bin
 	depends = glibc
 	depends = libgcc
 	depends = zlib
-	provides = lovable-oj=0.5.20
+	provides = lovable-oj=0.5.21
 	conflicts = lovable-oj
 	conflicts = ojg-git
-	source = lovable-oj-0.5.20-LICENSE::https://raw.githubusercontent.com/lovablelabs/oj/v0.5.20/LICENSE
+	source = lovable-oj-0.5.21-LICENSE::https://raw.githubusercontent.com/lovablelabs/oj/v0.5.21/LICENSE
 	sha256sums = 3cc3fc954c836676b3e485b8af1f9870b8d50b3e3ec4b94b81f5f2ef012cf535
-	source_x86_64 = oj-0.5.20-x86_64.tar.gz::https://github.com/lovablelabs/oj/releases/download/v0.5.20/oj-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = e8a62066e34e740741882eb9c0fa2255d58b3c7fd04b69634391b9c1fddcfe07
-	source_aarch64 = oj-0.5.20-aarch64.tar.gz::https://github.com/lovablelabs/oj/releases/download/v0.5.20/oj-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = ec2f14483f6c9124b74a744809642f6ca1cc2b9888705c5df1b2c323b55167ea
+	source_x86_64 = oj-0.5.21-x86_64.tar.gz::https://github.com/lovablelabs/oj/releases/download/v0.5.21/oj-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = da7d7b274aa24740599f9265d8fa5e2218b9d61753657ff7e1d864048cda46d0
+	source_aarch64 = oj-0.5.21-aarch64.tar.gz::https://github.com/lovablelabs/oj/releases/download/v0.5.21/oj-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = b3485ac5442657365878054f8de00b7f01247aea2e3f8357fab4db03f9c7095e
 
 pkgname = lovable-oj-bin
