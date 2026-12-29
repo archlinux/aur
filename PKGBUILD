@@ -1,6 +1,6 @@
 # Maintainer: Christopher Patrick Fair <christopherpatrickfair@gmail.com>
 pkgname=newscid-bin
-pkgver=2.1.3
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="Chess Information Database (Scid v4 compatible) — prebuilt binary"
 arch=('x86_64')
@@ -21,7 +21,7 @@ source_x86_64=(
     "https://github.com/chrisfair/newscid/releases/download/v${pkgver}/newscid-${pkgver}-${pkgrel}-linux-x86_64.tar.gz.asc"
 )
 sha256sums_x86_64=(
-    '2ce1e493d67c0ab8238e942f5148abed0b75f51fe01fb29947f15e67417ee6e2'
+    'dfa31cc9b6b1c41730cd96c9d3f76a2b4a6dc3df1c11f70d891840576141a291'
     'SKIP'
 )
 
