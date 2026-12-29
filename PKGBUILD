@@ -4,7 +4,7 @@ pkgname=ttf-gothic-a1-hinted
 _nfver=3.5.1
 _gfcommit=d50d12f162efc7bde4ce60f64b03949c56c9f317   # google/fonts: ofl/gothica1
 pkgver=2.50
-pkgrel=1
+pkgrel=2
 pkgdesc='Gothic A1 (Google Fonts), a Korean sans-serif in nine weights with Latin/Greek/Cyrillic, tuned with fonttune (optionally Nerd Fonts patched)'
 url='https://fonts.google.com/specimen/Gothic+A1'
 arch=('any')
@@ -15,16 +15,16 @@ options=(!strip !zipman)
 provides=('ttf-gothic-a1')
 conflicts=('ttf-gothic-a1')
 source=(
-  "GothicA1-Thin.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Thin.ttf"
-  "GothicA1-ExtraLight.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-ExtraLight.ttf"
-  "GothicA1-Light.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Light.ttf"
-  "GothicA1-Regular.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Regular.ttf"
-  "GothicA1-Medium.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Medium.ttf"
-  "GothicA1-SemiBold.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-SemiBold.ttf"
-  "GothicA1-Bold.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Bold.ttf"
-  "GothicA1-ExtraBold.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-ExtraBold.ttf"
-  "GothicA1-Black.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Black.ttf"
-  "OFL.txt::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/OFL.txt"
+  "GothicA1-Thin-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Thin.ttf"
+  "GothicA1-ExtraLight-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-ExtraLight.ttf"
+  "GothicA1-Light-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Light.ttf"
+  "GothicA1-Regular-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Regular.ttf"
+  "GothicA1-Medium-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Medium.ttf"
+  "GothicA1-SemiBold-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-SemiBold.ttf"
+  "GothicA1-Bold-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Bold.ttf"
+  "GothicA1-ExtraBold-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-ExtraBold.ttf"
+  "GothicA1-Black-${_gfcommit:0:7}.ttf::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/GothicA1-Black.ttf"
+  "OFL-${_gfcommit:0:7}.txt::https://raw.githubusercontent.com/google/fonts/${_gfcommit}/ofl/gothica1/OFL.txt"
   "font-patcher-${_nfver}.zip::https://github.com/ryanoasis/nerd-fonts/releases/download/v${_nfver}/FontPatcher.zip"
   "fonttune::git+${FONTTUNE_REPO:-https://github.com/gaou-piou/fonttune.git}#${FONTTUNE_REF:-branch=main}"
   "README.md"
@@ -43,8 +43,8 @@ sha256sums=('2caee77c0db6afe1cd759c547537361ce66945e7d6fef0f14a9a35fbb4581bb6'
             'ed95c33f80ccca002e3a360b683c43368f9c5eb024e5b992abb51af3c10b59bc'
             '42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a'
             'SKIP'
-            '62e0b5e01aa030eeb4c49790f86cd60a871361e452bae8cd9fb7b28ea2312f9c'
-            'ac543a4eb9eea9a62c1c3b8d155a3d9754ecb4a9910f6e2387f567d1864d0884')
+            '715d3bf902f31a7d8494e88bd6115afca25cd32f229cf3e7f8360036b4766df1'
+            '9535d774645f2ffe3a9744c5b19a3d9c244f25a12df636e2fd4e8753e4d0fdcb')
 
 # Gothic A1 (HanYang I&C, Google Fonts, OFL) is a Korean sans-serif with all
 # 11172 Hangul syllables, Latin, Greek (with polytonic), Cyrillic and kana, in
@@ -114,7 +114,7 @@ prepare() {
   rm -rf "$srcdir/selected" "$srcdir/font-patcher"; mkdir -p "$srcdir/selected"
   local _w
   for _w in ${WEIGHTS:-Thin ExtraLight Light Regular Medium SemiBold Bold ExtraBold Black}; do
-    install -m644 "$srcdir/GothicA1-$_w.ttf" "$srcdir/selected/" \
+    install -m644 "$srcdir/GothicA1-$_w-${_gfcommit:0:7}.ttf" "$srcdir/selected/GothicA1-$_w.ttf" \
       || { echo "Error: unknown weight '$_w'" >&2; exit 1; }
   done
   echo "$NERD_PATCH" > "$srcdir/.nerd"
@@ -148,7 +148,7 @@ package() {
   local _src; _src=$(< "$srcdir/.out")
   local _fontdir="$pkgdir/usr/share/fonts/gothic-a1"
   install -Dm644 -t "$_fontdir" "$_src/"*.ttf
-  install -Dm644 "$srcdir/OFL.txt" "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+  install -Dm644 "$srcdir/OFL-${_gfcommit:0:7}.txt" "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
   if [[ "$(< "$srcdir/.nerd")" == true ]]; then
     printf '%s\n' 'Nerd Fonts glyphs are licensed under their respective open-source licenses.' \
       'See https://github.com/ryanoasis/nerd-fonts for details.' \
