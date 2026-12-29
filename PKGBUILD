@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=gpucc-git
 pkgver=r1.15c7fcf
-pkgrel=1
+pkgrel=2
 pkgdesc='An experimental fully GPU-based C compiler'
 arch=('x86_64')
 url='https://github.com/kklemon/gpucc'
@@ -11,6 +11,8 @@ depends=('glibc' 'libgcc' 'libstdc++' 'cuda')
 makedepends=('cuda')
 source=("$pkgname::git+$url")
 sha256sums=('SKIP')
+provides=('gpucc')
+conflicts=('gpucc')
 
 pkgver() {
     cd "$pkgname" || exit 1

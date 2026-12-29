@@ -1,7 +1,7 @@
 pkgbase = gpucc-git
 	pkgdesc = An experimental fully GPU-based C compiler
 	pkgver = r1.15c7fcf
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/kklemon/gpucc
 	arch = x86_64
 	license = MIT
@@ -10,6 +10,8 @@ pkgbase = gpucc-git
 	depends = libgcc
 	depends = libstdc++
 	depends = cuda
+	provides = gpucc
+	conflicts = gpucc
 	source = gpucc-git::git+https://github.com/kklemon/gpucc
 	sha256sums = SKIP
 
