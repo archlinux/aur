@@ -1,0 +1,23 @@
+diff --git a/decoder_plugins/aac/aac.c b/decoder_plugins/aac/aac.c
+index 41e414a..b0e2cac 100644
+--- a/decoder_plugins/aac/aac.c
++++ b/decoder_plugins/aac/aac.c
+@@ -401,6 +401,7 @@ static void aac_info (const char *file_name,
+ 		struct id3_tag *tag;
+ 		struct id3_file *id3file;
+ 		char *track = NULL;
++		char *year;
+ 
+ 		id3file = id3_file_open (file_name, ID3_FILE_MODE_READONLY);
+ 		if (!id3file)
+@@ -410,7 +411,9 @@ static void aac_info (const char *file_name,
+ 			info->artist = get_tag (tag, ID3_FRAME_ARTIST);
+ 			info->title = get_tag (tag, ID3_FRAME_TITLE);
+ 			info->album = get_tag (tag, ID3_FRAME_ALBUM);
+-			info->album = tags_string_to_int (get_tag (tag, ID3_FRAME_YEAR));
++			year = get_tag (tag, ID3_FRAME_YEAR);
++			info->date = tags_string_to_int (year);
++			free (year);
+ 			track = get_tag (tag, ID3_FRAME_TRACK);
+ 
+ 			if (track) {
