@@ -3,16 +3,16 @@
 _pkgname=ttf
 pkgname="${_pkgname}"-git
 pkgver=1.1.0.r23.ga89584c
-pkgrel=1
+pkgrel=2
 pkgdesc='A simple C library for using TrueType and OpenType font files'
 arch=('x86_64' 'aarch64')
-url="https://github.com/michaelrsweet/${_pkgname}"
+url='https://www.msweet.org/ttf'
 license=('Apache-2.0 WITH LLVM-exception')
 depends=('glibc')
 makedepends=('git')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-source=("git+${url}.git")
+source=("git+https://github.com/michaelrsweet/${_pkgname}.git")
 sha256sums=('SKIP')
 
 pkgver() {
