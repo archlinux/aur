@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A rich git commit graph in your terminal, like magic"
 
-pkgver=0.11.3
+pkgver=0.11.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
 sha256sums=('a82d1ee873b3efa3dc7f54648cd9a00890f27baff89fb650c391213fde8d30a8'
             'cb706d2a8b5063d7fd2fe7f9a3bb8f4fd32ce1829c51dfeb77b5977586d981f2')
-sha256sums_x86_64=('99173da04bd4d7eda9ce55b0bf80224ee20b8024723e21e9cede5d3fa18f41aa')
-sha256sums_aarch64=('e943d05b7b76c498dc720f86c8fc66e92ae94e81f420cf6428523fb0eb855625')
+sha256sums_x86_64=('664781cb90905c003c6c2ec9dfc46176964f70e734bc035d047c6f3cbc5938b4')
+sha256sums_aarch64=('835f493fc32623a2e528db3ed4e1786e85d7d55d87602772a34ebca014839d79')
 
 
 package() {
