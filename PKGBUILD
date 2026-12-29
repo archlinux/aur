@@ -1,13 +1,13 @@
-# Maintainer: Ateles
+# Maintainer: Ateles <mutablethings@riseup.net>
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=sdrtop-bin
-pkgver=0.8.5
+pkgver=0.8.6
 pkgrel=1
 pkgdesc='Terminal monitor for SDR hardware'
 arch=('x86_64')
 url='https://github.com/musithang/sdrtop'
 license=('GPL-3.0')
-depends=('glibc')
+depends=('libgcc')
 optdepends=(
     'airspy: AirSpy support'
     'hackrf: HackRF support'
@@ -24,7 +24,7 @@ conflicts=('sdrtop')
 
 source_x86_64=("https://github.com/musithang/sdrtop/releases/download/v${pkgver}/sdrtop-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 
-sha256sums_x86_64=('1a537a0b01b7242db619d193d85e1bb3d8bb04a967f3722b616aba47a98fdf76')
+sha256sums_x86_64=('1433d3430b85b0d568fdda7fdf113d7f2e807262600c4a5a3e2fd76d34aad1d1')
 
 package() {
     install -Dm755 "$srcdir/sdrtop-${pkgver}-x86_64-unknown-linux-gnu/sdrtop"    "$pkgdir/usr/bin/sdrtop"
