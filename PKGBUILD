@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname="ddns-go"
-pkgver=6.18.6
+pkgver=7.0.1
 pkgrel=1
 pkgdesc="A simple, easy-to-use ddns service"
 license=('MIT')
@@ -19,7 +19,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "${pkgname}.user.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('3ec9cd188bbcdd19fb7a5986e7424f00f3513adc4b808b7aac1f01dd28a3e84d'
+sha256sums=('237a72e48849cffc4cf8feba647c5d4c762fef7d202fbdbd579cecc272f738cc'
             '588c80f2100b80978552b8160180724452ac99e1e95cd965ef1cb3c0c1a20d61'
             '27bbe2296c4977666ffbe0901e315f1c80cb0b3d0ae0ea39c535456801f389bf'
             '0ed4b5d476ec49a896dc30aafba488d0717a9c8c97f6f71096f1926ffc84a5b4'
