@@ -1,6 +1,6 @@
 # Maintainer: tak0dan
 pkgname=uni-pkg-git
-pkgver=0.8.9.r83.g86bebd3
+pkgver=0.8.9.r84.gc3b6893
 pkgrel=1
 pkgdesc="UNI: one engine for native package managers and extra sources, with a command line, a catalogue, add-ons and widgets"
 arch=('any')
