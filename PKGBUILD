@@ -1,7 +1,7 @@
 # Maintainer: Mizzt <mizztgc@gmail.com>
 pkgname=konaste-linux
-pkgver='0.2.5'
-pkgrel=2
+pkgver='0.3'
+pkgrel=1
 epoch=
 pkgdesc="Run KONAMI Amusement Game Station (Konaste) games using Wine"
 arch=('x86_64')
@@ -23,13 +23,13 @@ backup=()
 options=()
 install="$pkgname.install"
 changelog=
-source=("https://github.com/mizztgc/${pkgname}/releases/download/v${pkgver}/konaste-linux-v${pkgver}.tar.gz")
-#source=("konaste-linux-v${pkgver}.tar.gz")
+#source=("https://github.com/mizztgc/${pkgname}/releases/download/v${pkgver}/konaste-linux-v${pkgver}.tar.gz")
+source=("konaste-linux-v${pkgver}.tar.gz")
 noextract=()
-sha256sums=('20ac9e7d52a64fb6e43ba0bb4f5deb375556fd14c2bc7c896d3417a37a4f8bff')
+sha256sums=('b9340686aad1fc8ebba4b1449dd7847d0baebdbcbb6ac3e3da6971507173ee77')
 validpgpkeys=()
 
 package() {
-	cd "${srcdir}"
-	./install.sh --prefix "${pkgdir}/usr" -R
+	cd "${srcdir}"/"${pkgname}"
+	./install.sh --prefix "${pkgdir}/usr" -P
 }
