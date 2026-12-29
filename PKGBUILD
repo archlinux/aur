@@ -1,7 +1,7 @@
 # Maintainer: Vladimir <racerkafa@gmail.com>
 
 pkgname=finkeeper24-bin
-pkgver=2.3.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="FinKeeper24 - менеджер личных финансов (Personal Finance Manager)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('finkeeper24')
 options=('!strip')
 source=("finkeeper24-${pkgver}.deb::https://finkeeper24.ru/downloads/linux/finkeeper24_${pkgver}_amd64.deb"
         "LICENSE-Apache-2.0::https://www.apache.org/licenses/LICENSE-2.0.txt")
-sha256sums=('f7692c1748a3c35857b348b194d2b3bdd747b08d7a182a21fd971fedffdb723d'
+sha256sums=('5a56dfe37a3021c8350fe4003b76a831d2140f69382cdae7c5d510be1deca657'
             'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
 
 package() {
