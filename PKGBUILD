@@ -15,21 +15,21 @@ makedepends=('git' 'dotnet-sdk-10.0' 'librsvg')
 provides=('openssh-gui')
 conflicts=('openssh-gui' 'openssh-gui-bin')
 
-source=("git+${url}.git#branch=master")
+source=("git+${url}.git#branch=main")
 sha256sums=('SKIP')
 
 prepare() {
   cd "${srcdir}/${_pkgname}"
   git fetch --all
-  git checkout master
-  git reset --hard origin/master
+  git checkout main
+  git reset --hard origin/main
   dotnet restore ${_pkgdirname}/${_pkgdirname}.csproj
 }
 
 pkgver() {
     cd "${srcdir}/${_pkgname}"
     git fetch --all -q
-    git reset --hard origin/master -q
+    git reset --hard origin/main -q
     local version
     version=$(dotnet msbuild ${_pkgdirname}/${_pkgdirname}.csproj \
         -nologo \
