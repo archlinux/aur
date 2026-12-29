@@ -2,8 +2,6 @@
 !.gitignore
 !PKGBUILD
 !.SRCINFO
-!inkling2-format-security.patch
-!qwenimageeditplus-format-security.patch
 !radiance-inference.install
 !radiance.env
 !radiance.service

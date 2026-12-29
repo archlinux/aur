@@ -8,11 +8,11 @@
 #      copies, which core/CMakeLists.txt's CONFIGURE_DEPENDS globs then archive twice.
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
-pkgver=2.13.0
+pkgver=2.14.0
 pkgrel=1
 pkgdesc="C++20 LLM inference server for AMD GPUs (built for the newest detected GPU) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
-url="https://codeberg.org/StillDeadcode/radiance"
+url="https://git.stilldeadco.de/radiance/radiance-ro"
 license=('Apache-2.0')
 depends=('gcc-libs' 'glibc' 'ffmpeg' 'rocm-hip-runtime' 'openblas')
 makedepends=('cmake' 'ninja' 'openblas' 'rocm-hip-sdk')
@@ -25,22 +25,17 @@ backup=('etc/radiance/radiance.yaml'
         'etc/radiance/radiance.env')
 install=${pkgname}.install
 options=('!lto' '!debug')
-# Codeberg serves the tag snapshot; it extracts to ${srcdir}/radiance. No submodules
-# and no FetchContent/file(DOWNLOAD) in CMakeLists.txt, so this build is the git build.
-source=("https://codeberg.org/StillDeadcode/radiance/archive/v${pkgver}.tar.gz"
+# git.stilldeadco.de serves the tag snapshot; it extracts to ${srcdir}/radiance-ro.
+# No submodules and no FetchContent/file(DOWNLOAD) in CMakeLists.txt, so this build
+# is the git build.
+source=("https://git.stilldeadco.de/radiance/radiance-ro/archive/v${pkgver}.tar.gz"
         radiance.service
         radiance.yaml
-        radiance.env
-        inkling2-format-security.patch
-        qwenimageeditplus-format-security.patch)
-sha256sums=('289d409553bedca0c21c0c440eef745c888c3575f42ceb19ed0da0d5d933a1d6'
+        radiance.env)
+sha256sums=('8e380dd8b1eb255b4ff3d11f38f77defbf64cf81b016ac9a379a357beedaca94'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
             'b26321f7a3e6fba250626d37379b93a4735a363259c29915b4ea3d1ede1fea1a'
-            'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
-            'fa0eca1c4cb8be25bac75aeef973abf44e333df08c58054f36eaa8de2109e951'
-            '36a1b884e4460b8297b09eac3367d17c47171f93b9856f2eb4fff47f82183022')
-# Upstream builds with -Wall -Wextra only; Arch's makepkg.conf CFLAGS add
-# -Werror=format-security, which is fatal on inkling2.cpp's nm.f(names[s]).
+            'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5')
 
 # Device kernels are compiled for the architectures detected here, at build time, so
 # one package adapts to the machine building it. Ladder: RAD_GPU_TARGETS (verbatim
@@ -103,15 +98,8 @@ _detect_gpu_targets() {
   printf '%s\n' "${out//;/$'\n'}" | sort -V | tail -1
 }
 
-# Patch paths are a/radiance/... so -p1 resolves them against ${srcdir}, not
-# against the extracted tree.
-prepare() {
-  patch -p1 -N -i "${srcdir}/inkling2-format-security.patch"
-  patch -p1 -N -i "${srcdir}/qwenimageeditplus-format-security.patch"
-}
-
 build() {
-  cd "${srcdir}/radiance"
+  cd "${srcdir}/radiance-ro"
   # Always an explicit, non-empty list (see _detect_gpu_targets); RAD_WITH_HIP=ON stays
   # so a machine with no detectable GPU fails here rather than shipping host-only.
   local targets
@@ -129,11 +117,8 @@ build() {
 }
 
 package() {
-  cd "${srcdir}/radiance"
+  cd "${srcdir}/radiance-ro"
   DESTDIR="${pkgdir}" cmake --install build
-  # upstream install rules miss data/recipes/*.recipe (Dockerfile lines 204-205 replicate this)
-  install -d "${pkgdir}/usr/share/radiance/recipes"
-  install -m644 data/recipes/*.recipe -t "${pkgdir}/usr/share/radiance/recipes/"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 NOTICE "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
 
