@@ -5,7 +5,7 @@
 # Do not edit aur-llamastash/PKGBUILD by hand -- it is overwritten on
 # every stable tag.
 pkgname=llamastash
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 pkgdesc='Zero-overhead, terminal-native local-LLM orchestrator. Run any engine, any model via the same proxy.'
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ conflicts=('llamastash-bin' 'llamastash-git')
 # RUSTFLAGS=-Clto=on injection so we don't double-link.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('62668a7feb4ef361f4754de8bf951b32e78bbe45dec501d07640a97216c68b04')
+sha256sums=('364d2cb5153253e5b9546ec4f701a579b2efda27a965add545c7275e0920b63e')
 
 prepare() {
   cd "$pkgname-$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = llamastash
 	pkgdesc = Zero-overhead, terminal-native local-LLM orchestrator. Run any engine, any model via the same proxy.
-	pkgver = 0.12.1
+	pkgver = 0.12.2
 	pkgrel = 1
 	url = https://github.com/llamastash/llamastash
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = llamastash
 	conflicts = llamastash-bin
 	conflicts = llamastash-git
 	options = !lto
-	source = llamastash-0.12.1.tar.gz::https://github.com/llamastash/llamastash/archive/refs/tags/v0.12.1.tar.gz
-	sha256sums = 62668a7feb4ef361f4754de8bf951b32e78bbe45dec501d07640a97216c68b04
+	source = llamastash-0.12.2.tar.gz::https://github.com/llamastash/llamastash/archive/refs/tags/v0.12.2.tar.gz
+	sha256sums = 364d2cb5153253e5b9546ec4f701a579b2efda27a965add545c7275e0920b63e
 
 pkgname = llamastash
