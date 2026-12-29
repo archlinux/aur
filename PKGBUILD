@@ -1,15 +1,15 @@
 # Maintainer: chadsr <git at ross dot ch>
 
 pkgname=openshell-vm-kernel
-pkgver=6.18.68 # renovate: datasource=custom.openshellKernel depName=ai-openshell/packages
-pkgrel=2
+pkgver=6.18.71 # renovate: datasource=custom.openshellKernel depName=ai-openshell/packages
+pkgrel=1
 pkgdesc="Shared OpenShell guest kernel for desktop and Kubernetes microVMs"
 arch=('x86_64' 'aarch64')
 url='https://github.com/ai-openshell/sandbox-kernels'
 license=('Apache-2.0' 'GPL-2.0-only')
 makedepends=('bc' 'libelf' 'pahole' 'perl' 'python' 'zlib')
 # TODO: move to release tags when available
-_kernels_rev=747c7f6fd5a53a612bd25f8892389ed33a2b1666 # renovate: currentValue=1797454354
+_kernels_rev=293706456f0462592cb152e9f628d9a70e2cbbbf # renovate: currentValue=1798464409
 source=(
 	"sandbox-kernels-$_kernels_rev.tar.gz::$url/archive/$_kernels_rev.tar.gz"
 	"https://cdn.kernel.org/pub/linux/kernel/v${pkgver%%.*}.x/linux-$pkgver.tar.xz"
@@ -19,8 +19,8 @@ validpgpkeys=(
 	'647F28654894E3BD457199BE38DBBDC86092693E'
 	'E27E5D8A3403A2EF66873BBCDEA66FF797772CDC'
 )
-b2sums=('629d1b4f0ec812bfe9891206fc86474e3fb43de7fd82a1864020ca4ca55893bd25f14dba2c6692fc660d53f55b786b0c9028d318a641fb14dd73207ad8079e28'
-        '9bb924b42a3f8197ad16d80d6cc83039f2560840f7d0b655b9023a65736ffb40cedf6f833b7b482347055a75915207e60d13e3ca061adf2b9c2c3179f05183e8'
+b2sums=('f21c80db9721a018164f0e4c7ae41177b4f844e9c0dc0fda9916b9043e47b6c616105f7f125784f741a51048c81c36117f2efe9d8bb9c0d4cf29d4ee2239e3f9'
+        'c61223db9105770892387d90fcb46bb5e796f92482a953ad01bb186115a32ba5ee393fa8c342bc60d8141a4a4117655837c905ded0235039a2036bf04f9f7743'
         'SKIP')
 
 # https://docs.kernel.org/kbuild/reproducible-builds.html
