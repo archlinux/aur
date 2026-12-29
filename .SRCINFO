@@ -1,6 +1,6 @@
 pkgbase = cnspec
 	pkgdesc = Cloud-Native Security and Policy Framework
-	pkgver = 14.24.0
+	pkgver = 14.25.0
 	pkgrel = 1
 	url = https://mondoo.com
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = cnspec
 	depends = mql
 	conflicts = cnquery
 	replaces = cnquery
-	source = https://releases.mondoo.com/cnspec/14.24.0/cnspec_14.24.0_linux_amd64.tar.gz
-	sha256sums = 97193d346512eca67d95a893e56d07b58c6a60f49c34d1c21ceb285c5225d4fa
+	source = https://releases.mondoo.com/cnspec/14.25.0/cnspec_14.25.0_linux_amd64.tar.gz
+	sha256sums = d54ec6dc7faee8ddae1c675da61514d3934bfbfe7148e9ceb31952d37b4bbfad
 
 pkgname = cnspec
