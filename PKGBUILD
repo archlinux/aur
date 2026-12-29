@@ -2,7 +2,7 @@
 
 pkgname=comchan-bin
 _pkgname=comchan
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="A blazingly fast minimal serial monitor with plotter TUI and more"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${url}/releases/download/v${
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${url}/releases/download/v${pkgver}/${_pkgname}-aarch64-unknown-linux-gnu.tar.xz")
 
 # SHA256sum
-sha256sums_x86_64=('a7204908dda287ad93ade1d3aaccdd2aa99295bf927dfc1c6ee661ef0d285802')
-sha256sums_aarch64=('ac5a3474fd593442d2960d36a1348e52f5cd905437464ca2e6e3bbcb443c3d00')
+sha256sums_x86_64=('bfc1f10f54abbd64671a315faa68a7a2170f32f2eb32f2f9f692f2777e71d4e7')
+sha256sums_aarch64=('1bf2c554975961cef10f26267c0321fb2ede15168026ef97b1c4a0933d5ee245')
 
 package() {
   # cargo-dist extracts into a directory named after the target tuple
