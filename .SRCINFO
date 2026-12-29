@@ -1,6 +1,6 @@
 pkgbase = kolimi-desktop
 	pkgdesc = Kolimi desktop client: modern native Rust UI for self-hosted files and sync
-	pkgver = 0.8.4
+	pkgver = 0.8.5
 	pkgrel = 1
 	url = https://github.com/chaitanyayeleti/kolimi
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = kolimi-desktop
 	makedepends = pkgconf
 	depends = gtk4>=4.14
 	options = !lto
-	source = kolimi-desktop-0.8.4.tar.gz::https://github.com/chaitanyayeleti/kolimi/archive/refs/tags/desktop-v0.8.4.tar.gz
-	sha256sums = ac99eb1e357179b74ab56f4b2097a8dcf13fbdf495a8423fb272216582e7d6cc
-	source_x86_64 = nsh-0.8.4-linux-x86_64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-x86_64.tar.gz
+	source = kolimi-desktop-0.8.5.tar.gz::https://github.com/chaitanyayeleti/kolimi/archive/refs/tags/desktop-v0.8.5.tar.gz
+	sha256sums = 5e3399bdff9bd88e8cf9536c2f9c27d0fbb8b3cdbc99cebec5777d8fafc34581
+	source_x86_64 = nsh-0.8.5-linux-x86_64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-x86_64.tar.gz
 	sha256sums_x86_64 = 2458511b198e31e2c561a5ca4ac34bc84d0f4bcf3359eff6980d3c23385087b5
-	source_aarch64 = nsh-0.8.4-linux-arm64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-arm64.tar.gz
+	source_aarch64 = nsh-0.8.5-linux-arm64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-arm64.tar.gz
 	sha256sums_aarch64 = e5e0d2682134d42f060d3e081e18db92f96632b795269995d5ddeb85867a2e23
 
 pkgname = kolimi-desktop
