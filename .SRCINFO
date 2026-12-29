@@ -1,7 +1,7 @@
 pkgbase = atoll
 	pkgdesc = Native cross-platform Dynamic Island & Desktop HUD built with C++20 and Qt 6/QML
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ahbandegan/Atoll
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -16,7 +16,7 @@ pkgbase = atoll
 	depends = libx11
 	depends = libxfixes
 	depends = openssl
-	optdepends = layer-shell-qt: native Wayland overlay anchoring via zwlr_layer_shell_v1
+	depends = layer-shell-qt
 	optdepends = libpulse: PipeWire/PulseAudio fallback for non-MPRIS media players (mpv, ffplay)
 	optdepends = upower: wireless peripheral battery monitoring
 	optdepends = bluez: Bluetooth device battery reporting
