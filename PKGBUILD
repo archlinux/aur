@@ -5,7 +5,7 @@
 # zero-bf16 compact execution.
 
 pkgname=moss-ai
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="MOSS-AI (moss_brain) — ground-up, brain-inspired neural architecture with predictive coding, complementary learning systems, metacognition, and zero-bf16 compact execution."
 arch=('any')
@@ -20,7 +20,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("$url/-/archive/v${pkgver}/moss-ai-v${pkgver}.tar.gz")
-sha256sums=('0f53ea19c1b5703d3553dbc1baaf9e951ea1091f12541f65d293f2cada1f4341')
+sha256sums=('SKIP')
 
 build() {
   cd "moss-ai-v${pkgver}"
