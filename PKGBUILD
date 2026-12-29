@@ -2,7 +2,7 @@
 # Portable builds only in rgy-search-bin; never detect builder CPU in package().
 pkgname=rgy-search-znver4-bin
 install='rgy-search-znver4-bin.install'
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc="Whole-filesystem name search and content search in one stack (AMD Zen 4/5 binary release)"
 arch=('x86_64')
@@ -20,14 +20,13 @@ optdepends=(
     'fontconfig: system font discovery for the CAS font picker'
     'libglvnd: optional hardware-accelerated 2D/3D plots (calc.plot_gpu = true)'
     'mesa: OpenGL/EGL drivers for optional GPU plots (calc.plot_gpu = true)'
-    'glib2: provides gdbus for Wayland GlobalShortcuts portal support'
     'xdg-desktop-portal: Wayland GlobalShortcuts portal backend (KDE, GNOME, Hyprland)'
 )
 provides=('rgy-search' 'rgy-search-bin')
 conflicts=('rgy-search' 'rgy-search-bin' 'rgy-search-avx2-bin' 'rgy-search-git')
 options=('!strip' '!debug')
-source=('rgy-v0.9.1-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.1/rgy-v0.9.1-znver4-linux.tar.gz')
-sha256sums=('86a4cce04c1f96548f64f51abb22c20caa534bc29984435f43bc39bb73746bb8')
+source=('rgy-v0.9.2-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.2/rgy-v0.9.2-znver4-linux.tar.gz')
+sha256sums=('2a4372456744bc36ac87665d1911b3c0f487dc864cbd6cb9d77350617a8b3e7d')
 
 package() {
     cd "${srcdir}"
@@ -39,6 +38,9 @@ package() {
     install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
     install -Dm644 MANUAL.md "${pkgdir}/usr/share/doc/${pkgname}/MANUAL.md"
     install -Dm644 FORMATS.md "${pkgdir}/usr/share/doc/${pkgname}/FORMATS.md"
+    if [[ -f PRIVACY.md ]]; then
+        install -Dm644 PRIVACY.md "${pkgdir}/usr/share/doc/${pkgname}/PRIVACY.md"
+    fi
     if [[ -d docs ]]; then
         install -d "${pkgdir}/usr/share/doc/${pkgname}/docs"
         cp -a docs/. "${pkgdir}/usr/share/doc/${pkgname}/docs/"

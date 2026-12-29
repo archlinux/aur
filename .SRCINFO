@@ -1,6 +1,6 @@
 pkgbase = rgy-search-znver4-bin
 	pkgdesc = Whole-filesystem name search and content search in one stack (AMD Zen 4/5 binary release)
-	pkgver = 0.9.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	url = https://github.com/danalec/rgy
 	install = rgy-search-znver4-bin.install
@@ -18,7 +18,6 @@ pkgbase = rgy-search-znver4-bin
 	optdepends = fontconfig: system font discovery for the CAS font picker
 	optdepends = libglvnd: optional hardware-accelerated 2D/3D plots (calc.plot_gpu = true)
 	optdepends = mesa: OpenGL/EGL drivers for optional GPU plots (calc.plot_gpu = true)
-	optdepends = glib2: provides gdbus for Wayland GlobalShortcuts portal support
 	optdepends = xdg-desktop-portal: Wayland GlobalShortcuts portal backend (KDE, GNOME, Hyprland)
 	provides = rgy-search
 	provides = rgy-search-bin
@@ -28,7 +27,7 @@ pkgbase = rgy-search-znver4-bin
 	conflicts = rgy-search-git
 	options = !strip
 	options = !debug
-	source = rgy-v0.9.1-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.1/rgy-v0.9.1-znver4-linux.tar.gz
-	sha256sums = 86a4cce04c1f96548f64f51abb22c20caa534bc29984435f43bc39bb73746bb8
+	source = rgy-v0.9.2-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.2/rgy-v0.9.2-znver4-linux.tar.gz
+	sha256sums = 2a4372456744bc36ac87665d1911b3c0f487dc864cbd6cb9d77350617a8b3e7d
 
 pkgname = rgy-search-znver4-bin

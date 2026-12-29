@@ -26,8 +26,8 @@ Optional user-session setup (run as your regular user, NOT root):
         MangoWC, gamescope, KDE, GNOME, XFCE, Cinnamon, MATE, LXQt, Budgie,
         Pantheon, Deepin, Enlightenment, i3, bspwm/sxhkd, Awesome, Openbox,
         Qtile, Fluxbox, XMonad, dwm).
-       - COSMIC (no portal):      rgxy --register-shortcut alt+space
-       - KDE / GNOME / Hyprland:  glib2 + xdg-desktop-portal (+ DE backend) for GlobalShortcuts
+       - COSMIC / KDE Plasma:     rgxy --register-shortcut alt+space
+       - KDE / GNOME / Hyprland:  xdg-desktop-portal (+ DE backend) for native D-Bus GlobalShortcuts
        - Sway / Niri / Labwc / gamescope: bind `rgxy --toggle` in your compositor config
 
   3. Inspect stores, shortcut, Wayland, and inotify limits anytime:
