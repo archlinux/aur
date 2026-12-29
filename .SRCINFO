@@ -1,6 +1,6 @@
 pkgbase = vlfstatus-git
 	pkgdesc = Lightweight, feature-packed bash status bar generator for i3bar and swaybar with live AI agent quota tracking
-	pkgver = 0.1.0
+	pkgver = r258.55561bf
 	pkgrel = 1
 	url = https://github.com/Vikyek/vlfstatus
 	arch = any

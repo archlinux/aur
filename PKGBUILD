@@ -1,7 +1,7 @@
 # Maintainer: Vikyek <vika.jedr@gmail.com>
 pkgname=vlfstatus-git
 _pkgname=vlfstatus
-pkgver=0.1.0
+pkgver=r258.55561bf
 pkgrel=1
 pkgdesc="Lightweight, feature-packed bash status bar generator for i3bar and swaybar with live AI agent quota tracking"
 arch=('any')
