@@ -1,4 +1,4 @@
-# Maintainer: kozak <kozak@localhost>
+# Maintainer: Daniel Kozak <kozzi11@gmail.com>
 
 pkgname=python-ziglang
 _pkgname=ziglang
