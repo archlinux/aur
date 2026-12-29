@@ -1,5 +1,5 @@
 pkgname=hongguo-desktop-bin
-pkgver=0.2.209
+pkgver=0.2.210
 pkgrel=1
 pkgdesc="红果短剧桌面版（预编译 AppImage）"
 arch=('x86_64')
@@ -13,8 +13,8 @@ optdepends=(
 provides=('hongguo-desktop')
 conflicts=('hongguo-desktop')
 options=('!strip' '!debug')
-source=("https://github.com/aston314/hongguo-tv-releases/releases/download/linux-v0.2.209-test.1/hongguo-desktop-0.2.209-x86_64.AppImage")
-sha256sums=('9fcc8cebd84718cbea15b3f3e940d518e5753d6627f275d209d6aad2bb6027b1')
+source=("https://github.com/aston314/hongguo-tv-releases/releases/download/linux-v0.2.210-test.1/hongguo-desktop-0.2.210-x86_64.AppImage")
+sha256sums=('ff8e4fe099e413967c1ec84bbb7300638c5c022e64ea0379d0b7f1f68d1356ea')
 
 prepare() {
   chmod +x "$srcdir/hongguo-desktop-$pkgver-x86_64.AppImage"
