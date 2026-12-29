@@ -1,6 +1,6 @@
 pkgbase = python-numcodecs
 	pkgdesc = A Python package providing buffer compression and transformation codecs for use in data storage and communication applications
-	pkgver = 0.17.1
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/zarr-developers/numcodecs
 	arch = x86_64
@@ -13,12 +13,13 @@ pkgbase = python-numcodecs
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python-numpy
+	depends = python-packaging
 	depends = python-typing_extensions
 	optdepends = python-msgpack
 	optdepends = python-zfpy
 	optdepends = python-pcodec
 	optdepends = python-crc32c
-	source = https://files.pythonhosted.org/packages/source/n/numcodecs/numcodecs-0.17.1.tar.gz
-	sha256sums = 5069dc01b0087c6135cbb3b043707aaf927c992fcd325248d15d907c51dd3747
+	source = https://files.pythonhosted.org/packages/source/n/numcodecs/numcodecs-0.18.0.tar.gz
+	sha256sums = bcb219b6adf54bfe01040bdcd80005c002070cc250e851e0e5e5a8640c468ab5
 
 pkgname = python-numcodecs
