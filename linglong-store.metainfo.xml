@@ -24,7 +24,7 @@
   <summary xml:lang="zh-CN">用于浏览、安装和管理玲珑应用的 Nightly 构建</summary>
   <summary xml:lang="zh-Hant">用於瀏覽、安裝與管理玲瓏應用的 Nightly 構建</summary>
   <metadata_license>MIT</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>LicenseRef-MITNC-1.0</project_license>
   <launchable type="desktop-id">com.dongpl.linglong-store.v2.desktop</launchable>
   <description>
     <p>A desktop store for browsing, installing, and managing Linyaps applications.</p>
