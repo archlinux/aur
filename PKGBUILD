@@ -5,30 +5,23 @@
 
 _pkgname=gnuplot
 pkgname=gnuplot-headless
-pkgver=6.0.4
+pkgver=6.0.6
 pkgrel=1
 pkgdesc='Plotting package which outputs to PostScript, PNG, GIF, and others, without X deps'
 arch=('i686' 'x86_64' 'aarch64' 'aarch32') 
 url='http://www.gnuplot.info'
 license=(LicenseRef-Gnuplot)
-depends=(gcc-libs
-         glibc
+depends=(glibc
+         libgcc
+         libstdc++
          libcerf
          lua
          readline)
 makedepends=(texlive-latexextra)
 provides=(gnuplot)
 conflicts=(gnuplot)
-source=(https://downloads.sourceforge.net/sourceforge/$_pkgname/$_pkgname-$pkgver.tar.gz
-        lua53_compat.patch)
-sha256sums=('458d94769625e73d5f6232500f49cbadcb2b183380d43d2266a0f9701aeb9c5b'
-            'bfd8a61abbf4491c74225cb9fd252619d4fc29751838bcb4c0639ffe05a00695')
-
-prepare() {
-  cd $_pkgname-$pkgver
-
-  patch -p1 < "$srcdir"/lua53_compat.patch
-}
+source=(https://downloads.sourceforge.net/sourceforge/$_pkgname/$_pkgname-$pkgver.tar.gz)
+sha256sums=('9d39d8499c9533550144092375aac45ba8bf0c18c9cee50897fe411b6d93004e')
 
 build() {
   cd $_pkgname-$pkgver
