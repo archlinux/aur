@@ -2,7 +2,7 @@
 
 pkgname=mangatan-bin
 _pkgname=mangatan
-pkgver=1.3.6
+pkgver=1.3.7
 pkgrel=1
 pkgdesc="Read manga and light novels, and watch anime"
 arch=('x86_64')
@@ -28,12 +28,14 @@ depends=(
   'mpv'
   'pango'
   'webkit2gtk-4.1'
+  'xdg-desktop-portal'
   'xdg-user-dirs'
   'xdg-utils'
   'zlib-ng-compat'
 )
 
 optdepends=(
+  'xdg-desktop-portal-gtk: File picker on desktops without a portal backend'
   'mangatan-extension-server: Mihon extension support via the Mihon bridge'
 )
 
@@ -60,7 +62,7 @@ sha256sums=(
   'e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052'
 )
 sha256sums_x86_64=(
-  '443d7ded9e624ba328fd14513b831bfff0d15d5d10f108b4820d27f5692dbad2'
+  '06ee2f3ba581f8dc3c7e5fafc6579b22be863629509bb591de7049e38d69d0f2'
 )
 
 package() {
