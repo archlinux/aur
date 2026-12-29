@@ -2,11 +2,11 @@ pkgbase = microbit-udev
 	pkgdesc = A udev rule that enables WebUSB/WebHID communication with the BBC micro:bit
 	pkgver = 1.0.1
 	pkgrel = 1
-	url = https://gitlab.com/yassinec.org/microbit-udev
+	url = https://gitlab.com/yassinec3592/microbit-udev
 	arch = any
 	license = MIT
-	source = microbit-udev-1.0.1.rules::https://gitlab.com/yassinec.org/microbit-udev/-/raw/v1.0.1/60-microbit.rules
-	source = microbit-udev-1.0.1.LICENSE::https://gitlab.com/yassinec.org/microbit-udev/-/raw/v1.0.1/LICENSE
+	source = microbit-udev-1.0.1.rules::https://gitlab.com/yassinec3592/microbit-udev/-/raw/v1.0.1/60-microbit.rules
+	source = microbit-udev-1.0.1.LICENSE::https://gitlab.com/yassinec3592/microbit-udev/-/raw/v1.0.1/LICENSE
 	sha256sums = 663d822e872123cf50afe13a81c64e6b82634271e902636862b8b3b53eeaa31d
 	sha256sums = dec9fc87d97523702198835b2b5905d3195bdbb85a480a912c5a0a7089b25e53
 

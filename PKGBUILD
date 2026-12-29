@@ -5,7 +5,7 @@ pkgver=1.0.1
 pkgrel=1
 pkgdesc="A udev rule that enables WebUSB/WebHID communication with the BBC micro:bit"
 arch=('any')
-url="https://gitlab.com/yassinec.org/microbit-udev"
+url="https://gitlab.com/yassinec3592/microbit-udev"
 license=('MIT')
 source=("$pkgname-$pkgver.rules::$url/-/raw/v$pkgver/60-microbit.rules"
         "$pkgname-$pkgver.LICENSE::$url/-/raw/v$pkgver/LICENSE")
