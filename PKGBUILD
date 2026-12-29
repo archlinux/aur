@@ -1,103 +1,94 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 # Contributor: Daniel Bershatsky <bepshatsky@yandex.ru>
-pkgname=python-peft
-_pkgname=${pkgname#python-}
+# Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
+
+_name=peft
+pkgname=python-$_name
 pkgver=0.22.0
-pkgrel=1
+pkgrel=2
 pkgdesc='State-of-the-art Parameter-Efficient Fine-Tuning.'
 arch=('any')
-url='https://github.com/huggingface/peft'
+url="https://github.com/huggingface/$_name"
 license=('Apache-2.0')
 groups=('huggingface')
-depends=(
-    'python-accelerate'
-    'python-attrs'
-    'python-huggingface-hub'
-    'python-numpy'
-    'python-packaging'
-    'python-psutil'
-    'python-pytorch'
-    'python-safetensors'
-    'python-tqdm'
-    'python-transformers'
-    'python-typing_extensions'
-    'python-yaml'
-)
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-checkdepends=(
-    'python-datasets'
-    'python-diffusers'
-    'python-parameterized'
-    'python-protobuf'
-    'python-pytest'
-    'python-pytest-cov'
-    'python-pytest-xdist'
-    'python-scikit-learn'
-    'python-scipy'
-    'python-sentencepiece'
-    'python-torchvision'
-)
-optdepends=(
-    'python-aqlm: AQLM quantized adapters'
-    'python-bitsandbytes: bitsandbytes quantized adapters and optimizers'
-    'python-deepspeed: DeepSpeed checkpointing and training'
-    'python-diffusers: diffusion-model adapters'
-    'python-neural-compressor: Intel neural-compressor quantized adapters'
-    'python-scikit-learn: EVA initialization'
-    'python-scipy: EVA initialization'
-    'python-torchao: torchao quantized adapters'
-    'python-transformer-engine: Transformer Engine layers'
-)
-source=("$_pkgname-$pkgver.tar.gz::https://github.com/huggingface/$_pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('360193e23c6dd49a491c22bc57bfbdcdea552747d639a3bab67fff2db7101524')
+depends=('python'
+         'python-numpy'
+         'python-packaging'
+         'python-psutil'
+         'python-yaml'
+         'python-pytorch'
+         'python-transformers'
+         'python-tqdm'
+         'python-accelerate'
+         'python-safetensors'
+         'python-huggingface-hub')
+makedepends=('python-setuptools'
+             'python-build'
+             'python-installer')
+checkdepends=('python-pytest'
+              'python-pytest-xdist'
+              'python-parameterized'
+              'python-datasets'
+              'python-diffusers'
+              'python-scipy'
+              'python-scikit-learn'
+              'python-protobuf'
+              'python-sentencepiece'
+              'python-torchvision')
+optdepends=('python-aqlm: AQLM quantized adapters'
+
+            'python-bitsandbytes: bitsandbytes quantized adapters and optimizers'
+
+            'python-deepspeed: DeepSpeed checkpointing and training'
+
+            'python-diffusers: diffusion-model adapters'
+
+            'python-neural-compressor: Intel neural-compressor quantized adapters'
+
+            'python-scikit-learn: AdaMSS initialization'
+
+            'python-scipy: EVA initialization'
+
+            'python-torchao: torchao quantized adapters'
+
+            'python-transformer-engine: Transformer Engine layers')
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        "frod-checkpoint-basis.patch"
+        "cache-hub-metadata.patch")
+sha256sums=('360193e23c6dd49a491c22bc57bfbdcdea552747d639a3bab67fff2db7101524'
+            '79e192b801fd47dcf43765109f9e43760bca31c956e1351697c7ae3375cb5f6c'
+            'a16c36f47bc6e253ef4147d02115e5eac2867f5052b80bff8648f260ada92d7e')
+
+prepare() {
+  cd "$_name-$pkgver"
+  # FRoD only saves one half of its matrix decomposition, and the other half computed at loading doesn't fit it when LAPACK returns other signs: compute it from the saved half
+  patch -Np1 -i ../frod-checkpoint-basis.patch
+  # the tests repeat the same Hugging Face lookups and fail at its limit of 500 anonymous API calls per 5 minutes: remember them, and wait when it is reached
+  patch -Np1 -i ../cache-hub-metadata.patch
+  # bfloat16 results differ slightly between CPUs with and without AVX-512: use the tolerance of upstream's later fix (#4020)
+  sed -i 's/atol, rtol = 1e-3, 1e-2/atol, rtol = 1e-2, 1e-2/' tests/regression/test_state_dict.py
+}
 
 build() {
-    python -m build -nw $_pkgname-$pkgver
+  cd "$_name-$pkgver"
+  python -m build --wheel --no-isolation
 }
 
 check() {
-    cd "$_pkgname-$pkgver"
-    # Keep the suite deterministic and CPU-only. The omitted config cases and
-    # eight custom-model cases unconditionally fetch fixtures from the Hub;
-    # everything else below constructs its models and checkpoints locally.
-    CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-        PYTHONPATH="$PWD/src:$PYTHONPATH" pytest --no-cov -ra \
-        tests/test_config.py \
-        -k 'not test_from_pretrained and not test_save_pretrained_with_runtime_config'
-
-    # test_pvera_reproducible fetches tiny-random-OPT weights from the Hub;
-    # exclude that network fixture from the offline suite. Other PVeRA tests run.
-    CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-        PYTHONPATH="$PWD/src:$PYTHONPATH" pytest --no-cov -ra \
-        --deselect=tests/test_custom_models.py::TestPeftCustomModel::test_pvera_reproducible \
-        --deselect=tests/test_custom_models.py::TestPeftCustomModel::test_multiple_adapters_automatic_modules_to_save \
-        --deselect=tests/test_custom_models.py::TestPeftCustomModel::test_multiple_adapters_seq_cls_mixed_modules_to_save_merging_adapters \
-        --deselect=tests/test_custom_models.py::TestPeftCustomModel::test_gpt2_dora_merge_and_unload \
-        --deselect=tests/test_custom_models.py::TestPeftCustomModel::test_gpt2_dora_merge_and_unload_safe_merge \
-        --deselect=tests/test_custom_models.py::TestPeftCustomModel::test_dora_save_and_load_remapping \
-        --deselect=tests/test_custom_models.py::TestDynamicDispatch::test_override_lora_linear \
-        --deselect=tests/test_custom_models.py::TestPeftCustomModel::test_delete_adapter_multiple_adapters_with_trainable_token_indices \
-        --deselect=tests/test_custom_models.py::TestPeftCustomModel::test_multiple_adapters_no_needless_copy_modules_to_save \
-        tests/test_custom_models.py
-
-    CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-        PYTHONPATH="$PWD/src:$PYTHONPATH" pytest --no-cov -ra \
-        tests/test_adamss_asa.py \
-        tests/test_bufferdict.py \
-        tests/test_lorafa.py \
-        tests/test_loraplus.py \
-        tests/test_mapping.py \
-        tests/test_osf.py \
-        tests/test_pvera.py \
-        tests/test_randlora.py \
-        tests/test_shira.py \
-        tests/test_vblora.py \
-        tests/test_vera.py
+  local pytest_options=(
+    -vv
+    --disable-warnings
+    --override-ini="addopts="
+    -n 4
+    --regression
+  )
+  cd "$_name-$pkgver"
+  export HF_HUB_DOWNLOAD_TIMEOUT=60
+  export OMP_NUM_THREADS=1
+  PYTHONPATH="$PWD"/src python -P -m pytest "${pytest_options[@]}" tests
 }
 
 package() {
-    cd $_pkgname-$pkgver
-    install -Dm 644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    python -m installer --compile-bytecode=1 --destdir=$pkgdir \
-        dist/$_pkgname-$pkgver-py3-*-*.whl
+  cd "$_name-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
 }

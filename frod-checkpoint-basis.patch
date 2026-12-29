@@ -1,0 +1,45 @@
+diff --git a/src/peft/tuners/frod/model.py b/src/peft/tuners/frod/model.py
+index f4da3517..8bcce77f 100644
+--- a/src/peft/tuners/frod/model.py
++++ b/src/peft/tuners/frod/model.py
+@@ -24,6 +24,7 @@ from transformers.pytorch_utils import Conv1D
+ 
+ from peft.tuners.tuners_utils import BaseTuner, BaseTunerLayer
+ from peft.utils import TRANSFORMERS_MODELS_TO_FROD_TARGET_MODULES_MAPPING
++from peft.utils.other import transpose
+ 
+ from .._buffer_dict import BufferDict
+ from ..tuners_utils import _maybe_include_all_linear_layers
+@@ -338,6 +339,24 @@ class FrodModel(BaseTuner):
+         to_return.update(cls._get_learnable_bias_state_dict(model, state_dict, config))
+         return to_return
+ 
++    @staticmethod
++    def _update_frod_u(model, adapter_name, projection_state_dict):
++        # U is not saved: it was computed from the V of this machine, but the eigenvectors in V are not unique and differ
++        # between LAPACK implementations. Compute U from the V of the checkpoint, or both don't belong together.
++        for category, frod_V in model.base_model.frod_V.items():
++            loaded_V = projection_state_dict.get(f"base_model.frod_V.{category}.{adapter_name}")
++            if loaded_V is None:
++                continue
++            for module in model.modules():
++                if not isinstance(module, FrodLayer) or module.frod_V is not frod_V or adapter_name not in module.frod_U:
++                    continue
++                weight = module._base_weight_before_merge
++                if weight is None:
++                    weight = module.get_base_layer().weight
++                old_U = module.frod_U[adapter_name]
++                new_U, _ = module._calculate_frod_u_and_lambda(loaded_V, transpose(weight, module.fan_in_fan_out))
++                module.frod_U[adapter_name] = new_U.to(device=old_U.device, dtype=old_U.dtype)
++
+     @classmethod
+     def _remap_adapter_state_dict_for_load(cls, model, config, adapter_name, state_dict):
+         # The model-level projection keys don't follow the standard "{prefix}.{adapter_name}" pattern, so extract them
+@@ -347,6 +366,7 @@ class FrodModel(BaseTuner):
+         frod_projection_keys = [k for k in state_dict if k.startswith(frod_projection_prefixes)]
+         for k in frod_projection_keys:
+             frod_projection_state_dict[f"{k}.{adapter_name}"] = state_dict.pop(k)
++        cls._update_frod_u(model, adapter_name, frod_projection_state_dict)
+ 
+         peft_model_state_dict = super()._remap_adapter_state_dict_for_load(model, config, adapter_name, state_dict)
+         peft_model_state_dict.update(frod_projection_state_dict)
