@@ -1,9 +1,9 @@
 # Maintainer: Alex Potapenko <opotapenko@gmail.com>
 
 pkgname=strata-engine-bin
-pkgver=0.2.44
+pkgver=0.2.45
 pkgrel=1
-_control=0.1.96     # the Terminal (strata-control) of release 0.2.44, from install-manifest.txt
+_control=0.1.97     # the Terminal (strata-control) of release 0.2.45, from install-manifest.txt
 pkgdesc='Run large MoE models (Qwen3.8-Flash-Next, Qwen4-35B-A3B, Hy4-Flash, ...) on consumer NVIDIA GPUs plus system RAM, with a local OpenAI/Anthropic-compatible API (official CUDA 13 binaries)'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
@@ -25,20 +25,20 @@ conflicts=('strata-engine' 'strata-engine-git')
 # engines' manifests are signed): makepkg must not strip, nor add debug info, or Strata refuses them.
 options=('!strip' '!debug')
 
-# Release assets. The update feed of 0.2.44 (strata-feed.json) still points at the engine builds of earlier
+# Release assets. The update feed of 0.2.45 (strata-feed.json) still points at the engine builds of earlier
 # releases where nothing newer was built, so the URLs below name several tags. Hashes are the feed's.
 _dl="$url/releases/download"
 _terminal="strata-control-$_control-linux-x86_64.tar.gz"
 # name in the feed : shape (or "engine" for the main engine) : version : release tag : file
 _engines=(
-  "engine:0.1.94:v0.2.42:strata-engine-0.1.94-linux-x86_64-cuda-cuda13.tar.gz"
-  "q4_lite:0.1.94:v0.2.42:strata-q4-lite-0.1.94-linux-x86_64-cuda-cuda13.tar.gz"
-  "hy4:0.1.95:v0.2.43:strata-hy4-0.1.95-linux-x86_64-cuda-cuda13.tar.gz"
+  "engine:0.1.97:v0.2.45:strata-engine-0.1.97-linux-x86_64-cuda-cuda13.tar.gz"
+  "q4_lite:0.1.97:v0.2.45:strata-q4-lite-0.1.97-linux-x86_64-cuda-cuda13.tar.gz"
+  "hy4:0.1.97:v0.2.45:strata-hy4-0.1.97-linux-x86_64-cuda-cuda13.tar.gz"
   "inkling2:0.1.83:v0.2.33:strata-inkling-0.1.83-linux-x86_64-cuda-cuda13.tar.gz"
   "ling32:0.1.83:v0.2.33:strata-ling32-0.1.83-linux-x86_64-cuda-cuda13.tar.gz"
-  "nemochonk:0.1.96:v0.2.44:strata-nemochonk-0.1.96-linux-x86_64-cuda-cuda13.tar.gz"
-  "glimmer:0.1.94:v0.2.42:strata-glimmer-0.1.94-linux-x86_64-cuda-cuda13.tar.gz"
-  "dsv41:0.1.94:v0.2.42:strata-dsv41-0.1.94-linux-x86_64-cuda-cuda13.tar.gz"
+  "nemochonk:0.1.97:v0.2.45:strata-nemochonk-0.1.97-linux-x86_64-cuda-cuda13.tar.gz"
+  "glimmer:0.1.97:v0.2.45:strata-glimmer-0.1.97-linux-x86_64-cuda-cuda13.tar.gz"
+  "dsv41:0.1.97:v0.2.45:strata-dsv41-0.1.97-linux-x86_64-cuda-cuda13.tar.gz"
 )
 source=("$_dl/v$pkgver/$_terminal")
 for _e in "${_engines[@]}"; do
@@ -50,15 +50,15 @@ source+=("LICENSE-$pkgver::https://raw.githubusercontent.com/Niko1221/Strata/v$p
 # The tarballs have no top folder (each holds its own BUILD.json, engine-component.json and libraries):
 # package() unpacks each one into its own folder.
 noextract=("${source[@]##*/}")
-sha256sums=('44ed657d2937d18c30d934616429eb80455b0022ce7f9cb01dc7719a65bfdc88'
-            '67a45d7d7e1c9b5e15f13ee402eae61053db774ef8bf48f707d7fbeb00120740'
-            '80857f3009a51ae515d605a5e7c7d200246c5d2b5669547b8d017c656a12c324'
-            'ae293c55eaab9684e52d5f39f22a1ea230ee590da3f6c2a71ff51d2216675a38'
+sha256sums=('1d7a1268dcecb5e429fdf8ff60f84880e22624a0a5afdb222dee8a56fc4ad836'
+            '691f44f108405abf2a4bfeec713cb62475ba2f7abbc8d8a4c4ddabcacb98bdc7'
+            'b05784a8328cbe0921af430a30e5d5912e0f54877ea9f1feff153fc577f57fce'
+            '4793db271c57cc0b4aff7632845defaaba451e911fb16956c3cc03f24cb47714'
             'd2122af7192c21bc59660f2582f84bfb0232dca13b22f5d19103661e88e54e3a'
             '1651e35c220a65a66128c80ea9a659bf7778bdbd1640b1a132ac6f414182c110'
-            'c37467ac11654083f82c10183945128e0c2c4d12ed39cd00698f7277f2c62441'
-            '41023c4b2d3c42754aca0045a655e713c31c0c87e67986784aae734c0d41f5d7'
-            '27101289dbaf8c0158a03def55feb7ae481880bcb7b6e93f94ed0e565de1922a'
+            '94b15d05d6edc456c8066e2eaf91e941ebfd18efd579cfd07f9d268bbd9dc52c'
+            '139f6f2052eb0b86a5d89669f95ce495464c48ad37695710e20940bf346a17ec'
+            '5f2a668bee7e399233d3a581f194bf2dc597c6f7fbd13c1b7657bde810a3c83e'
             '949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0')
 
 package() {
