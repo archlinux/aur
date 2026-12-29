@@ -1,13 +1,13 @@
 pkgbase = rust-yak-bin
 	pkgdesc = A plugin-based harness for LLMs in Rust
-	pkgver = 0.7.1
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/imjiaoyuan/yak
 	install = yak.install
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = yak=0.7.1
+	provides = yak=0.7.2
 	conflicts = yak
 	conflicts = yak-bin
 	conflicts = yak-git
@@ -18,9 +18,9 @@ pkgbase = rust-yak-bin
 	options = !debug
 	source = LICENSE::https://raw.githubusercontent.com/imjiaoyuan/yak/main/LICENSE
 	sha256sums = b0adbc31ae0c3ab64ae21504359ba5e70f29886a559c99a79fb5cba762de670c
-	source_x86_64 = yak-x86_64.tar.gz::https://github.com/imjiaoyuan/yak/releases/download/v0.7.1/yak-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 67bd011306541593df732f32f99d6a43d7c28fcc7fb4bc23bad6ab28c32fc75a
-	source_aarch64 = yak-aarch64.tar.gz::https://github.com/imjiaoyuan/yak/releases/download/v0.7.1/yak-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = f64133b442afe5b10964101f818b74ff8fd1af726df444136c7f61f5a178ba27
+	source_x86_64 = yak-x86_64.tar.gz::https://github.com/imjiaoyuan/yak/releases/download/v0.7.2/yak-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 44c4dd90ce9d3069eae32ea41fe3d98fbe8629fade7f1037bb6bbd6cd19cb690
+	source_aarch64 = yak-aarch64.tar.gz::https://github.com/imjiaoyuan/yak/releases/download/v0.7.2/yak-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 6ad7bfc3d7e9e1221ac6e8c055bb324c0ce3fffbd14d01fc1519a6efad71a85f
 
 pkgname = rust-yak-bin

@@ -4,7 +4,7 @@
 
 pkgname=rust-yak-bin
 _pkgname=yak
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc='A plugin-based harness for LLMs in Rust'
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ source_aarch64=(
     "${_pkgname}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/yak-aarch64-unknown-linux-musl.tar.gz"
 )
 sha256sums=('b0adbc31ae0c3ab64ae21504359ba5e70f29886a559c99a79fb5cba762de670c')
-sha256sums_x86_64=('67bd011306541593df732f32f99d6a43d7c28fcc7fb4bc23bad6ab28c32fc75a')
-sha256sums_aarch64=('f64133b442afe5b10964101f818b74ff8fd1af726df444136c7f61f5a178ba27')
+sha256sums_x86_64=('44c4dd90ce9d3069eae32ea41fe3d98fbe8629fade7f1037bb6bbd6cd19cb690')
+sha256sums_aarch64=('6ad7bfc3d7e9e1221ac6e8c055bb324c0ce3fffbd14d01fc1519a6efad71a85f')
 
 # Upstream ships a static-pie (musl) single binary, so there are no runtime
 # shared-library dependencies and no build step. The release tarball contains
