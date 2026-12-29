@@ -1,6 +1,6 @@
 pkgbase = skykeep
 	pkgdesc = Native iCloud apps: Notes, Reminders, Calendar, Contacts, Drive and Photos, offline and in sync
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/YashwanthKamireddi/Skykeep
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = skykeep
 	optdepends = nautilus-python: Send to iPhone in the GNOME Files menu
 	options = !lto
 	options = !debug
-	source = skykeep-0.4.1.tar.gz::https://github.com/YashwanthKamireddi/Skykeep/archive/refs/tags/v0.4.1.tar.gz
-	sha256sums = 09bf85b4123bccab5efd06bfd283cce5fec06dcefac94350a221d7e1858def94
+	source = skykeep-0.5.0.tar.gz::https://github.com/YashwanthKamireddi/Skykeep/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 8a285e1cb9b1e442f0b584e0915cfb2911f8d352a21da9a3de4c91dd8ceec286
 
 pkgname = skykeep
