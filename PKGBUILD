@@ -1,6 +1,6 @@
 pkgname=bennu-preview-bin
-pkgver=0.7.0rc4
-_tag=0.7.0-rc.4
+pkgver=0.7.0rc5
+_tag=0.7.0-rc.5
 pkgrel=1
 pkgdesc='Bennu — Linux desktop file manager written in Rust (preview releases)'
 arch=('x86_64')
@@ -42,7 +42,7 @@ provides=('file-manager')
 conflicts=('file-manager')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/nsjsv/Bennu/releases/download/v${_tag}/bennu-${_tag}-x86_64.tar.xz")
-sha256sums_x86_64=('e26fa3baa758907bf50cb1431fc8e57a13e93bec3040582338ba1e6938390a53')
+sha256sums_x86_64=('74dfef747157a42f22a4a021c32a524e3d9ffddff42be6a66cd3bcb89c8fd789')
 
 package() {
     cp -a "${srcdir}/bennu-${_tag}-x86_64/usr" "${pkgdir}/"
