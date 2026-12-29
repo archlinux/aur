@@ -4,7 +4,7 @@
 
 pkgname=comchan
 _pkgname=ComChan
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="A blazingly fast minimal serial monitor with plotter TUI and more"
 arch=(
@@ -17,7 +17,7 @@ license=('MIT')
 depends=('gcc-libs' 'libudev.so' 'fontconfig')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('b9c42eb8b1e31b5741dd968401e994ce21b58199d1c9b2864b7393235a66bb20')
+sha256sums=('ed0a8d8575090596db05f40b214b3b70410d0c6627690f8eac582d189c77bb8b')
 
 prepare() {
   cd "$_pkgname-$pkgver"

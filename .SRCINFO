@@ -1,6 +1,6 @@
 pkgbase = comchan
 	pkgdesc = A blazingly fast minimal serial monitor with plotter TUI and more
-	pkgver = 0.16.0
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/Vaishnav-Sabari-Girish/ComChan
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = comchan
 	depends = gcc-libs
 	depends = libudev.so
 	depends = fontconfig
-	source = comchan-0.16.0.tar.gz::https://github.com/Vaishnav-Sabari-Girish/ComChan/archive/v0.16.0.tar.gz
-	sha256sums = b9c42eb8b1e31b5741dd968401e994ce21b58199d1c9b2864b7393235a66bb20
+	source = comchan-0.17.0.tar.gz::https://github.com/Vaishnav-Sabari-Girish/ComChan/archive/v0.17.0.tar.gz
+	sha256sums = ed0a8d8575090596db05f40b214b3b70410d0c6627690f8eac582d189c77bb8b
 
 pkgname = comchan
