@@ -1,5 +1,5 @@
 pkgname=python-abi3audit
-pkgver=0.0.26
+pkgver=0.0.27
 pkgrel=1
 pkgdesc="Scans Python wheels for abi3 violations and inconsistencies"
 url="https://pypi.org/project/abi3audit/"
@@ -8,7 +8,7 @@ license=('MIT')
 makedepends=('python-setuptools')
 depends=('python-abi3info' 'python-kaitaistruct' 'python-packaging' 'python-pefile' 'python-pyelftools' 'python-requests' 'python-requests-cache' 'python-rich')
 source=("https://github.com/pypa/abi3audit/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('05da8fb72a5006c24917e1e6b89dc294ce49a2c38ae6c4096aa6d87e72ae4ac3')
+sha256sums=('556d38a69a43738d4516a69b0bc1f770b3e4dbc16eafc4a9cff6478297a22f63')
 
 build () {
   cd "${srcdir}"/abi3audit-${pkgver}
