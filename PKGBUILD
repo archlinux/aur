@@ -5,7 +5,7 @@ _pkgname=opencode
 
 pkgname=${_pkgname}-git
 _githubname=anomalyco/opencode
-pkgver=2.6.7.r707.gdfe6130
+pkgver=2.7.0.r17.g12b55fa
 pkgrel=1
 pkgdesc="The open source coding agent"
 url="https://github.com/${_githubname}"
