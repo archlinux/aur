@@ -1,6 +1,6 @@
 pkgbase = manis-bin
 	pkgdesc = Native GTK4/Libadwaita desktop workbench for policy-based proxy routing
-	pkgver = 0.1.259
+	pkgver = 0.1.260
 	pkgrel = 1
 	url = https://github.com/kaigedong/Manis
 	install = manis.install
@@ -23,11 +23,11 @@ pkgbase = manis-bin
 	depends = polkit
 	depends = vulkan-icd-loader
 	depends = wayland
-	provides = manis=0.1.259
+	provides = manis=0.1.260
 	conflicts = manis
 	options = !debug
 	options = !strip
-	source_x86_64 = manis-0.1.259-1-x86_64.pkg.tar.zst::https://github.com/kaigedong/Manis/releases/download/build-0.1.259/manis-0.1.259-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = bbb8116838b9ed5a39c856d49535e54808de70545cbe6987db5bc07a8f0abe8f
+	source_x86_64 = manis-0.1.260-1-x86_64.pkg.tar.zst::https://github.com/kaigedong/Manis/releases/download/build-0.1.260/manis-0.1.260-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = a8fdf1f9bad3bf4c27b8420f00910ee8b08fced2bad26e2bcb96cbb63548b582
 
 pkgname = manis-bin
