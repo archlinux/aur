@@ -1,10 +1,10 @@
 # Maintainer: Boris Brock <gabrielborisbrock@gmail.com>
 pkgname=rawpower
-pkgver=0.1.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Fast RAW photo editor that develops photos on the graphics card'
 arch=('x86_64')
-url='https://github.com/BorisBrock/RAWPower'
+url='https://github.com/BorisBrock/RawPower'
 license=('MIT' 'LGPL-2.1-only' 'BSD-3-Clause')
 depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libx11' 'libxcursor' 'libxi' 'libxkbcommon'
          'libxkbcommon-x11' 'openssl' 'vulkan-icd-loader' 'wayland' 'xdg-desktop-portal')
@@ -12,22 +12,22 @@ makedepends=('cargo' 'cmake')
 optdepends=('lensfun: database for the correction of lenses')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c279b2507cb8ea17b798ce5436d9f7e8f4a8a08283f3dc2c851fc1b15ac5d736')
+sha256sums=('b4edcaa41eb115b84d1f454937830137d0e4d8f7b70f20256fa727edb1f1feeb')
 
 prepare() {
-  cd "RAWPower-$pkgver"
+  cd "RawPower-$pkgver"
   tools/set-version.sh "$pkgver"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
-  cd "RAWPower-$pkgver"
+  cd "RawPower-$pkgver"
   # The build downloads ONNX Runtime to the cache.
   XDG_CACHE_HOME="$srcdir/cache" ./linux_build.sh
 }
 
 package() {
-  cd "RAWPower-$pkgver"
+  cd "RawPower-$pkgver"
   # The app looks for the library in its own folder.
   install -Dm755 .build/linux/release/raw-power -t "$pkgdir/usr/lib/raw-power"
   install -Dm644 .build/linux/release/libwebgpu_dawn.so -t "$pkgdir/usr/lib/raw-power"
