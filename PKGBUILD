@@ -4,7 +4,7 @@
 pkgname=stellarium-qt5-bin
 _pkgname=stellarium
 _pkgname2=${_pkgname^}
-pkgver=26.3
+pkgver=26.4
 _pkgtag=v$pkgver
 pkgrel=1
 pkgdesc="Software which renders realistic skies in real time with OpenGL - Binary (Qt5)"
@@ -26,7 +26,7 @@ source=(
     "$_download_url/$_verifyfile"
     "$_pkgname.bash"
 )
-sha256sums=('d3a3b9bc2e09aea41da549edfa1671e9e5ef514cbd39249bef63d32d1339b056'
+sha256sums=('568c7e85b588f2f1fae59cf056b3ea812e1506e5b62bd6823fcabcd693e19855'
             'SKIP'
             'cc8903384ef8b8349dda202be45c3f68542dc74d40c4a1c266a5e057e96323ff')
 
