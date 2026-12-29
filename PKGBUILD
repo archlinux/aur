@@ -1,13 +1,13 @@
 # Maintainer: Kainoa Kanter <kainoa@t1c.dev>
 
 pkgname=cohesion-git
-pkgrel=2
+pkgrel=3
 pkgver=r194.g6dbadfb
 pkgdesc="Notion client for Linux"
 arch=(x86_64)
 url="https://github.com/brunofin/cohesion"
 license=("MIT")
-depends=(electron libxss nss gtk3 libxcrypt-compat libnotify)
+depends=(electron libxss nss gtk3 libxcrypt-compat libnotify libgcc)
 makedepends=(git)
 provides=(cohesion)
 conflicts=(cohestion)
