@@ -1,6 +1,6 @@
 pkgbase = ferrune
 	pkgdesc = Native Matrix chat client built with Rune
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/adhi-thirumala/ferrune
 	arch = x86_64
@@ -43,9 +43,9 @@ pkgbase = ferrune
 	optdepends = hunspell: spell check dictionaries
 	options = !lto
 	options = !debug
-	source = ferrune-0.4.0.tar.gz::https://github.com/adhi-thirumala/ferrune/archive/refs/tags/v0.4.0.tar.gz
+	source = ferrune-0.5.0.tar.gz::https://github.com/adhi-thirumala/ferrune/archive/refs/tags/v0.5.0.tar.gz
 	source = webrtc-linux-x64-release.zip::https://github.com/livekit/rust-sdks/releases/download/webrtc-a6e4448/webrtc-linux-x64-release.zip
-	sha256sums = b8d0809b8162c460463c13e047cd13f342c80c6d51a1172d2b372236663e12ff
+	sha256sums = 6ac491e4b25aada8efab9cbf28f7b99ab984013fdc3c432918af78aaeea6741e
 	sha256sums = f132b5744dc5b3d0a4a5cf5e06b8331a0a71fc955e73901cacb9f0ca027031fa
 
 pkgname = ferrune
