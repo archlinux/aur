@@ -1,0 +1,26 @@
+pkgbase = kbox
+	pkgdesc = Modern local-first desktop mail client built with Tauri v2, Vue 3, and Rust (built from source)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/klpod221/kbox
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = pkgconf
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = openssl
+	depends = librsvg
+	depends = glibc
+	depends = gcc-libs
+	provides = kbox
+	conflicts = kbox-bin
+	options = !lto
+	source = kbox-1.0.0.tar.gz::https://github.com/klpod221/kbox/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = c6b7279458e1f2e4497443533331be755d524932211acde46a3738d6c09a6c9f
+
+pkgname = kbox
