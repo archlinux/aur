@@ -1,10 +1,10 @@
 # Maintainer: Serena Willis <snw@coherent-logic.com>
 
 pkgname=lorikeem
-pkgver=0.99.14
+pkgver=0.99.15
 pkgrel=1
 # the commit that this version was released from
-_commit=8589cc687d11c6fad1f37f422c96df87f1130ac0
+_commit=7cb481006fffcefa9a135945a0f726f3854df043
 pkgdesc='GNU Emacs mode for the M (MUMPS) programming language'
 arch=('any')
 url='https://git.coherent-logic.com/snw/lorikeem'
