@@ -1,15 +1,23 @@
 pkgbase = aws-ssm-tools-git
-	pkgdesc = Tools for AWS Systems Manager: ec2-session ecs-session ec2-ssh ssm-tunnel ssm-session ssm-ssh
-	pkgver = v1.6.0
-	pkgrel = 1
+	pkgdesc = Tools for AWS Systems Manager: ec2-session ecs-session ec2-ssh ssm-tunnel ssm-port-forward
+	pkgver = v2.2.1
+	pkgrel = 2
 	url = https://github.com/mludvig/aws-ssm-tools
 	arch = any
 	license = Apache-2.0
-	makedepends = python3
-	makedepends = python-setuptools
 	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
 	depends = python
-	source = git+https://github.com/mludvig/aws-ssm-tools.git#tag=v1.6.0
+	depends = python-boto3
+	depends = python-botocore
+	depends = python-packaging
+	depends = python-pexpect
+	depends = python-simple-term-menu
+	depends = python-tabulate
+	optdepends = aws-session-manager-plugin: required to start SSM sessions
+	source = git+https://github.com/mludvig/aws-ssm-tools.git#tag=v2.2.1
 	sha512sums = SKIP
 
 pkgname = aws-ssm-tools-git
