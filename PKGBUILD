@@ -1,8 +1,8 @@
 # Maintainer: Charles Dong <chardon_cs@proton.me>
 
 pkgname=shuvarie
-pkgver=0.7.1
-pkgrel=2
+pkgver=0.7.2
+pkgrel=1
 epoch=
 pkgdesc="The Rust coding agent TUI for chivalrous people"
 arch=("x86_64" "aarch64")
@@ -25,7 +25,7 @@ source=(
     "git+https://github.com/shuvarie/turso.git#branch=vendor/0.8.4"
 )
 noextract=()
-sha256sums=('e619121e3f0d689ed7283ef7659c011d42c1cbe09a81b87b815d833147627067'
+sha256sums=('246c6807b805060c81673c837c62d7c2964364a92805ba712c22d3327bbccab3'
             'SKIP')
 validpgpkeys=()
 

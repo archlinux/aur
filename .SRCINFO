@@ -1,7 +1,7 @@
 pkgbase = shuvarie
 	pkgdesc = The Rust coding agent TUI for chivalrous people
-	pkgver = 0.7.1
-	pkgrel = 2
+	pkgver = 0.7.2
+	pkgrel = 1
 	url = https://github.com/shuvarie/shuvarie
 	arch = x86_64
 	arch = aarch64
@@ -14,9 +14,9 @@ pkgbase = shuvarie
 	depends = glibc
 	options = lto
 	options = strip
-	source = shuvarie-v0.7.1.tar.gz::https://github.com/shuvarie/shuvarie/archive/refs/tags/v0.7.1.tar.gz
+	source = shuvarie-v0.7.2.tar.gz::https://github.com/shuvarie/shuvarie/archive/refs/tags/v0.7.2.tar.gz
 	source = git+https://github.com/shuvarie/turso.git#branch=vendor/0.8.4
-	sha256sums = e619121e3f0d689ed7283ef7659c011d42c1cbe09a81b87b815d833147627067
+	sha256sums = 246c6807b805060c81673c837c62d7c2964364a92805ba712c22d3327bbccab3
 	sha256sums = SKIP
 
 pkgname = shuvarie
