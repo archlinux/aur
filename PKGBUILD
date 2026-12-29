@@ -4,7 +4,7 @@
 # beside it (makepkg then downloads nothing). scripts/aur.sh copies it to the AUR with the release's sha256 in place of SKIP.
 # The first start prepares the data in ~/.local/share/org.talib.hadith (about 1.5 GB), which the package's removal leaves.
 pkgname=talib-hadith-bin
-_ver=1.0.0 # the app's version (Cargo.toml); scripts/build-all.sh checks they agree
+_ver=1.0.1 # the app's version (Cargo.toml); scripts/build-all.sh checks they agree
 pkgver=${_ver//-/}
 pkgrel=1
 pkgdesc='Talib al-Hadith (موسوعة طالب الحديث): the books of hadith, their chains, narrators and services, offline'
@@ -16,7 +16,7 @@ provides=('talib-hadith')
 conflicts=('talib-hadith')
 options=('!strip' '!debug')
 source=("talib_${_ver}_amd64.deb::$url/releases/download/v${_ver}/talib_${_ver}_amd64.deb")
-sha256sums=('3416bc4eacebe48d42073fbf7ed57670d982bb4403d68e9c5ac73e56bdf3b8ad')
+sha256sums=('e872dbc3e30d945caae7baa58182d0d7749780c89c61e3d5307fc1a4aac4cc2d')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
