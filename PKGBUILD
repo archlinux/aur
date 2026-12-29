@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=diffle-bin
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc='Keyboard-first diff viewer with LSP support and GitHub integration (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ install=diffle.install
 _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("diffle-${pkgver}-x86_64.tar.gz::${_release}/diffle-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("diffle-${pkgver}-aarch64.tar.gz::${_release}/diffle-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('6e762501bce07c30ef000e8d51c613bde1403e6eab670d4d5985381f2a0bad73')
-sha256sums_aarch64=('e2c8d960def9b85fe6efcca822f8499ed88d1e814cf6c111575c4618979b7c67')
+sha256sums_x86_64=('574cf4bba28bdaa1168ac45be08010a418670337492453d7816767e46d1ab4c1')
+sha256sums_aarch64=('81038097dcf0f280228fda07e580f724cd7362ac47b8fb5746f3a3b734ad62e2')
 
 _diffle_env() {
   export HOME="${srcdir}/home"
