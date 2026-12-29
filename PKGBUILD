@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=magnitude-bin
-pkgver=0.3.58
+pkgver=0.3.59
 pkgrel=1
 pkgdesc='Inference engine that spreads models across your GPU, RAM, and SSD (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -21,10 +21,10 @@ source_x86_64=("magnitude-cli-only-${pkgver}-x86_64.tar.gz::${_release}/magnitud
 source_aarch64=("magnitude-cli-only-${pkgver}-aarch64.tar.gz::${_release}/magnitude-cli-only-linux-arm64-gnu.tar.gz"
                 "magnitude-icn-base-${pkgver}-aarch64.tar.gz::${_release}/magnitude-icn-base-linux-arm64-gnu.tar.gz")
 sha256sums=('2852139dc3aa194c522a66d7ed93fe1687159cdc58706c6d2a79d6c93160feff')
-sha256sums_x86_64=('029b9fb6d2aa4ad68655ce5168416b22384b2563b759e3c84331b923ad8d0df1'
-                   '75ccfc56b29d5fecfad3c72e1a1c797781ba119a981759b8b81aa96fc1f913c2')
-sha256sums_aarch64=('0304f819bdec82371c1bbf2e7ad6c4b8e450e789254333407b4e06ce1ec69997'
-                    '1e7860e87afadd51ff62477add4684316a4a02d829439708bb5cf21966b67e02')
+sha256sums_x86_64=('23532832b70cd29728b1777b4324e7d5f19899c61c6b1db827496a0703dfb267'
+                   '39414150e74de2c51f259531c1cb8ee56b884d296d0efc434859940a14d2d506')
+sha256sums_aarch64=('5d643c8c1c45e29d0ab1b9eaad34152f0f4aa6c112a0ac20c2d6703488dcad8b'
+                    '68daf4ac27ffb567181090a3c80f0f381f7f2232e36571df12584057b8c0ac4f')
 
 build() {
   local _build
