@@ -1,6 +1,6 @@
 pkgbase = bakbak
 	pkgdesc = Offline push-to-talk voice dictation
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/pshycodr/bakbak
 	install = bakbak.install
@@ -28,7 +28,7 @@ pkgbase = bakbak
 	depends = fontconfig
 	depends = wayland
 	options = !strip
-	source = bakbak-1.1.1.tar.gz::https://github.com/pshycodr/bakbak/archive/refs/tags/v1.1.1.tar.gz
-	sha256sums = f99cc46e9fb84b043af1e3379fadd2a74f3f9b7ff37d3ca20448efd643118c34
+	source = bakbak-1.1.2.tar.gz::https://github.com/pshycodr/bakbak/archive/refs/tags/v1.1.2.tar.gz
+	sha256sums = 1857423b7ded18b706b823db01611dd1be17e818dc530db286bc418d0bdb149e
 
 pkgname = bakbak
