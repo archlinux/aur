@@ -1,13 +1,13 @@
 pkgbase = upmd-git
 	pkgdesc = Markdown-based task and workflow runner
-	pkgver = 0.2.8.r2.g8721fb3
+	pkgver = 0.2.8.r10.g0ed25ac
 	pkgrel = 1
 	url = https://github.com/rezigned/upmd
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	provides = upmd
 	conflicts = upmd
 	options = !lto
