@@ -1,13 +1,13 @@
 # Maintainer: Axel Haustant
 #
-# Prebuilt binary package. `0.5.0` and the `@SHA256_*@` placeholders are
+# Prebuilt binary package. `0.5.1` and the `@SHA256_*@` placeholders are
 # substituted by .github/workflows/aur.yaml from the published release
 # assets, and the result is pushed to the AUR. Edit this template, never the
 # PKGBUILD in the AUR repository: that one is regenerated at every release.
 
 pkgname=choisir-bin
 _pkgname=choisir
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="A toolkit for interactive terminal choices, built on Dialoguer. (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -30,9 +30,9 @@ options=('!strip' '!debug')
 # completions and service unit the bare binary cannot. makepkg extracts it into
 # `$srcdir/<crate>-$pkgver-<asset>/`, laid out as a prefix.
 source_x86_64=("choisir-$pkgver-x86_64.tar.gz::$url/releases/download/$pkgver/choisir_${pkgver}_linux-amd64.tar.gz")
-sha256sums_x86_64=('f2292cb9f06d9ed89f07e7dbeac0b0c572427822c7b719395fe1812d1787f3a2')
+sha256sums_x86_64=('6db9237551def838f3119b8f9d4c1f5e71d2e2c24355b9b4f648bcfb27ed4271')
 source_aarch64=("choisir-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver/choisir_${pkgver}_linux-arm64.tar.gz")
-sha256sums_aarch64=('293456b7e7de3e12775e96f3853e9de1841828375ff780456fd3023b8af86b76')
+sha256sums_aarch64=('967e3a5ef141d8e86d6e6f68c5537b0712650ddd8536036f492fb22a9c7e90b7')
 
 package() {
 	case "$CARCH" in

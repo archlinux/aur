@@ -1,6 +1,6 @@
 pkgbase = choisir-bin
 	pkgdesc = A toolkit for interactive terminal choices, built on Dialoguer. (prebuilt binary)
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/noirbizarre/choisir
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = choisir-bin
 	license = MIT
 	depends = glibc
 	depends = libgcc
-	provides = choisir=0.5.0
+	provides = choisir=0.5.1
 	conflicts = choisir
 	options = !strip
 	options = !debug
-	source_x86_64 = choisir-0.5.0-x86_64.tar.gz::https://github.com/noirbizarre/choisir/releases/download/0.5.0/choisir_0.5.0_linux-amd64.tar.gz
-	sha256sums_x86_64 = f2292cb9f06d9ed89f07e7dbeac0b0c572427822c7b719395fe1812d1787f3a2
-	source_aarch64 = choisir-0.5.0-aarch64.tar.gz::https://github.com/noirbizarre/choisir/releases/download/0.5.0/choisir_0.5.0_linux-arm64.tar.gz
-	sha256sums_aarch64 = 293456b7e7de3e12775e96f3853e9de1841828375ff780456fd3023b8af86b76
+	source_x86_64 = choisir-0.5.1-x86_64.tar.gz::https://github.com/noirbizarre/choisir/releases/download/0.5.1/choisir_0.5.1_linux-amd64.tar.gz
+	sha256sums_x86_64 = 6db9237551def838f3119b8f9d4c1f5e71d2e2c24355b9b4f648bcfb27ed4271
+	source_aarch64 = choisir-0.5.1-aarch64.tar.gz::https://github.com/noirbizarre/choisir/releases/download/0.5.1/choisir_0.5.1_linux-arm64.tar.gz
+	sha256sums_aarch64 = 967e3a5ef141d8e86d6e6f68c5537b0712650ddd8536036f492fb22a9c7e90b7
 
 pkgname = choisir-bin
