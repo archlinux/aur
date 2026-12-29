@@ -3,9 +3,9 @@
 
 pkgname=paper-desktop-bin
 _pkgname=paper-desktop
-pkgver=0.5.20
+pkgver=0.5.21
 # ToDesktop build id, see https://download.paper.design/apt/dists/stable/main/binary-amd64/Packages
-_build=261216k8c31fnyo
+_build=261221jw92c2zhw
 pkgrel=1
 pkgdesc="Paper is a modern and powerful design tool that helps you create, share, and ship your best work."
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ options=('!strip' '!debug')
 _src="https://download.paper.design/apt/${_pkgname}-${pkgver}-build-${_build}"
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::${_src}-amd64.deb")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.deb::${_src}-arm64.deb")
-sha256sums_x86_64=('81f3c2a4666597cbff7280db91e7908ab720d1fbc0220c2e50a30d5f515b58e2')
-sha256sums_aarch64=('540e17bddd70375382151eaede529d166842397a350238e93fbebd22eec80877')
+sha256sums_x86_64=('84c10e5aaee156a0220d8e151d6fbd2c85c8baf4fc18e8263bf19861cbf7923b')
+sha256sums_aarch64=('813353cc3c392765152a9bedc684b33af958c181ecd453fcec737aecda2f5351')
 
 package() {
   # makepkg already unpacked the .deb; the data archive keeps upstream's file modes.
