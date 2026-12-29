@@ -1,14 +1,14 @@
 pkgbase = hachimi-world-bin
 	pkgdesc = A community-driven open-source meme culture music community, bin version.
-	pkgver = 1.9.1
+	pkgver = 1.10.1
 	pkgrel = 1
 	url = https://hachimi.world/
 	arch = x86_64
 	license = AGPL-3.0
 	depends = hicolor-icon-theme
-	source = https://storage.hachimi.world/distribution/linux/hachimi-world-1.9.1-246.deb
+	source = https://storage.hachimi.world/distribution/linux/hachimi-world-1.10.1-265.deb
 	source = hachimi_world.desktop
-	sha256sums = ab643d82357f84d2167e867de9eb910c58a4ec77c71a8a3c5eaeb53406ddda38
+	sha256sums = 3d4b8f2ac1d3d9a7f093063802ad09a68768ecf755099bc3a74851e3665a5aa3
 	sha256sums = 6b0f18a105b54197adfd13cc762c93485d538ec2fcc5830cdc1f1b4ee493efc9
 
 pkgname = hachimi-world-bin
