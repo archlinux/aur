@@ -1,14 +1,14 @@
 pkgbase = surrealdb-studio-bin
 	pkgdesc = SurrealDB Studio, the new official app of SurrealDB
 	pkgver = 1.19.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://studio.surrealdb.com
 	arch = x86_64
 	arch = aarch64
 	license = custom:Unknown-Proprietary
 	depends = bash
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = libsecret
 	depends = glib2
 	depends = hicolor-icon-theme
