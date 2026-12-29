@@ -1,17 +1,17 @@
 pkgbase = flipflip-bin
 	pkgdesc = The latest pre-compiled package from the official GitHub page - a glorified slideshow, with lots of bells and whistles
-	pkgver = 3.2.2
+	pkgver = 5.3.0
 	pkgrel = 1
-	url = https://github.com/ififfy/flipflip
+	url = ssh://aur@aur.archlinux.org/flipflip-bin.git
 	arch = x86_64
 	license = MIT
 	makedepends = wget
 	makedepends = unzip
 	source = flipflip.sh
 	source = flipflip.desktop
-	source = FlipFlip-Linux.zip::https://github.com/ififfy/flipflip/releases/download/v3.2.2/FlipFlip-Linux.zip
-	sha256sums = 456141af40b4d96c8d3fc6f5b31306e8db625fde1db48bbfa3e1f44e7cc8895f
+	source = FlipFlip-Linux.zip::https://github.com/regtemp8/flipflip/releases/download/v5.3.0/FlipFlip-Linux-x64-5.3.0.zip
+	sha256sums = b21b92049418ac57a1283bd775e914460ea759ec00ef51ef3456a29b8231babf
 	sha256sums = a8b776757171dc59876c9f0e938328beff3ab7c8f12dc38cde8caa063ddc3038
-	sha256sums = 2151a0495fd859b3a79caa3d8c53c32ee9a210352e722ede7ffa56480e170923 
+	sha256sums = 78117cfcafd43bb2f1921e5589a3563e3718e756186fc4cd8d4bf235f5c5e772
 
 pkgname = flipflip-bin

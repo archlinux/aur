@@ -1,5 +1,6 @@
 *
 !PKGBUILD
+!.SRCINFO
 !flipflip.desktop
 !flipflip.sh
 !.gitignore
