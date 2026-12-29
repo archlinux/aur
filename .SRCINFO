@@ -1,6 +1,6 @@
 pkgbase = opencode-desktop-git
 	pkgdesc = OpenCode desktop client (dev branch)
-	pkgver = 2.6.7.dev.r7118.gf07b235
+	pkgver = 2.6.7.dev.r7119.g5759b1a
 	pkgrel = 1
 	url = https://github.com/anomalyco/opencode
 	arch = x86_64
