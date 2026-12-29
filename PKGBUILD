@@ -4,15 +4,17 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
 url="https://github.com/HorneroOS/config"
-license=('MIT' 'CC-BY-2.0')
+license=('MIT' 'CC-BY-2.0' 'CC-BY-SA-4.0')
 # Wallpaper licenses: the 5 procedural Hornero Signal SVG wallpapers in
-# assets/brand/wallpaper/ are MIT, and the 3 Argentine photographs in
-# assets/wallpapers/ (see wallpaper-provenance.json) are CC-BY-2.0.
+# assets/brand/wallpaper/ are MIT; verified Argentine photographs in
+# assets/wallpapers/ are CC-BY-2.0 and CC-BY-SA-4.0 (see
+# wallpaper-provenance.json and WALLPAPER-CREDITS.md); curated gallery
+# assets carry explicit reviewStatus tags in wallpaper-collection.json.
 # python: lib/hornero/signal_theme.py + signal_render.py render every native
 # theme format from the schema-v2 roles at apply time (stdlib only).
 # ttf-ibm-plex: RFC 0001 §3.3 families (IBM Plex Sans / Mono / Sans Condensed)
@@ -85,7 +87,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=87e063017815ba440f6fe5307b0153e42db7dcef")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=a8ae0624a449cae36af76ee5563983315f9d9838")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
