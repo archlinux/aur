@@ -1,7 +1,7 @@
 # Maintainer: a821
 
 pkgname=shiny-server
-pkgver=1.5.26.1063
+pkgver=1.5.27.1069
 pkgrel=1
 pkgdesc="Host Shiny applications over the web"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=("git+https://github.com/rstudio/shiny-server#commit=v$pkgver"
         "${pkgname}.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('6bf72885e9d770dba486b0db357d83a2c921f8ae77e5a83162e09f258bc0ccec'
+sha256sums=('e54253d1347a1620b8df14fd2ca9d9ec5653ed097b5b8525767c417135d7a6a4'
             '1dc3401a3d87ef27ae026dc45bc374c2763b2819384ef8f326b4b7a12201ef42'
             'e56bfe2b7bf85fdc72d1080ab2d08a54c52928a0dc25cdbeff1302981aa18e30'
             '27538c6961fdb70f168be6d7c5754c474dd221dff0dcf639181d5803d6646a54')
