@@ -1,6 +1,6 @@
 pkgbase = bennu-preview-bin
 	pkgdesc = Bennu — Linux desktop file manager written in Rust (preview releases)
-	pkgver = 0.7.0rc5
+	pkgver = 0.7.0rc6
 	pkgrel = 1
 	url = https://github.com/nsjsv/Bennu
 	arch = x86_64
@@ -40,7 +40,7 @@ pkgbase = bennu-preview-bin
 	conflicts = file-manager
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/nsjsv/Bennu/releases/download/v0.7.0-rc.5/bennu-0.7.0-rc.5-x86_64.tar.xz
-	sha256sums_x86_64 = 74dfef747157a42f22a4a021c32a524e3d9ffddff42be6a66cd3bcb89c8fd789
+	source_x86_64 = https://github.com/nsjsv/Bennu/releases/download/v0.7.0-rc.6/bennu-0.7.0-rc.6-x86_64.tar.xz
+	sha256sums_x86_64 = 9f64756eaa223260f03d807778f528a064d896bd15340579d680f7114e166778
 
 pkgname = bennu-preview-bin
