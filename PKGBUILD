@@ -1,7 +1,7 @@
 pkgname=gnome-shell-extension-screen-autorotate
-pkgver=29
-_pkgver=29
-pkgrel=2
+pkgver=31
+_pkgver=31
+pkgrel=1
 pkgdesc="A GNOME extension to auto-rotate screen regardless of touch mode"
 arch=("any")
 url="https://github.com/shyzus/gnome-shell-extension-screen-autorotate"
@@ -9,7 +9,7 @@ license=("GPL")
 depends=("gnome-shell" "iio-sensor-proxy")
 conflicts=("gnome-shell-extension-screen-autorotate-git")
 source=("$pkgname-${_pkgver}.tar.gz::$url/archive/v${_pkgver}.tar.gz")
-sha256sums=('1aa9c6e5609ca15079aaef5a224cb824a8667e851263ea46780b278dddb5f686')
+sha256sums=('6c54cec6c133fdfae4090ee08e54e77abe46d6d4342b897fd9afcf5ca9a440ec')
 
 _uuid="screen-rotate@shyzus.github.io"
 
@@ -26,9 +26,8 @@ prepare() {
         patch -Np1 < "../$src"
     done
 
-    # Keep upstream support and add the GNOME 51 compatibility declaration.
-    grep -Fxq '    "45", "46", "47", "48", "49", "50"' "$_uuid/metadata.json" || return 1
-    sed -i '/"shell-version": \[/,/]/s/"50"/"50", "51"/' "$_uuid/metadata.json"
+    # v31 declares GNOME 45–51 support upstream; no local metadata patch needed.
+    grep -Fxq '    "45", "46", "47", "48", "49", "50", "51"' "$_uuid/metadata.json" || return 1
 }
 
 package() {
