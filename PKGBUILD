@@ -1,6 +1,6 @@
 pkgname=phd2
-pkgver=2.6.14-2
-pkgrel=1
+pkgver=2.6.14
+pkgrel=2
 pkgdesc="Open PHD Guiding - PHD2 astrophotography autoguiding tool"
 url="http://openphdguiding.org/"
 arch=('i686' 'x86_64' 'aarch64')
