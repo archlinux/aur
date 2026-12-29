@@ -105,11 +105,11 @@ pkgbuild_pin() {
 }
 
 
-fetch_codeberg_tags() {
+fetch_forgejo_tags() {
   local page=1 out count
   while :; do
     out="$(curl -fsSL --retry 2 --max-time 60 \
-      "https://codeberg.org/api/v1/repos/$1/$2/tags?limit=100&page=$page")" \
+      "https://$1/api/v1/repos/$2/$3/tags?limit=100&page=$page")" \
       || return 1
     jq -r '.[] | [.name, .commit.sha, .tarball_url] | @tsv' <<<"$out"
     count="$(jq 'length' <<<"$out")"
@@ -245,7 +245,7 @@ DET_KTQ_TAG="" DET_KTQ_COMMIT="" DET_KTQ_PKGVER=""
 
 detect_all() {
   local r o k
-  r="$(fetch_codeberg_tags StillDeadcode radiance | pick_semver_tag radiance)" \
+  r="$(fetch_forgejo_tags codeberg.org StillDeadcode radiance | pick_semver_tag radiance)" \
     || die "no radiance tag found"
   DET_RADIANCE_TAG="$(sed -n 1p <<<"$r")"
   DET_RADIANCE_COMMIT="$(sed -n 2p <<<"$r")"
@@ -258,7 +258,7 @@ detect_all() {
   DET_OPENCAST_COMMIT="$(sed -n 2p <<<"$o")"
   DET_OPENCAST_VERSION="${DET_OPENCAST_TAG#v}"
 
-  if k="$(fetch_codeberg_tags keptn42 radiance-ktq | pick_semver_tag ktq "$DET_RADIANCE_VERSION" 2>/dev/null)"; then
+  if k="$(fetch_forgejo_tags git.stilldeadco.de ktquant radiance-ktq | pick_semver_tag ktq "$DET_RADIANCE_VERSION" 2>/dev/null)"; then
     DET_KTQ_TAG="$(sed -n 1p <<<"$k")"
     DET_KTQ_COMMIT="$(sed -n 2p <<<"$k")"
     DET_KTQ_PKGVER="$(sed -E 's/^ktq-([0-9]+\.[0-9]+\.[0-9]+)-r(.*)$/\1.r\2/' <<<"$DET_KTQ_TAG")"
@@ -276,7 +276,7 @@ check_drift() {
     opencast) tag="$DET_OPENCAST_TAG"; commit="$DET_OPENCAST_COMMIT"
       url="https://github.com/Code000-211/RadianceOpenCast/archive/${commit}.tar.gz"; sha="$OPENCAST_SHA256" ;;
     ktq) tag="$DET_KTQ_TAG"; commit="$DET_KTQ_COMMIT"
-      url="https://codeberg.org/keptn42/radiance-ktq/archive/${tag}.tar.gz"; sha="$KTQ_SHA256" ;;
+      url="https://git.stilldeadco.de/ktquant/radiance-ktq/archive/${tag}.tar.gz"; sha="$KTQ_SHA256" ;;
   esac
   case "$kind" in
     radiance) [[ "$tag" == "$RADIANCE_TAG" ]] || return 0 ;;
@@ -406,7 +406,7 @@ PY
   local rad_url="https://codeberg.org/StillDeadcode/radiance/archive/${D_RADIANCE_TAG}.tar.gz"
   [[ -n "${D_RADIANCE_URL:-}" ]] && rad_url="$D_RADIANCE_URL"
   local oc_url="https://github.com/Code000-211/RadianceOpenCast/archive/${D_OPENCAST_COMMIT}.tar.gz"
-  local ktq_url="https://codeberg.org/keptn42/radiance-ktq/archive/${D_KTQ_TAG}.tar.gz"
+  local ktq_url="https://git.stilldeadco.de/ktquant/radiance-ktq/archive/${D_KTQ_TAG}.tar.gz"
 
   download "$rad_url" "$WORK/radiance.tar.gz" || die "download failed: $rad_url"
   download "$oc_url" "$WORK/opencast.tar.gz" || die "download failed: $oc_url"
