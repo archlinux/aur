@@ -1,5 +1,5 @@
 pkgbase = vortex-linux-bin
-	pkgdesc = Unofficial community-maintained Linux build of Nexus Mods' Vortex with Wine/Proton patches
+	pkgdesc = Unofficial Linux build of Vortex Mod Manager with needed tweaks for Bethesda games
 	pkgver = 2.12.0
 	pkgrel = 2
 	url = https://github.com/Arkazzae/VortexLinux

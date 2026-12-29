@@ -2,7 +2,7 @@
 pkgname=vortex-linux-bin
 pkgver=2.12.0
 pkgrel=2
-pkgdesc="Unofficial community-maintained Linux build of Nexus Mods' Vortex with Wine/Proton patches"
+pkgdesc="Unofficial Linux build of Vortex Mod Manager with needed tweaks for Bethesda games"
 arch=('x86_64')
 url="https://github.com/Arkazzae/VortexLinux"
 license=('GPL-3.0-only')
