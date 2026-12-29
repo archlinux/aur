@@ -1,6 +1,6 @@
 pkgbase = basalt-ada-inference
 	pkgdesc = Local inference engine optimized for NVIDIA Ada Lovelace (sm_89)
-	pkgver = 0.11.0.ada.4
+	pkgver = 0.12.0.ada.1
 	pkgrel = 1
 	url = https://github.com/KurrynDev13/Basalt-Ada
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = basalt-ada-inference
 	conflicts = basalt-ada-inference-git
 	conflicts = basalt-inference
 	conflicts = basalt-inference-git
-	noextract = basalt-ada-inference-0.11.0.ada.4.tar.gz
-	source = basalt-ada-inference-0.11.0.ada.4.tar.gz::https://github.com/KurrynDev13/Basalt-Ada/archive/refs/tags/v0.11.0-ada.4.tar.gz
-	sha256sums = 32444d07f6ea2e62e3c788cbf0666234c06b8596ba6e1a2299b38944e90186a1
+	noextract = basalt-ada-inference-0.12.0.ada.1.tar.gz
+	source = basalt-ada-inference-0.12.0.ada.1.tar.gz::https://github.com/KurrynDev13/Basalt-Ada/archive/refs/tags/v0.12.0-ada.1.tar.gz
+	sha256sums = fe4d8b81b1c6823b0bb70781c410a1229affdd0d951a3b05b1d31061116435a9
 
 pkgname = basalt-ada-inference
