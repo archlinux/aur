@@ -1,6 +1,6 @@
 pkgbase = waypointer
 	pkgdesc = A tiny hand on a stick that points at things on your screen
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Felitendo/waypointer
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = waypointer
 	depends = wayland
 	optdepends = kwin: shortcuts, Alt and Shift, and panels that stay usable on KDE Plasma
 	optdepends = xdg-desktop-portal: picking the picture for your own hand
-	source = waypointer-0.2.0.tar.gz::https://github.com/Felitendo/waypointer/archive/v0.2.0.tar.gz
-	sha256sums = d354420768d3aa984f013b95fe8741366101a4d6c67450854d84dd03a1eaf41d
+	source = waypointer-0.3.0.tar.gz::https://github.com/Felitendo/waypointer/archive/v0.3.0.tar.gz
+	sha256sums = 89e274d5666004f7667d2b9d588b03c0e67c752baa3c76f17d45fd7695251294
 
 pkgname = waypointer

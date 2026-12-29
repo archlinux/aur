@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=waypointer
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="A tiny hand on a stick that points at things on your screen"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=('kwin: shortcuts, Alt and Shift, and panels that stay usable on KDE 
             'xdg-desktop-portal: picking the picture for your own hand')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('d354420768d3aa984f013b95fe8741366101a4d6c67450854d84dd03a1eaf41d')
+sha256sums=('89e274d5666004f7667d2b9d588b03c0e67c752baa3c76f17d45fd7695251294')
 # GitHub names the folder after the repo, which is spelled Waypointer
 _srcname="Waypointer-${pkgver}"
 
