@@ -4,14 +4,14 @@
 _pkgname=RadianceOpenCast
 pkgname=radiance-inference-opencast
 pkgver=6.5.0
-pkgrel=6
+pkgrel=7
 pkgdesc="OpenCast CAST-v6.5 kernel plugin, TTC proxy, .ocast CLI for radiance-inference"
 arch=('x86_64')
 url="https://github.com/Code000-211/RadianceOpenCast"
 license=('Apache-2.0')
 # Exact = pin (pkgrel-insensitive).
-depends=('radiance-inference=2.13.0' 'python')
-makedepends=('radiance-inference=2.13.0' 'cmake' 'ninja' 'rocm-hip-sdk')
+depends=('radiance-inference=2.14.0' 'python')
+makedepends=('radiance-inference=2.14.0' 'cmake' 'ninja' 'rocm-hip-sdk')
 options=('!lto')
 install=${pkgname}.install
 _commit=4e0b5bf08c81cb739bd2f2f41e8be98f5fac87e9
@@ -20,7 +20,7 @@ source=("${_pkgname}-${_commit}.tar.gz::${url}/archive/${_commit}.tar.gz"
         'radiance.yaml')
 sha256sums=('36158f8e9ed9e5e1537d149917c828a78f2eeaf9ead059629218097433930822'
             'b351baacc89a09fa04a8b972fb16417cb9c7a3f218668fe0d52d40e3c7b1cd28'
-            '378381d0d01f633355cadd5b20bc06244ac3a1981d6c5bf3b65af3aa0d77639e')
+            '50e5a51f56bb3bdd78f7c5fb630b8f99118dcd183e6e9ded406938256184279c')
 
 prepare() {
   cd "${_pkgname}-${_commit}"

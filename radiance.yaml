@@ -11,12 +11,12 @@
 #   radiance --config ./radiance.yaml --check
 #
 # Compatibility (verified against this package):
-#   radiance-inference=2.13.0, plugin ABI 53, layout 0xfe44b0fa0b81b568,
+#   radiance-inference=2.14.0, plugin ABI 54, layout 0xed75eaf9bb5fc7f8,
 #   gfx1201 kernels, OpenCast 6.5.0 at /usr/share/radiance/kernels/opencast.so.
 # The plugin loader refuses an ABI/layout mismatch, so rebuild the plugin
 # against the new engine headers when radiance bumps either value.
 #
-# Example model: qwen4 -- the user's live qwen4 entry, adapted for 2.13.0
+# Example model: qwen4 -- the user's live qwen4 entry, adapted for 2.14.0
 # (control-vector uncommented; see models.qwen4 below).
 #
 # OpenCast ships no model or vector artifacts. The model, the .ocast bundle,
@@ -77,10 +77,10 @@ plugin-options:
     backend: 127.0.0.1:8080
 
 # The parser requires at least one active model. qwen4 below is the user's
-# live entry adapted for 2.13.0; --check validates the configuration only
+# live entry adapted for 2.14.0; --check validates the configuration only
 # and does not load a model.
 models:
-  # qwen4: the user's live entry, adapted for 2.13.0 / OpenCast -- the
+  # qwen4: the user's live entry, adapted for 2.14.0 / OpenCast -- the
   # control-vector lines are uncommented (active) here.
   qwen4:
     model: /srv/models/rad/StillDeadcode/qwen4-35b-a3b-iqr-v4/qwen4-35b-a3b-iq5r-s-v4-df2-1215.rad
