@@ -1,6 +1,6 @@
 # Maintainer: Kolimi <ci@kolimi.local>
 pkgname=kolimi-desktop
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Kolimi desktop client: modern native Rust UI for self-hosted files and sync"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gtk4>=4.14')
 makedepends=('rust' 'clang' 'pkgconf')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/chaitanyayeleti/kolimi/archive/refs/tags/desktop-v$pkgver.tar.gz")
-sha256sums=('0f170b47d56cccdd8b7ee722460e5c62d45c91a75eb799ba7ae2928af63ef706')
+sha256sums=('195411daecd5adb253dc379ab4badcbef0ebd1e5fd9bbd4c3e8df4221a3207fa')
 source_x86_64=("nsh-$pkgver-linux-x86_64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-x86_64.tar.gz")
 sha256sums_x86_64=('2458511b198e31e2c561a5ca4ac34bc84d0f4bcf3359eff6980d3c23385087b5')
 source_aarch64=("nsh-$pkgver-linux-arm64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-arm64.tar.gz")
@@ -26,7 +26,7 @@ prepare() {
 }
 
 build() {
-  cd "kolimi-desktop-$pkgver/apps/kolimi-desktop"
+  cd "kolimi-desktop-v$pkgver/apps/kolimi-desktop"
   export RUSTUP_TOOLCHAIN=stable
   # aws-lc-sys (pulled in by rustls) requires -O0 for its jitterentropy RNG,
   # but Arch's hardened CFLAGS force -O2 afterwards, tripping a compile-time
@@ -36,7 +36,7 @@ build() {
 }
 
 package() {
-  cd "kolimi-desktop-$pkgver/apps/kolimi-desktop"
+  cd "kolimi-desktop-v$pkgver/apps/kolimi-desktop"
   local appdir="$pkgdir/usr/lib/dev.kolimi.desktop"
   install -d "$appdir" "$pkgdir/usr/bin" \
     "$pkgdir/usr/share/applications" \
