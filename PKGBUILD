@@ -1,6 +1,6 @@
 # Maintainer: Kevin Boss <4927587+kevinboss@users.noreply.github.com>
 pkgname=claudefm-bin
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Play the Claude FM live stream in the terminal, drawn as coloured characters (unofficial)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('claudefm')
 conflicts=('claudefm')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/claudefm-v${pkgver}-linux-x64.tar.gz")
-sha256sums_x86_64=('434bbb3b376c55b1d81cc9f948fe6f43c34d74eee8a85965fd7959d68e3c4b77')
+sha256sums_x86_64=('a94849c54c1ac23c9216cfb56e11149da853a9861c87be7625801ac235af2b5b')
 
 package() {
   cd "${srcdir}/claudefm-v${pkgver}-linux-x64"
