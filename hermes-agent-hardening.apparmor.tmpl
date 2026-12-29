@@ -43,9 +43,12 @@ profile hermes-agent-hardening-$INSTANCE flags=(attach_disconnected$MODE_FLAGS) 
   /var/lib/$INSTANCE/.local/share/uv/tools/*/bin/* ix,
 
 $EXTRA_RULES
-  # Python/system shared libraries.
   /usr/lib/ r,
-  /usr/lib/** mr,
+  /usr/lib/** mrx,
+  /usr/include/ r,
+  /usr/include/** mr,
+  /usr/share/ r,
+  /usr/share/** mr,
   /lib/ r,
   /lib/** mr,
   /lib64/ r,
