@@ -1,6 +1,6 @@
 # Maintainer: vMohammad <vmohammad@vmohammad.dev>
 pkgname=framr
-pkgver=0.18.1
+pkgver=0.18.2
 pkgrel=1
 pkgdesc="Wayland screenshot, annotation and screen recording tool with ShareX-compatible uploads"
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=('!lto')
 depends=('glibc>=2.36' 'wayland' 'libxkbcommon' 'dbus' 'cairo' 'libxcursor' 'alsa-lib' 'ffmpeg' 'pipewire' 'libdrm' 'libva' 'mesa')
 makedepends=('cargo' 'pkgconf' 'clang' 'binutils>=2.38')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('60ed294f5bea5d1e1ea9b9763bf931d72c9c9bd3a1467c0c15e548c44acac4a1')
+sha256sums=('7e437793248acdd5ab4181b6e64aa5895e16f57547a5ea4effa84c7564eb9843')
 
 prepare() {
     cd "$srcdir/$pkgname-$pkgver"
