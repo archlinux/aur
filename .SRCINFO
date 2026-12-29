@@ -1,6 +1,6 @@
 pkgbase = jellium-desktop-bin
 	pkgdesc = An unofficial desktop client for Jellyfin
-	pkgver = 0.r1293.4695f88
+	pkgver = 0.r1302.f1c05fd
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/andrewrabert/jellium-desktop
@@ -19,7 +19,7 @@ pkgbase = jellium-desktop-bin
 	conflicts = jellyfin-media-player
 	conflicts = jellium-desktop
 	options = !strip
-	source = https://github.com/Siiire/jellium-desktop-mirror/releases/download/0.r1293.4695f88/jellium-desktop-0.r1293.4695f88-x86_64.AppImage
-	sha256sums = cc166453651834ff37b06925c12e4106adc984c8c1bb55199f8bd3d93d441b20
+	source = https://github.com/Siiire/jellium-desktop-mirror/releases/download/0.r1302.f1c05fd/jellium-desktop-0.r1302.f1c05fd-x86_64.AppImage
+	sha256sums = dadd76613cace781779a7982dc6f3a018b6c69f042f198f2f6a57c550c1569be
 
 pkgname = jellium-desktop-bin
