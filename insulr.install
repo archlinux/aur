@@ -1,0 +1,10 @@
+post_install() {
+  echo 'Insulr starts its daemon through the insulrd.socket user unit as it opens.'
+  echo 'To have the socket listening from login, run as your user:'
+  echo '  insulr daemon install'
+}
+
+post_upgrade() {
+  echo 'Restart insulrd to run the new version. Its terminals keep running:'
+  echo '  systemctl --user restart insulrd.service'
+}
