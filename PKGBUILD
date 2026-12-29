@@ -3,7 +3,7 @@
 _pkgname="ntsync-iocp"
 pkgname="${_pkgname}-dkms-git"
 pkgver=r424.ge9199d9
-pkgrel=1
+pkgrel=2
 pkgdesc="Salkim ntsync kernel module with IOCP support (DKMS)"
 arch=("any")
 url="https://github.com/nanomatters/salkim-kernel-modules"
@@ -36,35 +36,6 @@ prepare() {
 
   # Revert local changes if running makepkg repeatedly in the same srcdir
   git checkout -f -- ntsync.c
-
-  # Compatibility patch for Linux 7.4+ (struct fd_prepare changes)
-  patch -Np1 <<'EOF'
---- a/ntsync.c
-+++ b/ntsync.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/anon_inodes.h>
-+#include <linux/version.h>
- #include <linux/atomic.h>
- #include <linux/file.h>
- #include <linux/fs.h>
-@@ -1114,9 +1115,15 @@ static int ntsync_obj_get_fd(struct ntsync_obj *obj)
- {
- 	FD_PREPARE(fdf, O_CLOEXEC,
- 		   anon_inode_getfile("ntsync", &ntsync_obj_fops, obj, O_RDWR));
-+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
-+	if (fdf->fd < 0)
-+		return fdf->fd;
-+	obj->file = fdf->file;
-+#else
- 	if (fdf.err)
- 		return fdf.err;
- 	obj->file = fd_prepare_file(fdf);
-+#endif
- 	return fd_publish(fdf);
- }
-EOF
 }
 
 package() {
