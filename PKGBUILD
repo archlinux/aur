@@ -2,21 +2,23 @@
 
 pkgname=tgradish-static-bin
 _pkgname=tgradish
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='Telegram stickers and emoji from videos, images or pixel art (ffmpeg built-in)'
 arch=(x86_64 aarch64)
 url='https://github.com/sliva0/tgradish'
-# tgradish is MIT; the ffmpeg built in is LGPL, with libvpx, dav1d and zlib
-license=(MIT LGPL-2.1-or-later BSD-3-Clause BSD-2-Clause Zlib)
-# ffmpeg, libvpx, dav1d and zlib are linked in; the GUI loads the
-# graphics libraries when it opens, and D-Bus for file dialogues
-# the GUI's libraries are those of GUI_LIBRARIES in xtask/src/package.rs,
-# which says where each comes from: keep them alike
+# tgradish is MIT; built-in ffmpeg is LGPL-2.1+ with libvpx (BSD-3-Clause),
+# dav1d (BSD-2-Clause), and zlib (Zlib); libwebp is BSD-3-Clause; the GUI's
+# fonts: Ubuntu (Ubuntu Font Licence 1.0), JetBrains Mono (OFL-1.1),
+# emoji-icon-font (MIT).
+license=(MIT LGPL-2.1-or-later BSD-3-Clause BSD-2-Clause Zlib Ubuntu-font-1.0 OFL-1.1)
+# ffmpeg, libvpx, dav1d, and zlib are linked statically; the GUI dlopens
+# graphics libraries and D-Bus for file dialogues at runtime. Keep in sync with
+# GUI_LIBRARIES in xtask/src/package.rs, which documents where each comes from.
 depends=(
   dbus
-  gcc-libs
   glibc
+  libgcc
   libglvnd
   libx11
   libxcb
@@ -34,12 +36,12 @@ optdepends=(
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=(!strip !debug)
-# a release names its files alike in every version: here they are named
-# by it, so a cache of downloads, as SRCDEST, keeps versions apart
+# Upstream release filenames omit the version, so include $pkgver locally to
+# avoid collisions in shared download caches such as SRCDEST.
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-aarch64.tar.gz")
-sha256sums_x86_64=('e3c86270df71736e2f907c339dc6181f3bf051162c73f0fdad19e4df04abe161')
-sha256sums_aarch64=('21fd084770547cf380a789ca6a31c211c013e8719fd6820beb8ab72975de88a5')
+sha256sums_x86_64=('b15549227608bb34f8459e3bdf021e137511939e54311e56b39467dff9eb23e6')
+sha256sums_aarch64=('be564cbc87b2ec5cd2bde29453f122664f8b28685823aa643b982e47a1aaaf8b')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
@@ -55,7 +57,7 @@ package() {
   done
   install -Dm644 README.md THIRD-PARTY.txt THIRD-PARTY-CRATES.txt -t "$pkgdir/usr/share/doc/$_pkgname/"
   install -Dm644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  # ffmpeg's, its libraries' and libwebp's licences, and where ffmpeg's
-  # sources are
+  # Licences for ffmpeg, its static libraries, libwebp, and bundled fonts, plus
+  # the ffmpeg source notice.
   install -Dm644 licenses/* -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
