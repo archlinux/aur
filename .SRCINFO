@@ -1,7 +1,7 @@
 pkgbase = niri-dinit
 	pkgdesc = A scrollable-tiling Wayland compositor (with dinit dependency instead of systemd)
-	pkgver = 26.04
-	pkgrel = 2
+	pkgver = 26.12
+	pkgrel = 1
 	url = https://github.com/YaLTeR/niri
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -19,8 +19,10 @@ pkgbase = niri-dinit
 	depends = libinput
 	depends = pixman
 	depends = libxkbcommon
+	depends = libgcc
 	depends = glibc
 	depends = dbus-dinit-user
+	depends = hicolor-icon-theme
 	optdepends = alacritty: suggested cross-platform OpenGL terminal emulator
 	optdepends = fuzzel: suggested Wayland application launcher
 	optdepends = gnome-keyring: org.freedesktop.secrets portal implementation
@@ -32,12 +34,11 @@ pkgbase = niri-dinit
 	optdepends = xdg-desktop-portal-gtk: XDG desktop portal that implements most functionality
 	optdepends = xdg-desktop-portal-gnome: XDG desktop portal that supports screencasting
 	optdepends = xwayland-satellite: Rootless Xwayland integration to run X11 apps
-	provides = niri=26.04
+	optdepends = gnome-control-center: Confirmation dialog for Global Shortcuts portal
+	provides = niri=26.12
 	conflicts = niri
 	options = !lto
-	source = git+https://github.com/YaLTeR/niri.git#tag=8ed0da44d974c32c6877d2f4630c314da0717ecb
-	source = 0001-libdisplay-info-0.4-support.patch
-	sha256sums = 0a1f3e11002f2e57ee83da4a8f5dd86ae820adde111c809cf0fc65021fadf971
-	sha256sums = b34c17b3b52215a470abcd7eeb4ae4dcb40ecf35d01c6708ad33ec4e57e9ed5c
+	source = git+https://github.com/YaLTeR/niri.git#tag=76f48b99a9bdb9b016c2919fd93e57e251c07268
+	sha256sums = a030be66713699e96f76e4cb605cbd843fcf6b593238e4a83f57bd4f38067723
 
 pkgname = niri-dinit
