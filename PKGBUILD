@@ -2,7 +2,7 @@
 # Builds dayglass from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-dayglass
 _app=dayglass
-pkgver=0.7.2
+pkgver=0.7.3
 pkgrel=1
 pkgdesc="A calendar popover for your bar, with Google Calendar and any iCal feed, in Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('61d227d72732105b73ac05900dfb719dcf7d6ea68891011604bc67d59a76ea32')
+sha256sums=('bb38b41bfe129539f14b4bd5e00b0fa09edf2ecf2e1b5d6d137a6decb75a528c')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
