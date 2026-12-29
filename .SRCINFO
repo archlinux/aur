@@ -1,7 +1,7 @@
 pkgbase = python-nemo-toolkit
 	pkgdesc = NeMo - a toolkit for Conversational AI and Speech/NLP processing by NVIDIA
 	pkgver = 3.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/nvidia/nemo
 	arch = any
 	license = Apache-2.0
@@ -40,6 +40,10 @@ pkgbase = python-nemo-toolkit
 	depends = python-filelock
 	depends = python-smart_open
 	depends = python-text-unidecode
+	depends = python-lhotse>=2
+	optdepends = python-nv-one-logger-core>=2.3.1: Lightning telemetry
+	optdepends = python-nv-one-logger-training-telemetry>=2.3.1: Lightning telemetry
+	optdepends = python-nv-one-logger-pytorch-lightning-integration>=2.3.1: Lightning telemetry
 	optdepends = python-numba: GPU/CPU acceleration
 	optdepends = python-transformers: NLP models (core extra)
 	optdepends = python-hydra-core: config management (core extra)
