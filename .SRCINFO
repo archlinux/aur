@@ -1,0 +1,23 @@
+pkgbase = mootool-next-flutter-bin
+	pkgdesc = Handy tool set for developers.
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://mootool.luoboduner.com/
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = pango
+	depends = gtk3
+	depends = cairo
+	depends = libepoxy
+	provides = mootool-next-flutter=0.6.0
+	conflicts = mootool-next-flutter
+	options = !strip
+	source = mootool-next-flutter-0.6.0.deb::https://github.com/rememberber/MooTool/releases/download/next-flutter-v0.6.0/MooTool-Next-Flutter-0.6.0-linux-x64.deb
+	source = LICENSE-0.6.0::https://raw.githubusercontent.com/rememberber/MooTool/next-flutter-v0.6.0/LICENSE.txt
+	sha256sums = d6875b8f3b2ec403aa2f363954fe73f1426f0cdf23ffcb02ab18639c21fb7db1
+	sha256sums = 91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333
+
+pkgname = mootool-next-flutter-bin
