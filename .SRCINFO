@@ -1,6 +1,6 @@
 pkgbase = zensmu-git
 	pkgdesc = Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry
-	pkgver = 0.13.18.r0.gd7ca557
+	pkgver = 0.13.19.r0.g0f7ff3e
 	pkgrel = 1
 	url = https://github.com/brauliobo/zensmu
 	install = zensmu.install
@@ -10,7 +10,7 @@ pkgbase = zensmu-git
 	makedepends = cargo
 	makedepends = git
 	depends = polkit
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	optdepends = dkms: automatically build and install bundled ryzen_smu kernel driver on package install/upgrade
 	optdepends = ryzen_smu-dkms-git: standalone AUR DKMS package for ryzen_smu (auto-detected and left untouched if installed)

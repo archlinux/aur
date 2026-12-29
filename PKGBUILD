@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu-git
-pkgver=0.13.18.r0.gd7ca557
+pkgver=0.13.19.r0.g0f7ff3e
 pkgrel=1
 pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry"
 arch=('x86_64')
@@ -9,7 +9,7 @@ url="https://github.com/brauliobo/zensmu"
 license=('MIT')
 depends=(
     'polkit'
-    'gcc-libs'
+    'libgcc'
     'glibc'
 )
 optdepends=(
