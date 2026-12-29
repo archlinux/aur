@@ -25,23 +25,23 @@ md5sums=('7cb8155c7249a0f714c16b10ed5530c7')
 validpgpkeys=()
 
 prepare() {
-	cd "$pkgname-$pkgver"
+	cd "$srcdir/$pkgname"
 }
 
 build() {
-	cd "$pkgname-$pkgver"
-	mkdir build
+	cd "$srcdir/$pkgname"
+    mkdir -p build
 	cd build
 	cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_OCTAVE=ON -DUSE_GDAL=ON
 	make
 }
 
 check() {
-	cd "$pkgname-$pkgver"
+	cd "$srcdir/$pkgname"
 }
 
 package() {
-	cd "$pkgname-$pkgver"
+	cd "$srcdir/$pkgname"
 	cd build
 	make DESTDIR="$pkgdir/" install
 }
