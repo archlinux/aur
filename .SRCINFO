@@ -1,0 +1,17 @@
+pkgbase = mdeditor
+	pkgdesc = A markdown WYSIWYG editor built with rust + egui, inspired by Typora and MarkText.
+	pkgver = 0.4.18
+	pkgrel = 1
+	url = https://gitee.com/mr-wb/mdeditor
+	arch = any
+	license = LicenseRef-unknown
+	makedepends = git
+	makedepends = rustup
+	makedepends = gendesk
+	makedepends = imagemagick
+	depends = xdg-desktop-portal
+	conflicts = mdeditor
+	source = mdeditor-0.4.18.zip::https://gitee.com/mr-wb/mdeditor/repository/archive/v0.4.18.zip
+	sha256sums = 9b5fc1b56e59aa83c329b1c496ad6f484b78c8630648cdd88b9a39cfb4ca29e7
+
+pkgname = mdeditor
