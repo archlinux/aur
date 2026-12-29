@@ -6,11 +6,12 @@
 # (bundled JRE, libmpv/FFmpeg, SDL3 and CEF), unpacked as-is into /opt/muxo.
 
 pkgname=muxo
-pkgver=1.0.87
+pkgver=1.2.0
 # Upstream build number, part of the release filename (not the version).
-_build=5424
+# Upstream builds differ per arch: x64=5534, arm64=5531.
+_build=5534
 pkgrel=1
-pkgdesc="Media player for your own Plex, Emby, Jellyfin, Silo and tofa servers"
+pkgdesc="Media player for your own media servers"
 arch=(x86_64 aarch64)
 url="https://www.muxoapp.com"
 # Upstream's AppStream metadata declares project_license=LicenseRef-proprietary;
@@ -57,9 +58,9 @@ depends=(
 # the bundled class files). No mpv/ffmpeg dependency either: both are bundled.
 
 source_x86_64=("https://www.muxoapp.com/downloads/linux/Muxo-$pkgver-$_build-linux-x64.deb")
-source_aarch64=("https://www.muxoapp.com/downloads/linux/Muxo-$pkgver-5421-linux-arm64.deb")
-sha256sums_x86_64=('01a912a86b46e897161f2b6a55c33584dd266ddea292a7c5ea6ccaa10d075ef1')
-sha256sums_aarch64=('7d0431a53ce3fb8bfb78969ec5515c06a18ac7ca8c81016725bd0e83267f61c5')
+source_aarch64=("https://www.muxoapp.com/downloads/linux/Muxo-$pkgver-5531-linux-arm64.deb")
+sha256sums_x86_64=('d6c7a7d5c62054d5fabdbcf34d8dac035f1794497e891eb323313a6fa15b3116')
+sha256sums_aarch64=('1bac4736217e5ad2f328b4454ee320d1752a5f0bf9fea6c9841cd3767efacfe7')
 
 # Do not strip: the bundled JRE and skiko/JCEF natives are prebuilt binaries.
 options=(!strip)
