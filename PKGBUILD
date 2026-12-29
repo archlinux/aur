@@ -4,10 +4,10 @@
 
 pkgname=claude-desktop-extra
 pkgver=20.3155.2
-pkgrel=3
+pkgrel=4
 # Number of the GitHub release (the -N in its tag and tarball name). Separate
 # from pkgrel so a packaging-only pkgrel bump does not change the source URL.
-_upstreamrel=3
+_upstreamrel=4
 pkgdesc="Claude Desktop (official Linux build) with extra features: Computer Use, custom themes, multi-profile, Quick Entry - for distros upstream does not ship"
 arch=('x86_64' 'aarch64')
 url="https://github.com/patrickjaja/claude-desktop-extra"
@@ -48,9 +48,9 @@ install="$pkgname.install"
 _tag="v${pkgver}"
 [[ $_upstreamrel == 1 ]] || _tag+="-${_upstreamrel}"
 source_x86_64=("${url}/releases/download/${_tag}/claude-desktop-${pkgver}-${_upstreamrel}-linux.tar.gz")
-sha256sums_x86_64=('42c42090daccf3a909805af8a375e493b01d61f1f1425b76d4dae6035b55a55e')
+sha256sums_x86_64=('733525c525e9b4694f651b364946bde04970857fdec728a110ef9ddf9d1a6993')
 source_aarch64=("${url}/releases/download/${_tag}/claude-desktop-${pkgver}-${_upstreamrel}-linux-aarch64.tar.gz")
-sha256sums_aarch64=('0a954b20c1cdef4b78052f412d7436754787625c9fb4b2d694953b9061285302')
+sha256sums_aarch64=('fa23df86265f80cc7b0806389ad8f12eee8e710ba67bf5d1a079c47cad41565c')
 options=('!strip' '!emptydirs')
 
 package() {
