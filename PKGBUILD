@@ -1,6 +1,6 @@
 # Maintainer: mewset
 pkgname=better-iptv-bin
-pkgver=3.6.0
+pkgver=3.6.5
 pkgrel=1
 pkgdesc="Modern, powerful IPTV player for Linux, Windows, and macOS"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('mpv' 'webkit2gtk-4.1' 'gtk3')
 conflicts=('better-iptv-git')
 # Use the Arch-compatible AppImage (without bundled WebKit libs)
 source=("$pkgname-$pkgver.AppImage::https://github.com/mewset/better-iptv/releases/download/v${pkgver}/Better.IPTV_${pkgver}_amd64-arch.AppImage")
-sha256sums=('172a739ffe77d89f90658443fca782ec63ec1102e42a315a3354b27533b31821')
+sha256sums=('e4e29b18e715f0aa45238232840adce256bc3def2c3d4f80e5c6da024cb62145')
 options=('!strip')
 
 prepare() {
