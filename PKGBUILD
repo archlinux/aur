@@ -4,7 +4,7 @@ _appauthor="coleifer"
 _appname="cysqlite"
 
 pkgname="python-${_appname}"
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Python SQLite driver"
 
@@ -23,7 +23,7 @@ depends=('python' 'cython' 'sqlite')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${_pypi_version}.tar.gz")
-sha256sums=('646dc1beb3db264315c023d6ef686a07ce57d47d99cd13e4c086e10f0af69b90')
+sha256sums=('48cef6ef909e60b9b3b8f42dcd92d700235a402bdb76a28f063a5cfc351f815f')
 
 
 build() {
