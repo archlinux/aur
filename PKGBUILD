@@ -1,14 +1,14 @@
 # Maintainer: John Mylchreest <jmylchreest@gmail.com>
-# Render 0.2.5 and @WASM_SHA256@ from the signed release.
+# Render 0.2.6 and @WASM_SHA256@ from the signed release.
 pkgname=rosec-provider-protonpass-bin
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 pkgdesc='Read-only Proton Pass provider for rosec'
 arch=('any')
 url="https://github.com/jmylchreest/rosec"
 license=('GPL-3.0-or-later')
 depends=(
-    'rosec>=0.2.5'
+    'rosec>=0.2.6'
 )
 provides=('rosec-provider-protonpass')
 conflicts=('rosec-provider-protonpass')
@@ -16,7 +16,7 @@ conflicts=('rosec-provider-protonpass')
 source=(
     "rosec-provider-protonpass-${pkgver}.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-provider-protonpass-${pkgver}.wasm.tar.gz"
 )
-sha256sums=('eb79d12e992f4ad4c7146fa0c8533318f7221cbd9da20771e7929b07d5429392')
+sha256sums=('85fa26e3c74d82a01212ec54e9cd95a2d07bc796af0a03d16f110b2b7092d21b')
 
 package() {
     install -Dm644 "${srcdir}/rosec_protonpass.wasm" \
