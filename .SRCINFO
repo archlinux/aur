@@ -1,6 +1,6 @@
 pkgbase = steam-controller-calibration
 	pkgdesc = Steam Controller Sticks Calibration Tool
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://github.com/omltcat/steam-controller-calibration
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = steam-controller-calibration
 	depends = sdl3
 	depends = hicolor-icon-theme
 	depends = bash
-	source = steam-controller-calibration-1.2.0.tar.gz::https://github.com/omltcat/steam-controller-calibration/archive/refs/tags/v1.2.0.tar.gz
-	sha256sums = d25e8d56bf5058fd2c4b09c7c5945b24da678466b3595da099c2ffe1369f4f07
+	source = steam-controller-calibration-1.2.1.tar.gz::https://github.com/omltcat/steam-controller-calibration/archive/refs/tags/v1.2.1.tar.gz
+	sha256sums = faeab3838713eec90d32561b6d1d13effcfea89088030efb294beebcf03453c6
 
 pkgname = steam-controller-calibration

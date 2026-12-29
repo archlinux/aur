@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=steam-controller-calibration
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="Steam Controller Sticks Calibration Tool"
 arch=('any')
@@ -9,7 +9,7 @@ license=('AGPL-3.0-or-later')
 depends=('python' 'python-pysdl3' 'sdl3' 'hicolor-icon-theme' 'bash')
 makedepends=('gendesk')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d25e8d56bf5058fd2c4b09c7c5945b24da678466b3595da099c2ffe1369f4f07')
+sha256sums=('faeab3838713eec90d32561b6d1d13effcfea89088030efb294beebcf03453c6')
 
 prepare() {
 	cd "$srcdir"
