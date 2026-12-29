@@ -1,6 +1,6 @@
 pkgbase = jitsi-meet-nightly
 	pkgdesc = Jitsi Meet Web nightly build
-	pkgver = 1.0.9616
+	pkgver = 1.0.9770
 	pkgrel = 1
 	url = https://jitsi.org/jitsi-meet/
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = jitsi-meet-nightly
 	options = !strip
 	backup = etc/webapps/jitsi-meet-nightly/config.js
 	backup = etc/webapps/jitsi-meet-nightly/interface_config.js
-	source = jitsi-meet-nightly::git+https://github.com/jitsi/jitsi-meet#tag=9616
-	sha256sums = 62a69edf15c736e47411b2da2261bc8bb0b1de9b807ef7eec19b2ac6dc2b73e5
+	source = jitsi-meet-nightly::git+https://github.com/jitsi/jitsi-meet#tag=9770
+	sha256sums = b713dd975d9da8f18209452b2d14d44690134b289b4c08bb482e8ee1452a7fcf
 
 pkgname = jitsi-meet-nightly
