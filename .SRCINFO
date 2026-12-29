@@ -1,7 +1,7 @@
 pkgbase = meshtastic-desktop-bin
 	pkgdesc = Meshtastic Desktop Application
-	pkgver = 2.8.5
-	pkgrel = 2
+	pkgver = 2.8.6
+	pkgrel = 1
 	url = https://github.com/meshtastic/Meshtastic-Android
 	arch = any
 	license = GPL3
@@ -16,7 +16,7 @@ pkgbase = meshtastic-desktop-bin
 	depends = java-runtime>=25
 	provides = meshtastic-desktop
 	conflicts = meshtastic-desktop
-	source = https://github.com/meshtastic/Meshtastic-Android/releases/download/v2.8.5/meshtastic-desktop_2.8.5_amd64.deb
-	sha256sums = 60807ae27a99c50cd6b85a73c950db166e2a23ba8a9c8e63046f283b3ceb7f52
+	source = https://github.com/meshtastic/Meshtastic-Android/releases/download/v2.8.6/meshtastic-desktop_2.8.6_amd64.deb
+	sha256sums = c4d29bdb703871cfee11da06d374932ae288d688ff32a5983354502a8fda7be4
 
 pkgname = meshtastic-desktop-bin
