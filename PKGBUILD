@@ -11,8 +11,8 @@
 # Published AUR build defaults to https://github.com/TheAirick/ravel.git at tag=v${_release_ver}.
 
 pkgname=ravel-browser
-_release_ver=0.1.0-nightly.14
-pkgver=0.1.0nightly.14
+_release_ver=0.1.0-nightly.15
+pkgver=0.1.0nightly.15
 pkgrel=1
 # Must equal "rev" in pins/ladybird.json and pins/content-blocker-lists.json for this Ravel release.
 _ladybird_rev=ef58971aa5f22669abfd178a22b1c19b9b104ce8
@@ -149,7 +149,11 @@ build() {
       echo "error: Ladybird configured without USE_VULKAN_DMABUF_IMAGES=ON (check glslang/vulkan-headers/libdrm)" >&2
       return 1
     fi
-    if grep -rlE --include='*.ninja' -- '-march=native|target-cpu=native' Build/release | grep -q .; then
+    # Since Dec 25 2026 Ladybird keeps its Rust commands in scripts of their own, outside the ninja files.
+    if {
+      grep -rlE --include='*.ninja' -- '-march=native|target-cpu=native' Build/release
+      grep -rlsE -- '-march=native|target-cpu=native' Build/release/cargo/replay/commands
+    } | grep -q .; then
       echo "error: Ladybird build still uses -march=native / target-cpu=native" >&2
       return 1
     fi
