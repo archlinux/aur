@@ -2,7 +2,7 @@
 # Maintainer: William Petit <will.arcanadelirium@gmail.com>
 
 pkgname='amatl-bin'
-pkgver=0.36.0
+pkgver=0.37.0
 pkgrel=1
 pkgdesc='Transform CommonMark (Markdown) files into HTML and PDF documents'
 url='https://bornholm.github.io/amatl/'
@@ -13,13 +13,13 @@ conflicts=('amatl')
 optdepends=('chromium: PDF output')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Bornholm/amatl/releases/download/v${pkgver}/amatl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('158e6746ae89958c794cd26cf8a43ac48f4a2e5ff8caa1a2a53c98eed2f21967')
+sha256sums_aarch64=('40462dd109e3562d8770ad5c257f36f4803bb26abfede181c976f777f6648ae9')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/Bornholm/amatl/releases/download/v${pkgver}/amatl_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('d6c67ff0b2cfd016345285b3c7f24a7495a483c3c0d89b88278f57d9082a03d5')
+sha256sums_i686=('c19b91f1602ecb51091f685779db21d62478a9362332bb64d018e5356417a402')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Bornholm/amatl/releases/download/v${pkgver}/amatl_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('2936c07731da4972333181c64c531deadb62430413ad04ca472c09cc5e66e972')
+sha256sums_x86_64=('83d67dd4d0d5c2db1fefedbf2af6bac9e5bf54364ca328bdafb7cd88cc54fe3d')
 
 package() {
   install -Dm755 ./amatl "${pkgdir}/usr/bin/amatl"
