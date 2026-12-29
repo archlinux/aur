@@ -1,0 +1,19 @@
+pkgbase = pinel-bin
+	pkgdesc = (somewhat) fast text editor written in rust (stable binary release)
+	pkgver = 0.12.0
+	pkgrel = 1
+	url = https://github.com/kashsuks/Pinel
+	arch = x86_64
+	arch = aarch64
+	license = GPL3
+	provides = pinel
+	conflicts = pinel
+	conflicts = pinel-bin
+	conflicts = pinel-dev
+	conflicts = pinel-bin-dev
+	source_x86_64 = pinel-0.12.0::https://github.com/kashsuks/Pinel/releases/download/v0.12.0/pinel-linux-x86_64
+	sha256sums_x86_64 = 452438b50adf76ba92bf66b53fd400964b890e4b4ffee71b9b381fff37145c7b
+	source_aarch64 = pinel-0.12.0::https://github.com/kashsuks/Pinel/releases/download/v0.12.0/pinel-linux-arm64
+	sha256sums_aarch64 = 222bf8b70395460fd25d60c9f753fef9c211b37f7a5ab1e74871796221ce2c3a
+
+pkgname = pinel-bin
