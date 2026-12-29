@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Dual-pane terminal file manager for Linux"
 
-pkgver=3.10.0
+pkgver=3.10.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ makedepends=('binutils' 'make' 'python' 'gcc' 'clang')
 options=('!buildflags' '!lto' '!debug')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${_gitversion}.tar.gz")
-sha256sums=('0a0203f2cf12658d1f281967f7bac2f17ed4a79f90408f0123fa37307f4e6ccc')
+sha256sums=('623fab45de50cae7469e783b7790977f8057d89027d54a682b6aa0c59744febe')
 
 
 build() {
