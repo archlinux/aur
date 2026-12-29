@@ -2,8 +2,8 @@
 
 pkgname=agterm-linux-bin
 pkgver=0.48.0
-pkgrel=2
-pkgdesc='Simply good terminal with a full control API (GTK/libadwaita Linux fork of agterm)'
+pkgrel=3
+pkgdesc='Linux fork of agterm - Simply good terminal with a full control API'
 arch=(x86_64)
 url='https://github.com/melonamin/agterm-linux'
 license=(MIT)
@@ -11,7 +11,7 @@ depends=(bash glibc gtk4 libadwaita libepoxy webkitgtk-6.0 python jq curl librsv
 makedepends=(patchelf)
 optdepends=('zsh: live session restore with zsh'
             'fish: live session restore with fish'
-            'revdiff: review diffs and files with inline annotations in an overlay')
+            'revdiff-bin: review diffs and files with inline annotations in an overlay')
 provides=(agterm-linux)
 conflicts=(agterm-linux)
 options=(!strip !debug)
