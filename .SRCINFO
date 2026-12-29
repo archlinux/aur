@@ -1,6 +1,6 @@
 pkgbase = gravecord-git
 	pkgdesc = Unofficial native Discord client written in Rust on GPUI (git source build)
-	pkgver = 0.7.2.r3171.g5490c997
+	pkgver = 0.7.2.r3246.gfd29d2f
 	pkgrel = 1
 	url = https://github.com/LoreanXavier/gravecord
 	arch = x86_64

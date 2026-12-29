@@ -7,7 +7,7 @@
 # The app is one very large crate, so the source build uses incremental release
 # compilation, which sccache cannot cache, so sccache is bypassed.
 pkgname=gravecord-git
-pkgver=0.7.2.r3171.g5490c997
+pkgver=0.7.2.r3246.gfd29d2f
 pkgrel=1
 pkgdesc='Unofficial native Discord client written in Rust on GPUI (git source build)'
 arch=('x86_64')
@@ -65,7 +65,7 @@ pkgver() {
   cd "$pkgname"
   local version
   version=$(sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | head -1)
-  printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 prepare() {
@@ -90,24 +90,32 @@ prepare() {
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
-build() {
-  cd "$pkgname"
+# Shared by build() and check(); cargo settings are overridable from the environment.
+_srcenv() {
   # rust-toolchain.toml names the Windows MSVC toolchain; use the same release for Linux.
   export RUSTUP_TOOLCHAIN=$_toolchain
-  export CARGO_TARGET_DIR="$srcdir/target"
-  export CARGO_INCREMENTAL=1
+  : "${CARGO_TARGET_DIR:=$srcdir/target}"
+  : "${CARGO_INCREMENTAL:=1}"
+  export CARGO_TARGET_DIR CARGO_INCREMENTAL
   export CARGO_PROFILE_RELEASE_INCREMENTAL=true
   # sccache refuses incremental compilations.
   export RUSTC_WRAPPER=
-  if [[ -n $_threads ]]; then
-    export RUSTFLAGS="${RUSTFLAGS:-} -Zthreads=$_threads"
-  fi
   # makepkg's RUSTFLAGS replace any in cargo's config: name a fast linker again when one is installed.
   if command -v wild >/dev/null; then
     export RUSTFLAGS="${RUSTFLAGS:-} -Clink-arg=-fuse-ld=wild"
   elif command -v mold >/dev/null; then
     export RUSTFLAGS="${RUSTFLAGS:-} -Clink-arg=-fuse-ld=mold"
   fi
+  # Keep build paths out of debug info and panic messages.
+  export RUSTFLAGS+=" --remap-path-prefix $PWD=/"
+  if [[ -n $_threads ]]; then
+    export RUSTFLAGS+=" -Zthreads=$_threads"
+  fi
+}
+
+build() {
+  cd "$pkgname"
+  _srcenv
   export GRAVECORD_BUILD_COMMIT=$(git rev-parse HEAD)
   export GRAVECORD_BUILD_DIRTY=0
   unset GRAVECORD_CHANNEL GRAVECORD_BUILD_VERSION
@@ -122,6 +130,11 @@ build() {
   # makepkg sets SOURCE_DATE_EPOCH to the time of each run; build scripts that watch it would rebuild every crate
   # above them each time. The package's own timestamps still use it.
   env -u SOURCE_DATE_EPOCH cargo build --frozen --release -p gravecord "${realtime[@]}"
+}
+
+check() {
+  # Upstream's tests need a Wayland/Vulkan session and a live Discord connection, so they are not run in a chroot.
+  return 0
 }
 
 package() {
