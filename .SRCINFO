@@ -1,6 +1,6 @@
 pkgbase = bakbak-git
 	pkgdesc = Offline push-to-talk voice dictation (git)
-	pkgver = 1.1.1.r0.g3db794b
+	pkgver = 1.1.2.r0.g177962c
 	pkgrel = 1
 	url = https://github.com/pshycodr/bakbak
 	install = bakbak.install

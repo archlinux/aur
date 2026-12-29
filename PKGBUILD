@@ -1,6 +1,6 @@
 # Note: repository is not public yet
 pkgname=bakbak-git
-pkgver=1.1.1.r0.g3db794b
+pkgver=1.1.2.r0.g177962c
 pkgrel=1
 pkgdesc="Offline push-to-talk voice dictation (git)"
 arch=('x86_64')
@@ -40,7 +40,7 @@ pkgver() {
   if ver=$(git describe --long --tags --abbrev=7 2>/dev/null); then
     printf '%s\n' "$ver" | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
   else
-    printf '1.1.1.r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+    printf '1.1.2.r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
   fi
 }
 
