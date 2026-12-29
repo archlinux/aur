@@ -1,6 +1,6 @@
 pkgbase = ait-bin
 	pkgdesc = Local-first multi-agent manager with an Electron desktop and Rust daemon
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/ait-app/ait
 	arch = x86_64
@@ -40,14 +40,14 @@ pkgbase = ait-bin
 	depends = xdg-utils
 	optdepends = libsecret: desktop credential storage
 	optdepends = org.freedesktop.secrets: Secret Service provider for credential storage
-	provides = ait=0.4.1
+	provides = ait=0.4.2
 	conflicts = ait
-	noextract = Ait-0.4.1-linux-x86_64.AppImage
+	noextract = Ait-0.4.2-linux-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = Ait-0.4.1-linux-x86_64.AppImage::https://github.com/ait-app/ait/releases/download/v0.4.1/Ait-linux-x86_64.AppImage
+	source = Ait-0.4.2-linux-x86_64.AppImage::https://github.com/ait-app/ait/releases/download/v0.4.2/Ait-linux-x86_64.AppImage
 	source = ait.desktop
-	sha256sums = b58aff0132c8211447d163cdc05aa1c1a87b26042bf01cf5f30657e797d1f9ae
+	sha256sums = 974ec4d2a186d87517496cdccd9f1a736f8466002893d550daf74aff56992b8e
 	sha256sums = c046b482bf9d9ba6ce161a6b242fa506798e908b5b5dfbf5e27776558e803cc0
 
 pkgname = ait-bin
