@@ -1,6 +1,6 @@
 # Maintainer: AUR package maintainer
 pkgname=opencodex-bin
-pkgver=2.100.38
+pkgver=2.100.39
 pkgrel=1
 pkgdesc='Universal provider proxy for OpenAI Codex and Claude Code (prebuilt Bun binary)'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("ocx-${pkgver}-bun-linux-x64.tar.gz::https://github.com/lidge-jun
 source_aarch64=("ocx-${pkgver}-bun-linux-arm64.tar.gz::https://github.com/lidge-jun/opencodex/releases/download/v${pkgver}/ocx-${pkgver}-bun-linux-arm64.tar.gz")
 sha256sums=('e0a6be04768d456556e6dc180daeebd82a6416ae576b1948f1a4cb85607e87f5'
             '34012a5529ad1e574e84457a609f9ea3df03c63d7c42c7e5f74ec14f438ed346')
-sha256sums_x86_64=('6eafb32f7343b660005a35ec6ae0fc962228b7bd0abe28f2f8020dfb1fc5d5a5')
-sha256sums_aarch64=('0678c087bac25ea63ff341d7b37ea6910c74f01b7057879e24a1dbc0d301ac6c')
+sha256sums_x86_64=('2fdbdd53b0165202e77cd05b0f282d96206ec8641354dc50217f30c376ddd3de')
+sha256sums_aarch64=('da10247571633a72e6ffbfd2a443d4b99cfd425996a1e58e967efa88a99c08e6')
 
 prepare() {
   local _platform
