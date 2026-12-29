@@ -3,7 +3,7 @@
 # Contributor: Andy Weidenbaum <archbaum at gmail dot com>
 
 pkgname=remarshal
-pkgver=2.1.5
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='Convert between CBOR, JSON, MessagePack, TOML, and YAML'
 arch=(any)
@@ -25,7 +25,7 @@ options=('!emptydirs')
 _archive="$pkgname-$pkgver"
 # source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$_archive.tar.gz")
 source=("$url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('0343e496f622dd845758cd814ec4f47d92df2d181fc87bddcd65da60fca43c0d')
+sha256sums=('5c9987bf27f2b42576cd6cfd431cd3362550b61ff7dc6da74605bf50b38c476f')
 
 build() {
 	cd "$_archive"
