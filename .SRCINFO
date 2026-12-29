@@ -1,0 +1,20 @@
+pkgbase = mootool-next-cpui-bin
+	pkgdesc = Handy tool set for developers.
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://mootool.luoboduner.com/
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = dbus
+	provides = mootool-next-cpui=1.0.0
+	conflicts = mootool-next-cpui
+	options = !strip
+	source = mootool-next-cpui-1.0.0.deb::https://github.com/rememberber/MooTool/releases/download/next-cpui-v1.0.0/mootool-next-cpui-1.0.0-linux-x64.deb
+	source = LICENSE-1.0.0::https://raw.githubusercontent.com/rememberber/MooTool/next-cpui-v1.0.0/LICENSE.txt
+	sha256sums = ed120ef7026607dac2bbb2749f4d93a74bcc264d26a097b4c3acbce6693011d0
+	sha256sums = 91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333
+
+pkgname = mootool-next-cpui-bin
