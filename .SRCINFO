@@ -1,6 +1,6 @@
 pkgbase = mistral-vibe-desktop-native-electron
-	pkgdesc = Desktop client for Mistral Vibe (system Electron, updates via pacman)
-	pkgver = 1.13.0
+	pkgdesc = Desktop client for Mistral Vibe (system Electron)
+	pkgver = 1.14.0
 	pkgrel = 1
 	url = https://mistral.ai/products/vibe/
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = mistral-vibe-desktop-native-electron
 	conflicts = mistral-vibe-desktop-bin
 	options = !strip
 	options = !debug
-	source = https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-1.13.0-amd64-linux.deb
-	sha256sums = 2f581ac5f06d49a45df11c92f7b32dfcebae5321f754c39230d8fd4023530b61
+	source = https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-1.14.0-amd64-linux.deb
+	sha256sums = b39bfb8266985a0d4be7af206693974b901d8f8fea88281ca293e8a50b485641
 
 pkgname = mistral-vibe-desktop-native-electron

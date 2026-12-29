@@ -1,9 +1,9 @@
 PACKAGER="Laurent Brock <incognito0135@protonmail.com>"
 
 pkgname=mistral-vibe-desktop-native-electron
-pkgver=1.13.0
+pkgver=1.14.0
 pkgrel=1
-pkgdesc='Desktop client for Mistral Vibe (system Electron, updates via pacman)'
+pkgdesc='Desktop client for Mistral Vibe (system Electron)'
 arch=('x86_64')
 url='https://mistral.ai/products/vibe/'
 license=('LicenseRef-Proprietary')
@@ -28,7 +28,7 @@ optdepends=(
 )
 conflicts=('mistral-vibe-desktop-bin')
 source=("https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-${pkgver}-amd64-linux.deb")
-sha256sums=('2f581ac5f06d49a45df11c92f7b32dfcebae5321f754c39230d8fd4023530b61')
+sha256sums=('b39bfb8266985a0d4be7af206693974b901d8f8fea88281ca293e8a50b485641')
 options=(
 	!strip
 	!debug
