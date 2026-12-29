@@ -1,7 +1,7 @@
 # Maintainer: Donald Webster <fryfrog@gmail.com>
 
 pkgname=nodejs-cross-seed
-pkgver=6.13.9
+pkgver=6.13.11
 _npmname=cross-seed
 pkgrel=1
 pkgdesc="Download torrents to cross seed based on your existing torrents."
@@ -15,7 +15,7 @@ optdepends=(
 )
 source=(http://registry.npmjs.org/${_npmname}/-/${_npmname}-${pkgver}.tgz)
 noextract=(${_npmname}-${pkgver}.tgz)
-sha512sums=('728e3b9e9c082cb8505d269054a031ea3c669aa4f04adb899e6ec1f196c79d81adb5391fcf0d4f51c0158956d9a92df7947884223186b0322a3f5e54dc0bd4a2')
+sha512sums=('b08b0185ef9cdcffaa0b3879add345fe4cbad47f23ace4a137b7f2c8eb8c15d1795aeecc2cd798531eeac2b523def3473b4c388af45fec4c414e1eb2399524d1')
 
 package() {
   cd "$srcdir"
