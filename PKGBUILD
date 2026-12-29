@@ -1,6 +1,6 @@
 # Maintainer: CallMeAlphabet
 pkgname=fastwc-bin
-pkgver=41
+pkgver=42
 pkgrel=1
 pkgdesc="fastwc, a fast wc rewrite, prebuilt binary"
 arch=('x86_64')
