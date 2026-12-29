@@ -1,12 +1,12 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonamil.com>
 pkgname=ofinstaller-beans-git
-pkgver=1.3.1.r313.g471281f
+pkgver=1.3.1.r462.g76b67c4
 pkgrel=1
 pkgdesc=" Installer for Open Fortress "
 arch=('x86_64')
 url="https://github.com/ktwrd/beans-rs"
 license=('GPL-3.0-only')
-depends=("glibc" "gcc-libs" "glib2" "cairo" "libxinerama" "libxfixes" "pango" "libxcursor" "libx11")
+depends=("glibc" "libgcc" "glib2" "cairo" "libxinerama" "libxfixes" "pango" "libxcursor" "libx11")
 makedepends=("cargo-nightly")
 provides=("ofinstaller-beans")
 conflicts=("ofinstaller-beans")
@@ -36,5 +36,5 @@ build() {
 
 package() {
 	cd "$srcdir/$pkgname/target/release"
-	install -Dm755 beans-rs "$pkgdir/usr/bin/${pkgname::-4}"
+	install -Dm755 beans "$pkgdir/usr/bin/${pkgname::-4}"
 }
