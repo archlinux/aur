@@ -2,7 +2,7 @@
 # Contributor: David Lumaye <david at chindit dot be>
 
 pkgname=frankenphp
-pkgver=1.14.1
+pkgver=1.14.3
 pkgrel=1
 pkgdesc="The modern PHP app server"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('php-embed' 'watcher')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/php/frankenphp/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3d4db2de73c2e81522cbf1123a8ad3fa9dff3b591de0b1345572944cd5e61c6b')
+sha256sums=('efc44948ef66ad6b961a2e7c4ec6332d25c4dc04c0bda608aa423fe72b9d1f9f')
 
 build() {
 	# like yay's PKGBUILD
