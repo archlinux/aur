@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=emdash-app
-pkgver=1.2.29
+pkgver=1.2.32
 pkgrel=1
 pkgdesc="Run multiple coding agents in parallel"
 arch=('x86_64')
@@ -24,7 +24,7 @@ provides=('emdash')
 conflicts=('emdash' 'emdash-bin')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::https://github.com/generalaction/emdash/releases/download/v${pkgver}/emdash-amd64.deb")
-sha256sums=('34779411f747b6bb008dd70dbc92002c6e89b99c555c0968b1d28613a4167ef7')
+sha256sums=('ffceefa383cf5f7b43671504804b29795e77bac6198634eb9998c5c1f98b60d4')
 
 package() {
   # Extract files from the .deb package.
