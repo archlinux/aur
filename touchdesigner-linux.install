@@ -7,8 +7,8 @@ post_upgrade() {
         echo "TouchDesigner is no longer inside this package. Install it again with:"
         echo "  touchdesigner install"
         echo "Your Wine prefix, license and settings are kept, still on the Soda runner."
-        echo "The new Proton runner needs a new prefix, so a new license activation:"
-        echo "  https://github.com/ismail-bahloul/TouchDesigner-Linux/blob/main/docs/runners.md"
+        echo "To move to the new Proton runner (you sign in again in TouchDesigner):"
+        echo "  touchdesigner update --runner proton"
     else
         echo "Run 'touchdesigner update' to update your install."
     fi
