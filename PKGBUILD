@@ -1,6 +1,6 @@
 # Maintainer: wanger <310779211wym@gmail.com>
 pkgname=mineral
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc="A multi-source TUI music player in Rust — ratatui frontend, pluggable channel backends, real streaming playback with lyrics & spectrum."
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('cargo' 'cmake' 'nasm')
 # release.yml 正式发版渲染时强制清空(新 tag 已含修复,残留 patch 会二次 apply 失败)。
 _patches=()
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz" "${_patches[@]}")
-sha256sums=('2c3a48b4fa58c608f00928046d9a83886d2cbef78acabcd1fb4a69886db8cc88')
+sha256sums=('d561f542edbf3589e4b7953205aced4495e43eae03164b285d1fbbc731cc90b9')
 
 prepare() {
     cd "Mineral-$pkgver"
