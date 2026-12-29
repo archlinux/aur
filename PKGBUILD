@@ -138,7 +138,7 @@ package() {
   local manifest plugin
   for manifest in plugins/*/plugin.json; do
     plugin=${manifest%/*}
-    install -Dm644 -t "$pkgdir/usr/share/cordial/$plugin" "$plugin"/{plugin.json,main.ts}
+    install -Dm644 -t "$pkgdir/usr/share/cordial/$plugin" "$plugin"/*
   done
 
   install -Dm644 -t "$pkgdir/usr/share/icons/hicolor/scalable/apps" \
