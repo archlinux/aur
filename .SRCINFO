@@ -1,13 +1,13 @@
 pkgbase = clojure-lsp-bin
 	pkgdesc = Language Server (LSP) for Clojure
 	pkgver = 2026.10.15_11.42.38
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 2
 	url = https://github.com/clojure-lsp/clojure-lsp
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
 	depends = zlib
 	provides = clojure-lsp
 	conflicts = clojure-lsp

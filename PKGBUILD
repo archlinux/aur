@@ -3,14 +3,14 @@
 
 pkgname=clojure-lsp-bin
 pkgver=2026.10.15_11.42.38
-pkgrel=1
+pkgrel=2
 epoch=2
 pkgdesc="Language Server (LSP) for Clojure"
 arch=('x86_64' 'aarch64')
 url="https://github.com/clojure-lsp/clojure-lsp"
 license=("MIT")
 options=(!debug)
-depends=('gcc-libs' 'zlib')
+depends=('libgcc' 'zlib')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 
