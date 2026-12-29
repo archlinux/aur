@@ -1,12 +1,14 @@
 pkgbase = clock-rs-git
 	pkgdesc = A clock for your terminal! (git version)
 	pkgver = r102.g76b94cb
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Oughie/clock-rs
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
 	makedepends = git
+	depends = libgcc
 	conflicts = clock-rs
 	source = git+https://github.com/Oughie/clock-rs.git
 	sha256sums = SKIP

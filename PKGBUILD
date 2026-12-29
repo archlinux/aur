@@ -3,11 +3,12 @@
 _pkgname=clock-rs
 pkgname="$_pkgname-git"
 pkgver=r102.g76b94cb
-pkgrel=1
+pkgrel=2
 pkgdesc="A clock for your terminal! (git version)"
-arch=(any)
+arch=(x86_64 aarch64)
 url="https://github.com/Oughie/clock-rs"
 license=(Apache-2.0)
+depends=(libgcc)
 makedepends=(cargo git)
 conflicts=(clock-rs)
 source=(
