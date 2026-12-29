@@ -1,0 +1,34 @@
+LazyCat Browser License Notice
+==============================
+
+Copyright (c) 2026 LazyCat Cloud (懒猫微服). All rights reserved.
+
+1. Proprietary Binary Distribution
+----------------------------------
+LazyCat Browser is distributed as a binary software package containing
+proprietary components owned by LazyCat Cloud (including LazyCat Cloud
+integration modules, synchronization services, and branding assets).
+
+Subject to these terms, LazyCat Cloud grants you a personal, non-exclusive,
+non-transferable, revocable license to install and use the LazyCat Browser
+binary software for personal or internal business purposes. Except where
+expressly permitted by applicable law or by the open-source licenses of
+included third-party components, you may not redistribute proprietary LazyCat
+Cloud components or use LazyCat Cloud trademarks without prior written
+permission.
+
+2. Open-Source Components & Credits
+-----------------------------------
+LazyCat Browser is built upon the Chromium open-source project, Brave Core,
+and other open-source software components:
+
+- Chromium components are licensed under the BSD-3-Clause license and other
+  applicable open-source licenses.
+- Brave Core components are licensed under the Mozilla Public License,
+  Version 2.0 (MPL-2.0); a copy of MPL-2.0 is installed alongside this notice
+  as `LICENSE.MPL2` (or available at https://mozilla.org/MPL/2.0/).
+
+Full copyright notices and license texts for all included open-source
+components can be viewed inside the running browser by navigating to:
+
+    chrome://credits
