@@ -2,7 +2,7 @@
 
 _pkgname=ruston-mail
 pkgname=${_pkgname}-bin
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc='Unofficial native desktop client for Proton Mail written in Rust'
 arch=('x86_64' 'aarch64')
@@ -49,8 +49,8 @@ noextract=(
     "${_pkgname}-${pkgver}-aarch64.AppImage"
 )
 
-b2sums_x86_64=('952173791f6d4e104fe7b2b26dd8666e1ac0827e4d090a52a45ec35922c8b4803d6a9b177282160f8da2cbde0cfc007f5d0bbdd5a8ec9990df30bfd183ae67a5')
-b2sums_aarch64=('ebb753761be4b068096a7de478426d1e6f54aac99863053e1e89e272f19f506ee1584c939e4775de7d01913d3b0cf0f19818e84d476fbf343ee7416b468d96e7')
+b2sums_x86_64=('e81f1cbeec1dd8e938ee3b30ab80ddaac01714becfc969fda47674efa3857c577dfda117e06df92003eabff46fb78a13532c8f481c7ce3ece343bbf01d439364')
+b2sums_aarch64=('9fa23fb83ccf660fcb432605b85f61e3ce8f3378e3be87992fe6d5f9a845f1677190b2db11bdcbd02eee3759058fd7fb60eae438b3402e4ef2b001472f34e4d5')
 
 prepare() {
     # Extract binaries and metadata with 7z rather than executing the AppImage runtime;
