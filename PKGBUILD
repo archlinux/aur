@@ -1,6 +1,6 @@
 # Maintainer: itzlassejlv <hello@lassejlv.dk>
 pkgname=arego
-_version='1.1.7'
+_version='1.1.8'
 _releases='https://releases.arego.design'
 pkgver=${_version//-/_}
 pkgrel=1
@@ -14,9 +14,9 @@ optdepends=('vulkan-driver: GPU rendering (mesa provides one)'
             'org.freedesktop.secrets: keep your session in a keyring and remember your Figma token (gnome-keyring, kwallet, keepassxc)')
 options=('!strip' '!debug')
 source_x86_64=("Arego-$_version-linux-x86_64.tar.gz::${_releases}/v$_version/Arego-$_version-linux-x86_64.tar.gz")
-sha256sums_x86_64=('65b47c75e2fb6f975bbeb4d9d53282802b3462f6fd40e1049c95d5d22212e552')
+sha256sums_x86_64=('9cd664ff2af15608a54cef6790e7b0fdd02a83b97fc4ad82dbd222bc7f35ed29')
 source_aarch64=("Arego-$_version-linux-arm64.tar.gz::${_releases}/v$_version/Arego-$_version-linux-arm64.tar.gz")
-sha256sums_aarch64=('d7f587cb18d4282d69154cfe0b30c808f969e629cb912ccb3f314c7385ef11fb')
+sha256sums_aarch64=('187866dea1b9080c4cd5717fe3acbbdee34eff49a3ac60b994e2a6034c17f58d')
 
 package() {
     case "$CARCH" in
