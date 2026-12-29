@@ -2,7 +2,7 @@
 
 pkgname=mlink-bin
 pkgver=1.2.0
-pkgrel=6
+pkgrel=7
 pkgdesc="mLink - mBlock web version driver"
 arch=('x86_64')
 url="https://gitlab.com/yassinec.org/mlink-bin"
@@ -16,7 +16,7 @@ options=('!strip' '!debug')
 source=("mlink-${pkgver}.deb::$url/-/raw/main/mLink-${pkgver}-amd64.deb"
         "mlink.service")
 sha256sums=('28bc63f356636c4be185acf4b1e341e165d7e726de67bfd6713d5d19f75695ed'
-            'f7b301ac2c2fef280e6444cf74ffdff1a2ace509091324f263e8e220d0bf3e66')
+            'a870c33f840b215a99539a9fd4054418b002ec2ed5e8685f036e4d61ceca1f4e')
 
 package() {
     tar -xf "${srcdir}/data.tar.xz" -C "${srcdir}"
