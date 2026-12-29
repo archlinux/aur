@@ -1,6 +1,6 @@
 pkgbase = nightcap-mac-git
 	pkgdesc = Runs Roblox's macOS client on Linux (latest main)
-	pkgver = 0.3.1.r0.g1c569668
+	pkgver = 0.3.2.r0.gf4334f9c
 	pkgrel = 1
 	url = https://github.com/CoderDayton/nightcap-mac
 	arch = x86_64
