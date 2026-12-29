@@ -1,6 +1,6 @@
 pkgbase = bili-music
 	pkgdesc = A no login, no disk B station music player. Use Bilibili as your music library, listen to music without login, do not have to download.一个免登录、不落盘的 B 站音乐播放器。把哔哩哔哩当作你的曲库，听歌不必登录，不必下载。
-	pkgver = 1.1.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/Jmiao11/bili-music
 	arch = any
@@ -12,14 +12,17 @@ pkgbase = bili-music
 	makedepends = npm
 	makedepends = nvm
 	makedepends = jq
+	makedepends = imagemagick
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
 	depends = libappindicator
-	provides = bili-music=1.1.0
+	depends = libcrypto-awslc
+	depends = yt-dlp
+	provides = bili-music=2.0.0
 	conflicts = bili-music
 	options = !lto
-	source = bili-music-1.1.0.tar.gz::https://github.com/Jmiao11/bili-music/archive/refs/tags/v1.1.0.tar.gz
-	sha256sums = a6167a3f7a3a7d9cf68235eb64489f2eb0068462d57d74d58a76cb4e08dc342c
+	source = bili-music-2.0.0.tar.gz::https://github.com/Jmiao11/bili-music/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = aba841598e2d69ea6602fe345ecd210c6436f9761ebe4c1fa0d2ad1f0d2bf551
 
 pkgname = bili-music
