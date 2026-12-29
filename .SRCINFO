@@ -1,18 +1,19 @@
 pkgbase = hdf4
 	pkgdesc = General purpose library and file format for storing scientific data
-	pkgver = 4.3.1
+	pkgver = 4.4.0
 	pkgrel = 1
-	url = https://portal.hdfgroup.org
+	url = https://support.hdfgroup.org/hdf4/
 	arch = x86_64
-	license = custom
-	makedepends = autoconf
-	makedepends = automake
+	license = LicenseRef-HDF4
+	makedepends = cmake
+	makedepends = ninja
+	depends = glibc
 	depends = libaec
-	depends = zlib
 	depends = libjpeg-turbo
-	depends = libtirpc
-	depends = netcdf
-	source = https://github.com/HDFGroup/hdf4/archive/refs/tags/hdf4.3.1.tar.gz
-	sha256sums = 6dc3b8af610526788bf78fb3982b25a80abfc94e37ce0c3ae2929b5e9c937093
+	depends = zlib
+	provides = libhdf.so=11-64
+	provides = libmfhdf.so=11-64
+	source = https://github.com/HDFGroup/hdf4/releases/download/hdf4.4.0/hdf4.4.0.tar.gz
+	sha256sums = f69afb6362529c606f05fb4c95279316497c68bea9ed7794683b31544163e286
 
 pkgname = hdf4
