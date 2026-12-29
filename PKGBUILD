@@ -3,7 +3,7 @@
 _pkgname=firedragon
 __pkgname=$_pkgname
 _rdns=org.garudalinux.$__pkgname
-_pkgver=13.15.2
+_pkgver=13.15.3
 _branding=dr460nized
 _gentoo=firefox-162-patches-03.tar.xz
 _gentoo_exclude=(0014-bgo-940031-wasm-support-firefox-155.patch)
@@ -97,7 +97,7 @@ source=(
   $_pkgname-v$_pkgver.source.tar.xz::$url/-/releases/v$_pkgver/downloads/$_pkgname.source.tar.xz
   https://dev.gentoo.org/~juippis/mozilla/patchsets/$_gentoo
 )
-sha256sums=('e99c4fc82b2948a0009957e1da2416d33072f2e91f5ce9a9e06e77fe8150256b'
+sha256sums=('017d27cb02b5acff5e511538093eaa5ef02583cafe9819a4034527f9021100de'
   'cac92e08cd5191350a3e5b005471cec87107eb7cff5ea0ed88ecaf7976aa547d')
 
 prepare() {
