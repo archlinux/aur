@@ -7,7 +7,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="A fast, lightweight, command-line Steam launcher and library manager written in Rust"
 
-pkgver=0.7.1
+pkgver=0.8.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -36,10 +36,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}")
-sha256sums=('f23e5c0a61aa43c851c356e172f3c773b409b63e8783f9f01012a5180c2c6f00'
+sha256sums=('67924f2041029f4e54be51f84812e7cb7e46c8d76a9dcff8c0ba39f1ed88e11e'
             'f2be9195b5ecdd8f2b71db80d4794361f90a2bdb91894f3c811f025c6578db5b')
-sha256sums_x86_64=('0cce5223a95d369c704ecfde297c8812b73ea8d280fdab811c8aff69ee29d714')
-sha256sums_aarch64=('8356ae936a8b40d30909cab850a7b5194d9853dbed1aaae786f4c7f13cb6b5eb')
+sha256sums_x86_64=('3c968002d4eb114526a90cd2afa0a35f5e0bec3f4039c5f9abbf6824019e7983')
+sha256sums_aarch64=('4b8f2a854ae4cb507375f400fb14d979b32662e3be6c568a520d636c074987d7')
 
 
 package() {
