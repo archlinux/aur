@@ -25,10 +25,11 @@ pkgbase = crychic-git
 	depends = libswscale.so=10-64
 	optdepends = alsa-lib: audio output
 	optdepends = glycin: sandboxed image decoding
-	optdepends = gst-plugins-bad: GstPlay video playback backend
-	optdepends = gst-plugins-base: core video playback plugins
-	optdepends = gst-plugins-good: common media demuxers and decoders
-	optdepends = gstreamer: video playback and notification sounds
+	optdepends = gst-plugin-pipewire: screen sharing, camera access and QR scanning
+	optdepends = gst-plugins-bad: echo cancellation and noise suppression in calls
+	optdepends = gst-plugins-base: audio and video capture
+	optdepends = gst-plugins-good: PulseAudio and V4L2 capture
+	optdepends = gstreamer: calls and screen sharing
 	optdepends = icu: select Chinese and Japanese text word by word
 	optdepends = org.freedesktop.secrets: store login credentials in the system keyring
 	optdepends = xdg-desktop-portal: native file chooser and system settings integration
