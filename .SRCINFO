@@ -1,6 +1,6 @@
 pkgbase = iphone-control-bin
 	pkgdesc = Controls iPhones and iPads over USB or Wi-Fi (binary release)
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/Derrors/iphone-control
 	arch = x86_64
@@ -12,12 +12,12 @@ pkgbase = iphone-control-bin
 	optdepends = ffmpeg: encode the live screen as H.264
 	optdepends = openai-codex: run Codex tasks from the web viewer
 	optdepends = systemd: run the daemon as a user service
-	provides = iphone-control=0.6.0
+	provides = iphone-control=0.6.1
 	conflicts = iphone-control
 	conflicts = iphone-control-git
 	options = !strip
 	options = !debug
-	source = https://github.com/Derrors/iphone-control/releases/download/v0.6.0/iphone-control-v0.6.0-linux-x86_64.tar.gz
-	sha256sums = ca39726ca6d1fa16cb897a0805fb4a91f91175a707c570387ceec0aa1352533f
+	source = https://github.com/Derrors/iphone-control/releases/download/v0.6.1/iphone-control-v0.6.1-linux-x86_64.tar.gz
+	sha256sums = bf196b1fbb6f602c2128137c8dfde319401f18bbeeb1537a7addf12cb5a3216b
 
 pkgname = iphone-control-bin
