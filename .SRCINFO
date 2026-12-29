@@ -1,16 +1,16 @@
 pkgbase = nowplaying-bin
 	pkgdesc = Read and control the media player that is playing now
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/aymanbagabas/nowplaying
 	license = MIT
 	conflicts = nowplaying
 	provides = nowplaying
 	arch = aarch64
-	source_aarch64 = nowplaying-bin_0.1.0_aarch64.tar.gz::https://github.com/aymanbagabas/nowplaying/releases/download/v0.1.0/nowplaying_0.1.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = a60fff868165c6b21b8d995773f6de8aea4abaa56ca8bd09920029277af2568a
+	source_aarch64 = nowplaying-bin_0.1.1_aarch64.tar.gz::https://github.com/aymanbagabas/nowplaying/releases/download/v0.1.1/nowplaying_0.1.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2e2194df773a4c27acf5bfbab20372ec3ea4a15ab29de4e72e65e0e1846d5d56
 	arch = x86_64
-	source_x86_64 = nowplaying-bin_0.1.0_x86_64.tar.gz::https://github.com/aymanbagabas/nowplaying/releases/download/v0.1.0/nowplaying_0.1.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 22ffc3cd8f442627c5bbedc8e05f4ee6b5ce2bd66963a54da95a1d353f13031d
+	source_x86_64 = nowplaying-bin_0.1.1_x86_64.tar.gz::https://github.com/aymanbagabas/nowplaying/releases/download/v0.1.1/nowplaying_0.1.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = c60418a3c71d24e7b5d6e7b37789b6f91e16855813431b0a37cfa9656a40d1a7
 	
 pkgname = nowplaying-bin
