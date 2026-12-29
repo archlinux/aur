@@ -1,13 +1,14 @@
 pkgbase = mlink-bin
 	pkgdesc = mLink - mBlock web version driver
 	pkgver = 1.2.0
-	pkgrel = 5
+	pkgrel = 6
 	url = https://gitlab.com/yassinec.org/mlink-bin
 	install = mlink.install
 	arch = x86_64
 	license = LicenseRef-Makeblock-EULA
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = bash
 	provides = mlink
 	conflicts = mlink
