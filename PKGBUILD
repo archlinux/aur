@@ -2,7 +2,7 @@
 # Maintainer: fenuks
 
 pkgname=gemrb
-pkgver=0.9.6
+pkgver=0.9.6.1
 pkgrel=1
 pkgdesc="OSS implementation of Bioware's Infinity Engine which supports eg. Baldur's Gate"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('python' 'sdl2' 'sdl2_mixer' 'openal' 'hicolor-icon-theme' 'libpng' 'fr
 makedepends=('cmake')
 install=gemrb.install
 source=("https://github.com/gemrb/gemrb/archive/v${pkgver}.tar.gz")
-sha1sums=('bbb3476358a04fe41096a21ed102604eabcf0ca2')
+sha1sums=('f21d781989c18230309704438a738ce6eb4650d6')
 
 build() {
   mkdir -p build

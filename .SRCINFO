@@ -1,6 +1,6 @@
 pkgbase = gemrb
 	pkgdesc = OSS implementation of Bioware's Infinity Engine which supports eg. Baldur's Gate
-	pkgver = 0.9.6
+	pkgver = 0.9.6.1
 	pkgrel = 1
 	url = https://www.gemrb.org/
 	install = gemrb.install
@@ -14,7 +14,7 @@ pkgbase = gemrb
 	depends = hicolor-icon-theme
 	depends = libpng
 	depends = freetype2
-	source = https://github.com/gemrb/gemrb/archive/v0.9.6.tar.gz
-	sha1sums = bbb3476358a04fe41096a21ed102604eabcf0ca2
+	source = https://github.com/gemrb/gemrb/archive/v0.9.6.1.tar.gz
+	sha1sums = f21d781989c18230309704438a738ce6eb4650d6
 
 pkgname = gemrb
