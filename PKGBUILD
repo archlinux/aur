@@ -2,7 +2,7 @@
 
 pkgbase=rivermonad
 pkgname=('rivermonad' 'rivermonad-dotfiles')
-pkgver=0.10.0
+pkgver=0.10.2
 pkgrel=1
 pkgdesc='xmonad-style tiling window manager for the river Wayland compositor'
 url='https://github.com/prietus/rivermonad'
@@ -17,7 +17,7 @@ optdepends=('foot: the default terminal'
             'river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)'
             'libnotify: notifications when the configuration fails to compile')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('0081387d47768646467e507ef0d689826618c98cd355bfb2d09ae7d8bd6bb038')
+sha256sums=('ed52d4bbeece93c88f5ebf9192192f97bcdf2ade644535473af77f407a40d140')
 
 build() {
   cd $pkgbase-$pkgver
