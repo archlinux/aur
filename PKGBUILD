@@ -1,8 +1,8 @@
 # Maintainer: Reki <reki@nekolayer.net>
 pkgname=transmission-lt
-pkgver=0.2.0
+pkgver=0.2.2
 pkgrel=1
-pkgdesc="Transmission-compatible RPC daemon on libtorrent-rasterbar"
+pkgdesc="Transmission-compatible torrent server on libtorrent-rasterbar"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rioky/transmission-lt"
 license=('GPL-2.0-or-later')

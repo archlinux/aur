@@ -1,6 +1,6 @@
 pkgbase = transmission-lt
-	pkgdesc = Transmission-compatible RPC daemon on libtorrent-rasterbar
-	pkgver = 0.2.0
+	pkgdesc = Transmission-compatible torrent server on libtorrent-rasterbar
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/rioky/transmission-lt
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = transmission-lt
 	depends = gcc-libs
 	depends = openssl
 	options = !debug
-	source = transmission-lt::git+https://github.com/rioky/transmission-lt.git#tag=v0.2.0
+	source = transmission-lt::git+https://github.com/rioky/transmission-lt.git#tag=v0.2.2
 	sha256sums = SKIP
 
 pkgname = transmission-lt
