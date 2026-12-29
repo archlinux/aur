@@ -1,6 +1,6 @@
 pkgbase = plexamp-beta-appimage-beta
 	pkgdesc = Modern music client for Plex with new backend on the Beta channel
-	pkgver = 5.1.0_beta.2
+	pkgver = 5.1.0_beta.3
 	pkgrel = 1
 	url = https://plexamp.com
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = plexamp-beta-appimage-beta
 	conflicts = plexamp-appimage
 	conflicts = plexamp-beta-appimage
 	options = !strip
-	source_x86_64 = https://plexamp.plex.tv/desktop/Plexamp-5.1.0-beta.2-x86_64.AppImage
-	sha256sums_x86_64 = 6c21626ff2215128c94fe8deb31c02f965a6bbdfac5f51feb34b45a5f855ff54
-	source_aarch64 = https://plexamp.plex.tv/desktop/Plexamp-5.1.0-beta.2-x86_64.AppImage
-	sha256sums_aarch64 = 618587d41fb3716d6e4b20e2c4f9391701b81a0bf0517bd68b68eac361a1ac94
+	source_x86_64 = https://plexamp.plex.tv/desktop/Plexamp-5.1.0-beta.3-x86_64.AppImage
+	sha256sums_x86_64 = a70f7abd2d2327e928c308dd223c9d827bbdd12c674cc82c0c1028541da56483
+	source_aarch64 = https://plexamp.plex.tv/desktop/Plexamp-5.1.0-beta.3-x86_64.AppImage
+	sha256sums_aarch64 = ab9e25dc343eb821bf0de95bbe31785d8346978abc2e69257928eab1a8b0225d
 
 pkgname = plexamp-beta-appimage-beta
