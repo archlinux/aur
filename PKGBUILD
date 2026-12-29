@@ -1,7 +1,7 @@
 # Maintainer: robertfoster; keshavnrj
 
 pkgname=orion-desktop
-pkgver=5.0.0 # renovate: datasource=custom.snapcraft depName=orion-desktop
+pkgver=5.1.0 # renovate: datasource=custom.snapcraft depName=orion-desktop
 pkgrel=1
 pkgdesc="A powerful, lightweight, fast BitTorrent client, with beautiful user experience and fastest video and audio streaming capabilities"
 arch=('x86_64')
@@ -23,7 +23,7 @@ depends=(
   'zlib'
 )
 makedepends=('squashfs-tools')
-sha256sums=('480da092d59cdfef84052b3acb70188d64fcae44aabf316ff4095b93c23b4c03'
+sha256sums=('b994994fb655ab8af39c9e0e387c437f4064bc1e45d839e4d08bd20605e13e8a'
             '1104a0d67be19c9c4dfe66605918ab37d950c6e5660f73b3283051871de30b27'
             '71420954985d07f63c8195d5e6ff12c55ac366d99fd3024846bbdc8463af2579'
             '4991a25e728da947d59c31d9a790f2edaf04ae073bd267ea2ffcf519fe12f274')
