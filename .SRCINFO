@@ -1,6 +1,6 @@
 pkgbase = moli-git
 	pkgdesc = Best headless browser for AI agents. Lite, Fast, High-Compatibility.
-	pkgver = 1.1.28.4427.g5e07aa3fda
+	pkgver = 1.1.38.8569.ga89afb392f
 	pkgrel = 1
 	url = https://github.com/lexmount/moli
 	arch = x86_64
@@ -23,6 +23,6 @@ pkgbase = moli-git
 	source = moli-git::git+https://github.com/lexmount/moli
 	source = 001-cargo_config.patch
 	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = 08fbe634b295fa074b157a4828e0c24b1b8ef5392f22732c09891306ef2437cd
 
 pkgname = moli-git
