@@ -1,0 +1,27 @@
+pkgbase = redline-bin
+	pkgdesc = Word processor for Wayland that opens and saves Word files (alpha)
+	pkgver = 0.0.1alpha
+	pkgrel = 1
+	url = https://github.com/qwlp/redline
+	arch = x86_64
+	license = MIT AND Unicode-3.0 AND (MIT OR Apache-2.0)
+	depends = glibc>=2.44
+	depends = libgcc
+	depends = wayland
+	depends = libxkbcommon
+	depends = libxcb
+	depends = harfbuzz
+	depends = fontconfig
+	depends = freetype2
+	depends = vulkan-icd-loader
+	depends = vulkan-driver
+	depends = hicolor-icon-theme
+	optdepends = espeak-ng: read text aloud
+	provides = redline
+	conflicts = redline
+	options = !strip
+	options = !debug
+	source = https://github.com/qwlp/redline/releases/download/v0.0.1-alpha/redline-0.0.1-alpha-x86_64-linux.tar.gz
+	sha256sums = 2a336aa50d9666005074f7d7082b18431da315ddbd2c8604cecd35dfd06c9314
+
+pkgname = redline-bin
