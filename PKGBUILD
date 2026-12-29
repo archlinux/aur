@@ -1,7 +1,7 @@
 # Maintainer: Olaf Wriggers <olaf@olwig.xyz>
 
 pkgname=snappea
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Screenshot and screen recording tool for the COSMIC DE with annotation capabilities"
 arch=('x86_64' 'aarch64')
@@ -29,10 +29,11 @@ optdepends=(
   'gst-plugins-bad: more codecs and formats'
   'gst-libav: libav based codecs'
 )
+
 conflicts=('snappea-git')
 #options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/hojjatabdollahi/snappea/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e14a09548e630d3e43e70123e24a8d54d99ac37c5bc1bd61e35280a7cff71188')
+sha256sums=('86c514c954288c2386a7ad8554fb9544a28adff569ffdfbf4cd9b4f842086e07')
 
 prepare() {
   cd "$pkgname-$pkgver"

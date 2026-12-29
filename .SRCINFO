@@ -1,6 +1,6 @@
 pkgbase = snappea
 	pkgdesc = Screenshot and screen recording tool for the COSMIC DE with annotation capabilities
-	pkgver = 1.5.0
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/hojjatabdollahi/snappea
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = snappea
 	optdepends = gst-plugins-bad: more codecs and formats
 	optdepends = gst-libav: libav based codecs
 	conflicts = snappea-git
-	source = snappea-1.5.0.tar.gz::https://github.com/hojjatabdollahi/snappea/archive/refs/tags/v1.5.0.tar.gz
-	sha256sums = e14a09548e630d3e43e70123e24a8d54d99ac37c5bc1bd61e35280a7cff71188
+	source = snappea-1.6.0.tar.gz::https://github.com/hojjatabdollahi/snappea/archive/refs/tags/v1.6.0.tar.gz
+	sha256sums = 86c514c954288c2386a7ad8554fb9544a28adff569ffdfbf4cd9b4f842086e07
 
 pkgname = snappea
