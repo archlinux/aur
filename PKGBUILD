@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=bulwark-git
 _pkgname=bulwark
-pkgver=0.1.0_r2_gafb9437
+pkgver=0.1.0_r3_ge34cbae
 pkgrel=1
 pkgdesc='Configuration tool for the GameSir G7 Pro controller, over its cable or 2.4 GHz dongle (git version)'
 arch=('x86_64')

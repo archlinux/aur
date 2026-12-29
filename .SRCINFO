@@ -1,6 +1,6 @@
 pkgbase = bulwark-git
 	pkgdesc = Configuration tool for the GameSir G7 Pro controller, over its cable or 2.4 GHz dongle (git version)
-	pkgver = 0.1.0_r2_gafb9437
+	pkgver = 0.1.0_r3_ge34cbae
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/bulwark
 	install = bulwark.install
