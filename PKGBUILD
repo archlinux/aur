@@ -2,7 +2,7 @@
 # Maintainer: JustinWayland<justintwayland@gmail.com>
 pkgname=helion
 pkgver=1.1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A modern Doom FPS engine, made with C# and GPU usage in mind"
 arch=('x86_64')
 url="https://github.com/Helion-Engine/Helion"
