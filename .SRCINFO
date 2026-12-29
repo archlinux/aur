@@ -1,7 +1,7 @@
 pkgbase = larksuite-bin
 	pkgdesc = Collaboration suite service for office messaging, calendars, meetings, docs...
-	pkgver = 8.0.18
-	pkgrel = 3
+	pkgver = 8.4.26
+	pkgrel = 1
 	url = https://www.larksuite.com
 	arch = x86_64
 	license = LicenseRef-Lark-User
@@ -14,15 +14,15 @@ pkgbase = larksuite-bin
 	depends = libmfx
 	depends = alsa-lib
 	optdepends = appmenu-gtk-module: Appmenu support
-	provides = bytedance-lark=8.0.18
-	provides = lark=8.0.18
+	provides = bytedance-lark=8.4.26
+	provides = lark=8.4.26
 	replaces = bytedance-lark-dev-bin
 	options = !emptydirs
-	source = Lark-linux_x64-8.0.18.deb::lark+https://www.larksuite.com/api/package_info?platform=10
+	source = Lark-linux_x64-8.4.26.deb::lark+https://www.larksuite.com/api/package_info?platform=10
 	source = LICENSE-20261202.html::https://www.larksuite.com/en_us/user-terms-of-service
 	source = LICENSE-US-20260122.html::https://www.larksuite.com/en_us/user-terms-of-service-us
 	source = download-lark.sh
-	b2sums = 63101353a73cc9da6af300fbb0e7644bdb69551b7f9831f42e89e4d453e2352c7133e6ed2ec906eab3cce81cc24e54530b6fa8bb2ecc243c53a4c330f5fa494b
+	b2sums = e6c5b0d2bf96ee594212c0a212c249e7004bb011002ae2eb79cf18a2ade35c85eee94c10a0ae56ca9d073f58e5d192b615edbc51bd22f01d822c2741ef48d0c7
 	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = 22556020116e1c7df34ee12c29e60495489b5199cfb5bfc87f028b540d44ee4f10fd67495062985521bfb4b9b342de58339aeae5ddbd689640881e47ea5ee0c5
