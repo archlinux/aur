@@ -1,14 +1,12 @@
 # Maintainer: Christian Hesse <mail@eworm.de>
 
 pkgname=mpd-notification-git
-pkgver=0.9.3.r0.gb79f512
+pkgver=0.10.0.r0.gd020902
 pkgrel=1
 pkgdesc='Notify about tracks played by mpd - git checkout'
 arch=('i686' 'x86_64')
 url='https://github.com/eworm-de/mpd-notification'
 depends=('libsystemd' 'libsystemd.so'
-         'ffmpeg' 'libavformat.so' 'libavutil.so'
-         'file' 'libmagic.so'
          'iniparser' 'libiniparser.so'
          'libnotify' 'libnotify.so'
          'libmpdclient' 'libmpdclient.so')
