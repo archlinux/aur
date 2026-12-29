@@ -1,6 +1,6 @@
 pkgbase = solidcraft-bin
 	pkgdesc = Open-source parametric 3D CAD (binary release)
-	pkgver = 0.76.0
+	pkgver = 0.77.0
 	pkgrel = 1
 	url = https://github.com/tangency-labs/solidcraft
 	arch = x86_64
@@ -26,19 +26,19 @@ pkgbase = solidcraft-bin
 	optdepends = zenity: open and save dialogs when no desktop portal is available
 	optdepends = xdg-utils: open links with xdg-open
 	optdepends = gnome-keyring: remember passwords between sessions (any org.freedesktop.secrets provider works)
-	provides = solidcraft=0.76.0
+	provides = solidcraft=0.77.0
 	provides = solvecraft
 	conflicts = solidcraft
 	conflicts = solvecraft
 	options = !strip
 	options = !debug
-	source = LICENSE-BRAND-0.76.0::https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.76.0/LICENSE-BRAND
+	source = LICENSE-BRAND-0.77.0::https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.77.0/LICENSE-BRAND
 	source = epaint_default_fonts-0.37.0.crate::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.37.0.crate
 	sha256sums = 9a1421b1e7edd22f8cb2e699a3128db60b7dabd2f47c6f3672c85bd038204139
 	sha256sums = cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19
-	source_x86_64 = https://github.com/tangency-labs/solidcraft/releases/download/v0.76.0/solidcraft-0.76.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 4842fd380a92f2e094366c98ea290768fe71ad7b7252f9e08e6fcc7a9dc38542
-	source_aarch64 = https://github.com/tangency-labs/solidcraft/releases/download/v0.76.0/solidcraft-0.76.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 816afb97f7cae776ff4c54fa9e42ed225e61fe1348398d82aa60e1b67a3d0020
+	source_x86_64 = https://github.com/tangency-labs/solidcraft/releases/download/v0.77.0/solidcraft-0.77.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ec9680eb3aa29f2c04d7d90e8b882901ba21a77b026101abf2803bf9d9477c30
+	source_aarch64 = https://github.com/tangency-labs/solidcraft/releases/download/v0.77.0/solidcraft-0.77.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = b03f576b6d840dbf25b1f4f497077975110cf4b4a77ba78405f5eb5fe6eb6fa9
 
 pkgname = solidcraft-bin
