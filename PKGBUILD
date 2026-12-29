@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=gpucc-git
 pkgver=r1.15c7fcf
-pkgrel=2
+pkgrel=3
 pkgdesc='An experimental fully GPU-based C compiler'
 arch=('x86_64')
 url='https://github.com/kklemon/gpucc'
@@ -22,11 +22,15 @@ pkgver() {
 
 build() {
     cd "$srcdir/$pkgname" || exit 1
+    # uncomment next line to build on pre sm_75 gpu
+    #patch Makefile ../../buildPreTuring.patch
     make -j$(nproc)
 }
 
 check() {
     cd "$srcdir/$pkgname" || exit 1
+    # uncomment next line to build on pre sm_75 gpu
+    # return
     make test
 }
 
