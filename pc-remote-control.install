@@ -1,0 +1,22 @@
+_unit=pc-remote-control.service
+_helper=/usr/lib/systemd/systemd-update-helper
+
+post_install() {
+  cat <<EOF
+==> Start it with the PC, as your own user:
+      systemctl --user enable --now $_unit
+      loginctl enable-linger
+==> Monitors need the i2c-dev module, loaded at the next boot or now with:
+      modprobe i2c-dev
+==> With a firewall, open port 1111 for TCP and UDP on your home network.
+EOF
+}
+
+post_upgrade() {
+  $_helper --global --quiet mark-restart-units $_unit
+  $_helper --global --quiet daemon-reload-enqueue-marked
+}
+
+pre_remove() {
+  $_helper --global --quiet remove-units $_unit
+}
