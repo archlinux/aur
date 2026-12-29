@@ -1,20 +1,25 @@
-# Maintainer: BlucherSKK <blucher1937@proton.me>
+# Maintainer: blucher <rus.bondarenko2007@gmail.com>
 pkgname=nymphalis-bin
-pkgver=0.0.4
+_pkgname=nymphalis
+pkgver=0.1.0
 pkgrel=1
-pkgdesc="It makes it easy to download media, manga, and other content from Patreon, desu.uno, gelboru, and so on"
+pkgdesc='Command-line download manager for gelbooru, desu.uno, mangadex, patreon, and kodik'
 arch=('x86_64')
-url="https://github.com/BlucherSKK/nymphalis"
+url='https://github.com/BlucherSKK/nymphalis'
 license=('MIT')
-depends=('sqlite')
+depends=('glibc' 'gcc-libs')
+optdepends=(
+  'sqlite: read browser session cookies for desu.uno and patreon.com'
+  'ffmpeg: remux and tag audio tracks for kodik downloads'
+  'xdg-utils: open browser automatically during login'
+)
 provides=('nymphalis')
 conflicts=('nymphalis')
-source_x86_64=("nymphalis-${pkgver}::https://github.com/BlucherSKK/nymphalis/releases/download/${pkgver}/nymphalis-linux-amd64")
-sha256sums_x86_64=('SKIP')
+_tag='0.1.0'
+source=("${_pkgname}-${pkgver}-linux-amd64::https://github.com/BlucherSKK/nymphalis/releases/download/${_tag}/nymphalis-linux-amd64")
+sha256sums=('3f3b6762796671f4b502544fc8cd773b52f39c98b7ac119b70460fc92487455d')
 
 package() {
-    install -Dm755 "${srcdir}/nymphalis-${pkgver}" "${pkgdir}/usr/bin/nymphalis"
-
-    # автодополнения
-    DESTDIR="${pkgdir}" "${pkgdir}/usr/bin/nymphalis" add-shell-completions
+  install -Dm755 "${srcdir}/${_pkgname}-${pkgver}-linux-amd64" "${pkgdir}/usr/bin/${_pkgname}"
+  DESTDIR="${pkgdir}" "${pkgdir}/usr/bin/${_pkgname}" add-shell-completions
 }
