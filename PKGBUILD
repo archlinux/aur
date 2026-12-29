@@ -2,8 +2,8 @@
 
 _pkgname=browser-stable
 pkgname=yandex-browser
-pkgver=26.12.1.2530
-_pkgver=26.12.1.2530-1
+pkgver=26.12.1.2549
+_pkgver=26.12.1.2549-1
 pkgrel=1
 #epoch=1
 
@@ -27,7 +27,7 @@ optdepends=(
 )
 
 source=("${pkgname}-${_pkgver}.deb::https://repo.yandex.ru/yandex-browser/deb/pool/main/y/yandex-${_pkgname}/yandex-${_pkgname}_${_pkgver}_amd64.deb")
-sha256sums=("224f0af420ba6133489c1f4b4708cfca4840409e5f7cd7aa42018002b6abc60e")
+sha256sums=("049a39a5e23f7203ffc3065bad5cad2d5565ad9431ad3b589da1c279d9c0c545")
 install=yandex-browser.install
 
 prepare() {
