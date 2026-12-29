@@ -1,13 +1,13 @@
 pkgbase = irnix
 	pkgdesc = A system for organizing objects, which turns the file system into objects with methods and contracts.
 	pkgver = 0.0.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AndyLocks/irnix
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	source = https://github.com/AndyLocks/irnix/archive/refs/tags/irnix-v0.0.5.tar.gz
 	sha256sums = ec7309542107a11bc5ed051cc44e1c7455c1358320138f28a5b0eb2f176793af
 
