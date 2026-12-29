@@ -1,6 +1,6 @@
 pkgbase = finch-bin
 	pkgdesc = Finch: desktop client for the Finch agent platform, with cross-session memory, skills and mini tools
-	pkgver = 1.9.0
+	pkgver = 1.9.1
 	pkgrel = 1
 	url = https://github.com/finchtoys/finch-releases
 	arch = x86_64
@@ -40,10 +40,10 @@ pkgbase = finch-bin
 	provides = finch-desktop
 	conflicts = finch
 	conflicts = finch-desktop
-	noextract = Finch-1.9.0-amd64-linux.deb
+	noextract = Finch-1.9.1-amd64-linux.deb
 	options = !strip
 	options = !debug
-	source = Finch-1.9.0-amd64-linux.deb::https://github.com/finchtoys/finch-releases/releases/download/v1.9.0/Finch-1.9.0-amd64-linux.deb
-	sha256sums = b23b06064a6d23532524534d0d76713a8bca7c626cd4a176c46e76d7af88b39e
+	source = Finch-1.9.1-amd64-linux.deb::https://github.com/finchtoys/finch-releases/releases/download/v1.9.1/Finch-1.9.1-amd64-linux.deb
+	sha256sums = cebab0b0b03635970f0e166c42645404631874d17e8ff924e31f9a64c6e3321d
 
 pkgname = finch-bin

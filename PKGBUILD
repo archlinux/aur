@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=finch-bin
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Finch: desktop client for the Finch agent platform, with cross-session memory, skills and mini tools"
 arch=('x86_64')
@@ -22,7 +22,7 @@ _deb="Finch-${pkgver}-amd64-linux.deb"
 
 source=("${_deb}::https://github.com/finchtoys/finch-releases/releases/download/v${pkgver}/${_deb}")
 noextract=("${_deb}")
-sha256sums=('b23b06064a6d23532524534d0d76713a8bca7c626cd4a176c46e76d7af88b39e')
+sha256sums=('cebab0b0b03635970f0e166c42645404631874d17e8ff924e31f9a64c6e3321d')
 
 package() {
     local data_archive
