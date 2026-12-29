@@ -1,6 +1,6 @@
 pkgbase = hornero-config
 	pkgdesc = HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/HorneroOS/config
 	install = hornero-config.install
@@ -36,7 +36,8 @@ pkgbase = hornero-config
 	optdepends = miracle-wm: experimental Miracle-WM session defaults under /etc/xdg/miracle-wm
 	optdepends = labwc: experimental Labwc session defaults under /etc/xdg/labwc
 	optdepends = xdg-desktop-portal-wlr: ScreenCast/Screenshot portal for the experimental wlroots sessions
-	optdepends = kitty: terminal defaults under /etc/xdg/kitty
+	optdepends = witty: default terminal; Hornero defaults are seeded for new users and themes are installed system-wide
+	optdepends = kitty: optional terminal defaults under /etc/xdg/kitty
 	optdepends = alacritty: optional terminal with factory defaults under /etc/alacritty
 	optdepends = ghostty: optional terminal; Hornero defaults are seeded for new users and themes are installed system-wide
 	optdepends = exo: Hornero default application launcher and TerminalEmulator helper
@@ -68,7 +69,7 @@ pkgbase = hornero-config
 	optdepends = scx-scheds: optional sched_ext BPF CPU schedulers for Hornero performance profiles
 	optdepends = scx-tools: optional scx_loader D-Bus scheduler manager for Hornero performance profiles
 	backup = etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf
-	source = config::git+https://github.com/HorneroOS/config.git#commit=90eaf3d9c7a49cf58ca596b85f51cba36aeb841e
+	source = config::git+https://github.com/HorneroOS/config.git#commit=87e063017815ba440f6fe5307b0153e42db7dcef
 	sha256sums = SKIP
 
 pkgname = hornero-config

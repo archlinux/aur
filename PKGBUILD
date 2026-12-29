@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -47,7 +47,8 @@ optdepends=(
   'miracle-wm: experimental Miracle-WM session defaults under /etc/xdg/miracle-wm'
   'labwc: experimental Labwc session defaults under /etc/xdg/labwc'
   'xdg-desktop-portal-wlr: ScreenCast/Screenshot portal for the experimental wlroots sessions'
-  'kitty: terminal defaults under /etc/xdg/kitty'
+  'witty: default terminal; Hornero defaults are seeded for new users and themes are installed system-wide'
+  'kitty: optional terminal defaults under /etc/xdg/kitty'
   'alacritty: optional terminal with factory defaults under /etc/alacritty'
   'ghostty: optional terminal; Hornero defaults are seeded for new users and themes are installed system-wide'
   'exo: Hornero default application launcher and TerminalEmulator helper'
@@ -84,7 +85,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=90eaf3d9c7a49cf58ca596b85f51cba36aeb841e")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=87e063017815ba440f6fe5307b0153e42db7dcef")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -142,6 +143,7 @@ package() {
 
   install -dm755 "$pkgdir/etc/xdg" "$pkgdir/etc/alacritty" \
     "$pkgdir/etc/skel/.config/ghostty/themes" "$pkgdir/usr/share/ghostty/themes" \
+    "$pkgdir/etc/skel/.config/witty/themes" "$pkgdir/usr/share/witty/themes" \
     "$pkgdir/usr/share/hornero/bin" \
     "$pkgdir/usr/share/hornero/profiles/base"
 
@@ -156,9 +158,9 @@ package() {
     # /etc/xdg/niri. Install it once below at the upstream-owned path.
     [[ "$base" == niri ]] && continue
     # Alacritty's system fallback is /etc/alacritty/alacritty.toml; it does
-    # not search /etc/xdg. Ghostty has no global config lookup, so its curated
-    # config is seeded for newly created users below.
-    [[ "$base" == alacritty || "$base" == ghostty ]] && continue
+    # not search /etc/xdg. Ghostty and Witty have no global config lookup, so
+    # their curated configs are seeded for newly created users below.
+    [[ "$base" == alacritty || "$base" == ghostty || "$base" == witty ]] && continue
     # WirePlumber reads /etc/wireplumber, not /etc/xdg/wireplumber; its
     # staged user copy is installed once below at the system path.
     [[ "$base" == wireplumber ]] && continue
@@ -301,6 +303,14 @@ package() {
     "$pkgdir/etc/skel/.config/ghostty/config.ghostty"
   install -Dm644 "$stage/.config/ghostty/themes/Hornero Dynamic" \
     "$pkgdir/usr/share/ghostty/themes/Hornero Dynamic"
+
+  # Witty reads user XDG configuration only. Seed new accounts from skel and
+  # install only the Hornero Dynamic fallback theme under /usr/share/witty/themes
+  # so there is zero file overlap with witty-bin's built-in themes.
+  install -Dm644 "$stage/.config/witty/config.witty" \
+    "$pkgdir/etc/skel/.config/witty/config.witty"
+  install -Dm644 "$stage/.config/witty/themes/Hornero Dynamic" \
+    "$pkgdir/usr/share/witty/themes/Hornero Dynamic"
 
   # Thunar ships /etc/xdg/Thunar/uca.xml itself. Packaging the staged user
   # custom actions there causes a pacman ownership conflict on Arch. Keep the
@@ -460,7 +470,8 @@ package() {
     "$pkgdir/usr/lib/systemd/system" \
     "$pkgdir/usr/lib/sysctl.d" \
     "$pkgdir/usr/share/hornero" "$pkgdir/usr/share/themes" \
-    "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/applications" \
+    "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/witty/themes" \
+    "$pkgdir/usr/share/applications" \
     "$pkgdir/usr/share/libalpm" \
     -type d -exec chmod 755 {} +
   find "$pkgdir/etc/xdg" "$pkgdir/etc/alacritty" "$pkgdir/etc/skel" \
@@ -469,7 +480,8 @@ package() {
     "$pkgdir/usr/lib/systemd/system" \
     "$pkgdir/usr/lib/sysctl.d" \
     "$pkgdir/usr/share/hornero" "$pkgdir/usr/share/themes" \
-    "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/applications" \
+    "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/witty/themes" \
+    "$pkgdir/usr/share/applications" \
     "$pkgdir/usr/share/libalpm" \
     -type f -exec chmod 644 {} +
   chmod 755 "$pkgdir"/usr/share/hornero/bin/hornero-*
