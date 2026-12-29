@@ -1,6 +1,6 @@
 pkgbase = kurocat-pet-bin
 	pkgdesc = Desktop typing cat pet and AI companion over MCP
-	pkgver = 5.2.9
+	pkgver = 5.3.0
 	pkgrel = 1
 	url = https://kurocat.org
 	arch = x86_64
@@ -21,10 +21,10 @@ pkgbase = kurocat-pet-bin
 	optdepends = libpulse: sound effects through PulseAudio or PipeWire
 	optdepends = alsa-lib: sound effects through ALSA
 	optdepends = xdg-utils: open the release page for updates
-	noextract = KuroCat-v5.2.9-linux-amd64.deb
+	noextract = KuroCat-v5.3.0-linux-amd64.deb
 	options = !strip
 	options = !debug
-	source = KuroCat-v5.2.9-linux-amd64.deb::https://github.com/qianyiai/KuroCat/releases/download/v5.2.9/KuroCat-v5.2.9-linux-amd64.deb
-	sha256sums = 3116a21f15c4ee7b051f31984fb233760d4fbe6863aeeb3d73015e1de5956beb
+	source = KuroCat-v5.3.0-linux-amd64.deb::https://github.com/qianyiai/KuroCat/releases/download/v5.3.0/KuroCat-v5.3.0-linux-amd64.deb
+	sha256sums = 65f33053a635a3e7ef223b62093fe27b118ac70dc4d01dab213d345941a10162
 
 pkgname = kurocat-pet-bin
