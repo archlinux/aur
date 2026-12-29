@@ -7,8 +7,8 @@
 # pkgver() regenerates r<revcnt>.<shortsha> at build time; lilac only moves
 # the pinned _commit forward (see lilac.yaml).
 pkgname=douyin-spider-git
-_commit='4fa9c6328b37b759d91f7c3d2f75423d9cb8b706'
-pkgver=r148.4fa9c63
+_commit='cfcfe0994dcb2ca5d2171f2dfbb24ba0ab7c3284'
+pkgver=r149.cfcfe09
 pkgrel=1
 pkgdesc='Douyin (TikTok China) data crawler: works/comments/search, live-room monitoring, private messaging and creator publishing'
 arch=('any')

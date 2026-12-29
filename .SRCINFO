@@ -1,6 +1,6 @@
 pkgbase = douyin-spider-git
 	pkgdesc = Douyin (TikTok China) data crawler: works/comments/search, live-room monitoring, private messaging and creator publishing
-	pkgver = r148.4fa9c63
+	pkgver = r149.cfcfe09
 	pkgrel = 1
 	url = https://github.com/cv-cat/DouYin_Spider
 	arch = any
@@ -30,7 +30,7 @@ pkgbase = douyin-spider-git
 	depends = python-zstandard
 	depends = python-blackboxprotobuf
 	backup = etc/douyin-spider/env
-	source = douyin-spider::git+https://github.com/cv-cat/DouYin_Spider.git#commit=4fa9c6328b37b759d91f7c3d2f75423d9cb8b706
+	source = douyin-spider::git+https://github.com/cv-cat/DouYin_Spider.git#commit=cfcfe0994dcb2ca5d2171f2dfbb24ba0ab7c3284
 	source = douyin-spider.install
 	source = douyin-spider-wrapper
 	source = douyin-spider-live-wrapper
