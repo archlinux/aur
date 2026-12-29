@@ -10,8 +10,9 @@
 pkgname=zen-browser-bin
 _pkgname=zen-browser
 _desktopname=zen
+_buildid=20261222114315
 pkgver=1.28b
-pkgrel=1
+pkgrel=2
 pkgdesc="Official package for Zen, a privacy-focused, feature packed Firefox-based web browser"
 arch=('x86_64' 'aarch64')
 url="https://github.com/zen-browser/desktop"
@@ -26,8 +27,8 @@ options=(!strip)
 provides=("zen-browser=$pkgver")
 conflicts=('zen-browser')
 
-source_x86_64=("zen-browser-$pkgver-$pkgrel-x86_64.tar.xz::https://github.com/zen-browser/desktop/releases/download/$pkgver/zen.linux-x86_64.tar.xz")
-source_aarch64=("zen-browser-$pkgver-$pkgrel-aarch64.tar.xz::https://github.com/zen-browser/desktop/releases/download/$pkgver/zen.linux-aarch64.tar.xz")
+source_x86_64=("zen-browser-$pkgver-$pkgrel-x86_64.tar.xz::https://downloads.zen-browser.app/release/$pkgver/zen.linux-x86_64.tar.xz")
+source_aarch64=("zen-browser-$pkgver-$pkgrel-aarch64.tar.xz::https://downloads.zen-browser.app/release/$pkgver/zen.linux-aarch64.tar.xz")
 
 source=("$_pkgname.sh"
         "$_desktopname.desktop"
