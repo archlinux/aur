@@ -4,7 +4,7 @@
 
 _appname=oxfmt
 pkgname=${_appname}-bin
-pkgver=0.84.0
+pkgver=0.85.0
 oxfmt_pkgver=${pkgver}
 pkgrel=1
 pkgdesc="Oxfmt is a high-performance formatter for the JavaScript ecosystem"
@@ -32,8 +32,8 @@ source_aarch64=("${_binary_aarch64}-$pkgver.tar.gz::${_github_url}/${_binary_aar
 
 sha256sums=('5294acada339ca812a6fa4f6b6a32ce62d0efe7f2335aac02fd2e6cecb96981b'
             '95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3')
-sha256sums_x86_64=('7e80198fcf4a3f93989615cea0d0d3f06987dd71595a676f9c92330571e44ade')
-sha256sums_aarch64=('b7d94cac8eaa08a7c2cb5ead923e468f04867355e1eb0fdf428cde39ab8d8143')
+sha256sums_x86_64=('17867dd5314c0a804527665742a52676ab0145cea8f12a30a8cd19c328c6b7cb')
+sha256sums_aarch64=('d51e86354030908abe1a59563574144b269de02f4bee189fea8eb4719b487ec5')
 
 package() {
     local _binary_var="_binary_${CARCH}"
