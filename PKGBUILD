@@ -1,18 +1,18 @@
 # Maintainer: Antoine Büsch <antoine dot busch at gmail dot com>
 
 pkgname=sinuous
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="A simple TUI for controlling local Sonos speakers"
 url="https://github.com/abusch/sinuous"
 license=('MIT')
 arch=('x86_64' 'aarch64')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 # The release profile already strips the binary, so the debug package would be empty.
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d59561477d7a127b7ea1d4d5e43d5e1e3cf740dc917bb7ed624771ad7581b3f2')
+sha256sums=('d099b33cf6716bcb1f13c38b61843fbcf25b86be83713451b2b3862d43a9708e')
 
 prepare() {
 	cd "$pkgname-$pkgver"

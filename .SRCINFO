@@ -1,17 +1,17 @@
 pkgbase = sinuous
 	pkgdesc = A simple TUI for controlling local Sonos speakers
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/abusch/sinuous
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	options = !lto
 	options = !debug
-	source = sinuous-0.6.0.tar.gz::https://github.com/abusch/sinuous/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = d59561477d7a127b7ea1d4d5e43d5e1e3cf740dc917bb7ed624771ad7581b3f2
+	source = sinuous-0.6.1.tar.gz::https://github.com/abusch/sinuous/archive/refs/tags/v0.6.1.tar.gz
+	sha256sums = d099b33cf6716bcb1f13c38b61843fbcf25b86be83713451b2b3862d43a9708e
 
 pkgname = sinuous
