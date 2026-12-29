@@ -1,6 +1,6 @@
 pkgbase = kluis-bin
 	pkgdesc = Kluis: wachtwoorden zoeken en kopiëren met je SSH-sleutel (tray-app en CLI)
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://projects.timfalken.com/kluis
 	install = kluis-bin.install
@@ -17,7 +17,7 @@ pkgbase = kluis-bin
 	conflicts = kluis
 	options = !strip
 	options = !debug
-	source = kluis-v0.2.1-x86_64-linux.tar.gz::https://git.timfalken.com/projects-timfalken-com/kluis/-/releases/v0.2.1/assets/kluis-v0.2.1-x86_64-linux.tar.gz
-	sha256sums = d24dade21d6307dbfabf08ccc6d7f74d1af8c0cb1f64dca6a0f17c1c9cfcf1bf
+	source = kluis-v0.2.2-x86_64-linux.tar.gz::https://git.timfalken.com/projects-timfalken-com/kluis/-/releases/v0.2.2/assets/kluis-v0.2.2-x86_64-linux.tar.gz
+	sha256sums = cd5db18de81a3da6352cffbcd8ff5225376edb20bf0f4b9ae17096280a6b63b8
 
 pkgname = kluis-bin
