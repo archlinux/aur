@@ -2,7 +2,7 @@
 
 pkgname=kazumi-bin
 _pkgname=${pkgname%-bin}
-pkgver="2.5.1"
+pkgver="2.5.2"
 pkgrel=1
 pkgdesc="基于自定义规则的番剧采集APP，支持流媒体在线观看，支持弹幕"
 arch=('x86_64')
@@ -11,8 +11,8 @@ license=('GPL-3.0-or-later')
 depends=('libayatana-appindicator' 'libayatana-indicator' 'xdg-user-dirs' 'webkit2gtk-4.1')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-source=("kazumi-2.5.1.deb::https://github.com/Predidit/Kazumi/releases/download/2.5.1/Kazumi_linux_2.5.1_amd64.deb")
-sha512sums=('67efd090c47ddcdd14b4b4a9670207918728da2b5b3e0dae14f81a95aa91ce9f273453147ba266b65d99c0e83264508ed1259e5ee08729ff0afb661a7d97504d')
+source=("kazumi-2.5.2.deb::https://github.com/Predidit/Kazumi/releases/download/2.5.2/Kazumi_linux_2.5.2_amd64.deb")
+sha512sums=('b52d04fc5d3a7820bc7a0c9b3094468f0eca9ff199e982b5ce655e4d4e5b5b7bb5fbad2f1bec21c6c4ea2c994bb7154c6016caac3bf825755b69c3f297bc158f')
 
 package() {
     local _debdir="${srcdir}/deb-extract"
