@@ -1,7 +1,7 @@
 # Maintainer: Timofey Titovets
 pkgname=rens-git
-pkgver=0.1.10.r124.g96ef52f
-pkgrel=2
+pkgver=0.2.3.r197.gadfdd78
+pkgrel=1
 pkgdesc='Native Kubernetes desktop app, the Freelens experience written in Rust'
 arch=('x86_64')
 url='https://github.com/rvvg/rens'
@@ -31,20 +31,22 @@ prepare() {
 
 build() {
   cd rens
-  export CARGO_TARGET_DIR=target
-  cargo build --frozen --release -p rens
+  export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-target}"
+  # makepkg sets SOURCE_DATE_EPOCH to the current time, and a new value makes cargo compile again
+  # all C code and the crates that use it. So cargo gets a constant.
+  SOURCE_DATE_EPOCH=0 cargo build --frozen --release -p rens
 }
 
 check() {
   cd rens
-  export CARGO_TARGET_DIR=target
+  export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-target}"
   # This test starts an interactive shell, which takes the terminal of makepkg.
-  cargo test --frozen --workspace --profile ci -- --skip a_shell_keeps_the_cluster
+  SOURCE_DATE_EPOCH=0 cargo test --frozen --workspace --profile ci -- --skip a_shell_keeps_the_cluster
 }
 
 package() {
   cd rens
-  install -Dm755 target/release/rens -t "$pkgdir/usr/bin/"
+  install -Dm755 "${CARGO_TARGET_DIR:-target}/release/rens" -t "$pkgdir/usr/bin/"
   install -Dm644 assets/app/rens.desktop -t "$pkgdir/usr/share/applications/"
   install -Dm644 assets/app/rens.png -t "$pkgdir/usr/share/pixmaps/"
   install -Dm644 LICENSE NOTICE assets/LICENSE-freelens -t "$pkgdir/usr/share/licenses/$pkgname/"
