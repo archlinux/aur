@@ -1,20 +1,20 @@
 # Maintainer: Kriblin
 pkgname=wfinfo-rs
-pkgver=0.7.4
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Linux-compatible Warframe relic reward value overlay (WFinfo port)"
 arch=('x86_64')
 url="https://gitlab.com/kriblin-tools/wfinfo-rs"
 license=('GPL-3.0-only' 'OFL-1.1')
-depends=('glibc' 'leptonica' 'libcrypto-awslc' 'libgcc' 'libstdc++' 'libx11' 'libxcb'
-         'libxkbcommon' 'libxtst' 'mesa' 'tesseract' 'tesseract-data-eng' 'wayland')
+depends=('glibc' 'leptonica' 'libcrypto-awslc' 'libgcc' 'libpipewire' 'libstdc++' 'libx11'
+         'libxcb' 'libxkbcommon' 'mesa' 'tesseract' 'tesseract-data-eng' 'wayland')
 makedepends=('cargo' 'clang' 'cmake' 'pkgconf')
 optdepends=('xdg-desktop-portal: screen capture on Wayland'
             'pipewire: screen capture on Wayland')
 conflicts=('wfinfo-rs-bin')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz")
-sha256sums=('ef6aa0296d70eab7b495fb02413731329dfe6f8af8380c8c851ce577fbf99925')
+sha256sums=('6d2adc08d59b4de671c5af01e11b1f233ff10e94bfcdfca18d354c1fef3f9ff7')
 
 _srcdir() { echo "$srcdir/$pkgname-v$pkgver"; }
 
