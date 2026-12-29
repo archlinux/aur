@@ -2,7 +2,7 @@
 #
 _build_rel='265'
 pkgname='hachimi-world-bin'
-pkgver='1.10.1'
+pkgver='1.10.0'
 pkgrel=1
 pkgdesc='A community-driven open-source meme culture music community, bin version.'
 arch=('x86_64')
