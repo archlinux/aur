@@ -4,7 +4,7 @@
 # directory to the AUR as-is, and fill in the checksum after each release.
 
 pkgname=diffslicer-desktop-bin
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc="Desktop front-end for diffslicer — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
@@ -32,7 +32,7 @@ optdepends=('vulkan-icd-loader: Vulkan loader for wgpu rendering'
 source=("https://github.com/diffslicer/diffslicer/releases/download/$pkgver/diffslicer-desktop-$pkgver-x86_64.tar.gz")
 # Filled in with the real digest by the release workflow's aur-sync job on
 # the AUR copy after every release; this in-repo template stays SKIP.
-sha256sums=('6307783ac142a8828d2adc6dc67c4efa2a73a9929b430abf38df27a498b1c3d4')
+sha256sums=('3f009381a9878b8b85afadc1e1e1690aec3c6ede0e2f39a5e3db8cebd3746c5d')
 
 package() {
   install -Dm755 usr/bin/diffslicer-desktop \
