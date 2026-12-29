@@ -1,0 +1,8 @@
+post_install() {
+  printf '%s\n' 'Frackground installed. Restart OBS Studio, then add the "Frackground Background Removal" filter to a video source.'
+  printf '%s\n' 'Realtime use needs onnxruntime-cuda. Rebuild this package after onnxruntime upgrades.'
+}
+
+post_upgrade() {
+  post_install
+}
