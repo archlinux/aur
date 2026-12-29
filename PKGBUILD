@@ -24,6 +24,15 @@ source=("https://github.com/OpenPHDGuiding/phd2/archive/v${pkgver}.zip")
 sha256sums=('3d52c913086955ee2473330fa5c778763372b78db1c4da8bd8f03fb02ba0e7cf')
 
 prepare() {
+
+	# Temporary fix due to widget incompatibility
+	sed -Ei 's/_\(sPierSide\)/sPierSide/' \
+		"$srcdir/phd2-$pkgver/src/calreview_dialog.cpp"
+
+	sed -Ei \
+		's/_\(wxString::Format\(("Cannot not rename profile to %s, there is already a profile with that name"), newname\)\)/wxString::Format(_(\1), newname)/' \
+		"$srcdir/phd2-$pkgver/src/gear_dialog.cpp"
+
 	if [ -d build ]; then
 		rm -rf build
 	fi
