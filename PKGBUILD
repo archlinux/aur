@@ -4,7 +4,7 @@ _appname=gusco
 pkgname=${_appname}-bin
 pkgdesc="An opinionated, orthodox file manager distilled from Commanders past, written in pure Go"
 
-pkgver=1.10.3
+pkgver=1.10.4
 pkgrel=1
 
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::https://gitlab.com/intestinate/gusco/-/releases/v${pkgver}/downloads/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::https://gitlab.com/intestinate/gusco/-/releases/v${pkgver}/downloads/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('fff3b30fac4ecb62b8ab8b1676b8bb201eafeec62cf1eadfa3bcc232c407bbef')
-sha256sums_aarch64=('50944912c4a74fbc64aa6c325b7a7fd7b5fcf21288e4a54eab610733b75a794d')
+sha256sums_x86_64=('67b088cbd66faf524dbfa3a572ac53097eae6f6b2aa4fb5c7794b3d0f0a97d02')
+sha256sums_aarch64=('626ef8da258540c5aa2358d1d4c32c52227f8ce28741f5d683e44db73f0be024')
 
 
 case ${CARCH} in
