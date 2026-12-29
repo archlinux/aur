@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Organizational asset discovery tool with 20+ plugins covering certificate transparency, passive DNS, and all 5 Regional Internet Registries"
 
-pkgver=1.4.9
+pkgver=1.4.10
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('904377809504566ced4ba69d91ae4abd4cc55a110ca6ce76972c75da7ef5a469')
-sha256sums_aarch64=('83c3fcd5cd1679f5ebfc1dcb0cbfcff765267e043d7bb161d96cd5ccef44613b')
+sha256sums_x86_64=('eef8c9286c0e459afc23c7728442b2eb233d7f79db6d9e8b4cd46e506e0f9550')
+sha256sums_aarch64=('0d389dd728bfe21331c52d54aa99be5a746d58ab5afab96e4f7d6a13c454053c')
 
 
 package() {

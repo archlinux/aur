@@ -1,6 +1,6 @@
 pkgbase = pius-bin
 	pkgdesc = Organizational asset discovery tool with 20+ plugins covering certificate transparency, passive DNS, and all 5 Regional Internet Registries
-	pkgver = 1.4.9
+	pkgver = 1.4.10
 	pkgrel = 1
 	url = https://github.com/praetorian-inc/pius
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = pius-bin
 	provides = pius
 	conflicts = pius
 	options = !strip
-	source_x86_64 = pius-x86_64-1.4.9.tgz::https://github.com/praetorian-inc/pius/releases/download/v1.4.9/pius_1.4.9_linux_amd64.tar.gz
-	sha256sums_x86_64 = 904377809504566ced4ba69d91ae4abd4cc55a110ca6ce76972c75da7ef5a469
-	source_aarch64 = pius-aarch64-1.4.9.tgz::https://github.com/praetorian-inc/pius/releases/download/v1.4.9/pius_1.4.9_linux_arm64.tar.gz
-	sha256sums_aarch64 = 83c3fcd5cd1679f5ebfc1dcb0cbfcff765267e043d7bb161d96cd5ccef44613b
+	source_x86_64 = pius-x86_64-1.4.10.tgz::https://github.com/praetorian-inc/pius/releases/download/v1.4.10/pius_1.4.10_linux_amd64.tar.gz
+	sha256sums_x86_64 = eef8c9286c0e459afc23c7728442b2eb233d7f79db6d9e8b4cd46e506e0f9550
+	source_aarch64 = pius-aarch64-1.4.10.tgz::https://github.com/praetorian-inc/pius/releases/download/v1.4.10/pius_1.4.10_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0d389dd728bfe21331c52d54aa99be5a746d58ab5afab96e4f7d6a13c454053c
 
 pkgname = pius-bin
