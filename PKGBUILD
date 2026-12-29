@@ -9,14 +9,16 @@ _want() { [[ " $_backends " == *" $1 "* ]]; }
 # Empty builds ggml's default set, which is slower but covers most cards.
 : "${_cuda_arch:=}"
 
+#_backends=cuda
+#_cuda_arch=120a-real
 pkgbase=whisrs
 pkgname=()
 makedepends=(cargo clang cmake)
 _want cpu && pkgname+=(whisrs)
 _want cuda && pkgname+=(whisrs-cuda) && makedepends+=(cuda)
 _want vulkan && pkgname+=(whisrs-vulkan) && makedepends+=(vulkan-headers vulkan-icd-loader shaderc spirv-headers)
-pkgver=0.3.1
-pkgrel=2
+pkgver=0.3.2
+pkgrel=1
 pkgdesc='Linux-first voice-to-text dictation tool, written in Rust'
 arch=(x86_64)
 url='https://github.com/y0sif/whisrs'
@@ -25,7 +27,7 @@ depends=(alsa-lib libgcc libstdc++ libxkbcommon)
 options=('!lto')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('9afcaff281988b514dea7b03af13388f4cb1d823aee265ffb49bd84b2ac25729')
+sha256sums=('c0f121516099909acdd408743a1c6618e3ca95c3a209ff0e3e83156f4d25c8a1')
 
 prepare() {
   cd $pkgbase-$pkgver
