@@ -5,7 +5,7 @@
 # machine.
 pkgname=bigtube-bin
 _pkgname=bigtube
-pkgver=2.5.15
+pkgver=2.5.17
 pkgrel=1
 pkgdesc="Universal Multimedia Downloader (GTK4/libadwaita + libmpv)"
 arch=('x86_64')
@@ -13,9 +13,8 @@ url="https://github.com/eltonfabricio10/bigtube"
 license=('MIT')
 # No yt-dlp dependency: the app downloads and updates its own copy in
 # ~/.local/share/bigtube/bin, which stays newer than the distro's.
-depends=('gtk4' 'libadwaita' 'mpv')
-optdepends=('ffmpeg: audio extraction and media conversion'
-            'aria2: faster multi-connection downloads'
+depends=('gtk4' 'libadwaita' 'mpv' 'ffmpeg')
+optdepends=('aria2: faster multi-connection downloads'
             'intel-media-driver: hardware video decode on Intel Gen9+ GPUs'
             'libva-intel-driver: hardware video decode on older Intel GPUs'
             'libva-mesa-driver: hardware video decode on AMD/other GPUs')
@@ -23,7 +22,7 @@ provides=('bigtube')
 conflicts=('bigtube' 'bigtube-rs')
 # Prebuilt tarball published by the release workflow (layout rooted at usr/).
 source=("bigtube-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/bigtube-${pkgver}-x86_64.tar.gz")
-sha256sums=('f1d509d8f8ee01a27dc01c46488722fcdc72ed7f7fd398ca555f3fcc1f9c18b8')
+sha256sums=('450910b6f4b40110ed96721d251f10e925e128566970af416f7ba193a0161e28')
 
 package() {
   # The tarball already mirrors the install layout (usr/bin, usr/share, ...).
