@@ -1,7 +1,7 @@
 # Maintainer: gnoooo
 
 pkgname=typst-ide
-pkgver=1.11.0
+pkgver=1.11.1
 pkgrel=1
 pkgdesc="A modern IDE for Typst"
 arch=('x86_64')
@@ -33,7 +33,7 @@ source=("${url}/archive/v${pkgver}.tar.gz" "typst-ide.desktop")
 
 # Verify against the SHA256SUMS published with the GitHub release.
 # The tarball sum must be recomputed after each new tag.
-sha256sums=('6bea877d6b621b189c0a99d774305f8715caab75db3b9eddc955e408e1773849'
+sha256sums=('d053c65d88fce724bcf79fb1e260079e9d6372e9aeb2ec7b5498f2728f3ac820'
             'a573be47547e1b93a90027cfa4f9cb6f7a4c0689ffe978d4464fc8f1ecaed5d9')
 
 build() {
