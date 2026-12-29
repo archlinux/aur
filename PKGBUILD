@@ -8,18 +8,18 @@
 # Contributor: hm_b <holger at music-nerds dot net>
 
 pkgname=renoise-demo
-pkgver=3.5.4
+pkgver=3.5.5
 pkgrel=1
 pkgdesc="A music composition program"
 arch=("x86_64")
 url="https://www.renoise.com"
 license=("custom:renoise")
-depends=("alsa-lib" "gcc-libs" "hicolor-icon-theme" "libxext")
+depends=("alsa-lib" "libgcc" "libstdc++" "glibc" "libx11" "hicolor-icon-theme" "libxext")
 optdepends=("jack: For JACK audio support")
 conflicts=("renoise")
 options=("!strip")
 source=("https://files.renoise.com/demo/Renoise_${pkgver//./_}_Demo_Linux_x86_64.tar.gz")
-sha512sums=('b9a75a6cbae3e9397cfc855be901af1400df816b97c7baf8658398efe3b64ab656c2d7c6df2e09af17e2e75e5329d8ae59bcc7a7cf015990c0586bfecdd9f36d')
+sha512sums=('5c25202dd5bf46dc41733983127ba14f2127d15014dc2819f9a3fb798fd0f6f89b35bd9957f8dc1b5d3bbe32774af8db768e64d8f36352c2f95e646fc99d34e1')
 
 package() {
   cd "Renoise_${pkgver//./_}_Demo_Linux_x86_64"
