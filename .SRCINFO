@@ -1,14 +1,13 @@
 pkgbase = r-httpgd
 	pkgdesc = A 'HTTP' Server Graphics Device
-	pkgver = 2.0.4
-	pkgrel = 4
+	pkgver = 3.0.0
+	pkgrel = 1
 	url = https://cran.r-project.org/package=httpgd
 	arch = x86_64
 	license = GPL-2.0-or-later
 	makedepends = r-asioheaders
 	makedepends = r-cpp11
 	depends = r-unigd
-	optdepends = r-covr
 	optdepends = r-future
 	optdepends = r-httr
 	optdepends = r-jsonlite
@@ -16,8 +15,8 @@ pkgbase = r-httpgd
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
 	optdepends = r-xml2
-	source = https://cran.r-project.org/src/contrib/Archive/httpgd/httpgd_2.0.4.tar.gz
-	md5sums = 231fa425c08428df806f225af8ea3857
-	b2sums = 6ebdbdc8f17966e1ad2f5922e32ef54c6f7c2d0bebd66dd0cae5cda0b32edea347852bbcafcc553527c0ab3662d6295681c5574e215cd7445e6396f3d91f0707
+	source = https://cran.r-project.org/src/contrib/httpgd_3.0.0.tar.gz
+	md5sums = 34b7766e97d6dfc428523d5e115ac565
+	b2sums = 0a8410d0b07421d09915633d2b817b00d413e319400e2b6c1ddc0c51097dc1ec5c03a1fdf59627ec58cd3548485a5c61f00e9b444ac5a2b9683d40d49383dcb0
 
 pkgname = r-httpgd
