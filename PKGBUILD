@@ -2,7 +2,7 @@
 
 pkgname=sipgate
 pkgdesc="sipgate App - Telephony desktop application for sipgate customers"
-pkgver=2.46.2
+pkgver=2.46.6
 _distfile="sipgate-${pkgver}-amd64.deb"
 pkgrel=1
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
 	"run-sipgate-desktop.sh"
 )
 noextract=("${_distfile}")
-b2sums=('e42b9f1fa3c76af5f4d52a758d355697810efbe7ca51bd43e8a1f6b8cc9a6a499a1a5e6996457b27c7c841858ab35252726b097bb77e22774687397a003551cc'
+b2sums=('a09ac6588f395865cef9d60d18c5845ee7342e6754d1b735b17b1834f6eb2c8183fcbf7fe56d500291bac62b4bd21d389e58100130dae3b7060909383e2ef2ab'
         '44fae56c473ebe12addbdd38e59ba6a0fd933b271c0f23b35a5febe21f850177376dad83684914e5660d654129eb9059ef9291af5a8be88bc35fdc01199596dd')
 
 pkgver() {
