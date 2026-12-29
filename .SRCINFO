@@ -1,7 +1,7 @@
 pkgbase = sherlock-launcher-git
 	pkgdesc = Application launcher for Wayland.
 	pkgver = 0.1.13.r3.gd861ea9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/skxxtz/sherlock
 	arch = x86_64
 	license = custom:CC-BY-NC-4.0
@@ -10,6 +10,7 @@ pkgbase = sherlock-launcher-git
 	depends = gtk4
 	depends = gtk4-layer-shell
 	depends = dbus
+	depends = libgcc
 	depends = openssl
 	depends = sqlite
 	provides = sherlock-launcher=0.1.13
