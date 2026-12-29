@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 # Contributor: Caltlgin Stsodaat <contact@fossdaily.xyz>
 pkgname=authpass-bin
-pkgver=1.9.14_2385
+pkgver=1.10.0_3158
 pkgrel=1
 pkgdesc='Password Manager based on Flutter for all platforms. Keepass 2.x (kdbx 3.x) compatible.'
 arch=('x86_64')
@@ -13,21 +13,21 @@ license=('GPL-3.0-only')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
-    'gtk3'
-    'libsecret'
-    'libkeybinder3'
+	'gtk3'
+	'libsecret'
+	'libkeybinder3'
 )
 source=(
-    "${pkgname%-bin}-${pkgver}.deb::${_dlurl}/${pkgname%-bin}-linux-latest.deb"
-    "pkgver.txt::${_dlurl}/${pkgname%-bin}-linux-latest.deb.txt"
-    "${pkgname%-bin}.sh"
+	"${pkgname%-bin}-${pkgver}.deb::${_dlurl}/${pkgname%-bin}-linux-latest.deb"
+	"pkgver.txt::${_dlurl}/${pkgname%-bin}-linux-latest.deb.txt"
+	"${pkgname%-bin}.sh"
 )
-sha256sums=('e5a48233f82cae6934716c3cf1715e9b3bf90284b0e0691efbb9b832260fcfa1'
-            '74d599ddbe8f74dc748fe6ba9fa3a80077c9462db8a6226406296add3bb24098'
-            'be541727a3d25cf73924738cde28da88ffd6a72cb71f9f2d748da5abdc5637d2')
+sha256sums=('SKIP'
+			'SKIP'
+			'be541727a3d25cf73924738cde28da88ffd6a72cb71f9f2d748da5abdc5637d2')
 pkgver() {
-    cd "${srcdir}"
-    cat "pkgver.txt"
+	cd "${srcdir}"
+	cat "pkgver.txt"
 }
 makedepends+=('imagemagick')
 _generate_icons() {
@@ -44,20 +44,20 @@ _generate_icons() {
 	done
 }
 prepare() {
-    sed -i -e "
-        s/@appname@/${pkgname%-bin}/g
-        s/@runname@/${pkgname%-bin}/g
-    " "${srcdir}/${pkgname%-bin}.sh"
-    bsdtar -xf "${srcdir}/data."*
-    sed -i -e "
-        s/^Icon=.*/Icon=${pkgname%-bin}/g
-        s/^Categories=/Categories=Network;Utility/g
-    " "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop"
+	sed -i -e "
+		s/@appname@/${pkgname%-bin}/g
+		s/@runname@/${pkgname%-bin}/g
+	" "${srcdir}/${pkgname%-bin}.sh"
+	bsdtar -xf "${srcdir}/data."*
+	sed -i -e "
+		s/^Icon=.*/Icon=${pkgname%-bin}/g
+		s/^Categories=/Categories=Network;Utility/g
+	" "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop"
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
-    install -Dm755 -d "${pkgdir}/usr/lib"
-    cp -a "${srcdir}/opt/${pkgname%-bin}" "${pkgdir}/usr/lib"
-    _generate_icons
-    install -Dm644 "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
+	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
+	install -Dm755 -d "${pkgdir}/usr/lib"
+	cp -a "${srcdir}/opt/${pkgname%-bin}" "${pkgdir}/usr/lib"
+	_generate_icons
+	install -Dm644 "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
 }
