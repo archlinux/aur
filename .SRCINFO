@@ -1,0 +1,21 @@
+pkgbase = tapa-bin
+	pkgdesc = It turns typing into pretty bars. That's it.
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/xkill0labs/tapa
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = tapa
+	conflicts = tapa
+	options = !strip
+	source = README-0.3.0.md::https://raw.githubusercontent.com/xkill0labs/tapa/v0.3.0/README.md
+	source = LICENSE-0.3.0::https://raw.githubusercontent.com/xkill0labs/tapa/v0.3.0/LICENSE
+	sha256sums = dfedb0537e198b301d4fe144e1e454a30c682596d2e26cc2cf516ad156389955
+	sha256sums = 0c9678eacfc3ebe402241ed021c115b28d5e83a32f0e29a5b28924faec83902a
+	source_x86_64 = tapa-x86_64-0.3.0::https://github.com/xkill0labs/tapa/releases/download/v0.3.0/tapa-linux-amd64
+	sha256sums_x86_64 = 855b3539da1c41abb60847ecb142a88a280d650575e749eb133a7dcfe3c80dd8
+	source_aarch64 = tapa-aarch64-0.3.0::https://github.com/xkill0labs/tapa/releases/download/v0.3.0/tapa-linux-arm64
+	sha256sums_aarch64 = 352c05dc52e45ce5c3dfaaadbaed65e9142703630800f143a75bfde754a08ac3
+
+pkgname = tapa-bin
