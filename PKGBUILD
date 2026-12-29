@@ -1,7 +1,7 @@
 # Maintainer: Keshav Bhatt <keshavnrj@gmail.com>
 
 pkgname=glate
-pkgver=4.6.0
+pkgver=4.6.1
 pkgrel=1
 pkgdesc="Translate text and listen to it, online or offline on your computer"
 arch=('x86_64' 'aarch64')
@@ -34,7 +34,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/keshavbhatt/glate-ng/ar
         "onnxjs-924924b08e95.tar.gz::https://github.com/browsermt/onnxjs/archive/924924b08e9596b41aeebada4a172f026be95f5a.tar.gz"
         "simd_utils-d0793d86aea9.tar.gz::https://github.com/browsermt/simd_utils/archive/d0793d86aea9036a5bc77b9ca7791dff024168ca.tar.gz")
 noextract=(translations-69455acaecbe.tar.gz ssplit-cpp-a311f9865ade.tar.gz sentencepiece-ae41b7740d70.tar.gz intgemm-f7401513da71.tar.gz ruy-2d950b3bfa7e.tar.gz cpuinfo-5916273f79a2.tar.gz onnxjs-924924b08e95.tar.gz simd_utils-d0793d86aea9.tar.gz)
-sha256sums=('14a486d0593dcc7359ea76b4b6fac315f95057698d514d98b6be7ab2ee5a3387'
+sha256sums=('fa3b22bcd90882f7c38a260cb7328efe1c7db9f9e5f9ac20499ab00b039907a5'
             'd55b241742191d634622dbaf21d6af50d911bb5bf46fc781a32080f20823f2a4'
             '937ded1229ee69f340772056a4ff6daaede5b899f12c4c7b091c40f430c56fd8'
             '4d2148ae7e240cd113586004d2cf0102f7ab1bae363b91b2934ee83c5ae3dbbe'
@@ -59,11 +59,6 @@ prepare() {
   _unpack cpuinfo-5916273f79a2.tar.gz third_party/translations/inference/marian-fork/src/3rd_party/ruy/third_party/cpuinfo
   _unpack onnxjs-924924b08e95.tar.gz third_party/translations/inference/marian-fork/src/3rd_party/onnxjs
   _unpack simd_utils-d0793d86aea9.tar.gz third_party/translations/inference/marian-fork/src/3rd_party/simd_utils
-  # The engine stamps its version with `git log`; archives carry no history, so
-  # give the engine one empty commit to read.
-  git -C third_party/translations init -q
-  git -C third_party/translations -c user.name=makepkg -c user.email=makepkg@localhost \
-    commit -q --allow-empty -m "translations 69455acaecbe"
 }
 
 build() {
