@@ -2,7 +2,7 @@
 # Prebuilt binary variant: repackages the release AppImage (no Rust/Arrow/Slint compile).
 pkgname=correlation-bin
 _pkgname=correlation
-pkgver=5.1.0
+pkgver=5.1.1
 pkgrel=1
 pkgdesc="Analysis tool for liquid and amorphous solid structures (prebuilt binary)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!strip')
 source=("Correlation-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/Correlation_Analysis_Tool-x86_64.AppImage"
         "${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 noextract=("Correlation-${pkgver}-x86_64.AppImage")
-sha256sums=('0f11042820a37808e51d0b3a83532f32f815f45696b9d6f2270d7f95d3ddcfd5' '788cbf81adf175aec2247ab0434d509d7ff92905bddbbf90f31c933f855c8b1e')
+sha256sums=('ad230508d160fb95002c53816a83c5d24a101ac15727334d596715fd8bc756a6' '89d86f52a8920ec21a05e5fb25ce6ae5a2ae4e924ba1b98f7b1de3104ab14b7b')
 
 prepare() {
   chmod +x "Correlation-${pkgver}-x86_64.AppImage"
