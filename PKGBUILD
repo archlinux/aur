@@ -6,7 +6,7 @@
 # placeholders; everything else is used verbatim.
 
 pkgname=linux-explorer
-pkgver=3.0
+pkgver=3.1
 pkgrel=1
 pkgdesc="A faithful recreation of Windows 7's Explorer and Control Panel"
 arch=('x86_64')
@@ -40,7 +40,7 @@ conflicts=('linux-control')
 replaces=('linux-control')
 makedepends=('cmake' 'ninja')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b8bf98b8ab76e0aac9684eb22923f090cb2a57b2da02c7f99d1248a0eacfe228')
+sha256sums=('841035fce4ad85a5aa85c13fd425f83d842e09fe03c405dfbd09c3ee6ab0587d')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build \
