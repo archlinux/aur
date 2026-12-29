@@ -1,6 +1,6 @@
 pkgbase = opencode-desktop-bin
 	pkgdesc = OpenCode desktop client
-	pkgver = 2.6.7
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://opencode.ai
 	arch = x86_64
@@ -34,9 +34,9 @@ pkgbase = opencode-desktop-bin
 	conflicts = opencode-desktop
 	options = !strip
 	options = !debug
-	source_x86_64 = opencode-desktop-2.6.7-linux-amd64.deb::https://opencode.ai/files/bin/2.6.7/opencode-desktop-linux-amd64.deb
-	sha256sums_x86_64 = f328f3c9c6653a03705f5e2eb962e98198183f3320816abe133cd9c8b94b0d0e
-	source_aarch64 = opencode-desktop-2.6.7-linux-arm64.deb::https://opencode.ai/files/bin/2.6.7/opencode-desktop-linux-arm64.deb
-	sha256sums_aarch64 = cc5722fa87ee6aadd6cab9f82905b7421f2409261ece9bf587d545bb93f4ffc5
+	source_x86_64 = opencode-desktop-2.7.0-linux-amd64.deb::https://opencode.ai/files/bin/2.7.0/opencode-desktop-linux-amd64.deb
+	sha256sums_x86_64 = 91dabb70d54d4887b5c7f693d7dcdf5ecae32eb41dcb1ee5bc9e5fbbcd4bfc77
+	source_aarch64 = opencode-desktop-2.7.0-linux-arm64.deb::https://opencode.ai/files/bin/2.7.0/opencode-desktop-linux-arm64.deb
+	sha256sums_aarch64 = 665905a35e84307d78c10a4394229742fde87798d0ad07b03d7063121d724573
 
 pkgname = opencode-desktop-bin
