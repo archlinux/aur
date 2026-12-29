@@ -1,6 +1,6 @@
 pkgbase = dolphin-git
 	pkgdesc = KDE File Manager (git)
-	pkgver = 25.04.0.r76.gd7d3838
+	pkgver = 26.12.0.r265.g693c924
 	pkgrel = 1
 	url = https://invent.kde.org/system/dolphin
 	arch = x86_64
@@ -12,7 +12,6 @@ pkgbase = dolphin-git
 	makedepends = git
 	depends = baloo
 	depends = baloo-widgets
-	depends = gcc-libs
 	depends = glibc
 	depends = kbookmarks
 	depends = kcmutils
@@ -40,17 +39,22 @@ pkgbase = dolphin-git
 	depends = kwidgetsaddons
 	depends = kwindowsystem
 	depends = kxmlgui
-	depends = phonon-qt6
+	depends = libstdc++
 	depends = qt6-base
+	depends = qt6-multimedia
 	depends = solid
+	optdepends = dolphin-plugins: extra plugins
 	optdepends = ffmpegthumbs: video thumbnails
+	optdepends = filelight: detailed disk usage statistics
 	optdepends = kde-cli-tools: for editing file type options
 	optdepends = kdegraphics-thumbnailers: PDF and PS thumbnails
 	optdepends = kdenetwork-filesharing: samba usershare properties menu
+	optdepends = kdf: view disk usage
 	optdepends = kio-admin: for managing files as administrator
+	optdepends = kompare: comparing files menu action
 	optdepends = konsole: terminal panel
 	optdepends = purpose: share context menu
-	provides = dolphin=25.04.0.r76.gd7d3838
+	provides = dolphin=26.12.0.r265.g693c924
 	conflicts = dolphin
 	source = dolphin-git::git+https://invent.kde.org/system/dolphin#branch=master
 	sha256sums = SKIP

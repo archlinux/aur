@@ -10,7 +10,7 @@
 
 pkgname=dolphin-git
 _pkgname=${pkgname%-git}
-pkgver=26.03.90.r53.g61b6e17
+pkgver=26.12.0.r265.g693c924
 pkgrel=1
 pkgdesc='KDE File Manager (git)'
 arch=(x86_64)
@@ -20,7 +20,6 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 depends=(baloo
   baloo-widgets
-  gcc-libs
   glibc
   kbookmarks
   kcmutils
@@ -48,23 +47,27 @@ depends=(baloo
   kwidgetsaddons
   kwindowsystem
   kxmlgui
-  phonon-qt6
+  libstdc++
   qt6-base
+  qt6-multimedia
   solid)
 makedepends=(extra-cmake-modules
   kdoctools
   git)
-optdepends=('ffmpegthumbs: video thumbnails'
+optdepends=('dolphin-plugins: extra plugins'
+  'ffmpegthumbs: video thumbnails'
+  'filelight: detailed disk usage statistics'
   'kde-cli-tools: for editing file type options'
   'kdegraphics-thumbnailers: PDF and PS thumbnails'
   'kdenetwork-filesharing: samba usershare properties menu'
+  'kdf: view disk usage'
   'kio-admin: for managing files as administrator'
+  'kompare: comparing files menu action'
   'konsole: terminal panel'
   'purpose: share context menu')
 groups=(kde-applications
   kde-system)
 source=("${pkgname}::git+${url}#branch=master")
-#source=("${pkgname}::git+https://github.com/KDE/dolphin.git")
 sha256sums=('SKIP')
 
 pkgver() {
