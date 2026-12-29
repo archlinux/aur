@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=cc-hw-git
 _pkgname=cc-hw
-pkgver=0.1.0_r2_g4e1527d
+pkgver=0.1.0_r3_g3d80d6e
 pkgrel=1
 pkgdesc='Books RAM, CPU threads and GPU for the jobs of several Claude Code sessions on one computer (git version)'
 arch=('x86_64' 'aarch64')

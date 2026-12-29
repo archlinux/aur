@@ -1,6 +1,6 @@
 pkgbase = cc-hw-git
 	pkgdesc = Books RAM, CPU threads and GPU for the jobs of several Claude Code sessions on one computer (git version)
-	pkgver = 0.1.0_r2_g4e1527d
+	pkgver = 0.1.0_r3_g3d80d6e
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/claude-hw-sharing
 	arch = x86_64
