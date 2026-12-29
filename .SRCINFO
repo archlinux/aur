@@ -1,6 +1,6 @@
 pkgbase = python-alibabacloud-tea-openapi
 	pkgdesc = Alibaba Cloud openapi SDK Library for Python
-	pkgver = 0.4.9
+	pkgver = 0.4.10
 	pkgrel = 1
 	url = https://pypi.org/project/alibabacloud_tea_openapi
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = python-alibabacloud-tea-openapi
 	conflicts = python-alibabacloud-tea-openapi
 	options = !strip
 	options = !debug
-	source = alibabacloud_tea_openapi-0.4.9.tar.gz::https://files.pythonhosted.org/packages/source/a/alibabacloud_tea_openapi/alibabacloud_tea_openapi-0.4.9.tar.gz
-	sha256sums = b1ff59c07e65187d5cbe3610ee34fa4f9c9a1256464afd2bf1fef2d16701a58b
+	source = alibabacloud_tea_openapi-0.4.10.tar.gz::https://files.pythonhosted.org/packages/source/a/alibabacloud_tea_openapi/alibabacloud_tea_openapi-0.4.10.tar.gz
+	sha256sums = 04f11753a2b5d9bdd89184cd5747397b0004f9ec089e3cbff802cd030be10036
 
 pkgname = python-alibabacloud-tea-openapi

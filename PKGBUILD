@@ -3,7 +3,7 @@
 pkgname=python-alibabacloud-tea-openapi 
 _name=${pkgname#python-}
 _name=${_name//-/_}
-pkgver=0.4.9
+pkgver=0.4.10
 pkgrel=1
 epoch=
 pkgdesc="Alibaba Cloud openapi SDK Library for Python"
@@ -32,7 +32,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('b1ff59c07e65187d5cbe3610ee34fa4f9c9a1256464afd2bf1fef2d16701a58b')
+sha256sums=('04f11753a2b5d9bdd89184cd5747397b0004f9ec089e3cbff802cd030be10036')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
