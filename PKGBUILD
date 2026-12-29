@@ -4,7 +4,7 @@
 
 pkgname=python-djlint
 _pkg="${pkgname#python-}"
-pkgver=1.55.0
+pkgver=1.55.1
 pkgrel=1
 pkgdesc='HTML Template Linter and Formatter'
 arch=('any')
@@ -21,7 +21,7 @@ depends=(
 	'python-yaml')
 makedepends=('python-build' 'python-installer' 'python-hatchling')
 source=("https://files.pythonhosted.org/packages/source/${_pkg::1}/$_pkg/$_pkg-$pkgver.tar.gz")
-sha256sums=('46b8c8ee6f7fd7d1c9afe747d02089401772f22b3797266642a87a15e10526de')
+sha256sums=('463c80b7010b313f9c48fe6896643bed2e9d37b9cd4b4a13c7286237d5445937')
 
 build() {
 	cd "$_pkg-$pkgver" || exit
