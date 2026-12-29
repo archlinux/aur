@@ -1,0 +1,26 @@
+pkgbase = nexus-player-git
+	pkgdesc = Native Emby and Jellyfin desktop player with libmpv (development branch)
+	pkgver = 1.0.0.r0.g
+	pkgrel = 1
+	url = https://github.com/MareDevi/nexus
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = clang
+	makedepends = wayland-protocols
+	depends = gtk4>=4.16
+	depends = mpv
+	optdepends = libsecret: system credential storage
+	provides = nexus-player
+	conflicts = nexus-player
+	conflicts = nexus-bin
+	options = !strip
+	options = !lto
+	options = !debug
+	source = git+https://github.com/MareDevi/nexus.git#branch=main
+	source = nsh-0.11.1-linux-x86_64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-x86_64.tar.gz
+	sha256sums = SKIP
+	sha256sums = 2458511b198e31e2c561a5ca4ac34bc84d0f4bcf3359eff6980d3c23385087b5
+
+pkgname = nexus-player-git
