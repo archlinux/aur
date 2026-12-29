@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=photocraft
-pkgver=0.24.6
+pkgver=0.25.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -14,7 +14,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('d07697ebbc992b8a2bb6dc7d02c5e58aa898812ceef686131c1ecb1db519c34d')
+sha256sums=('7e19198dbe861d37eab1e6db35108c2bedc435091d3cf21a90c3b317886935d5')
 
 _srcenv() {
 	cd "$_archive"
