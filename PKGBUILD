@@ -3,13 +3,13 @@
 # AUR package: rosec-bin
 #
 # This PKGBUILD installs pre-built binaries from the GitHub release.
-# The release workflow renders this file by substituting 0.2.5 and
+# The release workflow renders this file by substituting 0.2.6 and
 # @X86_64_SHA256@ / @AARCH64_SHA256@ before committing to the AUR.
 #
 # To build manually, replace the placeholders and run makepkg -si.
 
 pkgname=rosec-bin
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 pkgdesc='Secret Service daemon with multiple providers, SSH agent, FUSE mount and PAM unlock'
 arch=('x86_64' 'aarch64')
@@ -45,8 +45,8 @@ source_aarch64=(
     "rosec-${pkgver}-aarch64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
 )
 
-sha256sums_x86_64=('25d007ec287c411749da9ccff7f782c7c08056d7b1f04738806ea61551c33825')
-sha256sums_aarch64=('e08db6ca57ea89aae4b6c33fc66f9e3a16e759b3e076e07261102bd027ff1a9d')
+sha256sums_x86_64=('e7670b5a5af49539932990b9cbd56dd1989c90e4f88f0d866ed11d13264ce589')
+sha256sums_aarch64=('ed043a0db062d1f7937ef23569c380b042643aab90c9bbc41724596134111fcd')
 
 package() {
     # The tarball unpacks to a directory named after the target triple.
