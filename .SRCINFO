@@ -1,0 +1,30 @@
+pkgbase = motif-thentenaar
+	pkgdesc = A fork of Open Motif
+	pkgver = 2.6.0
+	pkgrel = 0
+	url = https://github.com/thentenaar/motif
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = xbitmaps
+	makedepends = xorgproto
+	depends = fontconfig
+	depends = glibc
+	depends = libjpeg-turbo
+	depends = libpng
+	depends = libx11
+	depends = libxext
+	depends = libxft
+	depends = libxmu
+	depends = libxp
+	depends = libxt
+	depends = libxcursor
+	depends = libxinerama
+	depends = libxrandr
+	provides = motif=2.6.0
+	provides = openmotif=2.6.0
+	conflicts = motif
+	conflicts = openmotif
+	source = motif-thentenaar::git+https://github.com/thentenaar/motif#tag=v2.6.0
+	sha256sums = fca68de55363853c0d45cc76616b5fba6329623e9317b050ca69fd8b887f522d
+
+pkgname = motif-thentenaar
