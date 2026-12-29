@@ -4,16 +4,16 @@
 
 pkgbase=scdr-bin
 pkgname=(scdr-bin scx-uq-bin)
-pkgver=0.10.5
+pkgver=0.10.6
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/scdr'
 pkgdesc='Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)'
 license=('MPL-2.0')
 options=('!strip' '!debug')
-source=('scdr-0.10.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.5/scdr-0.10.5-1-x86_64.pkg.tar.zst' 'scx-uq-0.10.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.5/scx-uq-0.10.5-1-x86_64.pkg.tar.zst')
+source=('scdr-0.10.6-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.6/scdr-0.10.6-1-x86_64.pkg.tar.zst' 'scx-uq-0.10.6-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.10.6/scx-uq-0.10.6-1-x86_64.pkg.tar.zst')
 noextract=("${source[@]%%::*}")
-sha256sums=('41db921860e2be37d936700259843d13ce4dd42aad1f69f415e5b0af093395bb' '923f5fe6b5f882be1929e681eeeb0e9d34bdf0339f74053b0b6b3a3d5c00f91e')
+sha256sums=('b56097fe96c9d6facb95c4ec7d3844ec84b72587883b9c5f8b538468b75f568c' 'e73a4e66c2afdd22367301e6787fc936d0adc0bb7e4ce2d22041a4172bbb52ce')
 
 package_scdr-bin() {
     pkgdesc='Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)'
