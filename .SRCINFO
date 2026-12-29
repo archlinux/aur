@@ -1,7 +1,7 @@
 pkgbase = konaste-linux
 	pkgdesc = Run KONAMI Amusement Game Station (Konaste) games using Wine
-	pkgver = 0.2.5
-	pkgrel = 2
+	pkgver = 0.3
+	pkgrel = 1
 	url = https://github.com/mizztgc/konaste-linux
 	install = konaste-linux.install
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = konaste-linux
 	depends = ffmpeg
 	depends = zenity
 	optdepends = msitools: for silent install (--silent)
-	source = https://github.com/mizztgc/konaste-linux/releases/download/v0.2.5/konaste-linux-v0.2.5.tar.gz
-	sha256sums = 20ac9e7d52a64fb6e43ba0bb4f5deb375556fd14c2bc7c896d3417a37a4f8bff
+	source = konaste-linux-v0.3.tar.gz
+	sha256sums = b9340686aad1fc8ebba4b1449dd7847d0baebdbcbb6ac3e3da6971507173ee77
 
 pkgname = konaste-linux
