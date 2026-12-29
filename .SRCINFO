@@ -1,8 +1,9 @@
 pkgbase = machctrl-bin
 	pkgdesc = Linux hardware monitor with fan curves, temperature monitoring and power profiles (prebuilt)
-	pkgver = 3.0.3
+	pkgver = 3.0.5
 	pkgrel = 1
 	url = https://github.com/araujo791/MachCtrl-GTK4
+	install = machctrl.install
 	arch = x86_64
 	license = MIT
 	depends = glibc
@@ -14,24 +15,20 @@ pkgbase = machctrl-bin
 	depends = gdk-pixbuf2
 	depends = libsoup3
 	depends = librsvg
-	depends = lm_sensors
-	depends = dmidecode
-	depends = sudo
 	depends = systemd
-	depends = polkit
 	depends = util-linux
-	depends = pacman-contrib
-	depends = which
+	optdepends = pacman-contrib: limpeza de cache com paccache
+	optdepends = dmidecode: leitura alternativa de memoria
 	optdepends = kio: KDE trash support
 	optdepends = gvfs: GIO trash support
 	optdepends = nvidia-utils: NVIDIA monitoring
 	optdepends = cpupower: CPU frequency control
-	provides = machctrl=3.0.3
+	provides = machctrl=3.0.5
 	conflicts = machctrl
 	conflicts = machctrl-git
 	options = !strip
 	options = !debug
-	source = https://github.com/araujo791/MachCtrl-GTK4/releases/download/v3.0.3/machctrl-3.0.3-x86_64.tar.gz
-	sha256sums = 3109e96982edf99fb169b3e950897ed51edb19bba22d3a2541645265b90d4c96
+	source = https://raw.githubusercontent.com/araujo791/MachCtrl-GTK4/c6af983ac46f54cd01a3472dab57b15fd971035d/dist-aur/machctrl-3.0.5-x86_64.tar.gz
+	sha256sums = e09ae2c0073c15a46fb3ad6619f05a5f248beb395e3a63b03c56d1b299b6f7be
 
 pkgname = machctrl-bin

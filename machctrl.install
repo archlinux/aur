@@ -1,0 +1,17 @@
+post_install() {
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload
+        systemctl enable --now machctrld.service
+    else
+        systemctl enable machctrld.service
+    fi
+}
+post_upgrade() {
+    post_install
+    if [ -d /run/systemd/system ]; then
+        systemctl restart machctrld.service
+    fi
+}
+pre_remove() {
+    systemctl disable --now machctrld.service
+}
