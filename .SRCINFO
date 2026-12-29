@@ -1,6 +1,6 @@
 pkgbase = bigfive-updater
-	pkgdesc = Armored, Smart, Multi-Distro Update Tool for Linux Systems
-	pkgver = 6.2.2
+	pkgdesc = Multi-distro Linux system updater with security features
+	pkgver = 6.5.2
 	pkgrel = 1
 	url = https://github.com/CalmKernelTR/bigfive-updater
 	arch = any
@@ -12,9 +12,11 @@ pkgbase = bigfive-updater
 	optdepends = fwupd: Firmware updates
 	optdepends = snapper: Btrfs/LVM snapshot support
 	optdepends = timeshift: System restore point support
+	optdepends = gnupg: GPG signature verification
 	provides = guncel
 	provides = updater
-	source = bigfive-updater-6.2.2.tar.gz::https://github.com/CalmKernelTR/bigfive-updater/archive/v6.2.2.tar.gz
-	sha256sums = ae8f077512b109fbe1a05999372a36cdde1d3f9a7fd7f9a97d15a0989ad546a3
+	provides = bigfive
+	source = bigfive-updater-6.5.2.tar.gz::https://github.com/CalmKernelTR/bigfive-updater/archive/v6.5.2.tar.gz
+	sha256sums = f30a67d79ea58965d23db855d2d0814317eab594024f6cd49efabe1819d05838
 
 pkgname = bigfive-updater

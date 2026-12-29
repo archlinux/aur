@@ -2,7 +2,7 @@
 # https://github.com/CalmKernelTR/bigfive-updater
 
 pkgname=bigfive-updater
-pkgver=6.2.2
+pkgver=6.5.2
 pkgrel=1
 pkgdesc="Armored, Smart, Multi-Distro Update Tool for Linux Systems"
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=(
 )
 provides=('guncel' 'updater')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('ae8f077512b109fbe1a05999372a36cdde1d3f9a7fd7f9a97d15a0989ad546a3')
+sha256sums=('f30a67d79ea58965d23db855d2d0814317eab594024f6cd49efabe1819d05838')
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
