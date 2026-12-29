@@ -1,0 +1,22 @@
+pkgbase = trellis-cpp-vulkan
+	pkgdesc = TRELLIS.2 image-to-3D in C++/GGML with Vulkan backend
+	pkgver = 0.8.1
+	pkgrel = 1
+	url = https://github.com/pwilkin/trellis.cpp
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = git
+	makedepends = vulkan-headers
+	makedepends = spirv-headers
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = vulkan-icd-loader
+	depends = vulkan-driver
+	provides = trellis-cpp
+	conflicts = trellis-cpp
+	source = trellis-cpp-vulkan::git+https://github.com/pwilkin/trellis.cpp.git#tag=v0.8.1
+	sha256sums = d9ce620b5d80351eba66ca935e204859dd2e487b058f2e81c23ce1ccef4d7a20
+
+pkgname = trellis-cpp-vulkan
