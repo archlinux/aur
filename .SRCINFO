@@ -1,7 +1,7 @@
 pkgbase = openzl
 	pkgdesc = A novel data compression framework
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/facebook/openzl
 	arch = aarch64
 	arch = x86_64
@@ -9,6 +9,8 @@ pkgbase = openzl
 	makedepends = clang
 	makedepends = cmake
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = libopenzl.so=0.2.0
 	source = https://github.com/facebook/openzl/archive/refs/tags/v0.3.0.tar.gz
 	sha256sums = 6e105e5c49187ebf63e0bf62fb3ecb22b628248c0bf55bd40ace434721f394f5
