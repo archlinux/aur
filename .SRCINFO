@@ -1,6 +1,6 @@
 pkgbase = cosmic-comp-git
 	pkgdesc = Compositor for the COSMIC desktop environment
-	pkgver = 1.12.0.r60.gdb026f6
+	pkgver = 1.12.0.r65.gb90ed7e
 	pkgrel = 1
 	url = https://github.com/pop-os/cosmic-comp
 	arch = x86_64
@@ -23,8 +23,6 @@ pkgbase = cosmic-comp-git
 	provides = cosmic-comp
 	conflicts = cosmic-comp
 	source = git+https://github.com/pop-os/cosmic-comp.git
-	source = update_libdisplay-info-rs_to_0.4.patch
 	sha256sums = SKIP
-	sha256sums = 41a6aee5fdedad677465b554090055336fafc6ad528bd6fa60118fbdb3b05f8d
 
 pkgname = cosmic-comp-git

@@ -1,7 +1,7 @@
 # Maintainer: soloturn <soloturn@gmail.com>
 # Co-Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=cosmic-comp-git
-pkgver=1.12.0.r60.gdb026f6
+pkgver=1.12.0.r65.gb90ed7e
 pkgrel=1
 pkgdesc="Compositor for the COSMIC desktop environment"
 arch=('x86_64' 'aarch64')
@@ -27,10 +27,8 @@ makedepends=(
 )
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
-source=('git+https://github.com/pop-os/cosmic-comp.git'
-        'update_libdisplay-info-rs_to_0.4.patch')
-sha256sums=('SKIP'
-            '41a6aee5fdedad677465b554090055336fafc6ad528bd6fa60118fbdb3b05f8d')
+source=('git+https://github.com/pop-os/cosmic-comp.git')
+sha256sums=('SKIP')
 
 pkgver() {
   cd "${pkgname%-git}"
@@ -39,10 +37,6 @@ pkgver() {
 
 prepare() {
   cd "${pkgname%-git}"
-
-  # https://github.com/pop-os/cosmic-comp/pull/3247
-  patch -Np1 -i ../update_libdisplay-info-rs_to_0.4.patch
-
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target host-tuple
 
