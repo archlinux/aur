@@ -1,31 +1,40 @@
 # Maintainer: Will Handley <wh260@cam.ac.uk> (aur.archlinux.org/account/wjhandley)
 pkgname=python-margarine
 _name=${pkgname#python-}
-pkgver=2.2.0
+pkgver=2.4.1
 pkgrel=1
 pkgdesc="Posterior Sampling and Marginal Bayesian Statistics"
 arch=(any)
 url="https://github.com/htjb/margarine"
 license=(MIT)
-groups=()
-depends=(python-tensorflow-probability python-flax python-jax python-optax python-tqdm)
-makedepends=(python-build python-installer)
-provides=()
-conflicts=()
-replaces=()
-backup=()
+depends=(python
+         python-flax
+         python-jax
+         python-optax
+         python-orbax-checkpoint
+         python-tensorflow-probability
+         python-tqdm
+         python-yaml)
+makedepends=(python-build python-installer python-setuptools python-wheel)
+checkdepends=(python-pytest)
 options=(!emptydirs)
-install=
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('11834e65e9de1e6a2b1e872dac5eac6728ba3696ab2dcfaeac8e610f64eeed9e')
+sha256sums=('a636c5244e603f08565d7df561f0ca8c40254ea19366c3fbdd19eb0981d31543')
 
 build() {
-    cd "$srcdir/$_name-$pkgver"
+    cd "$_name-$pkgver"
     python -m build --wheel --no-isolation
 }
 
-package() {
-    cd "$srcdir/$_name-$pkgver"
-    python -m installer --destdir="$pkgdir" dist/*.whl
+check() {
+    cd "$_name-$pkgver"
+    python -m installer --destdir="$PWD/test-site" dist/*.whl
+    local _purelib=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+    PYTHONPATH="$PWD/test-site$_purelib" python -P -m pytest tests
 }
 
+package() {
+    cd "$_name-$pkgver"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
