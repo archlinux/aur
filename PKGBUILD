@@ -1,6 +1,6 @@
 # Maintainer: Arzet Ro <arzeth0@gmail.com>
 pkgname=python-deepspeed
-pkgver=0.20.2
+pkgver=0.20.4
 pkgrel=1
 pkgdesc="DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective."
 #depends=(python python-hjson ninja python-numpy python-packaging python-psutil python-py-cpuinfo python-pydantic python-pynvml python-pytorch python-tqdm)
@@ -54,10 +54,11 @@ optdepends=(
 arch=('x86_64') # same as python-pytorch, python-torchvision
 url="https://github.com/deepspeedai/DeepSpeed"
 license=('Apache-2.0')
-# 204 MiB, but building takes ~5 sec,
-# and .pkg.tar.zst is 4 MiB (if `-18` is passed to `zstd`)
+# Downloaded .tar.gz is 193 MiB, but building takes ~5 sec;
+# and .pkg.tar.zst is 4 MiB if `-18` is passed to `zstd`
+# in your `/etc/makepkg.conf`'s `COMPRESSZST=`.
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha384sums=('4969b8db5ff4018314e1e6d0daaebe07ebf6a0bd1f083c080dafb2e472c37938cd6a3b7e7feb10a40e46f0cd096a5fb3')
+sha384sums=('92bfcd44edb8f66b26f6a9dbc4cd03681367a4342602da732b845706e0bfc1c802e8867ede8a4fea62754cb7037cf3bf')
 
 prepare() {
 	cd "${srcdir}/DeepSpeed-$pkgver"
