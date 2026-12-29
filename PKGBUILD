@@ -1,7 +1,7 @@
 # Maintainer: AzPepoze <https://github.com/AzPepoze>
 pkgname=gdrive-bisync-git
 _name=gdrive-bisync
-pkgver=0.1.7.r1.g4f262d9
+pkgver=0.1.9.r2.g9d1fa2a
 pkgrel=1
 pkgdesc='Two-way sync between a local folder and Google Drive, with a terminal UI (latest commit)'
 arch=('x86_64' 'aarch64')
