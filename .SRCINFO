@@ -1,0 +1,24 @@
+pkgbase = quorate-bin
+	pkgdesc = Desktop client for Proxmox VE clusters (prebuilt)
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/mtnezm/quorate
+	arch = x86_64
+	license = MIT
+	depends = dbus
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libayatana-appindicator
+	depends = libgcc
+	depends = webkit2gtk-4.1
+	optdepends = org.freedesktop.secrets: store API tokens (required to add clusters)
+	provides = quorate=0.3.0
+	conflicts = quorate
+	options = !strip
+	options = !debug
+	source = https://github.com/mtnezm/quorate/releases/download/v0.3.0/quorate-0.3.0-1-x86_64.tar.gz
+	sha256sums = 19f5e1f75ecb7b8ae646e0e846a133b6f13fbcabcda30d87653db7e378b84c1b
+
+pkgname = quorate-bin
