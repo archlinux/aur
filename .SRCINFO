@@ -1,13 +1,13 @@
 pkgbase = krux-installer-bin
 	pkgdesc = A GUI based application to flash Krux firmware on K210 based devices.
 	pkgver = 0.0.25
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/selfcustody/krux-installer
 	arch = x86_64
 	license = MIT
-	depends = zlib-ng-compat
+	makedepends = imagemagick
+	depends = zlib
 	depends = hicolor-icon-theme
-	optdepends = imagemagick
 	provides = krux-installer=0.0.25
 	conflicts = krux-installer
 	source = krux-installer-0.0.25.deb::https://github.com/selfcustody/krux-installer/releases/download/v0.0.25/krux-installer_0.0.25_amd64.deb
