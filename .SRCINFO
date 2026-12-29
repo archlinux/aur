@@ -1,6 +1,6 @@
 pkgbase = ferrune-bin
 	pkgdesc = Native Matrix chat client built with Rune (prebuilt)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/adhi-thirumala/ferrune
 	arch = x86_64
@@ -34,11 +34,11 @@ pkgbase = ferrune-bin
 	optdepends = gst-plugins-bad: more video formats
 	optdepends = geoclue: sharing your own location
 	optdepends = hunspell: spell check dictionaries
-	provides = ferrune=0.3.0
+	provides = ferrune=0.4.0
 	conflicts = ferrune
 	options = !strip
 	options = !debug
-	source = https://github.com/adhi-thirumala/ferrune/releases/download/v0.3.0/ferrune-0.3.0-1-x86_64.pkg.tar.zst
-	sha256sums = c661da7362d76e2378aeba2481b4dcab491a83a32d166791ab66a94f5afeb242
+	source = https://github.com/adhi-thirumala/ferrune/releases/download/v0.4.0/ferrune-0.4.0-1-x86_64.pkg.tar.zst
+	sha256sums = 33c763a9cf25f325bde83e2c07a407b523d3fca0e70155279d0c8e15858c4adb
 
 pkgname = ferrune-bin
