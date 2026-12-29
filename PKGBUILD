@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=scale_tail-bin
-pkgver=0.8.5
+pkgver=0.8.6
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/scale_tail'
@@ -15,9 +15,9 @@ provides=("scale_tail=$pkgver")
 conflicts=('scale_tail' 'uq<0.3.41')
 install='scale_tail-bin.install'
 options=('!strip' '!debug')
-source=('scale_tail-0.8.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scale_tail/releases/download/v0.8.5/scale_tail-0.8.5-1-x86_64.pkg.tar.zst')
+source=('scale_tail-0.8.6-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scale_tail/releases/download/v0.8.6/scale_tail-0.8.6-1-x86_64.pkg.tar.zst')
 noextract=("${source[@]%%::*}")
-sha256sums=('47b5e0d8ebeee331bd80bed7010ce045cd348cec1a471837881a1cf64ebfccb4')
+sha256sums=('b1cbde3b31ebd6706c217a1429aadbcfae99b59302e6db47a4fd9ef9e1701193')
 
 package() {
     bsdtar -xpf "$srcdir/${source[0]%%::*}" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
