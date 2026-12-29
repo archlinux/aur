@@ -1,7 +1,7 @@
 # Maintainer: Borys Kharchenko <arximus88@gmail.com>
 
 pkgname=figma-linux-next-bin
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="Unofficial Figma desktop app for Linux with bundled Electron — prebuilt binary"
 arch=('x86_64')
@@ -30,7 +30,7 @@ source=(
   "figma-linux-next.desktop"
 )
 sha256sums=(
-  'c9f473c6192e434c5debaafbab456694b97d1faedda4fafbd08db54025d4ee1f'
+  '4e8e7e274af2488702910f469b7468fb3a953b4cf432bd25bb8f596659a847fd'
   'SKIP'
 )
 noextract=("figma-linux-next-${pkgver}.zip")

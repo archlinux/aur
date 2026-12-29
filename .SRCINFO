@@ -1,6 +1,6 @@
 pkgbase = figma-linux-next-bin
 	pkgdesc = Unofficial Figma desktop app for Linux with bundled Electron — prebuilt binary
-	pkgver = 0.27.0
+	pkgver = 0.28.0
 	pkgrel = 1
 	url = https://github.com/arximus88/figma-linux-next
 	arch = x86_64
@@ -19,10 +19,10 @@ pkgbase = figma-linux-next-bin
 	optdepends = libappindicator-gtk3: for system tray icon support
 	provides = figma-linux-next
 	conflicts = figma-linux-next
-	noextract = figma-linux-next-0.27.0.zip
-	source = figma-linux-next-0.27.0.zip::https://github.com/arximus88/figma-linux-next/releases/download/v0.27.0/figma-linux-next_0.27.0_linux_x64.zip
+	noextract = figma-linux-next-0.28.0.zip
+	source = figma-linux-next-0.28.0.zip::https://github.com/arximus88/figma-linux-next/releases/download/v0.28.0/figma-linux-next_0.28.0_linux_x64.zip
 	source = figma-linux-next.desktop
-	sha256sums = c9f473c6192e434c5debaafbab456694b97d1faedda4fafbd08db54025d4ee1f
+	sha256sums = 4e8e7e274af2488702910f469b7468fb3a953b4cf432bd25bb8f596659a847fd
 	sha256sums = SKIP
 
 pkgname = figma-linux-next-bin
