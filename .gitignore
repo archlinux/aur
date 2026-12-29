@@ -1,0 +1,14 @@
+# makepkg working directories
+src/
+pkg/
+
+# Built package archives
+*.pkg.tar
+*.pkg.tar.*
+
+# Downloaded source archives
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.tar.bz2
+*.tgz

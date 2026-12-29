@@ -1,0 +1,19 @@
+pkgbase = python-ziglang
+	pkgdesc = Zig is a general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software (built from zig-pypi source)
+	pkgver = 0.17.1
+	pkgrel = 1
+	url = https://codeberg.org/ziglang/zig-pypi
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = python-wheel
+	makedepends = python-installer
+	depends = python
+	source = zig-pypi-main.tar.gz::https://codeberg.org/ziglang/zig-pypi/archive/main.tar.gz
+	sha256sums = fc5296a563149daa475969c9aaea5c09b719f74b39814cc4bbc719f124436754
+	source_x86_64 = zig-x86_64-linux-0.17.1.tar.xz::https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz
+	sha256sums_x86_64 = 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
+	source_aarch64 = zig-aarch64-linux-0.17.1.tar.xz::https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz
+	sha256sums_aarch64 = a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795
+
+pkgname = python-ziglang
