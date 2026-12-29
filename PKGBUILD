@@ -5,7 +5,7 @@
 # placeholders.
 
 pkgname=ladybird-nightly-bin
-pkgver=r106250.0f8d06433d
+pkgver=r106673.ebac2eb110
 pkgrel=1
 pkgdesc='Truly independent web browser, prebuilt from the latest master'
 arch=(x86_64)
@@ -35,7 +35,7 @@ _repo=rodneyosodo/PKGBUILDs
 _file="ladybird-nightly-$pkgver-$CARCH.pkg.tar.zst"
 source=("$_file::https://github.com/$_repo/releases/download/ladybird-nightly-$pkgver/$_file")
 noextract=("$_file")
-sha256sums=('1cbcc2c890316451f37f737f97e95673e2d11051d657c8342b674c2104d18a2c')
+sha256sums=('7f8aa50f1e9eb21e923c0f435320065480482784a703d4f2e92b502f01cc5849')
 
 package() {
   bsdtar -xf "$srcdir/$_file" -C "$pkgdir" \
