@@ -1,6 +1,6 @@
 pkgbase = firedragon-catppuccin-bin
 	pkgdesc = FireDragon is a cross-platform, feature-rich and privacy-focused web browser
-	pkgver = 13.15.2
+	pkgver = 13.15.3
 	pkgrel = 1
 	epoch = 2
 	url = https://gitlab.com/garuda-linux/firedragon/firedragon13
@@ -47,14 +47,14 @@ pkgbase = firedragon-catppuccin-bin
 	provides = firedragon
 	conflicts = firedragon
 	replaces = firedragon-catppuccin-next-bin
-	noextract = firedragon-catppuccin-v13.15.2.linux-x64.tar.xz
-	noextract = firedragon-catppuccin-v13.15.2.linux-arm64.tar.xz
+	noextract = firedragon-catppuccin-v13.15.3.linux-x64.tar.xz
+	noextract = firedragon-catppuccin-v13.15.3.linux-arm64.tar.xz
 	options = !emptydirs
-	source = firedragon::git+https://gitlab.com/garuda-linux/firedragon/firedragon13.git#tag=v13.15.2
-	sha256sums = ba70136ca6f1e3a72e3ff2dc5996835c64163de7ef67d708dbc902d347e11d5f
-	source_x86_64 = firedragon-catppuccin-v13.15.2.linux-x64.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.2/downloads/firedragon-catppuccin.linux-x64.tar.xz
-	sha256sums_x86_64 = 447c1254161befd5e10582d0fe172dc5ab9c8b2d349d80055af1ca088d8bf795
-	source_aarch64 = firedragon-catppuccin-v13.15.2.linux-arm64.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.2/downloads/firedragon-catppuccin.linux-arm64.tar.xz
-	sha256sums_aarch64 = f6cabfa3f4ef880a361a6cc2bdca161c1c2c24455542859c1402a9fe9aece9c6
+	source = firedragon::git+https://gitlab.com/garuda-linux/firedragon/firedragon13.git#tag=v13.15.3
+	sha256sums = 0ed75b4b620e43a84a4880c7bda97cc6a8b3e495201e5b4d4b49d528fdd2baf3
+	source_x86_64 = firedragon-catppuccin-v13.15.3.linux-x64.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.3/downloads/firedragon-catppuccin.linux-x64.tar.xz
+	sha256sums_x86_64 = 84c36951d029ba9796b00f8acfeff27aaa7f4594cad2094bd0350233ddbfca92
+	source_aarch64 = firedragon-catppuccin-v13.15.3.linux-arm64.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.3/downloads/firedragon-catppuccin.linux-arm64.tar.xz
+	sha256sums_aarch64 = 94c971369d53afc6d646edf59f109f5da24d43dc851a8da043339be20f4b330e
 
 pkgname = firedragon-catppuccin-bin

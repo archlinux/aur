@@ -1,7 +1,7 @@
 # Maintainer: Stefan Wimmer <info@stefanwimmer128.xyz>
 
 _pkgname=firedragon
-_pkgver=13.15.2
+_pkgver=13.15.3
 _branding=catppuccin
 
 __pkgname=$_pkgname-catppuccin
@@ -70,9 +70,9 @@ noextract=(
 source=($_pkgname::git+$url.git#tag=v$_pkgver)
 source_x86_64=($__pkgname-v$_pkgver.linux-x64.tar.xz::$url/-/releases/v$_pkgver/downloads/$__pkgname.linux-x64.tar.xz)
 source_aarch64=($__pkgname-v$_pkgver.linux-arm64.tar.xz::$url/-/releases/v$_pkgver/downloads/$__pkgname.linux-arm64.tar.xz)
-sha256sums=('ba70136ca6f1e3a72e3ff2dc5996835c64163de7ef67d708dbc902d347e11d5f')
-sha256sums_x86_64=('447c1254161befd5e10582d0fe172dc5ab9c8b2d349d80055af1ca088d8bf795')
-sha256sums_aarch64=('f6cabfa3f4ef880a361a6cc2bdca161c1c2c24455542859c1402a9fe9aece9c6')
+sha256sums=('0ed75b4b620e43a84a4880c7bda97cc6a8b3e495201e5b4d4b49d528fdd2baf3')
+sha256sums_x86_64=('84c36951d029ba9796b00f8acfeff27aaa7f4594cad2094bd0350233ddbfca92')
+sha256sums_aarch64=('94c971369d53afc6d646edf59f109f5da24d43dc851a8da043339be20f4b330e')
 
 package() {
   mkdir -p "$pkgdir/usr/lib"
