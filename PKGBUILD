@@ -4,7 +4,7 @@ pkgname=ttf-pliant-hinted
 _nfver=3.5.1
 _gfcommit=d50d12f162efc7bde4ce60f64b03949c56c9f317   # google/fonts: ofl/pliant
 pkgver=1.000
-pkgrel=1
+pkgrel=2
 pkgdesc='Pliant variable fonts (wght 100-900, wdth 100-125, Latin/Greek/Cyrillic, upright and italic) by Non Foundry, tuned with fonttune, optionally static / Nerd Fonts patched'
 url='https://fonts.google.com/specimen/Pliant'
 arch=('any')
@@ -29,12 +29,12 @@ sha256sums=('11cb215c4380f2e7e4cb40e38cf799cba36faf89dae69a688eb7cca6f30f0915'
             'b20d21c35b3cf632caee80c7aad2c74a2a405a70544acc561cce4a60238874ee'
             '42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a'
             'SKIP'
-            'a1461c3a35a2c8e728802bd844bbdd3cd8087b1c19a5a7538c1b2c40bca2e7e3'
-            '431941af7aa7456e69c7fcb54537287a9c0d13404d58d66507f60d1e5f419554')
+            '30fca9490caa518104c724f56abb3f6dd2b7a116bd1cc84ab27e8304c9b0fa4a'
+            '33a2f5801e9cbd79a43dc1436776c3cf84456147b0dc60561a23a6a3c8762bd2')
 
 # Pliant (Non Foundry / Jona Saucedo, Google Fonts, OFL) is a sans-serif in two
 # variable fonts (upright and italic), wght 100-900 and wdth 100-125. The
-# default instance is Thin (wght 100). Latin, Greek (with polytonic), Cyrillic.
+# default instance is Thin (wght 100). Latin, Greek (monotonic, polytonic incomplete), Cyrillic.
 #
 # Tuning (hinting, gasp, features, ...) is done by fonttune
 # (https://github.com/gaou-piou/fonttune), which asks in prepare(); every key can
