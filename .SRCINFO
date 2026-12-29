@@ -1,6 +1,6 @@
 pkgbase = keepkey-vault-appimage
 	pkgdesc = Desktop companion app for the KeepKey hardware wallet.
-	pkgver = 1.7.8
+	pkgver = 1.7.10
 	pkgrel = 1
 	url = https://www.keepkey.com/
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = keepkey-vault-appimage
 	depends = keepkey-udev
 	depends = gtk3
 	depends = nss
-	noextract = KeepKey-Vault-1.7.8.AppImage
+	noextract = KeepKey-Vault-1.7.10.AppImage
 	options = !strip
-	source = https://github.com/keepkey/keepkey-vault/releases/download/v1.7.8/KeepKey-Vault-x86_64.AppImage
-	sha256sums = b9ef50a0e9e4ec586ad2939a2375404febc77662ab43268455d219d1b612adef
+	source = https://github.com/keepkey/keepkey-vault/releases/download/v1.7.10/KeepKey-Vault-x86_64.AppImage
+	sha256sums = 1322dd0ee6a12f9b61872674183a3c75189de0030201b7da90711bc6c1bc1137
 
 pkgname = keepkey-vault-appimage
