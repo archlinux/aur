@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=terax
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Lightweight AI-native terminal emulator (ADE) built with Tauri 2 and React"
 arch=('x86_64')
@@ -37,7 +37,7 @@ options=('!lto' '!debug' '!strip')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "libghostty-vt-1.1.0.tar.gz::https://release.files.ghostty.org/libghostty-vt/1.1.0/libghostty-vt-1.1.0.tar.gz"
         "libghostty-vt-1.1.0-deps.tar.gz::https://release.files.ghostty.org/libghostty-vt/1.1.0/libghostty-vt-1.1.0-deps.tar.gz")
-sha256sums=('b128c3e1cff11b47c9feb76d19a6de5220886bf090b41a9e5c8a7ed186f1a9c2'
+sha256sums=('fbe516aa246a01374b212529b207a66b12fa1272bfecd13552096d1081ab59cb'
             'e6bc7f1299b57c74c61fbf8d8a05cc102974d0a848731dae568bb7a362eee570'
             'a4165a3ad16193a0740eb77d1b1379d43cfd90f42d42a89bf74ce21794eb5ac8')
 
