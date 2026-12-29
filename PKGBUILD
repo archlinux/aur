@@ -1,6 +1,6 @@
 # Maintainer: Kolimi <ci@kolimi.local>
 pkgname=kolimi-desktop
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Kolimi desktop client: modern native Rust UI for self-hosted files and sync"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gtk4>=4.14')
 makedepends=('rust' 'clang' 'pkgconf')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/chaitanyayeleti/kolimi/archive/refs/tags/desktop-v$pkgver.tar.gz")
-sha256sums=('cf720a1418e8617cef5c6e67d29335cb352f2853d231b8a24cea7c86e0faaa90')
+sha256sums=('0f170b47d56cccdd8b7ee722460e5c62d45c91a75eb799ba7ae2928af63ef706')
 source_x86_64=("nsh-$pkgver-linux-x86_64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-x86_64.tar.gz")
 sha256sums_x86_64=('2458511b198e31e2c561a5ca4ac34bc84d0f4bcf3359eff6980d3c23385087b5')
 source_aarch64=("nsh-$pkgver-linux-arm64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-arm64.tar.gz")
