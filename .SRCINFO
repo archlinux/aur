@@ -1,13 +1,13 @@
 pkgbase = kdotool-git
 	pkgdesc = xdotool-like for KDE Wayland
-	pkgver = v0.2.1.r51.gc0fff47
-	pkgrel = 2
+	pkgver = v0.2.1.r64.gbe03ce9
+	pkgrel = 1
 	url = https://github.com/jinliu/kdotool
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cargo
 	depends = dbus
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = kdotool
 	conflicts = kdotool

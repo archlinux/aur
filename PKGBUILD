@@ -1,7 +1,7 @@
 # Maintainer: Bruno Miguel <bruno@privacyrequired.com>
 pkgname=kdotool-git
-pkgver=v0.2.1.r51.gc0fff47
-pkgrel=2
+pkgver=v0.2.1.r64.gbe03ce9
+pkgrel=1
 pkgdesc="xdotool-like for KDE Wayland"
 arch=("x86_64")
 url="https://github.com/jinliu/kdotool"
@@ -9,7 +9,7 @@ source=("git+https://github.com/jinliu/kdotool")
 license=("Apache-2.0")
 depends=("plasma-wayland-protocols")
 makedepends=("git" "rust" "cargo")
-depends=("dbus" "gcc-libs" "glibc")
+depends=("dbus" "libgcc" "glibc")
 makedepends=("cargo")
 provides=("kdotool")
 conflicts=("kdotool")
