@@ -11,7 +11,7 @@
 
 pkgbase=ptui
 pkgname=ptui-bin
-pkgver=2.9.0
+pkgver=2.9.1
 pkgrel=1
 pkgdesc="Picture TUI - terminal image viewer with a file browser and live previews"
 url="https://github.com/narbs/ptui"
@@ -21,7 +21,7 @@ provides=("ptui")
 conflicts=("ptui")
 depends=("chafa" "imagemagick" "jp2a")
 source=("https://github.com/narbs/ptui/releases/download/v$pkgver/ptui-$pkgver-x86_64.tar.gz")
-sha256sums=("d56b7499ef6642de9e4a01d869e92806248747a3ef715ffbf306a58eea32a9fb")
+sha256sums=("ce26af18bb8a9ed86d0d3322f170cca4bc96b3b7500437a3cf31bfa8c10556d6")
 
 package() {
     install -Dm755 ptui -t "$pkgdir/usr/bin"
