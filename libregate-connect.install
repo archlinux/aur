@@ -1,0 +1,15 @@
+_unit=/etc/systemd/system/clod-clash-service.service
+
+# The app registers the TUN service itself; the package only keeps its copy current.
+post_upgrade() {
+  if [ -f "$_unit" ] && [ -d /run/systemd/system ]; then
+    /usr/bin/clod-clash-service-install >/dev/null 2>&1 ||
+      echo 'The TUN service was not updated: open LibreGate Connect to repair it.'
+  fi
+}
+
+pre_remove() {
+  if [ -f "$_unit" ]; then
+    /usr/bin/clod-clash-service-uninstall >/dev/null 2>&1 || true
+  fi
+}
