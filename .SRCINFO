@@ -1,6 +1,6 @@
 pkgbase = dircmp
 	pkgdesc = Terminal TUI for comparing two directories side by side
-	pkgver = 1.8.1
+	pkgver = 1.8.2
 	pkgrel = 1
 	url = https://github.com/ilyasturki/dircmp
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = dircmp
 	depends = libgcc
 	optdepends = rclone: remote directory support
 	conflicts = dircmp-bin
-	source = dircmp-1.8.1.tar.gz::https://github.com/ilyasturki/dircmp/archive/v1.8.1.tar.gz
-	sha256sums = 99671db73683854b9ac8dff0373f747a35b58302c0b4fc158841ddcceba1ac5d
+	source = dircmp-1.8.2.tar.gz::https://github.com/ilyasturki/dircmp/archive/v1.8.2.tar.gz
+	sha256sums = d4e96fdab7580d02e90b8791cb94ece4c5d45de742227bf39537883a2945db35
 
 pkgname = dircmp
