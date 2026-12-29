@@ -2,7 +2,7 @@
 
 pkgname=enola-code-graph-bin
 _upstream=enola
-pkgver=0.5.10
+pkgver=0.5.11
 pkgrel=1
 pkgdesc="Code graph and architecture check with an MCP server for coding agents"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ options=('!strip' '!debug')
 _url="https://github.com/enola-labs/${_upstream}/releases/download/v${pkgver}"
 
 source_x86_64=("${_url}/${_upstream}-${pkgver}-linux-amd64.tar.gz")
-sha256sums_x86_64=('cf16968488bfd88e857d3b21adae0361d4fbdb1e2d639ab34cb0570ebef4a476')
-sha256sums_aarch64=('6c17ebedfc4f81521adde1d72433a9ccad20f00fc44169f959e7f99a2f8b0cf9')
+sha256sums_x86_64=('f72a3324d8967ddd7cb39503583e8439767e1a0d7ff10eea015020a3ab60cec2')
+sha256sums_aarch64=('30a160ea745c86f73cdae262fe45720901c5d506a592ce1289c11fad20b77b6d')
 
 source_aarch64=("${_url}/${_upstream}-${pkgver}-linux-arm64.tar.gz")
 
