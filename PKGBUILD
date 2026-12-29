@@ -1,6 +1,6 @@
 # Maintainer: massiveadam <massiveadam@users.noreply.github.com>
 pkgname=massiveeq
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc='Per-device parametric EQ for PipeWire, with a GTK4 editor'
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('carla: native VST3/LV2 microphone plugin hosting'
 options=('!debug' '!lto')
 install=massiveeq.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/massiveadam/massiveeq/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('828f449068144dae2dd270b769218002da1e8fc486237087771b0fbfc0a7e697')
+sha256sums=('360685bb71234c5b76f19be87e7845feee8cbe1f10bbbe9376255454f06cf2d0')
 
 prepare() {
   cd "$pkgname-$pkgver"
