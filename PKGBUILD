@@ -2,7 +2,7 @@
 
 _pkgname=playontv
 pkgname=${_pkgname}-git
-pkgver=1.5.0.r94.g08e1f05
+pkgver=1.6.0.r110.g18e1f05
 pkgrel=1
 pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with native Live TV/IPTV, remote, built-in gamepad mouse, and PWA support (Now TeleBento - transitional package)"
 arch=('any')
