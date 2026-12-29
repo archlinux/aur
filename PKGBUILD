@@ -1,7 +1,7 @@
 # Maintainer: Oliver Schantz (frequency403)
 
 pkgname=openssh-gui-git
-pkgver=3.5.0 # x-release-please-version
+pkgver=3.6.0 # x-release-please-version
 pkgrel=1
 pkgdesc="SSH key manager with a GUI: keys, SSH config, known_hosts, authorized_keys and SSH agent (built from the latest source)"
 arch=('x86_64')
@@ -9,7 +9,8 @@ url="https://frequency403.github.io/OpenSSH-GUI/"
 license=('MIT')
 # The X11 libraries and fontconfig are loaded at run time, so namcap does not find them.
 depends=('fontconfig' 'gcc-libs' 'glibc' 'hicolor-icon-theme' 'icu' 'krb5' 'libice' 'libsm' 'libx11' 'libxcursor' 'libxext' 'libxi' 'libxrandr' 'openssl')
-makedepends=('git' 'dotnet-sdk-10.0')
+# Every .NET SDK from version 11 can build the application, see global.json.
+makedepends=('git' 'dotnet-sdk>=11.0')
 optdepends=('openssh: SSH agent')
 provides=("openssh-gui=${pkgver}")
 conflicts=('openssh-gui')
