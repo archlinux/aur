@@ -1,6 +1,6 @@
 # Maintainer: Pol Rivero <aur at polrivero dot com>
 pkgname=pkgstate
-pkgver=0.2.6
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="The perfect companion your dotfiles repo: declaratively define your installed packages, systemd services, and user groups"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/pol-rivero/pkgstate/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('ef15c6a4eb4fa73d7976117c5ea4b233eea4344996f8179d091d202983530ce9')
+sha256sums=('56649bf5491c4af6c7f1d523f3e3b177b84fab5131380107e42f1ddbe91582a3')
 
 build() {
     tar -xzf "${pkgname}-${pkgver}.tar.gz"
