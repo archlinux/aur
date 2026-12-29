@@ -1,6 +1,6 @@
 pkgbase = jitsi-meet-turnserver
 	pkgdesc = Jitsi Meet Prosody Plugins
-	pkgver = 1.0.9442
+	pkgver = 1.0.9754
 	pkgrel = 1
 	url = https://jitsi.org/jitsi-meet/
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = jitsi-meet-turnserver
 	makedepends = git
 	optdepends = coturn
 	options = !strip
-	source = jitsi-meet-turnserver::git+https://github.com/jitsi/jitsi-meet#tag=9442
-	sha256sums = 9ec2f95a4304e8f3053d4cac53de82c5c5f999938c186f99a58eb00edf9869f8
+	source = jitsi-meet-turnserver::git+https://github.com/jitsi/jitsi-meet#tag=9754
+	sha256sums = ceebb5e99a426e6d1a643daf0430f4c140153d44ca6334b54d1e6ae2d2aa6fb3
 
 pkgname = jitsi-meet-turnserver

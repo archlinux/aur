@@ -2,8 +2,8 @@
 
 _basename=jitsi-meet
 _pkgname=turnserver
-_tag=9442
-_version=1.0.9442
+_tag=9754
+_version=1.0.9754
 
 pkgname=${_basename}-${_pkgname}
 pkgver=${_version}
@@ -28,4 +28,4 @@ package() {
 	cd "$srcdir/$pkgname"
 	install -Dm644 -t "${pkgdir}/usr/share/doc/${pkgname}" doc/debian/jitsi-meet-turn/turnserver.conf doc/debian/jitsi-meet/jitsi-meet.conf
 }
-sha256sums=('9ec2f95a4304e8f3053d4cac53de82c5c5f999938c186f99a58eb00edf9869f8')
+sha256sums=('ceebb5e99a426e6d1a643daf0430f4c140153d44ca6334b54d1e6ae2d2aa6fb3')
