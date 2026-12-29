@@ -1,21 +1,22 @@
 pkgbase = switchhosts-bin
 	pkgdesc = Switch hosts quickly!
-	pkgver = 5.0.3
+	pkgver = 5.0.4
 	pkgrel = 1
 	url = https://switchhosts.app/
 	arch = aarch64
 	arch = x86_64
 	license = Apache-2.0
+	makedepends = imagemagick
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = switchhosts=5.0.3
+	provides = switchhosts=5.0.4
 	conflicts = switchhosts
-	source_aarch64 = switchhosts-5.0.3-aarch64.rpm::https://github.com/oldj/SwitchHosts/releases/download/v5.0.3/SwitchHosts-5.0.3-linux-aarch64.rpm
-	sha256sums_aarch64 = 32acac9dbb3490e3e69290eb0fcd59a3efbc33db937c98106458f0a55f9e803d
-	source_x86_64 = switchhosts-5.0.3-x86_64.rpm::https://github.com/oldj/SwitchHosts/releases/download/v5.0.3/SwitchHosts-5.0.3-linux-x86_64.rpm
-	sha256sums_x86_64 = 6f303165f01d6e76812ce79418aa9f97314297096e0aed62b20b3caa3ccf0e44
+	source_aarch64 = switchhosts-5.0.4-aarch64.deb::https://github.com/oldj/SwitchHosts/releases/download/v5.0.4/SwitchHosts-5.0.4-linux-arm64.deb
+	sha256sums_aarch64 = 4e7bc3a7db45c13eeef822aadc1aa3a7aff4a361e04bd378479b37499e96910c
+	source_x86_64 = switchhosts-5.0.4-x86_64.deb::https://github.com/oldj/SwitchHosts/releases/download/v5.0.4/SwitchHosts-5.0.4-linux-amd64.deb
+	sha256sums_x86_64 = d0e6efade2b5229c20780ecd183d669c193b15055eb19601e7523ea688c7f640
 
 pkgname = switchhosts-bin
