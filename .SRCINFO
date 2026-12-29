@@ -1,6 +1,6 @@
 pkgbase = foxtune-bin
 	pkgdesc = Open source ECU tuning for Speeduino and rusEFI
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/N1kO23/FoxTune
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = foxtune-bin
 	conflicts = foxtune
 	options = !strip
 	options = !debug
-	source = https://github.com/N1kO23/FoxTune/releases/download/v0.3.1/foxtune-linux-x64-0.3.1.tar.gz
-	sha256sums = e1e11cdbd9d083b09903adfeda2633da4b0fac3365dcc3a1389bac65ddc9a549
+	source = https://github.com/N1kO23/FoxTune/releases/download/v0.3.2/foxtune-linux-x64-0.3.2.tar.gz
+	sha256sums = f83392f5d5efde9befeb00fbb3d25d6e06bf48116456768d0811f66bbefddf30
 
 pkgname = foxtune-bin
