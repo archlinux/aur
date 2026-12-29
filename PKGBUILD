@@ -2,7 +2,7 @@
 # Maintainer: Nicholas Heyer <nick at heyer dot app>
 
 pkgname='nebu'
-pkgver=1.5.8
+pkgver=1.5.9
 pkgrel=1
 pkgdesc='Model storage, inference runtime management, and API gateway'
 url='https://github.com/lotekrelay/nebu'
@@ -15,7 +15,7 @@ makedepends=('go>=1.27' 'nodejs>=24' 'npm' 'buf' 'make')
 optdepends=('git: git model sources' 'cmake: building llama.cpp and stable-diffusion.cpp' 'gcc: compiling inference runtimes' 'python: Python inference runtimes' 'python-pip: installing Python inference runtimes' 'cuda: building CUDA inference runtimes' 'nvidia-utils: NVIDIA device probing' 'hip-runtime-amd: AMD inference runtimes' 'rocm-smi-lib: AMD device probing' 'docker: optional container build sandbox')
 backup=('etc/nebu/config.yaml')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/lotekrelay/nebu/releases/download/v${pkgver}/nebu_${pkgver}_source.tar.gz")
-sha256sums=('8fc6214ab7ee052757f932e656e1402762faa1ca60cec13242c7fe4fa65cf946')
+sha256sums=('24ca585ad2a8fefdf75ed0c494f7b2d8eb14a90a9b8ecc52756f0cdc2162a60e')
 prepare() {
   export GOTOOLCHAIN=local
   go mod download

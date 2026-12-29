@@ -1,6 +1,6 @@
 pkgbase = nebu
 	pkgdesc = Model storage, inference runtime management, and API gateway
-	pkgver = 1.5.8
+	pkgver = 1.5.9
 	pkgrel = 1
 	url = https://github.com/lotekrelay/nebu
 	arch = aarch64
@@ -25,7 +25,7 @@ pkgbase = nebu
 	conflicts = nebu-bin
 	provides = nebu
 	
-	source = https://github.com/lotekrelay/nebu/releases/download/v1.5.8/nebu_1.5.8_source.tar.gz
-	sha256sums = 8fc6214ab7ee052757f932e656e1402762faa1ca60cec13242c7fe4fa65cf946
+	source = https://github.com/lotekrelay/nebu/releases/download/v1.5.9/nebu_1.5.9_source.tar.gz
+	sha256sums = 24ca585ad2a8fefdf75ed0c494f7b2d8eb14a90a9b8ecc52756f0cdc2162a60e
 	
 pkgname = nebu
