@@ -1,8 +1,8 @@
 # Maintainer: mtnezm <https://aur.archlinux.org/account/mtnezm>
 
 pkgname=quorate
-pkgver=0.3.0
-pkgrel=2
+pkgver=0.4.0
+pkgrel=1
 pkgdesc="Desktop client for Proxmox VE clusters"
 arch=('x86_64')
 url="https://github.com/mtnezm/quorate"
@@ -22,7 +22,7 @@ optdepends=('org.freedesktop.secrets: store API tokens (required to add clusters
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Filled in when a release is published to the AUR (.github/workflows/aur.yml).
-sha256sums=('88fe922369539c92f5cb08962e0c5611152f2e237fe0ea102476465bf0021678')
+sha256sums=('bef09bd9412f9e75fd0ed77e9ec86f739eab558fbf077f2351c69747b25d6169')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -40,8 +40,7 @@ build() {
 check() {
   cd "$pkgname-$pkgver/src-tauri"
   export CARGO_TARGET_DIR="$PWD/target"
-  # Its pretend server can hang up too early in 0.3.0. Fixed after it; drop the skip then.
-  cargo test --frozen -- --skip upload_streams_the_file_in_proxmox_order
+  cargo test --frozen
 }
 
 package() {
