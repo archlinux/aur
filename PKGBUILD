@@ -2,7 +2,7 @@
 # Contributor: Celogeek <private-4zokpdq6@mrhyde.xyz>
 
 _basename=jicofo
-_version=1.0+1205
+_version=1.0+1251
 
 _pkgbase=${_basename}
 pkgname=${_pkgbase}-bin
@@ -69,11 +69,11 @@ package() {
         install -Dm644 "sysusers.conf" "${pkgdir}/usr/lib/sysusers.d/${_pkgbase}.conf"
         install -Dm644 "tmpfiles.conf" "${pkgdir}/usr/lib/tmpfiles.d/${_pkgbase}.conf"
 }
-sha256sums=('0c37e9ea3e2e3ecd12b57b0363a41421a558616a9b5b0732d4abd612611644e4'
+sha256sums=('af8b281f52679eb3af4f28b6cc2dcbc92242170a9d50fd4984df6567722c7557'
             '77f2e2d62e9fe38188f41b063496cc10970cc989ed620a64a2251d986d6ac253'
-            '37ba948c4f54dcb3f9b71cbb4596c4612dfd76caf65fef0ef8d7059926255dac'
-            'b22a8df91cde1956969bd3a6fd293bea01be54713649ed0fd39e847b1eb61886'
-            '6b19c84002aa096fe17e6707bc366c03872bbc349e699b4aafdc3220fec5267b'
+            '90e00e8b91a9449b375ceb6e3373365a0f8ad84a94105f44b515a0719b4452f8'
+            'a1bac594dacecc99505c7870f052877f5b0e01896cd92e4fc08481fa456ccaf4'
+            '167245974f06a67f98f8a07876799d03e14ed9c631249f3f0c9b827d97b95bd3'
             'b69f9485ba55b53fe6d1a8b5e4a37c542641cb205c6f5c0b2cf89d236cc6b562'
             '902229d135e9b949da318f539cbe8f266bdd4e32e514f37d8782ad4562dc791b'
             '0681e97ca1e06d8ea7bdec0a874c6fc7a6ea84628923005130cd444547a1b440'
