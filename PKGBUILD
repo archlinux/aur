@@ -2,7 +2,7 @@
 # AUR binary package for VPX Studio: repackages the official GitHub release tarball. packaging/release.sh sets the
 # version and the checksum, and pushes this with its .SRCINFO to ssh://aur@aur.archlinux.org/vpx-studio-bin.git
 pkgname=vpx-studio-bin
-pkgver=0.0.8
+pkgver=0.0.9
 pkgrel=1
 pkgdesc="Browse, install and play tables for Visual Pinball X"
 arch=('x86_64')
@@ -18,7 +18,7 @@ optdepends=('libsecret: keep site logins in the desktop keyring'
             'glib2: move removed tables to the trash')
 options=('!strip')   # a self-contained .NET bundle: stripping breaks it
 source=("$url/releases/download/v$pkgver/VPXStudio-$pkgver-linux-x64.tar.gz")
-sha256sums=('451b8ca02c2f74e5d9448b8c44d37700effd8df9c7ecd6817fd2fdad695f4c4c')
+sha256sums=('a903a73cd439c595ab3ea9d25f3e9adbb0a456211454fbb5a03b8509a3104801')
 
 package() {
     local _from="$srcdir/VPXStudio-$pkgver" _lib="$pkgdir/usr/lib/vpx-studio" _id=io.github.codingncaffeine.VPXStudio
