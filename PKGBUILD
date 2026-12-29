@@ -1,6 +1,6 @@
 # Maintainer: lajtll
 pkgname=pipixiv-bin
-pkgver=2.9.2
+pkgver=2.9.3
 pkgrel=1
 pkgdesc="Cross-platform Pixiv client (Compose Multiplatform) | 全平台第三方 Pixiv 客户端，支持免代理直连、AI 翻译小说与动图导出"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('Apache-2.0')
 options=(!debug)
 depends=('glibc' 'libgcc' 'libstdc++' 'glib2' 'gtk3' 'libx11' 'libxcb' 'freetype2' 'fontconfig' 'mesa-utils')
 source=("PiPixiv-v$pkgver-$CARCH.AppImage::https://github.com/darriousliu/PiPixiv/releases/download/v$pkgver/PiPixiv-v$pkgver-$CARCH.AppImage")
-sha256sums=('7e6cff0632156fde406582ae1151058d9ccbf1584f120cd56a1fd6638e764a76')
+sha256sums=('862543ae3e215db42e0c5bad38e0a5ab838e28af7796cd7260879e88d593d13a')
 
 noextract=("PiPixiv-v$pkgver-$CARCH.AppImage")
 
