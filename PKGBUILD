@@ -1,13 +1,13 @@
 # Maintainer: M1829 <m1829js@gmail.com>
 pkgname=mxset-cpp
-pkgver=1.8.1
-pkgrel=2
-pkgdesc='MXSet is an optimized hashset library in GNU C99, these are C++ bindings for that library.'
+pkgver=1.11.2
+pkgrel=0
+pkgdesc='C++ bindings for mxset.'
 arch=('x86_64' 'i686' 'aarch64')
 url='https://codeberg.org/Muhamix/mxset'
 license=('LGPL-3.0-or-later')
 source=("$pkgname-$pkgver::https://codeberg.org/Muhamix/mxset/archive/v$pkgver.tar.gz")
-sha256sums=('23628abd3791b362fec60668424004055fd32143378d274e32a99e8b1924f017')
+sha256sums=('beff87483d07e9e77c351451255b31be2bcf1a33d8404d696422f81a09151205')
 options=('staticlibs')
 conflicts=('mxset')
 
