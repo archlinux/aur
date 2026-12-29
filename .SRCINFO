@@ -1,6 +1,6 @@
 pkgbase = scale_tail
 	pkgdesc = System-tray control centre for the Tailscale CLI
-	pkgver = 0.8.5
+	pkgver = 0.8.6
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/scale_tail
 	install = scale_tail.install
@@ -25,7 +25,7 @@ pkgbase = scale_tail
 	conflicts = uq<0.3.41
 	options = !lto
 	options = !debug
-	source = scale_tail-0.8.5.tar.gz::https://github.com/asafelobotomy/scale_tail/archive/refs/tags/v0.8.5.tar.gz
-	sha256sums = f67074c9c62d07392e2b8a19add2df87823a65cc5d81ba6b1bac97cced07d323
+	source = scale_tail-0.8.6.tar.gz::https://github.com/asafelobotomy/scale_tail/archive/refs/tags/v0.8.6.tar.gz
+	sha256sums = 295460d48d83286c945673ef46e9953e54c8ac45c4395284b703ef0873625ce4
 
 pkgname = scale_tail
