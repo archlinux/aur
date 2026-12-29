@@ -1,16 +1,18 @@
 pkgbase = parsify-desktop
-	pkgdesc = Next generation notepad-based calculator, built with extendibility and privacy in mind.(Prebuilt version.Use system-wide electron)
-	pkgver = 2.0.1
-	pkgrel = 3
+	pkgdesc = Next generation notepad-based calculator, built with extendibility and privacy in mind.
+	pkgver = 2.1.0
+	pkgrel = 1
 	url = https://parsify.app
 	arch = x86_64
 	license = MIT
-	depends = electron
-	provides = parsify-desktop=2.0.1
+	depends = electron21-bin
+	provides = parsify-desktop=2.1.0
 	conflicts = parsify-desktop
-	source = parsify-desktop-2.0.1.deb::https://github.com/parsify-dev/desktop/releases/download/v2.0.1/Parsify-2.0.1-linux-amd64.deb
+	source = parsify-desktop-2.1.0.deb::https://github.com/parsify-dev/desktop/releases/download/v2.1.0/Parsify-2.1.0-linux-amd64.deb
+	source = parsify-desktop.js
 	source = parsify-desktop.sh
-	sha256sums = be2dd9116fdbed8cd1052841db57375d384fe5bb9659c74bce50eacaefaefe48
+	sha256sums = 8b79efb5958a297c0aecadf03244152ae98b8bff62ac89bd0c54cb6e4ef3d589
+	sha256sums = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 	sha256sums = 291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980
 
 pkgname = parsify-desktop
