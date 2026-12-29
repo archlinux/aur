@@ -1,0 +1,5 @@
+[ori-term-bin]
+source = "github"
+github = "upstat-io/ori-term"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,16 @@
+pkgbase = ori-term-bin
+	pkgdesc = A terminal emulator written in Rust for Linux, Windows and MacOS, with tabs, splits, floating panes and background sessions.
+	pkgver = 0.12.2
+	pkgrel = 1
+	url = https://github.com/upstat-io/ori-term
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = ori-term
+	conflicts = ori-term
+	options = !strip
+	source_x86_64 = ori-term-x86_64-0.12.2.tgz::https://github.com/upstat-io/ori-term/releases/download/v0.12.2/ori-term-0.12.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 8ba3a9fe9744bdf213764594921e62af3fb5b10c82f72db564b0b2b7990206e2
+
+pkgname = ori-term-bin
