@@ -58,6 +58,12 @@ package() {
     DESTDIR="$pkgdir" cmake --install build
 
     # Keep the build directory out of the installed configuration summary.
-    sed -i 's| -ffile-prefix-map=[^ ]*||' "${pkgdir}/usr/lib/libhdf4.settings"
+    sed -i 's| -ffile-prefix-map=[^ ]*||g' "${pkgdir}/usr/lib/libhdf4.settings"
+
+    # Upstream writes CMake target names into Libs.private; replace them with
+    # normal linker flags so pkg-config --static output is usable.
+    sed -i 's|^Libs.private:.*|Libs.private: -lm -ljpeg -lz -lsz -laec|' \
+        "${pkgdir}/usr/lib/pkgconfig/hdf.pc"
+
     install -Dm644 "hdf${pkgver}/COPYING" "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
 }
