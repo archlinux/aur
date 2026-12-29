@@ -1,17 +1,16 @@
 pkgbase = transcode.sh
-	pkgdesc = Batch transcode helper for media files using ffmpeg.
-	pkgver = 2.1.0
+	pkgdesc = Batch transcode media files using FFmpeg
+	pkgver = 3.0.0
 	pkgrel = 1
-	url = https://codeberg.org/metalgamer/transcode.sh
+	url = https://git.dennisfink.me/transcode.sh
 	arch = any
 	license = BSD-3-Clause
 	makedepends = gzip
-	makedepends = findutils
-	depends = bash
+	depends = bash>=4.4
 	depends = coreutils
 	depends = ffmpeg
-	optdepends = yq: for tomlq support when reading TOML configuration files
-	source = transcode.sh-2.1.0.tar.gz::https://codeberg.org/metalgamer/transcode.sh/releases/download/v2.1.0/transcode-sh-2.1.0.tar.gz
-	sha256sums = 1426b9f134debde2fc0dafa172ea737f77ea7148d02e8d53809e0c0e05b7c78d
+	optdepends = yq: read TOML configuration files with tomlq
+	source = https://git.dennisfink.me/transcode.sh/snapshot/transcode.sh-3.0.0.tar.gz
+	sha256sums = c2930315e11513813d8cc9e820de2db8fa1d49f48880435fe43da633fac26913
 
 pkgname = transcode.sh
