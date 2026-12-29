@@ -1,6 +1,6 @@
 pkgbase = bonsai
 	pkgdesc = Terminal-based disk usage analyzer, TUI remake of GNOME Baobab
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/orrnithogalum/bonsai
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = bonsai
 	makedepends = xxd
 	depends = glibc
 	depends = gcc-libs
-	source = git+https://github.com/orrnithogalum/bonsai.git#tag=v2.3.0
-	md5sums = 95a0ce4f95f84c2119c1b8a240e3d99c
+	source = git+https://github.com/orrnithogalum/bonsai.git#tag=v2.3.1
+	md5sums = b3bd0cea058338bf26ae6316fc9369e5
 
 pkgname = bonsai
