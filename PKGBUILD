@@ -3,7 +3,7 @@
 pkgname=ik-llama.cpp
 _pkgname=ik_llama.cpp
 pkgver=r4228.68431b04
-pkgrel=1
+pkgrel=2
 pkgdesc="llama.cpp fork with additional SOTA quants and improved performance (OpenBLAS Backend)"
 arch=(x86_64 armv7h aarch64)
 url="https://github.com/ikawrakow/ik_llama.cpp"
@@ -13,7 +13,9 @@ depends=(
     openblas64
     blas64-openblas
     curl
-    gcc-libs
+    libgcc
+    libstdc++
+    libgomp
     glibc
     python
 )
