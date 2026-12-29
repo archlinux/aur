@@ -1,6 +1,6 @@
 pkgbase = streaker-bin
 	pkgdesc = Cross-platform GitHub contribution streak and statistic tracking menu bar application with reminder notification.
-	pkgver = 3.2.0
+	pkgver = 3.2.1
 	pkgrel = 1
 	url = https://github.com/jamieweavis/streaker
 	arch = aarch64
@@ -9,14 +9,14 @@ pkgbase = streaker-bin
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	provides = streaker=3.2.0
+	provides = streaker=3.2.1
 	conflicts = streaker
 	options = !strip
-	source = LICENSE-3.2.0::https://raw.githubusercontent.com/jamieweavis/streaker/v3.2.0/LICENSE
+	source = LICENSE-3.2.1::https://raw.githubusercontent.com/jamieweavis/streaker/v3.2.1/LICENSE
 	sha256sums = 7f918bfa66ad7a71f88c1b8773a8202e2253342a97bbced4f9951a893a95b095
-	source_aarch64 = streaker-3.2.0-aarch64.deb::https://github.com/jamieweavis/streaker/releases/download/v3.2.0/Streaker-3.2.0-linux-aarch64.deb
-	sha256sums_aarch64 = e94f40efee277384bbdcc7e952408dbd844684b59a6b1c3156bd1a70696234f3
-	source_x86_64 = streaker-3.2.0-x86_64.deb::https://github.com/jamieweavis/streaker/releases/download/v3.2.0/Streaker-3.2.0-linux-x86_64.deb
-	sha256sums_x86_64 = 9faee80d1aba94073860bf126d686db0778d8449523ca42deee0041e3b0cb8af
+	source_aarch64 = streaker-3.2.1-aarch64.deb::https://github.com/jamieweavis/streaker/releases/download/v3.2.1/Streaker-3.2.1-linux-aarch64.deb
+	sha256sums_aarch64 = d922c46749698dd78d22927f861505e99bbf59dc646315cf78d5565ab9b1f56b
+	source_x86_64 = streaker-3.2.1-x86_64.deb::https://github.com/jamieweavis/streaker/releases/download/v3.2.1/Streaker-3.2.1-linux-x86_64.deb
+	sha256sums_x86_64 = 986ce321bf3aa28fd6e435102ed2c1ab6f97fe0d4eb45f428373b1f866e25735
 
 pkgname = streaker-bin
