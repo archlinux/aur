@@ -1,6 +1,6 @@
 # Maintainer: Boris Barbulovski <bbarbulovski@gmail.com>
 pkgname=('stress_solver')
-pkgver='1.1.0'
+pkgver='1.2.0'
 pkgrel=1
 options=(!debug)
 pkgdesc='Structural analysis solver for CIVILSOFT Plus .DAT files.'
@@ -14,7 +14,7 @@ source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/bokic/$pkgname/archive/refs/tags/${pkgver}.tar.gz"
 )
 
-sha512sums=("ab9ea7a0c401b0eae259a4aaa6907bb0ab4c70eb83d5eec7fb6f356ec8868c3081d9b15b6e625a95b2682e18caa97b25e20716014a88d7f6bc11e79070659b32")
+sha512sums=("d94ee2afb75701d05514687424621db430ce5f6f3b703c16427d6623ff96e08cb1325544cef398f2aad2b66f55dfb8e6b515a7324350665ef338c8c0758e45dc")
 
 build() {
     export STRESS_VERSION="$pkgver"
