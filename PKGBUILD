@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo-bin
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 pkgdesc='Local-first task and workflow manager with command-line and terminal interfaces (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!strip' '!debug')
 _release="$url/releases/download/v$pkgver"
 source_x86_64=("mcbtodo-$pkgver-linux-x86_64.tar.gz::$_release/mcbtodo-linux-x86_64.tar.gz")
 source_aarch64=("mcbtodo-$pkgver-linux-aarch64.tar.gz::$_release/mcbtodo-linux-aarch64.tar.gz")
-sha256sums_x86_64=('7dfec414423665d00baa379767464a9ab46a4dc69cefe348596a547f74a86f87')
-sha256sums_aarch64=('32728c56c0ab3af5dfc18d6f0903e2a9c0df59e9ae125896f68ebc365963c3f1')
+sha256sums_x86_64=('d6982f9b6eb1a51dc699fe9adf45978f01c6991c398bb21c628cde00d642006e')
+sha256sums_aarch64=('c8e56d757f971784dc6078355f2559f402d6dad148844955308f7296df40d68f')
 
 check() {
   cd "$srcdir/usr/bin"
