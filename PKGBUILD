@@ -1,8 +1,8 @@
-# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
+# Maintainer: Luis Martinez <aur at lmartinez dot dev>
 # Contributor: Fermín Olaiz <ferminolaiz@gmail.com>
 
 pkgname=aerion-bin
-pkgver=0.3.7
+pkgver=0.3.8
 pkgrel=1
 pkgdesc="An Open Source Lightweight E-Mail Client"
 arch=(x86_64 aarch64)
@@ -13,8 +13,8 @@ provides=(aerion)
 conflicts=(aerion)
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::https://github.com/hkdb/aerion/releases/download/v$pkgver/aerion-linux-amd64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/hkdb/aerion/releases/download/v$pkgver/aerion-linux-arm64.tar.gz")
-sha256sums_x86_64=('6f8fe2ecfcc41f9a5013b9a10fd3926bbd173117c477bed629593b2d246b5513')
-sha256sums_aarch64=('f0a8d7c3ad9ff8400d0bb3046f31b31abfd6a31482943fe9ae573b84a6747ec4')
+sha256sums_x86_64=('084ad5d7e084b5ec2101cd37b171cdbbf5b2d6ed143d9c27cf37dd4ed59b77fd')
+sha256sums_aarch64=('fb02e41396441d46ecd5351dbb1dfea962386c818f43b5f134ba071ea3318c70')
 
 package() {
     install -Dm755 -t "$pkgdir/usr/bin/" aerion
