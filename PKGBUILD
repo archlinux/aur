@@ -5,7 +5,7 @@
 
 _pkgname=dislocker
 pkgname=dislocker-patched
-pkgver=0.7.4.r0.g21ef6e5
+pkgver=0.7.4.r24.ge1074f3
 pkgrel=1
 pkgdesc="FUSE driver to read/write Windows' BitLocker-ed volumes. May include patches from Issues and PRs from official Aorimn/dislocker. Added aarch64."
 arch=('i686' 'x86_64' 'aarch64')
@@ -17,9 +17,9 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 optdepends=('ntfs-3g: NTFS file system support')
 source=(
-  'git+https://github.com/Aorimn/dislocker.git#commit=21ef6e58deb400502121e80fc0dfc7d9974e364f'
+  'git+https://github.com/Aorimn/dislocker.git#commit=e1074f33487bd64ef14b9acba4d86b0fe878f8f8'
 )
-sha512sums=('68ca0bdcd25e7fbd7d60679ddfaf77967eb816ad4d0ebb29ff204f318e1243eff154ecabd324b916afb92d89271e66d5d251a7a48677f069665b43761fffe432')
+sha512sums=('bba78527254fa300ce1866234c3d8e4a58a62eb11ba7f8b6b0af53bf0dcd028bab7456701c08a1b3b69d4de47ad2d4947c7d097bbb6b64f5bf66e5784750bc7e')
 
 pkgver() {
   cd "$srcdir/${_pkgname}"
