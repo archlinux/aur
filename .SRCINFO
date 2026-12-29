@@ -1,6 +1,6 @@
 pkgbase = lucent-bin
 	pkgdesc = Wayland notification daemon and volume/brightness OSD that exits when idle: no memory, no wakeups until it's needed (prebuilt binary)
-	pkgver = 2.2.0
+	pkgver = 2.2.1
 	pkgrel = 1
 	url = https://github.com/CPT-Dawn/Lucent
 	arch = x86_64
@@ -14,13 +14,13 @@ pkgbase = lucent-bin
 	depends = glibc
 	optdepends = wireplumber: lucent osd volume and mic
 	optdepends = brightnessctl: lucent osd brightness
-	provides = lucent=2.2.0
+	provides = lucent=2.2.1
 	conflicts = lucent
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/CPT-Dawn/Lucent/releases/download/v2.2.0/lucent-2.2.0-x86_64.tar.gz
-	sha256sums_x86_64 = dce48976014589f4ea4a36f63c40ca328fa00b546a1bb89ab5fe4f22d5cb3e92
-	source_aarch64 = https://github.com/CPT-Dawn/Lucent/releases/download/v2.2.0/lucent-2.2.0-aarch64.tar.gz
-	sha256sums_aarch64 = 956a47bb28e47665e6ce939ca2dba7d939fae7058bb8154d5a14d55db46d2594
+	source_x86_64 = https://github.com/CPT-Dawn/Lucent/releases/download/v2.2.1/lucent-2.2.1-x86_64.tar.gz
+	sha256sums_x86_64 = 0cc69371a17b57024c66241e4381193e8d94b503a3f6479f873d4d24a5e00ba8
+	source_aarch64 = https://github.com/CPT-Dawn/Lucent/releases/download/v2.2.1/lucent-2.2.1-aarch64.tar.gz
+	sha256sums_aarch64 = d010f44f195d26443eb4c3fa360c1fbcfbda2b01ef11687548e53d48761418f8
 
 pkgname = lucent-bin

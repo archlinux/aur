@@ -1,7 +1,7 @@
 # Maintainer: CPT-Dawn <ping@cptdawn.dev>
 pkgname=lucent-bin
 _pkgname=lucent
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="Wayland notification daemon and volume/brightness OSD that exits when idle: no memory, no wakeups until it's needed (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-aarch64.tar.gz")
-sha256sums_x86_64=('dce48976014589f4ea4a36f63c40ca328fa00b546a1bb89ab5fe4f22d5cb3e92')
-sha256sums_aarch64=('956a47bb28e47665e6ce939ca2dba7d939fae7058bb8154d5a14d55db46d2594')
+sha256sums_x86_64=('0cc69371a17b57024c66241e4381193e8d94b503a3f6479f873d4d24a5e00ba8')
+sha256sums_aarch64=('d010f44f195d26443eb4c3fa360c1fbcfbda2b01ef11687548e53d48761418f8')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}"
