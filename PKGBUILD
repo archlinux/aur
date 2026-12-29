@@ -13,8 +13,8 @@
 ## Contributor: Philip Abernethy <chais.z3r0@gmail.com>
 ## Contributor: sowieso <sowieso@dukun.de>
 
-_minecraft_ver="26.4"
-_fabric_ver="1.1.2"
+_minecraft_ver="26.4.1"
+_fabric_ver="2.0.1"
 _fabric_loader_ver="0.20.1"
 _mng_ver=1.0.4
 
@@ -40,7 +40,7 @@ source=(
 noextract=("fabric-${pkgver}.jar")
 sha512sums=(
 	'dd4d68ca061c97a1e3cb5c0bb68439f7d8d45b15092344f3c4dbd4f7f39fef433d566670ad440970061007d93055183b570c7bf98f09c111ecdf8ab0f208f556'
-	'3cbe7b69498c44d814fc95e71cd9ce9c12c45a9e1dcf01085cb3e9aaf6fe63134b701065167be1fa6e4c2df19dfa5400bc5b6b1b7fb5e99e334d24dcdca55c20'
+	'87d320f975bb7745852861d368cd7342e2648b9cb641b549aa7867a42860368aef5ca90d5a99e76ec7972fafc2c1d869f4c5031fb22fe4fce4e7252d4ed6dd49'
 )
 
 _game="fabric"
