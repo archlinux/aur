@@ -5,7 +5,7 @@
 _pkgauthor=szabodanika
 _pkgname=microbin
 pkgname=${_pkgname}-bin
-pkgver=2.1.0
+pkgver=2.2.0
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="A secure, configurable file-sharing and URL shortening web app written in Rust."
@@ -42,13 +42,13 @@ sha256sums=('583df49c44bceb7f93f712caf3eaa33170e49d2a345f85c5a6e11256772e1af9'
             '40ae0f45c7c779dc8e8e68955144a56bb71f710564eb1500193912ed53e844e1'
             '625d8ee0470bc79ad1b03c870161cb26506a4a407c971a296abc7ad6dbf81783'
             '15a4e601622a4e80fcf5f564f526f98e43f3fe69335d3c84e7d06fcbb5378fce'
-            '71fa5b8c867abe6101bc3114d5d93595f3fe5da2275afdd329999aa5303e8fa4'
-            'da9be6d63444e8a1566e6853512cb52969be22dd875296da6ce519d064f1076e')
-sha256sums_x86_64=('3d6285b4520340c0611875916a7b1dbfa880973541f044c3d18efce799725f45')
-sha256sums_i686=('df9a2466d1deba16246e5256d04bf04071bb320e105e97795f53c37be633e86f')
-sha256sums_arm=('efb1a9c246fc26c9c47e78be7a52703af3e8af737f1c71b796d49748dd54401c')
-sha256sums_armv7h=('c27a3ce3d1b417d095660aa6c7d4daae1340412374a1824573636fc2d8f90469')
-sha256sums_aarch64=('d85f2259404587b1b7b6e585d9fc63e53b0253294cd0a96593ecb0355228f88a')
+            'f63461879d64e4adbd0d815a63080c8fd9cfcbf2eb935346b91c769736d9b7aa'
+            '84f3aabfac2b46f8c16929fc85c1929d43b394689decb9279d3d377484385038')
+sha256sums_x86_64=('ac605b805f6d35467200d0448171f2a7bfb68718b29b145470e5bb5121ac9679')
+sha256sums_i686=('8570fae37f1d2efc1d4d367a23dbb6d6e74b04ade4b3c6dab59c2ab581439c67')
+sha256sums_arm=('b14674cefd9b5ebe6549866f55c6bd67e77d7d7a3b5dcdc4705fcf6cc961ea5f')
+sha256sums_armv7h=('afcf320c909a7c5a7366cc5eb3b66bbdbaaeecde667e9ae2b0e9dd99e41d00ec')
+sha256sums_aarch64=('1ed590752acaa6f6e10e78e7df8142aadb3787f707a73c22433770ab3cdb8f39')
 
 package() {
 	install -Dm0755 "${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
