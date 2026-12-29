@@ -1,7 +1,7 @@
 pkgbase = xdg-desktop-portal-generic
 	pkgdesc = Generic XDG desktop portal backend for Wayland compositors (experimental, see .install notes)
-	pkgver = 4.1.0
-	pkgrel = 2
+	pkgver = 4.2.0
+	pkgrel = 1
 	url = https://github.com/lamco-admin/xdg-desktop-portal-generic
 	install = xdg-desktop-portal-generic.install
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = xdg-desktop-portal-generic
 	depends = libxkbcommon
 	depends = wayland
 	options = !lto
-	source = xdg-desktop-portal-generic-4.1.0.tar.gz::https://github.com/lamco-admin/xdg-desktop-portal-generic/archive/refs/tags/v4.1.0.tar.gz
+	source = xdg-desktop-portal-generic-4.2.0.tar.gz::https://github.com/lamco-admin/xdg-desktop-portal-generic/archive/refs/tags/v4.2.0.tar.gz
 	source = 0001-fix-input-capture-for-deskflow-on-wayland.patch
-	sha256sums = 8678900fef35ea04ca00f49fcb39b33182b89e623804aff424afd9f5673a2003
+	sha256sums = 9e8d2fb76ca8f130e9a35d61e6253a6803284a5e625067528bd1e8640b01beb9
 	sha256sums = 8c6391f10aeaa444dd089062a61ae8132d0166156aced5eec947ac442f29db86
 
 pkgname = xdg-desktop-portal-generic
