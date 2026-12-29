@@ -1,6 +1,6 @@
 # Maintainer: Boux
 pkgname=vkbasalt-overlay-git
-pkgver=r658.083298f
+pkgver=r660.e6afb39
 pkgrel=1
 pkgdesc="Vulkan post-processing layer with in-game ImGui overlay for real-time effect configuration"
 arch=('x86_64')
