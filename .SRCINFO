@@ -1,7 +1,7 @@
 pkgbase = winapps-git
 	pkgdesc = Run Windows applications (including Microsoft 365) on Linux as if they were native, using a Windows VM and FreeRDP RemoteApp
 	pkgver = r939.a8daa90
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/winapps-org/winapps
 	install = winapps-git.install
 	arch = any
@@ -17,6 +17,7 @@ pkgbase = winapps-git
 	depends = openbsd-netcat
 	depends = procps-ng
 	depends = util-linux
+	optdepends = winapps-libvirt-vm: create the Windows 11 libvirt/KVM virtual machine for you
 	optdepends = libvirt: run Windows in a libvirt/KVM virtual machine
 	optdepends = qemu-desktop: run Windows in a libvirt/KVM virtual machine
 	optdepends = virt-manager: create and manage the Windows virtual machine
