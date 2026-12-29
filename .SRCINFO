@@ -1,21 +1,21 @@
 pkgbase = mootool-next-bin
 	pkgdesc = Handy tool set for developers.
-	pkgver = 1.5.1
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://mootool.luoboduner.com/
 	arch = x86_64
 	license = MIT
 	makedepends = imagemagick
 	depends = electron43
-	provides = mootool-next=1.5.1
+	provides = mootool-next=1.6.0
 	conflicts = mootool-next
 	options = !emptydirs
 	options = !strip
-	source = mootool-next-1.5.1.deb::https://github.com/rememberber/MooTool/releases/download/next-electron-v1.5.1/MooTool-Next-Electron-1.5.1-linux-x64.deb
-	source = LICENSE-1.5.1::https://raw.githubusercontent.com/rememberber/MooTool/next-electron-v1.5.1/LICENSE.txt
+	source = mootool-next-1.6.0.deb::https://github.com/rememberber/MooTool/releases/download/next-electron-v1.6.0/MooTool-Next-Electron-1.6.0-linux-x64.deb
+	source = LICENSE-1.6.0::https://raw.githubusercontent.com/rememberber/MooTool/next-electron-v1.6.0/LICENSE.txt
 	source = mootool-next.js
 	source = mootool-next.sh
-	sha256sums = e3bd912e93649da7934cb4cd6023f0da2672f1bf005d2612d79c09180845f55b
+	sha256sums = 99aaedc3b3e2ee93dd8dc1aade73353505478cd548f2d25779a5cd7291ce3e45
 	sha256sums = 91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333
 	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
 	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
