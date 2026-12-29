@@ -1,7 +1,7 @@
 # Maintainer: Hannes Hapke <hannes.hapke@gmail.com>
 pkgname=getyaak
 _pkgname=yaak
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc="Translate natural language to bash commands using any OpenAI-compatible LLM"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ conflicts=('getyaak-bin' 'yaak-cli')
 depends=('gcc-libs')
 makedepends=('cargo')
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/hanneshapke/yaak/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2019f9e9ae8bd22d0cdfb4ff351040b0e50422a0631c68efa8a15c7a808d1df7')
+sha256sums=('e73161793e92e7114da85ffb016b8eb326956e448a251c51250cff37f800dfcf')
 
 prepare() {
   cd "$_pkgname-$pkgver"
