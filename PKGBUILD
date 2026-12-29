@@ -1,6 +1,6 @@
 # Maintainer: Ilyas Turki <ilyasturki at gmail dot com>
 pkgname=dircmp-bin
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc="Terminal TUI for comparing two directories side by side"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ source=("LICENSE-$pkgver::$url/raw/v$pkgver/LICENSE")
 source_x86_64=("$pkgname-$pkgver-x86_64::$url/releases/download/v$pkgver/dircmp-linux-x64")
 source_aarch64=("$pkgname-$pkgver-aarch64::$url/releases/download/v$pkgver/dircmp-linux-arm64")
 sha256sums=('81f3b090c320900c3dc25b0a58d2d406ead29aa63487fb8c591994da1ae6b894')
-sha256sums_x86_64=('816f80d1e0208eda69c9015af96f8e7ad8dea7d84e8d5a980c3d117121538bbc')
-sha256sums_aarch64=('1db0021005357bd2afde5a35ed9fe22769f1b9c7ebacec2f95e2fb70e7b98435')
+sha256sums_x86_64=('a7f8d7e01751c41042fc0781b194ea487b9b57fdccda05e0ca001227b7f5d6b4')
+sha256sums_aarch64=('7bc0ea8ec12bc469af879b1015cd97d0d947f3288cf9e064df1a018a502d90e5')
 
 package() {
     install -Dm755 "$pkgname-$pkgver-$CARCH" "$pkgdir/usr/bin/dircmp"
