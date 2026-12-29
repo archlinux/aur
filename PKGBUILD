@@ -4,7 +4,7 @@
 # Contributor: Sibren Vasse <arch@sibrenvasse.nl>
 # Contributor: gilbus <aur(AT)tinkershell.eu>
 pkgname=swayidle-nologind
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Idle management daemon for Wayland (without [e]logind integration)"
 arch=('x86_64')
@@ -22,9 +22,9 @@ makedepends=(
 )
 provides=("swayidle=$pkgver")
 conflicts=("swayidle")
-_tag=5d94dff3dcca741a9a81c1feb1fd790f3904a990 # git rev-parse v${pkgver}
+_tag=c85c4503654cda07fedd6f21c88f4cad0982c6b2 # git rev-parse v${pkgver}
 source=("$pkgname::git+${url}.git#tag=${_tag}")
-sha256sums=('8451569ab48eb24286281c5f5e124a6d68ed1008b7911426b0f5521df03adf29')
+sha256sums=('e4408e63747883c62695f53d76f801eddecfaa0aa7e3a17ec2eb6ea76ac27015')
 
 build() {
   arch-meson "$pkgname" build -Dlogind=disabled

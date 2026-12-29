@@ -1,6 +1,6 @@
 pkgbase = swayidle-nologind
 	pkgdesc = Idle management daemon for Wayland (without [e]logind integration)
-	pkgver = 1.9.0
+	pkgver = 1.9.1
 	pkgrel = 1
 	url = https://github.com/swaywm/swayidle
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = swayidle-nologind
 	makedepends = wayland-protocols
 	depends = wayland
 	depends = glibc
-	provides = swayidle=1.9.0
+	provides = swayidle=1.9.1
 	conflicts = swayidle
-	source = swayidle-nologind::git+https://github.com/swaywm/swayidle.git#tag=5d94dff3dcca741a9a81c1feb1fd790f3904a990
-	sha256sums = 8451569ab48eb24286281c5f5e124a6d68ed1008b7911426b0f5521df03adf29
+	source = swayidle-nologind::git+https://github.com/swaywm/swayidle.git#tag=c85c4503654cda07fedd6f21c88f4cad0982c6b2
+	sha256sums = e4408e63747883c62695f53d76f801eddecfaa0aa7e3a17ec2eb6ea76ac27015
 
 pkgname = swayidle-nologind
