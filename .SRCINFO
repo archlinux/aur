@@ -1,15 +1,15 @@
 pkgbase = geoclue_fake-git
 	pkgdesc = Fake Geoclue Service so that it doesn't need to phone home
 	pkgver = 0.r6.g0d7f9aa
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/Grollicus/geoclue_fake
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
 	depends = glibc
 	depends = libdbus-1.so
+	depends = libgcc
 	provides = geoclue
 	provides = geoclue2
 	conflicts = geoclue
