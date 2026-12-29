@@ -1,7 +1,7 @@
 # Maintainer: Boris Barbulovski <bbarbulovski@gmail.com>
 pkgname=('ezp2019')
 conflicts=('ezp2019-git')
-pkgver=1.0.4
+pkgver=1.1.0
 pkgrel=1
 provides=('ezp2019' 'libezp2019.so')
 options=(!debug)
@@ -18,7 +18,7 @@ source=(
 )
 
 sha512sums=(
-    '25c58a6d193de21fbb59c78c6b93f508a098132d9f943c32c689c5da994e8843c017021cca0ed2d637818c5c605ef5c13bc79a23591b1aac2a272799e8ba5674'
+    '53c2dfda3c09296e57255e22490ac1beabe9c40e8ffc7877fcbc0c4d5e0d3936fb0da086093ad91c7acdf066a06b070d9615b7325fc3df3025a933aada7d17e0'
 )
 
 build() {
