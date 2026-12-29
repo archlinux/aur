@@ -1,7 +1,7 @@
 pkgname=openssh-gui-git
 _pkgname=OpenSSH-GUI
 _pkgdirname=OpenSSH_GUI
-pkgver=3.2.3.274+ca203b0
+pkgver=3.4.0.0+cddd2ce
 pkgrel=1
 pkgdesc="A GUI for OpenSSH configuration and management (Sourcepackage)"
 arch=('x86_64')
@@ -15,21 +15,21 @@ makedepends=('git' 'dotnet-sdk-10.0' 'librsvg')
 provides=('openssh-gui')
 conflicts=('openssh-gui' 'openssh-gui-bin')
 
-source=("git+${url}.git#branch=development")
+source=("git+${url}.git#branch=master")
 sha256sums=('SKIP')
 
 prepare() {
   cd "${srcdir}/${_pkgname}"
   git fetch --all
-  git checkout development
-  git reset --hard origin/development
+  git checkout master
+  git reset --hard origin/master
   dotnet restore ${_pkgdirname}/${_pkgdirname}.csproj
 }
 
 pkgver() {
     cd "${srcdir}/${_pkgname}"
     git fetch --all -q
-    git reset --hard origin/development -q
+    git reset --hard origin/master -q
     local version
     version=$(dotnet msbuild ${_pkgdirname}/${_pkgdirname}.csproj \
         -nologo \

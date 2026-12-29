@@ -1,6 +1,6 @@
 pkgbase = openssh-gui-git
 	pkgdesc = A GUI for OpenSSH configuration and management (Sourcepackage)
-	pkgver = 3.2.3.274+ca203b0
+	pkgver = 3.4.0.0+cddd2ce
 	pkgrel = 1
 	url = https://github.com/frequency403/OpenSSH-GUI
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = openssh-gui-git
 	conflicts = openssh-gui
 	conflicts = openssh-gui-bin
 	options = !strip
-	source = git+https://github.com/frequency403/OpenSSH-GUI.git#branch=development
+	source = git+https://github.com/frequency403/OpenSSH-GUI.git#branch=master
 	sha256sums = SKIP
 
 pkgname = openssh-gui-git
