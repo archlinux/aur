@@ -1,7 +1,7 @@
 # Maintainer: Borys Kharchenko (https://github.com/arximus88)
 # Prebuilt release (tar.gz built by tools/package.sh tar in the upstream repository).
 pkgname=slicenv-bin
-pkgver=0.1.8
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Fast native 3D printing slicer front-end for OrcaSlicer and Bambu Studio engines'
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=('slicenv')
 conflicts=('slicenv' 'slicenv-git')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/arximus88/slicenv/releases/download/v${pkgver}/slicenv-${pkgver}-${CARCH}-linux.tar.gz")
-sha256sums_x86_64=('1f90253b0d01c7a9cddc58f4623a67ce39aecaf88c70f4162cbce64d51e6a2de')
+sha256sums_x86_64=('a08e6d3cba02d0a0e33184a3a7268d03d74b2f5438689735e9b91fc95815567c')
 
 package() {
   cd "slicenv-${pkgver}-${CARCH}-linux"
