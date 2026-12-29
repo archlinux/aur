@@ -1,13 +1,13 @@
 pkgbase = excise-git
 	pkgdesc = Surgical terminal storage navigator
-	pkgver = 1.4.1.r3.ga724dbb
+	pkgver = 1.4.1.r23.g7a2f62f
 	pkgrel = 1
 	url = https://github.com/findyourexit/excise
 	arch = any
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	provides = excise
 	conflicts = excise
 	options = !lto

@@ -1,13 +1,13 @@
-# Maintainer: Ateles
+# Maintainer: Ateles <mutablethings@riseup.net>
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=excise-git
-pkgver=1.4.1.r3.ga724dbb
+pkgver=1.4.1.r23.g7a2f62f
 pkgrel=1
 pkgdesc="Surgical terminal storage navigator"
 arch=("any")
 url="https://github.com/findyourexit/excise"
 license=("MIT")
-depends=("gcc-libs")
+depends=("libgcc")
 makedepends=("cargo" "git")
 provides=("excise")
 conflicts=("excise")
