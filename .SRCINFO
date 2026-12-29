@@ -1,6 +1,6 @@
 pkgbase = hunk
 	pkgdesc = Terminal diffs for humans and agents
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://www.hunk.dev/
 	arch = aarch64
@@ -13,9 +13,9 @@ pkgbase = hunk
 	provides = hunkdiff
 	options = !strip
 	options = !debug
-	source = hunk-v0.26.0.tar.gz::https://github.com/modem-dev/hunk/archive/refs/tags/v0.26.0.tar.gz
+	source = hunk-v0.27.0.tar.gz::https://github.com/modem-dev/hunk/archive/refs/tags/v0.27.0.tar.gz
 	source = hunk-embed-envs.patch
-	b2sums = 7de4a590797660df7933c9adb9780a75cf3e3f6270c2f20250f9650503f361784a2c0d603e08aef018553c8f9c9e6d90eaa9f0b3e9a0aea3bf8bfa6555d70150
+	b2sums = 05e2992bd04672f17939e0c3bc33795875ceeb76518ba3eacf17f90623a129382dda62d6731eaf4e038e7909106dd502017a93a1826acf146af41bd4a443b20f
 	b2sums = ae94f51a15b2b8a3910fff27b094f4bed0e8e56150b3958612674c307a89fc2e61bf960f45861dc4e6f3890f648ab731ab9ba7d5ece64516df7fb81e185795fd
 
 pkgname = hunk
