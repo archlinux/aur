@@ -1,14 +1,14 @@
 pkgbase = llm-visuals
 	pkgdesc = Live truecolor terminal dashboard for a locally running LLM
 	pkgver = 0.14.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/DingoOz/llm-visuals/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
 	provides = llm-visuals
 	conflicts = llm-visuals
 	options = !lto
