@@ -4,3 +4,4 @@ src
 *.tar.gz
 *.tar.bz2
 *.asc
+*.pkg.tar.zst

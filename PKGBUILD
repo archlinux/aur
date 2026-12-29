@@ -25,7 +25,7 @@ depends=("android-${_android_arch}-brotli"
 makedepends=('android-configure')
 options=(!strip !buildflags staticlibs !emptydirs)
 source=("${url}/download/curl-${pkgver}.tar.bz2")
-md5sums=('74e59d078a7693e6c9560d0c48b54856')
+sha256sums=('ceb3210eb2fb7b7fe7f461fb128da4eb7e71214717d7418ecfd01149041e7822')
 
 prepare() {
     cd "${srcdir}/curl-${pkgver}"
