@@ -7,13 +7,13 @@ pkgrel=2
 pkgdesc="TrueType font that includes the symbols used by some VDR plugins and patches"
 arch=('any')
 license=('custom')
-url="http://andreas.vdr-developer.org/fonts/index.html"
+url="https://web.archive.org/web/http://andreas.vdr-developer.org/fonts/index.html"
 conflicts=('vdrsymbols-ttf')
 replaces=('vdrsymbols-ttf')
-source=("http://andreas.vdr-developer.org/fonts/download/vdrsymbols-ttf-20100612.tgz"
+source=("https://web.archive.org/web/http://andreas.vdr-developer.org/fonts/download/vdrsymbols-ttf-20100612.tgz"
         "https://raw.githubusercontent.com/dejavu-fonts/dejavu-fonts/master/LICENSE")
-md5sums=('dad98a1cdb2b7deb3301ecf46181d258'
-         '449b2c30bfe5fa897fe87b8b70b16cfa')
+sha256sums=('63107e25c0e4b5ae5aadef8e4323ff58a0cbd2f965827d26dba6d4f664370bf4'
+            '7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93')
 
 package() {
   mkdir -p "$pkgdir/usr/share/fonts/TTF"
