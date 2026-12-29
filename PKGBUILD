@@ -2,7 +2,7 @@
 
 _pkgname=telebento
 pkgname=${_pkgname}-git
-pkgver=1.5.0.r116.g9c95e36
+pkgver=1.6.0.r116.g9c95e36
 pkgrel=1
 pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with native Live TV/IPTV, remote, built-in gamepad mouse, and PWA support"
 arch=('x86_64' 'aarch64')
