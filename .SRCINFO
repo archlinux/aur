@@ -1,6 +1,6 @@
 pkgbase = deckcraft-nightly-bin
 	pkgdesc = DeckCraft presentation editor - upstream nightly binary
-	pkgver = 0.21.0.nightly.20261228.52199333586.1.g4a677dae1687
+	pkgver = 0.21.0.nightly.20261229.52422558183.1.g4daa5f9d6bdd
 	pkgrel = 1
 	url = https://github.com/storytold/deckcraft
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = deckcraft-nightly-bin
 	depends = libxkbcommon
 	depends = wayland
 	depends = alsa-lib
-	source = https://github.com/storytold/deckcraft/releases/download/v0.21.0-nightly.20261228.52199333586.1.g4a677dae1687/deckcraft-0.21.0-nightly.20261228.52199333586.1.g4a677dae1687-linux-x86_64-nightly.tar.gz
-	sha256sums = a1d39830e0b5cac9cc637468898b553873e0ec7bbbd6c6b61bc1e73c6f23d4f7
+	source = https://github.com/storytold/deckcraft/releases/download/v0.21.0-nightly.20261229.52422558183.1.g4daa5f9d6bdd/deckcraft-0.21.0-nightly.20261229.52422558183.1.g4daa5f9d6bdd-linux-x86_64-nightly.tar.gz
+	sha256sums = f6b5dde744106584444395d31ef6dc06f0450557a0170f329af7b6b16388f185
 
 pkgname = deckcraft-nightly-bin
