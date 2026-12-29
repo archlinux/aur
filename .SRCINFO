@@ -1,6 +1,6 @@
 pkgbase = liber-bin
 	pkgdesc = A browser-native email client
-	pkgver = 1.0.22
+	pkgver = 1.0.23
 	pkgrel = 1
 	url = https://liber.sh
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = liber-bin
 	depends = dbus
 	provides = liber
 	conflicts = liber
-	source = https://github.com/nickheyer/liber-releases/releases/download/v1.0.22/liber_1.0.22_amd64.deb
-	sha256sums = dee6ab07bc68d24125add618e5cdbcc929d0ecc8221235a54a0f89a9e1ab8e20
+	source = https://github.com/nickheyer/liber-releases/releases/download/v1.0.23/liber_1.0.23_amd64.deb
+	sha256sums = 1493202e864fd7308c35e683d0340db2aae2c78d688c98f855c67611987f5123
 
 pkgname = liber-bin
