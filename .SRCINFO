@@ -1,6 +1,6 @@
 pkgbase = sara
 	pkgdesc = Architecture documents and requirements as an interconnected knowledge graph
-	pkgver = 0.12.9
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/cledouarec/sara
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = sara
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = sara-0.12.9.tar.gz::https://github.com/cledouarec/sara/archive/refs/tags/sara-cli-v0.12.9.tar.gz
-	sha256sums = 9535847b37b725ca8c2cac36b8b96bed28902ac69e72139815259a6d7efb7da1
+	source = sara-0.13.0.tar.gz::https://github.com/cledouarec/sara/archive/refs/tags/sara-cli-v0.13.0.tar.gz
+	sha256sums = b871744a4420e727ea32999f5003e51b8683d897016bc7d72766ffa6c8f2e021
 
 pkgname = sara
