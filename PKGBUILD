@@ -2,7 +2,7 @@
 # Installs the prebuilt nib binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-nib-bin
 _app=nib
-pkgver=0.2.0
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="A minimal code editor with Vim keys, made to review the code your AI agent writes (prebuilt binary)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('soroi-nib')
 conflicts=('soroi-nib')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9bce012aeb8909ea25a70571fd8f5c21674f4b41873bfb3613eae3019b1f69f4')
+sha256sums_x86_64=('b3c6547980394b2b04a912eda1ba4f0241f43fdf113d048a7a572e4b4bca6ed5')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
