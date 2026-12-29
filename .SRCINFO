@@ -1,5 +1,5 @@
 pkgbase = vortex-linux-bin
-	pkgdesc = Unofficial Linux build of Vortex Mod Manager with needed tweaks for Bethesda games
+	pkgdesc = Unofficial build of Vortex Mod Manager by Arkazzae with essential tweaks for Bethesda games
 	pkgver = 2.12.0
 	pkgrel = 2
 	url = https://github.com/Arkazzae/VortexLinux
