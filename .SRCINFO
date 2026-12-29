@@ -1,16 +1,16 @@
 pkgbase = kubecm-bin
 	pkgdesc = Manage your kubeconfig more easily (prebuilt)
-	pkgver = 0.36.1
+	pkgver = 0.36.2
 	pkgrel = 1
 	url = https://github.com/sunny0826/kubecm
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	provides = kubecm=0.36.1
+	provides = kubecm=0.36.2
 	conflicts = kubecm
-	source_x86_64 = https://github.com/sunny0826/kubecm/releases/download/v0.36.1/kubecm_v0.36.1_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 076a9103c0ce4f323399a850f0df07a211a6de6d9d6ca3c758762f7b2765ea0a
-	source_aarch64 = https://github.com/sunny0826/kubecm/releases/download/v0.36.1/kubecm_v0.36.1_Linux_arm64.tar.gz
-	sha256sums_aarch64 = d34d85728d7ecb87335bf469b3d449f6a89da91541816d1923cd871583efa38c
+	source_x86_64 = https://github.com/sunny0826/kubecm/releases/download/v0.36.2/kubecm_v0.36.2_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = dc990492a3334a896d2e00c43b2138fdb01ab00a90ce04714735833bfe8a6f92
+	source_aarch64 = https://github.com/sunny0826/kubecm/releases/download/v0.36.2/kubecm_v0.36.2_Linux_arm64.tar.gz
+	sha256sums_aarch64 = ce871090539f1bb0f4a2ee7c23d438c7e79b02eb614adb93bc5b305d39e19535
 
 pkgname = kubecm-bin
