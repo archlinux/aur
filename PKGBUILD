@@ -1,7 +1,7 @@
 # Maintainer: Siiire <siiire@pm.me>
 pkgname=jellium-desktop-bin
-pkgver=0.r1282.1e89573
-pkgrel=2
+pkgver=0.r1285.30cd09d
+pkgrel=1
 epoch=1
 pkgdesc="An unofficial desktop client for Jellyfin"
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip')
 _mirror="Siiire/jellium-desktop-mirror"
 _appimage="jellium-desktop-${pkgver}-x86_64.AppImage"
 source=("https://github.com/${_mirror}/releases/download/${pkgver}/${_appimage}")
-sha256sums=('ba49fdabdb4ce6d88ef41c03f374a47d39c50c006de5a78d082dbe1cd2cdf197')
+sha256sums=('934034014fa03ee0cf5df4d3e2b90e8b4fbcc3e5c33fd2c5566377c12a702e19')
 
 prepare() {
     cd "$srcdir"
