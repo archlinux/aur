@@ -1,0 +1,10 @@
+pre_remove() {
+    systemctl disable wgdeck-killswitch.service >/dev/null 2>&1
+    nft delete table inet wgdeck >/dev/null 2>&1
+    rm -f /etc/polkit-1/rules.d/49-wgdeck.rules /etc/wgdeck/killswitch.nft
+    return 0
+}
+
+post_remove() {
+    echo "The kill switch has been turned off. Profiles are kept in /etc/wireguard, settings in /etc/wgdeck."
+}
