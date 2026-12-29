@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=isocast
-pkgver=0.0.17
+pkgver=0.0.18
 pkgrel=1
 url="https://$pkgname.xyz"
 _url="https://github.com/R44VC0RP/$pkgname"
@@ -40,7 +40,7 @@ makedepends=(cargo
      ninja)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('e8b57a6172dd7ee6ad708c9b8a1b31fa3767348bbee1304010922b4c0c9dc179')
+sha256sums=('3f06d6f69df417c7accb97f2c29af18000e91bf1b5fb08f77fc86f3a6b7456bf')
 
 _srcenv() {
 	cd "$_archive"
