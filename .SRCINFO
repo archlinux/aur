@@ -1,6 +1,6 @@
 pkgbase = deskstream
 	pkgdesc = Share your screen to a browser at a high frame rate, through your own server
-	pkgver = 0.1.15
+	pkgver = 0.1.16
 	pkgrel = 1
 	url = https://github.com/GhaziAlibi/Deskstream
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = deskstream
 	optdepends = polkit: share the login screen from the window
 	options = !lto
 	options = !debug
-	source = deskstream-0.1.15.tar.gz::https://github.com/GhaziAlibi/Deskstream/archive/refs/tags/v0.1.15.tar.gz
-	sha256sums = 5b4ae0cbcb24ac3df40b27e7ab106e899d9ccfc4dc0ca50c520882c9b06601c6
+	source = deskstream-0.1.16.tar.gz::https://github.com/GhaziAlibi/Deskstream/archive/refs/tags/v0.1.16.tar.gz
+	sha256sums = 3ff833b0a82a59f644861851e50b7a51da9c5026e79a9a3c58fbfe7ff722752f
 
 pkgname = deskstream
