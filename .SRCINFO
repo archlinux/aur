@@ -1,6 +1,6 @@
 pkgbase = alps-pm
 	pkgdesc = A unified frontend for Linux package managers (Advanced Linux Package System)
-	pkgver = 1.1.4
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/adrianpriza-ai/alps
 	arch = x86_64
@@ -17,10 +17,12 @@ pkgbase = alps-pm
 	optdepends = unzip: alps-more entries using .zip archives
 	optdepends = bash: running alps-more entry scripts
 	optdepends = fakeroot: alps-more entries requiring fakeroot
+	optdepends = jq: alps-more installed package completion
 	optdepends = systemd: alps-more entries managing systemd services
 	optdepends = shadow: alps-more entries using useradd/userdel
+	provides = alps
 	conflicts = alps
-	source = alps-pm-1.1.4.tar.gz::https://github.com/adrianpriza-ai/alps/archive/v1.1.4.tar.gz
-	sha256sums = 011f211fbd84966efdfcbc66f0da23e84c3fb2cc89458d099f7f291fba6eb539
+	source = alps-pm-1.2.2.tar.gz::https://github.com/adrianpriza-ai/alps/archive/v1.2.2.tar.gz
+	sha256sums = ab23ea4cc7ec72bec4708b23971846e1d517add875c926b7a8eaebcb834277c6
 
 pkgname = alps-pm
