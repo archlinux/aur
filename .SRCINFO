@@ -1,6 +1,6 @@
 pkgbase = versitygw-git
 	pkgdesc = S3 object storage server for a filesystem (git version)
-	pkgver = r3357.2571bb0
+	pkgver = r3360.2543e02
 	pkgrel = 1
 	url = https://github.com/versity/versitygw
 	arch = x86_64

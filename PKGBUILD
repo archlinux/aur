@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=versitygw-git
-pkgver=r3357.2571bb0
+pkgver=r3360.2543e02
 pkgrel=1
 pkgdesc='S3 object storage server for a filesystem (git version)'
 arch=('x86_64' 'aarch64')
