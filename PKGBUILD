@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=kdeglance
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="Quick Look-style file preview for KDE Plasma and Dolphin"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=('libreoffice: Office document previews'
             'soundfont-fluid: General MIDI SoundFont for fluidsynth')
 install=kdeglance.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('199e5f3225a6be97b76970a50284149a598b2670dbbc1fedfe033682e718caa1')
+sha256sums=('809fc1ee70081f8caaf82af2852521ee7ce5f5decf8de6565f4ea6896e910700')
 
 build() {
   # The tests need LibreOffice, ImageMagick, qpdf and Node.js, so they are
