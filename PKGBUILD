@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 # Contributor: Asuka Minato <asukaminato at nyan dot eu dot org>
 pkgname=vtm-bin
-pkgver=2026.12.27
+pkgver=2026.12.29
 pkgrel=1
 pkgdesc="A text-based desktop environment that runs console applications in floating windows and allows remote access over tunnelling protocols such as SSH."
 arch=(
@@ -24,10 +24,10 @@ source_armv7h=("${pkgname%-bin}-${pkgver}-armv7h.tar.7z::${url}/releases/downloa
 source_i686=("${pkgname%-bin}-${pkgver}-i686.tar.7z::${url}/releases/download/v${pkgver}/${pkgname%-bin}_linux_x86.tar.7z")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.7z::${url}/releases/download/v${pkgver}/${pkgname%-bin}_linux_x86_64.tar.7z")
 sha256sums=('b7d69c3a45e98eb80ff9cd48d00334d72002d9d0f96b523f8feb33263af22e12')
-sha256sums_aarch64=('e776607e0666cf833abfb5c0aa6a8532abb73f180356e32526677ceb28ae3b86')
-sha256sums_armv7h=('3150e84abe591a0160f7a137d728ce27db6fc1b9f304f541be53326c2e69aa7e')
-sha256sums_i686=('62327994b4153fe7daedbad5829ba8f17053d905103fdea48c33b2e78a56c08a')
-sha256sums_x86_64=('19431993f557fe2b7b36b102a9cc32ff2a5c2ea7bdfc985e9938f9508a0665b6')
+sha256sums_aarch64=('7abc22f8c0cfcb91ecdfcac540bf14d2cd24fca909161039f2887cf89b9b8c9d')
+sha256sums_armv7h=('728b23d1a5b19377c9bd63d8c80d1b76d998c938a6f7cd7d0d6f15460b40f6ad')
+sha256sums_i686=('b52c241d1f11e21fa60d2efc393505c7f68b57e8de0a37e748349034d5c99d72')
+sha256sums_x86_64=('6a693e467983819c801e50867a3c3d22d6c0139a29e27ea78e0d5d2cd796b5b1')
 prepare() {
 	bsdtar -xf "${srcdir}/${pkgname%-bin}"*.tar
 }
