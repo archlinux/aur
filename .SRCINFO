@@ -1,6 +1,6 @@
 pkgbase = nurproxy-bin
 	pkgdesc = NurProxy orchestrator — reverse proxy and DNS management dashboard
-	pkgver = 0.6.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/NurRobin/NurProxy
 	license = MIT
@@ -8,13 +8,13 @@ pkgbase = nurproxy-bin
 	provides = nurproxy
 	backup = etc/nurproxy/nurproxy.env
 	arch = aarch64
-	source_aarch64 = nurproxy-bin_0.6.0_aarch64.tar.gz::https://github.com/NurRobin/NurProxy/releases/download/v0.6.0/nurproxy_0.6.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 91d9baa52ce6d97e82dd8684b7de1c8810c5b040eba03bb6ec9137a1dd39a5d4
+	source_aarch64 = nurproxy-bin_0.8.0_aarch64.tar.gz::https://github.com/NurRobin/NurProxy/releases/download/v0.8.0/nurproxy_0.8.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 13b8553dae54729c50f72e6f7f303044508f38f5882dee8f35393247b1626870
 	arch = armv7h
-	source_armv7h = nurproxy-bin_0.6.0_armv7h.tar.gz::https://github.com/NurRobin/NurProxy/releases/download/v0.6.0/nurproxy_0.6.0_linux_armv7.tar.gz
-	sha256sums_armv7h = ab2f029d53fd00b472309b4a2242831fcc78e631c1b8b36968b947af912371fa
+	source_armv7h = nurproxy-bin_0.8.0_armv7h.tar.gz::https://github.com/NurRobin/NurProxy/releases/download/v0.8.0/nurproxy_0.8.0_linux_armv7.tar.gz
+	sha256sums_armv7h = cfc8cbd825fcd7d1cac594406512fe5ba040499f8dfdf6650881c0f48c3f4c81
 	arch = x86_64
-	source_x86_64 = nurproxy-bin_0.6.0_x86_64.tar.gz::https://github.com/NurRobin/NurProxy/releases/download/v0.6.0/nurproxy_0.6.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = a2b017cb3ace0a7f35992155a7bd71f7e908c686499ac6ddaa0a05e3e3ef3338
+	source_x86_64 = nurproxy-bin_0.8.0_x86_64.tar.gz::https://github.com/NurRobin/NurProxy/releases/download/v0.8.0/nurproxy_0.8.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 9ca0d877b6b903c9aede45c1a93820017158dd06e6f17f81f6049a9e3c7271ec
 	
 pkgname = nurproxy-bin
