@@ -1,6 +1,6 @@
 pkgbase = zapret-zen-beta-bin
 	pkgdesc = Desktop manager for zapret2/nfqws2 DPI bypass strategies, Telegram WS proxy and runtime updates (prebuilt bundle, beta channel)
-	pkgver = 3.2b2
+	pkgver = 3.3b1
 	pkgrel = 1
 	url = https://github.com/peshk0v/Zapret-Zen
 	install = zapret-zen-beta-bin.install
@@ -27,7 +27,7 @@ pkgbase = zapret-zen-beta-bin
 	conflicts = zapret-zen-bin
 	options = !strip
 	options = !debug
-	source = zapret-zen-beta-bin-3.2b2.tar.gz::https://github.com/peshk0v/Zapret-Zen/releases/download/3.2b2/zapret-zen-v3.2b2-linux-x86_64.tar.gz
-	sha256sums = 1ffaea29d3a404bbc4b2f65a6e2310cae144cff53596396d633d94ac4ec0b2cd
+	source = zapret-zen-beta-bin-3.3b1.tar.gz::https://github.com/peshk0v/Zapret-Zen/releases/download/3.3b1/zapret-zen-v3.3b1-linux-x86_64.tar.gz
+	sha256sums = fd0e552747d4f80526c61215e923410723d837118285383dc858df354bb6a1e0
 
 pkgname = zapret-zen-beta-bin
