@@ -1,6 +1,6 @@
 pkgbase = witty-bin
 	pkgdesc = Fast, feature-rich, cross-platform terminal emulator written in V (prebuilt binary)
-	pkgver = 0.0.11
+	pkgver = 0.0.12
 	pkgrel = 1
 	url = https://witty-terminal.github.io/
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = witty-bin
 	optdepends = zsh: Zsh shell integration and completions
 	provides = witty
 	conflicts = witty
-	source_x86_64 = witty-0.0.11-linux-x86_64.tar.gz::https://github.com/witty-terminal/witty/releases/download/0.0.11/witty-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 04573676505c3eeec092dd2b7cc2a69f5986f77f174c999459b543a677363dd1
-	source_aarch64 = witty-0.0.11-linux-aarch64.tar.gz::https://github.com/witty-terminal/witty/releases/download/0.0.11/witty-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 349b5b027c4c6159694933d12eb1553876ce07df80310578d967955aae8a20f8
+	source_x86_64 = witty-0.0.12-linux-x86_64.tar.gz::https://github.com/witty-terminal/witty/releases/download/0.0.12/witty-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 6ec363417a17f5b50ae18cfc51837754482f7db9b526893816ec5a6d605fdcd5
+	source_aarch64 = witty-0.0.12-linux-aarch64.tar.gz::https://github.com/witty-terminal/witty/releases/download/0.0.12/witty-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a6dc5c4e55c0f7920ad6851f88d7cf8b36df78c9411eea1c85d8ee82b6195e8e
 
 pkgname = witty-bin
