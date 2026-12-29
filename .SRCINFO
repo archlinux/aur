@@ -1,6 +1,6 @@
 pkgbase = sumatrapdf-bin
 	pkgdesc = PDF, ePub, MOBI, CHM, XPS, DjVu, CBZ and CBR viewer
-	pkgver = 26.12.28
+	pkgver = 26.12.29
 	pkgrel = 1
 	url = https://www.sumatrapdfreader.org/
 	arch = x86_64
@@ -23,11 +23,11 @@ pkgbase = sumatrapdf-bin
 	depends = pango
 	optdepends = xdg-utils: open links and folders
 	optdepends = webkit2gtk-4.1: HTML and CHM files as web pages
-	provides = sumatrapdf=26.12.28
+	provides = sumatrapdf=26.12.29
 	conflicts = sumatrapdf
 	options = !strip
 	options = !debug
-	source = https://www.sumatrapdfreader.org/dlng/linux/26.12.28/sumatrapdf-26.12.28-1-x86_64.pkg.tar.zst
-	sha256sums = 61e22908e4fde770aaef02a498d2046572eba6feb587ea8d7adad064a7b9bc62
+	source = https://www.sumatrapdfreader.org/dlng/linux/26.12.29/sumatrapdf-26.12.29-1-x86_64.pkg.tar.zst
+	sha256sums = 828fa128ee88540624cc7f2ca99840563ef4f0136a4b66f56a6fb0186fd67f5b
 
 pkgname = sumatrapdf-bin
