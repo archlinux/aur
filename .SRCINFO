@@ -1,6 +1,6 @@
 pkgbase = termigator-bin
 	pkgdesc = A lightweight SSH launcher and terminal for your desktop
-	pkgver = 0.12.1
+	pkgver = 0.12.2
 	pkgrel = 1
 	url = https://github.com/Ernold11/Termigator
 	arch = x86_64
@@ -32,11 +32,11 @@ pkgbase = termigator-bin
 	optdepends = freerdp: RDP
 	provides = termigator
 	conflicts = termigator
-	noextract = termigator-x86_64-0.12.1.tzst
+	noextract = termigator-x86_64-0.12.2.tzst
 	options = !strip
-	source = README-0.12.1.md::https://raw.githubusercontent.com/Ernold11/Termigator/v0.12.1/README.md
-	sha256sums = fc744bff17fbfd04a017b27dfd6621960e7c2e131c4bacda0a13c4d05edeaae7
-	source_x86_64 = termigator-x86_64-0.12.1.tzst::https://github.com/Ernold11/Termigator/releases/download/v0.12.1/termigator-0.12.1-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 4866136422f8d8f981ab73c0c0cd835d441faeaceaaa48658830fdd2e5c1b13f
+	source = README-0.12.2.md::https://raw.githubusercontent.com/Ernold11/Termigator/v0.12.2/README.md
+	sha256sums = 0f7e90002ac8fec93f35eed97d4bb9666a92f4bad9661583add0585e73610ca0
+	source_x86_64 = termigator-x86_64-0.12.2.tzst::https://github.com/Ernold11/Termigator/releases/download/v0.12.2/termigator-0.12.2-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 8ce6fd221d22dfb1435ef063e4a83f1ec0b8fb4046bd1a13832ea9df5803ee65
 
 pkgname = termigator-bin
