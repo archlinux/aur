@@ -2,7 +2,7 @@
 
 pkgname=mucad
 pkgver=0.7.1
-pkgrel=1
+pkgrel=3
 pkgdesc='A declarative CAD programming language for everybody'
 url='https://mucad.org'
 source=("$pkgname-$pkgver.tar.gz::https://codeberg.org/mucad/mucad/archive/v$pkgver.tar.gz")
