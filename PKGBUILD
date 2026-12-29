@@ -11,7 +11,7 @@
 # install notes: https://grok.com/product/build/install.sh
 
 pkgname=grok-build-cli-bin
-pkgver=2.0.30
+pkgver=2.0.31
 pkgrel=1
 pkgdesc="Grok Build CLI — SpaceXAI's terminal coding agent (unified 2.x channel)"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_x86_64=("agent-host-${pkgver}-linux-x86_64::https://x.ai/cli/unified/agen
 source_aarch64=("agent-host-${pkgver}-linux-aarch64::https://x.ai/cli/unified/agent-host-${pkgver}-linux-aarch64")
 
 sha256sums=('4bf1ab2b1ecd5c473d92eb0b458cb13dbb1e28ee28f2b4e8451171db5e119d2d')
-sha256sums_x86_64=('7e4411b49dbf6d89a1dac104220e8fb6fd37c19b6d65397fbf16756db287db95')
-sha256sums_aarch64=('4206a2e45693e1f7514729f451a1142b3881e929be551e41a5bcc9e9c9d23fea')
+sha256sums_x86_64=('096dcc26c625c745dc045761b5ca3025c2c95b954f049af1de4b4af6ec6287fc')
+sha256sums_aarch64=('a862c2ddf80a818b03730a5077725f46fbe5cc1d1869e0194ceececde086ffc1')
 
 package() {
   install -Dm755 "${srcdir}/agent-host-${pkgver}-linux-${CARCH}" \

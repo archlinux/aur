@@ -1,6 +1,6 @@
 pkgbase = grok-build-cli-bin
 	pkgdesc = Grok Build CLI — SpaceXAI's terminal coding agent (unified 2.x channel)
-	pkgver = 2.0.30
+	pkgver = 2.0.31
 	pkgrel = 1
 	url = https://grok.com/product/build
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = grok-build-cli-bin
 	backup = etc/grok/requirements.toml
 	source = requirements.toml
 	sha256sums = 4bf1ab2b1ecd5c473d92eb0b458cb13dbb1e28ee28f2b4e8451171db5e119d2d
-	source_x86_64 = agent-host-2.0.30-linux-x86_64::https://x.ai/cli/unified/agent-host-2.0.30-linux-x86_64
-	sha256sums_x86_64 = 7e4411b49dbf6d89a1dac104220e8fb6fd37c19b6d65397fbf16756db287db95
-	source_aarch64 = agent-host-2.0.30-linux-aarch64::https://x.ai/cli/unified/agent-host-2.0.30-linux-aarch64
-	sha256sums_aarch64 = 4206a2e45693e1f7514729f451a1142b3881e929be551e41a5bcc9e9c9d23fea
+	source_x86_64 = agent-host-2.0.31-linux-x86_64::https://x.ai/cli/unified/agent-host-2.0.31-linux-x86_64
+	sha256sums_x86_64 = 096dcc26c625c745dc045761b5ca3025c2c95b954f049af1de4b4af6ec6287fc
+	source_aarch64 = agent-host-2.0.31-linux-aarch64::https://x.ai/cli/unified/agent-host-2.0.31-linux-aarch64
+	sha256sums_aarch64 = a862c2ddf80a818b03730a5077725f46fbe5cc1d1869e0194ceececde086ffc1
 
 pkgname = grok-build-cli-bin
