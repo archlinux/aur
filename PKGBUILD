@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('fcdacdde376d9996cc13f276f4a8ff6cd41a1ed294517fd24e2d4d4ed4306749'
             '8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('44d3cd23092dd4c816dc6cc50bff72063aee03780cf756a6bc80f7c2ba4329d3')
-sha256sums_aarch64=('17336771e0182c20687c9c4af116bec2ab49383fcff6e486f901f324ef182ccf')
+sha256sums_x86_64=('d12bb682f1ef45d4ed6838ca3d03ff3d756e5636910a39fcf7eca0d344e66d79')
+sha256sums_aarch64=('a6eedba807a83b3a4f630c66bde7d1f5464a50d4c2c0b0e175037c488527d74a')
 
 
 package() {
