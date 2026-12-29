@@ -1,6 +1,6 @@
 pkgbase = claude-code-ui
 	pkgdesc = Desktop and mobile UI for Claude Code - manage sessions and projects remotely
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/siteboon/claudecodeui
 	arch = x86_64
@@ -10,9 +10,11 @@ pkgbase = claude-code-ui
 	depends = nodejs
 	depends = python
 	depends = python-setuptools
-	noextract = claude-code-ui-2.0.0.tgz
+	depends = libx11
+	depends = libxtst
+	noextract = claude-code-ui-2.0.1.tgz
 	options = !strip
-	source = https://registry.npmjs.org/@siteboon/claude-code-ui/-/claude-code-ui-2.0.0.tgz
-	sha256sums = 26369ba8811ea2e5d616544373b444e43ff64768d84d010c1a4a64ab19d4bcbd
+	source = https://registry.npmjs.org/@siteboon/claude-code-ui/-/claude-code-ui-2.0.1.tgz
+	sha256sums = e7a1bda36e9e7acfb99b3e892a1e7e1a575c0e5d95e3568fd2857d3471f2c516
 
 pkgname = claude-code-ui

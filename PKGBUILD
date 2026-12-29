@@ -1,18 +1,18 @@
 # Maintainer: Jasmin <theblazehen@gmail.com>
 pkgname=claude-code-ui
 _npmname=@siteboon/claude-code-ui
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Desktop and mobile UI for Claude Code - manage sessions and projects remotely"
 arch=('x86_64')
 url="https://github.com/siteboon/claudecodeui"
 license=('GPL-3.0-only')
-depends=('nodejs' 'python' 'python-setuptools')
+depends=('nodejs' 'python' 'python-setuptools' 'libx11' 'libxtst')
 makedepends=('npm' 'jq')
 options=('!strip')
 source=("https://registry.npmjs.org/@siteboon/claude-code-ui/-/claude-code-ui-${pkgver}.tgz")
 noextract=("claude-code-ui-${pkgver}.tgz")
-sha256sums=('26369ba8811ea2e5d616544373b444e43ff64768d84d010c1a4a64ab19d4bcbd')
+sha256sums=('e7a1bda36e9e7acfb99b3e892a1e7e1a575c0e5d95e3568fd2857d3471f2c516')
 
 package() {
     npm_config_production=true npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" --production \
