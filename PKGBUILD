@@ -14,7 +14,7 @@ _pkgname=genoffice
 _dist_name="GenOffice"
 _electronversion=43
 pkgver=0.15.893
-pkgrel=1
+pkgrel=2
 pkgdesc="Free, open-source AI office suite by Genspark — docs, sheets, slides, PDF and Markdown (system Electron)"
 arch=('x86_64')
 url="https://github.com/genspark-ai/genoffice"
@@ -80,8 +80,14 @@ package() {
     find "${srcdir}/opt/${_dist_name}/resources" -mindepth 1 -maxdepth 1 ! -name "app.asar" \
         -exec cp -a --no-preserve=ownership {} "${_lib_dir}/" \;
 
-    # 确保原生辅助程序有执行权限
-    chmod +x "${_lib_dir}/native/xlsx-sidecar"
+    # app.asar 里没有 electron-updater，app-update.yml 用不上；
+    # 装进去只会让以后的自动更新尝试写只读的 /usr/lib，直接移除。
+    rm -f "${_lib_dir}/app-update.yml"
+
+    # 确保原生辅助程序有执行权限（上游若改名/移除该文件也不要让打包失败）
+    if [[ -e "${_lib_dir}/native/xlsx-sidecar" ]]; then
+        chmod +x "${_lib_dir}/native/xlsx-sidecar"
+    fi
 
     # 安装桌面文件
     install -Dm644 "${srcdir}/usr/share/applications/${_pkgname}.desktop" \

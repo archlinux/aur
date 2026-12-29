@@ -1,7 +1,7 @@
 pkgbase = genoffice-electron
 	pkgdesc = Free, open-source AI office suite by Genspark — docs, sheets, slides, PDF and Markdown (system Electron)
 	pkgver = 0.15.893
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/genspark-ai/genoffice
 	arch = x86_64
 	license = Apache-2.0
