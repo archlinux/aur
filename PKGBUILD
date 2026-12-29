@@ -5,7 +5,7 @@
 
 _pypiname="fastavro"
 pkgname="python-${_pypiname}"
-pkgver=1.14.0
+pkgver=1.15.0
 pkgrel=1
 pkgdesc="Fast read/write of AVRO files"
 arch=(
@@ -39,7 +39,7 @@ _pkgsrc="${url##*/}-${pkgver}"
 source=(
   "${url}/archive/refs/tags/${pkgver}/${_pkgsrc}.tar.gz"
 )
-b2sums=('8f36d067e28c07e49c731dde5068f91c9f04ff3d733dc5dd4993a79c1b6d0facef89da4d458479fcb32a144631f872342ea27490d15e3c7328e430148294ced4')
+b2sums=('b4a4e3fa13f6a90f343d3bbaa688000dc2624704fe99651081edabcb8d4ab26d98c6c1fa6093501cf61460bd6104cd6dc4e4d1ff46bf939ed30a5d05dccf6a08')
 
 build() {
   cd "${srcdir}/${_pkgsrc}"
