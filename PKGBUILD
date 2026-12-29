@@ -1,9 +1,9 @@
 # Maintainer: Alex Potapenko <opotapenko@gmail.com>
 
 pkgname=strata-engine-bin
-pkgver=0.2.45
+pkgver=0.2.46
 pkgrel=1
-_control=0.1.97     # the Terminal (strata-control) of release 0.2.45, from install-manifest.txt
+_control=0.1.98     # the Terminal (strata-control) of release 0.2.46, from install-manifest.txt
 pkgdesc='Run large MoE models (Qwen3.8-Flash-Next, Qwen4-35B-A3B, Hy4-Flash, ...) on consumer NVIDIA GPUs plus system RAM, with a local OpenAI/Anthropic-compatible API (official CUDA 13 binaries)'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
@@ -25,7 +25,7 @@ conflicts=('strata-engine' 'strata-engine-git')
 # engines' manifests are signed): makepkg must not strip, nor add debug info, or Strata refuses them.
 options=('!strip' '!debug')
 
-# Release assets. The update feed of 0.2.45 (strata-feed.json) still points at the engine builds of earlier
+# Release assets. The update feed of 0.2.46 (strata-feed.json) still points at the engine builds of earlier
 # releases where nothing newer was built, so the URLs below name several tags. Hashes are the feed's.
 _dl="$url/releases/download"
 _terminal="strata-control-$_control-linux-x86_64.tar.gz"
@@ -50,7 +50,7 @@ source+=("LICENSE-$pkgver::https://raw.githubusercontent.com/Niko1221/Strata/v$p
 # The tarballs have no top folder (each holds its own BUILD.json, engine-component.json and libraries):
 # package() unpacks each one into its own folder.
 noextract=("${source[@]##*/}")
-sha256sums=('1d7a1268dcecb5e429fdf8ff60f84880e22624a0a5afdb222dee8a56fc4ad836'
+sha256sums=('30abf11c5e81b180e527f59200f690856aded0c34424aad38ad275dfe5c04f3e'
             '691f44f108405abf2a4bfeec713cb62475ba2f7abbc8d8a4c4ddabcacb98bdc7'
             'b05784a8328cbe0921af430a30e5d5912e0f54877ea9f1feff153fc577f57fce'
             '4793db271c57cc0b4aff7632845defaaba451e911fb16956c3cc03f24cb47714'
