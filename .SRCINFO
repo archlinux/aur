@@ -1,6 +1,6 @@
 pkgbase = r-savvy-cli
 	pkgdesc = CLI for the savvy framework for building R packages with Rust
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/yutannihilation/savvy
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = r-savvy-cli
 	depends = gcc-libs
 	depends = glibc
 	conflicts = r-savvy-cli-bin
-	source = savvy::git+https://github.com/yutannihilation/savvy.git#tag=v0.11.0
+	source = savvy::git+https://github.com/yutannihilation/savvy.git#tag=v0.11.1
 	sha256sums = SKIP
 
 pkgname = r-savvy-cli

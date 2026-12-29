@@ -1,7 +1,7 @@
 # Maintainer: Yousa-Mirage <Yousa-Mirage@foxmail.com>
 
 pkgname=r-savvy-cli
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc='CLI for the savvy framework for building R packages with Rust'
 arch=('x86_64' 'aarch64')
@@ -36,7 +36,7 @@ prepare() {
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
 
-  cargo fetch --locked
+  cargo fetch
 }
 
 build() {
