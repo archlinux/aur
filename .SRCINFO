@@ -1,6 +1,6 @@
 pkgbase = workdaddy-cn-m87-bin
 	pkgdesc = WorkBuddy CN desktop enhancement assistant (WorkDaddy CN M87 community fork, Linux DEB repack)
-	pkgver = 5.2.0.23
+	pkgver = 5.2.0.24
 	pkgrel = 1
 	url = https://github.com/M87shaonv/workdaddy-M87
 	arch = x86_64
@@ -23,13 +23,13 @@ pkgbase = workdaddy-cn-m87-bin
 	provides = workdaddy-cn
 	conflicts = workdaddy
 	conflicts = workdaddy-cn
-	noextract = WorkDaddy-CN_5.2.0.23_amd64.deb
-	noextract = WorkDaddy-CN_5.2.0.23_arm64.deb
+	noextract = WorkDaddy-CN_5.2.0.24_amd64.deb
+	noextract = WorkDaddy-CN_5.2.0.24_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = WorkDaddy-CN_5.2.0.23_amd64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.23/WorkDaddy-CN_5.2.0.23_amd64.deb
-	sha256sums_x86_64 = 6db20b0d22c878e0aef3b6a76d2d4c5a24e611db4bbe959a34f6c526095ac75e
-	source_aarch64 = WorkDaddy-CN_5.2.0.23_arm64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.23/WorkDaddy-CN_5.2.0.23_arm64.deb
-	sha256sums_aarch64 = b9abd36d21be26ed53d286b59dae7d3ecce81289d8c2c539ca9d23f7e7840ba7
+	source_x86_64 = WorkDaddy-CN_5.2.0.24_amd64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.24/WorkDaddy-CN_5.2.0.24_amd64.deb
+	sha256sums_x86_64 = dcdfbfc3ebcd17b5728501535c3cf365857d04e11f4963aa89fed31b84fa90a7
+	source_aarch64 = WorkDaddy-CN_5.2.0.24_arm64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.24/WorkDaddy-CN_5.2.0.24_arm64.deb
+	sha256sums_aarch64 = ac483ef5f5fcb0ba0868ea1f359be1fa5198c0701ddc3c7e16e12026de0350a8
 
 pkgname = workdaddy-cn-m87-bin
