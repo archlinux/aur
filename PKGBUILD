@@ -2,8 +2,8 @@
 
 _basename=jitsi
 _pkgname=videobridge
-_tag=2.3-351-gf6b667a27
-_version=2.3+351+gf6b667a27
+_tag=2.3-389-gfa1b5eb60
+_version=2.3+389+gfa1b5eb60
 
 pkgname=${_basename}-${_pkgname}-nightly
 pkgver=${_version}
@@ -68,7 +68,7 @@ package() {
         install -Dm644 "sysusers.conf" "${pkgdir}/usr/lib/sysusers.d/$pkgname.conf"
         install -Dm644 "tmpfiles.conf" "${pkgdir}/usr/lib/tmpfiles.d/$pkgname.conf"
 }
-sha256sums=('cc01bf554e901187e55b20a54660ecba564881c13341bda9530ff8ff4f4758f9'
+sha256sums=('f06cd1b1af5b312ac5dc76b13d686b373984522532eb81ac02f2db463600799a'
             '0bd385d7444211b5f28d332dad263e9b3683fc27942926ac614cfa32f4a3f2f8'
             'cc9fbf77497bce3c9673b2d144928f11cdd0c0823940c2b60c8369a2f086b9b7'
             '70412a3894300f86a997ee926db87bb6148990a73dd71119f29a50286f919699'
