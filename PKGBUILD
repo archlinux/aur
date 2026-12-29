@@ -1,20 +1,20 @@
 # Maintainer: KOWX712 <leecc0503@gmail.com>
 pkgname=dexsql-bin
-pkgver=0.1.1
-pkgrel=2
+pkgver=0.2.0
+pkgrel=1
 pkgdesc="SQL for Android apk and dex files"
 arch=('x86_64' 'aarch64')
 url="https://dexsql.lsposed.org"
 license=('custom')
 depends=('glibc')
-source=("https://github.com/LSPosed/dexsql-release/releases/download/v0.1.1/LICENSE"
-        "https://github.com/LSPosed/dexsql-release/releases/download/v0.1.1/LICENSE-AUXILIARY")
-source_x86_64=("https://github.com/LSPosed/dexsql-release/releases/download/v0.1.1/dexsql-linux-amd64")
-source_aarch64=("https://github.com/LSPosed/dexsql-release/releases/download/v0.1.1/dexsql-linux-arm64")
-sha256sums=('a5e8ba355d3bbc08a1de333b93cfaadff62c1b335454930c3bc8163d710b5a30'
-            '91c80095437ed20c2dca7758f63f03e15eedb46aa4854577b5df20c788ecc514')
-sha256sums_x86_64=('f35c57610fcee62864e68f12e51997621375c025447aa2f32a0be9eb2df464bc')
-sha256sums_aarch64=('8095a4acafbfda3c4d502423f185c28063132b2fb3b11489aba7ee2fe2dcd13f')
+source=("https://github.com/LSPosed/dexsql-release/releases/download/v0.2.0/LICENSE"
+        "https://github.com/LSPosed/dexsql-release/releases/download/v0.2.0/LICENSE-AUXILIARY")
+source_x86_64=("https://github.com/LSPosed/dexsql-release/releases/download/v0.2.0/dexsql-linux-amd64")
+source_aarch64=("https://github.com/LSPosed/dexsql-release/releases/download/v0.2.0/dexsql-linux-arm64")
+sha256sums=('c102f9c263bd104b5bc0b222e620b260404f049091c99f99bad67728ad500e3e'
+            '5627c726fd5c7eb7f66db7720c4300ccc618e0dbad8b2ad466dd52b27329bb8a')
+sha256sums_x86_64=('d3d74d96d5bccdf22f7a5bd6a2b9cf428cdc78f597bc148f1a5e79ed59e5158b')
+sha256sums_aarch64=('bd14cdcaae762db40c36eebd5692d45a28a710aa77dff1c1889c881d8748594b')
 
 package() {
   case "$CARCH" in
