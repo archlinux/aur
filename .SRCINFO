@@ -1,7 +1,7 @@
 pkgbase = jitsi-meet-prosody-bin
 	pkgdesc = Jitsi Meet Prosody Plugins binary
-	pkgver = 1.0.9442
-	pkgrel = 2
+	pkgver = 1.0.9754
+	pkgrel = 1
 	url = https://jitsi.org/jitsi-meet/
 	install = jitsi.install
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = jitsi-meet-prosody-bin
 	provides = jitsi-meet-prosody
 	conflicts = jitsi-meet-prosody
 	options = !strip
-	source = https://download.jitsi.org/stable/jitsi-meet-prosody_1.0.9442-1_all.deb
-	sha256sums = 18021462ec88d7475fc4053dad2871bba583de7d855d64a755bfe1b8d0386731
+	source = https://download.jitsi.org/stable/jitsi-meet-prosody_1.0.9754-1_all.deb
+	sha256sums = 747d1f02deec3a600d183840487b5a729ac8fdf08bf3e1accd20040a5d4123ed
 
 pkgname = jitsi-meet-prosody-bin

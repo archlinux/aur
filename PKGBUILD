@@ -3,13 +3,13 @@
 
 _basename=jitsi-meet
 _pkgname=prosody
-_version=1.0.9442
+_version=1.0.9754
 
 _pkgbase=${_basename}-${_pkgname}
 _debname=${_basename}-${_pkgname}
 pkgname=${_pkgbase}-bin
 pkgver=${_version}
-pkgrel=2
+pkgrel=1
 pkgdesc="Jitsi Meet Prosody Plugins binary"
 arch=('any')
 url="https://jitsi.org/jitsi-meet/"
@@ -48,4 +48,4 @@ package() {
 	
 
 }
-sha256sums=('18021462ec88d7475fc4053dad2871bba583de7d855d64a755bfe1b8d0386731')
+sha256sums=('747d1f02deec3a600d183840487b5a729ac8fdf08bf3e1accd20040a5d4123ed')
