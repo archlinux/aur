@@ -3,7 +3,7 @@
 _appname=mine
 _refname=coalton
 pkgname=${_appname}-core-bin
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 epoch=0
 pkgdesc="A full-featured, TUI-based IDE for Coalton and Common Lisp"
@@ -18,7 +18,7 @@ provides=("${_appname}")
 options=('!strip')
 source=("${_url}/releases/download/${_appname}-v${pkgver}/${_appname}-core-linux-${arch[0]}-v${pkgver}.zip"
   "${_rawurl}/LICENSE.txt")
-sha256sums=('e7f7a29f3bdd30ebf8c354a1782a1442a6d5c8d79125b40dee2a714f19f38e9c'
+sha256sums=('c45d173341fd2b91b810c7e00d271c6e83078603122ff55e7eda3968201700b3'
             'cb5aedb296c5246d1f22e9099f925a65146f9f0d6b4eebba97fd27a6cdbbab2d')
 
 package() {
