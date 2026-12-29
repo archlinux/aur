@@ -1,6 +1,6 @@
 pkgbase = powerdeck
 	pkgdesc = Set up and run Elgato Stream Decks, with animated keys and a GTK window
-	pkgver = 0.1.2.0
+	pkgver = 0.1.3.0
 	pkgrel = 1
 	url = https://github.com/flajann2/powerdeck
 	arch = x86_64
@@ -21,9 +21,7 @@ pkgbase = powerdeck
 	depends = pango
 	depends = zeromq
 	options = !debug
-	source = powerdeck-0.1.2.0.tar.gz::https://github.com/flajann2/powerdeck/archive/refs/tags/v0.1.2.0.tar.gz
-	source = postillon-0.1.0.1.tar.gz::https://github.com/flajann2/postillon/archive/refs/tags/v0.1.0.1.tar.gz
-	sha256sums = 53271c71579325dd5e9e7f53dc5a87b4a6a9fbe48db786a7234c223a3fc6819c
-	sha256sums = aa0a7d3f6a93d8438714a76f2bd91b1503f7939255c6a51ae4584ac1364cb2b9
+	source = powerdeck-0.1.3.0.tar.gz::https://github.com/flajann2/powerdeck/archive/refs/tags/v0.1.3.0.tar.gz
+	sha256sums = 9e31fd69a72a2e1bfdf99f0a293179dfe30849f6f19ffdc3776fb6229ecf49d5
 
 pkgname = powerdeck
