@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=bazel-diff-git
-pkgver=r777.a3655a5
+pkgver=r781.65d4b3e
 pkgrel=1
 pkgdesc='Determine impacted Bazel targets between two revisions (git version)'
 arch=('x86_64' 'aarch64')
