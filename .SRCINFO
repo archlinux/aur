@@ -1,6 +1,6 @@
 pkgbase = talib-hadith-bin
 	pkgdesc = Talib al-Hadith (موسوعة طالب الحديث): the books of hadith, their chains, narrators and services, offline
-	pkgver = 1.0.2
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/studentofknowledge1/hadeth-encyclopedia
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = talib-hadith-bin
 	conflicts = talib-hadith
 	options = !strip
 	options = !debug
-	source = talib_1.0.2_amd64.deb::https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.2/talib_1.0.2_amd64.deb
-	sha256sums = bec7a1c25b304505dd25ecf244a8ebe38bc6301ff3e3f1ceb4bb7ab47e1e7184
+	source = talib_1.0.3_amd64.deb::https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.3/talib_1.0.3_amd64.deb
+	sha256sums = 26d7bd1a4d12d72735959d2b2bddca625f271600ff076c3f0795a54d23f19f35
 
 pkgname = talib-hadith-bin
