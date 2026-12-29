@@ -1,0 +1,51 @@
+Use pytest.hookimpl/pytest.hookspec instead of marks on hooks.
+
+pytest 9 deprecates configuring hooks with marks (PytestRemovedIn10Warning);
+as an autoloaded plugin this breaks every project that runs with
+filterwarnings = error.
+
+diff -ru a/pytest_harvest/newhooks.py b/pytest_harvest/newhooks.py
+--- a/pytest_harvest/newhooks.py	2026-12-29 01:50:00.382715387 +0000
++++ b/pytest_harvest/newhooks.py	2026-12-29 01:50:00.391874127 +0000
+@@ -14,25 +14,25 @@
+ import pytest
+ 
+ 
+-@pytest.mark.firstresult
++@pytest.hookspec(firstresult=True)
+ def pytest_harvest_xdist_init():
+     """ called when xdist distribution is enabled, when pytest master node session starts, so that plugin can init.
+     Plugins should return `True` if success so as to bypass the default strategy."""
+ 
+ 
+-@pytest.mark.firstresult
++@pytest.hookspec(firstresult=True)
+ def pytest_harvest_xdist_worker_dump(worker_id, session_items, fixture_store):
+     """ called when xdist distribution is enabled, when xdist worker session ends. Plugin should persist
+     `session_items` and `fixture_store` and return `True` if successful so as to bypass the default strategy."""
+ 
+ 
+-@pytest.mark.firstresult
++@pytest.hookspec(firstresult=True)
+ def pytest_harvest_xdist_load():
+     """ called when xdist distribution is enabled, on xdist master, the first time pytest-harvest needs to access
+     persisted information. Should return a dictionary {worker_id: (session_items, fixture_store)}"""
+ 
+ 
+-@pytest.mark.firstresult
++@pytest.hookspec(firstresult=True)
+ def pytest_harvest_xdist_cleanup():
+     """ called when xdist distribution is enabled, on xdist master, when session ends. Plugins should cleanup and
+     return True to prevent the default strategy to run"""
+diff -ru a/pytest_harvest/plugin.py b/pytest_harvest/plugin.py
+--- a/pytest_harvest/plugin.py	2026-12-29 01:50:00.382789949 +0000
++++ b/pytest_harvest/plugin.py	2026-12-29 01:50:00.390082142 +0000
+@@ -430,7 +430,7 @@
+         return True
+ 
+ 
+-@pytest.mark.trylast
++@pytest.hookimpl(trylast=True)
+ def pytest_configure(config):
+     config.pluginmanager.register(DefaultXDistHarvester(config))
+ 

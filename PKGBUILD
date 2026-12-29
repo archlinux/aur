@@ -2,7 +2,7 @@
 pkgname=python-pytest-harvest
 _name=${pkgname#python-}
 pkgver=1.10.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Store data created during pytest tests execution, and retrieve it at the end of the session"
 arch=(any)
 url="https://github.com/smarie/python-pytest-harvest"
@@ -12,8 +12,15 @@ optdepends=('python-pandas: results as DataFrames (session_results_df, module_re
             'python-pytest-xdist: harvesting across xdist workers')
 makedepends=(python-build python-installer python-setuptools python-setuptools-scm python-wheel)
 checkdepends=(python-numpy python-pandas python-tabulate)
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('301283aa3c8cacdd270a039c7c8396d0efdeed5f76113ad7bb3e379b8db2e71d')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
+        "pytest9-hook-decorators.patch")
+sha256sums=('301283aa3c8cacdd270a039c7c8396d0efdeed5f76113ad7bb3e379b8db2e71d'
+            '8690b3cfb59e152d0fbe58eb01d4fe14794bbfb3d7f46c4c729f36a927134bd5')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    patch -p1 -i "$srcdir/pytest9-hook-decorators.patch"
+}
 
 build() {
     cd "$pkgname-$pkgver"

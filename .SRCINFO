@@ -1,7 +1,7 @@
 pkgbase = python-pytest-harvest
 	pkgdesc = Store data created during pytest tests execution, and retrieve it at the end of the session
 	pkgver = 1.10.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/smarie/python-pytest-harvest
 	arch = any
 	license = BSD-3-Clause
@@ -22,6 +22,8 @@ pkgbase = python-pytest-harvest
 	optdepends = python-pandas: results as DataFrames (session_results_df, module_results_df)
 	optdepends = python-pytest-xdist: harvesting across xdist workers
 	source = python-pytest-harvest-1.10.5.tar.gz::https://github.com/smarie/python-pytest-harvest/archive/refs/tags/1.10.5.tar.gz
+	source = pytest9-hook-decorators.patch
 	sha256sums = 301283aa3c8cacdd270a039c7c8396d0efdeed5f76113ad7bb3e379b8db2e71d
+	sha256sums = 8690b3cfb59e152d0fbe58eb01d4fe14794bbfb3d7f46c4c729f36a927134bd5
 
 pkgname = python-pytest-harvest
