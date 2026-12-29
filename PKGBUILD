@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=snippet-notes
 _zhsname='效能笔记'
-pkgver=0.7.7
+pkgver=0.7.8
 _electronversion=22
 _nodeversion=18
 pkgrel=1
@@ -26,9 +26,9 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('c8f44368787a73c7a1073e67fea3cc4dd98035ebcba90d2851a6d42883b5f83e'
-            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('3e65ae990bbf459c93d82432e23e9e1f5e0adf6517c45a1027b796e338e1746f'
+            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }
@@ -84,9 +84,10 @@ _set_npm_build_env() {
 }
 makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="$(_get_project_dir)/res/img/${pkgname}.png" _max _size
-	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_src="$(_get_project_dir)/res/img/${pkgname}.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	[[ "${_src}" == *.svg ]] && install -Dm644 "${_src}" "${_dir}/scalable/apps/${pkgname%-bin}.svg"
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
 		(( _size <= _max )) || continue
 		install -d "${_dir}/${_size}x${_size}/apps"
@@ -130,8 +131,8 @@ build() {
 package() {
 	_app_dir="$(_get_app_dir)"
 	install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
-	install -Dm644 "${srcdir}/${pkgname%-bin}.js" -t "${pkgdir}/usr/lib/${pkgname%-bin}"
-	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
+	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}/resources/"
+	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname}/resources/"
 	install -Dm644 "$(_get_project_dir)/res/img/${pkgname}.png" "${pkgdir}/usr/share/pixmaps/${pkgname}.png"
 	install -Dm644 "$(_get_project_dir)/${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"

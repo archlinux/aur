@@ -1,6 +1,6 @@
 pkgbase = snippet-notes
 	pkgdesc = A local note-taking software with quick recording and enhanced search capabilities.效能笔记,一款快速记录及搜索功能增强的本地笔记记录软件.
-	pkgver = 0.7.7
+	pkgver = 0.7.8
 	pkgrel = 1
 	url = https://github.com/xunxun10/snippet-notes
 	arch = any
@@ -14,11 +14,11 @@ pkgbase = snippet-notes
 	depends = electron22
 	depends = python>=3
 	conflicts = snippet-notes
-	source = snippet-notes-0.7.7.tar.gz::https://github.com/xunxun10/snippet-notes/archive/refs/tags/0.7.7.tar.gz
+	source = snippet-notes-0.7.8.tar.gz::https://github.com/xunxun10/snippet-notes/archive/refs/tags/0.7.8.tar.gz
 	source = snippet-notes.js
 	source = snippet-notes.sh
-	sha256sums = c8f44368787a73c7a1073e67fea3cc4dd98035ebcba90d2851a6d42883b5f83e
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 3e65ae990bbf459c93d82432e23e9e1f5e0adf6517c45a1027b796e338e1746f
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = snippet-notes
