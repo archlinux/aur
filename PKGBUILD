@@ -2,7 +2,7 @@
 
 pkgname=xur-git
 _pkgname=xur
-pkgver=0.2.0.r0.g68ce7aa
+pkgver=0.3.0.r0.g228ea30
 pkgrel=1
 pkgdesc='The Xur programming language, plus xur-stub for injecting .xur scripts into processes (git version)'
 arch=('x86_64')
@@ -46,4 +46,7 @@ package() {
 
   install -Dm644 doc/man/man1/*.1 -t "$pkgdir/usr/share/man/man1/"
   install -Dm644 doc/man/man7/*.7 -t "$pkgdir/usr/share/man/man7/"
+
+  install -d "$pkgdir/usr/share/$_pkgname"
+  cp -r --no-preserve=mode,ownership xur-stub/example "$pkgdir/usr/share/$_pkgname/"
 }
