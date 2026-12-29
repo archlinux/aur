@@ -1,7 +1,7 @@
 # Maintainer: "Amhairghin" Oscar Garcia Amor (https://ogarcia.me)
 
 pkgname=mongodb-compass-bin
-pkgver=1.53.2
+pkgver=1.55.0
 pkgrel=1
 pkgdesc="The MongoDB GUI"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!debug')
 source=("https://downloads.mongodb.com/compass/${pkgname%-bin}_${pkgver}_amd64.deb"
         "https://github.com/mongodb-js/compass/raw/main/LICENSE")
 noextract=("${pkgname%-bin}_${pkgver}_amd64.deb")
-b2sums=('f11135eea787dbd32f2b98e0a5dddc4306a7d921d8f6950d9fb3671411598fd8d9073253518a170a77d3ab65cc30bdf29883769c86a5243395fb1552cf9e4fbc'
+b2sums=('e6dca44994e2448dd5b50d2a10c5533a4f14fc96f075dbac4c65f6297db711068a233237f68470d32c9baa7cf3387420e70b8ceee5123c565dfc84f6393df513'
         '3db19ea220a8fec79eb55aa2657a3d9c920cf9eaa4ed6737e4a4688e1ba573c36d7de1b52a165340f61c740dfda98f656596b0d8b9f3492cffa0f4e418bf7ef3')
 
 package() {
