@@ -1,0 +1,19 @@
+pkgbase = hydra-cli
+	pkgdesc = Transfer files over many connections and mirrors at once
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/Sensifai-BV/hydra
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	conflicts = hydra
+	conflicts = hydra-download-manager
+	conflicts = hydra-download-manager-bin
+	source = git+https://github.com/Sensifai-BV/hydra.git#tag=v2.0.0
+	b2sums = SKIP
+
+pkgname = hydra-cli
