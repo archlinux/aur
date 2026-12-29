@@ -1,7 +1,7 @@
 # Maintainer: schaap137 <dojo86@gmail.com>
 pkgname=chugins-git
-pkgver=chuck.1.5.5.0.r14.g2284f96
-pkgrel=4
+pkgver=chuck.1.5.5.9.r2.g16d8ab2
+pkgrel=5
 pkgdesc="Repository for ChuGins (to use with chuck)"
 arch=('i686' 'x86_64')
 url="https://github.com/ccrma/chugins"
@@ -25,6 +25,8 @@ prepare() {
   sed -e 's/\/usr\/local\/lib/\/usr\/lib/g' -i **/makefile.linux makefile
   # Fix for missing include to circumvent integer type error in latest gcc
   sed -i 's|#include <cstdlib> // malloc / free|#include <cstdlib> // malloc / free\n#include <cstdint> // integer types|' NHHall/nh_hall.hpp
+  # Fix for deprecated enum-to-float conversion error
+  sed -i 's|FLAGS+= -Werror|FLAGS+= -Werror -Wno-error=deprecated-enum-float-conversion|' ABSaturator/makefile
 }
 
 build() {

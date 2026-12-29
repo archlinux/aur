@@ -1,7 +1,7 @@
 pkgbase = chugins-git
 	pkgdesc = Repository for ChuGins (to use with chuck)
-	pkgver = chuck.1.5.5.0.r14.g2284f96
-	pkgrel = 4
+	pkgver = chuck.1.5.5.9.r2.g16d8ab2
+	pkgrel = 5
 	url = https://github.com/ccrma/chugins
 	arch = i686
 	arch = x86_64
