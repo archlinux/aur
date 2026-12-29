@@ -1,10 +1,10 @@
 # Maintainer: Ahryman40k
 #
-# Rendered by installers/aur/render.sh: 0.1.0 and 0bb16246da7bcb809188691d78bf2686adaaea0dfb2e03e95ff5217a6d83b2f2 come from
+# Rendered by installers/aur/render.sh: 0.1.2 and 4d0dd3d39425e1d1054afc6f02d7d2dd27a04cd8169c88d7b8b59cd1695639f4 come from
 # tauri.conf.json and the .deb the release built. Edit the template in the
 # repository, never the copy pushed to the AUR.
 pkgname=moodlight-bin
-pkgver=0.1.0
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='RGB lighting for Razer peripherals on Linux, over OpenRazer'
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=('moodlight')
 conflicts=('moodlight' 'moodlight-git')
 options=('!strip' '!debug')
 source_x86_64=("moodlight-${pkgver}.deb::https://github.com/the-boring-code-factory/moodlight/releases/download/v${pkgver}/moodlight_${pkgver}_amd64.deb")
-sha256sums_x86_64=('0bb16246da7bcb809188691d78bf2686adaaea0dfb2e03e95ff5217a6d83b2f2')
+sha256sums_x86_64=('4d0dd3d39425e1d1054afc6f02d7d2dd27a04cd8169c88d7b8b59cd1695639f4')
 
 package() {
   bsdtar -xf data.tar.gz -C "${pkgdir}"
