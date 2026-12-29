@@ -1,6 +1,6 @@
 pkgbase = taskeract
 	pkgdesc = Desktop app for orchestrating AI coding agents
-	pkgver = 3.0.0
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://f001.backblazeb2.com/file/taskeract-pub/releases
 	install = taskeract.install
@@ -15,9 +15,9 @@ pkgbase = taskeract
 	depends = xdg-utils
 	depends = libsecret
 	options = !strip
-	source_x86_64 = taskeract-3.0.0-x86_64.deb::https://f001.backblazeb2.com/file/taskeract-pub/releases/v3.0.0/Taskeract_3.0.0_amd64.deb
-	sha256sums_x86_64 = 498828f24513b4c5de7a083303d30e48471ad2779c4c6a36547e70810180ce53
-	source_aarch64 = taskeract-3.0.0-aarch64.deb::https://f001.backblazeb2.com/file/taskeract-pub/releases/v3.0.0/Taskeract_3.0.0_arm64.deb
-	sha256sums_aarch64 = ada1e98bf65e4d2ef319c246ae6423565ce67f48d3d1e3d52745523cd87e616d
+	source_x86_64 = taskeract-3.1.0-x86_64.deb::https://f001.backblazeb2.com/file/taskeract-pub/releases/v3.1.0/Taskeract_3.1.0_amd64.deb
+	sha256sums_x86_64 = 3e282c976c5712f8d0f0cadc33adcbc6346823fb50d393e6e621a0f91daf31dc
+	source_aarch64 = taskeract-3.1.0-aarch64.deb::https://f001.backblazeb2.com/file/taskeract-pub/releases/v3.1.0/Taskeract_3.1.0_arm64.deb
+	sha256sums_aarch64 = a1ba306a18ba4c34f89d867aace3bde2a1888dc0322658098f870ba9de010986
 
 pkgname = taskeract
