@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=lightxdm
-pkgver=1.6.2
+pkgver=1.6.3
 pkgrel=1
 pkgdesc='Display-manager-free TTY1 login: your desktop starts and its keyring unlocks'
 arch=('any')
@@ -17,8 +17,8 @@ license=('GPL-3.0-or-later')
 validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
 depends=('bash' 'sudo' 'coreutils' 'findutils' 'gawk' 'gnupg' 'grep' 'gzip' 'sed' 'systemd' 'util-linux')
 install='lightxdm.install'
-source=("https://github.com/eserlxl/lightXDM/releases/download/v1.6.2/lightxdm-1.6.2.tar.gz" "https://github.com/eserlxl/lightXDM/releases/download/v1.6.2/lightxdm-1.6.2.tar.gz.sig")
-b2sums=('e9c330661155ccd5c4255ea1f9c34639a5e8f8b3f78a980896832e2cbdb1998929145fce2ac6658dae7e7ac7d01de8b2204f3b338e2c2ea8661f5b8c656b7418'
+source=("https://github.com/eserlxl/lightXDM/releases/download/v1.6.3/lightxdm-1.6.3.tar.gz" "https://github.com/eserlxl/lightXDM/releases/download/v1.6.3/lightxdm-1.6.3.tar.gz.sig")
+b2sums=('bbea8a133dbe91d9149be521fdd16840142ca9ae185a4a366426089274083fe8622794852a44228eadb956761a4e528c60ee1d7e8e3ec6503118721e51825ea2'
         'SKIP')
 
 build() {
@@ -195,7 +195,7 @@ package() {
     copy_status=$?
     (( copy_status == 0 )) || return "$copy_status"
     install -Dm644 -t "$pkgdir/usr/share/$pkgname" install.sh uninstall.sh enable-autologin.sh
-    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md
+    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md LICENSE
     local _aurgen_post_status=$?
     (( _aurgen_post_status == 0 )) || return "$_aurgen_post_status"
     local _aurgen_pkg_root="" _aurgen_staged="" _aurgen_rel="" _aurgen_has_payload=0
