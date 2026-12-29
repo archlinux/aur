@@ -2,7 +2,7 @@
 
 _pkgname="f2p-evo"
 pkgname="${_pkgname}-bin"
-pkgver="0.3.42"
+pkgver="0.3.44"
 pkgrel="1"
 pkgdesc="F2P Evo - unofficial Hytale launcher (Rust + Tauri 2 + Vue 3) with multiplayer, mods, chat, and auto-updates (binary version)"
 arch=("x86_64")
@@ -36,7 +36,7 @@ source=(
     "${_pkgname}.desktop"
 )
 sha256sums=(
-    "ba9a9d22057a23c070eba6a6bacb16d27b57a1233511a60610740f4f1fb26f69"
+    "f810f57b4db089871e99a2d16a5636034c41951f0753c6ab3bf06b7be1d4644b"
     "0afc72abdbdfeb59919ff3b18bb3b7933d6c86b0f416cb3e610753b6fce38199"
 )
 

@@ -1,6 +1,6 @@
 pkgbase = f2p-evo-bin
 	pkgdesc = F2P Evo - unofficial Hytale launcher (Rust + Tauri 2 + Vue 3) with multiplayer, mods, chat, and auto-updates (binary version)
-	pkgver = 0.3.42
+	pkgver = 0.3.44
 	pkgrel = 1
 	url = https://git.sanhost.net/sanasol/f2p-evo
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = f2p-evo-bin
 	replaces = f2p-evo
 	replaces = f2p-evo-git
 	replaces = hytale-f2p-git
-	source = f2p-evo-0.3.42.deb::https://git.sanhost.net/sanasol/f2p-evo/releases/download/v0.3.42/F2P%20Evo_0.3.42_amd64.deb
+	source = f2p-evo-0.3.44.deb::https://git.sanhost.net/sanasol/f2p-evo/releases/download/v0.3.44/F2P%20Evo_0.3.44_amd64.deb
 	source = f2p-evo.desktop
-	sha256sums = ba9a9d22057a23c070eba6a6bacb16d27b57a1233511a60610740f4f1fb26f69
+	sha256sums = f810f57b4db089871e99a2d16a5636034c41951f0753c6ab3bf06b7be1d4644b
 	sha256sums = 0afc72abdbdfeb59919ff3b18bb3b7933d6c86b0f416cb3e610753b6fce38199
 
 pkgname = f2p-evo-bin
