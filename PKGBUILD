@@ -1,7 +1,7 @@
 # Maintainer: Harsh Sharma <harsh@codelif.in>
 
 pkgname=pawbar
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Status bar made of kitty windows'
 arch=('x86_64' 'aarch64')
@@ -16,20 +16,14 @@ optdepends=('shader-slang: shader effects'
             'networkmanager: wifi module'
             'bluez: bluetooth module'
             'pipewire-pulse: volume module (or pulseaudio)'
-            'xdg-desktop-portal: idleinhibitor module'
+            'xdg-desktop-portal: awake module'
             'libnotify: startup warnings as notifications')
-source=("git+https://github.com/nekorg/pawbar.git#tag=v$pkgver?signed"
-        'git+https://github.com/nekorg/pawxis.git')
-sha256sums=('SKIP'
-            'SKIP')
+source=("git+https://github.com/nekorg/pawbar.git#tag=v$pkgver?signed")
+sha256sums=('SKIP')
 validpgpkeys=('E67627614BDDA9C01076F211F558B2A2512E1295')
 
 prepare() {
   cd pawbar
-  git submodule init
-  git config submodule.vaxis.url "$srcdir/pawxis"
-  git -c protocol.file.allow=always submodule update
-
   export GOPATH="$srcdir/go" RUSTUP_TOOLCHAIN=stable
   go mod download
   cargo fetch --locked --manifest-path native/resvg/Cargo.toml --target "$(rustc --print host-tuple)"
@@ -52,7 +46,7 @@ check() {
 package() {
   cd pawbar
   make DESTDIR="$pkgdir" PREFIX=/usr install
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+  install -Dm644 LICENSE packaging/THIRD-PARTY-LICENSES -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
-  install -Dm644 docs/examples/pawbar.yaml -t "$pkgdir/usr/share/doc/$pkgname/examples/"
+  cp -r --no-preserve=ownership docs/examples "$pkgdir/usr/share/doc/$pkgname/"
 }
