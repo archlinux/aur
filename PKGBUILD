@@ -1,7 +1,7 @@
 # Maintainer: Joan Bruguera Micó <joanbrugueram@gmail.com>
 pkgname=moc-fluidsynth-plugin
 pkgver=0.0.8
-pkgrel=1
+pkgrel=2
 pkgdesc="Plugin for playing MIDI files with FluidSynth using the MOC (Music on Console) player."
 arch=(x86_64)
 url="https://github.com/joanbm/$pkgname"
@@ -10,7 +10,7 @@ depends=(moc fluidsynth libsmf)
 install=install.sh
 
 source=("https://github.com/joanbm/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=(10c50d04b8b2e8d2aade8e46486801ab08ab70d8a9e7570ed216c353644b1325)
+sha256sums=(5fd8f8d90aa1f3261024e9399d996e8c8566071f2fe10e05740c62241a0867a8)
 
 build() {
 	cd "$pkgname-$pkgver"
