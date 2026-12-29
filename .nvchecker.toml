@@ -1,0 +1,5 @@
+[diffbandit-bin]
+source = "github"
+github = "CoreyKaylor/diffbandit"
+use_latest_release = true
+prefix = "v"
