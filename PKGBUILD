@@ -14,7 +14,7 @@ options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source=("$_pkgname-$pkgver-LICENSE::https://raw.githubusercontent.com/klpod221/kbox/v$pkgver/LICENSE")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('8ba020e531070f197ff6fa92ba6e58149efa2e499b2121fe143ebca0446af0d6')
+sha256sums_x86_64=('4864531fa469f16bda7e344cd3dc9dfa6abea4bf65475b0d6ca02f87f3fe71d1')
 
 package() {
     install -Dm755 "$srcdir/kbox" "$pkgdir/usr/bin/kbox"
