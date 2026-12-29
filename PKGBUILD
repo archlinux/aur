@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=clash-of-rust-bin
 _pkgname=Clash-of-Rust
-pkgver=0.7.6
+pkgver=0.7.7
 pkgrel=1
 pkgdesc="Cross-platform client side based on Rust, Slint and mihomo."
 arch=(
@@ -21,8 +21,8 @@ depends=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64.deb")
-sha256sums_aarch64=('cb6adbec3fa3cd4c9cd985c9a1e83c46a643928ca3444cd3119816d45f537ae0')
-sha256sums_x86_64=('105384c2d4ca96fc76ce082a5f514845859a102d39c837995f86e5ed3e5a9955')
+sha256sums_aarch64=('859667e72a17893a0e8c143eff52176de0a44e9974924bc803c4d71c17cf472f')
+sha256sums_x86_64=('f930fd0e5e233a061b64f63ff6aa2159345cfdf3cbbcf7cb732397052f747c74')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/usr/share/icons/hicolor/128x128/apps/${pkgname%-bin}.png"
