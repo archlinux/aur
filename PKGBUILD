@@ -2,7 +2,7 @@
 pkgname=fedistar-bin
 _name="${pkgname%-bin}"
 
-pkgver=1.13.4
+pkgver=1.13.5
 pkgrel=1
 pkgdesc="Multi-column Fediverse client for desktop"
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=('curl' 'wget' 'tar')
 provides=("$_name")
 conflicts=("$_name")
 source=("https://github.com/h3poteto/fedistar/releases/download/v${pkgver}/${_name}_${pkgver}_amd64.deb")
-md5sums=('14810279c1b6aa4eafac2bda82dc4554')
+md5sums=('96c9642766ed58714ed92a42b510caeb')
 
 prepare() {
     ar x "${_name}_${pkgver}_amd64.deb"
