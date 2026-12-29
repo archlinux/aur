@@ -4,7 +4,7 @@
 
 _appname=oxlint
 pkgname=${_appname}-bin
-pkgver=1.99.0
+pkgver=1.100.0
 oxlint_pkgver=${pkgver}
 pkgrel=1
 pkgdesc="A high-performance linter for JavaScript and TypeScript built on the Oxc compiler stack"
@@ -32,8 +32,8 @@ source_aarch64=("${_binary_aarch64}-$pkgver.tar.gz::${_github_url}/${_binary_aar
 
 sha256sums=('5294acada339ca812a6fa4f6b6a32ce62d0efe7f2335aac02fd2e6cecb96981b'
             '95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3')
-sha256sums_x86_64=('32fd71a9a1e134f194f773cb6fd7c606325aa949d99348a81c152ce0673c057b')
-sha256sums_aarch64=('8549d144786c6efae1c18bfeb6d4bd09403b8274188db14b808cb123bb3ad103')
+sha256sums_x86_64=('accb79054af9ada953d475453ec1dc465cce36e07e8c7e2c2e32017fe20e87d0')
+sha256sums_aarch64=('497cb2c5703e1ddd97c736509361982c90600570672f85ad67e2981f0ca62ea7')
 
 package() {
     local _binary_var="_binary_${CARCH}"
