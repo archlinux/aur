@@ -1,0 +1,5 @@
+[time12]
+source = "github"
+github = "tiagolr/time12"
+use_max_tag = true
+prefix = "v"
