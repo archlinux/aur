@@ -4,7 +4,7 @@ pkgname=tern-bin
 _pkgname=tern
 _appid=so.stencil.tern
 # renovate: datasource=github-releases depName=stencil-hq/tern
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
 pkgdesc="GPU-rendered multiplexing terminal with persistent sessions, native file, git and browser blocks (binary release)"
 arch=(x86_64 aarch64)
@@ -32,8 +32,8 @@ conflicts=("${_pkgname}")
 options=(!strip !debug)
 source_x86_64=("${url}/releases/download/v${pkgver}/Tern-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/Tern-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('7fcca1a344404fc92d71c4fa32658f0bfdb2a86307193aee922c2f2e961d2afb')
-sha256sums_aarch64=('1cd87a662e84b2a3da20547ff2a9ddc7ad7df5ce3f0ebbd5da19792af9cd8576')
+sha256sums_x86_64=('b785dba718aa350cc7c2526124dd524a835c8f6735363b822bfdb25bdfa3bd32')
+sha256sums_aarch64=('86cc3c461d89bbe6ece823fe7cf68ee12a9204e018670271744fef03cbbed2f1')
 
 package() {
   local _bin="${srcdir}/${_pkgname}/${_pkgname}"
