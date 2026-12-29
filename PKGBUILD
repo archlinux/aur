@@ -4,7 +4,7 @@
 # Contributor: Luca Cesari < luca AT cesari DOT me>
 
 pkgname=tmuxinator
-pkgver=3.4.4
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="Manage complex tmux sessions easily"
 arch=(any)
@@ -21,16 +21,9 @@ makedepends=('ruby-bundler')
 optdepends=('zsh-completions: for ZSH completion')
 options=('!emptydirs')
 source=(
-  "${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
-  "00-bump-gemspec-thor-dependency-to-1.5.0.patch"
+  "${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"  
 )
-sha256sums=('4271e36b297049db248e47dfdf2fa34bb9c33815cb1a479035fa5c7e969c1b35'
-            'df2131d084feb55a679353b1098ca3b326b569f000980b84632ddcd934023cc9')
-
-prepare() {
-  cd ${pkgname}-${pkgver}
-  patch -p1 -N -i "${srcdir}/00-bump-gemspec-thor-dependency-to-1.5.0.patch"
-}
+sha256sums=('86d0e8f9362c462bc28963a7598a7a2806eb827822c1637e02c953064ff5cf88')
 
 build() {
   cd ${pkgname}-${pkgver}

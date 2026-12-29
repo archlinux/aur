@@ -1,6 +1,6 @@
 pkgbase = tmuxinator
 	pkgdesc = Manage complex tmux sessions easily
-	pkgver = 3.4.4
+	pkgver = 3.5.0
 	pkgrel = 1
 	url = https://github.com/aziz/tmuxinator
 	arch = any
@@ -13,9 +13,7 @@ pkgbase = tmuxinator
 	depends = ruby-xdg
 	optdepends = zsh-completions: for ZSH completion
 	options = !emptydirs
-	source = tmuxinator-3.4.4.tar.gz::https://github.com/aziz/tmuxinator/archive/v3.4.4.tar.gz
-	source = 00-bump-gemspec-thor-dependency-to-1.5.0.patch
-	sha256sums = 4271e36b297049db248e47dfdf2fa34bb9c33815cb1a479035fa5c7e969c1b35
-	sha256sums = df2131d084feb55a679353b1098ca3b326b569f000980b84632ddcd934023cc9
+	source = tmuxinator-3.5.0.tar.gz::https://github.com/aziz/tmuxinator/archive/v3.5.0.tar.gz
+	sha256sums = 86d0e8f9362c462bc28963a7598a7a2806eb827822c1637e02c953064ff5cf88
 
 pkgname = tmuxinator
