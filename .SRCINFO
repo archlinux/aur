@@ -1,0 +1,22 @@
+pkgbase = bloodshell-bin
+	pkgdesc = Minimal native GPU terminal emulator written in Blood (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/0x7C2f/bloodshell
+	arch = x86_64
+	license = MIT
+	depends = wgpu-native>=29
+	depends = wayland
+	depends = libxcb
+	depends = libxkbcommon
+	depends = freetype2
+	depends = harfbuzz
+	depends = fontconfig
+	depends = vulkan-icd-loader
+	provides = bloodshell
+	conflicts = bloodshell
+	conflicts = bloodshell-git
+	source = https://github.com/0x7C2f/bloodshell/releases/download/v0.1.0/bloodshell-0.1.0-linux-x86_64.tar.gz
+	sha256sums = c564e522a64185e6e5544c24c8530a5d0e8e432023cad3d07f8be6f5d79239dc
+
+pkgname = bloodshell-bin
