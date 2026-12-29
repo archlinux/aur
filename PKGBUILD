@@ -1,7 +1,7 @@
 # Maintainer: Peter Varo <hello@petervaro.com>
 
 pkgname=mucad
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='A declarative CAD programming language for everybody'
 url='https://mucad.org'
@@ -13,7 +13,7 @@ license=(
     'MIT'
 )
 makedepends=('cargo')
-sha256sums=('1b8300f027dac426c9a68954fcadffef7ec755b0ee89ed71ceb5f1234b38f7f9')
+sha256sums=('f20fa10ca5e279e04e634263a727650ad337f707008370ab6a45406134994d55')
 
 prepare() {
     cd "$srcdir/$pkgname"
