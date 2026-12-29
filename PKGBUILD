@@ -1,6 +1,6 @@
 # Maintainer: hamidfzm <https://github.com/hamidfzm>
 pkgname=glyph-md-bin
-pkgver=0.29.0
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="A modern, cross-platform markdown viewer"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('glyph')
 # Releases live on the GitHub repo, not the homepage in url= above
 source_x86_64=("https://github.com/hamidfzm/glyph/releases/download/v${pkgver}/Glyph_${pkgver}_amd64.deb")
 source_aarch64=("https://github.com/hamidfzm/glyph/releases/download/v${pkgver}/Glyph_${pkgver}_arm64.deb")
-sha256sums_x86_64=('758ec8b10aaa1d8ac5ce30b5532b3748b553076324b496905caaf570d9734758')
-sha256sums_aarch64=('6a2ba77bd9fc7c5a4c781ed92f724c45a8f9657891c773f98c96a05c8f4bea1f')
+sha256sums_x86_64=('2154fdbe21e8cabbda70765457d7a4c8ec580015738740153e4c273b09166221')
+sha256sums_aarch64=('e8a597d55d2c6410fe778c2d73f034b4e5b708d7cf65f5caffa07cd15e57e9cb')
 
 package() {
     bsdtar -xf data.tar.* -C "$pkgdir/"
