@@ -1,23 +1,32 @@
 pkgbase = openssh-gui-git
-	pkgdesc = A GUI for OpenSSH configuration and management (Sourcepackage)
-	pkgver = 3.4.0.0+cddd2ce
+	pkgdesc = SSH key manager with a GUI: keys, SSH config, known_hosts, authorized_keys and SSH agent (built from the latest source)
+	pkgver = 3.5.0
 	pkgrel = 1
-	url = https://github.com/frequency403/OpenSSH-GUI
+	url = https://frequency403.github.io/OpenSSH-GUI/
 	arch = x86_64
 	license = MIT
 	makedepends = git
 	makedepends = dotnet-sdk-10.0
-	makedepends = librsvg
+	depends = fontconfig
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
 	depends = icu
-	depends = openssl
-	depends = zlib
 	depends = krb5
+	depends = libice
+	depends = libsm
 	depends = libx11
-	provides = openssh-gui
+	depends = libxcursor
+	depends = libxext
+	depends = libxi
+	depends = libxrandr
+	depends = openssl
+	optdepends = openssh: SSH agent
+	provides = openssh-gui=3.5.0
 	conflicts = openssh-gui
-	conflicts = openssh-gui-bin
 	options = !strip
-	source = git+https://github.com/frequency403/OpenSSH-GUI.git#branch=main
+	options = !debug
+	source = OpenSSH-GUI::git+https://github.com/frequency403/OpenSSH-GUI.git#branch=main
 	sha256sums = SKIP
 
 pkgname = openssh-gui-git
