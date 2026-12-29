@@ -1,8 +1,8 @@
 # Maintainer: CPT-Dawn <ping@cptdawn.dev>
 pkgname=vellum-bin
-pkgver=2.0.3
+pkgver=2.0.4
 pkgrel=1
-pkgdesc="Featherweight wallpaper manager for Wayland: a tiny daemon, CLI and TUI (prebuilt)"
+pkgdesc="Featherweight Wayland wallpaper daemon: 2.5 MiB idle, zero wakeups, smooth transitions, rotation and a TUI (prebuilt)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/CPT-Dawn/Vellum"
 license=('MIT OR Apache-2.0')
@@ -10,12 +10,12 @@ depends=('glibc' 'libgcc')
 provides=('vellum')
 conflicts=('vellum' 'vellum-git')
 options=('!debug' '!strip')
-_version=2.0.3
-_tag=v2.0.3
+_version=2.0.4
+_tag=v2.0.4
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/$_tag/vellum-$_version-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/$_tag/vellum-$_version-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('c961d7c10ff1e45c26165339c10c5c03d309ffac4f8f49439b7baea95c6b53f6')
-sha256sums_aarch64=('55611a8a048ba27029a26634c2f1bc7aa116182ac19031c023da20241a02523d')
+sha256sums_x86_64=('4408b585cfeed75b0308366abbf4c073dcce2e1dfb3fc8c9ed6fb24bbda1522b')
+sha256sums_aarch64=('1dade0c60b9cd50e7657d294e7b16c8c163d1399bbd715063c3f7af167374e41')
 
 package() {
   cd "vellum-$_version-$CARCH-unknown-linux-gnu"
