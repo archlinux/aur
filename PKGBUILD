@@ -10,7 +10,7 @@
 # attaches the result to the GitHub release, which cordial-bin then repackages.
 
 pkgname=cordial
-pkgver=0.37.6
+pkgver=0.37.7
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -96,7 +96,7 @@ source=(
 )
 # The first covers the commit the tag names, so a moved tag fails here. It can
 # only be written after tagging, because this file is in that commit.
-sha256sums=('0b591dc12e3de15d82720ec633e18528ea8197afee5496d6ef7985a87ae1b82b'
+sha256sums=('839790e65f68c88509cf58438499a8a04206a28b8e23502d91cecb24cd12ed53'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
@@ -178,7 +178,7 @@ package() {
   local manifest plugin
   for manifest in plugins/*/plugin.json; do
     plugin=${manifest%/*}
-    install -Dm644 -t "$pkgdir/usr/share/cordial/$plugin" "$plugin"/{plugin.json,main.ts}
+    install -Dm644 -t "$pkgdir/usr/share/cordial/$plugin" "$plugin"/*
   done
 
   install -Dm644 -t "$pkgdir/usr/share/icons/hicolor/scalable/apps" \
