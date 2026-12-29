@@ -30,6 +30,30 @@ It contains several editions; Pro is installed. Windows is not activated, which
 you can do later in Windows with your own key. `winapps-libvirt-vm --help` lists
 the options, with which the whole run can also be scripted.
 
+## What it changes on your system
+
+Installing the package only copies its files. Everything else happens when
+you run `winapps-libvirt-vm`, and each change to the system is made only
+after you have agreed to it (with `--yes`, without asking). Commands that
+need root rights all go through one function, `as_root`, which prints the
+command before running it (with `sudo`, or `run0` or `su` without it):
+
+- adds you to the groups `libvirt` and `kvm` (`usermod`);
+- enables and starts `libvirtd.service`;
+- with `ufw` active, adds `firewall_backend = "iptables"` to
+  `/etc/libvirt/network.conf` and restarts the libvirt daemon;
+- adds `LIBVIRT_DEFAULT_URI="qemu:///system"` to `/etc/environment`;
+- if an ISO lies in a folder the emulator cannot reach, lets the emulator's
+  user pass through the folders above it (`setfacl`, as virt-manager does).
+
+Through libvirt, without root rights, it starts the `default` network and
+storage pool, sets both to start with the daemon, and creates the virtual
+machine and its disk. In your home folder it reads
+`~/.config/winapps/winapps.conf` and writes that file only if it is missing.
+
+It downloads nothing. Its only network connection is to the Remote Desktop
+port of the new virtual machine, to check that Windows answers.
+
 ## Where it differs from the guide
 
 - **Packages.** The guide says to install `virt-manager`. On Arch that brings

@@ -1,7 +1,7 @@
 pkgbase = winapps-libvirt-vm
 	pkgdesc = Creates the Windows 11 libvirt/KVM virtual machine for WinApps, unattended
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/winapps-org/winapps/blob/main/docs/libvirt.md
 	install = winapps-libvirt-vm.install
 	arch = any
@@ -34,6 +34,6 @@ pkgbase = winapps-libvirt-vm
 	sha256sums = 371a19770c3a844989d43f2bcd52397b4e9dfb59fc15be0d374c7ef2083574f8
 	sha256sums = 2177703b938411d2cbb573095c0fa54f3ee83d4806b7173f7bffcab56544fbd3
 	sha256sums = 9f2963a24503d4eec7b5e49d40434c4e5369b6d68bb740d5bbd12cd71f47675b
-	sha256sums = 428e24aee04c19b49468fcdc14c1192d2c75d20d85df5a5a9378ed7d5eac1587
+	sha256sums = 9b5e74c3fcc7d19cbb4a4837de35bacc8acd6080cb859b3f9b4ac3e799b6e987
 
 pkgname = winapps-libvirt-vm
