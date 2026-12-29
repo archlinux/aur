@@ -7,7 +7,7 @@ _execname=(${_appname}{,-tui,-daemon})
 pkgname=${_appname}-bin
 pkgdesc="Local-first work tracking for people who live in the terminal"
 
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.zip::${_ghurl}/releases/download/${_gitversion}/${_appname}-bundle-${pkgver}-${_barch[0]}.zip")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.zip::${_ghurl}/releases/download/${_gitversion}/${_appname}-bundle-${pkgver}-${_barch[1]}.zip")
-sha256sums_x86_64=('2a85a9055c216017663a1c996344c27b8e1fd84649e99c1233122745246daf5e')
-sha256sums_aarch64=('831ff46587ec27940c72d17c4bdf6f56849e8cce81008c55d5f2cfadeac0bb28')
+sha256sums_x86_64=('e73180a976918761346588459fb97c625d753ab20e953218f895ccae11b08fe5')
+sha256sums_aarch64=('f67fa5f2043adbb443d88ac29ccf2cbe0c07327fb03081ba9ab2f8bd79061ca7')
 
 
 package() {
