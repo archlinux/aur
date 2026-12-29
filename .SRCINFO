@@ -1,0 +1,36 @@
+pkgbase = python-tfp-nightly
+	pkgdesc = Probabilistic reasoning and statistical analysis in TensorFlow and JAX (nightly build)
+	pkgver = 0.26.0.dev20261228
+	pkgrel = 1
+	url = https://github.com/tensorflow/probability
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-jax
+	checkdepends = python-scipy
+	makedepends = python-installer
+	depends = python
+	depends = python-absl
+	depends = python-cloudpickle
+	depends = python-decorator
+	depends = python-dm-tree
+	depends = python-gast
+	depends = python-numpy
+	depends = python-packaging
+	depends = python-six
+	depends = python-wrapt
+	optdepends = python-jax: JAX substrate (tensorflow_probability.substrates.jax)
+	optdepends = python-scipy: random generators and statistical testing utilities
+	optdepends = python-matplotlib: STS plotting
+	optdepends = python-pandas: STS holiday and seasonality utilities
+	optdepends = python-tqdm: progress bars
+	optdepends = python-opt_einsum: experimental.marginalize
+	optdepends = python-tensorflow: TensorFlow backend
+	optdepends = python-tf-keras: TensorFlow backend
+	provides = python-tensorflow-probability=0.26.0
+	conflicts = python-tensorflow-probability
+	source = https://files.pythonhosted.org/packages/py2.py3/t/tfp_nightly/tfp_nightly-0.26.0.dev20261228-py2.py3-none-any.whl
+	source = LICENSE-tfp::https://raw.githubusercontent.com/tensorflow/probability/v0.25.0/LICENSE
+	sha256sums = 911877fb84a13fc83c311a0585acb12069d0459d3b379f406b7c66e517ec7ebf
+	sha256sums = a225c68fd1a16cb5dba1e12ab4ffafd0d3e7f10e86b702a483b528dd413dcfd1
+
+pkgname = python-tfp-nightly
