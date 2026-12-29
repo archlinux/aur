@@ -1,7 +1,7 @@
 pkgbase = google-chat-tauri-bin
 	pkgdesc = Google Chat client for Linux based on Tauri
 	pkgver = 0.0.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ThatOneCalculator/google-chat-tauri/
 	arch = x86_64
 	arch = aarch64
@@ -9,6 +9,7 @@ pkgbase = google-chat-tauri-bin
 	depends = glib2
 	depends = hicolor-icon-theme
 	depends = gtk3
+	depends = libgcc
 	depends = webkit2gtk
 	source_x86_64 = https://github.com/ThatOneCalculator/google-chat-tauri/releases/download/app-v0.0.8/google-chat_0.0.8_amd64.deb
 	sha256sums_x86_64 = 5d19f0631e1693516f09539c602f1574ca1ffeac111f8599e5f7e8f1fc92931c
