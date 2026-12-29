@@ -1,16 +1,18 @@
 post_install() {
   printf '%s\n' \
-    'Seekey needs permission to read /dev/input/event*.' \
-    'Its udev rule grants access to the active local login session.' \
-    'No persistent input-group membership is normally required.' \
-    '' \
-    'If your session does not support uaccess, use the fallback:' \
-    '  sudo usermod -aG input <username>' \
-    'then log out and back in.' \
-    '' \
-    'Warning: input-group members can read all keyboard and mouse events.'
+    'Seekey grants no raw input access. Live input requires existing OS permission' \
+    'and a local, active, unlocked login1 session on the device seat for this user.'
 }
 
 post_upgrade() {
   post_install
+  printf '%s\n' \
+    'On upgrade from a package that shipped 70-seekey-input.rules, pacman removes' \
+    'the package-owned rule from /usr/lib/udev/rules.d. It does not change /etc.' \
+    'Review /etc/udev/rules.d for rules from older Seekey installers; remove only' \
+    'confirmed obsolete Seekey rules, not administrator policy.' \
+    'Removing a rule may leave device ACLs in place. Neither a udev reload nor' \
+    'Seekey closes other processes’ open input handles. After removing obsolete' \
+    'rules, reboot to clear old handles and recreate devices under current policy.' \
+    'Access granted independently by other rules or groups is unaffected.'
 }
