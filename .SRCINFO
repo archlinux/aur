@@ -1,6 +1,6 @@
 pkgbase = open-pdf-studio-bin
 	pkgdesc = a lightweight, native desktop application that provides professional-grade PDF annotation, markup, and editing tools without subscriptions, telemetry, or bloatware.
-	pkgver = 2026.52.7
+	pkgver = 2026.52.8
 	pkgrel = 1
 	url = https://github.com/OpenAEC-Foundation/open-pdf-studio
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = open-pdf-studio-bin
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
-	provides = open-pdf-studio=2026.52.7
+	provides = open-pdf-studio=2026.52.8
 	conflicts = open-pdf-studio
-	source = open-pdf-studio-2026.52.7.deb::https://github.com/OpenAEC-Foundation/open-pdf-studio/releases/download/v2026.52.7/Open.PDF.Studio_2026.52.7_amd64.deb
-	sha256sums = dcd6048a49bc31cc05ded5e616a97d6bc0ad51d850db4be2111ed9932757c8a3
+	source = open-pdf-studio-2026.52.8.deb::https://github.com/OpenAEC-Foundation/open-pdf-studio/releases/download/v2026.52.8/Open.PDF.Studio_2026.52.8_amd64.deb
+	sha256sums = b4ae9d4413263a135f74dca0915855ad6fe7b550bfdc67deff5fbf25533df981
 
 pkgname = open-pdf-studio-bin
