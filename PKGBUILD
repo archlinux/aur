@@ -1,6 +1,6 @@
 # Maintainer: sougstron
 pkgname=kanban4ai-bin
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 pkgdesc='Native kanban board CLI and TUI driven by AI coding agents (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ conflicts=('kanban4ai')
 options=('!strip')
 
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/kanban4ai-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('504ee2465544f4eac3471bd546ba522c6559557b7457bf97277a8f9bd6b88763')
-sha256sums_aarch64=('e8e05637c9243b2632ed1c4f151ccb79cf72a260b8eb020dcc1142a8acc01c9b')
+sha256sums_x86_64=('44abf572e71b55f0d72dc93f61b8deeb906de2667b2e0e3bb586616813ba3ebf')
+sha256sums_aarch64=('d5b2eaba71ded6195ba48cf0c483f6d55065b77a8ce26978bc35b5d3a4e38fcf')
 
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/kanban4ai-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
 
