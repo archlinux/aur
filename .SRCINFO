@@ -1,10 +1,10 @@
 pkgbase = detour-bin
 	pkgdesc = Detour desktop app (Tauri shell around detour-core)
 	pkgver = 0.7.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://detourssh.com/
 	arch = x86_64
-	license = AGPLv3
+	license = AGPL-3.0-only
 	depends = libappindicator
 	depends = webkit2gtk-4.1
 	depends = gtk3
