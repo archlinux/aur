@@ -1,6 +1,6 @@
 pkgbase = pipelex-tools
 	pkgdesc = MTHDS/TOML formatter, linter, and LSP
-	pkgver = 0.16.0
+	pkgver = 0.16.1
 	pkgrel = 1
 	url = https://pypi.org/project/pipelex-tools/
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = pipelex-tools
 	depends = libgcc
 	optdepends = python-pipelex-tools
 	provides = plxt
-	source = https://files.pythonhosted.org/packages/source/p/pipelex_tools/pipelex_tools-0.16.0.tar.gz
-	sha256sums = 7e63baf65bd3281ecc9a091939877797556a91b4512cf277affea219d9ed915f
+	source = https://files.pythonhosted.org/packages/source/p/pipelex_tools/pipelex_tools-0.16.1.tar.gz
+	sha256sums = 5187c9508f00ea49777cedeaf99e1f68a5f7c6d67238396569e4618d0eb54999
 
 pkgname = pipelex-tools
