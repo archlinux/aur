@@ -1,8 +1,7 @@
-# Maintainer: Freedownloadmanager Team <support@freedownloadmanager.org>
-# Contributor: Rizwan Hasan <rizwan.hasan486@gmail.com>
+# Maintainer: Rizwan Hasan <rizwan.hasan486@gmail.com>
 
 pkgname=freedownloadmanager
-pkgver=6.37.0.7199
+pkgver=6.38.0.7290
 pkgrel=1
 pkgdesc="FDM is a powerful modern download accelerator and organizer."
 arch=('x86_64')
@@ -10,12 +9,12 @@ url="https://www.freedownloadmanager.org/"
 license=('Freeware')
 depends=('openssl' 'xdg-utils' 'ffmpeg' 'libtorrent' 'gst-plugins-base' 'qt6-wayland')
 # source=("${pkgname}-${pkgver}-amd64.deb::http://debrepo.freedownloadmanager.org/pool/main/f/${pkgname}/${pkgname}_${pkgver}_amd64.deb")
-source=("${pkgname}-${pkgver}-amd64.deb::https://files2.freedownloadmanager.org/6/latest/freedownloadmanager.deb")
-sha256sums=("7313eb2ba7096df50b17519049024df702f9eef093389db60bc63a6753b8fa60")
+source=("freedownloadmanager.deb::https://files2.freedownloadmanager.org/6/latest/freedownloadmanager.deb")
+sha256sums=("093b26baa932e43b498ec768dc0e6c2e9b1aee327d12007225b763b35c8c1c6a")
 
 prepare() {
     mkdir -p "$pkgname-$pkgver"
-    tar -xvf data.tar.xz -C "$pkgname-$pkgver"
+    bsdtar -xvf data.tar.xz -C "$pkgname-$pkgver"
     # tar --use-compress-program=unzstd -xvf data.tar.zst -C "$pkgname-$pkgver"
 }
 
