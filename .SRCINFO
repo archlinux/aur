@@ -1,14 +1,16 @@
 pkgbase = gowall-bin
-pkgdesc = A tool to convert a Wallpaper's color scheme - palette
-pkgver = 0.2.5
-pkgrel = 1
-url = https://github.com/Achno/gowall
-arch = x86_64
-license = MIT
-depends = glibc
-provides = gowall
-conflicts = gowall
-source_x86_64 = gowall-amd64-linux.tar.gz::https://github.com/Achno/gowall/releases/download/v0.2.5/gowall-amd64-linux.tar.gz
-sha256sums_x86_64 = a1f204548c1f70d2a032b30b540dc80af3745eb9b194941408ba139e8bd204d9
+	pkgdesc = A tool to convert a Wallpaper's color scheme - palette
+	pkgver = 0.2.5
+	pkgrel = 2
+	url = https://github.com/Achno/gowall
+	arch = x86_64
+	license = MIT
+	depends = glibc>=2.43
+	provides = gowall=0.2.5
+	conflicts = gowall
+	source = LICENSE-0.2.5::https://raw.githubusercontent.com/Achno/gowall/v0.2.5/LICENSE
+	sha256sums = 7e00e2a87d04dc6f86be3ecd403eb2ef997d31091c5024ce46abb761b7c42df8
+	source_x86_64 = gowall-bin-0.2.5-amd64-linux.tar.gz::https://github.com/Achno/gowall/releases/download/v0.2.5/gowall-amd64-linux.tar.gz
+	sha256sums_x86_64 = a1f204548c1f70d2a032b30b540dc80af3745eb9b194941408ba139e8bd204d9
 
 pkgname = gowall-bin
