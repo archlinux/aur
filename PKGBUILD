@@ -1,12 +1,12 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=librespot-auth
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A simple program for populating a credentials.json via Spotify's zeroconf authentication."
 arch=('x86_64')
 url="https://github.com/dspearson/librespot-auth"
 license=('ISC')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('ee333c75ba8c9e1f00564a3470a48e64fadc658e2deb1b6a035b13420c2b5df3')
