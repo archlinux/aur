@@ -1,6 +1,6 @@
 pkgbase = zrok2-bin
 	pkgdesc = An open source sharing solution built on OpenZiti
-	pkgver = 2.0.12
+	pkgver = 2.0.13
 	pkgrel = 1
 	url = https://github.com/openziti/zrok
 	install = zrok2-bin.install
@@ -13,9 +13,9 @@ pkgbase = zrok2-bin
 	options = !debug
 	source = zrok2-agent.service
 	sha256sums = ce6cc1096b309f7599d0e5647507dfd8ab5416b82e6feb959395fad9d8e566fc
-	source_x86_64 = zrok_2.0.12-linux-amd64.tar.gz::https://github.com/openziti/zrok/releases/download/v2.0.12/zrok_2.0.12_linux_amd64.tar.gz
-	sha256sums_x86_64 = 36ef9f8637ca241d50a9af5055e6625cca66dea58ee4b77863ace6638c8e9302
-	source_armv7h = zrok_2.0.12-linux-armv7.tar.gz::https://github.com/openziti/zrok/releases/download/v2.0.12/zrok_2.0.12_linux_armv7.tar.gz
-	sha256sums_armv7h = 7b8a8ae42622cac45fbf1f4e4867167275a76e8fea6ff8680e0ed71aebb12ec1
+	source_x86_64 = zrok_2.0.13-linux-amd64.tar.gz::https://github.com/openziti/zrok/releases/download/v2.0.13/zrok_2.0.13_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3f31fd1546bff0c9a8e00665f059bcefb9fe764fcce72f0f1e10ca0aa52dc96b
+	source_armv7h = zrok_2.0.13-linux-armv7.tar.gz::https://github.com/openziti/zrok/releases/download/v2.0.13/zrok_2.0.13_linux_armv7.tar.gz
+	sha256sums_armv7h = 0d592604ab54616268edc145fd91fab0611bb60c6c382026847726f34b920abc
 
 pkgname = zrok2-bin
