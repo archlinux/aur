@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=kube-diagrams-git
-pkgver=r677.1e99012
+pkgver=r685.56632bd
 pkgrel=1
 pkgdesc='Kubernetes architecture diagrams from manifests, Helm charts and helmfiles (git version)'
 arch=('any')
