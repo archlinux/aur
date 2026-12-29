@@ -1,8 +1,8 @@
-# Maintainer: Zhong Lufan <lufanzhong@gmail.com>
+# Maintainer: MaoYaoTang <maoyaotang@gmail.com>
 
 pkgname=huawei-cloud-electron
 pkgver=1.0.9
-pkgrel=1
+pkgrel=2
 pkgdesc="华为云空间-存于云间，尽享精彩."
 arch=('any')
 url="https://cloud.huawei.com/"
@@ -13,10 +13,8 @@ provides=("${pkgname%-electron}")
 conflicts=(huaweiyun-electron)
 source=(
     "https://raw.githubusercontent.com/maoyaotang12/electron/refs/heads/master/huawei-cloud.tar.gz"
-    "${pkgname%-electron}.png"
 )
-sha512sums=('a15ffe59a229c4cdc125ee5f5fc12373c64fd83e3478f46acff4098ae360ea4c689ac28e42da5e0fe14a55ec59f10de921526525a2a373780be03dbd2ecd1075'
-            '66ab4ae2775960a9e8e27bb5ef9f7c598f00e8ee5d2ff49a83f6087cade2bcb18415d40a5afe3e3eabe8420d34951d266bf1a6f77d515d345e6ac5095678594f')
+sha512sums=('ca23c26a02543326c6af97e9e601de53f38c09b45fdaa674252e6dce87f3e1364e15c6ffc1262dd9a8cb3abedb2bc16a2dd00b75624420f98c7f7da3efcb07d5')
 
 package() {
     cd "${srcdir}"
@@ -50,26 +48,34 @@ Actions=gallery;notes;contacts;drive;finddevice;home;
 [Desktop Action gallery]
 Name=联系人
 Exec=huawei-cloud --open-contacts
+Icon=huaweicontacts
 
 [Desktop Action notes]
 Name=备忘录
 Exec=huawei-cloud --open-notes
+Icon=huaweinotes
 
 [Desktop Action contacts]
 Name=图库
 Exec=huawei-cloud --open-gallery
+Icon=huaweigallery
 
 [Desktop Action drive]
 Name=云盘
 Exec=huawei-cloud --open-drive
+Icon=huaweidrive
 
 [Desktop Action finddevice]
 Name=查找设备
 Exec=huawei-cloud --open-finddevice
+Icon=huaweifinddevice
 
 [Desktop Action home]
 Name=首页
 Exec=huawei-cloud --open-home
+Icon=huaweihome
 EOF
-    install -Dm644 ${pkgname%-electron}.png "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname%-electron}.png"
+
+    install -d "$pkgdir/usr/share/pixmaps"
+    install -Dm644 *.png "${pkgdir}/usr/share/pixmaps"
 }

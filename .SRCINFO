@@ -1,7 +1,7 @@
 pkgbase = huawei-cloud-electron
 	pkgdesc = 华为云空间-存于云间，尽享精彩.
 	pkgver = 1.0.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://cloud.huawei.com/
 	arch = any
 	license = CC0-1.0
@@ -10,8 +10,6 @@ pkgbase = huawei-cloud-electron
 	provides = huawei-cloud
 	conflicts = huaweiyun-electron
 	source = https://raw.githubusercontent.com/maoyaotang12/electron/refs/heads/master/huawei-cloud.tar.gz
-	source = huawei-cloud.png
-	sha512sums = a15ffe59a229c4cdc125ee5f5fc12373c64fd83e3478f46acff4098ae360ea4c689ac28e42da5e0fe14a55ec59f10de921526525a2a373780be03dbd2ecd1075
-	sha512sums = 66ab4ae2775960a9e8e27bb5ef9f7c598f00e8ee5d2ff49a83f6087cade2bcb18415d40a5afe3e3eabe8420d34951d266bf1a6f77d515d345e6ac5095678594f
+	sha512sums = ca23c26a02543326c6af97e9e601de53f38c09b45fdaa674252e6dce87f3e1364e15c6ffc1262dd9a8cb3abedb2bc16a2dd00b75624420f98c7f7da3efcb07d5
 
 pkgname = huawei-cloud-electron
