@@ -1,6 +1,6 @@
 pkgbase = gravecord-bin
 	pkgdesc = Unofficial native Discord client written in Rust on GPUI (binary release)
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/LoreanXavier/gravecord
 	arch = x86_64
@@ -35,10 +35,10 @@ pkgbase = gravecord-bin
 	conflicts = gravecord
 	conflicts = gravecord-nightly-bin
 	conflicts = gravecord-git
-	noextract = gravecord-0.7.0-1-x86_64.pkg.tar.zst
+	noextract = gravecord-0.7.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = gravecord-0.7.0-1-x86_64.pkg.tar.zst::https://github.com/LoreanXavier/gravecord/releases/download/v0.7.0/gravecord-0.7.0-1-x86_64.pkg.tar.zst
-	sha256sums = e73c8e4b15f393bd3acf59abeaac8faaf5f76394d7536a596819ad21c3d3c73c
+	source = gravecord-0.7.1-1-x86_64.pkg.tar.zst::https://github.com/LoreanXavier/gravecord/releases/download/v0.7.1/gravecord-0.7.1-1-x86_64.pkg.tar.zst
+	sha256sums = 4f93a92611bfdbfc645d746c747f47f1c3f7f4bb1d899ef5418f7f6060b6e357
 
 pkgname = gravecord-bin

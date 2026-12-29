@@ -1,7 +1,7 @@
 # Maintainer: reisub <re1sub@proton.me>
 
 pkgname=gravecord-bin
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='Unofficial native Discord client written in Rust on GPUI (binary release)'
 arch=(x86_64)
@@ -43,7 +43,7 @@ options=(!strip !debug)
 _archive="gravecord-$pkgver-1-x86_64.pkg.tar.zst"
 source=("$_archive::$url/releases/download/v$pkgver/$_archive")
 noextract=("$_archive")
-sha256sums=('e73c8e4b15f393bd3acf59abeaac8faaf5f76394d7536a596819ad21c3d3c73c')
+sha256sums=('4f93a92611bfdbfc645d746c747f47f1c3f7f4bb1d899ef5418f7f6060b6e357')
 
 package() {
   bsdtar --no-same-owner -xf "$_archive" -C "$pkgdir" usr
