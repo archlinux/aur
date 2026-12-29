@@ -1,18 +1,17 @@
 pkgbase = moosync-bin
 	pkgdesc = A simple music player
-	pkgver = 10.3.2
+	pkgver = 11.0.2
 	pkgrel = 1
 	url = https://github.com/Moosync/Moosync
 	arch = any
-	license = GPL3
-	depends = electron
+	license = GPL-3.0-or-later
 	depends = alsa-lib
+	depends = hicolor-icon-theme
+	depends = webkit2gtk-4.1
 	provides = moosync
 	conflicts = moosync
-	source = moosync-10.3.2-prebuilt.tar::https://github.com/Moosync/Moosync/releases/download/v10.3.2/Moosync-10.3.2-linux-x64.pacman
-	source = moosync
-	source = moosync.desktop
-	sha256sums = 5dbb7b325ecd5e89f78ab71159b25f1633a459136fcbf8ee30e376820171cfc2
+	source = https://github.com/Moosync/Moosync/releases/download/Moosync-v11.0.2/Moosync_11.0.2_amd64.deb
+	sha256sums = fcca027b8c3c5d28f18cf9641f61f4db008cce7dee6de17f207732a8f549b1ac
 	sha256sums = 4ed86e1f5a969e6c03fe8efb66ec136c2f37b21010a37eacd414675b784b1058
 	sha256sums = 4b63fa17717239db8a87ebeae1fdd96c5318b71d7d851d6c5a4f337793d3fecd
 
