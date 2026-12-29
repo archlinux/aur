@@ -1,8 +1,8 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=tree-sitter-kotlin
-pkgver=1.1.0
-pkgrel=3
+pkgver=1.2.0
+pkgrel=1
 pkgdesc="Kotlin grammar for tree-sitter"
 arch=('i686' 'x86_64')
 url="https://github.com/tree-sitter-grammars/tree-sitter-kotlin"
@@ -13,7 +13,7 @@ makedepends=('nodejs' 'tree-sitter-cli')
 provides=('libtree-sitter-kotlin.so')
 options=('staticlibs')
 source=("$pkgname-$pkgver-src.tar.gz::https://github.com/tree-sitter-grammars/tree-sitter-kotlin/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3c36bd5627fff38e4323ebead1f7e86e6d1727f0353618d1c976fea88260ba90')
+sha256sums=('d08e6d8d0f2355a9b06f4691aa30f36dcafcb3fb34fd2213314eb189e2cd6660')
 
 
 build() {
