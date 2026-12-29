@@ -1,0 +1,27 @@
+post_install() {
+  cat <<'EOF'
+==> Kerything uses a privileged socket-activated daemon (kerythingd).
+==> To allow your user to connect to /run/kerythingd/kerythingd.sock, run:
+      sudo usermod -aG kerything "$USER"
+    Then log out and back in (or reboot) for the group change to take effect.
+==> Enable and start the daemon socket (do NOT enable kerythingd.service directly):
+      sudo systemctl enable --now kerythingd.socket
+EOF
+}
+
+post_upgrade() {
+  cat <<'EOF'
+==> If Kerything was running during the upgrade, restart the daemon socket/service:
+      sudo systemctl restart kerythingd.socket
+      sudo systemctl try-restart kerythingd.service
+EOF
+}
+
+post_remove() {
+  cat <<'EOF'
+==> If kerythingd.socket was enabled, disable/stop it if still active:
+      sudo systemctl disable --now kerythingd.socket
+==> The 'kerything' system group is not removed automatically. To remove it:
+      sudo groupdel kerything
+EOF
+}
