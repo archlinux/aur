@@ -1,21 +1,21 @@
 pkgname=flipflip-bin
-pkgver=3.2.2
+pkgver=5.3.0
 pkgrel=1
 pkgdesc="The latest pre-compiled package from the official GitHub page - a glorified slideshow, with lots of bells and whistles"
-url="https://github.com/ififfy/flipflip"
+url="https://github.com/regtemp8/flipflip"
 arch=('x86_64')
 makedepends=('wget' 'unzip')
 license=('MIT')
 source=("flipflip.sh" "flipflip.desktop" 
-        "FlipFlip-Linux.zip::https://github.com/ififfy/flipflip/releases/download/v${pkgver}/FlipFlip-Linux.zip")
-sha256sums=('456141af40b4d96c8d3fc6f5b31306e8db625fde1db48bbfa3e1f44e7cc8895f'
+        "FlipFlip-Linux.zip::https://github.com/regtemp8/flipflip/releases/download/v${pkgver}/FlipFlip-Linux-x64-${pkgver}.zip")
+sha256sums=('b21b92049418ac57a1283bd775e914460ea759ec00ef51ef3456a29b8231babf'
             'a8b776757171dc59876c9f0e938328beff3ab7c8f12dc38cde8caa063ddc3038'
-            '2151a0495fd859b3a79caa3d8c53c32ee9a210352e722ede7ffa56480e170923')
+            '78117cfcafd43bb2f1921e5589a3563e3718e756186fc4cd8d4bf235f5c5e772')
 
 package() {
     # extract zip file
     unzip FlipFlip-Linux.zip
-    
+
     # install license
     cd "${srcdir}/FlipFlip-linux-x64"
     install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
