@@ -2,7 +2,7 @@
 
 pkgname=wolf-lang
 pkgver=0.2.49
-pkgrel=1
+pkgrel=2
 pkgdesc='The wolf systems language: the wolfgang compiler, its runtime and the C importer'
 arch=('x86_64' 'aarch64')
 url='https://github.com/wolffe-lang/wolf-lang'
@@ -45,6 +45,20 @@ sha256sums=('SKIP'
 
 prepare() {
     cd wolf-lang
+    # The released archive's Rust inventory does not describe Arch's Rust.
+    # Remove this one-line workaround when updating to wolf 0.2.50.
+    local xtask=xtask/src/main.rs
+    local old='    if !notices(&check) {'
+    local new='    if notices_required() && !notices(&check) {'
+    [[ $(grep -Fxc -- "$old" "$xtask") == 1 && $(grep -Fxc -- "$new" "$xtask") == 0 ]] || {
+        printf 'wolf-lang: expected one unpatched release archive notice check\n' >&2
+        return 1
+    }
+    sed -i 's/^    if !notices(&check) {$/    if notices_required() \&\& !notices(\&check) {/' "$xtask"
+    [[ $(grep -Fxc -- "$new" "$xtask") == 1 && $(grep -Fxc -- "$old" "$xtask") == 0 ]] || {
+        printf 'wolf-lang: did not patch exactly one archive notice check\n' >&2
+        return 1
+    }
     export RUSTUP_TOOLCHAIN=stable
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }

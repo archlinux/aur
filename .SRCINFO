@@ -1,7 +1,7 @@
 pkgbase = wolf-lang
 	pkgdesc = The wolf systems language: the wolfgang compiler, its runtime and the C importer
 	pkgver = 0.2.49
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/wolffe-lang/wolf-lang
 	install = wolf-lang.install
 	arch = x86_64
