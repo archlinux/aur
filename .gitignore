@@ -1,0 +1,6 @@
+mondf/
+*.zst
+pkg/
+src/
+LICENSE*
+mondf-*
