@@ -6,7 +6,7 @@
 
 pkgname=agent-sessions-bin
 _pkgname=agent-sessions
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc='Desktop GUI to browse and manage agentic coding sessions (Claude Code, Codex CLI, OpenCode)'
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ source=('LICENSE')
 source_x86_64=("$_pkgname-$pkgver-x86_64.deb::$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("$_pkgname-$pkgver-aarch64.deb::$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_arm64.deb")
 sha256sums=('ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8')
-sha256sums_x86_64=('2e652758b1e87ab091866efa13a4e8d66b73dae45f1a225dcf79405d8c9ffb46')
-sha256sums_aarch64=('5b0f25f4815eec4dd02aef9cd64c6d134bc34da30b0ca3a1ce1c59e8eb3e7035')
+sha256sums_x86_64=('b242965a19137ff1fb1ccd10beabf901ba91c470d0366140fb113cd3084be1a9')
+sha256sums_aarch64=('e713951e9f0def0d11fe45bba8fe27e567520d696124aa1bbe38411e2938e1bf')
 
 package() {
   # makepkg unpacks the .deb into debian-binary, control.tar.* and data.tar.*.
