@@ -1,7 +1,7 @@
 # Maintainer: Ben Westover <kwestover.kw@gmail.com>
 
 pkgname=reportbug
-pkgver=13.4.0
+pkgver=13.6.0
 pkgrel=1
 pkgdesc="A tool designed to make the reporting of bugs in Debian and derived distributions relatively painless"
 arch=('any')
@@ -15,7 +15,7 @@ provides=('python-reportbug')
 source=("https://salsa.debian.org/$pkgname-team/$pkgname/-/archive/$pkgver/$pkgname-${pkgver}.tar.gz"
         "LICENSE" # Extracted from debian/copyright in the source tree
         )
-sha256sums=('5946721e5183dc1ac8f3603905c3dc703eed7439b9761af4bd72cead2f5fbd2e'
+sha256sums=('7ff4738ad79a36dce761320248476b69eae80ec556d7ea69789551a1991b50c5'
             '604ec308937cc86922cd5c64baaf0e63ccbc87b8d8d3a6c1c5b0f2e47182b273')
 
 build() {
