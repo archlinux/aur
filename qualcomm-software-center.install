@@ -38,7 +38,12 @@ post_upgrade() {
 }
 
 post_remove() {
-    rm -rf /opt/Qualcomm || true
+    # 只清理本包 post_install 在 /opt/Qualcomm 下创建的日志目录，
+    # 不要 rm -rf 整个 /opt/Qualcomm，避免误删其他 Qualcomm 组件/用户数据。
+    rm -rf /opt/Qualcomm/PCAT/Logs/PCATCli /opt/Qualcomm/QUTS/Logs || true
+    rmdir --ignore-fail-on-non-empty \
+        /opt/Qualcomm/PCAT/Logs /opt/Qualcomm/PCAT \
+        /opt/Qualcomm/QUTS /opt/Qualcomm 2>/dev/null || true
     rm -f "${QSC_COMPONENT_FILE}" || true
 
     if command -v update-desktop-database >/dev/null 2>&1; then
