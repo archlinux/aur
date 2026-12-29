@@ -1,8 +1,8 @@
-# Maintainer:
+# Maintainer: aur.chaotic.cx
 
 _pkgname="gpu-screen-recorder-ui"
 pkgname="$_pkgname-git"
-pkgver=1.12.6.r2.gc219f06
+pkgver=2.0.5.r10.g61ee7fc
 pkgrel=1
 pkgdesc="A fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay"
 url="https://git.dec05eba.com/gpu-screen-recorder-ui"
@@ -11,9 +11,11 @@ arch=('x86_64')
 
 depends=(
   'dbus'
+  'ffmpeg'
   'libdrm'
   'libglvnd'
   'libpulse'
+  'libva'
   'libx11'
   'libxcomposite'
   'libxcursor'
