@@ -1,6 +1,6 @@
 pkgbase = jcvi
 	pkgdesc = Python utility libraries on genome assembly, annotation and comparative genomics
-	pkgver = 1.6.9
+	pkgver = 1.6.10
 	pkgrel = 1
 	url = https://github.com/tanghaibao/jcvi
 	arch = x86_64
@@ -39,7 +39,7 @@ pkgbase = jcvi
 	options = !strip
 	options = !debug
 	options = !emptydirs
-	source = jcvi-1.6.9.tar.gz::https://github.com/tanghaibao/jcvi/archive/v1.6.9.tar.gz
-	sha256sums = 3afdd90f2097187883a88157255f10bbcdf72dfa2d852b0377f39cbcfd5e4689
+	source = jcvi-1.6.10.tar.gz::https://github.com/tanghaibao/jcvi/archive/v1.6.10.tar.gz
+	sha256sums = 7a526f47eab3b30dd9bde05b60c67322fe323d9f04783c62a2baa7872f41a50a
 
 pkgname = jcvi
