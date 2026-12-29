@@ -1,6 +1,6 @@
 # Maintainer: MilesONerd <projects@milesonerd.aleeas.com
 pkgname=mondf-git
-pkgver=0.4.0.r0.g594e1c5
+pkgver=0
 pkgrel=1
 pkgdesc='Small dotfiles manager (latest commit)'
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -41,4 +41,5 @@ package() {
   cd mondf
   install -Dm755 target/release/mondf "$pkgdir/usr/bin/mondf"
   install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
+  install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
 }
