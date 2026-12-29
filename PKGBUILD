@@ -1,7 +1,7 @@
 # Maintainer: Luke Bubar <luke@coldmail.xyz>
 
 pkgname=halo3-bin
-pkgver=0.13.6
+pkgver=0.14.2
 pkgrel=1
 pkgdesc='Native 64-bit Linux PC port of Halo 3'
 arch=('x86_64')
@@ -23,7 +23,7 @@ source=(
   "${pkgname}-${pkgver}-Linux-x86_64.tar.gz::https://github.com/summers-aaron/halo-3/releases/download/v${pkgver}/Halo3-v${pkgver}-Linux-x86_64.tar.gz"
   "LICENSE::https://raw.githubusercontent.com/summers-aaron/halo-3/v${pkgver}/LICENSE"
 )
-sha256sums=('a797ab156ad2c4423d8a4055b4186db018e4e3d20ba7d4bd43b7cb1084c75dc6'
+sha256sums=('a703ed2b3ac5e9b74d9951ec849903641c6ed06d5f6d8cf36d75fbed83c45a04'
             '371236a2046fffc45d872b81caae59b0188552ab405dae70453910756c06f809')
 
 package() {
