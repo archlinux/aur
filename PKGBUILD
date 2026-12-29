@@ -1,6 +1,6 @@
 # Maintainer: Kolimi <ci@kolimi.local>
 pkgname=kolimi-desktop
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 pkgdesc="Kolimi desktop client: modern native Rust UI for self-hosted files and sync"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gtk4>=4.14')
 makedepends=('rust' 'clang' 'pkgconf')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/chaitanyayeleti/kolimi/archive/refs/tags/desktop-v$pkgver.tar.gz")
-sha256sums=('195411daecd5adb253dc379ab4badcbef0ebd1e5fd9bbd4c3e8df4221a3207fa')
+sha256sums=('fbf03a7fe3a8ab952c89d5814511fada4409d20561f959d5dd6afe3bc3351526')
 source_x86_64=("nsh-$pkgver-linux-x86_64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-x86_64.tar.gz")
 sha256sums_x86_64=('2458511b198e31e2c561a5ca4ac34bc84d0f4bcf3359eff6980d3c23385087b5')
 source_aarch64=("nsh-$pkgver-linux-arm64.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-arm64.tar.gz")
@@ -32,6 +32,12 @@ build() {
   # but Arch's hardened CFLAGS force -O2 afterwards, tripping a compile-time
   # #error. Disable the jitterentropy fallback so the OS RNG is used instead.
   export AWS_LC_SYS_NO_JITTER_ENTROPY=1
+  # NSH's generated `runner` profile turns on fat LTO + one codegen unit,
+  # which can push a single rustc process past 12 GiB and OOM modest hosts.
+  # Keep the package build bounded: serialize crates and skip fat LTO.
+  export CARGO_BUILD_JOBS=1
+  export CARGO_PROFILE_RUNNER_LTO=off
+  export CARGO_PROFILE_RUNNER_CODEGEN_UNITS=16
   "$srcdir/nsh/bin/nsh" package --target linux
 }
 
