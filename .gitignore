@@ -1,3 +1,5 @@
 /*.xz
+/*.gz
+/*.log
 /src/
 /pkg/
