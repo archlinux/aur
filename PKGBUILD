@@ -1,13 +1,13 @@
 # Maintainer: ELECTRO <electro@electris.net>
 
 pkgname=rustypaint-git
-pkgver=0.2.3.r22.ga9f31dd
+pkgver=0.2.3.r43.g94728b3
 pkgrel=1
 pkgdesc="Paint 3D's 2D editor, without the 3D (Git version)"
 arch=('x86_64' 'aarch64')
 url='https://github.com/ItzELECTR0/RustyPaint'
 license=('GPL-3.0-only')
-depends=('fontconfig' 'libxkbcommon' 'vulkan-icd-loader' 'gcc-libs')
+depends=('fontconfig' 'libxkbcommon' 'vulkan-icd-loader' 'libgcc' 'libstdc++')
 makedepends=('cargo' 'git')
 optdepends=('xdg-desktop-portal: native file dialogs, and following the system colour scheme'
             'vulkan-radeon: AMD GPU driver'

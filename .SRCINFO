@@ -1,6 +1,6 @@
 pkgbase = rustypaint-git
 	pkgdesc = Paint 3D's 2D editor, without the 3D (Git version)
-	pkgver = 0.2.3.r22.ga9f31dd
+	pkgver = 0.2.3.r43.g94728b3
 	pkgrel = 1
 	url = https://github.com/ItzELECTR0/RustyPaint
 	arch = x86_64
@@ -11,7 +11,8 @@ pkgbase = rustypaint-git
 	depends = fontconfig
 	depends = libxkbcommon
 	depends = vulkan-icd-loader
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	optdepends = xdg-desktop-portal: native file dialogs, and following the system colour scheme
 	optdepends = vulkan-radeon: AMD GPU driver
 	optdepends = nvidia-utils: NVIDIA GPU driver
