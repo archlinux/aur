@@ -1,6 +1,6 @@
 pkgbase = kcircle
 	pkgdesc = Circle to Search for Linux (KDE, GNOME, Wayland, X11): search anything on screen
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/athulkrishna2015/kcircle
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = kcircle
 	optdepends = scrot: screenshot capture on X11
 	optdepends = maim: screenshot capture on X11
 	optdepends = python-zxing-cpp: QR code and barcode decoding
-	source = kcircle-2.0.0.tar.gz::https://github.com/athulkrishna2015/kcircle/releases/download/v2.0.0/kcircle-2.0.0.tar.gz
-	sha256sums = c4f77769fc1bec1001f807591260699aa4c972b17a4ce5928fc45ce7b400884a
+	source = kcircle-2.0.1.tar.gz::https://github.com/athulkrishna2015/kcircle/releases/download/v2.0.1/kcircle-2.0.1.tar.gz
+	sha256sums = 630ae9626a7c37d08bff7eefb1327dbdbc819b0621affbfd8347641e883f50ea
 
 pkgname = kcircle
