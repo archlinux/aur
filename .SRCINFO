@@ -1,6 +1,6 @@
 pkgbase = gweather-add-loc-bin
 	pkgdesc = Add custom locations with arbitrary coordinates to GNOME Weather (prebuilt binary)
-	pkgver = 0.1.6
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/crian/gweather-add-loc
 	arch = x86_64
@@ -9,8 +9,8 @@ pkgbase = gweather-add-loc-bin
 	depends = libadwaita
 	optdepends = gnome-weather: the weather application to add locations to
 	optdepends = flatpak: support for Flatpak installations of GNOME Weather
-	provides = gweather-add-loc=0.1.6
-	source = gweather-add-loc-bin-0.1.6.tar.gz::https://github.com/crian/gweather-add-loc/releases/download/v0.1.6/gweather-add-loc-0.1.6-x86_64-linux.tar.gz
-	sha256sums = 8283ed49cf1ffd4233724670f8f59e4e394b2622694f49fb0535a215db8eda79
+	provides = gweather-add-loc=0.2.0
+	source = gweather-add-loc-bin-0.2.0.tar.gz::https://github.com/crian/gweather-add-loc/releases/download/v0.2.0/gweather-add-loc-0.2.0-x86_64-linux.tar.gz
+	sha256sums = 7ecd78046b6491796696411faee24bb47aca8b837af9a1a229214c623a42f541
 
 pkgname = gweather-add-loc-bin
