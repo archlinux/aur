@@ -1,6 +1,6 @@
 pkgbase = kdeglance-bin
 	pkgdesc = Quick Look-style file preview for KDE Plasma and Dolphin (upstream binary, needs an x86-64-v3 CPU)
-	pkgver = 2.1.1
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/AlexGraveler/KDEGlance
 	install = kdeglance.install
@@ -37,11 +37,11 @@ pkgbase = kdeglance-bin
 	optdepends = openjpeg2: JPEG 2000 images
 	optdepends = fluidsynth: MIDI playback
 	optdepends = soundfont-fluid: General MIDI SoundFont for fluidsynth
-	provides = kdeglance=2.1.1
+	provides = kdeglance=2.2.0
 	conflicts = kdeglance
 	options = !strip
 	options = !debug
-	source = https://github.com/AlexGraveler/KDEGlance/releases/download/v2.1.1/kdeglance-2.1.1-1-x86_64.pkg.tar.zst
-	sha256sums = 30a5e83fa44f5f7e03215d814991a34d6aba6929287ba9f2b5aa690481d866db
+	source = https://github.com/AlexGraveler/KDEGlance/releases/download/v2.2.0/kdeglance-2.2.0-1-x86_64.pkg.tar.zst
+	sha256sums = d923c184702d9a49c24dea288267c72655f9d080ef2b07244a763f34587b4661
 
 pkgname = kdeglance-bin

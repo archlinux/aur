@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=kdeglance-bin
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
 # Upstream's own package release in the asset name, synced by pkg.sh. It moves
 # when upstream rebuilds a version that has already shipped.
@@ -36,7 +36,7 @@ install=kdeglance.install
 # The release asset is a pacman package built by upstream on CachyOS from its
 # packaging/arch/PKGBUILD. makepkg extracts it, only its usr/ is taken.
 source=("${url}/releases/download/v${pkgver}/kdeglance-${pkgver}-${_relver}-x86_64.pkg.tar.zst")
-sha256sums=('30a5e83fa44f5f7e03215d814991a34d6aba6929287ba9f2b5aa690481d866db')
+sha256sums=('d923c184702d9a49c24dea288267c72655f9d080ef2b07244a763f34587b4661')
 
 prepare() {
   # The viewer is built for x86-64-v3, and glibc refuses to start it on an
