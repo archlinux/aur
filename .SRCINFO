@@ -1,7 +1,7 @@
 pkgbase = deepcode-cli-bin
 	pkgdesc = Terminal AI coding assistant optimized for the deepseek-v4 model (deep thinking, agent skills, MCP)
-	pkgver = 0.7.2
-	pkgrel = 2
+	pkgver = 0.8.1
+	pkgrel = 1
 	url = https://github.com/lessweb/deepcode-cli
 	arch = x86_64
 	arch = aarch64
@@ -12,14 +12,14 @@ pkgbase = deepcode-cli-bin
 	depends = libgcc
 	depends = libstdc++
 	provides = deepcode
-	provides = deepcode-cli=0.7.2
+	provides = deepcode-cli=0.8.1
 	conflicts = deepcode-cli
-	noextract = deepcode-cli-0.7.2.tgz
+	noextract = deepcode-cli-0.8.1.tgz
 	options = !strip
 	options = !debug
-	source = deepcode-cli-0.7.2.tgz::https://registry.npmjs.org/@vegamo/deepcode-cli/-/deepcode-cli-0.7.2.tgz
-	source = LICENSE-0.7.2::https://raw.githubusercontent.com/lessweb/deepcode-cli/v0.7.2/LICENSE
-	sha256sums = 80e87167993728c4ab8dc18b86d1549d2687642aecc286dc3c6aebefcdaaaab9
+	source = deepcode-cli-0.8.1.tgz::https://registry.npmjs.org/@vegamo/deepcode-cli/-/deepcode-cli-0.8.1.tgz
+	source = LICENSE-0.8.1::https://raw.githubusercontent.com/lessweb/deepcode-cli/v0.8.1/LICENSE
+	sha256sums = f4f9462715725b307b403e2cc5bccd8f8b9009ee1257b65b8ed9164a2dd6494f
 	sha256sums = 7b1d5fa29a200220ca44b3355db5f1c7b91714fbbd76f42e7268104fa9efd380
 
 pkgname = deepcode-cli-bin
