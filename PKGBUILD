@@ -2,11 +2,12 @@
 _pkgname="asus-5606-fan-state"
 pkgname="${_pkgname}-git"
 pkgver=r42.787f6b3
-pkgrel=1
+pkgrel=2
 pkgdesc="Set the fan state on the ZenBook S 16 UM5606 and Vivobook M5606"
-arch=('any')
+arch=('x86_64')
 url="https://github.com/ThatOneCalculator/${_pkgname}"
 license=('MIT')
+depends=('libgcc')
 makedepends=('cargo' 'git' 'pkg-config')
 optdepends=('dbus: sending dbus signal')
 provides=("${_pkgname}")
