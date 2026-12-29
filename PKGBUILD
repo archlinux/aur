@@ -22,17 +22,17 @@ makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer
 depends=('python' 'python-textual' 'python-packaging' 'python-rich' 'python-pyperclip')
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
-source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/${_pypi_version}.tar.gz")
+source=("${pkgname}-${pkgver}.tar.gz::${_url_github}/archive/${pkgver}.tar.gz")
 sha256sums=('343daa5e8680fbaa29a35b19fce679f0e9f714bae8732881fa09f9d261e1227c')
 
 build() {
-    cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
+    cd "${srcdir}/${_execname}-${pkgver}/" || exit
 
     python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
+    cd "${srcdir}/${_execname}-${pkgver}/" || exit
 
     python -m installer --destdir="${pkgdir}" dist/*.whl
 
