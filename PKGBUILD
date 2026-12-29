@@ -2,7 +2,7 @@
 pkgname=python-margarine
 _name=${pkgname#python-}
 pkgver=2.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Posterior Sampling and Marginal Bayesian Statistics"
 arch=(any)
 url="https://github.com/htjb/margarine"
@@ -12,7 +12,8 @@ depends=(python
          python-jax
          python-optax
          python-orbax-checkpoint
-         python-tensorflow-probability
+         # upstream requires tfp-nightly: TFP 0.25.0 cannot import with JAX >= 0.12
+         python-tfp-nightly
          python-tqdm
          python-yaml)
 makedepends=(python-build python-installer python-setuptools python-wheel)

@@ -1,7 +1,7 @@
 pkgbase = python-margarine
 	pkgdesc = Posterior Sampling and Marginal Bayesian Statistics
 	pkgver = 2.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/htjb/margarine
 	arch = any
 	license = MIT
@@ -15,7 +15,7 @@ pkgbase = python-margarine
 	depends = python-jax
 	depends = python-optax
 	depends = python-orbax-checkpoint
-	depends = python-tensorflow-probability
+	depends = python-tfp-nightly
 	depends = python-tqdm
 	depends = python-yaml
 	options = !emptydirs
