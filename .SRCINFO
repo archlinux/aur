@@ -1,6 +1,6 @@
 pkgbase = python-concurrenttools
 	pkgdesc = Python concurrent tools.
-	pkgver = 0.2.3
+	pkgver = 0.2.3.1
 	pkgrel = 1
 	url = https://pypi.org/project/python-concurrenttools
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = python-concurrenttools
 	conflicts = python-concurrenttools
 	options = !strip
 	options = !debug
-	source = python_concurrenttools-0.2.3.tar.gz::https://files.pythonhosted.org/packages/source/p/python_concurrenttools/python_concurrenttools-0.2.3.tar.gz
-	sha256sums = cd3a18bda23a154978d18b2ab47662118725e8b1657727ea9011264f8545d9a6
+	source = python_concurrenttools-0.2.3.1.tar.gz::https://files.pythonhosted.org/packages/source/p/python_concurrenttools/python_concurrenttools-0.2.3.1.tar.gz
+	sha256sums = 075b2f61fab1aad7095db8fbd8b3b0c4628f9ce1ac338096c6331a2bb7471387
 
 pkgname = python-concurrenttools
