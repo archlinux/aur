@@ -1,24 +1,20 @@
 pkgbase = pappl-retrofit-git
-	pkgver = 1.0b2.r10.gb959712
+	pkgver = 1.0b3.r71.g55d1923
 	pkgrel = 1
 	url = https://github.com/OpenPrinting/pappl-retrofit
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = git
-	makedepends = libcups
-	makedepends = libcupsfilters
-	makedepends = libppd
-	makedepends = pappl
+	makedepends = libppd-git
+	makedepends = pappl-git
 	source = git+https://github.com/OpenPrinting/pappl-retrofit.git
 	sha256sums = SKIP
 
 pkgname = pappl-retrofit-git
 	pkgdesc = PPD/Classic CUPS driver retro-fit Printer Application Library
-	depends = libcups
-	depends = libcupsfilters
-	depends = libppd
-	depends = pappl
+	depends = libppd-git
+	depends = pappl-git
 	provides = pappl-retrofit
 	conflicts = pappl-retrofit
 

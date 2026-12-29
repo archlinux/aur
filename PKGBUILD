@@ -3,28 +3,28 @@
 _pkgbase=pappl-retrofit
 pkgbase=$_pkgbase-git
 pkgname=("$pkgbase" 'legacy-printer-app-git')
-pkgver=1.0b2.r10.gb959712
+pkgver=1.0b3.r71.g55d1923
 pkgrel=1
 arch=('x86_64' 'aarch64')
-url="https://github.com/OpenPrinting/pappl-retrofit"
+url="https://github.com/OpenPrinting/${_pkgbase}"
 license=('Apache-2.0')
-makedepends=('git' 'libcups' 'libcupsfilters' 'libppd' 'pappl')
+makedepends=('git' 'libppd-git' 'pappl-git')
 source=("git+${url}.git")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd $_pkgbase
+  cd ${_pkgbase}
   git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
-  cd $_pkgbase
+  cd ${_pkgbase}
   ./autogen.sh
   ./configure --prefix=/usr --sbindir=/usr/bin --localstatedir=/var --enable-legacy-printer-app-as-daemon
 }
 
 build() {
-  cd $_pkgbase
+  cd ${_pkgbase}
   make
 }
 
@@ -35,15 +35,13 @@ build() {
 
 package_pappl-retrofit-git() {
   pkgdesc="PPD/Classic CUPS driver retro-fit Printer Application Library"
-  depends=('libcups' 'libcupsfilters' 'libppd' 'pappl')
+  depends=('libppd-git' 'pappl-git')
   provides=("${pkgname%-git}")
   conflicts=("${pkgname%-git}")
 
-  cd $_pkgbase
-  make DESTDIR="$pkgdir/" install
-  rm -R "${pkgdir}"/{usr/{bin,lib/legacy-printer-app,share/{legacy-printer-app,man}},var}
-  # systemd's service unit ends up in '/' if compiled in a clean chroot
-  rm -Rf "${pkgdir}"/{usr/lib/systemd,legacy-printer-app.service}
+  cd ${_pkgbase}
+  make DESTDIR="${pkgdir}/" install
+  rm -R "${pkgdir}"/{usr/{bin,lib/{legacy-printer-app,systemd},share/{legacy-printer-app,man}},var}
 }
 
 package_legacy-printer-app-git() {
@@ -53,12 +51,8 @@ package_legacy-printer-app-git() {
   provides=("${pkgname%-git}")
   conflicts=("${pkgname%-git}")
 
-  cd $_pkgbase
-  make DESTDIR="$pkgdir/" install
+  cd ${_pkgbase}
+  make DESTDIR="${pkgdir}/" install
+  # man1 is empty so far
   rm -R "${pkgdir}"/usr/{include,lib/{pkgconfig,libpappl*},share/{doc,man/man1}}
-  # see package_pappl-retrofit-git()
-  if [ -f "${pkgdir}"/legacy-printer-app.service ] ; then
-      install -d "${pkgdir}"/usr/lib/systemd/system
-      mv "${pkgdir}"/legacy-printer-app.service "${pkgdir}"/usr/lib/systemd/system
-  fi
 }
