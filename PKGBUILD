@@ -1,12 +1,14 @@
 # Maintainer: gimgiwer
 pkgname=fwbridge-git
-pkgver=r15.g33c1ca3
+pkgver=r32.ga810287
 pkgrel=1
-pkgdesc='Development version of the OEM Windows BIOS/UEFI package bridge for fwupd'
+pkgdesc='Extract BIOS and UEFI images from Windows installers and build fwupd CAB archives (development version)'
 arch=('x86_64')
 url='https://github.com/gimgiwer/fwbridge'
 license=('GPL-3.0-or-later')
 depends=('glibc')
+# GCC LTO objects from ring cannot be linked by rust-lld.
+options=('!lto')
 makedepends=('cargo' 'git')
 provides=('fwbridge')
 conflicts=('fwbridge' 'fwbridge-bin')
@@ -37,5 +39,6 @@ package() {
   cd "$srcdir/fwbridge"
   install -Dm0755 target/release/fwbridge "$pkgdir/usr/bin/fwbridge"
   install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm0644 README-ru.md "$pkgdir/usr/share/doc/$pkgname/README-ru.md"
   install -Dm0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
