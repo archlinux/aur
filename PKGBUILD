@@ -4,7 +4,7 @@ pkgname=(
   piko-gui-git
 )
 pkgbase=piko-git
-pkgver=1.2.0.r1.g6510c0b
+pkgver=1.2.1.r40.gf3f6a6d
 pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
@@ -55,7 +55,7 @@ check() {
 }
 
 package_piko-git() {
-  pkgdesc+=" (daemon and CLI)"
+  pkgdesc+=" (CLI)"
   provides=("${pkgname%-git}")
   conflicts=("${pkgname%-git}")
 
@@ -77,7 +77,7 @@ package_piko-gui-git() {
   conflicts=("${pkgname%-git}")
 
   cd "${pkgbase%-git}"
-   just destdir="$pkgdir" _gui-copy _daemon-copy _updates-copy
+  just destdir="$pkgdir" _gui-copy _daemon-copy _updates-copy
 
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
