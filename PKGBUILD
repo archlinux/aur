@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=rewaita
-pkgver=1.1.8
-pkgrel=3
+pkgver=1.1.9
+pkgrel=1
 pkgdesc="A tool for recoloring GTK4/LibAdwaita apps to popular color schemes."
 arch=('any')
 url="https://github.com/SwordPuffin/Rewaita"
@@ -24,11 +24,11 @@ checkdepends=(
   'appstream'
   'desktop-file-utils'
 )
-source=("Rewaita-${pkgver}c.tar.gz::$url/archive/refs/tags/v${pkgver}c.tar.gz")
-sha256sums=('d2b7bceec027548843c31bcf1eb6edc0167d8147d335498537872ac4546c0d71')
+source=("Rewaita-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('39379a919712159b09fbdcba3c6176ad46050f964903560d6d991f1af29a7af8')
 
 build() {
-  arch-meson "Rewaita-${pkgver}c" build
+  arch-meson "Rewaita-${pkgver}" build
   meson compile -C build
 }
 

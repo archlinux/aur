@@ -1,7 +1,7 @@
 pkgbase = rewaita
 	pkgdesc = A tool for recoloring GTK4/LibAdwaita apps to popular color schemes.
-	pkgver = 1.1.8
-	pkgrel = 3
+	pkgver = 1.1.9
+	pkgrel = 1
 	url = https://github.com/SwordPuffin/Rewaita
 	arch = any
 	license = GPL-3.0-or-later
@@ -19,7 +19,7 @@ pkgbase = rewaita
 	depends = python-numpy
 	depends = python-pillow
 	depends = xdg-desktop-portal-gtk
-	source = Rewaita-1.1.8c.tar.gz::https://github.com/SwordPuffin/Rewaita/archive/refs/tags/v1.1.8c.tar.gz
-	sha256sums = d2b7bceec027548843c31bcf1eb6edc0167d8147d335498537872ac4546c0d71
+	source = Rewaita-1.1.9.tar.gz::https://github.com/SwordPuffin/Rewaita/archive/refs/tags/v1.1.9.tar.gz
+	sha256sums = 39379a919712159b09fbdcba3c6176ad46050f964903560d6d991f1af29a7af8
 
 pkgname = rewaita
