@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=ghostunnel-git
-pkgver=r1945.cbf8c6d
+pkgver=r1951.45d4ecf
 pkgrel=1
 pkgdesc='TLS proxy with mutual authentication for securing non-TLS services (git version)'
 arch=('x86_64' 'aarch64')

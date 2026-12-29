@@ -1,6 +1,6 @@
 pkgbase = ghostunnel-git
 	pkgdesc = TLS proxy with mutual authentication for securing non-TLS services (git version)
-	pkgver = r1945.cbf8c6d
+	pkgver = r1951.45d4ecf
 	pkgrel = 1
 	url = https://github.com/ghostunnel/ghostunnel
 	arch = x86_64
