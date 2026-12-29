@@ -2,7 +2,7 @@ post_install() {
   cat <<'EOF'
 ================================================================================
 WARNING: nodejs-lts-iron is no longer maintained by upstream.
-Most users should install the regular 'nodejs' package instead."
+Most users should install the regular 'nodejs' package instead.
 
 Unit tests fail to run and have been disabled.
 ================================================================================
