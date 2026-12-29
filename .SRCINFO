@@ -1,6 +1,6 @@
 pkgbase = plugged-bin
 	pkgdesc = Inspect hardware and see how it is connected and at what speed
-	pkgver = 0.9.9
+	pkgver = 0.9.10
 	pkgrel = 1
 	url = https://github.com/TriptoAfsin/plugged
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = plugged-bin
 	depends = ttf-dejavu
 	depends = vulkan-icd-loader
 	depends = vulkan-driver
-	provides = plugged=0.9.9
+	provides = plugged=0.9.10
 	conflicts = plugged
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/TriptoAfsin/plugged/releases/download/v0.9.9/Plugged_0.9.9_x86_64.tar.gz
-	sha256sums_x86_64 = fb019be5946aca8a40e17bd0a166ea56e8639be076b9c4d05bc184cfc10ab1de
-	source_aarch64 = https://github.com/TriptoAfsin/plugged/releases/download/v0.9.9/Plugged_0.9.9_aarch64.tar.gz
-	sha256sums_aarch64 = 6de9860e02399cdf2b3d0dca45a8a2b2842ff65d30825b0ee5921661b82a8c26
+	source_x86_64 = https://github.com/TriptoAfsin/plugged/releases/download/v0.9.10/Plugged_0.9.10_x86_64.tar.gz
+	sha256sums_x86_64 = 33e8c07b094018526edb5115d5a784da5c2bb72a7d95c33a46a432c3ff746894
+	source_aarch64 = https://github.com/TriptoAfsin/plugged/releases/download/v0.9.10/Plugged_0.9.10_aarch64.tar.gz
+	sha256sums_aarch64 = d5281e1a0f181abb0f8906d486ef3a3e01c65a02b82921c4f17ca63698e5b31e
 
 pkgname = plugged-bin
