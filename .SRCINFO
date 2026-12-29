@@ -1,6 +1,6 @@
 pkgbase = river-git
 	pkgdesc = A dynamic tiling wayland compositor
-	pkgver = 0.4.r75.gd4fef52
+	pkgver = 0.5.r31.g27a353d
 	pkgrel = 1
 	url = https://codeberg.org/river/river
 	arch = x86_64
