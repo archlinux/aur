@@ -1,6 +1,6 @@
 # Maintainer: Mark Karlinsky <mark.devnull@gmail.com>
 pkgname=nss-docker-ng
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="NSS plugin for resolving Docker containers by ID or name"
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://github.com/petski/nss-docker-ng"
 license=('MIT')
 depends=(
     'glibc'
-    'gcc-libs'
+    'libgcc'
 )
 makedepends=(
     'git'
@@ -19,9 +19,9 @@ optdepends=(
     'docker: local container engine daemon'
 )
 options=(!lto)
-_tag=6de1ad4eca82599323f437e5fb077bd7538326a5 # git rev-parse "v$pkgver"
+_tag=db8fdbc0d6ce21563f76b596dea3bc3d3d6f2f2a # git rev-parse "v$pkgver"
 source=("git+${url}.git#tag=${_tag}")
-sha256sums=('4e6bb7b9c3055a9a678463b765ecd07d81eb399c2246531a7ed560f9133fc6e1')
+sha256sums=('cb3274b2e41cb571d0339bd36cd2d5cdc12bc419553413d2846aa514909e381e')
 
 prepare() {
     cd "$srcdir/$pkgname"
