@@ -1,6 +1,6 @@
 pkgbase = open-suite-bin
 	pkgdesc = Intercepting proxy and web app security testing suite
-	pkgver = 20261227.200245
+	pkgver = 20261229.115819
 	pkgrel = 1
 	url = https://github.com/open-web-security/open-suite
 	arch = x86_64
@@ -36,18 +36,18 @@ pkgbase = open-suite-bin
 	depends = systemd-libs
 	optdepends = python: brands the testing browser window with the Open Suite icon
 	optdepends = xdg-utils: open links in the default browser
-	provides = open-suite=20261227.200245
+	provides = open-suite=20261229.115819
 	conflicts = open-suite
-	noextract = open-suite-bin-20261227.200245-x86_64.AppImage
-	noextract = open-suite-bin-20261227.200245-aarch64.AppImage
+	noextract = open-suite-bin-20261229.115819-x86_64.AppImage
+	noextract = open-suite-bin-20261229.115819-aarch64.AppImage
 	options = !strip
 	options = !debug
 	source = open-suite.desktop
 	sha256sums = 7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d
-	source_x86_64 = open-suite-bin-20261227.200245-x86_64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261227-200245/opensuite-linux-x64.appimage
-	sha256sums_x86_64 = 9b2654ee747a7ff41136ea51e4632137e1889c38de9f717b0ba810f69e9f4530
-	source_aarch64 = open-suite-bin-20261227.200245-aarch64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261227-200245/opensuite-linux-arm64.appimage
+	source_x86_64 = open-suite-bin-20261229.115819-x86_64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261229-115819/opensuite-linux-x64.appimage
+	sha256sums_x86_64 = 1255297b5bccd6da515d28a96b68ca409c3e8ae1d1e7c9161e500fd112c4d1dc
+	source_aarch64 = open-suite-bin-20261229.115819-aarch64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261229-115819/opensuite-linux-arm64.appimage
 	depends_aarch64 = chromium
-	sha256sums_aarch64 = 4b914ef665c7731d5468e616ad604db978163cde51fe3aa110887fb899ec0136
+	sha256sums_aarch64 = d9d89a4ffe9890309588a3eded35e81de5b87056c57352223db6b349ba08b3cb
 
 pkgname = open-suite-bin
