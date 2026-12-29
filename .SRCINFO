@@ -1,6 +1,6 @@
 pkgbase = fluxer-canary-bin
 	pkgdesc = Fluxer Canary Desktop Application
-	pkgver = 2026.1227.233702
+	pkgver = 2026.1228.214257
 	pkgrel = 1
 	url = https://fluxer.app
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = fluxer-canary-bin
 	options = !strip
 	source = app.fluxer.FluxerDesktopCanary.desktop
 	sha256sums = 51cd326b0e89ca07d9f54e901689ac4fa6792a3c520e9416ceb5e2c41ed0800f
-	source_x86_64 = fluxer-canary-2026.1227.233702-x64.tar.gz::https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1227.233702/tar_gz
-	sha256sums_x86_64 = 79036c778a44049ab4ca36c8b8221ff9b8e6c7b1a8ad17da80d42eabfadb0b52
-	source_aarch64 = fluxer-canary-2026.1227.233702-arm64.tar.gz::https://pkgs.fluxer.com/desktop/canary/linux/arm64/2026.1227.233702/tar_gz
-	sha256sums_aarch64 = 17ac580e321d5890db9bae3d675dee72c0a897b439af94ffc765cc13229d0da2
+	source_x86_64 = fluxer-canary-2026.1228.214257-x64.tar.gz::https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1228.214257/tar_gz
+	sha256sums_x86_64 = a5e4306d59bc46456dd7e470370de4f21fbe58d1c0068c3c1a7d9fd9fb2ba60f
+	source_aarch64 = fluxer-canary-2026.1228.214257-arm64.tar.gz::https://pkgs.fluxer.com/desktop/canary/linux/arm64/2026.1228.214257/tar_gz
+	sha256sums_aarch64 = 9ce5d3e93d07527f5c2159bdc981670fcae85138eb4d9375619210b77f42bf59
 
 pkgname = fluxer-canary-bin
