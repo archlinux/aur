@@ -1,8 +1,8 @@
-pkgbase = ytm-rs-nightly-bin
-	pkgdesc = Native YouTube Music client (nightly binary build)
-	pkgver = 0.5.2nightly.20261227
+pkgbase = aeri-nightly-bin
+	pkgdesc = Aeri, a native YouTube Music client (nightly binary build)
+	pkgver = 0.5.2nightly.20261228
 	pkgrel = 1
-	url = https://github.com/grapedjuice/ytm-rs
+	url = https://github.com/grapedjuice/aeri
 	arch = x86_64
 	license = GPL-3.0-only
 	license = Apache-2.0
@@ -21,12 +21,17 @@ pkgbase = ytm-rs-nightly-bin
 	depends = libxkbcommon-x11
 	depends = webkit2gtk-4.1
 	optdepends = libpulse: song recognition via parec
-	provides = ytm-rs=1:0.5.2nightly.20261227
+	provides = ytm-rs=1:0.5.2nightly.20261228
+	provides = aeri=1:0.5.2nightly.20261228
+	provides = ytm-rs-nightly-bin=0.5.2nightly.20261228
+	conflicts = aeri
 	conflicts = ytm-rs
-	noextract = ytm-rs-0.5.2.nightly.20261227-1-x86_64.pkg.tar.zst
+	conflicts = ytm-rs-nightly-bin
+	replaces = ytm-rs-nightly-bin
+	noextract = aeri-0.5.2.nightly.20261228-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.2-nightly.20261227/ytm-rs-0.5.2.nightly.20261227-1-x86_64.pkg.tar.zst
-	sha256sums = d7647c7cae818a9d5be8a77759f096c404b29eeaff47559556b8cbcd6b402b1c
+	source = https://github.com/grapedjuice/aeri/releases/download/v0.5.2-nightly.20261228/aeri-0.5.2.nightly.20261228-1-x86_64.pkg.tar.zst
+	sha256sums = 0eb54ea646672429bcc2b61754be44bc0099c6e0c4fcc6e35560b49b4b0e9758
 
-pkgname = ytm-rs-nightly-bin
+pkgname = aeri-nightly-bin
