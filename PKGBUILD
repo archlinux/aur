@@ -1,7 +1,7 @@
 # Maintainer: Harsh Sharma <harsh@codelif.in>
 
 pkgname=pawbar-bin
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Status bar made of kitty windows (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -15,21 +15,23 @@ optdepends=('shader-slang: shader effects'
             'networkmanager: wifi module'
             'bluez: bluetooth module'
             'pipewire-pulse: volume module (or pulseaudio)'
-            'xdg-desktop-portal: idleinhibitor module'
+            'xdg-desktop-portal: awake module'
             'libnotify: startup warnings as notifications')
 provides=("pawbar=$pkgver")
 conflicts=('pawbar')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/pawbar-v$pkgver-linux-x86_64.tar.gz"{,.asc})
 source_aarch64=("$url/releases/download/v$pkgver/pawbar-v$pkgver-linux-aarch64.tar.gz"{,.asc})
-sha256sums_x86_64=('ec2826a3dedbdd58892ee916ed76e7ccf1f335ea794c30e44522ef6da2a5e228' 'SKIP')
-sha256sums_aarch64=('764fe77462c01610335c072f79b6b857617149c9a3ec8061bffa727f6a550e5d' 'SKIP')
+# scripts/release.sh fills these in on the aur
+sha256sums_x86_64=('aa7712a77db67d57da6ec62c234bedbf9d346efdebed5f8ab11a43c5aa2c8264' 'SKIP')
+sha256sums_aarch64=('cde91bca539740df63ecae690a25d6d86da0e3e7f4dc4163bbb0cffa08da21cc' 'SKIP')
 validpgpkeys=('E67627614BDDA9C01076F211F558B2A2512E1295')
 
 package() {
   cd "pawbar-v$pkgver-linux-$CARCH"
   install -Dm755 pawbar -t "$pkgdir/usr/bin/"
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+  install -Dm644 pawbar.1 -t "$pkgdir/usr/share/man/man1/"
+  install -Dm644 LICENSE THIRD-PARTY-LICENSES -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
-  install -Dm644 pawbar.yaml -t "$pkgdir/usr/share/doc/$pkgname/examples/"
+  cp -r --no-preserve=ownership examples "$pkgdir/usr/share/doc/$pkgname/"
 }
