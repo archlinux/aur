@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=passwordsafe-bin
-pkgver=1.26.1
+pkgver=1.27.0
 pkgrel=1
 pkgdesc="Popular secure and convenient password manager."
 arch=("x86_64")
@@ -10,21 +10,22 @@ license=("Artistic-2.0")
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
-    'file'
-    'curl'
-    'qrencode'
-    'util-linux-libs'
-    'wxwidgets-gtk3'
-    'wxwidgets-common'
+	'file'
+	'curl'
+	'qrencode'
+	'util-linux-libs'
+	'wxwidgets-gtk3'
+	'wxwidgets-common'
+	'openssl-3'
 )
 source=(
-    "${pkgname%-bin}-${pkgver}.rpm::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}-fedora44-${pkgver//.0/}-${CARCH}.rpm"
-    "LICENSE-${pkgver}::https://raw.githubusercontent.com/pwsafe/pwsafe/${pkgver}/LICENSE"
+	"${pkgname%-bin}-${pkgver}.rpm::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}-fedora44-${pkgver//.0/}-${CARCH}.rpm"
+	"LICENSE-${pkgver}::https://raw.githubusercontent.com/pwsafe/pwsafe/${pkgver}/LICENSE"
 )
-sha256sums=('d91f227d8475cea15801fd59a27d833036c4d77cf48d2c816ce064e1b9dbe210'
-            '4b78a21565152049c63fcde694cd4ba8f2205491d0e17dc4fd1a711416561013')
+sha256sums=('0efffce44034a1b5c78d389f1fc669ad74faaec8d96d284b5aaa3473422d653a'
+			'4b78a21565152049c63fcde694cd4ba8f2205491d0e17dc4fd1a711416561013')
 package() {
-    install -Dm755 "${srcdir}/usr/bin/"* -t "${pkgdir}/usr/bin"
-    cp -a "${srcdir}/usr/share" "${pkgdir}/usr"
-    install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm755 "${srcdir}/usr/bin/"* -t "${pkgdir}/usr/bin"
+	cp -a "${srcdir}/usr/share" "${pkgdir}/usr"
+	install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
