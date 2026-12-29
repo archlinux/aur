@@ -1,12 +1,12 @@
 pkgbase = upmd-bin
 	pkgdesc = Markdown-based task and workflow runner
 	pkgver = 0.2.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/rezigned/upmd
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	depends = glibc
+	depends = libgcc
 	provides = upmd
 	conflicts = upmd
 	source_x86_64 = https://github.com/rezigned/upmd/releases/download/v0.2.8/upmd-x86_64-unknown-linux-gnu.tar.xz

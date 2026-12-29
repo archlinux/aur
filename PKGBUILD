@@ -1,13 +1,13 @@
-# Maintainer: Ateles
+# Maintainer: Ateles <mutablethings@riseup.net>
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=upmd-bin
 pkgver=0.2.8
-pkgrel=1
+pkgrel=2
 pkgdesc="Markdown-based task and workflow runner"
 arch=("x86_64" "aarch64")
 url="https://github.com/rezigned/upmd"
 license=("MIT")
-depends=("glibc")
+depends=("libgcc")
 provides=("upmd")
 conflicts=("upmd")
 
