@@ -1,6 +1,6 @@
 # Maintainer: Offbeat <offbeatdx at pm dot me>
 pkgname=spice2tux-bin
-pkgver=2026.12.27.1
+pkgver=2026.12.29.1
 pkgrel=1
 pkgdesc="Linux launcher and PipeWire/Wine runtime companion for upstream spice2x (prebuilt)"
 arch=('x86_64')
@@ -14,7 +14,8 @@ optdepends=(
     'pipewire-audio: low-latency PipeWire ASIO bridge'
     'gst-plugins-good: in-game H.264 video playback'
     'gst-plugins-bad: in-game H.264 video playback'
-    'gst-libav: in-game H.264 video playback'
+    'gst-plugins-ugly: in-game sound (WMA) and WMV video playback'
+    'gst-libav: in-game sound (WMA) and H.264 video playback'
     'pcsclite: smart card reader support (-scard)'
     'ccid: USB CCID smart card reader driver'
     'acsccid: ACS ACR122U/ACR1252U smart card reader driver'
@@ -28,7 +29,7 @@ options=('!strip' '!debug')
 _id=io.github.offbeatdx.spice2tux
 _archive="spice2tux-$pkgver-linux-$CARCH.tar.gz"
 source=("$url/releases/download/v$pkgver/$_archive")
-sha256sums=('d945221fff833c5551dfc9863cf93b6ffb9c7e41f8533ea9229ac76b13af9374')
+sha256sums=('cd206576d0a2760accb522e4d57013d2aa1893b1b06b3817ade9df5712d8e365')
 
 check() {
     [[ $("spice2tux-$pkgver-linux-$CARCH/bin/spice2tux" --version) == "spice2tux $pkgver" ]]
@@ -45,7 +46,7 @@ package() {
     install -d "$root/launcher/spice2tux"
     cp -a launcher/spice2tux/. "$root/launcher/spice2tux/"
     find "$root/launcher/spice2tux" -name '__pycache__' -exec rm -rf {} +
-    python -m compileall -q -f -d /usr/lib/spice2tux/launcher "$root/launcher/spice2tux"
+    python -m compileall -q -f -d /usr/lib/spice2tux/launcher/spice2tux "$root/launcher/spice2tux"
 
     install -Dm755 runtime/bin/spice2tux-pipewire "$root/runtime/bin/spice2tux-pipewire"
     install -Dm755 runtime/bin/spice2tux-encoder "$root/runtime/bin/spice2tux-encoder"
