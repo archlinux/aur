@@ -1,6 +1,6 @@
 # Maintainer: qxb3 <qxbthree@gmail.com>
 pkgname=tarpi-bin-tract-onnx
-pkgver=0.25.5
+pkgver=0.25.6
 pkgrel=1
 pkgdesc="Roleplay from the command line. (Tract + ONNX Runtime LocalOnnx runtimes)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -18,9 +18,9 @@ source_x86_64=(
 source_aarch64=("tarpi-$pkgver-aarch64-tract-onnx::$url/releases/download/v$pkgver/tarpi-aarch64-unknown-linux-gnu-tract-onnx")
 source_armv7h=("tarpi-$pkgver-armv7h-tract-onnx::$url/releases/download/v$pkgver/tarpi-armv7-unknown-linux-gnueabihf-tract-onnx")
 sha256sums=('258e9e642861c1b29cda3340766a90177481ace23f47bf0b4e2960c90bc5d247')
-sha256sums_x86_64=('d5adc0f58ddfcc2bbb3e9adf4ccaeabeaa4c801e872c1b07a815ddd628516604' 'c8f5d561f502b40a119fba5091d45174dcb8940c4685cd1607c6ee035de4fc42')
-sha256sums_aarch64=('8aa50bf127a44f03566aaf51e3c1701fef9cc9a3c9c5574c8cc69e0a3a4c5e01')
-sha256sums_armv7h=('37593fb859ea9281a5f0af779730f1ad46fe4ad6a8f4ccb2e073164e3e135fe2')
+sha256sums_x86_64=('32fcab51f5eb472fb3baf3ec59644b7df0deda5cf2c5762063db3dd86a5bcdc4' 'c8f5d561f502b40a119fba5091d45174dcb8940c4685cd1607c6ee035de4fc42')
+sha256sums_aarch64=('2548fa5fb5dd6eafaf0fa42439d12c3ca8667e9ac79eb3c377a57c8237d3f1e1')
+sha256sums_armv7h=('9ad87fee526041b2230255aa92f34c1927d50ba06136f6bfb9b4a049803ce80b')
 
 package() {
   case "$CARCH" in
