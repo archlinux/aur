@@ -3,13 +3,13 @@
 
 pkgname=etesync-knotes
 pkgver=3.2
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url='https://codeberg.org/Josselin_Beaumont/Etesync-Knotes'
 pkgdesc='Secure Etesync note-taking application with Etebase for encrypted synchronization'
 license=('GPL-3.0-or-later')
 depends=(
-  'gcc-libs'
+  'libgcc'
   'glib2'
   'glibc'
   'hicolor-icon-theme'

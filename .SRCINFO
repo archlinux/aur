@@ -1,12 +1,12 @@
 pkgbase = etesync-knotes
 	pkgdesc = Secure Etesync note-taking application with Etebase for encrypted synchronization
 	pkgver = 3.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codeberg.org/Josselin_Beaumont/Etesync-Knotes
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cmake
-	depends = gcc-libs
+	depends = libgcc
 	depends = glib2
 	depends = glibc
 	depends = hicolor-icon-theme
