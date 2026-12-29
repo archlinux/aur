@@ -6,7 +6,7 @@
 
 pkgname=unified-hifi-control-bin
 _pkgname=unified-hifi-control
-pkgver=4.1.2
+pkgver=4.2.0
 pkgrel=1
 pkgdesc="Hi-fi control bridge for Roon, LMS, HQPlayer, and hardware surfaces"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -30,9 +30,9 @@ source=("${_pkgname}.service"
 # Updated automatically by the release workflow.
 sha256sums=('7c8695dd38bb67c64ee8a428003b9f874f7718270d84597f7e8ed9ef061ddd73'
             'ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8')
-sha256sums_x86_64=('a168dee9a3476ac07f57c068c870f4274c75ddcfb00a23241bff5a1e59f3b1a7')
-sha256sums_aarch64=('072941048548835d29fa8596166984fdd15d79cb92bd139a5a28641ed99a9a98')
-sha256sums_armv7h=('307c6979f12891d05147c1068b6f1388e3dd2f9727c237eaa6d596230a42730b')
+sha256sums_x86_64=('979f0d02c6fb052f8782be5b6e0618ee21cafc2b9879dae4c4f6ec6899416580')
+sha256sums_aarch64=('0df9a2c35fb63493091a133c9461e1ac5feff8380c6f42de7534308cbe62c6ba')
+sha256sums_armv7h=('3b0d2758cbc8186d8ceca67feff8be6fead16ef52170850c3386f4c7cc03924c')
 
 package() {
     cd "${srcdir}"
