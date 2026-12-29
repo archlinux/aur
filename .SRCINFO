@@ -1,15 +1,15 @@
 pkgbase = libuev
 	pkgdesc = Lightweight event loop library
-	pkgver = 2.4.1
-	pkgrel = 2
+	pkgver = 3.0.0
+	pkgrel = 1
 	url = https://github.com/troglobit/libuev
 	arch = x86_64
 	license = MIT
 	depends = glibc
 	provides = libuev.so=3-64
 	conflicts = libuev.so
-	source = libuev-2.4.1.tar.gz::https://github.com/troglobit/libuev/archive/v2.4.1.tar.gz
-	sha256sums = aeeca1889a65ee1927845676da2c23f34e4c3ae770dedce8313dc6088bd92d52
+	source = libuev-3.0.0.tar.gz::https://github.com/troglobit/libuev/archive/v3.0.0.tar.gz
+	sha256sums = adb9c03008bd42b1e5007fa2cc041d1de1b54f0951e95b89b267f934bdf25bf2
 
 pkgname = libuev
 
