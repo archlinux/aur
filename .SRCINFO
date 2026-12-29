@@ -1,6 +1,6 @@
 pkgbase = mogan-bin
 	pkgdesc = Mogan STEM Suite (based on GNU TeXmacs): Enjoy exploring science and technology!
-	pkgver = 2026.3.12
+	pkgver = 2026.3.14
 	pkgrel = 1
 	url = https://mogan.app/
 	arch = x86_64
@@ -18,12 +18,12 @@ pkgbase = mogan-bin
 	depends = libxkbcommon
 	depends = fcitx5-qt
 	depends = hicolor-icon-theme
-	provides = mogan=2026.3.12
+	provides = mogan=2026.3.14
 	conflicts = mogan
 	options = !strip
-	source = mogan-2026.3.12.deb::https://github.com/XmacsLabs/mogan/releases/download/v2026.3.12/mogan-stem-v2026.3.12-debian13-amd64.deb
+	source = mogan-2026.3.14.deb::https://github.com/XmacsLabs/mogan/releases/download/v2026.3.14/mogan-stem-v2026.3.14-debian13-amd64.deb
 	source = mogan.sh
-	sha256sums = 7279440a70c88a5fce5136977eff95406fbcfed1c39c57e71e82d99b62eb2e48
+	sha256sums = 6d6bb67bb4bbc1bd2770cca6040c1e5f723f8c04c2c271e474eb739b0fbca651
 	sha256sums = 0995ecbfb6b721d08c61ff98c05501e4f74a5cee57c2c9a3864d0c7171ea2e82
 
 pkgname = mogan-bin
