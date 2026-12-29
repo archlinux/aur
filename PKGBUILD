@@ -2,8 +2,8 @@
 pkgname=lotti-bin
 _pkgname=Lotti
 _debname="com.matthiasn.${pkgname%-bin}"
-_pkgver=1.1.154
-_subver=4545
+_pkgver=1.1.156
+_subver=4547
 pkgver="${_pkgver}+${_subver}"
 pkgrel=1
 pkgdesc="A private logbook with a staff of personal AI assistants. Agents read what you record and propose what to do next — you approve the changes. End-to-end encrypted sync between your own devices — servers only ever see ciphertext. Local AI optional."
@@ -33,7 +33,7 @@ source=(
 	"${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/${pkgver}/${_pkgname}-${_pkgver}-x86_64.AppImage"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('82bd05a0ef661cb71e0ee8ce8cefb4e0b11ec6212c12ecf4cd1dfa360751d74e'
+sha256sums=('264de7e36a667380ed1099ef86cf0cc8e67c9877929be29da869832f9ae221a1'
 			'd7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c')
 _get_app_dir() {
 	printf '%s\n' "${srcdir}/squashfs-root"
