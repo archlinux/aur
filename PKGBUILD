@@ -3,8 +3,8 @@
 # Contributor: TDY <tdy@gmx.com>
 # Contributor: Ivan Shapovalov <intelfx@intelfx.name>
 pkgname=git-cola
-pkgver=4.20.1
-pkgrel=2
+pkgver=4.21.0
+pkgrel=1
 pkgdesc="The highly caffeinated Git GUI"
 arch=('any')
 url="https://git-cola.gitlab.io"
@@ -49,7 +49,7 @@ optdepends=(
   'x11-ssh-askpass: Default askpass credential helper'
 )
 source=("git+https://github.com/git-cola/git-cola.git#tag=v$pkgver?signed")
-sha256sums=('1ec9e0145696c4027510642f40c1e2055321cdf83344c72c05509348f85e223b')
+sha256sums=('529878b8ed798a39934c68242fc6e45eeee1f98a471e81d799c0a4aada0b5a5b')
 validpgpkeys=('FA41BF59C1B48E8C5F3DA61C8CE26BF4A9F606B0') # David Aguilar <davvid@gmail.com>
 
 prepare() {
@@ -84,7 +84,8 @@ check() {
   git config --global user.name "Git Cola"
   git config --global user.email "git-cola@localhost"
 
-  # FAILED test/cmds_test.py::test_open_repo_reports_safe_directory_errors
+  # All tests pass in chroot
+  # Don't stop on failure for users not building in chroot
   make test || :
 }
 
