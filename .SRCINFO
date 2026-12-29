@@ -1,6 +1,6 @@
 pkgbase = mcpp-m
 	pkgdesc = Modern C++ build & package management tool (built from source)
-	pkgver = 2026.12.27.3
+	pkgver = 2026.12.29.1
 	pkgrel = 1
 	url = https://github.com/mcpp-community/mcpp
 	arch = x86_64
@@ -13,10 +13,10 @@ pkgbase = mcpp-m
 	options = !strip
 	options = !debug
 	options = !lto
-	source = https://github.com/mcpp-community/mcpp/releases/download/v2026.12.27.3/mcpp-2026.12.27.3.tar.gz
+	source = https://github.com/mcpp-community/mcpp/releases/download/v2026.12.29.1/mcpp-2026.12.29.1.tar.gz
 	source = https://github.com/mcpp-community/mcpp/releases/download/v2026.12.26.1/mcpp-2026.12.26.1-openkal-bundle.tar.gz
 	source = mcpp.sh
-	sha256sums = ea75723cc246a85756d7dc40c2630bbebaed9c582d79e108fbfa1083029db6d1
+	sha256sums = 4a0a87c6a404af1df91e8a9f1b21156d26a010edeaa0d223f2b98ef64360bdaa
 	sha256sums = cf9021d968dfc663e2c8629e6f493e1a8ab35032a1a65911df4bfc1ed1170523
 	sha256sums = SKIP
 
