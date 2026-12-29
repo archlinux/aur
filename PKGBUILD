@@ -5,7 +5,7 @@
 # Contributor: chaseme <aur@chase.ninja>
 
 pkgname='tenv-bin'
-pkgver=4.17.0
+pkgver=4.18.0
 pkgrel=1
 pkgdesc='OpenTofu, Terraform, Terragrunt, Terramate and Atmos version manager, written in Go'
 url='https://tofuutils.github.io/tenv/'
@@ -16,16 +16,16 @@ conflicts=('atmos' 'atmos-bin' 'opentofu' 'opentofu-bin' 'opentofu-bin-stable' '
 optdepends=('cosign: package validation for OpenTofu')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/tofuutils/tenv/releases/download/v${pkgver}/tenv_v${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('aa714d845c1559b5358ece5ddd3583c23a29f6faa3f125ea4188122a8cf5cba7')
+sha256sums_aarch64=('e582abbc11f49f6c4c78ccff3e1c97b2d20e10fd11a3bf672116a69bae9c07b8')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/tofuutils/tenv/releases/download/v${pkgver}/tenv_v${pkgver}_Linux_armv7.tar.gz")
-sha256sums_armv7h=('e2dd0d68d2e1b3761924259cb6925f6756604d5a679e9afb244e0ce6de034ce1')
+sha256sums_armv7h=('0da4b1f303cfad1b4c28cf8cfc10ecd8f5a9cd4daa69156759c545cf4dc334ea')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/tofuutils/tenv/releases/download/v${pkgver}/tenv_v${pkgver}_Linux_i386.tar.gz")
-sha256sums_i686=('19c9ff32db890f3f91bc0b65bee91dbd327d68356c256e258b57138fe5428a07')
+sha256sums_i686=('159ae676462683daa282af28cf873d577a0298128313b0fc8bc1a2b690a98465')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/tofuutils/tenv/releases/download/v${pkgver}/tenv_v${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('f2a07648c5202fb791473bcaae7c8ebe9ca92bfe10719a2ff4eab426c017b800')
+sha256sums_x86_64=('e7adc5df468d1074aed7da81151ef53ef595de91971fd6bb698014111e8df1a3')
 
 package() {
   # bin
