@@ -10,7 +10,7 @@ provides=('opencode')
 conflicts=('opencode' 'opencode-git')
 options=('!strip' '!debug')
 source=("opencode-git-2.6.7.r689.g73a69a1-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-git/releases/download/bin-2.6.7.r689.g73a69a1/opencode-git-2.6.7.r689.g73a69a1-1-x86_64.pkg.tar.zst")
-sha256sums=('d9fddf3571f0374bacbfa0ff9221c5644900a8fff1afa23f137f23d9ffeec586')
+sha256sums=('c9a9cfc7008606b261c8428dc8676344a91d840a9becf4839e8fb89d6584bd4c')
 package() {
   bsdtar -xf "$srcdir/opencode-git-2.6.7.r689.g73a69a1-1-x86_64.pkg.tar.zst" -C "$pkgdir"
   rm -f "$pkgdir/.PKGINFO" "$pkgdir/.MTREE" "$pkgdir/.BUILDINFO" "$pkgdir/.INSTALL"
