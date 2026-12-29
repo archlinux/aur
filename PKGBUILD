@@ -2,14 +2,14 @@
 
 _name=tree-sitter-kotlin
 pkgname=python-tree-sitter-kotlin
-pkgver=1.1.0
-pkgrel=10
-_commit=77dd60ea0a9003ce062c9728a513ffe1aaff8c82
+pkgver=1.2.0
+pkgrel=1
+_commit=96e017a752d9f75a79ee64cc8cce4f299eb7f23b
 arch=('x86_64' 'aarch64')
 pkgdesc="Kotlin grammar for tree-sitter"
 url="https://github.com/tree-sitter-grammars/tree-sitter-kotlin"
 license=('MIT')
-depends=('python' 'python-tree-sitter')
+depends=('python' 'python-tree-sitter>=0.25')
 makedepends=(
     'python-build'
     'python-installer'
@@ -17,7 +17,7 @@ makedepends=(
     'python-setuptools'
 )
 source=("${pkgname}-${pkgver}-${_commit}.tar.gz::https://github.com/tree-sitter-grammars/tree-sitter-kotlin/archive/${_commit}.tar.gz")
-sha256sums=('6141d81811c33195e6f7c37142db396043b385cf668ecf73acffa19a18203448')
+sha256sums=('72013e334e633366657636b3159d6dea0ea68bd69cb87a36056a34247b7829e5')
 
 build() {
     cd "${_name}-${_commit}"
