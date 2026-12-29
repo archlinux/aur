@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-nl
 	pkgdesc = Dutch language pack for Firefox Nightly
-	pkgver = 164.0a1.20261228.092813
+	pkgver = 164.0a1.20261228.214803
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-nl
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-nl-164.0a1.20261228.092813.xpi
-	source = firefox-nightly-i18n-nl-164.0a1.20261228.092813.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.nl.langpack.xpi
-	sha256sums = 0f060d632d52a934e2c3af0cf813283de08ee7d5ad33f205f5c1662d48c74506
+	noextract = firefox-nightly-i18n-nl-164.0a1.20261228.214803.xpi
+	source = firefox-nightly-i18n-nl-164.0a1.20261228.214803.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.nl.langpack.xpi
+	sha256sums = 135880c4b801c327b87f9d3dad893e2f3fda17121c5c4f8d7fd8ac95461beb99
 
 pkgname = firefox-nightly-i18n-nl
