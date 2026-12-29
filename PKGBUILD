@@ -1,7 +1,7 @@
 # Maintainer: mfw <espadonne@outlook.com>
 
 pkgname=wolf-lang
-pkgver=0.2.48
+pkgver=0.2.49
 pkgrel=1
 pkgdesc='The wolf systems language: the wolfgang compiler, its runtime and the C importer'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('GPL-3.0-or-later')
 # `cc` links every program `wolf build` produces, so gcc is a runtime
 # dependency, not just a makedepend.
 depends=('sh' 'gcc' 'gcc-libs' 'glibc')
-makedepends=('rust' 'cargo' 'git')
+makedepends=('rust' 'cargo' 'git' 'python>=3.11')
 optdepends=(
     'lld: faster linking — wolf prefers ld.lld and says so when it is absent'
     'clang: for `import c` beyond the headers gcc ships'
@@ -99,6 +99,11 @@ package() {
 
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 RUNTIME-NOTICES "$pkgdir/usr/share/licenses/$pkgname/RUNTIME-NOTICES"
+    install -Dm644 THIRD-PARTY-NOTICES "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES"
+    if [[ -f START-FILE-NOTICES ]]; then
+        install -Dm644 START-FILE-NOTICES "$pkgdir/usr/share/licenses/$pkgname/START-FILE-NOTICES"
+    fi
     # The runtime library carries a linking exception: programs compiled
     # with wolf are the author's, under any license they choose.
     install -Dm644 LICENSE-EXCEPTION "$pkgdir/usr/share/licenses/$pkgname/LICENSE-EXCEPTION"
