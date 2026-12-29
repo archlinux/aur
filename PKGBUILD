@@ -2,13 +2,13 @@
 
 pkgname=clj-kondo-bin
 pkgver=2026.12.07
-pkgrel=1
+pkgrel=2
 pkgdesc='A minimal and opinionated linter for Clojure code that sparks joy.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/borkdude/clj-kondo'
 license=('EPL')
 options=(!debug)
-depends=('gcc-libs' 'zlib')
+depends=('libgcc' 'zlib')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 

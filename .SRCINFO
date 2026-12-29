@@ -1,12 +1,12 @@
 pkgbase = clj-kondo-bin
 	pkgdesc = A minimal and opinionated linter for Clojure code that sparks joy.
 	pkgver = 2026.12.07
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/borkdude/clj-kondo
 	arch = x86_64
 	arch = aarch64
 	license = EPL
-	depends = gcc-libs
+	depends = libgcc
 	depends = zlib
 	provides = clj-kondo
 	conflicts = clj-kondo
