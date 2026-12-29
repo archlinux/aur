@@ -2,7 +2,7 @@
 
 pkgname=graphify
 _name=graphifyy
-pkgver=0.9.134
+pkgver=0.9.137
 pkgrel=1
 pkgdesc="AI coding assistant skill - turn any folder of code, docs, papers, images, or videos into a queryable knowledge graph"
 arch=('any')
@@ -50,7 +50,7 @@ optdepends=(
     'uvicorn: Streamable HTTP MCP server support'
     'python-neo4j: Neo4j export support'
     'python-falkordb: FalkorDB export support'
-    'python-pypdf>=6.21.4: PDF extraction support'
+    'python-pypdf>=7.2.0: PDF extraction support'
     'python-markdownify: PDF/HTML extraction support'
     'python-watchdog: File watching support'
     'python-matplotlib: SVG output support'
@@ -83,7 +83,7 @@ provides=("${_name}")
 conflicts=("${_name}")
 
 source=("https://files.pythonhosted.org/packages/source/${_name:0:1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('f2421133ae9a60a57013213501a0ea0f72da9791052446652ab3948b9660e8e5')
+sha256sums=('0492f3ddc3b1683611dfe41f7c6d1254a72fac251c4f7bb0d9b17e32f7c7f530')
 
 build() {
     cd "${_name}-${pkgver}"
