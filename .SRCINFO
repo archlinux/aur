@@ -1,6 +1,6 @@
 pkgbase = ravel-browser-bin
 	pkgdesc = Web browser composed for Linux, built on the independent Ladybird engine (prebuilt)
-	pkgver = 0.1.0nightly.14
+	pkgver = 0.1.0nightly.15
 	pkgrel = 1
 	url = https://ravelbrowser.com
 	arch = x86_64
@@ -30,10 +30,10 @@ pkgbase = ravel-browser-bin
 	provides = ravel-browser
 	conflicts = ravel-browser
 	conflicts = ravel
-	noextract = ravel-browser-bin-0.1.0-nightly.14-x86_64.pkg.tar.zst
+	noextract = ravel-browser-bin-0.1.0-nightly.15-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source_x86_64 = ravel-browser-bin-0.1.0-nightly.14-x86_64.pkg.tar.zst::https://github.com/TheAirick/ravel/releases/download/v0.1.0-nightly.14/ravel-browser-bin-0.1.0-nightly.14-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = ba40b8122238103cf6c24b09528bdea8a8656e009a98a95ad81643916007e737
+	source_x86_64 = ravel-browser-bin-0.1.0-nightly.15-x86_64.pkg.tar.zst::https://github.com/TheAirick/ravel/releases/download/v0.1.0-nightly.15/ravel-browser-bin-0.1.0-nightly.15-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = f20c92b228983fc4919fd8cfb00187c6a8ba75897b6afef111d4c54dbb6c25d5
 
 pkgname = ravel-browser-bin
