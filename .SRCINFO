@@ -1,6 +1,6 @@
 pkgbase = ente-desktop-bin
 	pkgdesc = Desktop app for ente Photos.
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://ente.com/
 	arch = aarch64
@@ -8,15 +8,15 @@ pkgbase = ente-desktop-bin
 	license = GPL-3.0-only
 	depends = electron42
 	depends = ffmpeg
-	provides = ente-desktop=2.0.0
+	provides = ente-desktop=2.0.1
 	conflicts = ente-desktop
 	source = ente-desktop.js
 	source = ente-desktop.sh
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = ente-desktop-2.0.0-aarch64.pacman::https://github.com/ente-io/photos-desktop/releases/download/v2.0.0/ente-2.0.0-aarch64.pacman
-	sha256sums_aarch64 = af209eb516e28be768116b8cc48bfca3e129e0b7288af2182a89167e144364e6
-	source_x86_64 = ente-desktop-2.0.0-x86_64.pacman::https://github.com/ente-io/photos-desktop/releases/download/v2.0.0/ente-2.0.0-x64.pacman
-	sha256sums_x86_64 = d8153cce606a09752fe210b18351a278e4027cfe4cba10206e5b88a1f8bece78
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
+	source_aarch64 = ente-desktop-2.0.1-aarch64.pacman::https://github.com/ente-io/photos-desktop/releases/download/v2.0.1/ente-2.0.1-aarch64.pacman
+	sha256sums_aarch64 = 2441bb0ef8ead6b361ce41cc94b8051ddb0930af355932b211169147926bc38e
+	source_x86_64 = ente-desktop-2.0.1-x86_64.pacman::https://github.com/ente-io/photos-desktop/releases/download/v2.0.1/ente-2.0.1-x64.pacman
+	sha256sums_x86_64 = f273e8f840efc54720f9f985215a00abe15b66eb8015342c79d6d0ab7ac0c52f
 
 pkgname = ente-desktop-bin
