@@ -1,0 +1,18 @@
+pkgbase = back-limit-git
+	pkgdesc = A helper to schedule background applications
+	pkgver = 0.0.1.r0.ge174dc23
+	pkgrel = 1
+	url = https://github.com/Kimiblock/back-limit
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = rust
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	provides = back-limit
+	conflicts = back-limit
+	source = source::git+https://github.com/Kimiblock/back-limit.git
+	sha256sums = SKIP
+
+pkgname = back-limit-git
