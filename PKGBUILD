@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=kyko-bin
-pkgver=1.10.6
+pkgver=1.10.7
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/kyko'
@@ -14,9 +14,9 @@ optdepends=('xdg-utils: open links' 'less: Ctrl+Shift+H shows the scrollback in 
 provides=("kyko=$pkgver")
 conflicts=('kyko' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('kyko-1.10.6-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/kyko/releases/download/v1.10.6/kyko-1.10.6-1-x86_64.pkg.tar.zst')
+source=('kyko-1.10.7-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/kyko/releases/download/v1.10.7/kyko-1.10.7-1-x86_64.pkg.tar.zst')
 noextract=("${source[@]%%::*}")
-sha256sums=('31a84d8b2dd952785ab6d72cc33ed7984337ed7ef401657e1d32c3d20e15dc34')
+sha256sums=('67266a827d99960063c2dd20cb5c94cbc62906f686136a60b92f10566752f712')
 
 package() {
     bsdtar -xpf "$srcdir/${source[0]%%::*}" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
