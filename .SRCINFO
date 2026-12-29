@@ -1,6 +1,6 @@
 pkgbase = python-puikit
 	pkgdesc = Capability-based Python UI framework with TUI and GUI backends
-	pkgver = 1.63.2
+	pkgver = 1.63.6
 	pkgrel = 1
 	url = https://github.com/crftwr/puikit
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-puikit
 	depends = python-pillow
 	depends = python-pygments
 	depends = python-numpy
-	source = puikit-1.63.2.tar.gz::https://github.com/crftwr/puikit/archive/refs/tags/v1.63.2.tar.gz
-	sha256sums = 5ee566d95d4ee8ec92dee8e695561e7721a99d0806bc79ba120f9a6cb5e87233
+	source = puikit-1.63.6.tar.gz::https://github.com/crftwr/puikit/archive/refs/tags/v1.63.6.tar.gz
+	sha256sums = fff475369d703cc07247661419017f4b1dc11ebd71ed21d92c72192646e1edae
 
 pkgname = python-puikit
