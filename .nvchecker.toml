@@ -1,0 +1,5 @@
+[retoswap]
+source = "github"
+github = "retoaccess1/haveno-reto"
+use_latest_release = true
+prefix = 'v'
