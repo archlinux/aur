@@ -6,7 +6,7 @@ _appname=${_gitname%-cli}
 pkgname=${_gitname}-bin
 pkgdesc="CLI tool for saving a faithful copy of a complete web page in a single HTML file"
 
-pkgver=2.41.0
+pkgver=2.42.0
 pkgrel=1
 _gitversion=v${pkgver}
 
