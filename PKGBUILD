@@ -26,7 +26,7 @@
 #   Rebuildable data such as thumbcache/ lives in $XDG_DATA_HOME/rustyfiles (typically $HOME/.local/share/rustyfiles).
 #   /usr/bin/directlook is the separate look/preview helper used for Space Quick Look; the desktop entry launches /usr/bin/rustyfiles.
 pkgname='rustyfiles-bin'
-pkgver='1.3.4'
+pkgver='1.3.5'
 pkgrel=1
 pkgdesc='Fast file manager with tabs, dual panes, archives as folders and Quick Look previews (prebuilt Debian binary)'
 arch=('x86_64')
@@ -40,8 +40,8 @@ conflicts=()
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('rustyfiles-linux-x86_64.deb::https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.4/rustyfiles-linux-x86_64.deb')
-sha256sums=('81121eb6a46a3678a572b990a1f331434a704a684482efd9f672078a3b029ec0')
+source=('rustyfiles-linux-x86_64.deb::https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-linux-x86_64.deb')
+sha256sums=('db07a72e9d6dbcc4235c48d9936bae36d86751d081bd61a80353f4bd919c5f89')
 noextract=('rustyfiles-linux-x86_64.deb')
 
 prepare() {
