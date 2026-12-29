@@ -1,6 +1,6 @@
 pkgname=phd2
 pkgver=2.6.14
-pkgrel=2
+pkgrel=3
 pkgdesc="Open PHD Guiding - PHD2 astrophotography autoguiding tool"
 url="http://openphdguiding.org/"
 arch=('i686' 'x86_64' 'aarch64')
@@ -32,6 +32,10 @@ prepare() {
 	sed -Ei \
 		's/_\(wxString::Format\(("Cannot not rename profile to %s, there is already a profile with that name"), newname\)\)/wxString::Format(_(\1), newname)/' \
 		"$srcdir/phd2-$pkgver/src/gear_dialog.cpp"
+	sed -Ei '/^#if defined\(__LINUX__\) \|\| defined\(__FreeBSD__\)\r?$/ {
+		N
+		s/^#if ([^\r\n]+)(\r?\n\/\/ ugly workaround for Issue 83)/#if (\1) \&\& !wxCHECK_VERSION(3, 3, 0)\2/
+	}' "$srcdir/phd2-$pkgver/src/myframe.cpp"
 
 	if [ -d build ]; then
 		rm -rf build
