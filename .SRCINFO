@@ -12,7 +12,6 @@ pkgbase = unreal-engine
 	license = custom:UnrealEngine
 	license = GPL3
 	makedepends = git
-	makedepends = openssh
 	makedepends = sed
 	makedepends = grep
 	makedepends = glibc

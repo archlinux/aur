@@ -4,6 +4,7 @@
 # Old Maintainer: slx
 # Old Co-Maintainer: Neko-san <nekoNexus at protonmail dot ch>
 # Maintainer: Alexis Belmonte <alexbelm48@gmail.com>
+# Contributor: Darko Luketic <info@icod.de>
 
 # The source is about 200 MiB, with an extra ~11 GiB of dependencies downloaded in Setup.sh, and may take several hours to compile.
 # If you want additional options, there are switches below.
@@ -15,7 +16,7 @@ UE_SDK_VERSION="native-linux-v26_clang-20.1.8-rockylinux8"
 pkgdesc='A 3D game engine by Epic Games which can be used non-commercially for free.'
 arch=('x86_64' 'x86_64_v2' 'x86_64_v3' 'x86_64_v4' 'aarch64')
 url=https://www.unrealengine.com/
-makedepends=('git' 'openssh' 'sed' 'grep' 'glibc' 'wget' 'rsync')
+makedepends=('git' 'sed' 'grep' 'glibc' 'wget' 'rsync')
 depends=('sdl3' 'python' 'dotnet-runtime' 'dotnet-sdk' 'vulkan-icd-loader' 'lld' 'xdg-user-dirs' 'dos2unix' 'openssl' 'steam' 'coreutils' 'findutils')
 optdepends=('polly: for potentially increased performance'
             'qt5-base: qmake build system for projects'
@@ -127,10 +128,6 @@ fi
 
 ## This is for detecting your CPU architecture automatically; set to false if you want to enforce your own makepkg.conf file
 ## Disabled by default as a compromise for those bothered by having it force-enabled
-
-## Note: the resulting package will still be named containing "x86_64" unless the build was done with an "official" Arch distro for that architecture (like Arch ARM - [don't exactly advise using Arch ARM though])
-## or if you manage to trick your Arch installation to accept other architecture extensions by fiddling with the $CARCH variable and /etc/pacman.conf - this method has flaws, namely due to a bug:
-## it doesn't work with "makechrootpkg" - though, this PKGBUILD doesn't work in with this method anyway because of Github SSH Agent nonsense -- if this changes in the future, let us know
 
 # Valid values are false / disabled / default, auto, and native
 
@@ -276,10 +273,12 @@ prepare() {
     fi
   fi
 
-  # Check access to the repository
-  if ! git ls-remote git@github.com:EpicGames/UnrealEngine &>/dev/null; then
-    error 'You must register at unrealengine.com and link your github account to access this private repo. See the wiki for more info: https://wiki.archlinux.org/index.php/Unreal_Engine_4'
-    exit 1
+  # Epic publishes UE 5.9 and newer in this repository.
+  local _ue_source_url='https://github.com/UnrealEngine/UnrealEngine.git'
+  local _ue_release_tag="${pkgver}-release"
+  if ! git ls-remote --exit-code "${_ue_source_url}" "refs/tags/${_ue_release_tag}" >/dev/null; then
+    error "Unable to fetch ${_ue_release_tag} from ${_ue_source_url}."
+    return 1
   fi
 
   local _ue_install_path="/${UE_INSTALL_DIR#/}"
@@ -324,7 +323,7 @@ prepare() {
   # Download Unreal Engine source or update if the folder exists
   if [[ ! -d "${pkgname}" ]]
   then
-    git clone --depth=1 --branch=${pkgver}-release git@github.com:EpicGames/UnrealEngine "${pkgname}"
+    git clone --depth=1 --branch "${_ue_release_tag}" "${_ue_source_url}" "${pkgname}" || return
     cd "${pkgname}" || return
   else
     cd "${pkgname}" || return
@@ -333,11 +332,11 @@ prepare() {
     if [[ "${current_cloned_ver}" != "${pkgver}-release" ]]; then
       cd ..
       rm -rf "${pkgname}"
-      git clone --depth=1 --branch=${pkgver}-release git@github.com:EpicGames/UnrealEngine "${pkgname}"
+      git clone --depth=1 --branch "${_ue_release_tag}" "${_ue_source_url}" "${pkgname}" || return
       cd "${pkgname}" || return
     else
       rm -f .git/index.lock
-      git fetch --depth=1 origin tag ${pkgver}-release
+      git fetch --depth=1 "${_ue_source_url}" tag "${_ue_release_tag}" || return
       git reset --hard ${pkgver}-release
     fi
   fi
