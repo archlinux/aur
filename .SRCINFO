@@ -1,12 +1,12 @@
 pkgbase = pi-ext-commandcode
 	pkgdesc = Command Code provider for the Pi coding agent (unofficial community integration)
-	pkgver = 0.8.13
+	pkgver = 0.8.14
 	pkgrel = 1
 	url = https://github.com/patlux/pi-commandcode-provider
 	install = pi-ext-commandcode.install
 	arch = any
 	license = MIT
-	source = pi-commandcode-provider-0.8.13.tgz::https://registry.npmjs.org/pi-commandcode-provider/-/pi-commandcode-provider-0.8.13.tgz
-	sha256sums = ed62886180fcac164fe90d37505637c59973484ea160bf5d0c827de6a7a0b333
+	source = pi-commandcode-provider-0.8.14.tgz::https://registry.npmjs.org/pi-commandcode-provider/-/pi-commandcode-provider-0.8.14.tgz
+	sha256sums = 490e6db82a6f00b0e68036c1d9869fb752e400e8924ec5270400d2190afbfa14
 
 pkgname = pi-ext-commandcode
