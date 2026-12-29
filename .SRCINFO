@@ -1,6 +1,6 @@
 pkgbase = zestshell
 	pkgdesc = Bar, tray, launcher, notifications, polkit agent, wallpaper and settings for Hyprland and zestwm
-	pkgver = 0.1.6
+	pkgver = 0.1.7
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestshell
 	arch = x86_64
@@ -19,6 +19,7 @@ pkgbase = zestshell
 	optdepends = cliphist: clipboard history
 	optdepends = curl: covers of songs and calendars that are on the internet
 	optdepends = ffmpeg: videos as wallpaper and recordings of the screen
+	optdepends = headsetcontrol: batteries of more wireless headsets
 	optdepends = hyprland: workspaces, window titles, monitors
 	optdepends = libpulse: change the volume
 	optdepends = networkmanager: Wi-Fi and VPN
@@ -36,7 +37,7 @@ pkgbase = zestshell
 	provides = polkit-agent
 	options = !lto
 	options = !debug
-	source = zestshell-0.1.6.tar.gz::https://github.com/lemonxah/zestshell/archive/refs/tags/v0.1.6.tar.gz
-	sha256sums = 8592e9259b359912833a406436d8dd695b34b082e96570a5e38b39a54516e449
+	source = zestshell-0.1.7.tar.gz::https://github.com/lemonxah/zestshell/archive/refs/tags/v0.1.7.tar.gz
+	sha256sums = c0d2763a3bde6568a707878a346a173c74eb8b41c42a5bea41417a135419d60d
 
 pkgname = zestshell
