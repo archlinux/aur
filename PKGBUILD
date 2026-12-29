@@ -2,7 +2,7 @@
 # Contributor: devome <evinedeng@hotmail.com>
 
 pkgname=python-langfuse
-pkgver=5.3.0
+pkgver=5.4.0
 pkgrel=1
 pkgdesc="A client library for accessing langfuse"
 arch=(any)
@@ -23,7 +23,7 @@ makedepends=(python-build python-installer python-uv-build python-wheel)
 optdepends=(python-langchain python-llama-index python-openai)
 install=migration-notice.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('cb8823255f57d4471872684c467e2f4239374a58d342ef2302d55a1c90d0b8a9')
+sha256sums=('56ee26055f6484c1e174f4445bbbdeaef022ddd9c6dfd68d56d1e6f270fbd897')
 
 prepare() {
     cd "langfuse-python-$pkgver"
