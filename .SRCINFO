@@ -1,6 +1,6 @@
 pkgbase = twirchat-bin
 	pkgdesc = Multi-platform desktop chat client for Twitch, YouTube, Kick, and VK Play Live
-	pkgver = 1.28.9
+	pkgver = 1.28.10
 	pkgrel = 1
 	url = https://github.com/Satont/twirchat
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = twirchat-bin
 	conflicts = twirchat
 	options = !strip
 	options = !debug
-	source = twirchat-1.28.9.tar.gz::https://github.com/Satont/twirchat/releases/download/v1.28.9/dev.twirchat.app-linux-x64-Portable.tar.gz
-	sha256sums = 03e3544b365dde7ae5ea35fd1697f679739bd2db812c05de96968adb7432ce53
+	source = twirchat-1.28.10.tar.gz::https://github.com/Satont/twirchat/releases/download/v1.28.10/dev.twirchat.app-linux-x64-Portable.tar.gz
+	sha256sums = e2dca8f88108b40897120f514f1170f2542314c2ff2f79fffe9e1b6b80e9d8b1
 
 pkgname = twirchat-bin
