@@ -1,8 +1,8 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=appmanager
 _app_id=com.github.AppManager
-pkgver=4.0.2
-pkgrel=2
+pkgver=4.0.3
+pkgrel=1
 _zsync_rs_ver=0.3.0
 pkgdesc="MacOS style AppImage installer and management application"
 arch=('x86_64')
@@ -37,11 +37,11 @@ checkdepends=(
   'appstream'
   'desktop-file-utils'
 )
-optdepends=('appimage-thumbnailer: generate thumbnails for AppImages')
+optdepends=('appimage-thumbnailer: Generate thumbnails for AppImages')
 source=("AppManager-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "https://static.crates.io/crates/zsync-rs/zsync-rs-${_zsync_rs_ver}.zip")
 noextract=("zsync-rs-${_zsync_rs_ver}.zip")
-sha256sums=('7573eab08c6ceeb76b63851db7241f8d71217fccdbc27d2ad130c4d15cee1024'
+sha256sums=('7bf6644273a146a4c2dcf47a2f317d2ebc5b353825d04b723a5c0b1b684682fb'
             'adcdeb2c59a85783aa6062d6d27d09d4693c98b3f03f64c120af0b9fa7bb8a0e')
 
 prepare() {
