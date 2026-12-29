@@ -1,6 +1,6 @@
 # Maintainer: Meir Kriheli <mkriheli@gmail.com>
 pkgname=rusmux
-pkgver=0.8.5
+pkgver=0.8.6
 pkgrel=1
 pkgdesc="tmux automation tool"
 arch=("x86_64")
@@ -8,7 +8,7 @@ url="https://github.com/MeirKriheli/rusmux"
 license=("MIT")
 makedepends=("cargo")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d26685684e1f36c3aeb00f174c676f09ff9a9051149fdf424f9261dba4b672b3')
+sha256sums=('444eb64dd66984ffdd5e71ea0b85ae6a6ad43dd029dc33e5284954e9d8606b53')
 
 prepare() {
   cd "$pkgname-$pkgver"
