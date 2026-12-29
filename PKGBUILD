@@ -3,7 +3,7 @@
 # Maintainer: Stas Zhuk <stas.zhuk@ddev.com>
 
 pkgname='ddev-mkcert-bin'
-pkgver=1.4.7
+pkgver=1.4.8
 pkgrel=1
 pkgdesc='DDEV'\''s maintained fork of mkcert, for locally-trusted development certificates'
 url='https://github.com/ddev/mkcert'
@@ -14,11 +14,12 @@ conflicts=('mkcert')
 optdepends=('nss: Firefox and Chromium trust for mkcert certificates')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.binary::https://github.com/ddev/mkcert/releases/download/v${pkgver}/mkcert-v${pkgver}-linux-arm64")
-sha256sums_aarch64=('74ac5daeeb0b110dc34daed5c1fd4e5e2b9ad7c372d4ac0a31cb73681743baf6')
+sha256sums_aarch64=('9f8f546142974f29f29a097fe3322ebb3c5cab2c06de012c950edf8da3e82122')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.binary::https://github.com/ddev/mkcert/releases/download/v${pkgver}/mkcert-v${pkgver}-linux-amd64")
-sha256sums_x86_64=('e7622de690775b4a05510b8f05ece3d60b63564996ecf2dde15c228a59e7e970')
+sha256sums_x86_64=('35563690b749e5f4960e713cbaabad10aa54e48c0bd55f05a6d1ded4b0a8d705')
 
 package() {
   install -Dm755 "./${pkgname}_${pkgver}_${CARCH}.binary" "${pkgdir}/usr/bin/mkcert"
+  printf '%b\n' 'Copyright (c) 2018 The mkcert Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n   * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n   * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and/or other materials provided with the\ndistribution.\n   * Neither the name of Google Inc. nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.' | install -Dm644 /dev/stdin "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
