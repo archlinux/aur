@@ -1,6 +1,6 @@
 # Maintainer: metaneutrons <https://github.com/metaneutrons>
 pkgname=bups
-pkgver=0.3.5
+pkgver=0.3.6
 pkgrel=1
 pkgdesc="USB print server for Brother PT and QL label printers"
 arch=('x86_64' 'aarch64')
@@ -8,10 +8,10 @@ url="https://github.com/metaneutrons/bups"
 license=('GPL-3.0-or-later')
 depends=('systemd-libs')
 makedepends=('cargo' 'systemd')
-# Measured from the tar listing of v0.3.5, not derived from pkgver.
-_srcdir='bups-0.3.5'
-source=("$pkgname-$pkgver.tar.gz::https://github.com/metaneutrons/bups/archive/refs/tags/v0.3.5.tar.gz")
-sha256sums=('7c0988c02f7cb8874c4b338130fd40947b15afd4adcd9c428a85c66853386e8a')
+# Measured from the tar listing of v0.3.6, not derived from pkgver.
+_srcdir='bups-0.3.6'
+source=("$pkgname-$pkgver.tar.gz::https://github.com/metaneutrons/bups/archive/refs/tags/v0.3.6.tar.gz")
+sha256sums=('522128e02205974439f77e7bd3a12217ea635fca00a52b6c46cf1abacf471596')
 
 prepare() {
     cd "$_srcdir"
