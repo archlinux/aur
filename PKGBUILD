@@ -1,8 +1,11 @@
 # Maintainer: Fred Mitchell <fred at atomlogik dot de>
 
 pkgname=powerdeck
-pkgver=0.1.0.1
+pkgver=0.1.2.0
 pkgrel=1
+# Postillon, for the plugins, is not on Hackage yet. `make aur-prepare` copies the
+# version from cabal.plugins.project.
+_postillon=0.1.0.1
 pkgdesc="Set up and run Elgato Stream Decks, with animated keys and a GTK window"
 arch=('x86_64')
 url="https://github.com/flajann2/powerdeck"
@@ -10,13 +13,15 @@ license=('MIT')
 # Haskell libraries are linked statically (needs ghc-static), so updates to
 # Arch's dynamic ghc-libs can't break it. C libraries stay dynamic.
 depends=('cairo' 'fontconfig' 'glib2' 'glibc' 'gmp' 'gtk4' 'hicolor-icon-theme'
-         'hidapi' 'librsvg' 'libwebp' 'pango')
+         'hidapi' 'librsvg' 'libwebp' 'pango' 'zeromq')
 makedepends=('ghc' 'ghc-static' 'cabal-install')
 # GHC binaries carry no debug info: a -debug package would be empty.
 options=('!debug')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        "postillon-$_postillon.tar.gz::https://github.com/flajann2/postillon/archive/refs/tags/v$_postillon.tar.gz")
 # Filled in by `make aur-prepare`, once the tag is on GitHub
-sha256sums=('0c181ba7970f106e9d5ac677655ec143e168d9258d6117cee5f6d64aa36100ee')
+sha256sums=('53271c71579325dd5e9e7f53dc5a87b4a6a9fbe48db786a7234c223a3fc6819c'
+            'aa0a7d3f6a93d8438714a76f2bd91b1503f7939255c6a51ae4584ac1364cb2b9')
 
 # Full RELRO, and only the shared libraries actually used get linked.
 # (No PIE: the static Haskell libraries aren't position-independent.)
@@ -24,12 +29,15 @@ _flags=(--disable-executable-dynamic
         --ghc-options='-optl-Wl,-z,relro,-z,now -optl-Wl,--as-needed')
 _exes=(powerdeck powerdeck-ui)
 
+# Plugins are on, with the Postillon downloaded above.
+#
 # Arch's haskell-* packages, which cabal-install brings along, only have what
 # dynamic linking needs. Cabal would pick them up and fail, so have it build
 # its own of any that lack the static interfaces.
-_avoid_dynamic_only() {
+_project() {
     local package dir
-    echo 'packages: .'
+    echo "packages: . ../postillon-$_postillon"
+    printf 'package powerdeck\n  flags: +plugins\n'
     for package in $(ghc-pkg list --global --simple-output); do
         dir="$(ghc-pkg field --global "$package" import-dirs --simple-output)"
         if [[ -d $dir && -z $(find "$dir" -name '*.hi' -print -quit) ]]; then
@@ -40,7 +48,11 @@ _avoid_dynamic_only() {
 
 prepare() {
     cd "$pkgname-$pkgver"
-    _avoid_dynamic_only > cabal.project
+    if ! grep -q "tag: *v$_postillon\$" cabal.plugins.project; then
+        echo "ERROR: cabal.plugins.project wants another Postillon than $_postillon"
+        return 1
+    fi
+    _project > cabal.project
     cat cabal.project
     cabal update
     cabal build "${_exes[@]/#/exe:}" --only-dependencies -j"$(nproc)" "${_flags[@]}"
