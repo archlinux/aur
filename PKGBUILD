@@ -3,16 +3,33 @@
 # Contributor: Kazuo Teramoto < kaz.rag [at] gmail [dot] com >
 
 pkgname=stig-git
-pkgver=v0.12.12a0.r0.gdfc1cec
+pkgver=v0.15.0a0.r13.g98c8ad7
 pkgrel=1
 pkgdesc='TUI and CLI client for the Transmission daemon'
 url='https://github.com/rndusr/stig'
-depends=('python' 'python-urwid' 'python-urwidtrees' 'python-aiohttp'
-	 'python-pyxdg' 'python-blinker' 'python-natsort' 'python-async-timeout')
-makedepends=('git' 'python-setuptools')
-optdepends=('python-aiohttp-socks: proxy support'
-	    'python-pprofile: profiling'
-	    'python-setproctitle: prettifies the process name')
+depends=(
+  'python'
+  'python-aiohttp'
+  'python-async-timeout'
+  'python-bidict'
+  'python-blinker'
+  'python-natsort'
+  'python-pyxdg'
+  'python-urwid'
+  'python-urwidtrees'
+  'python-wcwidth'
+)
+makedepends=(
+  'git'
+  'python-build'
+  'python-installer'
+  'python-setuptools'
+)
+optdepends=(
+  'python-aiohttp-socks: proxy support'
+  'python-pprofile: profiling'
+  'python-setproctitle: prettifies the process name'
+)
 license=('GPL-3.0-or-later')
 arch=('any')
 provides=('stig')
@@ -25,12 +42,17 @@ pkgver() {
 	printf "%s" "$(git describe --long --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g')"
 }
 
+prepare() {
+  cd stig
+  printf '%s\n' 'include stig/settings/default.theme' >> MANIFEST.in
+}
+
 build() {
-	cd stig
-	python setup.py build
+  cd stig
+  python -m build --wheel --no-isolation
 }
 
 package() {
-	cd stig
-	python setup.py install --root="${pkgdir}" --optimize=1 --skip-build
+  cd stig
+  python -m installer --destdir="$pkgdir" dist/*.whl
 }
