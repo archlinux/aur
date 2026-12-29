@@ -1,0 +1,13 @@
+pkgbase = crop-black-bars
+	pkgdesc = Detect and remove letterbox/pillarbox black bars from videos using ffmpeg
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/clmb/crop-black-bars
+	arch = any
+	license = GPL-3.0-or-later
+	depends = bash
+	depends = ffmpeg
+	source = crop-black-bars-1.0.0.tar.gz::https://github.com/clmb/crop-black-bars/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = SKIP
+
+pkgname = crop-black-bars
