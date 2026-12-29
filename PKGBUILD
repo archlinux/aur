@@ -1,7 +1,7 @@
 # Maintainer: bobo <https://aur.archlinux.org/account/bobosingle>
 
 pkgname=manis-bin
-pkgver=0.1.261
+pkgver=0.1.262
 pkgrel=1
 pkgdesc="Native GTK4/Libadwaita desktop workbench for policy-based proxy routing"
 arch=('x86_64')
@@ -33,7 +33,7 @@ _upstream_pkgrel=1
 source_x86_64=(
   "manis-${pkgver}-${_upstream_pkgrel}-${CARCH}.pkg.tar.zst::https://github.com/kaigedong/Manis/releases/download/build-${pkgver}/manis-${pkgver}-${_upstream_pkgrel}-${CARCH}.pkg.tar.zst"
 )
-sha256sums_x86_64=('b38393ebf4152d9fa07c4f0f5fc59f7dcebf43e68cc7f241ffe22dec1dde38a8')
+sha256sums_x86_64=('843cfd42b487b3e673e84642ffce2056f9b8bf92f52ff13a2a6fdb4fb0199c5b')
 
 package() {
   cp -a "${srcdir}/usr" "${pkgdir}/"
