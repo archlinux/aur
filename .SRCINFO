@@ -1,6 +1,6 @@
 pkgbase = aur-update-checked
 	pkgdesc = Keeps a folder of AUR package checkouts up to date, with a malware check of every change before it is built
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/colinkeenan/aur-update
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = aur-update-checked
 	depends = sed
 	depends = sudo
 	backup = etc/aur-update.conf
-	source = aur-update-1.0.1.tar.gz::https://github.com/colinkeenan/aur-update/archive/refs/tags/v1.0.1.tar.gz
-	sha256sums = be0dd7ae8919516cc4d6b45198b4a4103723a14a3054bef6b0f9dd6885792f52
+	source = aur-update-1.0.2.tar.gz::https://github.com/colinkeenan/aur-update/archive/refs/tags/v1.0.2.tar.gz
+	sha256sums = 35640de812dd3087a671ee5a077e2e9ac07c847dcb45960d12beb406c6c25d16
 
 pkgname = aur-update-checked

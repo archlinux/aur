@@ -4,7 +4,7 @@
 # because that name belonged to an older, unrelated AUR package.
 pkgname=aur-update-checked
 _name=aur-update
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Keeps a folder of AUR package checkouts up to date, with a malware check of every change before it is built"
 arch=('any')
@@ -15,7 +15,7 @@ depends=('bash' 'base-devel' 'coreutils' 'curl' 'diffutils' 'file' 'findutils' '
          'git' 'gnupg' 'grep' 'jq' 'libarchive' 'pacman' 'sed' 'sudo')
 backup=('etc/aur-update.conf')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('be0dd7ae8919516cc4d6b45198b4a4103723a14a3054bef6b0f9dd6885792f52')
+sha256sums=('35640de812dd3087a671ee5a077e2e9ac07c847dcb45960d12beb406c6c25d16')
 
 package() {
   cd "$_name-$pkgver"
