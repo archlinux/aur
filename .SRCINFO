@@ -1,7 +1,7 @@
 pkgbase = moc-fluidsynth-plugin
 	pkgdesc = Plugin for playing MIDI files with FluidSynth using the MOC (Music on Console) player.
-	pkgver = 0.0.6
-	pkgrel = 2
+	pkgver = 0.0.7
+	pkgrel = 1
 	url = https://github.com/joanbm/moc-fluidsynth-plugin
 	install = install.sh
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = moc-fluidsynth-plugin
 	depends = moc
 	depends = fluidsynth
 	depends = libsmf
-	source = https://github.com/joanbm/moc-fluidsynth-plugin/archive/refs/tags/v0.0.6.tar.gz
-	sha256sums = 5585d541c6bc92103a71a044d096f16d872ac260a078d7d91b005f60939aefb4
+	source = https://github.com/joanbm/moc-fluidsynth-plugin/archive/refs/tags/v0.0.7.tar.gz
+	sha256sums = 10c50d04b8b2e8d2aade8e46486801ab08ab70d8a9e7570ed216c353644b1325
 
 pkgname = moc-fluidsynth-plugin
