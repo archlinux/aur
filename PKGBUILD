@@ -72,6 +72,7 @@ prepare() {
   cp "$fx/generic/fixes-3.0.scss" "$sass/_fixes-3.0.scss"
   cp "$fx/generic/fixes-4.0.scss" "$sass/_fixes-4.0.scss"
   cp "$fx/${_fixes}/fixes-variables.scss" "$sass/_fixes-variables.scss"
+  cp "$fx/${_fixes}/local-fixes-3.0.scss" "$sass/_local-fixes-3.0.scss"
   cp "$fx/${_fixes}/local-fixes-4.0.scss" "$sass/_local-fixes-4.0.scss"
 
   # the fixes are imported near the end of each GTK entry file, after the theme's own partials,
@@ -80,6 +81,7 @@ prepare() {
   for f in src/gtk/3.0/*.scss; do
     sed -i "$(awk 'END { print NR - 5 }' "$f") a @import '../../_sass/fixes-variables';" "$f"
     sed -i "$(awk 'END { print NR - 1 }' "$f") a @import '../../_sass/fixes-3.0';" "$f"
+    sed -i "$(awk 'END { print NR - 1 }' "$f") a @import '../../_sass/local-fixes-3.0';" "$f"
   done
   for f in src/gtk/4.0/*.scss; do
     sed -i "$(awk 'END { print NR - 6 }' "$f") a @import '../../_sass/fixes-variables';" "$f"
@@ -126,7 +128,20 @@ _pick() {
   ((${#chosen[@]} == 0)) || printf '%s\n' "${chosen[@]}" | awk '!seen[$0]++'
 }
 
+# succeeds for macOS-style window buttons
+_ask_mac_buttons() {
+  local answer=
+  if [[ -z ${mac_buttons:-} ]] && { : </dev/tty; } 2>/dev/null; then
+    read -r -p "Fluent window buttons: [n]ormal or [m]ac? [N/m] " answer </dev/tty >/dev/tty 2>&1 || true
+    [[ ${answer,,} == m* ]] && mac_buttons=true
+  fi
+  [[ ${mac_buttons:-} == true ]]
+}
+
 # standard size. Fluent has no color schemes; "square" is its square window buttons.
+# Mac window buttons are not one of its options: $mac_buttons in its _tweaks.scss (which install.sh
+# copies for every variant) switches the fixes, so the theme names do not change. They replace the
+# window buttons, so "square" is dropped with them.
 package() {
   cd "${_name}"
   local list accents tweaks
@@ -138,6 +153,17 @@ package() {
     solid round float noborder blur square) || return 1
   mapfile -t tweaks <<< "$list"
   [[ -n $list ]] || tweaks=()
+  # package() may run again on the same sources (makepkg -R): the line goes, then comes back if asked
+  sed -i '/^\$mac_buttons:/d' src/_sass/_tweaks.scss
+  if _ask_mac_buttons; then
+    printf '%s\n' "\$mac_buttons: 'true';" >> src/_sass/_tweaks.scss
+    if [[ " ${tweaks[*]} " == *" square "* ]]; then
+      warning 'Fluent: square window buttons are left out, the mac buttons replace them'
+      local t kept=()
+      for t in "${tweaks[@]}"; do [[ $t == square ]] || kept+=("$t"); done
+      tweaks=(${kept[@]+"${kept[@]}"})
+    fi
+  fi
   install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
   install -d "${pkgdir}/usr/share/themes"
   # TERM: install.sh draws a spinner with tput, which fails without one (clean chroots)
