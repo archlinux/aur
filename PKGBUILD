@@ -2,7 +2,7 @@
 
 pkgname=kor
 # renovate: datasource=github-releases depName=yonahd/kor
-pkgver=0.7.3
+pkgver=0.8.1
 pkgrel=1
 pkgdesc='Kubernetes Orphaned Resources Finder'
 arch=('x86_64')
@@ -13,8 +13,8 @@ makedepends=('go' 'git')
 source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
 groups=('kubectl-plugins')
 provides=("kubectl-${pkgname}")
-sha256sums=('b528bf900ecb0487110e51db2c628987ff30f7557f00afcfc7ab93be2ab8e406')
-b2sums=('480db2e29e53445bd4d8b82c8869fd186986538f266b2677ab4f9fefe39b09a8874fc8fb7d0d1305c7bf6ec100f8fb53bd9109ea56ae3af26d8652171c8e79ed')
+sha256sums=('d4771dd677cd0a270291c98824ae7dd65995ccfaa88bde3b3697ba6c5c623c1b')
+b2sums=('24fff308808a0e6baf438b03b92b13ce6f27b1f9d085f6076e96d3ece16d5003a3e581177ab84dc9613f1d80fd49a93d17c2fb77d79c08b314c04b06c9181eb8')
 
 build() {
   local _x _commit
