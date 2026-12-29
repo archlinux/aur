@@ -6,7 +6,7 @@
 # tools/aur/README.md).
 
 pkgname=mcpp-bin
-pkgver=2026.12.29.1
+pkgver=2026.12.29.2
 pkgrel=1
 pkgdesc="Modern C++ build & package management tool (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ _relbase="https://github.com/mcpp-community/mcpp/releases/download/v${pkgver}"
 # One bundle for both architectures, and the per-user launcher.
 source=("mcpp-${pkgver}-openkal-bundle.tar.gz::${_relbase}/mcpp-${pkgver}-openkal-bundle.tar.gz"
         "mcpp.sh")
-sha256sums=('6173fa2a586514f3c70ca7f8436df873d4ae8b8436af9ff17422f0120eeb23c5' 'SKIP')
+sha256sums=('6637debc1fde34bd597d051c19b633fb0f8ce54dba9e813ef06edfb85a931f70' 'SKIP')
 
 package() {
     local _src="${srcdir}/mcpp-${pkgver}-openkal-bundle"
