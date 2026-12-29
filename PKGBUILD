@@ -2,12 +2,12 @@
 
 pkgname=rustypaint
 pkgver=0.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Paint 3D's 2D editor, without the 3D"
 arch=('x86_64' 'aarch64')
 url='https://github.com/ItzELECTR0/RustyPaint'
 license=('GPL-3.0-only')
-depends=('fontconfig' 'libxkbcommon' 'vulkan-icd-loader')
+depends=('fontconfig' 'libxkbcommon' 'vulkan-icd-loader' 'libgcc')
 makedepends=('cargo' 'git')
 optdepends=('xdg-desktop-portal: native file dialogs, and following the system colour scheme'
             'vulkan-radeon: AMD GPU driver'
