@@ -6,7 +6,7 @@ pkgver=1.6
 pkgrel=1
 pkgdesc='Scrollable tiling KWin script in the style of niri (Karousel fork)'
 arch=(x86_64 i686 aarch64 armv7h)
-url='https://github.com/SeniorMatt/kiri'
+url='https://gitlab.com/SeniorMatthew/kiri'
 license=('GPL-3.0-or-later')
 
 depends=('libepoxy' 'kwin' 'plasma-workspace' 'qt6-declarative')
@@ -14,7 +14,7 @@ optdepends=('python: niri2kiri script')
 makedepends=('cmake' 'extra-cmake-modules' 'git' 'vulkan-headers')
 
 _pkgver="${pkgver/./_}"
-source=("$_pkgname-$pkgver.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_${_pkgver}.tar.gz")
+source=("$_pkgname-$pkgver.tar.gz::${url}/-/releases/v${pkgver}/downloads/${_pkgname}_${_pkgver}.tar.gz")
 sha256sums=('483e4cc4d8216f1b0688a891f83103968c4c4b95777131ac7aa1e6d504aeb7b2')
 
 build() {
