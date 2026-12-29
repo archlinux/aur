@@ -2,7 +2,7 @@
 
 pkgname=duckstation-git
 _pkgname=duckstation
-pkgver=0.1.r13041.gdb436e102
+pkgver=0.1.r13473.g7bb58f6f2
 pkgdesc='A Sony PlayStation (PSX) emulator, focusing on playability, speed, and long-term maintainability (git version)'
 pkgrel=1
 arch=(x86_64 aarch64)
@@ -11,9 +11,11 @@ license=(CC-BY-NC-ND-4.0)
 depends=(
     sh
     glibc
-    gcc-libs
+    libgcc
+    libstdc++
     sdl3
     qt6-base
+    fontconfig
     libbacktrace.so
     libwebp.so
     libjpeg.so
@@ -83,7 +85,7 @@ sha256sums=('SKIP'
             'SKIP'
             'ec2d7358f81598390a8ceca2d1974be3e5f7c45602b550c89a1e9323ab45474b'
             '3541462e5988551f1a618fb167c50054184871cd0c7a583a7f2388d195e1cd7e'
-            '06da9ae39a1d89c118043bba41d99d048f6a8dc1b42baf9d4dc349b5f8ace6dd')
+            'e0841dee627f35eef3dc43b08897c0a3093718cae65207254d616f047e254654')
 noextract=(
     cheats.zip
     patches.zip
@@ -122,19 +124,29 @@ prepare() {
     sed -i '/bool DynLibJPEG::Open/,/^}/s/major_version = 62/major_version = 8/' \
         "$srcdir/duckstation/src/util/dyn_libs.cpp"
 
-    # discord-rpc is provided by the system package instead of upstream's fork.
-    # It's dlopen()'d at runtime: resolve it by SONAME (libdiscord-rpc.so) via
-    # the system loader rather than looking for a copy beside the executable,
-    # and drop the step that would bundle it into the package.
-    sed -i '/add_runtime_libraries(${target} DiscordRPC::discord-rpc)/d' \
+    # Arch supplies Discord RPC and maps SoundTouchDLL to the system SoundTouch
+    # library. Neither is an upstream bundled target for this helper.
+    sed -i \
+        -e '/add_runtime_libraries/s/DiscordRPC::discord-rpc[[:space:]]*//' \
+        -e '/add_runtime_libraries/s/SoundTouch::SoundTouchDLL[[:space:]]*//' \
         "$srcdir/duckstation/src/core/CMakeLists.txt"
+
+    # This DuckStation revision calls a shaderc API that is not present in
+    # upstream shaderc. Omit the optional stage-interface preservation calls.
+    sed -i \
+        -e '/X(shaderc_compile_options_set_preserve_stage_interface)/d' \
+        "$srcdir/duckstation/src/util/dyn_shaderc.h"
+    sed -i \
+        -e '/if (preserve_stage_interface)/,+1d' \
+        -e '/if (optimization && preserve_stage_interface)/,+1d' \
+        "$srcdir/duckstation/src/util/gpu_device.cpp"
 
     # Arch's soundtouch package builds only the C++ SoundTouch library, not the
     # SoundTouchDLL C wrapper DuckStation includes. Generate a header-only shim
     # that maps the soundtouch_* C API onto the C++ class; the replacement
-    # dependency module above points SoundTouch::SoundTouchDLL at this directory.
-    install -d "$srcdir/duckstation/dep/soundtouchdll/soundtouch"
-    cat > "$srcdir/duckstation/dep/soundtouchdll/soundtouch/SoundTouchDLL.h" <<'EOF'
+    # header belongs under src/util, which the upstream target already includes.
+    install -d "$srcdir/duckstation/src/soundtouch"
+    cat > "$srcdir/duckstation/src/soundtouch/SoundTouchDLL.h" <<'EOF'
 // Compatibility shim mapping the SoundTouchDLL C API onto the C++ SoundTouch
 // class, so DuckStation can use the system soundtouch package (which does not
 // build the SoundTouchDLL wrapper).

@@ -32,6 +32,7 @@ endif()
 
 find_package(Freetype 2.14.3 REQUIRED)
 add_library(freetype ALIAS Freetype::Freetype)
+find_package(Fontconfig REQUIRED)
 find_package(harfbuzz CONFIG REQUIRED)
 
 import_shared_library(SQLite3::sqlite3-shared sqlite3.h sqlite3)
@@ -69,7 +70,7 @@ set_target_properties(SoundTouch::SoundTouch PROPERTIES
 add_library(SoundTouch::SoundTouchDLL INTERFACE IMPORTED)
 set_target_properties(SoundTouch::SoundTouchDLL PROPERTIES
   INTERFACE_LINK_LIBRARIES "SoundTouch::SoundTouch"
-  INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_SOURCE_DIR}/dep/soundtouchdll")
+  INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_SOURCE_DIR}/src")
 find_package(libzip 1.11.4 CONFIG REQUIRED)
 
 find_package(Shaderc 2026.3 CONFIG REQUIRED)
