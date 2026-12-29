@@ -4,7 +4,7 @@
 # https://github.com/matthewp/lendle; changes made here are overwritten
 # by the next release.
 pkgname=lendle-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Borrow checker for C (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ options=('!strip' '!debug')
 _rel="https://github.com/matthewp/lendle/releases/download/v$pkgver"
 source_x86_64=("lendle-$pkgver-linux-amd64.tar.gz::$_rel/lendle-linux-amd64.tar.gz")
 source_aarch64=("lendle-$pkgver-linux-arm64.tar.gz::$_rel/lendle-linux-arm64.tar.gz")
-sha256sums_x86_64=('fd75771641a42af49503de592458005548238de8d1376d2d7f9aa9836c716a6e')
-sha256sums_aarch64=('e864bb73dabac833a54748499455169443f5a2e167feca705f9506a67caa9f32')
+sha256sums_x86_64=('b3d5575638f9cd47bfff3ab684d4c7a89c6ebb1b82f4115375dddf13ea3d9d6b')
+sha256sums_aarch64=('88c65d585fd83bcd4c60a3b49ab14704cdaed7a0a9c6e81fa5219ad54c1beb38')
 
 package() {
   local d
