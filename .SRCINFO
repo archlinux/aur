@@ -1,0 +1,21 @@
+pkgbase = nomo-bin
+	pkgdesc = A free, open-source, high-performance Markdown editor. Rewritten in Rust, our Markdown layout and rendering engine delivers a familiar WYSIWYG experience for Typora users and faster rendering for long documents.
+	pkgver = 0.8.3
+	pkgrel = 1
+	url = https://github.com/nomo-md/nomo
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = imagemagick
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libxkbcommon-x11
+	depends = libxkbcommon
+	depends = libxcb
+	provides = nomo=0.8.3
+	conflicts = nomo
+	options = !strip
+	source = nomo-0.8.3.deb::https://github.com/nomo-md/nomo/releases/download/v0.8.3/Nomo_0.8.3_amd64.deb
+	sha256sums = f3194f70beea948db77df6dc1d61aa4d48a902f33eacc13e79f8bd1d8d8d2cee
+
+pkgname = nomo-bin
