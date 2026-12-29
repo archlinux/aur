@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=llmux-bin
-pkgver=0.2.28
+pkgver=0.2.29
 pkgrel=1
 pkgdesc="Multi-provider, multi-account Claude proxy with automatic quota-based rotation"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/2lab-ai/llmux/v${p
 source_x86_64=("${pkgname}-${pkgver}-x86_64::https://github.com/2lab-ai/llmux/releases/download/v${pkgver}/llmux-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://github.com/2lab-ai/llmux/releases/download/v${pkgver}/llmux-linux-aarch64")
 sha256sums=('18c9008778e81e8815589c8cb3c528f19daac96bc531908f180c7a816278cfd1')
-sha256sums_x86_64=('d5007e52b406190f2f646b10ce7c3bfb9be9e568e4dbf89d277ec0be1d56c6e7')
-sha256sums_aarch64=('973e441106f98f8f2755587d0f5cde0d155923f55ed280ff32aab0d9ea6cac23')
+sha256sums_x86_64=('18f2ec7c95527681ac084926b6e1b09a4eabf4765986bd9c664d4f6deaf977f0')
+sha256sums_aarch64=('e7c5d715c8f3ef91bfe50f9d009cef7c1e299c28119404eeac0dbd9969379aa9')
 
 package() {
     local _src
