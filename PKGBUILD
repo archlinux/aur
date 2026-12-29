@@ -1,6 +1,6 @@
 # Maintainer: RagnarokReinier <contact at limbatus dot com>
 pkgname=toa-player-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Desktop player for local music and podcasts'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ conflicts=('toa' 'toa-player')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/toa_${pkgver}_amd64.deb")
 source_aarch64=("$url/releases/download/v$pkgver/toa_${pkgver}_arm64.deb")
-sha256sums_x86_64=('c9ad3f24c9fa2d1884460446741adda1ace7e588b303da526d532532771660f4')
-sha256sums_aarch64=('79abdce1d9ec73d23ab9d49813f4510f14d84066d27a6ab89d98eae37a47a41c')
+sha256sums_x86_64=('bf613d2f6b8108ca4efff3fa598389f7eef954c21060386e662594591012aade')
+sha256sums_aarch64=('e87761f85cc01e84022a7df0296fc93158eb31e439377b3808c4a019bfe6be5e')
 
 package() {
     bsdtar -xf data.tar.* ./usr
