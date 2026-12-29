@@ -2,15 +2,14 @@ pkgname=mingw-w64-ldd
 pkgver=1.1
 pkgrel=1
 arch=('any')
-pkgdesc="Tool to list dependencies of a DLL"
+pkgdesc="Lists dependencies of a PE (exe/dll) file"
 depends=('python-mingw-ldd')
 license=("MIT")
 url="https://github.com/nurupo/mingw-ldd"
 source=("mingw-ldd.sh")
 sha256sums=('SKIP')
 
-_architectures="i686-w64-mingw32 x86_64-w64-mingw32"
-
+_architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
 build() {
   for _arch in ${_architectures}; do
