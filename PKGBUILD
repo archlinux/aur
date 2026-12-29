@@ -17,9 +17,9 @@ options=(!strip !buildflags staticlibs !emptydirs)
 source=("https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-${pkgver}.tar.bz2"{,.sig}
         '0001-Unversioned-libs.patch')
 # https://www.gnupg.org/download/integrity_check.html
-md5sums=('0a24a2e703d1b8d5afe11a09fb06605d'
-         'SKIP'
-         '54f36f7aceeb4748f3e83ec151b085cf')
+sha256sums=('d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7'
+            'SKIP'
+            'd109aec757f631d3cda57d396f473338df4d74ee69d940445d474208efc38f17')
 validpgpkeys=('6DAA6E64A76D2840571B4902528897B826403ADA') # Werner Koch (dist signing 2020)
 validpgpkeys+=('AC8E115BF73E2D8D47FA9908E98E9B2D19C6C8BD') # Niibe Yutaka (GnuPG Release Key)
 

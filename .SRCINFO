@@ -16,8 +16,8 @@ pkgbase = android-aarch64-libgpg-error
 	source = 0001-Unversioned-libs.patch
 	validpgpkeys = 6DAA6E64A76D2840571B4902528897B826403ADA
 	validpgpkeys = AC8E115BF73E2D8D47FA9908E98E9B2D19C6C8BD
-	md5sums = 0a24a2e703d1b8d5afe11a09fb06605d
-	md5sums = SKIP
-	md5sums = 54f36f7aceeb4748f3e83ec151b085cf
+	sha256sums = d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7
+	sha256sums = SKIP
+	sha256sums = d109aec757f631d3cda57d396f473338df4d74ee69d940445d474208efc38f17
 
 pkgname = android-aarch64-libgpg-error

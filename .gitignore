@@ -5,3 +5,5 @@ src/
 *.tar
 *.xz
 *.pkg.tar.zst
+*.tar.bz2
+*.sig
