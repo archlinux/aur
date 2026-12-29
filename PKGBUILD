@@ -14,10 +14,20 @@ depends=(
 )
 makedepends=(
     "git"
+    "libx11"
+    "libxcb"
+    "libxinerama"
+    "libxkbcommon"
+    "libxkbcommon-x11"
+    "libxkbfile"
+    "libxrandr"
+    "libxt"
+    "libxtst"
     "nodejs-lts-jod"
     "npm"
     "python"
     "python-setuptools"
+    "wayland"
 )
 provides=("scalpel-poe")
 conflicts=("scalpel-poe" "scalpel-poe-bin")
@@ -50,7 +60,7 @@ _enter_builddir() {
 pkgver() {
     _enter_builddir
 
-    git describe --tags --long | sed "s/^v//;s/-/./g"
+    git describe --tags --long --match 'v[0-9]*' | sed "s/^v//;s/-/./g"
 }
 
 prepare() {
