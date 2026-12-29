@@ -4,7 +4,7 @@
 pkgname=hunk
 pkgdesc='Terminal diffs for humans and agents'
 pkgver=0.27.0
-pkgrel=1
+pkgrel=2
 url='https://www.hunk.dev/'
 arch=(aarch64 x86_64)
 license=('MIT')
@@ -63,6 +63,9 @@ build() {
     --asset "${web_archive}" \
     packages/hunk/src/main.tsx \
     packages/hunk/src/highlightWorkerEntry.ts
+
+  packages/hunk/dist/hunk completion bash > completions.bash
+  packages/hunk/dist/hunk completion zsh > completions.zsh
 }
 
 check() {
@@ -106,6 +109,9 @@ package() {
     install -vD -t "${hunk_install_dir}/skills/hunk-${skill}/" \
       -m644 "packages/hunk/skills/hunk-${skill}/SKILL.md"
   done
+
+  install -vD -m6444 completions.bash -T "${pkgdir}/usr/share/bash-completion/completions/hunk"
+  install -vD -m6444 completions.zsh -T "${pkgdir}/usr/share/zsh/site-functions/_hunk"
 
   install -vD -t "${pkgdir}/usr/share/licenses/${pkgname}/" -m644 LICENSE
 }
