@@ -1,6 +1,6 @@
 # Maintainer: Antoine Lubineau <antoine@lubignon.info>
 pkgname=tcpulse
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc="A TCP/UDP load generator that provides fine-grained, flow-level control in Go"
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://github.com/yuuki/tcpulse"
 license=('Apache-2.0')
 makedepends=('git' 'go')
 source=("${pkgname}::git+${url}#tag=v${pkgver}")
-b2sums=('3c583d8f7fda3a40b6c8e8e2c9b59f395747bb6a7d776f7d0780854289050789a9e2e41ae0929e36014778978a9a460925d8cf59d83f3d9e4218476e4f239b58')
+b2sums=('cc87884d0597be1f2873b789b5b058a7c32a17064d647b2d4d27b9ff5727eda568a15ad8034c9a0c279c4246abc5cdbf9251da2bd006fbc85f949c218bf530aa')
 
 build() {
   cd "${srcdir}/${pkgname}"
