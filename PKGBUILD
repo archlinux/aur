@@ -2,13 +2,13 @@
 
 _pkgbase=acc-setupmanager
 pkgname="${_pkgbase}-git"
-pkgver=v0.2.0.r31.5542480
+pkgver=v0.2.0.r39.4e74f63
 pkgrel=1
 pkgdesc="Setupmanager for Assetto Corsa Competizione using rust and iced"
 arch=('x86_64')
 url="https://gitlab.com/LukasLichten/${_pkgbase}"
 license=('AGPL-3.0')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 makedepends=('git' 'cargo')
 conflicts=("${_pkgbase}")
 provides=("${_pkgbase}=${pkgver}")

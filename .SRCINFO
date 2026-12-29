@@ -1,13 +1,13 @@
 pkgbase = acc-setupmanager-git
 	pkgdesc = Setupmanager for Assetto Corsa Competizione using rust and iced
 	pkgver = v0.2.0.r31.5542480
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/LukasLichten/acc-setupmanager
 	arch = x86_64
 	license = AGPL-3.0
 	makedepends = git
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	provides = acc-setupmanager=v0.2.0.r31.5542480
 	conflicts = acc-setupmanager
