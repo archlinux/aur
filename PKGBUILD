@@ -2,7 +2,7 @@
 
 pkgname=barsql-bin
 _pkgname=barsql
-pkgver=1.4.4
+pkgver=1.4.5
 pkgrel=1
 pkgdesc="Fast, local-first SQL client for PostgreSQL, MySQL/MariaDB, SQL Server, ClickHouse, SQLite and Turso"
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ b2sums=(
     'eb3b1b5454d5e11bc42a5f0594027809da15df7c30788b492d53cacef6ef089bfe1d4f369032e2b4ce2eda2133d701c4c28d81b5a2825d9b8d2fd4573935cab8'
     'e173addb57a3b7fe0e2e3d57b3e6ede40b39bf0262b52d9d033ca28967a5ece4fe8f22d89bc2ac82db0b6ab4b0f9a4982461b64323db88a4fe2cd7393ad438cc'
 )
-b2sums_x86_64=('c530201ef59f8537a9aeb96150528f7c2c295c7b14027a095af1b9aaed486aaf7b8cc2c45f0ab87f750cef7e12c00ddbc3822a09c06f21fb7430f803e6168184')
-b2sums_aarch64=('67e4a3c2f66d14aa15aefe1c4b07a0d4ac9e8d78dba2f6033d9b3db50e04f5b09ff415410143644813d4270c46d6048a6e433dbf48f45fd1a54287b7f43753d2')
+b2sums_x86_64=('cf72d028ab98be4958816c6ee28d607dcc1fcb2dfe8487db4f96f608e4f46a23933f2f9e2661b2379147e0ae49f7244746959627b891bb201e691135b317102a')
+b2sums_aarch64=('e3843b53d15e1e82024eb4a82f4d019557442f141417031f3e9d0ccc27304bb7cb38d9f61f3d3f3415031f03d87b5b228815093bb1329dc157f5d0ecd3e64300')
 
 package() {
     install -Dm755 BarSQL "$pkgdir/usr/bin/BarSQL"
