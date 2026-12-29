@@ -2,7 +2,7 @@
 
 _pkgname=cargo-hakari
 pkgname=cargo-hakari-bin
-pkgver=0.9.39
+pkgver=0.9.40
 pkgrel=1
 pkgdesc="Manage workspace-hack packages to speed up builds in large workspaces"
 arch=('x86_64' 'aarch64')
@@ -16,10 +16,10 @@ source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::https://github.com/guppy-rs/gup
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::https://github.com/guppy-rs/guppy/releases/download/$_pkgname-$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz"
                "LICENSE-MIT-$pkgver::https://raw.githubusercontent.com/guppy-rs/guppy/$_pkgname-$pkgver/LICENSE-MIT"
                "LICENSE-APACHE-$pkgver::https://raw.githubusercontent.com/guppy-rs/guppy/$_pkgname-$pkgver/LICENSE-APACHE")
-sha256sums_x86_64=('699a3193a9bd1a8d914b970d3f50f3385f24fbd8b1294d0c0ff31fbe7c2c9f48'
+sha256sums_x86_64=('70dfffa94ca6ff0e41388293e69e33c7285608f53796341e87393083dd3953bc'
                    'a07ed064ba702ac8a8398823a32ec32b701c274df8427a96b0acb125d38371e4'
                    'a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2')
-sha256sums_aarch64=('c92f6c556e84f00da1ea0a26217eea5be3d701f1ee9d24a04066a46b65886fbc'
+sha256sums_aarch64=('1c469d555752156d44b7ed6ee5f8ff384f053e8f78e6b5cfabe2b90c89519954'
                     'a07ed064ba702ac8a8398823a32ec32b701c274df8427a96b0acb125d38371e4'
                     'a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2')
 options=('!debug')

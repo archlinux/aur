@@ -1,24 +1,24 @@
 pkgbase = cargo-hakari-bin
 	pkgdesc = Manage workspace-hack packages to speed up builds in large workspaces
-	pkgver = 0.9.39
+	pkgver = 0.9.40
 	pkgrel = 1
 	url = https://github.com/guppy-rs/guppy
 	arch = x86_64
 	arch = aarch64
 	license = MIT OR Apache-2.0
-	provides = cargo-hakari=0.9.39
+	provides = cargo-hakari=0.9.40
 	conflicts = cargo-hakari
 	options = !debug
-	source_x86_64 = cargo-hakari-0.9.39-x86_64.tar.gz::https://github.com/guppy-rs/guppy/releases/download/cargo-hakari-0.9.39/cargo-hakari-0.9.39-x86_64-unknown-linux-gnu.tar.gz
-	source_x86_64 = LICENSE-MIT-0.9.39::https://raw.githubusercontent.com/guppy-rs/guppy/cargo-hakari-0.9.39/LICENSE-MIT
-	source_x86_64 = LICENSE-APACHE-0.9.39::https://raw.githubusercontent.com/guppy-rs/guppy/cargo-hakari-0.9.39/LICENSE-APACHE
-	sha256sums_x86_64 = 699a3193a9bd1a8d914b970d3f50f3385f24fbd8b1294d0c0ff31fbe7c2c9f48
+	source_x86_64 = cargo-hakari-0.9.40-x86_64.tar.gz::https://github.com/guppy-rs/guppy/releases/download/cargo-hakari-0.9.40/cargo-hakari-0.9.40-x86_64-unknown-linux-gnu.tar.gz
+	source_x86_64 = LICENSE-MIT-0.9.40::https://raw.githubusercontent.com/guppy-rs/guppy/cargo-hakari-0.9.40/LICENSE-MIT
+	source_x86_64 = LICENSE-APACHE-0.9.40::https://raw.githubusercontent.com/guppy-rs/guppy/cargo-hakari-0.9.40/LICENSE-APACHE
+	sha256sums_x86_64 = 70dfffa94ca6ff0e41388293e69e33c7285608f53796341e87393083dd3953bc
 	sha256sums_x86_64 = a07ed064ba702ac8a8398823a32ec32b701c274df8427a96b0acb125d38371e4
 	sha256sums_x86_64 = a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2
-	source_aarch64 = cargo-hakari-0.9.39-aarch64.tar.gz::https://github.com/guppy-rs/guppy/releases/download/cargo-hakari-0.9.39/cargo-hakari-0.9.39-aarch64-unknown-linux-gnu.tar.gz
-	source_aarch64 = LICENSE-MIT-0.9.39::https://raw.githubusercontent.com/guppy-rs/guppy/cargo-hakari-0.9.39/LICENSE-MIT
-	source_aarch64 = LICENSE-APACHE-0.9.39::https://raw.githubusercontent.com/guppy-rs/guppy/cargo-hakari-0.9.39/LICENSE-APACHE
-	sha256sums_aarch64 = c92f6c556e84f00da1ea0a26217eea5be3d701f1ee9d24a04066a46b65886fbc
+	source_aarch64 = cargo-hakari-0.9.40-aarch64.tar.gz::https://github.com/guppy-rs/guppy/releases/download/cargo-hakari-0.9.40/cargo-hakari-0.9.40-aarch64-unknown-linux-gnu.tar.gz
+	source_aarch64 = LICENSE-MIT-0.9.40::https://raw.githubusercontent.com/guppy-rs/guppy/cargo-hakari-0.9.40/LICENSE-MIT
+	source_aarch64 = LICENSE-APACHE-0.9.40::https://raw.githubusercontent.com/guppy-rs/guppy/cargo-hakari-0.9.40/LICENSE-APACHE
+	sha256sums_aarch64 = 1c469d555752156d44b7ed6ee5f8ff384f053e8f78e6b5cfabe2b90c89519954
 	sha256sums_aarch64 = a07ed064ba702ac8a8398823a32ec32b701c274df8427a96b0acb125d38371e4
 	sha256sums_aarch64 = a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2
 
