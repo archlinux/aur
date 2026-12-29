@@ -2,7 +2,7 @@
 # Maintainer: NurRobin <grambrobin@gmail.com>
 
 pkgname='nurproxy-agent-bin'
-pkgver=0.6.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='NurProxy agent — manages a local reverse proxy on an edge server'
 url='https://github.com/NurRobin/NurProxy'
@@ -13,19 +13,25 @@ conflicts=('nurproxy-agent')
 backup=('etc/nurproxy-agent/agent.env')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/NurRobin/NurProxy/releases/download/v${pkgver}/nurproxy-agent_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('db97d33a723de733487f362f1bd09f0bfc5fd1b89746ec9bdfc070079dde1871')
+sha256sums_aarch64=('0f7791fd10fe6b41411095f47aace69ab810c06211cb6732bb736dbbe4719047')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/NurRobin/NurProxy/releases/download/v${pkgver}/nurproxy-agent_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('0bb7a4a35ae28b7bd7361f3b10cec54c3bdd17ecd04d7039bd01d00d32b5c240')
+sha256sums_armv7h=('d488d7551364a7dbc9fdc3bebb1a191bbef00ba4145c048f06f5a71b25eb249f')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/NurRobin/NurProxy/releases/download/v${pkgver}/nurproxy-agent_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('129cde3db2968b12db7fa2ebb6a4175a05dd6885b75bcb4025f02a56bca0d198')
+sha256sums_x86_64=('d7ab784cc192f25d9ce7c7dae6afd5789e83de4218a873bd8e315f15808873cb')
 
 package() {
   install -Dm755 "./nurproxy-agent" "${pkgdir}/usr/bin/nurproxy-agent"
   install -Dm644 "./nurproxy-agent.service" "${pkgdir}/usr/lib/systemd/system/nurproxy-agent.service"
   install -Dm644 "./nurproxy-agent-helper.service" "${pkgdir}/usr/lib/systemd/system/nurproxy-agent-helper.service"
   install -Dm644 "./nurproxy-agent-helper.socket" "${pkgdir}/usr/lib/systemd/system/nurproxy-agent-helper.socket"
-  install -Dm644 "./nurproxy-agent.env.example" "${pkgdir}/etc/nurproxy-agent/agent.env"
+  install -Dm644 "./nurproxy-agent@.service" "${pkgdir}/usr/lib/systemd/system/nurproxy-agent@.service"
+  install -Dm644 "./nurproxy-agent-helper@.service" "${pkgdir}/usr/lib/systemd/system/nurproxy-agent-helper@.service"
+  install -Dm644 "./nurproxy-agent-helper@.socket" "${pkgdir}/usr/lib/systemd/system/nurproxy-agent-helper@.socket"
+  install -Dm644 "./nurproxy-agent.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/nurproxy-agent.conf"
+  install -Dm644 "./nurproxy-agent.sysusers" "${pkgdir}/usr/lib/sysusers.d/nurproxy-agent.conf"
+  install -Dm644 "./nurproxy-agent-dirs.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/nurproxy-agent-dirs.conf"
+  install -Dm640 "./nurproxy-agent.env.example" "${pkgdir}/etc/nurproxy-agent/agent.env"
   install -Dm644 "./LICENSE" "${pkgdir}/usr/share/licenses/nurproxy-agent-bin/LICENSE"
 }
