@@ -1,6 +1,6 @@
 pkgbase = famsa-bin
 	pkgdesc = Algorithm for ultra-scale multiple sequence alignments
-	pkgver = 2.5.2
+	pkgver = 2.8.22
 	pkgrel = 1
 	url = https://github.com/refresh-bio/FAMSA
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = famsa-bin
 	makedepends = curl
 	provides = famsa
 	conflicts = famsa
-	source = LICENSE-3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986::https://raw.githubusercontent.com/refresh-bio/FAMSA/v2.5.2/LICENSE
+	source = LICENSE-3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986::https://raw.githubusercontent.com/refresh-bio/FAMSA/v2.8.22/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = famsa-ce5fbee7705567cdf6500445b3b93bee66f027d71bc550a35f8be24853df9bda.tar.gz::https://github.com/refresh-bio/FAMSA/releases/download/v2.5.2/famsa-v2.5.2-x64_linux.tar.gz
-	sha256sums_x86_64 = ce5fbee7705567cdf6500445b3b93bee66f027d71bc550a35f8be24853df9bda
-	source_aarch64 = famsa-ce5fbee7705567cdf6500445b3b93bee66f027d71bc550a35f8be24853df9bda.tar.gz::https://github.com/refresh-bio/FAMSA/releases/download/v2.5.2/famsa-v2.5.2-arm64_linux.tar.gz
-	sha256sums_aarch64 = ce5fbee7705567cdf6500445b3b93bee66f027d71bc550a35f8be24853df9bda
+	source_x86_64 = famsa-6cf645b6448ef74ea8a7d203e2690ba24caf23fe2f49855ba118f1b8b3d31f8b.tar.gz::https://github.com/refresh-bio/FAMSA/releases/download/v2.8.22/famsa-v2.8.22-x64_linux.tar.gz
+	sha256sums_x86_64 = 6cf645b6448ef74ea8a7d203e2690ba24caf23fe2f49855ba118f1b8b3d31f8b
+	source_aarch64 = famsa-6cf645b6448ef74ea8a7d203e2690ba24caf23fe2f49855ba118f1b8b3d31f8b.tar.gz::https://github.com/refresh-bio/FAMSA/releases/download/v2.8.22/famsa-v2.8.22-arm64_linux.tar.gz
+	sha256sums_aarch64 = 6cf645b6448ef74ea8a7d203e2690ba24caf23fe2f49855ba118f1b8b3d31f8b
 
 pkgname = famsa-bin
