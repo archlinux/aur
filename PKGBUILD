@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=aish
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=1
 pkgdesc='Empower the Shell to think. Evolve Operations. '
 arch=($CARCH)
@@ -28,7 +28,7 @@ options=('!lto' '!debug' '!strip')
 source=(
   "${pkgname}::git+${url}.git#tag=v${pkgver}"
 )
-sha256sums=('acf1c9ac2e9232e1127be5a88880e6d4d30d418e6102ec042a0bc611eeae2eef')
+sha256sums=('80f22d2d32e42234f1be6097b78cf7e3ee602e1b30f212cd1ff083c4094b29c6')
 
 prepare() {
   git -C "${srcdir}/${pkgname}" clean -dfx
