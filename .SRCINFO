@@ -1,6 +1,6 @@
 pkgbase = rawpower-bin
 	pkgdesc = Fast RAW photo editor that develops photos on the graphics card (prebuilt)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/BorisBrock/RawPower
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = rawpower-bin
 	conflicts = rawpower
 	options = !strip
 	options = !debug
-	source = https://github.com/BorisBrock/RawPower/releases/download/v0.3.0/RawPower-0.3.0-linux-x64.tar.gz
-	sha256sums = 5ef71b50fcbf10dfd94374ac4563506eade7f983f85ea70febde5fc375b1f2fd
+	source = https://github.com/BorisBrock/RawPower/releases/download/v0.4.0/RawPower-0.4.0-linux-x64.tar.gz
+	sha256sums = 01f5a85f7ea2b65a684e6f6a412d8cb381b155da32e7dff6c1df1c07c83a3c75
 
 pkgname = rawpower-bin
