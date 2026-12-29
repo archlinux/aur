@@ -5,7 +5,7 @@
 _android_arch=aarch64
 
 pkgname=android-${_android_arch}-libnghttp3
-pkgver=1.19.0
+pkgver=1.20.0
 pkgrel=1
 arch=('any')
 pkgdesc="HTTP/3 library written in C (Android ${_android_arch})"
@@ -16,7 +16,7 @@ depends=('android-ndk')
 makedepends=('android-cmake')
 options=(!strip !buildflags staticlibs !emptydirs)
 source=("https://github.com/ngtcp2/nghttp3/releases/download/v${pkgver}/nghttp3-${pkgver}.tar.xz")
-md5sums=('0e4c44bf7a073f837a9d80bdb3bdbab2')
+sha256sums=('f1a1e398cf4351e9f9949165cb8e5051888762e1c69dc0b0d47deb348d1d7864')
 
 prepare() {
     cd "${srcdir}/nghttp3-${pkgver}"
