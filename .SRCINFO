@@ -1,7 +1,7 @@
 pkgbase = radiance-inference-opencast
-	pkgdesc = OpenCast CAST-v6.5 kernel plugin, TTC proxy, .ocast CLI for radiance-inference
-	pkgver = 6.5.0
-	pkgrel = 7
+	pkgdesc = OpenCast v7 kernel plugin, opencast_tap, TTC proxy, .ocast CLI for radiance-inference
+	pkgver = 7.0.0
+	pkgrel = 2
 	url = https://github.com/Code000-211/RadianceOpenCast
 	install = radiance-inference-opencast.install
 	arch = x86_64
@@ -13,11 +13,15 @@ pkgbase = radiance-inference-opencast
 	depends = radiance-inference=2.14.0
 	depends = python
 	options = !lto
-	source = RadianceOpenCast-4e0b5bf08c81cb739bd2f2f41e8be98f5fac87e9.tar.gz::https://github.com/Code000-211/RadianceOpenCast/archive/4e0b5bf08c81cb739bd2f2f41e8be98f5fac87e9.tar.gz
+	source = RadianceOpenCast-2c28fb31137d5d88e3ea9e16256496a0de687dcd.tar.gz::https://github.com/Code000-211/RadianceOpenCast/archive/2c28fb31137d5d88e3ea9e16256496a0de687dcd.tar.gz
 	source = ocast-test-link-target.patch
+	source = ocast-tap-link-target.patch
+	source = ocast-tap-info-fallback.patch
 	source = radiance.yaml
-	sha256sums = 36158f8e9ed9e5e1537d149917c828a78f2eeaf9ead059629218097433930822
+	sha256sums = 8c4a8b53e40528498212313d7dfe491272224e97036bc8478fd61d33d3460a21
 	sha256sums = b351baacc89a09fa04a8b972fb16417cb9c7a3f218668fe0d52d40e3c7b1cd28
-	sha256sums = 50e5a51f56bb3bdd78f7c5fb630b8f99118dcd183e6e9ded406938256184279c
+	sha256sums = 8333a843209e3b118b0dc2221aeb050924ed47eb70cb1a50b3904fa368089723
+	sha256sums = 424bfc8ab2df286fd3f7f26543ac85122e3f68a3d20ebfdc26b61dd70125876e
+	sha256sums = 610ad1bc162e14cdc2db45b7047aece93249243363f6de0a0d788fefd90110d7
 
 pkgname = radiance-inference-opencast

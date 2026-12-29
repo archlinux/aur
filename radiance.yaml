@@ -12,7 +12,8 @@
 #
 # Compatibility (verified against this package):
 #   radiance-inference=2.14.0, plugin ABI 54, layout 0xed75eaf9bb5fc7f8,
-#   gfx1201 kernels, OpenCast 6.5.0 at /usr/share/radiance/kernels/opencast.so.
+#   gfx1201 kernels, OpenCast 7.0.0 at /usr/share/radiance/kernels/opencast.so
+#   (plus opencast_tap.so in the same directory).
 # The plugin loader refuses an ABI/layout mismatch, so rebuild the plugin
 # against the new engine headers when radiance bumps either value.
 #

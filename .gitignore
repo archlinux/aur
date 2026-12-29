@@ -3,6 +3,8 @@
 !.SRCINFO
 !LICENSE
 !ocast-test-link-target.patch
+!ocast-tap-link-target.patch
+!ocast-tap-info-fallback.patch
 !.gitignore
 !update.conf
 !update.sh

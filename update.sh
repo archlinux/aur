@@ -525,9 +525,17 @@ find_artifact() {
 
 probe_plugin_so() {
   local require_hip="${2:-1}"
+  # opencast_tap forwards rad_plugin_abi_version() to its wrapped
+  # libr4d_nemochonk.so when one loads, so probing it against the host's
+  # installed wrapped library would test the host, not this artifact.
+  # Point it at a missing path so the probe exercises the tap's own
+  # compiled-in RAD_ABI_VERSION/layout fallback; a wrong-ABI build
+  # still fails here, since the fallback returns the build's constants.
+  local probe_env=()
+  [[ "$(basename "$1")" == "opencast_tap.so" ]] && probe_env=(OPENCAST_REAL_NEMO_SO=/definitely/missing/libr4d_nemochonk.so)
   # dlopen first; architecture plugins need engine symbols at load, so fall
   # back to reading the constant returns from the disassembly.
-  python3 - "$1" "$D_RADIANCE_ABI" "$D_RADIANCE_LAYOUT" <<'PY'
+  env "${probe_env[@]}" python3 - "$1" "$D_RADIANCE_ABI" "$D_RADIANCE_LAYOUT" <<'PY'
 import ctypes, os, re, subprocess, sys
 path, abi, layout = sys.argv[1], int(sys.argv[2]), int(sys.argv[3], 16)
 try:
@@ -611,7 +619,7 @@ build_all() {
    cd "$OPENCAST_DIR" && makepkg -Cdf --noconfirm)
   oc_artifact="$(find_artifact "$OPENCAST_DIR" radiance-inference-opencast "$D_OPENCAST_VERSION" "$D_OPENCAST_PKGREL")" \
     || die "missing artifact: radiance-inference-opencast $D_OPENCAST_VERSION-$D_OPENCAST_PKGREL"
-  verify_artifact "$oc_artifact" usr/share/radiance/kernels 1
+  verify_artifact "$oc_artifact" usr/share/radiance/kernels 2
   local pkginfo manifest
   pkginfo="$(bsdtar -xOf "$oc_artifact" .PKGINFO)" || die "opencast .PKGINFO unreadable"
   grep -q "radiance-inference=$D_RADIANCE_VERSION" <<<"$pkginfo" \

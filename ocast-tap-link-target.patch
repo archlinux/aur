@@ -1,0 +1,17 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -146,6 +146,6 @@
+     HIP_STANDARD_REQUIRED ON)
+   if(OPENCAST_USE_RAD_PLUGIN_MACRO)
+-    target_link_libraries(opencast_tap PRIVATE rad_abi Threads::Threads ${CMAKE_DL_LIBS})
++    target_link_libraries(opencast_tap PRIVATE radiance::abi Threads::Threads ${CMAKE_DL_LIBS})
+   else()
+     target_include_directories(opencast_tap PRIVATE ${OPENCAST_ABI_INCLUDE_DIR})
+     target_link_libraries(opencast_tap PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
+@@ -158,3 +158,6 @@
+   target_compile_options(opencast_tap PRIVATE $<$<COMPILE_LANGUAGE:HIP>:--no-offload-compress>)
++  # Match rad_hipify: -g0 for non-Debug HIP, else RelWithDebInfo embeds
++  # absolute source paths in the fatbin.
++  target_compile_options(opencast_tap PRIVATE $<$<AND:$<COMPILE_LANGUAGE:HIP>,$<NOT:$<CONFIG:DEBUG>>>:-g0>)
+   target_link_options(opencast_tap PRIVATE $<$<LINK_LANGUAGE:HIP>:--no-offload-compress>)
+ endif()

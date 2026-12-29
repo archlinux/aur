@@ -1,0 +1,28 @@
+--- a/src/opencast_tap_v4.hip
++++ b/src/opencast_tap_v4.hip
+@@ -1710,7 +1710,7 @@ RadDevPtrFn   g_rad_dev_host_ptr = nullptr;
+ RadDevPtrFn   g_rad_dev_host_ptr = nullptr;
+ RadDevPtrFn   g_rad_dev_device_ptr = nullptr;
+ 
+-RadPluginInfo g_wrapped_info{};
++RadPluginInfo g_wrapped_info = { RAD_PLUGIN_KERNEL, "opencast_tap", "7.0.0", "OpenCAST v7.0 (Protocol v4) Universal OCRV + Dynamic Mid-Decode GPU Steering", "" };
+ std::vector<RadKernelInfo> g_kernels;
+ std::vector<RadLaunchFn> g_orig_launch;
+ std::vector<int> g_wrap_kind;
+@@ -2569,7 +2569,7 @@ static void ensure_loaded() {
+     g_loaded = true;
+ 
+     const char* real_path = std::getenv("OPENCAST_REAL_NEMO_SO");
+-    if (!real_path || !*real_path) real_path = "/plugins/kernels/libr4d_nemochonk.so";
++    if (!real_path || !*real_path) real_path = "/usr/share/radiance/kernels/libr4d_nemochonk.so";
+     g_real = dlopen(real_path, RTLD_NOW | RTLD_LOCAL);
+     if (!g_real) {
+         std::fprintf(stderr, "opencast_tap v2.1: dlopen(%s) failed: %s\n", real_path, dlerror());
+@@ -2606,6 +2606,7 @@ static void ensure_loaded() {
+ 
+     if (g_info_fn && g_info_fn()) {
+         g_wrapped_info = *g_info_fn();
++        g_wrapped_info.kind = RAD_PLUGIN_KERNEL;
+         g_wrapped_info.name = "opencast_tap";
+         g_wrapped_info.version = "7.0.0";
+         g_wrapped_info.description = "OpenCAST v7.0 (Protocol v4) Universal OCRV + Dynamic Mid-Decode GPU Steering";
