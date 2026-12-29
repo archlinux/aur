@@ -6,7 +6,7 @@
 pkgname=gerbil-scheme
 _pkgname=gerbil
 pkgver=0.18.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Opinionated dialect of Scheme designed for systems programming, on the Gambit runtime."
 arch=(x86_64 i686)
 url="https://github.com/mighty-gerbils/gerbil"
@@ -17,6 +17,7 @@ source=("git+$url#tag=v$pkgver")
 sha512sums=('SKIP')
 
 build() {
+  export GERBIL_PATH="$srcdir/.gerbil-build"
   cd "$_pkgname"
 
   echo "Configuring..."

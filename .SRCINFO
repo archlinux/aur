@@ -1,7 +1,7 @@
 pkgbase = gerbil-scheme
 	pkgdesc = Opinionated dialect of Scheme designed for systems programming, on the Gambit runtime.
 	pkgver = 0.18.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mighty-gerbils/gerbil
 	arch = x86_64
 	arch = i686
