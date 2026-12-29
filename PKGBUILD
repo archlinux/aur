@@ -2,7 +2,7 @@
 
 pkgname=quorate-bin
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop client for Proxmox VE clusters (prebuilt)"
 arch=('x86_64')
 url="https://github.com/mtnezm/quorate"
@@ -22,7 +22,7 @@ provides=("quorate=$pkgver")
 conflicts=('quorate')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/quorate-$pkgver-$pkgrel-x86_64.tar.gz")
-sha256sums=('19f5e1f75ecb7b8ae646e0e846a133b6f13fbcabcda30d87653db7e378b84c1b')
+sha256sums=('3c69d3334fc58777043b15b16bfb0b912daa49f99e654dd62686f096c34a4a78')
 
 package() {
   cp -r --no-preserve=ownership usr "$pkgdir/"
