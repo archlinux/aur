@@ -1,6 +1,6 @@
 pkgbase = joidy
 	pkgdesc = Personal knowledge management with gamification
-	pkgver = 2.5.0
+	pkgver = 2.5.1
 	pkgrel = 1
 	url = https://joidy-web.vercel.app
 	install = joidy.install
@@ -14,9 +14,9 @@ pkgbase = joidy
 	depends = python-typer
 	depends = python-httpx
 	depends = python-jmespath
-	source = https://github.com/Axel-DaMage/joidy/archive/v2.5.0.tar.gz
+	source = https://github.com/Axel-DaMage/joidy/archive/v2.5.1.tar.gz
 	source = joidy.install
-	sha256sums = 051c44233bc8a9ea8f3dee21c562193a8f281e7f7ff539b5806989faf7b8acdf
+	sha256sums = dd005842d674023272ed964146d45e9d1995f6fce4b6477db07f2bedcf2447b5
 	sha256sums = 06bb52685ba83d76def31afc9b906720833ec4119a87fe18ff7edd0e9b419f66
 
 pkgname = joidy
