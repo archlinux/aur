@@ -1,2 +1,13 @@
-#!/usr/bin/bash
-exec java -jar /opt/Trimmomatic/trimmomatic-0.39.jar "$@"
+#!/bin/sh
+JAVA_BIN=""
+for jvm in /usr/lib/jvm/java-*-openjdk; do
+    ver=${jvm#/usr/lib/jvm/java-}
+    ver=${ver%-openjdk}
+    if [ "$ver" -ge 25 ] 2>/dev/null && [ -x "$jvm/bin/java" ]; then
+    JAVA_BIN="$jvm/bin/java"
+    fi
+done
+if [ -z "$JAVA_BIN" ]; then
+    JAVA_BIN="/usr/bin/java"
+fi
+exec "$JAVA_BIN" -jar /usr/share/java/trimmomatic/trimmomatic.jar "$@"

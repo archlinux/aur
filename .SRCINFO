@@ -1,15 +1,17 @@
 pkgbase = trimmomatic
-	pkgdesc = Trimmomatic: A flexible read trimming tool for Illumina NGS data
-	pkgver = 0.39
-	pkgrel = 1
+	pkgdesc = A flexible read trimming tool for Illumina NGS data
+	pkgver = 0.42
+	pkgrel = 4
 	url = http://www.usadellab.org/cms/?page=trimmomatic
 	arch = any
-	license = GPL3
-	depends = java-environment>=6
-	source = http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/Trimmomatic-0.39.zip
+	license = GPL-3.0-or-later
+	makedepends = java-environment>=25
+	makedepends = maven
+	makedepends = git
+	depends = java-runtime>=25
+	source = trimmomatic-0.42::git+https://github.com/usadellab/Trimmomatic.git#tag=v0.42
 	source = trimmomatic
-	md5sums = 271ed9dca91132eee0c960e0ae487bcd
-	md5sums = f48f380f206cb5f85bc25b8cf2c35d99
+	md5sums = 15f6ec4211322e63019081fe7fd4bdd0
+	md5sums = b562e6057f4dfc372275038fbbb574a8
 
 pkgname = trimmomatic
-
