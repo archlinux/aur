@@ -1,7 +1,7 @@
 pkgbase = openzl-git
 	pkgdesc = A novel data compression framework
 	pkgver = r859.800de320
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/facebook/openzl
 	arch = aarch64
 	arch = x86_64
@@ -10,6 +10,8 @@ pkgbase = openzl-git
 	makedepends = cmake
 	makedepends = git
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = openzl
 	provides = libopenzl.so=0.2.0
 	conflicts = openzl

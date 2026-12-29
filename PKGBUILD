@@ -3,12 +3,12 @@
 _pkgname=openzl
 pkgname="$_pkgname-git"
 pkgver=r859.800de320
-pkgrel=1
+pkgrel=2
 pkgdesc='A novel data compression framework'
 url='https://github.com/facebook/openzl'
 arch=('aarch64' 'x86_64')
 license=('BSD')
-depends=('glibc')
+depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('clang' 'cmake' 'git')
 provides=("$_pkgname" "libopenzl.so=0.2.0")
 conflicts=("$_pkgname")
