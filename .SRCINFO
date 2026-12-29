@@ -1,6 +1,6 @@
 pkgbase = linux-trackpad-driver-app-git
 	pkgdesc = Trackpad Studio, an optional settings app for linux-trackpad-driver — git snapshot
-	pkgver = 0.1.10.r0
+	pkgver = 0.1.11.r0
 	pkgrel = 1
 	url = https://github.com/aaronroquefonseca/linux-trackpad-driver
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = linux-trackpad-driver-app-git
 	depends = libgcc
 	depends = linux-trackpad-driver-git>=0.1.7
 	depends = pango
-	provides = linux-trackpad-driver-app=0.1.10.r0
+	provides = linux-trackpad-driver-app=0.1.11.r0
 	conflicts = linux-trackpad-driver-app
 	source = linux-trackpad-driver-app-git::git+https://github.com/aaronroquefonseca/linux-trackpad-driver.git
 	sha256sums = SKIP
