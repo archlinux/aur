@@ -1,0 +1,45 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -33,9 +33,9 @@
+ 
+ qt_standard_project_setup()
+ 
+-# --- miniz (vendored, EPUB unzip) -----------------------------------------
+-add_library(miniz STATIC third_party/miniz/miniz.c)
+-target_include_directories(miniz PUBLIC third_party/miniz)
++# --- miniz (system library, EPUB unzip) -----------------------------------
++find_path(MINIZ_INCLUDE_DIR miniz.h PATH_SUFFIXES miniz REQUIRED)
++find_library(MINIZ_LIBRARY NAMES miniz REQUIRED)
+ 
+ # --- application ----------------------------------------------------------
+ # Platform app-icon sources.
+@@ -144,6 +144,8 @@
+   SPINDLE_VERSION="${PROJECT_VERSION}"
+ )
+ 
++target_include_directories(spindle PRIVATE "${MINIZ_INCLUDE_DIR}")
++
+ target_link_libraries(spindle PRIVATE
+   Qt6::Widgets
+   Qt6::Network
+@@ -151,7 +153,7 @@
+   Qt6::WebEngineWidgets
+   Qt6::WebChannel
+   Qt6::Concurrent
+-  miniz
++  "${MINIZ_LIBRARY}"
+ )
+ 
+ if(APPLE)
+@@ -176,9 +178,7 @@
+   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+ )
+ install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DOCDIR})
+-install(FILES third_party/miniz/LICENSE
+-        DESTINATION ${CMAKE_INSTALL_DOCDIR}
+-        RENAME LICENSE.miniz)
++
+ 
+ # Linux desktop integration (icon + .desktop launcher).
+ if(UNIX AND NOT APPLE)
+
