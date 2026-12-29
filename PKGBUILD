@@ -2,8 +2,8 @@
 
 # Maintainer: Manuel Reimer <manuel.reimer@gmx.de>
 pkgname=irmplircd
-pkgver=20210317
-_gitver=70fef522424c1f1b0aaeb34699196479c27c9ce0
+pkgver=20261104
+_gitver=f8ade3ab5bb5ca2e557d7bb0662a6beecd81b640
 pkgrel=1
 pkgdesc="zeroconf LIRC daemon that reads IRMP events from the USB IR Remote Receiver"
 url="https://github.com/realglotzi/irmplircd"
@@ -17,7 +17,7 @@ source=("git+https://github.com/realglotzi/irmplircd.git#commit=$_gitver"
         'irmplircd.tmpfiles'
         'irmplircd.service'
         '80-irmp.rules')
-sha256sums=('3585bbb0ac7412f655f4d46ee3f517ccf1d7635b1cfbb5b549a96a13171f1f9a'
+sha256sums=('28ed5764b3fab0ca5a2a8429b467ef77381d044b1e53c04ee794f21b621b0bfe'
             'b8eb6ff2a542a9a3b20fe259fe36aece941db8d309598d2eeb1815b779e2f838'
             '23fcb3943a056df64f1447908b110dc6b57ad2f34cad22183f1cdf51ba01db50'
             'df405ab692eff3865578d84e85282d6b25b52edc6f6302c3ef72cfd2e3fcfc4d')
