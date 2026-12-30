@@ -1,0 +1,28 @@
+pkgbase = mprisence-desktop-bin
+	pkgdesc = Desktop window and system tray for mprisence
+	pkgver = v1.12.0
+	pkgrel = 1
+	url = https://github.com/lazykern/mprisence
+	arch = x86_64
+	license = MIT
+	depends = mprisence>=1.12.0
+	depends = dbus
+	depends = libgcc
+	depends = hicolor-icon-theme
+	depends = fontconfig
+	depends = libglvnd
+	depends = wayland
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxi
+	depends = xdg-utils
+	provides = mprisence-desktop
+	conflicts = mprisence-desktop
+	options = !debug
+	source = https://github.com/lazykern/mprisence/releases/download/v1.12.0/mprisence-desktop-v1.12.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 2e66a1851ac335734adb06f6b08cf54ed409cf0f35ff69cdfcd45d9b74fc6e13
+
+pkgname = mprisence-desktop-bin
