@@ -1,8 +1,8 @@
 # Maintainer: Jeremy MountainJohnson <jay@jskier.com>
 
 pkgname=agata-gtk-theme
-pkgver=1.1.3
-pkgrel=2
+pkgver=1.1.7
+pkgrel=1
 pkgdesc="Agata GTK 2/3/4, GNOME Shell 51, Cinnamon and Xfwm4 theme in Nord and Gruvbox, dark and light"
 arch=('any')
 url="https://github.com/deividsonorio/agata-gtk-theme"
@@ -16,7 +16,7 @@ optdepends=(
 )
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ac0ef4e2ab8fd7733e0cccc4e5022bbea0fb68d462184afa0d5d70fe022854f3')
+sha256sums=('e4efe6651947af0d899f7663366155b2e08905adbaa8eeadfe245d16ae65f69c')
 
 # Upstream's install.sh appends component CSS for the running GNOME Shell version.
 # Do the same here for the version Arch ships.
