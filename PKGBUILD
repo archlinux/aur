@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=orchestra-bin
 _pkgname=Orchestra
-pkgver=0.5.507
+pkgver=0.5.525
 _electronversion=33
 pkgrel=1
 pkgdesc="Run parallel Claude Code and Codex agents in isolated git worktrees."
@@ -28,8 +28,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${url}/releases/dow
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/${_pkgname}-x64.AppImage")
 sha256sums=('6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
 			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('f90271f4c0386d4089764720cd2fd1ee3ce08d1e6941aff5fb868df6b2205b32')
-sha256sums_x86_64=('b6cac1970602eccce320aa7abb3f8343fd9896ec2cb26030b7e5b7e539543115')
+sha256sums_aarch64=('6402d6b44e811fd357fae4d89388acddbb7b745ad045dd02effcebada4b115e2')
+sha256sums_x86_64=('08e73c26cf3fd8fb44fcfc95dc8e772f8a84d2a01e808629e565fd7b45c4a337')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
