@@ -2,7 +2,7 @@
 # Maintainer: Snowdream Tech <snowdreamtech@qq.com>
 
 pkgname='unigo-bin'
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='UniGo is a fast, flexible, and enterprise-grade Golang CLI application and foundational template.'
 url='https://github.com/snowdreamtech/unigo'
@@ -12,16 +12,16 @@ provides=('unigo')
 conflicts=('unigo')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/snowdreamtech/unigo/releases/download/v${pkgver}/unigo_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('58338d0e250e62bd45b70e777090d1d0cc3529001ddbf5f5594d89c14c0b6979')
+sha256sums_aarch64=('9f65fd6eb8e732c941b56cb40e444d36d45fdc0554733ed6b4159a301b480430')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/snowdreamtech/unigo/releases/download/v${pkgver}/unigo_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('12cfbe6b7d6668e0956791ce3993428e6ca8826263263c3c864be1129829bfbc')
+sha256sums_armv7h=('aa2746f5a0faef90ea2273e0cdb34dceedd3fabd7293258913cd035288bf5184')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/snowdreamtech/unigo/releases/download/v${pkgver}/unigo_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('a2415e1ec60dd6bd2154fe1494b86de7612da60b37d85d64d2bc1a78743b47d3')
+sha256sums_i686=('0e6a2aa2d1816c5aca1ae84ce0e4fea9e0d33d05efe5b08fe808c7736fe6cf45')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/snowdreamtech/unigo/releases/download/v${pkgver}/unigo_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('1331ab6ccfd84a8db844508bffc215339b8bb71d957dd161760c3ac21eb0e66d')
+sha256sums_x86_64=('4eafb2b21dcb1b72daa32295a73b0827c8e064c518b332a0c542625de4b691cb')
 
 package() {
   # bin
