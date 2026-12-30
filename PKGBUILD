@@ -1,13 +1,14 @@
 # Maintainer: Max Harmathy <harmathy@alumni.tum.de>
 pkgname=openstack_tui
 pkgver=0.15.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Terminal User Interface for the OpenStack written in Rust"
 arch=('x86_64')
 url="https://github.com/gtema/openstack"
 license=('Apache-2.0')
 depends=(
-  'gcc-libs'
+  'libcrypto-awslc'
+  'libgcc'
   'glibc'
 )
 makedepends=(
