@@ -1,6 +1,6 @@
 pkgbase = gsr-rewind
 	pkgdesc = Rewind: replay buffer, clip library with game detection, and trimmer for gpu-screen-recorder
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/MrSpace6488/gsr-rewind
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = gsr-rewind
 	optdepends = pipewire: save sound via pw-play (or libpulse for paplay)
 	options = !lto
 	options = !debug
-	source = gsr-rewind-0.1.0.tar.gz::https://github.com/MrSpace6488/gsr-rewind/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 8dc2ca773199896f0b2cf84a6edc916928b3f77d4884ac98b0fb066e204a1a35
+	source = gsr-rewind-0.2.0.tar.gz::https://github.com/MrSpace6488/gsr-rewind/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = d8d91256ab25c4fdbe618aded8acad644f39efd0fe0edffdd1303c648f89cb7f
 
 pkgname = gsr-rewind

@@ -1,6 +1,6 @@
 # Maintainer: Merijn Hooghwerff <mer dot hooghwerff at gmail dot com>
 pkgname=gsr-rewind
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Rewind: replay buffer, clip library with game detection, and trimmer for gpu-screen-recorder"
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ optdepends=(
 )
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8dc2ca773199896f0b2cf84a6edc916928b3f77d4884ac98b0fb066e204a1a35')
+sha256sums=('d8d91256ab25c4fdbe618aded8acad644f39efd0fe0edffdd1303c648f89cb7f')
 
 prepare() {
   cd "$pkgname-$pkgver"
