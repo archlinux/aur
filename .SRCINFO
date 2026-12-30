@@ -1,20 +1,22 @@
 pkgbase = stardust-xr-non-spatial-input
 	pkgdesc = Get your 2D input into Stardust XR and spatialize it
-	pkgver = 0.51.1
-	pkgrel = 0
-	url = https://github.com/StardustXR/non-spatial-input
+	pkgver = 0.53.0
+	pkgrel = 1
+	url = https://github.com/StardustXR/non-spatial-input/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
 	depends = glibc
-	depends = gcc-libs
-	depends = systemd-libs
+	depends = libgcc
+	depends = stardust-xr-server
 	depends = libinput
+	depends = systemd-libs
 	depends = libxkbcommon
-	depends = libxkbcommon-x11
-	source = git+https://github.com/StardustXR/non-spatial-input.git#tag=0.51.1
-	sha256sums = SKIP
+	options = !lto
+	options = !debug
+	source = stardust-xr-non-spatial-input-0.53.0.tar.gz::https://github.com/StardustXR/non-spatial-input/archive/refs/tags/0.53.0.tar.gz
+	sha256sums = 90194b598002272d63a743187fa6eb0dfb58f9f5708515347dc96a6e6a9d41ab
 
 pkgname = stardust-xr-non-spatial-input
