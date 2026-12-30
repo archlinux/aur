@@ -1,6 +1,6 @@
 pkgbase = llmster-bin
 	pkgdesc = LM Studio's headless daemon
-	pkgver = 0.0.25
+	pkgver = 0.0.27
 	pkgrel = 1
 	url = https://lmstudio.ai/docs/developer/core/headless_llmster
 	install = llmster-bin.install
@@ -12,10 +12,10 @@ pkgbase = llmster-bin
 	provides = llmster
 	conflicts = llmster
 	conflicts = lmstudio
-	noextract = llmster-bin-0.0.25-1-x86_64.tar.gz
+	noextract = llmster-bin-0.0.27-1-x86_64.tar.gz
 	options = !strip
 	options = !debug
-	source = llmster-bin-0.0.25-1-x86_64.tar.gz::https://llmster.lmstudio.ai/download/0.0.25-1-linux-x64.full.tar.gz
-	sha512sums = 4d119af740379fc7509894d761a85183420a6dd3cb994596a1b6e4b37208a5d3e8cb94ffe583115b1473a6722bab5fffc09b90eb22c755f5dde1458774ab4951
+	source = llmster-bin-0.0.27-1-x86_64.tar.gz::https://llmster.lmstudio.ai/download/0.0.27-1-linux-x64.full.tar.gz
+	sha512sums = 58bcbb74cb23230e0ce0a97ab62d9429b3d5eeab7c9e465fb6d279169c35dd47459dccc7b4965e05666cf741e5c9cdcc261bc7874550fee5d19af35f1774d219
 
 pkgname = llmster-bin

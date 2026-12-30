@@ -1,6 +1,6 @@
 # Maintainer: matthias
 pkgname=llmster-bin
-pkgver=0.0.25
+pkgver=0.0.27
 _uprel=1
 _upver="${pkgver}-${_uprel}"
 pkgrel=1
@@ -17,7 +17,7 @@ install="${pkgname}.install"
 # Append "+cuda12" for the CUDA 12 bundle.
 source=("${pkgname}-${_upver}-x86_64.tar.gz::https://llmster.lmstudio.ai/download/${_upver}-linux-x64.full.tar.gz")
 noextract=("${pkgname}-${_upver}-x86_64.tar.gz")
-sha512sums=('4d119af740379fc7509894d761a85183420a6dd3cb994596a1b6e4b37208a5d3e8cb94ffe583115b1473a6722bab5fffc09b90eb22c755f5dde1458774ab4951')
+sha512sums=('58bcbb74cb23230e0ce0a97ab62d9429b3d5eeab7c9e465fb6d279169c35dd47459dccc7b4965e05666cf741e5c9cdcc261bc7874550fee5d19af35f1774d219')
 
 prepare() {
   # The tarball has no top-level directory, so unpack it into its own folder.
