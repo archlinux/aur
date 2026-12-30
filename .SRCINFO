@@ -1,6 +1,6 @@
 pkgbase = agent-console-tui-bin
 	pkgdesc = A local dashboard for Codex and Claude Code
-	pkgver = 0.3.9
+	pkgver = 0.3.10
 	pkgrel = 1
 	url = https://github.com/buhuipao/agent-console
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = agent-console-tui-bin
 	provides = agent-console-tui
 	conflicts = agent-console-tui
 	options = !debug
-	source = agent-console-tui-bin-0.3.9-LICENSE::https://raw.githubusercontent.com/buhuipao/agent-console/v0.3.9/LICENSE-MIT
+	source = agent-console-tui-bin-0.3.10-LICENSE::https://raw.githubusercontent.com/buhuipao/agent-console/v0.3.10/LICENSE-MIT
 	sha256sums = 159e4fccea4a5c0615203a34e1425f12c29647e974d3242abe1ec2aff90b8998
-	source_x86_64 = agent-console-tui-bin-0.3.9-x86_64.tar.gz::https://github.com/buhuipao/agent-console/releases/download/v0.3.9/agent-console-v0.3.9-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = f65131e2724430c3d1e1022e9340ba5d1458a8b0f790e1f6bdc516aa6881bbcc
-	source_aarch64 = agent-console-tui-bin-0.3.9-aarch64.tar.gz::https://github.com/buhuipao/agent-console/releases/download/v0.3.9/agent-console-v0.3.9-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = adc89ae82e401371c4a4c29acb11234cb175aa9c7083f37e2ff9df5093788467
+	source_x86_64 = agent-console-tui-bin-0.3.10-x86_64.tar.gz::https://github.com/buhuipao/agent-console/releases/download/v0.3.10/agent-console-v0.3.10-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5fd3b577f762b2cffe572048a8420e054061c5609803e4be958dc988870aae1f
+	source_aarch64 = agent-console-tui-bin-0.3.10-aarch64.tar.gz::https://github.com/buhuipao/agent-console/releases/download/v0.3.10/agent-console-v0.3.10-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 7fb55ee5d91d1afade6fa34c84bd08423f674e4e08635ee3dd926bde326f2c15
 
 pkgname = agent-console-tui-bin
