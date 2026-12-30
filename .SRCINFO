@@ -1,11 +1,12 @@
 pkgbase = floema
 	pkgdesc = Terminal emulator for Linux where every command is a living capsule, a Genoma app in Bioma's style
 	pkgver = 1.0.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AkusenArcade/Floema
 	arch = any
 	license = MIT
 	depends = genoma>=0.1.65
+	depends = genoma<2
 	depends = hicolor-icon-theme
 	depends = fontconfig
 	depends = ttf-jetbrains-mono
