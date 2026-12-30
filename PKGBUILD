@@ -1,6 +1,6 @@
 # Maintainer: blucher <rus.bondarenko2007@gmail.com>
 pkgname=kaltvox-style-neo
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc='Dark Spotify-inspired UI style (ui.js) for KaltVox'
 arch=('any')
@@ -10,7 +10,7 @@ depends=('kaltvox')
 makedepends=('esbuild')
 install=kaltvox-style-neo.install
 source=("kaltvox-${pkgver}.tar.gz::https://github.com/BlucherSKK/KaltVox/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5a9d75b576204125bbcf46d8e1ca43b45fc8f80fff8f9043588e39d012894436')
+sha256sums=('155c7a7cb86fd48e925fa2ec02b9bd9061ec6b39d0d05eaacc2490c2f900eb31')
 
 build() {
     cd "KaltVox-${pkgver}"
