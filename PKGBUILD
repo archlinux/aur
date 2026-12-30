@@ -2,7 +2,7 @@
 # Builds twofold from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-twofold
 _app=twofold
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 _cef=158.0.7-1
 pkgdesc="Before and after side by side, for reviewing what an AI agent changed in pages, pictures and games"
@@ -15,7 +15,7 @@ makedepends=('cargo')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz"
   "$url/releases/download/rove-cef-$_cef/rove-cef-$_cef-x86_64.tar.xz")
-sha256sums=('14a5b61b5766586b98edd0c9d6df8f1d72abf4e6a744daeb511734025ca0f356'
+sha256sums=('066caf3a6db7b6c2a72248521b0e38876149dc2cc7ac6bc0b880a3dff5f5580a'
             '6378c4cb778a9af46384bfb98e373c8e3147c4e1789c5ad4d731750fcb917d00')
 
 prepare() {
