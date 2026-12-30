@@ -1,7 +1,7 @@
 # Maintainer: Misaka13514 <Misaka13514 at gmail dot com>
 _pkgname=appium-chromium-driver
 pkgname="nodejs-$_pkgname"
-pkgver=5.1.6
+pkgver=5.1.9
 pkgrel=1
 pkgdesc="Appium 2.x driver for Chromium-based browsers that work with Chromedriver"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("$pkgname-$pkgver.tgz::https://registry.npmjs.org/$_pkgname/-/$_pkgname-$pkgver.tgz")
 noextract=("$pkgname-$pkgver.tgz")
-sha256sums=('d2ac11f11cd294d0ebdaddde9950beffa9c136adaec9e536ee75a03d129b66f7')
+sha256sums=('24c78d40fb8278f5c65b9d00d41e280d7af092f2ace9d7c23ff752685488e4ac')
 
 package() {
   npm install -g --prefix "$pkgdir/usr" --cache "$srcdir/npm-cache" "$srcdir/$pkgname-$pkgver.tgz"
