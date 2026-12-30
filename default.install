@@ -1,0 +1,57 @@
+setup_legion_group() {
+  # User who installed the package (sudo pacman/yay/paru, pamac, or the user of the local graphical session) to the
+  # group legion
+  /opt/LenovoLegion/lenovo-legion-setup.sh --installing-user -y || true
+}
+
+notify_previous_versions() {
+  # Every version has its own directory (the program). Up to 2.21 also the settings (data) and the logs (log) were
+  # there: the first start of the daemon and of the application takes the newest settings over to
+  # /var/lib/lenovo-legion and ~/.config/LenovoLegion; the directories are not removed (their logs may be needed)
+  current="$(readlink -f /opt/LenovoLegion 2>/dev/null)"
+  found=0
+
+  for dir in /opt/lenovo-legion-linux-toolkit-*/; do
+    [ -d "$dir" ] || continue
+    dir="${dir%/}"
+    [ "$dir" = "$current" ] && continue
+
+    if [ "$found" -eq 0 ]; then
+      echo "Directories of other versions remain (the settings are now in /var/lib/lenovo-legion, taken over from the newest one):"
+      found=1
+    fi
+
+    echo "  $dir"
+  done
+
+  if [ "$found" -eq 1 ]; then
+    echo "Remove them when they are not needed: sudo rm -r <directory>"
+  fi
+}
+
+post_install() {
+  setup_legion_group
+  notify_previous_versions
+  echo "Please run 'systemctl enable lenovo-legion-daemon.service' to enable the service"
+  echo "Please run 'systemctl start lenovo-legion-daemon.service' to start the service"
+  echo "Please run 'systemctl status lenovo-legion-daemon.service' to check the status of the service"
+}
+
+post_upgrade() {
+  setup_legion_group
+  notify_previous_versions
+  # Up to 2.32 the service was wanted by graphical.target: enabled again for multi-user.target (only an enabled one)
+  if [ -L /etc/systemd/system/graphical.target.wants/lenovo-legion-daemon.service ]; then
+    systemctl reenable lenovo-legion-daemon.service >/dev/null 2>&1 || true
+  fi
+  # The daemon is not restarted here: the new daemon may need the new kernel modules, loaded at the boot
+  echo "==> Restart the system to use the new version: the kernel modules and the daemon are loaded at the boot"
+  echo "    (the application shows 'Restart needed' while an older daemon or kernel module runs)."
+  echo "Please run 'systemctl enable lenovo-legion-daemon.service' to enable the service"
+  echo "Please run 'systemctl start lenovo-legion-daemon.service' to start the service"
+  echo "Please run 'systemctl status lenovo-legion-daemon.service' to check the status of the service"
+}
+
+post_remove() {
+  notify_previous_versions
+}
