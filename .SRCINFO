@@ -1,11 +1,12 @@
 pkgbase = soma-monitor
 	pkgdesc = System monitor for Linux, a Genoma app in Bioma's style: applications, services, sensors
 	pkgver = 1.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AkusenArcade/Soma
 	arch = any
 	license = MIT
 	depends = genoma>=0.1.65
+	depends = genoma<2
 	depends = systemd
 	depends = polkit
 	depends = coreutils
