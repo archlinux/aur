@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ofdgo
-pkgver=1.7.8
+pkgver=1.7.9
 pkgrel=1
 pkgdesc="Native cross-platform pure-Go OFD / PDF / XPS rendering and viewing tool (with virtual printer)"
 arch=($CARCH)
@@ -28,7 +28,7 @@ source=(
     "${pkgname}::git+${url}.git#tag=v${pkgver}"
     "${pkgname}.install"
 )
-sha256sums=('79702c34b36d92925ae56ac771fb43e6082a22d736cf38d377ec3ca6448ee4c7'
+sha256sums=('47963bb3a6bcc9143f50c3bd6e4a5a314ce65d202d5462a54dd8d4cd3f2217fe'
             '49cd0bf7ce53fdea69f65ac4f9be5b13842cea8d6349a3a9c767ea2a716f9c8b')
 
 prepare() {
