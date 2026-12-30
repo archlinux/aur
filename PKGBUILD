@@ -2,7 +2,7 @@
 
 _pkgname=RustGIS
 pkgname=rustgis
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 url="https://$pkgname.app/"
 _url="https://github.com/opengeos/$_pkgname"
@@ -14,7 +14,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$_pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('2b7771fb3b150b67d451a3bdacaf62bc061a371775064f5837b3181dc39ceb97')
+sha256sums=('c68925f991d436a885ee7d4046f16772d9ae5c57e4fce7249ded6f279e39a4b0')
 
 _srcenv() {
 	cd "$_archive"
