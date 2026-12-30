@@ -6,7 +6,7 @@
 # Contributor: Tom K <tomk@runbox.com>
 
 pkgname=mod_perl
-pkgver=2.0.14
+pkgver=2.0.15
 pkgrel=2
 pkgdesc='Apache module that embeds the Perl interpreter within the server'
 arch=(i686 x86_64 armv6h armv7h)
@@ -15,7 +15,7 @@ license=(APACHE)
 depends=(perl apache db apr-util perl-linux-pid)
 options=(!emptydirs)
 source=(https://archive.apache.org/dist/perl/mod_perl-$pkgver.tar.gz)
-sha256sums=('c7e4981c07f1c9528b993f748747b58c960d51163d70bdec94b2619d9109e136')
+sha256sums=('02f9d37f6f518cbb3941ec12e8947868169707f67ee9a5a79690e44c3a86c6b1')
 
 build() {
   cd mod_perl-$pkgver

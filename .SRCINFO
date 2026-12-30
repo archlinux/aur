@@ -1,6 +1,6 @@
 pkgbase = mod_perl
 	pkgdesc = Apache module that embeds the Perl interpreter within the server
-	pkgver = 2.0.14
+	pkgver = 2.0.15
 	pkgrel = 2
 	url = http://perl.apache.org/
 	arch = i686
@@ -14,7 +14,7 @@ pkgbase = mod_perl
 	depends = apr-util
 	depends = perl-linux-pid
 	options = !emptydirs
-	source = https://archive.apache.org/dist/perl/mod_perl-2.0.14.tar.gz
-	sha256sums = c7e4981c07f1c9528b993f748747b58c960d51163d70bdec94b2619d9109e136
+	source = https://archive.apache.org/dist/perl/mod_perl-2.0.15.tar.gz
+	sha256sums = 02f9d37f6f518cbb3941ec12e8947868169707f67ee9a5a79690e44c3a86c6b1
 
 pkgname = mod_perl
