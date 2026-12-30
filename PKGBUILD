@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=opencode-browse-bin
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc="Let your AI agents use your real browser (native MCP server and CLI)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ install="$pkgname.install"
 # Upstream publishes the CLI only as npm platform packages; its GitHub releases carry the extension
 # zip, the npm launcher and checksums, no standalone binary.
 source_x86_64=("${pkgname%-bin}-x86_64-${pkgver}.tgz::https://registry.npmjs.org/@opencode/browse-linux-x64/-/browse-linux-x64-${pkgver}.tgz")
-sha256sums_x86_64=('d10384c1bdec2b87eb8ff9bc3b091b9750204dd269a8231716ae73ed87f6a8cf')
-sha256sums_aarch64=('2ed1da52478fd6b34482c085b0708dc456ccc9f3ec8adedd8dac4ac08a1d19b7')
+sha256sums_x86_64=('83fa1ef1bb243836233509f62368b00c37bbcf62e93730d55acaeb6848d5b97d')
+sha256sums_aarch64=('922aa7586b68f96c93d292cc651432f9c3f145a3f7e9c053268705084c274316')
 source_aarch64=("${pkgname%-bin}-aarch64-${pkgver}.tgz::https://registry.npmjs.org/@opencode/browse-linux-arm64/-/browse-linux-arm64-${pkgver}.tgz")
 
 latestver() {
