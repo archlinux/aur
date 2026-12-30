@@ -3,12 +3,12 @@
 pkgname=bc250-control-center-git
 # pkgver() rewrites this from the cloned main branch on every build; the
 # value here is only what the AUR shows until publish-aur.sh refreshes it.
-pkgver=1.23.1.r155.g797e389
+pkgver=2.0.0.r159.g15c04f4
 pkgrel=1
 pkgdesc='BC-250 monitoring, tuning and recovery control center'
-arch=('any')
+arch=('x86_64')
 url='https://github.com/movacx/bc250-control-center'
-license=('MIT')
+license=('MIT' 'GPL-2.0-only')
 depends=(
   'bash'
   'python>=3.11'
@@ -25,7 +25,7 @@ depends=(
   'pciutils'
   'kmod'
 )
-makedepends=('git' 'python')
+makedepends=('git' 'python' 'cargo')
 optdepends=(
   'lm_sensors: additional hardware sensor discovery'
   'stress: CPU tuning stability checks'
@@ -52,8 +52,9 @@ install=bc250-control-center.install
 
 pkgver() {
   cd "$srcdir/bc250-control-center"
-  local version revision commit
-  version="$(tr -d '[:space:]' < VERSION)"
+  local version revision commit version_file=packaging/VERSION
+  [[ -f "$version_file" ]] || version_file=VERSION
+  version="$(tr -d '[:space:]' < "$version_file")"
   revision="$(git rev-list --count HEAD)"
   commit="$(git rev-parse --short=7 HEAD)"
   printf '%s.r%s.g%s\n' "$version" "$revision" "$commit"
@@ -61,6 +62,6 @@ pkgver() {
 
 package() {
   cd "$srcdir/bc250-control-center"
-  bash packaging/scripts/stage-package-root.sh "$pkgdir"
+  bash packaging/stage-package-root.sh "$pkgdir"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
