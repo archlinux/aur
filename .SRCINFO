@@ -1,6 +1,6 @@
 pkgbase = bakajiten-bin
 	pkgdesc = Japanese dictionary with handwriting recognition (prebuilt release)
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/bakatrouble/bakajiten
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = bakajiten-bin
 	options = !debug
 	source = bakajiten.desktop
 	source = bakajiten.svg
-	source = LICENSE-0.5.1::https://github.com/bakatrouble/bakajiten/raw/desktop-v0.5.1/LICENSE
+	source = LICENSE-0.5.2::https://github.com/bakatrouble/bakajiten/raw/desktop-v0.5.2/LICENSE
 	sha256sums = 9b72ae1ccfbd0ee3b648eeb074c3a446e11ad22619d7fbe75d1ecd331225d87d
 	sha256sums = 9cb0b503253c7c9a2e98eb956d1944e01cd4c7ff5d52993b7b7d80b09e0b0d43
 	sha256sums = c738cc1a44872c968216a9aeda334499e0b6a51b4b63f05bdb143eee0141bc17
-	source_x86_64 = bakajiten-0.5.1-x86_64::https://github.com/bakatrouble/bakajiten/releases/download/desktop-v0.5.1/bakajiten-linux-x86_64
-	sha256sums_x86_64 = 4c354318e39d29ec83b6656bb4311b6c87966aeea2de04c31cdad0f59d1a48ad
-	source_aarch64 = bakajiten-0.5.1-aarch64::https://github.com/bakatrouble/bakajiten/releases/download/desktop-v0.5.1/bakajiten-linux-aarch64
-	sha256sums_aarch64 = ac58fff3ee004874ffd0f87cab96bdb0548b426f718ee210fc6de91b57da5782
+	source_x86_64 = bakajiten-0.5.2-x86_64::https://github.com/bakatrouble/bakajiten/releases/download/desktop-v0.5.2/bakajiten-linux-x86_64
+	sha256sums_x86_64 = fd5e79fe741a35a05d753d7afa61b5639298edd5b9b606d36fc2020ce903a6ac
+	source_aarch64 = bakajiten-0.5.2-aarch64::https://github.com/bakatrouble/bakajiten/releases/download/desktop-v0.5.2/bakajiten-linux-aarch64
+	sha256sums_aarch64 = 6b772b612c1333fdc655688c228b9aa9fa4079df6a220b9581ee862f433050e6
 
 pkgname = bakajiten-bin
