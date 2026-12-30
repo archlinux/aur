@@ -12,7 +12,7 @@
 # A template: .github/workflows/aur-publish.yml writes pkgver and the checksum
 # when it publishes the package.
 pkgname=xlings-bin
-pkgver=2026.12.29.1
+pkgver=2026.12.29.2
 pkgrel=1
 pkgdesc="Universal package infrastructure with OS-like SubOS isolation (release binaries)"
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ conflicts=('xlings')
 # Both files are installed as released.
 options=('!strip' '!debug')
 source=("https://github.com/openxlings/xlings/releases/download/v${pkgver}/xlings-${pkgver}-openkal-bundle.tar.gz")
-sha256sums=('6ad7ec34ae052740b36ab66b0546c109b5d822e53ec1ff5187f5c575ba23477a')
+sha256sums=('bc3a8d9f7fda64d4cbe431da5c304514f3e33847a0584cfd2578792056ee6d8d')
 
 package() {
   local bundle="$srcdir/xlings-${pkgver}-openkal-bundle"
