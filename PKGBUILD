@@ -6,7 +6,7 @@ _appname=${_pkgname%-cli}
 pkgname=${_pkgname}-bin
 pkgdesc="Semantic CLI tool for process management. Target by port, PID, name or path."
 
-pkgver=2.6.0
+pkgver=2.6.1
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -29,9 +29,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_appname}-${_barch[1]}.tar.gz")
 sha256sums=('c7f9eb97a593a88e42431614564bf73d3b2177ffbc959a63cfe62856b4a10d1e'
-            '4c1dea2b4c59e334d89f193b9d8812a6e3038070215903f975735da0e06ea481')
-sha256sums_x86_64=('72e78f581b1e76c00d2237ed4597a014dcb3a7559c6cb54c28ac475d2f9e0bf5')
-sha256sums_aarch64=('b09813f619a815d4487c95d5ca111fe132060889c9286a17f262e954e5883619')
+            '8f6e2263c5f7d4c62beac5d255055945e488f18b532169aaeadc6d745c9dbcea')
+sha256sums_x86_64=('8489625fce3761fe15a58c2b35b8a09d938b884b7cf51e8a101202660a6c1a73')
+sha256sums_aarch64=('74273d932e069b0e4909a5820751de51a260e77130fcdaaca3d04dcbd08cafec')
 
 
 case ${CARCH} in
