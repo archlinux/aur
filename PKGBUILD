@@ -2,7 +2,7 @@
 # Maintainer: Seppia <$(base64 -d <<< 'YXJjaGxpbnV4QHNlcHBpYS5uZXQK')>
 
 pkgname=rufin
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc='Native music player for Jellyfin, Navidrome/OpenSubsonic, Plex, and Emby servers;  local folders,  WebDAV including a direct Nextcloud browser login path, Samba and NAS shares.'
 arch=('x86_64' 'aarch64')
@@ -35,7 +35,7 @@ makedepends=(
 provides=('rufin')
 options=('!lto')
 source=("https://github.com/${pkgname}-app/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a95d39833e6f2e126b5980b1faa481c2b3e7377a4ebcc9c9a22b5a4a1aebf9ab')
+sha256sums=('7c57241b76c2b49e96e55ac36060bc688cea974acf2324682a60235c2d8163ed')
 
 prepare() {
   cd ${pkgname}-${pkgver}
