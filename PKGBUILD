@@ -5,7 +5,7 @@
 # standard AUR orphan request process.
 
 pkgname=hermes-light-canary-bin
-pkgver=1.1.2.r20261229064713
+pkgver=1.1.2.r20261230064714
 pkgrel=1
 pkgdesc='Remote-only Hermes Agent desktop client (upstream Linux Light Canary)'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ makedepends=('7zip')
 provides=('hermes-light-canary')
 conflicts=('hermes-light-canary')
 _base=1.1.2
-_stamp=20261229T064713Z
-_commit=958a682d22feafc6d93a7037f24b51b8128f000a
+_stamp=20261230T064714Z
+_commit=941d3d1c888904597fe87a4613bbe6496c131b5d
 _release="https://hermes-assets.nousresearch.com/releases/tag/canary.${_stamp}-v${_base}"
 _image="HermesLight-${_base}_canary.${_stamp}-linux"
 source=("$pkgname-$_commit-LICENSE::https://raw.githubusercontent.com/NousResearch/hermes-agent/$_commit/LICENSE")
@@ -29,8 +29,8 @@ source_x86_64=("$_release/$_image-x86_64.AppImage")
 source_aarch64=("$_release/$_image-arm64.AppImage")
 noextract=("$_image-x86_64.AppImage" "$_image-arm64.AppImage")
 sha512sums=('014b36185bae45ed5575d3c2b1eb0937d6bb8b647052bd2509a220242a39c56994d2c032b8924e3b81aab4475c15939e8247e9fff8233e33ccc289d953f2587b')
-sha512sums_x86_64=('a68c521fb2d478c5b3a185b7440427ef7342c0bac0791806c198871e37dd15e2ddd39ee6f5c97b086e1d9720a7ca7c3fda7e6b2f602013218685c26983c9c446')
-sha512sums_aarch64=('ec58f895e31cc88d25fd2815109f0500c83a74edcd7586c3a8ff81b371838931da6417f5d43012c8d7e57e8d9d995150ccd57a83dc55d873ea96de3bc53396b6')
+sha512sums_x86_64=('d1e4f40a764602541bb952416ad106cf92d91d0b2f0c486b83ff93a7aa0e6965ff8bd592ff1b7ccd6c507c1d812a64d3a11270fc5876e0149210a4ed36c9dc7d')
+sha512sums_aarch64=('48032b3b460a1fefee2007246352b9e1cc7adde516698278b210d6f0127c9a9bd4e89b59f8e8879640aee304aa4692b78142309ca4a8a96d2c52f1762ef2ffae')
 
 package() {
   local cpu=$CARCH id=com.nousresearch.hermes-light-canary
