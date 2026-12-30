@@ -2,7 +2,7 @@
 
 _pkgname=ui-craft
 pkgname=$_pkgname-bin
-pkgver=1.0.21
+pkgver=1.0.22
 pkgrel=1
 pkgdesc='Installer CLI for the UI Craft design system for AI coding agents'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ provides=("ui-craft=$pkgver")
 conflicts=('ui-craft')
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('6a77f486e0f05e38ff62aaed7473a06e0f8038dc04ccd1b9f7e1280cf1aea874')
-sha256sums_aarch64=('5eb1f55601030f186f4ac0b602fef14fac58623081bebd55b06c7d9745f53609')
+sha256sums_x86_64=('9af83699986430b39052bbc04366bc036bdd2dacba52e754dae83de796e35cfb')
+sha256sums_aarch64=('51297f1a51667cfbeade7b8c7e1dd9fdb1fdd8cf75348f006e4526cc67d1dae2')
 options=('!debug')
 
 package() {
