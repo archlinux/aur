@@ -16,7 +16,7 @@
 
 pkgname=omniroute
 pkgver=3.8.56
-pkgrel=1
+pkgrel=2
 pkgdesc='Unified AI router with 160+ providers, RTK+Caveman compression, auto fallback, MCP/A2A, desktop, PWA, and OpenAI-compatible APIs.'
 arch=('x86_64')
 url='https://omniroute.online'
@@ -25,16 +25,26 @@ depends=('nodejs>=22')
 options=('!strip' '!emptydirs')
 optdepends=(
   'nodejs-better-sqlite3: SQLite storage for local data'
+  'chromium: Chromium browser for Gemini Web and other browser-backed providers'
 )
 makedepends=('npm')
-source=("https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('4387dbcbff2ff0f8d7b703dd8488a2aebbf166d482b13cf6d8dd63f57adf6b49')
+source=(
+  "https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz"
+  'omniroute-system-chromium.patch'
+)
+sha256sums=('4387dbcbff2ff0f8d7b703dd8488a2aebbf166d482b13cf6d8dd63f57adf6b49'
+            '7f001e6dbcc9baf8cdb5e00345be7a953eee42757a5254b1e4fe8ae2edd4b1ba')
 
 build() {
   cd "${srcdir}"
 
   # Extract npm tarball (registry tarballs extract to package/)
   tar xzf "${pkgname}-${pkgver}.tgz"
+
+  # Arch packaging: let Gemini Web and the other Playwright-backed paths use
+  # the pacman-managed Chromium (optdepends) when present, instead of asking
+  # users to download a browser into ~/.cache/ms-playwright with npx.
+  patch -Np1 -d package -i "${srcdir}/omniroute-system-chromium.patch"
 
   cd package
 
