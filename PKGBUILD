@@ -1,7 +1,7 @@
 # The AUR package with the binary of the release. A release fills in pkgver and sha256sums and pushes it (see the aur job in build.yml).
 # Maintainer: Bohdan Shtoiko <nojustify.dev@gmail.com>
 pkgname=rutawave-qt-bin
-pkgver=0.0.5
+pkgver=0.0.6
 pkgrel=1
 pkgdesc='Native Qt client for YouTube Music with a Plasma widget (prebuilt)'
 arch=(x86_64)
@@ -15,7 +15,7 @@ conflicts=(rutawave-qt)
 options=(!strip !debug)
 source=("$url/releases/download/v$pkgver/rutawave-qt-$pkgver-1-x86_64.pkg.tar.zst")
 noextract=("rutawave-qt-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('af7f67d8b5836913be35a237a26f76b9ace08dece45dedf235be988a3c8bcc18')
+sha256sums=('727ae53910252b1ac0968db2cc2e838008ee85581bebd1ed5ca21360cd902d7d')
 
 package() {
   bsdtar -xf "rutawave-qt-$pkgver-1-x86_64.pkg.tar.zst" -C "$pkgdir" usr

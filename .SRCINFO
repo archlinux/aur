@@ -1,6 +1,6 @@
 pkgbase = rutawave-qt-bin
 	pkgdesc = Native Qt client for YouTube Music with a Plasma widget (prebuilt)
-	pkgver = 0.0.5
+	pkgver = 0.0.6
 	pkgrel = 1
 	url = https://github.com/NoJustify/ruta-wave-qt
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = rutawave-qt-bin
 	depends = qt6-webengine
 	optdepends = chromium: signing in; Chrome, Brave, Edge or Vivaldi work too
 	optdepends = plasma-workspace: the Plasma widget
-	provides = rutawave-qt=0.0.5
+	provides = rutawave-qt=0.0.6
 	conflicts = rutawave-qt
-	noextract = rutawave-qt-0.0.5-1-x86_64.pkg.tar.zst
+	noextract = rutawave-qt-0.0.6-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/NoJustify/ruta-wave-qt/releases/download/v0.0.5/rutawave-qt-0.0.5-1-x86_64.pkg.tar.zst
-	sha256sums = af7f67d8b5836913be35a237a26f76b9ace08dece45dedf235be988a3c8bcc18
+	source = https://github.com/NoJustify/ruta-wave-qt/releases/download/v0.0.6/rutawave-qt-0.0.6-1-x86_64.pkg.tar.zst
+	sha256sums = 727ae53910252b1ac0968db2cc2e838008ee85581bebd1ed5ca21360cd902d7d
 
 pkgname = rutawave-qt-bin
