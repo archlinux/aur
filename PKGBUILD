@@ -1,7 +1,7 @@
 # Maintainer: Denis Kopin <deng@lixun.app>
 pkgname=lixun-semantic-bin
 _pkgname=lixun-semantic
-pkgver=0.7.10
+pkgver=0.7.13
 pkgrel=1
 pkgdesc="Lixun semantic sidecar worker: dense-vector hybrid retrieval via fastembed + LanceDB"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=("$_pkgname")
 _archive="${_pkgname}-$pkgver-1-x86_64.pkg.tar.zst"
 source=("https://github.com/dengkeping/lixun/releases/download/v$pkgver/$_archive")
 noextract=("$_archive")
-sha256sums=('117bf53837f289f784a8942b7d3ca9e85d62e48d5004b725302457d2803e07c3')
+sha256sums=('740dfb1d97f309df0e768304b28d7229564169fcf9ee7a07fc5735891c48b174')
 
 package() {
   bsdtar -xf "$srcdir/$_archive" -C "$pkgdir" usr
