@@ -4,13 +4,13 @@ pkgname=froststrap-bin
 _tag='v2.0.12'
 pkgver=${_tag#v}
 pkgver=${pkgver//-/.}
-pkgrel=1
+pkgrel=2
 pkgdesc="A fork of Fishstrap/Bloxstrap, focused on performance and customization"
 arch=('x86_64')
 url="https://github.com/Froststrap/Froststrap"
 license=('MPL-2.0' 'OFL-1.1')
 options=('!strip')
-depends=('fontconfig' 'hicolor-icon-theme' 'gcc-libs' 'dbus' 'icu')
+depends=('fontconfig' 'hicolor-icon-theme' 'libgcc' 'dbus' 'icu')
 source=("https://github.com/Froststrap/Froststrap/releases/download/${_tag}/froststrap-linux-${CARCH}-archlinux.pkg.tar.zst"
     "LICENSE::https://raw.githubusercontent.com/Froststrap/Froststrap/refs/tags/${_tag}/LICENSE"
     "LICENSE-OFL::https://raw.githubusercontent.com/Froststrap/Froststrap/refs/tags/${_tag}/LICENSES/OFL-1.1.txt"

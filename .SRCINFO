@@ -1,14 +1,14 @@
 pkgbase = froststrap-bin
 	pkgdesc = A fork of Fishstrap/Bloxstrap, focused on performance and customization
 	pkgver = 2.0.12
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Froststrap/Froststrap
 	arch = x86_64
 	license = MPL-2.0
 	license = OFL-1.1
 	depends = fontconfig
 	depends = hicolor-icon-theme
-	depends = gcc-libs
+	depends = libgcc
 	depends = dbus
 	depends = icu
 	options = !strip
