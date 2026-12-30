@@ -1,7 +1,7 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 _pkgname=bowu
 pkgname=bowu-git
-pkgver=0.1.0.r142.gc732a69
+pkgver=0.1.1.r148.g37d4bb0
 pkgrel=1
 pkgdesc='Fast, Thunar-like file manager that follows your GTK theme'
 arch=('x86_64')

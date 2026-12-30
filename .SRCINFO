@@ -1,6 +1,6 @@
 pkgbase = bowu-git
 	pkgdesc = Fast, Thunar-like file manager that follows your GTK theme
-	pkgver = 0.1.0.r142.gc732a69
+	pkgver = 0.1.1.r148.g37d4bb0
 	pkgrel = 1
 	url = https://github.com/Shorin-Linux/bowu
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = bowu-git
 	depends = python-pillow
 	optdepends = vulkan-driver: draw with the GPU
 	optdepends = realesrgan-ncnn-vulkan: enlarge pictures
-	provides = bowu=0.1.0.r142.gc732a69
+	provides = bowu=0.1.1.r148.g37d4bb0
 	conflicts = bowu
 	options = !debug
 	options = !lto
