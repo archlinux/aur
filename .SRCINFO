@@ -1,24 +1,24 @@
 pkgbase = skwd-suite-bin
 	pkgdesc = Prebuilt native Skwd wallpaper suite packages
-	pkgver = 1.0.0_beta.29
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/liixini/skwd-wall
 	arch = x86_64
 	license = MIT
-	noextract = skwd-wall-v2-1.0.0_beta.29-1-x86_64.pkg.tar.zst
-	noextract = skwd-deck-1.0.0_beta.29-1-x86_64.pkg.tar.zst
-	noextract = skwd-paper-1.0.0_beta.29-1-x86_64.pkg.tar.zst
-	noextract = skwd-lens-1.0.0_beta.29-1-x86_64.pkg.tar.zst
+	noextract = skwd-wall-v2-1.0.1-1-x86_64.pkg.tar.zst
+	noextract = skwd-deck-1.0.1-1-x86_64.pkg.tar.zst
+	noextract = skwd-paper-1.0.1-1-x86_64.pkg.tar.zst
+	noextract = skwd-lens-1.0.1-1-x86_64.pkg.tar.zst
 	options = !debug
 	options = !strip
-	source_x86_64 = skwd-wall-v2-1.0.0_beta.29-1-x86_64.pkg.tar.zst::https://github.com/liixini/skwd-wall/releases/download/v1.0.0-beta.29/skwd-wall-v2-1.0.0_beta.29-1-x86_64.pkg.tar.zst
-	source_x86_64 = skwd-deck-1.0.0_beta.29-1-x86_64.pkg.tar.zst::https://github.com/liixini/skwd-wall/releases/download/v1.0.0-beta.29/skwd-deck-1.0.0_beta.29-1-x86_64.pkg.tar.zst
-	source_x86_64 = skwd-paper-1.0.0_beta.29-1-x86_64.pkg.tar.zst::https://github.com/liixini/skwd-wall/releases/download/v1.0.0-beta.29/skwd-paper-1.0.0_beta.29-1-x86_64.pkg.tar.zst
-	source_x86_64 = skwd-lens-1.0.0_beta.29-1-x86_64.pkg.tar.zst::https://github.com/liixini/skwd-wall/releases/download/v1.0.0-beta.29/skwd-lens-1.0.0_beta.29-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 538d20274401cf7847b639f35509dce859bd208f04bf78da5dc7eb05acf573a5
-	sha256sums_x86_64 = 373f44404b2f2187b82d68ecd531ba527fa1d07dc9bdf588718c2e8c164a8180
-	sha256sums_x86_64 = cb867f8a8f812ad27a7fb9f6b563cd1f71640c075e93c2f3e072eb1c00cd5584
-	sha256sums_x86_64 = 0a7022f596d5029d353c36f82d04bc8b839e5f383598b5398eed3155ce598555
+	source_x86_64 = skwd-wall-v2-1.0.1-1-x86_64.pkg.tar.zst::https://github.com/liixini/skwd-wall/releases/download/v1.0.1/skwd-wall-v2-1.0.1-1-x86_64.pkg.tar.zst
+	source_x86_64 = skwd-deck-1.0.1-1-x86_64.pkg.tar.zst::https://github.com/liixini/skwd-wall/releases/download/v1.0.1/skwd-deck-1.0.1-1-x86_64.pkg.tar.zst
+	source_x86_64 = skwd-paper-1.0.1-1-x86_64.pkg.tar.zst::https://github.com/liixini/skwd-wall/releases/download/v1.0.1/skwd-paper-1.0.1-1-x86_64.pkg.tar.zst
+	source_x86_64 = skwd-lens-1.0.1-1-x86_64.pkg.tar.zst::https://github.com/liixini/skwd-wall/releases/download/v1.0.1/skwd-lens-1.0.1-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 0bdda09afba6ce2412c7718aa7d538644959e801cd9570efc4280d68711bf7e6
+	sha256sums_x86_64 = 0b8b89e3f485572c6576bd938c6e183cd97c74d2177e9497d68582ebe8f4853b
+	sha256sums_x86_64 = b1dd3dce2b6a10db74e075e8957a659b7963f3aaaa14cbe8304afd903d060dc8
+	sha256sums_x86_64 = 26efbe87c9acbb11e8e4f0b7536627f214e3cf85c05f2a44c1755cdf3e8b885f
 
 pkgname = skwd-wall-v2-bin
 	pkgdesc = Prebuilt GPU-rendered graphical client for the Skwd wallpaper suite v2
@@ -31,7 +31,8 @@ pkgname = skwd-wall-v2-bin
 	depends = wayland
 	optdepends = skwd-lens-bin: semantic wallpaper search
 	optdepends = skwd-paper-plasma: KDE Plasma wallpaper integration
-	provides = skwd-wall-v2=1.0.0_beta.29
+	optdepends = zenity: file chooser when no desktop portal provides one
+	provides = skwd-wall-v2=1.0.1
 	conflicts = skwd-wall-v2
 
 pkgname = skwd-deck-bin
@@ -40,16 +41,19 @@ pkgname = skwd-deck-bin
 	depends = gcc-libs
 	depends = skwd-paper-bin
 	optdepends = skwd-deck-steamworks: Steam Client Workshop backend
-	optdepends = skwd-drawing-model: default models for Drawing
+	optdepends = skwd-drawing-model: most accurate Drawing models, made for a graphics card
+	optdepends = skwd-drawing-model-light: lighter Drawing models that run on the processor
 	optdepends = skwd-lens-bin: semantic wallpaper search
 	optdepends = steamcmd: alternative Steam Workshop backend
-	provides = skwd-deck=1.0.0_beta.29
+	provides = skwd-deck=1.0.1
 	conflicts = skwd-deck
 
 pkgname = skwd-paper-bin
 	pkgdesc = Prebuilt still, video, and Wallpaper Engine renderers for Skwd
 	depends = alsa-lib
 	depends = dav1d
+	depends = fontconfig
+	depends = freetype2
 	depends = gcc-libs
 	depends = libdrm
 	depends = libglvnd
@@ -61,7 +65,7 @@ pkgname = skwd-paper-bin
 	depends = vulkan-icd-loader
 	depends = wayland
 	depends = zlib
-	provides = skwd-paper=1.0.0_beta.29
+	provides = skwd-paper=1.0.1
 	conflicts = skwd-paper
 
 pkgname = skwd-lens-bin
@@ -69,5 +73,5 @@ pkgname = skwd-lens-bin
 	depends = gcc-libs
 	depends = skwd-lens-model
 	depends = skwd-lens-model
-	provides = skwd-lens=1.0.0_beta.29
+	provides = skwd-lens=1.0.1
 	conflicts = skwd-lens
