@@ -1,7 +1,7 @@
-# Maintainer: Adam Mladý <admin@elevated.ovh>
+# Maintainer: Adam Mladý <adam.mlady@elevated.red>
 
 pkgname=waycentral-git
-pkgver=1.4.2_r1_gcc191c9
+pkgver=1.4.2_r2_gd0dbfb3
 pkgrel=1
 pkgdesc="Centralized Program for Waybar Custom Modules (clock, updates, volume, music, network, GPU, tray, ...) with a C library"
 arch=('x86_64' 'aarch64')
