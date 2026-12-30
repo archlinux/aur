@@ -1,6 +1,6 @@
 pkgbase = opencomic
 	pkgdesc = Comic and Manga reader, written with Node.js and using Electron.
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://opencomic.app/
 	arch = aarch64
@@ -15,11 +15,11 @@ pkgbase = opencomic
 	depends = nodejs
 	depends = vulkan-icd-loader
 	conflicts = opencomic
-	source = opencomic-2.0.1.tar.gz::https://github.com/ollm/OpenComic/archive/refs/tags/v2.0.1.tar.gz
+	source = opencomic-2.0.2.tar.gz::https://github.com/ollm/OpenComic/archive/refs/tags/v2.0.2.tar.gz
 	source = opencomic.js
 	source = opencomic.sh
-	sha256sums = 55459b0854ee14700fd00b7c0d5c86b339df1140907a9749202a30548ac9ccae
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = b67a6bafcd2ed221d332840cd071e3a84a072f0d2c507d45eaf3e4fad486ac90
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = opencomic
