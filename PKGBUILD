@@ -1,6 +1,6 @@
 # Maintainer: robertfoster
 pkgname=agentgateway-bin
-pkgver=1.8.1 # renovate: datasource=github-releases depName=agentgateway/agentgateway
+pkgver=1.9.0 # renovate: datasource=github-releases depName=agentgateway/agentgateway
 pkgrel=1
 pkgdesc="Next Generation Agentic Proxy for AI Agents and MCP servers"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ sha256sums=('ccbf401f366bd723ff37c7ff726861addc4f023acfd13947c4154fd1865aaca8'
             '27f129b0434a4bb00a276f9c391dab3280cf9c657fefd1b358aded52c7937afb'
             '1ade18462998f6f52b533bb423803c2d41c8b944bf2528d6de9302ee9163a583'
             '4c6940d0a7de2eee1a6dbeb830d896c7ed5494df9aef0f9762b0d5509dc216d8')
-sha256sums_x86_64=('69ed119d794b772eaeab84e7384043a8557c3b336c7a1988284ad682549bb191')
-sha256sums_aarch64=('c80655859647440468679f93644503860ac232016ebda57364db57cfc22c4a5e')
+sha256sums_x86_64=('7116cbf0095f142ed3c614aea80fb6738c917097038282fc30b0e30654d7c72c')
+sha256sums_aarch64=('7eeb2ae5cd373e01a01decff8372191011cecbde9134b63325a43246b6a42a8a')
 
 package() {
   if [ "${CARCH}" = "x86_64" ]; then
