@@ -1,6 +1,6 @@
 pkgbase = python-openbrowser-ai
 	pkgdesc = Agentic browser automation for AI agents using raw CDP
-	pkgver = 0.1.263
+	pkgver = 0.1.269
 	pkgrel = 1
 	url = https://github.com/billy-enrizky/openbrowser-ai
 	arch = any
@@ -55,7 +55,7 @@ pkgbase = python-openbrowser-ai
 	optdepends = python-google-auth-oauthlib: Gmail integration authentication
 	optdepends = python-google-api-python-client: Gmail integration API client
 	optdepends = python-tiktoken: token counting in the DOM extraction playground
-	source = python-openbrowser-ai-0.1.263.tar.gz::https://files.pythonhosted.org/packages/source/o/openbrowser-ai/openbrowser_ai-0.1.263.tar.gz
-	sha256sums = 1ff1d17613a08164defe60accd566077cf5c74e476671bf4b6a466f580b28f48
+	source = python-openbrowser-ai-0.1.269.tar.gz::https://files.pythonhosted.org/packages/source/o/openbrowser-ai/openbrowser_ai-0.1.269.tar.gz
+	sha256sums = 268862e5b7020caebcfab760a92469bbf14cc191283d961d276f6db468988b7e
 
 pkgname = python-openbrowser-ai
