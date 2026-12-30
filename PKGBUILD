@@ -1,5 +1,5 @@
 pkgname=cycler-bin
-pkgver=master
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Cell-level battery cycle testing: charge, discharge and capacity measurement'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ options=('!debug')
 _asset=cycler-v$pkgver
 source_x86_64=("$_asset-x86_64-unknown-linux-gnu.tar.gz::https://github.com/v0l/cycler/releases/download/v$pkgver/$_asset-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_asset-aarch64-unknown-linux-gnu.tar.gz::https://github.com/v0l/cycler/releases/download/v$pkgver/$_asset-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('20fce2e72f5692754a345c6c1e5c7e026f4000dcc719aed6e8287a81d6bd6ad9')
-sha256sums_aarch64=('60d0f169147d3cfb99ead78505fe4f989e83ad08c27ba6404ea3ab14c5fb3d45')
+sha256sums_x86_64=('cab77e6c34dccf1b731697410b036cbdfba66cba4cc5c1ec2b4f9ed90c4f2c2d')
+sha256sums_aarch64=('0d2604855a56dde5110375808af489293780175528d9afcb37fe67bb5bf63a27')
 
 package() {
     cd "$srcdir/$_asset-$CARCH-unknown-linux-gnu"
