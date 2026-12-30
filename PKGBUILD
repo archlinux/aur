@@ -1,5 +1,5 @@
 pkgname=atomsk-shell
-pkgver=0.7.2
+pkgver=0.7.3
 pkgrel=1
 pkgdesc='Hyprland and Quickshell desktop environment with dynamic theming'
 arch=('any')
@@ -71,7 +71,7 @@ backup=('etc/pam.d/atomsk-lock')
 conflicts=('hyprism-shell' 'hyprism-shell-git')
 replaces=('hyprism-shell')
 source=("atomsk-shell-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('91787d064c280d658d6c2d2f551f500c3b9b0c89f790702d288a5da6bacd721c')
+sha256sums=('4ce3ce5c2a615d485ae17961ed324f74e18d6071bb339a68eaee9071951db758')
 
 package() {
   cd "atomsk-${pkgver}"
