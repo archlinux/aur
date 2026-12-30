@@ -1,0 +1,5 @@
+[ztabb-bin]
+source = "github"
+github = "alaleks/ztabb"
+use_latest_release = true
+prefix = "v"

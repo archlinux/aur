@@ -1,0 +1,18 @@
+pkgbase = ztabb-bin
+	pkgdesc = A fast, lightweight terminal in Zig
+	pkgver = 0.0.35
+	pkgrel = 1
+	url = https://github.com/alaleks/ztabb
+	arch = x86_64
+	license = MIT
+	provides = ztabb
+	conflicts = ztabb
+	options = !strip
+	source = README-0.0.35.md::https://raw.githubusercontent.com/alaleks/ztabb/v0.0.35/README.md
+	source = LICENSE-0.0.35::https://raw.githubusercontent.com/alaleks/ztabb/v0.0.35/LICENSE
+	sha256sums = 58bc796a9881676436bbc38ea0274e95e0f51bad44e4a70cf76bf0245263ea38
+	sha256sums = bfcbec376b7c89904a1a3ce18e42ad9302d84d1d06037cb673993048d1835e9d
+	source_x86_64 = ztabb-x86_64-0.0.35.tgz::https://github.com/alaleks/ztabb/releases/download/v0.0.35/ztabb-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 7a8b00725b5b6e9520e930edaabf51403e748a510363e36fc2a6087bf4726349
+
+pkgname = ztabb-bin
