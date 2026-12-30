@@ -2,12 +2,12 @@
 
 pkgname=rpgmakerdecrypter-bin
 pkgver=3.0.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Tool for decrypting and extracting RPG Maker encrypted archives and files'
 arch=('x86_64')
 url='https://github.com/uuksu/RPGMakerDecrypter'
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'zlib')
+depends=('glibc' 'libgcc' 'libstdc++' 'zlib')
 provides=('rpgmakerdecrypter')
 conflicts=('rpgmakerdecrypter')
 options=('!strip')

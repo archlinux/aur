@@ -1,12 +1,13 @@
 pkgbase = rpgmakerdecrypter-bin
 	pkgdesc = Tool for decrypting and extracting RPG Maker encrypted archives and files
 	pkgver = 3.0.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/uuksu/RPGMakerDecrypter
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	provides = rpgmakerdecrypter
 	conflicts = rpgmakerdecrypter
