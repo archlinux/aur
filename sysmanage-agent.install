@@ -7,4 +7,7 @@
 # its own copy of the rules in /etc/sudoers.d).
 post_upgrade() {
     /usr/bin/sysmanage-agent-helper grant-migrate >/dev/null 2>&1 || true
+    # A rules file pacman kept gets the root helper's new sections, with
+    # their defaults; nothing already in it changes.
+    /usr/bin/sysmanage-agent-helper upgrade-rules || true
 }

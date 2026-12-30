@@ -20,13 +20,12 @@
 #   aiohttp      -> python-aiohttp
 #   cryptography -> python-cryptography
 #   psutil       -> python-psutil
-#   bcrypt       -> python-bcrypt
 #   aiofiles     -> python-aiofiles
 #   SQLAlchemy   -> python-sqlalchemy
 #   alembic      -> python-alembic
 #   defusedxml   -> python-defusedxml
 pkgname=sysmanage-agent
-pkgver=3.16.1.24
+pkgver=3.16.1.71
 pkgrel=1
 pkgdesc="Cross-platform system management agent for SysManage"
 arch=('any')
@@ -36,7 +35,6 @@ depends=(
     'python>=3.11'
     'python-aiohttp'
     'python-yaml'
-    'python-bcrypt'
     'python-psutil'
     'python-cryptography'
     'python-websockets'
@@ -58,7 +56,7 @@ options=('!strip' '!debug')
 backup=('etc/sysmanage-agent.yaml' 'etc/sysmanage-agent-helper.json')
 install=sysmanage-agent.install
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('2a0318b57aa2d28c8406d4ae79bb846b1ff0a8dac8c8f2a034c2a6f22918e9c2')
+sha256sums=('6285bec5966b40e4e7378bd8f22adc0b35716bb06a02341960ba12552be05afb')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
