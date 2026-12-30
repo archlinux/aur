@@ -1,14 +1,14 @@
 pkgbase = nodejs-appium-relaxed-caps-plugin
 	pkgdesc = An Appium 2.0 plugin that loosens requirements for vendor prefixes on caps
-	pkgver = 4.0.2
+	pkgver = 4.0.3
 	pkgrel = 1
 	url = https://www.npmjs.com/package/@appium/relaxed-caps-plugin
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = nodejs-appium-relaxed-caps-plugin-4.0.2.tgz
-	source = nodejs-appium-relaxed-caps-plugin-4.0.2.tgz::https://registry.npmjs.org/@appium/relaxed-caps-plugin/-/relaxed-caps-plugin-4.0.2.tgz
-	sha256sums = 71c3b1104cc3856a02635d9cd18c494ce1edb100ef2fd35fc6ef24bfd14270a0
+	noextract = nodejs-appium-relaxed-caps-plugin-4.0.3.tgz
+	source = nodejs-appium-relaxed-caps-plugin-4.0.3.tgz::https://registry.npmjs.org/@appium/relaxed-caps-plugin/-/relaxed-caps-plugin-4.0.3.tgz
+	sha256sums = b4f8752a07b42c136ebd36a47be1fc5fb729d8ee6a20a92d49de9c3754d0364f
 
 pkgname = nodejs-appium-relaxed-caps-plugin
