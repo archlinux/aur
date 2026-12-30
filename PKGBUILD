@@ -2,7 +2,7 @@
 
 pkgname=aspell-ml
 pkgver=0.04_1
-pkgrel=1
+pkgrel=2
 pkgdesc="Malayalam dictionary for aspell"
 arch=("any")
 url="https://gitlab.com/smc/spellcheck"
