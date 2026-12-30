@@ -1,6 +1,6 @@
 pkgbase = chsrc-git
 	pkgdesc = A cli tool to change source for every software on every platform
-	pkgver = 20261217.r2257.84e06401
+	pkgver = 20261230.r2268.d8c13ef9
 	pkgrel = 1
 	url = https://github.com/RubyMetric/chsrc
 	arch = x86_64
