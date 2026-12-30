@@ -1,7 +1,7 @@
 pkgbase = tree-sitter-zig
 	pkgdesc = Zig grammar for tree-sitter
-	pkgver = 1.1.2
-	pkgrel = 3
+	pkgver = 2.0.0
+	pkgrel = 1
 	url = https://github.com/tree-sitter-grammars/tree-sitter-zig
 	arch = i686
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = tree-sitter-zig
 	depends = glibc
 	provides = libtree-sitter-zig.so
 	options = staticlibs
-	source = tree-sitter-zig-1.1.2-src.tar.gz::https://github.com/tree-sitter-grammars/tree-sitter-zig/archive/refs/tags/v1.1.2.tar.gz
-	sha256sums = 612d67059faa90ec7691e5d786d70d8f7c2c8b15b83de901b9b801122ad4cf25
+	source = tree-sitter-zig-2.0.0-src.tar.gz::https://github.com/tree-sitter-grammars/tree-sitter-zig/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = 2152758ecf11458b9f7d8e6f25d7ef451634b5bd9a31173d5092b368278152e6
 
 pkgname = tree-sitter-zig

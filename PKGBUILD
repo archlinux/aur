@@ -1,8 +1,8 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=tree-sitter-zig
-pkgver=1.1.2
-pkgrel=3
+pkgver=2.0.0
+pkgrel=1
 pkgdesc="Zig grammar for tree-sitter"
 arch=('i686' 'x86_64')
 url="https://github.com/tree-sitter-grammars/tree-sitter-zig"
@@ -13,7 +13,7 @@ makedepends=('nodejs' 'tree-sitter-cli')
 provides=('libtree-sitter-zig.so')
 options=('staticlibs')
 source=("$pkgname-$pkgver-src.tar.gz::https://github.com/tree-sitter-grammars/tree-sitter-zig/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('612d67059faa90ec7691e5d786d70d8f7c2c8b15b83de901b9b801122ad4cf25')
+sha256sums=('2152758ecf11458b9f7d8e6f25d7ef451634b5bd9a31173d5092b368278152e6')
 
 
 build() {
