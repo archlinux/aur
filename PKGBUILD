@@ -2,13 +2,14 @@
 
 _pkgname="rillway"
 pkgname="$_pkgname-git"
-pkgver=r104.422a3f1
+pkgver=r121.0742623
 pkgrel=1
 pkgdesc="A Wayland desktop shell built with Rust and Slint"
 arch=('x86_64')
 url="https://github.com/eliteSchwein/rillway"
-# Rillway itself has no license file yet. MIT covers the matugen templates, OFL-1.1 the font.
-license=('LicenseRef-rillway' 'MIT' 'OFL-1.1')
+# Rillway itself has no license file yet. MIT covers the matugen templates, OFL-1.1 the font,
+# Unicode-3.0 the names of the emojis.
+license=('LicenseRef-rillway' 'MIT' 'OFL-1.1' 'Unicode-3.0')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 
@@ -52,6 +53,7 @@ optdepends=(
   'uwsm: start the compositor so that the user service works'
   'vulkan-icd-loader: Vulkan renderer for the windowed preview'
   'wireplumber: audio status and volume'
+  'wtype: paste emojis into the focused window'
   'xdg-desktop-portal: file dialogs in the settings'
   'xdg-desktop-portal-hyprland: screen sharing with the picker of Rillway'
   'yay: available updates from the AUR'
@@ -99,4 +101,5 @@ package() {
   install -Dm644 README.md deploy.example.cfg -t "$pkgdir/usr/share/doc/$pkgname/"
   install -Dm644 matugen/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE.matugen"
   install -Dm644 ui/fonts/OFL.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE.font"
+  install -Dm644 emojis/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE.emojis"
 }
