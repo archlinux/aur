@@ -1,6 +1,6 @@
 pkgbase = ytuff-bin
 	pkgdesc = Terminal music player for local files and YouTube Music
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://github.com/life2harsh/ytuff
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = ytuff-bin
 	depends = gtk3
 	depends = libgcc
 	depends = libsoup3
-	depends = openssl
+	depends = openssl-3
 	depends = webkit2gtk-4.1
 	provides = ytuff
 	conflicts = ytuff
-	source = https://github.com/life2harsh/ytuff/releases/download/v1.0.4/ytuff-linux-x86_64-arch.tar.gz
-	sha256sums = bcc52d508f3d5cfc0d3b80ac6971ee7fc14193084aa81128f7dc82d982e1fe8c
+	source = https://github.com/life2harsh/ytuff/releases/download/v1.0.5/ytuff-linux-x86_64-arch.tar.gz
+	sha256sums = 96c3e0f2f3a3fe74e0e20996728d98fff2ace9f2e3f8a639ce69b9deac0aeae4
 
 pkgname = ytuff-bin
