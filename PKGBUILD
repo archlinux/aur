@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=forge-tui-bin
-pkgver=0.7.2
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Terminal workspace with a file manager, Git client, code search and embedded shell"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/creatur
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/forge-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/forge-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('bc43fd555713424bee7df82de5698d081b41e485dcf2fede48478260812d9999')
-sha256sums_x86_64=('ec00b6931d66bf0f983c1faa1697b7d5a3c0459bb7de596f0394022c21e3c402')
-sha256sums_aarch64=('659e59f7020da90c9c99d2cd4e94752092b5ee1ae190b07bad3b04de091786c2')
+sha256sums_x86_64=('ae126ada7cc28d1fa00f738469814a8e7b01d5cfbaf640b48e216a4ad8312326')
+sha256sums_aarch64=('9184b0b4d3b0a6dd175fb738d866f0d50a16cf0c099632777b5520e9c96eda01')
 
 package() {
   install -Dm755 "forge" "${pkgdir}/usr/bin/forge-tui"
