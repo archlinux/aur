@@ -1,12 +1,12 @@
 # Maintainer: PandaDEV <contact@pandadev.net>
 pkgname=dbdelve-bin
 pkgver=0.10.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A modern and performant database client for PostgreSQL, MySQL and SQLite'
 arch=('x86_64' 'aarch64')
 url='https://github.com/ShayanAbbas1/dbdelve'
 license=('MIT' 'OFL-1.1')
-depends=('glibc' 'gcc-libs' 'hicolor-icon-theme' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
+depends=('glibc' 'libgcc' 'libstdc++' 'hicolor-icon-theme' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
          'libglvnd' 'vulkan-icd-loader' 'wayland')
 optdepends=('org.freedesktop.secrets: store database passwords in a Secret Service keyring'
             'xdg-desktop-portal: file export dialogs')

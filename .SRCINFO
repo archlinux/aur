@@ -1,14 +1,15 @@
 pkgbase = dbdelve-bin
 	pkgdesc = A modern and performant database client for PostgreSQL, MySQL and SQLite
 	pkgver = 0.10.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ShayanAbbas1/dbdelve
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	license = OFL-1.1
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = hicolor-icon-theme
 	depends = libxcb
 	depends = libxkbcommon
