@@ -1,6 +1,6 @@
 pkgbase = powerdeck-bin
 	pkgdesc = Set up and run Elgato Stream Decks, with animated keys and a GTK window (already built)
-	pkgver = 0.1.4.0
+	pkgver = 0.1.5.0
 	pkgrel = 1
 	url = https://github.com/flajann2/powerdeck
 	arch = x86_64
@@ -20,14 +20,14 @@ pkgbase = powerdeck-bin
 	depends = wayland
 	depends = zeromq
 	depends = zlib
-	optdepends = wtype: keystrokes in Hyprland and Sway
+	optdepends = wtype: characters not on your keyboard layout, in Hyprland and Sway
 	optdepends = xdotool: keystrokes in X11
 	optdepends = xorg-xprop: pages for applications in X11
-	provides = powerdeck=0.1.4.0
+	provides = powerdeck=0.1.5.0
 	conflicts = powerdeck
 	options = !debug
 	options = !strip
-	source = https://github.com/flajann2/powerdeck/releases/download/v0.1.4.0/powerdeck-0.1.4.0-1-linux-x86_64.tar.gz
-	sha256sums = ce7a0c0abad2be1c41d102f61ecc1b93154da3733463fe1828a2de3fd6cba9d8
+	source = https://github.com/flajann2/powerdeck/releases/download/v0.1.5.0/powerdeck-0.1.5.0-1-linux-x86_64.tar.gz
+	sha256sums = a6d7199e5c8402b497029717961e5d6670ff09a15ab65599625c34aed9fb04e6
 
 pkgname = powerdeck-bin
