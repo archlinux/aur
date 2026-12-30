@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=cc-manager-git
 _pkgname=cc-manager
-pkgver=0.3.1_r1_ge17c90b
+pkgver=0.3.1_r2_gc6b6d04
 pkgrel=1
 pkgdesc='Terminal dashboard that runs all your Claude Code sessions in one terminal, hosted by tmux (git version)'
 arch=('x86_64' 'aarch64')
