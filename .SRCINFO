@@ -1,7 +1,7 @@
 pkgbase = calf-gui
 	pkgdesc = LV2 plug-in suite and standalone Jack host - GUI enabled
 	pkgver = 0.90.9
-	pkgrel = 1
+	pkgrel = 2
 	url = http://calf-studio-gear.org
 	arch = x86_64
 	groups = lv2-plugins
@@ -14,13 +14,14 @@ pkgbase = calf-gui
 	depends = cairo
 	depends = expat
 	depends = fluidsynth
-	depends = gcc-libs
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = glibc
 	depends = gtk2
 	depends = hicolor-icon-theme
 	depends = jack
+	depends = libgcc
+	depends = libstdc++
 	provides = calf
 	conflicts = calf
 	source = git+https://github.com/calf-studio-gear/calf#tag=0.90.9
