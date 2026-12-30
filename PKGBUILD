@@ -3,13 +3,13 @@
 
 pkgname="deezer"
 pkgver=8.0.10
-pkgrel=1
+pkgrel=2
 
 # Keep this in sync with the formatter version used by aunetx/deezer-linux.
 # The upstream patches are easier to apply when the extracted Deezer JS/HTML
 # has been formatted with the same Prettier version.
 _prettier_ver=3.5.3
-_mpris_ver=2.2.3
+_mpris_ver=2.2.4
 
 # Commit hash for aunetx/deezer-linux patches.
 _patch_commit=fcf1972d0c2195a78d92306b5a2ddadd1965e714
@@ -77,9 +77,9 @@ sha256sums=('21215c49c3b7a3720fc8dad523cb6a384f2432fa5436e4399db8478e774dd96b'
             '951c80c9dc4848b31a5fcc9655b005f3a218b1ff735396168c13922ac658c83b'
             'fe9bab50ef433516105ed2f2c349736c0be87c2f75f8d18bf1f011b2115019c1'
             '14841de7b71a93123d22997db22d088debb13976778d869e3622199108e85b4b'
-            '20c3254c49975b05fe76b6ef650c9db93c5f028ac9e9c9e62c89762acc7076d0'
-            '1c2449ab478c99ad8b5f6ba545eeb778d279f20a72e64bd6694485c7766d1876'
-            'c18f6d106d5a9320b520c441c5d232ff8f8ce61a98babfd1eb29378e8b68f803'
+            '282cccb47d5b1926074e6484ea4bc5aeaa9f5cbd28db9cbf21fc7aa7b227facd'
+            '094fd95f317e0bdc55eb2bfa8749d62b283a6090ef4cc8d6dcfaf68354e97339'
+            '7b11dd0d4c1994fb503cb1224e4b8bc8f8002f99c523deba6b2db845b73170ef'
             '655681a094721af8fba69b729b8276ee345e5aac99239726c3e53039b0811cef'
             'db502aaa9d9ae84bd38cdba4d96d267d97e1e0e6ef8e2249c1f62652ae6e1e3f'
             'f07df06e56552116ad15bb8ee1c01dede0947dcfeb763a0ddeb8d87732c37f40'
