@@ -1,7 +1,7 @@
 pkgbase=zestlogin
 pkgname=('zestlogin' 'zestsecrets')
-pkgver=0.1.4
-_tag=v0.1.4
+pkgver=0.1.5
+_tag=v0.1.5
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/lemonxah/zestlogin"
@@ -18,7 +18,7 @@ makedepends=(
   'wayland'
 )
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('b1fa3f0a3a76583ab10e4c8a9fd6940d750e494a7d479aedf680a495a0f31951')
+sha256sums=('14ac9fea832cf647812e6950e7adee7ec68b604e6f5ee9b782039443ef4aa414')
 
 prepare() {
   cd "$pkgbase-${_tag#v}"
