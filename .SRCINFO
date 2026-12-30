@@ -1,6 +1,6 @@
 pkgbase = gvm-libs
 	pkgdesc = greenbone-vulnerability-manager libraries
-	pkgver = 23.23.0
+	pkgver = 23.24.0
 	pkgrel = 1
 	url = https://github.com/greenbone/gvm-libs
 	arch = x86_64
@@ -32,10 +32,10 @@ pkgbase = gvm-libs
 	provides = libgvm_osp.so=23-64
 	provides = libgvm_util.so=23-64
 	replaces = openvas-libraries
-	source = gvm-libs-23.23.0.tar.gz::https://github.com/greenbone/gvm-libs/archive/v23.23.0.tar.gz
-	source = gvm-libs-23.23.0.tar.gz.asc::https://github.com/greenbone/gvm-libs/releases/download/v23.23.0/gvm-libs-23.23.0.tar.gz.asc
+	source = gvm-libs-23.24.0.tar.gz::https://github.com/greenbone/gvm-libs/archive/v23.24.0.tar.gz
+	source = gvm-libs-23.24.0.tar.gz.asc::https://github.com/greenbone/gvm-libs/releases/download/v23.24.0/gvm-libs-23.24.0.tar.gz.asc
 	validpgpkeys = 8AE4BE429B60A59B311C2E739823FAA60ED1E580
-	sha512sums = 174409506f7043c6d9eabecb5af8bdaf76a17bb748f1836b8c2a672a9cbc964cd0838441d7811e5c9255df056c809632973cf2919880d5c93acddcfafee4f729
+	sha512sums = 27ff5dfc8f2fe303436704e7fc0b2dab4cff9cfce4e3f111a2dc1af764569e9bd6f0632fcadf23cf882ea9e567d2935081069e5070847761801e57950b2cb525
 	sha512sums = SKIP
 
 pkgname = gvm-libs

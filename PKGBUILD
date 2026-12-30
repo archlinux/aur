@@ -6,7 +6,7 @@
 ## GPG key: https://greenbone.net/GBCommunitySigningKey.asc
 
 pkgname=gvm-libs
-pkgver=23.23.0
+pkgver=23.24.0
 pkgrel=1
 pkgdesc='greenbone-vulnerability-manager libraries'
 arch=('x86_64')
@@ -41,7 +41,7 @@ provides=(
 replaces=('openvas-libraries')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.asc")
-sha512sums=('174409506f7043c6d9eabecb5af8bdaf76a17bb748f1836b8c2a672a9cbc964cd0838441d7811e5c9255df056c809632973cf2919880d5c93acddcfafee4f729'
+sha512sums=('27ff5dfc8f2fe303436704e7fc0b2dab4cff9cfce4e3f111a2dc1af764569e9bd6f0632fcadf23cf882ea9e567d2935081069e5070847761801e57950b2cb525'
             'SKIP')
 validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # GVM Transfer Integrity
 
