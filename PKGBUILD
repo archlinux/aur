@@ -1,15 +1,15 @@
 # Maintainer: Nikolas Koesling <nikolas@koesling.info>
 
 pkgname=ncfuse-dolphin
-pkgver=0.4.0
-pkgrel=2
+pkgver=0.4.1
+pkgrel=1
 pkgdesc='Dolphin integration for ncfuse: keep on device / free up space menu and sync state emblems'
 arch=('x86_64' 'aarch64')
-url='https://gitlab.com/NikolasK-source/ncfuse'
+url='https://gitlab.com/nikolask-source-apps/ncfuse'
 license=('GPL-3.0-only')
 depends=('ncfuse' 'dolphin' 'kio' 'qt6-base' 'hicolor-icon-theme' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'git')
-source=("git+https://gitlab.com/NikolasK-source/ncfuse.git#tag=v${pkgver}")
+source=("git+https://gitlab.com/nikolask-source-apps/ncfuse.git#tag=v${pkgver}")
 sha256sums=('SKIP')
 
 build() {
