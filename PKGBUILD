@@ -1,6 +1,6 @@
 pkgname=zaptide
-pkgver=1.0.0
-pkgrel=2
+pkgver=1.1.0
+pkgrel=1
 pkgdesc="Fast, native WhatsApp client in Rust, GTK4 and libadwaita"
 arch=('x86_64')
 url="https://github.com/luminusOS/zaptide"
@@ -24,7 +24,7 @@ depends=(
   'pango'
   'sqlcipher'
 )
-makedepends=('cargo' 'cmake' 'gettext' 'pkgconf' 'rust>=1.98')
+makedepends=('blueprint-compiler' 'cargo' 'cmake' 'gettext' 'pkgconf' 'rust>=1.98')
 optdepends=(
   'gst-libav: additional video codecs'
   'org.freedesktop.secrets: store the archive encryption key'
@@ -33,7 +33,7 @@ optdepends=(
 conflicts=('zaptide-bin' 'zaptide-git')
 options=('!debug' '!lto')
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cb73712d79c072129d7256546e8ef6bdb3b518938e682bb6cd332146bd384e3e')
+sha256sums=('dc07ebd7fd767bc87fce70d7c62270f4692b9b71b893ba91fcd21f52534dbc5a')
 
 prepare() {
   cd "zaptide-${pkgver}"
