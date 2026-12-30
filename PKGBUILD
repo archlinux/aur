@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=localsend-gtk-git
 _pkgname=localsend-gtk
-pkgver=1.19.2_r1_ga568ade
+pkgver=1.19.2_r2_g5558a12
 pkgrel=1
 pkgdesc='Share files to nearby devices, GTK 4 rewrite of the LocalSend desktop app (git version)'
 arch=('x86_64' 'aarch64')
