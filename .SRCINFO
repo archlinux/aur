@@ -1,7 +1,7 @@
 pkgbase = ellinify-bin
 	pkgdesc = Safely install and restore Greek game localizations (prebuilt)
 	pkgver = 0.1.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://ellinify.remiservices.uk/
 	arch = x86_64
 	license = MIT
@@ -19,7 +19,11 @@ pkgbase = ellinify-bin
 	conflicts = ellinify
 	source = ellinify-0.1.3.deb::https://github.com/RemiZlatinis/ellinify/releases/download/v0.1.3/Ellinify_0.1.3_amd64.deb
 	source = ellinify-LICENSE::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v0.1.3/LICENSE
+	source = ellinify-64.png::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v0.1.3/src-tauri/icons/64x64.png
+	source = ellinify-1024.png::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v0.1.3/assets/brand/icon-1024.png
 	sha256sums = 5c9abcedeaf041d025a44cffbf020f829b5042540bb773e6aa1196be5ee496ce
 	sha256sums = 943a22d07dd6d2f92e2af730c3944ecaba938853fb3a983afd43437a83ed6398
+	sha256sums = 3e590afb3d16655b5982e0de89f10add5b36bfe6d0421a1ce39325a78947f8f2
+	sha256sums = 4b08a9b20836b01ae5ab5df88d86506141646193ede004e969da83bfdbbc3da1
 
 pkgname = ellinify-bin
