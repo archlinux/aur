@@ -9,7 +9,7 @@ export DEBUG_CXXFLAGS="-g1"
 
 _pkgname=exdesktop
 pkgname="$_pkgname-git"
-pkgver=7.5.3.3.r0.gfc5cc68
+pkgver=7.5.4.1.r13.ge5f576cd
 pkgrel=1
 pkgdesc='Unofficial Telegram Desktop fork with exteraGram features, channel feed and Python plugins (git version)'
 arch=('x86_64')
@@ -102,11 +102,11 @@ _td_commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
 # Dockerfile.
 _tlottie_commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
 _we_commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
-_tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
+_tinyasr_commit=bd8e59900de75a18ce1dc0041d6afb703a53c117
 _tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
 _tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
 _tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
-_patches_commit=9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b
+_patches_commit=cd9c2782daac50d674a02c696dae4d257a1ea4b2
 
 source=(
 	"$_pkgsrc"::"git+$url.git${_commit:+#commit=$_commit}${_commit:-${_branch:+#branch=$_branch}}"
@@ -125,7 +125,7 @@ sha256sums=('SKIP'
             '142098b7cb73193e14c5b37b014ee8f95e92ceceb4558cf5a89b7f8292d8b0c9'
             'e314c632a3d2029ad41e1dabdb978fd5b90e3dea1c1fca57d58a407b6c68b4b7'
             'b930f701b1ab75075f3239b8bcdd3896eaa560f22e98d878bc0d5c846e8e895c'
-            '21466c392c99058eef7356e00b92c9ef52482ee815fffef99049d3eb9e496ec7'
+            '3c0891e1faed6c0a67b8e16c0cafd2e1c927b3664b773a5fb846e21fa8618b47'
             '73213bfaae033d9765c5af02a9119ad5891a0b19662da8263d7f78e402e7635b'
             'aff05a83c0e19c1d7053b19a44d0bc8a685c38dbc85da934883262d649ec73a0'
             '9de6f5a9473a56426b92a460884273abe60234c057ea5db7883cc52eea5c83c3'
