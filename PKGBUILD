@@ -3,13 +3,13 @@
 pkgname=fastme
 _pkgname=FastME
 pkgver=2.1.6.3
-pkgrel=1
+pkgrel=3
 arch=('x86_64')
 pkgdesc="a comprehensive, accurate and fast distance-based phylogeny inference program \
 	 https://doi.org/10.1093/molbev/msv150"
 url='http://www.atgc-montpellier.fr/fastme/usersguide.php'
 license=('GPL3')
-depends=('gcc-libs' 'glibc')
+depends=('libgomp' 'glibc')
 makedepends=('make' 'autoconf')
 source=("${pkgname}-${pkgver}.tgz::https://gite.lirmm.fr/atgc/${_pkgname}/-/archive/v${pkgver}/${_pkgname}-v${pkgver}.tar.gz")
 sha1sums=('a643d3943816369c6f07ef0092ccafb5820f7063')
