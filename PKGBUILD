@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach
-pkgver=1.0.10
+pkgver=1.0.11
 pkgrel=1
-_tag=1.0.10
+_tag=1.0.11
 pkgdesc='Lightweight pure-Rust Wayland stacking compositor (custom DRM/GBM/EGL/GLES2 stack, zero libxkbcommon)'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -18,7 +18,7 @@ optdepends=(
 options=('!lto')
 backup=('etc/xdg/gefach/rc.xml' 'etc/xdg/gefach/menu.xml' 'etc/xdg/gefach/themerc-override')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('2c89bf03e2e3c29ebfd6f60ff5bce3b619bf8a9cd5b77dcbdc6a4c1d19bb4617')
+sha256sums=('0dc8449916046345d9991157307a92fc1e610cadcfbef35715b171be1d94dcda')
 
 prepare() {
   cd "Gefach-${_tag#v}"
