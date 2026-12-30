@@ -1,6 +1,6 @@
 pkgbase = logchef-bin
 	pkgdesc = Self-hosted log analytics for ClickHouse, VictoriaLogs and Grafana Loki
-	pkgver = 2.11.0
+	pkgver = 2.11.1
 	pkgrel = 1
 	url = https://github.com/mr-karan/logchef
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = logchef-bin
 	provides = logchef
 	conflicts = logchef
 	options = !debug
-	source_x86_64 = logchef-bin-2.11.0-x86_64.tar.gz::https://github.com/mr-karan/logchef/releases/download/v2.11.0/logchef_2.11.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 6e323ee35320fc4b771bc156dd7f28964dbef2e35b860e03dd5a5afc3c7574bf
-	source_aarch64 = logchef-bin-2.11.0-aarch64.tar.gz::https://github.com/mr-karan/logchef/releases/download/v2.11.0/logchef_2.11.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 5add041713ae8a571fd85f3dabb717211ec59885fe7a87e77c8e2454b265295e
+	source_x86_64 = logchef-bin-2.11.1-x86_64.tar.gz::https://github.com/mr-karan/logchef/releases/download/v2.11.1/logchef_2.11.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = cb7db531fe604b1e1d767b566068c97003a589e60cbbd1686feb03d266675e64
+	source_aarch64 = logchef-bin-2.11.1-aarch64.tar.gz::https://github.com/mr-karan/logchef/releases/download/v2.11.1/logchef_2.11.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 41c8e496a4174b0dc854a12cc7187a2b32c29ee9f3349b3d983b1b4a8f833769
 
 pkgname = logchef-bin
