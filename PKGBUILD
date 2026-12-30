@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=opencal-git
 _pkgname=opencal
-pkgver=0.2.0_r1_g47388c3
+pkgver=0.2.0_r2_g8e12b1c
 pkgrel=1
 pkgdesc='Local calendar and task manager for GTK 4 with command-based sync, plus libopencal for C and Rust (git version)'
 arch=('x86_64' 'aarch64')
