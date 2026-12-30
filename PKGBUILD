@@ -3,7 +3,7 @@
 pkgbase=lagrange
 pkgname=(lagrange lagrange-common clagrange)
 pkgrel=1
-pkgver=2.0.6
+pkgver=2.0.7
 pkgdesc='Beautiful Gemini Client'
 url="https://git.skyjake.fi/skyjake/lagrange"
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
@@ -81,4 +81,4 @@ package_clagrange() {
     DESTDIR="$pkgdir" cmake --install . --prefix /usr --component tui
 }
 
-sha256sums=('684d9102d8eaf1f7221f134a70414f8628d11994e9c697275c189a464e102575')
+sha256sums=('979a44614bdf33f7fa59f02bd677114b7fc1b4cdfe70264dfb4999330f0a89be')
