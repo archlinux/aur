@@ -6,7 +6,7 @@ _appname=${_gitname%-filemanager}
 pkgname=${_appname}-bin
 pkgdesc="Fast, friendly file manager"
 
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -34,7 +34,7 @@ optdepends=('gvfs: network locations, Trash on other drives'
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${pkgrel}-${arch[0]}.pkg.tar.zst")
-sha256sums_x86_64=('255b4a7627487411f35bde5ef66cbb7cb73d44acba63db78eb9c590bdb99ef12')
+sha256sums_x86_64=('dda2d954436bb45e1b6e15f89a503407116d9b65b682139644cf1f45823cd611')
 
 noextract=("${source_x86_64[@]%%::*}" "${source_i686[@]%%::*}" "${source_aarch64[@]%%::*}")
 
