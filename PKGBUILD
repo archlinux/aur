@@ -1,6 +1,6 @@
 
 pkgname=innex-git
-pkgver=0.6.0.16.gbcb6628
+pkgver=0.7.6.50.g44535b2
 pkgver() {
   cd inno
   git describe --long --tags | sed -e "s/v//" -e 's/-alpha-/.r/' -e 's/\-/\./g'
@@ -18,9 +18,7 @@ source=("git+${url}")
 b2sums=('SKIP')
 
 prepare(){
-  cd inno-$pkgver/core
-  cargo remove flate2
-  cargo add flate2 --no-default-features --features zlib-rs
+  cd inno/core
 }
 
 build(){

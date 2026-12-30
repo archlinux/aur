@@ -1,6 +1,6 @@
 pkgbase = innex-git
 	pkgdesc = Extract Inno Setup installers
-	pkgver = 0.6.0.16.gbcb6628
+	pkgver = 0.7.6.50.g44535b2
 	pkgrel = 1
 	url = https://github.com/russellbanks/inno
 	arch = x86_64
