@@ -2,7 +2,7 @@
 
 # release.yml's aur job sets pkgver and sha256sums from each tag and pushes this to the AUR.
 pkgname=mantle-bin
-pkgver=0.22.0
+pkgver=0.22.1
 pkgrel=1
 pkgdesc='Wayland shell engine: bars, panels and lock screens written in Lua (release binaries)'
 arch=('x86_64')
@@ -26,7 +26,7 @@ backup=('etc/pam.d/mantle' 'etc/pam.d/mantle-fingerprint')
 # The release build already strips its binaries.
 options=('!debug' '!strip')
 source=("$url/releases/download/v$pkgver/mantle-$pkgver-$CARCH-linux.tar.gz")
-sha256sums=('47155806ef99a61632c438cfb5ad639da7d157b36f44ea75efbedf375854706e')
+sha256sums=('a0e2b4a957c8e004056dd3f8bc392304b5b562cb8ca4858f6499bf8e784e6372')
 
 # The tarball installs under /usr/local; its relative symlink and stub lookup work under /usr too.
 package() {
