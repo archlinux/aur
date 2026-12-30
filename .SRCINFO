@@ -1,5 +1,5 @@
 pkgbase = zestlogin
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestlogin
 	arch = x86_64
@@ -14,8 +14,8 @@ pkgbase = zestlogin
 	makedepends = wayland
 	options = !lto
 	options = !debug
-	source = zestlogin-0.1.2.tar.gz::https://github.com/lemonxah/zestlogin/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = 0a7745630df411efe15f6d1f06cc887571d2a5ef8fb906f63aadc0ce50329851
+	source = zestlogin-0.1.3.tar.gz::https://github.com/lemonxah/zestlogin/archive/refs/tags/v0.1.3.tar.gz
+	sha256sums = 3c506eb1d8a8ed41f2c82ab9f777215b92ec0ec32a0dccabfd57674f617ee702
 
 pkgname = zestlogin
 	pkgdesc = Login manager with a graphical login screen and a lock screen
