@@ -1,6 +1,6 @@
 pkgbase = tuck
 	pkgdesc = Fast, friendly file manager
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/anuzdhk/tuck-filemanager
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = tuck
 	options = !lto
 	options = !debug
 	options = !strip
-	source = tuck-0.1.5.tgz::https://github.com/anuzdhk/tuck-filemanager/archive/v0.1.5.tar.gz
-	sha256sums = fea279f0a5ebfebcc62d86a735b6fb1cc5dc7dc42b8ccf4f1a0fa36e3c379bd9
+	source = tuck-0.1.6.tgz::https://github.com/anuzdhk/tuck-filemanager/archive/v0.1.6.tar.gz
+	sha256sums = 62a453c52794c7039a80bd04f1a81794a9c05893e48002f0108cfec3971bddc6
 
 pkgname = tuck
