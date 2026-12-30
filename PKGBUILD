@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Maintainer: Wunder Wungiel <WunderWungiel@users.noreply.github.com>
 pkgname=brother-j470
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='Printer application for the Brother MFC-J470DW: native printing, eSCL scanning and scan buttons'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=("nss-mdns: resolve the printer's .local name (needed in practice)"
             'simple-scan: desktop scanning app')
 install=brother-j470.install
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('0a98a02ba4ccc32e4fe9762863e494b4c4302c045b67a3adc378613f5890a7de')
+sha256sums=('2325f3a6fec9391857363e9d518eb39ceb2931472983638c22bbb0d0e43466ab')
 
 build() {
   arch-meson "$pkgname-$pkgver" build \
