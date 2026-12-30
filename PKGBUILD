@@ -1,6 +1,6 @@
 # Maintainer: Yubo Cao <cao2006721@gmail.com>
 pkgname=typeless-bin
-pkgver=2.5.0
+pkgver=2.10.0
 pkgrel=1
 pkgdesc='AI voice dictation for any application (official Linux binary)'
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=("typeless=$pkgver")
 conflicts=('typeless')
 options=('!strip' '!debug')
 source=("https://typeless-static.com/desktop-release/Typeless-${pkgver}-x64.deb")
-sha256sums=('fc14c02abed685c520308ad1f1015462ef2a09c48876475a65b19b0cf4fe5203')
+sha256sums=('2ab099d7ec874d973a5169e88ca8aaa5377c4d00b8035cbcadb3983a61a289e2')
 
 package() {
   bsdtar -xf "$srcdir/data.tar.xz" -C "$pkgdir"
