@@ -1,7 +1,7 @@
 pkgname=nexus-player-bin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
-_appver=1.0.0
+_appver=1.0.1
 pkgdesc='Native Emby and Jellyfin desktop player with libmpv'
 arch=('x86_64')
 url='https://github.com/MareDevi/nexus'
@@ -12,7 +12,7 @@ provides=('nexus-player')
 conflicts=('nexus-player' 'nexus-bin')
 options=('!strip')
 source=("$url/releases/download/v${_appver}/Nexus-${_appver}-linux-x86_64.tar.gz")
-sha256sums=('2aa8c8933e634b1c1d32047d6ff6d4274157eb92d293e92a86dda288bd92a3e9')
+sha256sums=('1a20e8c0f02d2ee31d51168ef520d2736ddb5f91bb4d799f9cf4bbfa8c5e5d3b')
 
 package() {
     cd "$srcdir/Nexus"
