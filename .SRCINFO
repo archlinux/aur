@@ -1,0 +1,27 @@
+pkgbase = shards-ai-bin
+	pkgdesc = One program for everything you do with AI models, on your own machines
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://gitlab.peapod.fyi/ks1686/shards
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	license = LGPL-2.1-or-later
+	depends = bash
+	depends = bubblewrap
+	depends = curl
+	depends = git
+	provides = shards-ai
+	conflicts = shards-ai
+	conflicts = shards
+	options = !strip
+	options = !debug
+	source = shards-ai-0.1.0-LICENSES::https://gitlab.peapod.fyi/ks1686/shards/-/releases/v0.1.0/downloads/LICENSES
+	sha256sums = eb8194eb087dbe53ffcb06ca718495ec971358a196f4b46dcd145d161d313b24
+	source_x86_64 = shards-ai-0.1.0-x86_64.gz::https://gitlab.peapod.fyi/ks1686/shards/-/releases/v0.1.0/downloads/shards-linux-x64.gz
+	sha256sums_x86_64 = f874402dde0cb35ac24e31ddb50667d72f8a6597c8ee6f916610e47fdaee5d92
+	source_aarch64 = shards-ai-0.1.0-aarch64.gz::https://gitlab.peapod.fyi/ks1686/shards/-/releases/v0.1.0/downloads/shards-linux-arm64.gz
+	sha256sums_aarch64 = 5fc3f022fe71586e1dfb7ab1d4c798a73d03c6a05b0459042220b9d176286681
+
+pkgname = shards-ai-bin
