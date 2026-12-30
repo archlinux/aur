@@ -1,0 +1,5 @@
+[zlrd-bin]
+source = "github"
+github = "alaleks/zlrd"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,18 @@
+pkgbase = zlrd-bin
+	pkgdesc = A high-performance log reader written in Zig
+	pkgver = 1.3.12
+	pkgrel = 1
+	url = https://github.com/alaleks/zlrd
+	arch = x86_64
+	license = MIT
+	provides = zlrd
+	conflicts = zlrd
+	options = !strip
+	source = README-1.3.12.md::https://raw.githubusercontent.com/alaleks/zlrd/v1.3.12/README.md
+	source = LICENSE-1.3.12::https://raw.githubusercontent.com/alaleks/zlrd/v1.3.12/LICENSE
+	sha256sums = 4833a2db3fa08e077b239e1add17d7fe33c12f887896cf1e15bfb94a57a0dc6e
+	sha256sums = b916913284794278914863eb02193f92c57c03ca0bb357c6aed68d82dbfdef44
+	source_x86_64 = zlrd-x86_64-1.3.12.tgz::https://github.com/alaleks/zlrd/releases/download/v1.3.12/zlrd-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 586602d007ff348c8fd94931f94290d7f98a39db364c4a8f8e043e610c111460
+
+pkgname = zlrd-bin
