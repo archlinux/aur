@@ -1,7 +1,7 @@
 pkgbase = jicofo-bin
 	pkgdesc = JItsi meet COnference FOcus binary
 	pkgver = 1.0+1251
-	pkgrel = 1
+	pkgrel = 2
 	url = https://jitsi.org/jitsi-meet/
 	install = jitsi.install
 	arch = any

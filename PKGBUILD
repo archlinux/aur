@@ -7,7 +7,7 @@ _version=1.0+1251
 _pkgbase=${_basename}
 pkgname=${_pkgbase}-bin
 pkgver=${_version}
-pkgrel=1
+pkgrel=2
 pkgdesc="JItsi meet COnference FOcus binary"
 arch=('any')
 url="https://jitsi.org/jitsi-meet/"
@@ -39,7 +39,7 @@ install=jitsi.install
 build() {
         rm -rf ${_pkgbase}
         mkdir ${_pkgbase}
-        tar xJf data.tar.xz -C ${_pkgbase}
+        tar xf data.tar.zst -C ${_pkgbase}
 }
 
 package() {
