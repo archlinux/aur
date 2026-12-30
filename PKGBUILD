@@ -1,7 +1,7 @@
 # Maintainer: Phusit Somboonyingsuk <lazykern@gmail.com>
 
 pkgname=mprisence-desktop
-pkgver=1.12.0
+pkgver=1.12.1
 pkgrel=1
 pkgdesc="Desktop window and system tray for mprisence"
 arch=("x86_64")
