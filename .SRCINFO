@@ -1,14 +1,14 @@
 pkgbase = yuview
 	pkgdesc = The Free and Open Source Cross Platform YUV Viewer with an advanced analytics toolset
 	pkgver = 2.16
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/IENT/YUView
 	install = yuview.install
 	arch = x86_64
 	license = GPL3
 	makedepends = git
-	depends = qt5-base
-	depends = qt5-charts
+	makedepends = cmake
+	depends = qt6-base
 	depends = desktop-file-utils
 	depends = libde265
 	optdepends = vvdec: support for VVC/H.266
@@ -17,7 +17,9 @@ pkgbase = yuview
 	conflicts = YUView
 	source = git+https://github.com/IENT/YUView.git#tag=v2.16
 	source = archlinux.patch
+	source = statistics-ui-not-created.patch
 	md5sums = SKIP
 	md5sums = 46be4d900fcbbef79fe6129290dd6998
+	md5sums = f1b6b119fe0948c7fc0f4b105be02b5a
 
 pkgname = yuview

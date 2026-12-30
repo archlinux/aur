@@ -2,17 +2,17 @@
 pkgname=yuview
 _pkgname=YUView
 pkgver=2.16
-pkgrel=1
+pkgrel=2
 pkgdesc="The Free and Open Source Cross Platform YUV Viewer with an advanced analytics toolset"
 arch=('x86_64')
 url="https://github.com/IENT/YUView"
 license=('GPL3')
-depends=('qt5-base'
-         'qt5-charts'
+depends=('qt6-base'
          'desktop-file-utils'
          'libde265')
 optdepends=('vvdec: support for VVC/H.266')
-makedepends=('git')
+makedepends=('git'
+             'cmake')
 provides=("$pkgname")
 conflicts=("$pkgname" "$_pkgname")
 source=("git+$url.git#tag=v$pkgver"
