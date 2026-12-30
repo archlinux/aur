@@ -2,7 +2,7 @@
 # scripts/linux/publish_aur.sh of the app's repository fills in the version and the checksum.
 
 pkgname=ghalbol-bin
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc='GhalBol messenger with encrypted voice, video and text'
 arch=('x86_64')
@@ -32,7 +32,7 @@ options=('!strip' '!debug')
 _file="ghalbol-$pkgver.pkg.tar.zst"
 source=("$_file::https://github.com/gotigin/ghalbol/releases/download/v$pkgver/ghalbol-linux-x64.pkg.tar.zst")
 noextract=("$_file")
-sha256sums=('3e9a939648cafc631e97394eafe8527ab2a92d10c98d325c0c02c69caa61de90')
+sha256sums=('2500e5f21c4a6a429bc62fd6801fe94cf3fa1859ac4897e21c546959ffb2198d')
 
 package() {
   bsdtar -xf "$_file" -C "$pkgdir" usr
