@@ -1,0 +1,21 @@
+pkgbase = henwatch-ps5-bin
+	pkgdesc = Avisa quando os projetos de homebrew do PS5 mudam no GitHub (já compilado)
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/fabiogomes95/henwatch-ps5
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
+	provides = henwatch-ps5=0.8.0
+	conflicts = henwatch-ps5
+	options = !strip
+	options = !debug
+	source = https://github.com/fabiogomes95/henwatch-ps5/releases/download/v0.8.0/henwatch-ps5-0.8.0-1-x86_64.pkg.tar.zst
+	sha256sums = 2b524b1361c0508708c204e3f24aa08743632d3400d70131866d3d4dce008538
+
+pkgname = henwatch-ps5-bin
