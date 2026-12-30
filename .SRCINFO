@@ -1,6 +1,6 @@
 pkgbase = wfweb-appimage
 	pkgdesc = Headless wfview fork: control Icom transceivers from a web browser (AppImage release)
-	pkgver = 0.9.8
+	pkgver = 0.9.9
 	pkgrel = 1
 	url = https://github.com/adecarolis/wfweb
 	arch = x86_64
@@ -11,16 +11,16 @@ pkgbase = wfweb-appimage
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = zlib
-	provides = wfweb=0.9.8
+	provides = wfweb=0.9.9
 	conflicts = wfweb
-	noextract = wfweb_0.9.8-x86_64.AppImage
+	noextract = wfweb_0.9.9-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = LICENSE-0.9.8::https://raw.githubusercontent.com/adecarolis/wfweb/v0.9.8/LICENSE
+	source = LICENSE-0.9.9::https://raw.githubusercontent.com/adecarolis/wfweb/v0.9.9/LICENSE
 	sha256sums = 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
-	source_x86_64 = wfweb_0.9.8-x86_64.AppImage::https://github.com/adecarolis/wfweb/releases/download/v0.9.8/wfweb_0.9.8-x86_64.AppImage
-	sha256sums_x86_64 = 445b5549cbafa3e625f6d3b836fa66cc9f1b9b54941dcf08dd1534390df225bb
-	source_aarch64 = wfweb_0.9.8-x86_64.AppImage::https://github.com/adecarolis/wfweb/releases/download/v0.9.8/wfweb_0.9.8-x86_64.AppImage
-	sha256sums_aarch64 = 445b5549cbafa3e625f6d3b836fa66cc9f1b9b54941dcf08dd1534390df225bb
+	source_x86_64 = wfweb_0.9.9-x86_64.AppImage::https://github.com/adecarolis/wfweb/releases/download/v0.9.9/wfweb_0.9.9-x86_64.AppImage
+	sha256sums_x86_64 = ece6f4fa746f24684f1bda1d4943cfdc65f8059504ed1cd78f5ef544d78f99e0
+	source_aarch64 = wfweb_0.9.9-x86_64.AppImage::https://github.com/adecarolis/wfweb/releases/download/v0.9.9/wfweb_0.9.9-x86_64.AppImage
+	sha256sums_aarch64 = ece6f4fa746f24684f1bda1d4943cfdc65f8059504ed1cd78f5ef544d78f99e0
 
 pkgname = wfweb-appimage
