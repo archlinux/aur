@@ -1,6 +1,6 @@
 pkgbase = dbdelve
 	pkgdesc = A modern and performant database client for PostgreSQL, MySQL and SQLite
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/ShayanAbbas1/dbdelve
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = dbdelve
 	optdepends = xdg-desktop-portal: file export dialogs
 	options = !lto
 	options = !debug
-	source = dbdelve-0.9.0.tar.gz::https://github.com/ShayanAbbas1/dbdelve/archive/v0.9.0.tar.gz
-	sha256sums = 963dc4db094c11f7121b7eacc27ff4acd8d48cd452fcdb97b7ddb9c27e7dd6bc
+	source = dbdelve-0.10.0.tar.gz::https://github.com/ShayanAbbas1/dbdelve/archive/v0.10.0.tar.gz
+	sha256sums = 9dfa9ca6cab9ba3087d123758d50df62322b0a4498361f5461226f833e41cdf7
 
 pkgname = dbdelve
