@@ -9,7 +9,7 @@ _pkgbase=${_basename}-${_pkgname}
 _debname=${_basename}-${_pkgname}-web
 pkgname=${_pkgbase}-bin
 pkgver=${_version}
-pkgrel=1
+pkgrel=2
 pkgdesc="Jitsi Meet Web binary"
 arch=('any')
 url="https://jitsi.org/jitsi-meet/"
@@ -36,8 +36,8 @@ install=jitsi.install
 build() {
         rm -rf ${_pkgbase}
         mkdir ${_pkgbase}
-        tar xJf data.tar.xz -C ${_pkgbase}
-        ar p "config_${_version}.deb" data.tar.xz | tar xJC ${_pkgbase}
+        tar xf data.tar.zst -C ${_pkgbase}
+        ar p "config_${_version}.deb" data.tar.zst | tar xC ${_pkgbase} --zstd
 }
 
 package() {

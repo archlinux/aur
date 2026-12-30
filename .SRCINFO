@@ -1,7 +1,7 @@
 pkgbase = jitsi-meet-bin
 	pkgdesc = Jitsi Meet Web binary
 	pkgver = 1.0.9754
-	pkgrel = 1
+	pkgrel = 2
 	url = https://jitsi.org/jitsi-meet/
 	install = jitsi.install
 	arch = any
