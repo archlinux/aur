@@ -1,6 +1,6 @@
 pkgbase = reshade-linux-git
 	pkgdesc = crosire's ReShade post-processing injector as a native Vulkan layer, enabled with RESHADE=1 (works with Proton via DXVK/VKD3D) (git version)
-	pkgver = 6.8.0.1_r5_gea4b56e
+	pkgver = 6.8.0.1_r6_gc1fce57
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/reshade-linux
 	arch = x86_64
