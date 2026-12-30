@@ -1,6 +1,6 @@
 pkgbase = scidcommunity
 	pkgdesc = Enhanced fork of Scid chess database with Chess.com/Lichess integration, tablebase lookup, improved search, and additional training features
-	pkgver = 5.1.5.00
+	pkgver = 5.1.5.01
 	pkgrel = 1
 	url = https://github.com/whelanh/scidCommunity
 	arch = x86_64
@@ -13,10 +13,10 @@ pkgbase = scidcommunity
 	makedepends = nlohmann-json
 	depends = tcl
 	depends = tk
-	noextract = scid-web-frontend-5.1.5.00.tar.gz
-	source = scidcommunity-5.1.5.00.tar.gz::https://github.com/whelanh/scidCommunity/archive/89b552c64b72d1fe907bb659bce402dd9e07d9dc.tar.gz
-	source = scid-web-frontend-5.1.5.00.tar.gz::https://github.com/whelanh/scidCommunity/releases/download/v5.1.5.00/scid-web-frontend-5.1.5.00.tar.gz
+	noextract = scid-web-frontend-5.1.5.01.tar.gz
+	source = scidcommunity-5.1.5.01.tar.gz::https://github.com/whelanh/scidCommunity/archive/ef1823866cabf4a9f8389d5d2a3ea8b77b550d35.tar.gz
+	source = scid-web-frontend-5.1.5.01.tar.gz::https://github.com/whelanh/scidCommunity/releases/download/v5.1.5.01/scid-web-frontend-5.1.5.01.tar.gz
 	sha256sums = SKIP
-	sha256sums = 4b42c89655e197d2e0f1f38df9afc2f9f111823f1248a23a07889522050223df
+	sha256sums = deba9756802b103cdeceb72b9b9c2f0a1fff411deeab950aa52184937e7ba3a0
 
 pkgname = scidcommunity
