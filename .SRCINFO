@@ -1,6 +1,6 @@
 pkgbase = inm
-	pkgdesc = Remote desktop client for Windows RDP and Incus virtual machines with SPICE
-	pkgver = 0.4.0
+	pkgdesc = Remote desktop client for VNC, Windows RDP and Incus virtual machines with SPICE
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/loyalpartner/inm
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = inm
 	optdepends = incus: manage Incus remote registrations
 	optdepends = wl-clipboard: copy screenshots and transfer RDP files on Wayland
 	optdepends = xclip: copy screenshots and transfer RDP files on X11
-	source = inm-0.4.0.tar.gz::https://github.com/loyalpartner/inm/archive/refs/tags/v0.4.0.tar.gz
-	sha256sums = 941ccf954ba5deb976e6330b499cba8b50be674faac3276f2b152f3964413252
+	source = inm-0.5.0.tar.gz::https://github.com/loyalpartner/inm/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = eca5637c42dadbbd2a90eba76d2666378717ca300a832a1ed5a92825e49a2772
 
 pkgname = inm

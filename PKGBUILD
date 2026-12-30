@@ -1,6 +1,6 @@
 # Maintainer: lee <lee@yizhisec.com>
 #
-# Rendered by .github/workflows/release.yml — 0.4.0 / 941ccf954ba5deb976e6330b499cba8b50be674faac3276f2b152f3964413252 are
+# Rendered by .github/workflows/release.yml — 0.5.0 / eca5637c42dadbbd2a90eba76d2666378717ca300a832a1ed5a92825e49a2772 are
 # substituted with the tag and the checksum of the published release's
 # auto-generated source tarball.
 #
@@ -11,12 +11,12 @@
 # takes a minute or two.
 
 pkgname=inm
-pkgver=0.4.0
+pkgver=0.5.0
 # Resets to 1 with every new pkgver, which is every time this template is
 # rendered — it only ever moves when the same pkgver is repackaged, and that
 # is not something release.yml can do.
 pkgrel=1
-pkgdesc="Remote desktop client for Windows RDP and Incus virtual machines with SPICE"
+pkgdesc="Remote desktop client for VNC, Windows RDP and Incus virtual machines with SPICE"
 arch=('x86_64')
 url="https://github.com/loyalpartner/inm"
 license=('MIT')
@@ -28,7 +28,7 @@ optdepends=(
     'xclip: copy screenshots and transfer RDP files on X11'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('941ccf954ba5deb976e6330b499cba8b50be674faac3276f2b152f3964413252')
+sha256sums=('eca5637c42dadbbd2a90eba76d2666378717ca300a832a1ed5a92825e49a2772')
 
 build() {
     cd "${pkgname}-${pkgver}"
