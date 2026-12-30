@@ -3,7 +3,7 @@
 # Contributor: tee < teeaur at duck dot com >
 
 pkgname=osdlyrics
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="A lyric show compatible with various media players"
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=('gtk3' 'dbus-glib' 'curl' 'libnotify' 'libmpd' 'xmms2'
          'python-gobject' 'python-mpd2' 'libayatana-appindicator')
 makedepends=('intltool')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-b2sums=('03a372a3e99a45f0d9ca6f63583af474575493238835a1f83298d01ff2e1f74b5b14c3a00c4de66a9454dc8bd17a9e12b89e9b675ab24dcaaaed469653a63d7b')
+b2sums=('816186ffca13baaf66339d59f096ddc3bfbdb42f52ceb414fc2a971c2d4695042ab18698ef7397afb3bc1cb817e27da1e8c3da13ef8490a7db4f2b7991413b9e')
 
 prepare() {
   cd "$pkgname-$pkgver"
