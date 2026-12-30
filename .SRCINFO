@@ -1,6 +1,6 @@
 pkgbase = opencomic-bin
 	pkgdesc = Comic and Manga reader, written with Node.js and using Electron.
-	pkgver = 1.6.5
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://github.com/ollm/OpenComic
 	changelog = changelog.md
@@ -35,9 +35,10 @@ pkgbase = opencomic-bin
 	depends = sh
 	provides = opencomic
 	conflicts = opencomic
-	source = opencomic-bin-1.6.5.tar.gz::https://github.com/ollm/OpenComic/releases/download/v1.6.5/opencomic-1.6.5.x86_64.rpm
+	noextract = opencomic_2.0.2_amd64.deb
+	source = opencomic_2.0.2_amd64.deb::https://github.com/ollm/OpenComic/releases/download/v2.0.2/opencomic_2.0.2_amd64.deb
 	source = https://raw.githubusercontent.com/ollm/OpenComic/master/LICENSE
-	b2sums = b071710168d0a11d11db7307c7c9265a886ca54940cd22fa9ec4cc554a2f25394cda1373012ca4eba93075375e5693c6773b5c097e4e918cb51a423fd0a5020b
+	b2sums = e01182caa16d40afcb3061208ce6078b727c599907a1e5bd6890aff90226ec3a0061bf2a20e9ee0994c4590678de1406826d7c4b1ca12cb849ab0dd0217ac111
 	b2sums = 399283bc59e70998486f2ae7b0af9f2f241206dd660e50808be3cef500adef2a9e8d449304f506d93bd2281e6b0729b16145173591deeb105ef545b769453e10
 
 pkgname = opencomic-bin

@@ -3,7 +3,7 @@
 
 _pkgname="opencomic"
 pkgname="$_pkgname-bin"
-pkgver=1.6.5
+pkgver=2.0.2
 pkgrel=1
 
 pkgdesc="Comic and Manga reader, written with Node.js and using Electron."
@@ -43,42 +43,25 @@ conflicts=("$_pkgname")
 # replaces=("$_pkgname")
 changelog="changelog.md"
 
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ollm/OpenComic/releases/download/v${pkgver}/opencomic-${pkgver}.${CARCH}.rpm"
+source=("opencomic_${pkgver}_amd64.deb::https://github.com/ollm/OpenComic/releases/download/v${pkgver}/opencomic_${pkgver}_amd64.deb"
 	"https://raw.githubusercontent.com/ollm/OpenComic/master/LICENSE")
-b2sums=('b071710168d0a11d11db7307c7c9265a886ca54940cd22fa9ec4cc554a2f25394cda1373012ca4eba93075375e5693c6773b5c097e4e918cb51a423fd0a5020b'
+b2sums=('e01182caa16d40afcb3061208ce6078b727c599907a1e5bd6890aff90226ec3a0061bf2a20e9ee0994c4590678de1406826d7c4b1ca12cb849ab0dd0217ac111'
 	'399283bc59e70998486f2ae7b0af9f2f241206dd660e50808be3cef500adef2a9e8d449304f506d93bd2281e6b0729b16145173591deeb105ef545b769453e10')
 
-build() {
-	# modifying .desktop file
-	sed -i -E "s|Exec=/opt/OpenComic/opencomic|Exec=/usr/bin/${_pkgname}|" "usr/share/applications/opencomic.desktop"
+noextract=("opencomic_${pkgver}_amd64.deb")
+
+prepare() {
+	(
+		set -o pipefail
+		bsdtar -xOf "opencomic_${pkgver}_amd64.deb" data.tar.xz | bsdtar -xf -
+	)
+	sed -i "s|Exec=/opt/OpenComic/opencomic|Exec=/usr/bin/${_pkgname}|" usr/share/applications/org.opencomic.app.desktop
 }
 
 package() {
-	# copying file
-	install -dm 755 "${pkgdir}/usr/share/"
-	cp -aR usr/share/* "${pkgdir}/usr/share/"
-	install -dm 755 "${pkgdir}/opt/${pkgname}"
-	cp -aR opt/OpenComic/* "${pkgdir}/opt/${pkgname}"
-
-	# Fix permissions
-	for d in locales resources; do
-		chmod 755 "${pkgdir}/opt/${pkgname}/$d"
-		find "${pkgdir}/opt/${pkgname}/$d" -type d -exec chmod 755 {} +
-	done
-
-	# Link entry point
-	install -dm 755 "${pkgdir}/usr/bin"
-	ln -sf "/opt/${pkgname}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
-
-	# Remove unused files
-	rm -rf "${pkgdir}/usr/lib"
-	rm -rf "${pkgdir}/opt/${pkgname}"/{usr,swiftshader,AppRun,${_pkgname}.{desktop,png}}
-	rm -rf "${pkgdir}/opt/${pkgname}"/{libGLESv2.so,libEGL.so,libvk_swiftshader.so,libvulkan.so}
-	rm -rf "${pkgdir}/opt/${pkgname}/resources/app.asar.unpacked/unrar"
-	rm -rf "${pkgdir}/opt/${pkgname}/resources/app.asar.unpacked/node_modules/7zip-bin/mac"
-	rm -rf "${pkgdir}/opt/${pkgname}/resources/app.asar.unpacked/node_modules/7zip-bin/linux/"/{arm64/,arm/,ia32/}
-	rm -rf "${pkgdir}/opt/${pkgname}"/{locales,LICENSE*}
-
-	# Install LICENSE file
-	install -Dm 644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -dm 755 "${pkgdir}/usr/share" "${pkgdir}/opt/${pkgname}" "${pkgdir}/usr/bin"
+	cp -a usr/share/. "${pkgdir}/usr/share/"
+	cp -a opt/OpenComic/. "${pkgdir}/opt/${pkgname}/"
+	ln -s "/opt/${pkgname}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
+	install -Dm 644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
