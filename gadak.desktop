@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Gadak
+Comment=Search and edit Jira and Confluence from a local mirror
+Exec=gadak-desktop %u
+Icon=gadak
+Terminal=false
+Categories=Office;ProjectManagement;
+MimeType=x-scheme-handler/gadak;
+StartupWMClass=org.wails.gadak

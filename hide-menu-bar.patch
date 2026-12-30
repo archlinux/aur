@@ -1,0 +1,14 @@
+--- a/desktop/main.go
++++ b/desktop/main.go
+@@ -390,7 +390,10 @@
+ 		helpMenu.Add("Contact by Email").OnClick(openHelp("mailto:midagedev@gmail.com"))
+ 		helpMenu.Add("@midagedev on X").OnClick(openHelp("https://x.com/midagedev"))
+ 	}
+-	app.Menu.Set(appMenu)
++	// On Linux the menu is a bar inside the window; leave it out.
++	if runtime.GOOS != "linux" {
++		app.Menu.Set(appMenu)
++	}
+ 
+ 	decision := coldStartDecisionFor(runtime.GOOS, os.Args)
+ 	// One line answers "which wails, does this process defer to the
