@@ -1,7 +1,7 @@
 # Maintainer: LandRiders7th <LandRiders7th@users.noreply.github.com>
 
 pkgname=rosark
-pkgver=0.214.45.r62.g757d902
+pkgver=0.214.45.r61.g8620361
 pkgrel=1
 pkgdesc="Local AI desktop control center with chat, tools, VRM avatars and OBS output"
 arch=('any')
