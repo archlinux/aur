@@ -1,6 +1,6 @@
 pkgbase = python-unsloth-zoo-bin
 	pkgdesc = Utility functions for Unsloth fine-tuning framework (prebuilt PyPI wheel)
-	pkgver = 2026.12.14
+	pkgver = 2026.12.15
 	pkgrel = 1
 	url = https://github.com/unslothai/unsloth-zoo
 	arch = any
@@ -42,9 +42,9 @@ pkgbase = python-unsloth-zoo-bin
 	optdepends = python-torchvision: torchvision video reader
 	optdepends = python-tyro: typed CLI helpers
 	optdepends = uvicorn: diffusion-studio HTTP service
-	provides = python-unsloth-zoo=2026.12.14
+	provides = python-unsloth-zoo=2026.12.15
 	conflicts = python-unsloth-zoo
-	source = unsloth_zoo-2026.12.14-py3-none-any.whl::https://files.pythonhosted.org/packages/66/99/b357c329a4b9a6e56bb4ad2d065af6ef530ef447bd9b37cee34987936020/unsloth_zoo-2026.12.14-py3-none-any.whl
-	sha512sums = e01585b0e608b1cef213b42520944ee162ab244dc2c8efcf45b36857a64ba66859c1e9672b22130182ede9d9f262f3d753f4a1def3b170ed21dcc3bb8d8dd088
+	source = unsloth_zoo-2026.12.15-py3-none-any.whl::https://files.pythonhosted.org/packages/b7/54/61e3c916534f77784d87ead02478395ac9145c3aef40b26d9e5cc9761f58/unsloth_zoo-2026.12.15-py3-none-any.whl
+	sha512sums = 465908c69d6bc8f3b02c2bfe0454a9ffcdc4ec17514655a497dbf067014cc2aa25aa17961a11f62ae5ee5ad22338cd8d56953ffb72f46c6d1b681c1baa56ec46
 
 pkgname = python-unsloth-zoo-bin
