@@ -1,18 +1,19 @@
 pkgbase = bkcrack-git
 	pkgdesc = Crack legacy zip encryption with Biham and Kocher's known plaintext attack.
 	pkgver = r48.3f520e2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/kimci86/bkcrack
 	arch = x86_64
 	license = ZLIB
 	makedepends = git
 	makedepends = cmake
 	makedepends = doxygen
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = bkcrack
 	conflicts = bkcrack
 	source = bkcrack::git+https://github.com/kimci86/bkcrack
 	md5sums = SKIP
 
 pkgname = bkcrack-git
-

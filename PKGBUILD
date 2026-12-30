@@ -1,12 +1,12 @@
 # Maintainer: Aloxaf <aloxafx@gmail.com>
 pkgname=bkcrack-git
 pkgver=r48.3f520e2
-pkgrel=1
+pkgrel=2
 pkgdesc="Crack legacy zip encryption with Biham and Kocher's known plaintext attack."
 arch=('x86_64')
 url="https://github.com/kimci86/bkcrack"
 license=('ZLIB')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('git' 'cmake' 'doxygen')
 provides=("bkcrack")
 conflicts=("bkcrack")
