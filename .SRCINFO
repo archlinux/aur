@@ -1,6 +1,6 @@
 pkgbase = dtabs
 	pkgdesc = Tabbed terminal for CDE, with ReGIS and sixel graphics
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://freem.coherent-logic.com/
 	arch = x86_64
@@ -23,7 +23,8 @@ pkgbase = dtabs
 	depends = ncurses
 	depends = libutempter
 	depends = ttf-font
-	source = https://freem.coherent-logic.com/downloads/dtabs-0.3.0/dtabs-0.3.0.tar.gz
-	sha256sums = 853f9de74d8a088bf13503ac275bd5364bbb62135a367d99c4e53abc177d3a7f
+	depends = hicolor-icon-theme
+	source = https://freem.coherent-logic.com/downloads/dtabs-0.4.0/dtabs-0.4.0.tar.gz
+	sha256sums = 79f24b09339192ff87620d484e5e6db400574cf6f451218ff8eca0c33400558e
 
 pkgname = dtabs
