@@ -1,6 +1,6 @@
 pkgbase = rossat-swarm-git
 	pkgdesc = Open re-implementation of ROCCAT Swarm (GUI, CLI, library) for the Kone AIMO Remastered (git version)
-	pkgver = 1.0.1.r3.g5565761
+	pkgver = 1.0.1.r4.g4568fff
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/rossat-swarm
 	install = rossat-swarm.install
