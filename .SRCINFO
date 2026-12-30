@@ -1,6 +1,6 @@
 pkgbase = ghalbol
 	pkgdesc = GhalBol messenger with encrypted voice, video and text
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://ghalbol.com
 	install = ghalbol.install
@@ -40,7 +40,7 @@ pkgbase = ghalbol
 	optdepends = espeak-ng: spoken steps while a call is being connected
 	options = !debug
 	options = !lto
-	source = ghalbol-1.2.1.tar.gz::https://github.com/gotigin/ghalbol/archive/refs/tags/v1.2.1.tar.gz
-	sha256sums = 06e626aea1018f574691ed0498f8ff0ad4c5d558d7275c1abf844860792acff8
+	source = ghalbol-1.2.2.tar.gz::https://github.com/gotigin/ghalbol/archive/refs/tags/v1.2.2.tar.gz
+	sha256sums = 1080bbc692818bbd82ddfcfb7c18aeb96685aec7d0765428552ecfcfdbd13a2d
 
 pkgname = ghalbol

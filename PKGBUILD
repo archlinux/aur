@@ -4,7 +4,7 @@
 # lists of packages.
 
 pkgname=ghalbol
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc='GhalBol messenger with encrypted voice, video and text'
 arch=('x86_64')
@@ -51,7 +51,7 @@ install=ghalbol.install
 # makepkg's default lto and --as-needed drop the native static libraries this app links.
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/gotigin/ghalbol/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('06e626aea1018f574691ed0498f8ff0ad4c5d558d7275c1abf844860792acff8')
+sha256sums=('1080bbc692818bbd82ddfcfb7c18aeb96685aec7d0765428552ecfcfdbd13a2d')
 
 _settings() {
   cd "$srcdir/$pkgname-$pkgver"
