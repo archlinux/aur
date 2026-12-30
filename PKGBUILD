@@ -2,7 +2,7 @@ pkgbase=examl
 pkgname=('examl' 'examl-mpi')
 _pkgname=ExaML
 pkgver=3.0.22
-pkgrel=3
+pkgrel=5
 arch=('x86_64')
 url="https://github.com/stamatak/ExaML"
 makedepends=('make' 'gcc' 'openmpi')
@@ -19,7 +19,7 @@ build() {
 
 package_examl() {
 pkgdesc="Exascale Maximum Likelihood https://doi.org/10.1093/bioinformatics/btv184"
-depends=('gcc-libs')
+depends=('glibc')
 
   cd "${_pkgname}-$pkgver"
   cd $pkgbase
@@ -28,7 +28,7 @@ depends=('gcc-libs')
 
 package_examl-mpi(){
 pkgdesc="Exascale Maximum Likelihood https://doi.org/10.1093/bioinformatics/btv184"
-depends=('gcc-libs' 'openmpi')
+depends=('glibc' 'openmpi')
 
   cd "${_pkgname}-$pkgver"
   cd $pkgbase

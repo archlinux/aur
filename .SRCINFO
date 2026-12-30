@@ -1,6 +1,6 @@
 pkgbase = examl
 	pkgver = 3.0.22
-	pkgrel = 3
+	pkgrel = 5
 	url = https://github.com/stamatak/ExaML
 	arch = x86_64
 	license = GPL
@@ -12,9 +12,9 @@ pkgbase = examl
 
 pkgname = examl
 	pkgdesc = Exascale Maximum Likelihood https://doi.org/10.1093/bioinformatics/btv184
-	depends = gcc-libs
+	depends = glibc
 
 pkgname = examl-mpi
 	pkgdesc = Exascale Maximum Likelihood https://doi.org/10.1093/bioinformatics/btv184
-	depends = gcc-libs
+	depends = glibc
 	depends = openmpi
