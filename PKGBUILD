@@ -1,7 +1,7 @@
 # Maintainer: Emiliano Gandini Outeda <e@emiliano-go.com>
 
 pkgname=trustsight
-pkgver=0.33.0
+pkgver=0.34.0
 pkgrel=1
 pkgdesc='Security analysis and intelligence platform for the AUR ecosystem'
 arch=('any')
@@ -47,8 +47,8 @@ validpgpkeys=('F759D6D49B0A395AB922414A5CC3B4C50D37E793')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.sig::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.sig")
 
-sha256sums=('ddc674c17a0f4b4f29bc81ef9d3e760e6246aa48060e0b125ad7349f438140ca'
-            'ac659c40bc7d8dd2f36bb9d0f2fd1fc46b43d615c8329b4345d6b23d1e566cf8')
+sha256sums=('8cb1bdbd09cc0d67adea6dd10a1015b27106d5a6beca43f63b34d21c8c75305b'
+            '9e3d295c37d59473d0ae534827098a1a52ebb985df36db3a53b0bce16732eea4')
 
 build() {
   cd "$pkgname-$pkgver"

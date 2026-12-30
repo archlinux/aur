@@ -1,6 +1,6 @@
 pkgbase = trustsight
 	pkgdesc = Security analysis and intelligence platform for the AUR ecosystem
-	pkgver = 0.33.0
+	pkgver = 0.34.0
 	pkgrel = 1
 	url = https://github.com/emiliano-go/trustsight
 	arch = any
@@ -22,10 +22,10 @@ pkgbase = trustsight
 	depends = python-cryptography>=42.0
 	depends = python-yaml>=6.0
 	optdepends = pyalpm: native version comparison (faster discovery)
-	source = trustsight-0.33.0.tar.gz::https://github.com/emiliano-go/trustsight/releases/download/v0.33.0/trustsight-0.33.0.tar.gz
-	source = trustsight-0.33.0.tar.gz.sig::https://github.com/emiliano-go/trustsight/releases/download/v0.33.0/trustsight-0.33.0.tar.gz.sig
+	source = trustsight-0.34.0.tar.gz::https://github.com/emiliano-go/trustsight/releases/download/v0.34.0/trustsight-0.34.0.tar.gz
+	source = trustsight-0.34.0.tar.gz.sig::https://github.com/emiliano-go/trustsight/releases/download/v0.34.0/trustsight-0.34.0.tar.gz.sig
 	validpgpkeys = F759D6D49B0A395AB922414A5CC3B4C50D37E793
-	sha256sums = ddc674c17a0f4b4f29bc81ef9d3e760e6246aa48060e0b125ad7349f438140ca
-	sha256sums = ac659c40bc7d8dd2f36bb9d0f2fd1fc46b43d615c8329b4345d6b23d1e566cf8
+	sha256sums = 8cb1bdbd09cc0d67adea6dd10a1015b27106d5a6beca43f63b34d21c8c75305b
+	sha256sums = 9e3d295c37d59473d0ae534827098a1a52ebb985df36db3a53b0bce16732eea4
 
 pkgname = trustsight
