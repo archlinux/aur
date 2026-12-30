@@ -1,7 +1,7 @@
 # Maintained upstream: this file is automatically updated and pushed to the
 # AUR (aur.archlinux.org/packages/node-hp-scan-to) by .github/workflows/publish.yml
 pkgname=node-hp-scan-to
-pkgver=1.11.1
+pkgver=1.12.0
 pkgrel=1
 pkgdesc='Scan document to Computer for HP All-in-One Printers'
 arch=(any)
@@ -12,7 +12,7 @@ makedepends=(npm)
 backup=('etc/node-hp-scan-to/default.json')
 install=${pkgname}.install
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('6b58dd4eb7f54e7a9b22e1f2b5524eeca0c4ad1bfc473ae5125f43309ebe5c07')
+sha256sums=('eef3950c0745c5be34fa58e77f1721ee262bca2a42aa4ac3bcb45893769df101')
 
 prepare() {
     cat > "${srcdir}/${pkgname}.service" <<EOF
