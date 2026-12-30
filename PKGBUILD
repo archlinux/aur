@@ -1,7 +1,7 @@
 # Maintainer: MikolajQ
 
 pkgname=homemesh
-pkgver=0.18.0
+pkgver=0.18.1
 pkgrel=1
 pkgdesc='Open the home folders of your other computers in any file manager; pair them with a code'
 arch=('any')
@@ -23,7 +23,7 @@ optdepends=('gvfs: open the computers in Nautilus, Nemo, Thunar and Caja'
 options=('!strip' '!debug')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('45919d10499785375b965d705ecf104358de73784cce404f30c0a3864dfc1ae1')
+sha256sums=('b29db3cfe6cbfc8e21a7d7496bf98b8650e302a47e1bc5c54657f6fd8c421ba2')
 
 check() {
   cd "$pkgname-$pkgver"

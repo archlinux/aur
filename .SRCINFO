@@ -1,6 +1,6 @@
 pkgbase = homemesh
 	pkgdesc = Open the home folders of your other computers in any file manager; pair them with a code
-	pkgver = 0.18.0
+	pkgver = 0.18.1
 	pkgrel = 1
 	url = https://github.com/MikolajQ/homemesh
 	install = homemesh.install
@@ -25,7 +25,7 @@ pkgbase = homemesh
 	optdepends = tailscale: reach the computers away from home (or another VPN)
 	options = !strip
 	options = !debug
-	source = homemesh-0.18.0.tar.gz::https://github.com/MikolajQ/homemesh/archive/v0.18.0.tar.gz
-	sha256sums = 45919d10499785375b965d705ecf104358de73784cce404f30c0a3864dfc1ae1
+	source = homemesh-0.18.1.tar.gz::https://github.com/MikolajQ/homemesh/archive/v0.18.1.tar.gz
+	sha256sums = b29db3cfe6cbfc8e21a7d7496bf98b8650e302a47e1bc5c54657f6fd8c421ba2
 
 pkgname = homemesh
