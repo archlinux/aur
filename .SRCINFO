@@ -1,0 +1,16 @@
+pkgbase = python-verdictan-client
+	pkgdesc = Python client for the Verdictan gateway and control-plane API
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://verdictan.com/docs/api/
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	source = https://files.pythonhosted.org/packages/source/v/verdictan-client/verdictan_client-0.1.0.tar.gz
+	sha256sums = 20338359f8dee6dc55e89c9d493681a97e472cb3fc695f38cbe27cefc50642fe
+
+pkgname = python-verdictan-client
