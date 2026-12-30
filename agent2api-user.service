@@ -1,0 +1,21 @@
+[Unit]
+Description=Agent2API gateway (user)
+Documentation=https://github.com/aimod-cc/Agent2API
+After=network-online.target
+
+[Service]
+Type=simple
+ConfigurationDirectory=agent2api
+EnvironmentFile=-%E/agent2api/agent2api.env
+Environment=AGENT2API_UI_DIR=/usr/share/agent2api/ui
+Environment=AGENT2API_SELF_UPDATE=0
+ExecStartPre=/usr/bin/sh -c 'if [ ! -f %E/agent2api/agent2api.env ]; then cp /usr/share/doc/agent2api/agent2api.env.example %E/agent2api/agent2api.env; fi'
+ExecStart=/usr/bin/agent2api-server
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=65
+LimitNOFILE=65535
+
+[Install]
+WantedBy=default.target

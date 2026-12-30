@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Agent2API
+Comment=Local AI routing gateway with Agent client takeover
+Exec=/usr/bin/agent2api-desktop %U
+Icon=agent2api
+Terminal=false
+Categories=Network;Utility;
+MimeType=x-scheme-handler/agent2api;
+Actions=compatibility;
+
+[Desktop Action compatibility]
+Name=Start in compatibility mode
+Name[zh_CN]=以兼容模式启动
+Name[zh_TW]=以相容模式啟動
+Name[ja]=互換モードで起動
+Name[ko]=호환 모드로 시작
+Name[pt_BR]=Iniciar em modo de compatibilidade
+Exec=/usr/bin/agent2api-desktop --disable-gpu
