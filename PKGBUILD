@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A focused, fullscreen, side-by-side terminal git review tool"
 
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('40e62b099ca7945eb28f14ba01873e8808f7787290af91d34ee1743338a7ede1'
+sha256sums=('9585814db1501db7da68d0a46a7e478b3a2b767a5067ece753436f47ee3316bd'
             'ab177ef5cb114057452a92c3dd0613fa0017dcef1371c1283d8ec271488262c2')
-sha256sums_x86_64=('6b77686a88b848fc8747f31b44aabe5dc660c2c66f1caea0ea04328b8289289c')
-sha256sums_aarch64=('a74b41d3347f50a4a660e1391fc79315f96fcf6410678f60d3d886977f797980')
+sha256sums_x86_64=('7c07a9282c56d57792fa09d0c9a39809f4b03c369f00601b77b5d138529beb68')
+sha256sums_aarch64=('14b85a07eeb680eec1d11c157ba467a9d4bb71228c5e390de66bebed574bd703')
 
 
 package() {
