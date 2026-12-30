@@ -2,7 +2,7 @@
 
 _name=openbrowser-ai
 pkgname="python-${_name}"
-pkgver=0.1.269
+pkgver=0.1.270
 pkgrel=1
 pkgdesc="Agentic browser automation for AI agents using raw CDP"
 arch=('any')
@@ -62,7 +62,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-hatchling' 'python-hatch-vcs')
 source=("${pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name//-/_}-${pkgver}.tar.gz")
-sha256sums=('268862e5b7020caebcfab760a92469bbf14cc191283d961d276f6db468988b7e')
+sha256sums=('53be40e52ce5571bf29a53672a6d353bd7f1bacf74aa51757397cc0d5fdf012b')
 
 latestver() {
   curl -fsSL "https://pypi.org/pypi/${_name}/json" |
