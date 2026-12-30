@@ -2,7 +2,7 @@
 # Previous maintainer: gardenapple <mailbox@appl.garden>
 
 pkgname=chromium-extension-adnauseam
-pkgver=3.29.4
+pkgver=3.29.6
 _pkgver="$pkgver"
 pkgrel=1
 epoch=1
@@ -19,11 +19,11 @@ optdepends=("chromium: open-source web browser from Google"
             "brave-beta-bin: Popular fork of chromium (beta release)"
             "brave-origin-beta-bin: Popular fork of chromium, without some features (beta release)")
 install=$pkgname.install
-source=("https://github.com/dhowe/AdNauseam/releases/download/v$_pkgver/adnauseam-$pkgver.chromium.zip")
+source=("https://github.com/dhowe/AdNauseam/releases/download/v$_pkgver/adnauseam-v$pkgver.chromium.zip")
 
 package() {
    mkdir -p "$pkgdir/usr/share/$pkgname"
    cp -dr --no-preserve=ownership $srcdir/adnauseam.chromium/* "$pkgdir/usr/share/$pkgname/"
 }
-sha256sums=('03bf3529f133311d86edc03af6efb61f2d3393a529216d9cba756c5f3fcb50f6')
-b2sums=('08218e57c618d03430298861c353217f36a24ef3c5c63f8d62aa04eab0be1fd1f51f69a1ba8ebe42b0018085e5a5f7aa7181f0642b3c317eec33490ee1eb59d4')
+sha256sums=('a8aa9c2ffa9ea20cfd78bb8af5c09c92783e01f3dc305195663d6ea1ecf32b7b')
+b2sums=('49437c3549f6f4b86c7ab0b79e8bc9c33ca01fb1dc371714f514c439d168da60d7ad33127a2537d9aea96e5f6378f7c7737b59a03187ff20d1cff439e2974142')
