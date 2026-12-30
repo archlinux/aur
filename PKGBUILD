@@ -4,7 +4,7 @@ _pkgauthor=MertJSX
 _pkgname=folderhost
 pkgname=${_pkgname}-bin
 pkgdesc="Your own private cloud in one executable. Share files, collaborate on code, and manage users without complex setup"
-pkgver=26.11.0
+pkgver=26.12.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -24,9 +24,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 sha256sums=('b3c521ca240eef60c6de45d07363225550a46e627daf59bc6c6d4698a8375cf6'
-            'fcf2d6994049b7e62ec2ff28aff21554ed56077da6b21e128c4a995266266421')
-sha256sums_x86_64=('cf0d6a232881bc3ea32682e9e6b9b1863894e5547e650aaf799c6e5b2ae43f74')
-sha256sums_aarch64=('cf0d6a232881bc3ea32682e9e6b9b1863894e5547e650aaf799c6e5b2ae43f74')
+            '26e62fc5bbad9e7abbf308f765409c97f0d13b286f8559cb7fb35d2af7552a29')
+sha256sums_x86_64=('37f9c99dc5859bf652881ab1616e93909fb8749f46c4fee28fdaaaa204470bf8')
+sha256sums_aarch64=('37f9c99dc5859bf652881ab1616e93909fb8749f46c4fee28fdaaaa204470bf8')
 
 
 case ${CARCH} in
