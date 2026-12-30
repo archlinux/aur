@@ -1,0 +1,3 @@
+[bzfs]
+source = "pypi"
+pypi = "bzfs"
