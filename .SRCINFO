@@ -1,6 +1,6 @@
 pkgbase = omnidotdev-terminal
 	pkgdesc = GPU-accelerated terminal emulator built to run everywhere
-	pkgver = 0.4.6
+	pkgver = 0.4.7
 	pkgrel = 1
 	url = https://terminal.omni.dev
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = omnidotdev-terminal
 	depends = freetype2
 	depends = libxkbcommon
 	depends = wayland
-	source = https://github.com/omnidotdev/terminal/archive/v0.4.6.tar.gz
-	sha256sums = 7ed47d30986f74ad88dd9e285eed905518b2dcdf4640d116f1b029614c1a15d2
+	source = https://github.com/omnidotdev/terminal/archive/v0.4.7.tar.gz
+	sha256sums = 33de3b61b2f1eed78b0098bd8305e778f39959ca3ff1b7475a0010b010ca5efd
 
 pkgname = omnidotdev-terminal

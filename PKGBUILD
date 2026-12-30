@@ -1,6 +1,6 @@
 # Maintainer: Omni <team@omni.dev>
 pkgname=omnidotdev-terminal
-pkgver=0.4.6
+pkgver=0.4.7
 pkgrel=1
 pkgdesc="GPU-accelerated terminal emulator built to run everywhere"
 arch=('x86_64')
@@ -32,4 +32,4 @@ package() {
   install -Dm644 "LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "NOTICE.md" "$pkgdir/usr/share/doc/$pkgname/NOTICE"
 }
-sha256sums=('7ed47d30986f74ad88dd9e285eed905518b2dcdf4640d116f1b029614c1a15d2')
+sha256sums=('33de3b61b2f1eed78b0098bd8305e778f39959ca3ff1b7475a0010b010ca5efd')
