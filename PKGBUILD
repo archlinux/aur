@@ -2,7 +2,7 @@
 # Portable builds only in rgy-search-bin; never detect builder CPU in package().
 pkgname=rgy-search-avx2-bin
 install='rgy-search-avx2-bin.install'
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Whole-filesystem name search and content search in one stack (AVX2 x86-64-v3 binary release)"
 arch=('x86_64')
@@ -25,8 +25,8 @@ optdepends=(
 provides=('rgy-search' 'rgy-search-bin')
 conflicts=('rgy-search' 'rgy-search-bin' 'rgy-search-znver4-bin' 'rgy-search-git')
 options=('!strip' '!debug')
-source=('rgy-v0.9.2-avx2-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.2/rgy-v0.9.2-avx2-linux.tar.gz')
-sha256sums=('b6be5bb330fbcf74533f7e47135d01e6c95c940105c727631c6752d47741e65d')
+source=('rgy-v0.9.3-avx2-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.3/rgy-v0.9.3-avx2-linux.tar.gz')
+sha256sums=('3abcda0aa04e4fc65fdd48f31a3d5adf739b65a6eb55c5e7eb4b5834dc2633b3')
 
 package() {
     cd "${srcdir}"
