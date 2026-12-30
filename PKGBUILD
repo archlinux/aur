@@ -21,7 +21,7 @@ source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/theesfeld/scratchbuf-linux/archive/refs/tags/v${pkgver}.tar.gz"
     "scratchbuf-core-${_ios_core_ver}.tar.gz::https://github.com/theesfeld/scratchbuf-ios/archive/refs/tags/v${_ios_core_ver}.tar.gz"
 )
-# Note: Replace '7a13096fe90986c21f6210a82d799b47f291438e5179be0b6a9e21cad8bf37f9' with the pinned SHA-256 of the v1.1.0 tarball immediately after tagging v1.1.0.
+# Note: Replace 'SKIP' with the pinned SHA-256 of the v1.1.0 tarball immediately after tagging v1.1.0.
 sha256sums=(
     '7a13096fe90986c21f6210a82d799b47f291438e5179be0b6a9e21cad8bf37f9'
     '5e5d8da6b5bef4eaf0ab21f8a176f46ce0103b91c5ec5c8bb23521c366065af8'
