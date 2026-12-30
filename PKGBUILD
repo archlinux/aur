@@ -1,6 +1,6 @@
-# Maintainer: Your Name <your@email.com>
+# Maintainer: Gabriel Kaszewski <gabrielkaszewski@gmail.com>
 pkgname=k-shrink
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Wayland clipboard daemon that automatically compresses copied images"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('wayland')
 makedepends=('rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('d26601148005821c03454ea91828e5af6f3506baa1b5860b220aaac5c305cc5d')
+sha256sums=('f91561845c588da5503ba38705a3f1640f4b34cc0c140a3d42224865119c1afa')
 
 build() {
     cd "$pkgname-$pkgver"
