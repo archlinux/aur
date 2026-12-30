@@ -9,12 +9,12 @@
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
 pkgver=2.14.0
-pkgrel=1
+pkgrel=2
 pkgdesc="C++20 LLM inference server for AMD GPUs (built for the newest detected GPU) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
 url="https://git.stilldeadco.de/radiance/radiance-ro"
 license=('Apache-2.0')
-depends=('gcc-libs' 'glibc' 'ffmpeg' 'rocm-hip-runtime' 'openblas')
+depends=('libgcc' 'libstdc++' 'libgomp' 'glibc' 'ffmpeg' 'rocm-hip-runtime' 'openblas')
 makedepends=('cmake' 'ninja' 'openblas' 'rocm-hip-sdk')
 optdepends=('curl: hfget.sh model-download helper (/usr/libexec/radiance/hfget.sh)'
             'jq: hfget.sh'
