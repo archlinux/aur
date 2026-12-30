@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=gridcraft-nightly-bin
-pkgver=0.20.0.nightly.20261229.52442841470.1.g0b81913c105f
+pkgver=0.20.0.nightly.20261230.52671788598.1.ga1cb89cd1808
 pkgrel=1
 pkgdesc="GridCraft spreadsheet editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/gridcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/gridcraft/releases/download/v0.20.0-nightly.20261229.52442841470.1.g0b81913c105f/gridcraft-0.20.0-nightly.20261229.52442841470.1.g0b81913c105f-linux-x86_64-nightly.tar.gz")
-sha256sums=('596507ebed621d3d63dab510d60654b66b004237646fc6d6522d439177dbafc6')
+source=("https://github.com/storytold/gridcraft/releases/download/v0.20.0-nightly.20261230.52671788598.1.ga1cb89cd1808/gridcraft-0.20.0-nightly.20261230.52671788598.1.ga1cb89cd1808-linux-x86_64-nightly.tar.gz")
+sha256sums=('61b8513ba9e9e7d0f707845bf01b45938166bc31381d0d33f2d5426411d9a20a')
 
 package() {
     install -Dm755 "gridcraft" "$pkgdir/usr/bin/gridcraft-nightly"
