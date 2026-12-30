@@ -1,11 +1,12 @@
 pkgbase = filloma
 	pkgdesc = PDF viewer for Linux, a Genoma app in Bioma's style: read, find, reorder pages, merge documents
 	pkgver = 1.0.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AkusenArcade/Filloma
 	arch = any
 	license = MIT
 	depends = genoma>=0.1.65
+	depends = genoma<2
 	depends = qpdf
 	depends = xdg-utils
 	depends = hicolor-icon-theme
