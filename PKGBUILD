@@ -13,10 +13,13 @@
 #   5. 钩子向 /etc/environment 声明 XDG_SESSION_TYPE=x11: 桌面经 xinit/startx
 #      直启时 logind 会话 Type=tty, aTrust 的登录用户检测要求 x11|wayland,
 #      否则判定"无登录用户"导致核心服务拒绝以该用户运行(卸载即还原)
+#   6. 服务级 LD_LIBRARY_PATH 指向独立的 /usr/lib/sangfor-atrust-compat 目录,
+#      仅将 libcurl.so.4 重定向到自带 OpenSSL 1.1 版 libcurl: 系统 libcurl.so.4
+#      已链接 OpenSSL 4 (libssl.so.4), 与自带 1.1 混用导致 aTrustAgent 反复 SEGV
 pkgname=sangfor-atrust-bin
 _pkgname=aTrust
 pkgver=2.5.16.30
-pkgrel=2
+pkgrel=3
 pkgdesc="Sangfor aTrust SDP client (prebuilt, bundled Electron; postinst replicated, works out of the box)"
 arch=('x86_64')
 url="https://www.sangfor.com/"
@@ -46,7 +49,7 @@ source=(
     "atrust-loginctl"
     "atrust-daemon-path.conf"
     "atrust-daemon-shutdown.conf"
-    "atrust-daemon-libs.conf"
+    "openssl-compat.conf"
 )
 sha256sums=('aa8ba93532ae250dcab3d75d3b103fb01a93b97b49cbc6d9066c5ed1f70b75a6'
             'ae82a7e0575d2ed8778134fc7d5c9c85001c955a7d26710a13101ff2363c53e6'
@@ -54,7 +57,7 @@ sha256sums=('aa8ba93532ae250dcab3d75d3b103fb01a93b97b49cbc6d9066c5ed1f70b75a6'
             'cceabc37c7ac5dcc1e0683478f0ee10b7dd5fe273f3ddb2a2797c31a7e04895c'
             'fe46dc7552321cdc01ccf90ca3acca81a155be51e8b487dfaa5cf984e2675412'
             '385b1ce8f40c9894d8264231efbb61323499d31bd915d88b488ac7773b2a7934'
-            'ec8886f502e2823b3d20f4e4fc75e6ff8c05df2724183b859b251cad51354af9')
+            '11fbda34a99262809dcae8ee8195a619a8c3bddf514e156363ca5b1cac38b2dc')
 
 prepare() {
     # makepkg 已自动解开 deb, 此处解出 data 包
@@ -108,10 +111,10 @@ package() {
     # 关机卡住修复: KillMode=process 导致子进程残留, 拖住 /home /tmp 卸载
     install -Dm644 "${srcdir}/atrust-daemon-shutdown.conf" \
         "${pkgdir}/etc/systemd/system/aTrustDaemon.service.d/shutdown.conf"
-    # 频繁掉线/周期崩溃修复: 优先使用自带 curl + OpenSSL 1.1
-    install -Dm644 "${srcdir}/atrust-daemon-libs.conf" \
-        "${pkgdir}/etc/systemd/system/aTrustDaemon.service.d/libs.conf"
-    # libproxy 只认 libcurl.so.4; 补上该名字使其也解析到自带 curl
-    ln -sfn libcurl.so \
-        "${pkgdir}/usr/share/sangfor/${_pkgname}/resources/bin/libcurl.so.4"
+    # 反复 SEGV/core-dump 修复: 用独立 compat 目录只重定向 libcurl.so.4
+    install -Dm644 "${srcdir}/openssl-compat.conf" \
+        "${pkgdir}/etc/systemd/system/aTrustDaemon.service.d/openssl-compat.conf"
+    install -d "${pkgdir}/usr/lib/sangfor-atrust-compat"
+    ln -sfn "/usr/share/sangfor/${_pkgname}/resources/bin/libcurl.so" \
+        "${pkgdir}/usr/lib/sangfor-atrust-compat/libcurl.so.4"
 }

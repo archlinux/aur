@@ -49,6 +49,15 @@ _postinst() {
     touch /usr/share/sangfor/.aTrust/var/conf/InstallLocation
     /usr/share/sangfor/aTrust/resources/shell/EAIOC/eaio_packman -a SDP \
         /usr/share/sangfor/.aTrust/var/conf/InstallLocation 2>/dev/null || true
+    # 清理 pkgrel<=2 的旧修复残留 (已由 openssl-compat.conf + compat 目录取代)
+    if [ -f /etc/systemd/system/aTrustDaemon.service.d/libs.conf ] && \
+       grep -q 'LD_LIBRARY_PATH=/usr/share/sangfor/aTrust/resources/bin' \
+           /etc/systemd/system/aTrustDaemon.service.d/libs.conf; then
+        rm -f /etc/systemd/system/aTrustDaemon.service.d/libs.conf
+    fi
+    if [ -L /usr/share/sangfor/aTrust/resources/bin/libcurl.so.4 ]; then
+        rm -f /usr/share/sangfor/aTrust/resources/bin/libcurl.so.4
+    fi
     systemctl daemon-reload
     systemctl enable aTrustDaemon.service 2>/dev/null || true
     # 已在运行时 enable --now 不会重启, 必须显式 restart 以应用新的 drop-in
