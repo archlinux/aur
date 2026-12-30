@@ -1,6 +1,6 @@
 pkgbase = git-wipe-git
 	pkgdesc = Wipe out merged local branches and worktrees (git)
-	pkgver = 0.10.0.r0.ga409c3f
+	pkgver = 0.10.1.r0.gea638c2
 	pkgrel = 1
 	url = https://github.com/noirbizarre/git-wipe
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = git-wipe-git
 	depends = gcc-libs
 	depends = glibc
 	depends = git
-	provides = git-wipe=0.10.0.r0.ga409c3f
+	provides = git-wipe=0.10.1.r0.gea638c2
 	conflicts = git-wipe
 	conflicts = git-synchronizer-git
 	replaces = git-synchronizer-git
