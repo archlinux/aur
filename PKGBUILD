@@ -1,6 +1,6 @@
 # Maintainer: Matthias Braun <me@matthiasbraun.eu>
 pkgname=pactui
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Terminal UI for pacman that can also run old package versions, from the repos and the AUR"
 arch=(any)
@@ -22,8 +22,8 @@ source=(
     "pactui-${pkgver}.1::${_raw}/man/pactui.1"
     "LICENSE-${pkgver}::${_raw}/LICENSE"
 )
-b2sums=('14704afbc34bb5d0618a311deb0f7c0530ac4ac83b00995885918e6776a8dd06b87187dde88efed5502af488fc2e850dd4acccf4d0d578e587ee38b561aceb56'
-        '15475c236ef2445fec090fdbb33a132f3d340f11fbd77820effb001774d66a9e40861b85cb58c44390c075bdede395705aef2be49aeb0d6c74a42df571cea3f6'
+b2sums=('7f7312ce6b7fcbda36426185cd25b7a4c5214d85b382642c529f5a9372bea985900d89234e778fad10787e7943c3acb13ac582f1c4fa4597a430f4dc00304200'
+        '25a29e647f1f30325fd69befdfa58540b55adf1e5b7b595367a2d1894781f57a91992c0d5582f503f12257d723975efc0dcadef7a27d6cdde26303da5f420225'
         'b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec')
 
 package() {
