@@ -1,0 +1,12 @@
+pkgbase = openbattlenet
+	pkgdesc = Open source battle.net client for Linux. Not affiliated with Blizzard Ent.
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/GloriousEggroll/openbnet
+	arch = x86_64
+	license = GPL
+	makedepends = unzip
+	source = openbattlenet-0.1.1-x86_64.pkg.tar::https://github.com/GloriousEggroll/openbnet/releases/download/v0.1.1/openbattlenet-0.1.1-1-x86_64.pkg.tar.zst
+	sha256sums = d1d690ff69dd2f2118337f45961e8a9999b29397a73c21e3b6d7761022662070
+
+pkgname = openbattlenet
