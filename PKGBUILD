@@ -1,6 +1,6 @@
 # Maintainer: Woro <woro@tanieddosy.pl>
 pkgname=lomi-bin
-pkgver=0.8.4
+pkgver=0.8.5
 pkgrel=1
 pkgdesc='A workspace for terminal-driven development'
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('lomi')
 options=('!strip' '!debug')
 source_x86_64=("Lomi_${pkgver}_amd64.deb::${url}/releases/download/v${pkgver}/Lomi_${pkgver}_amd64.deb")
 # The publication workflow replaces SKIP with the released DEB's SHA-256.
-sha256sums_x86_64=('d44d2ef20d15969449cde334ecc4c4aa41ce60668e10b607505f68dc07bf45be')
+sha256sums_x86_64=('71b58428e16d21e35513d0fa701556ab8c33b028d551240c510fa8b1febb5e29')
 
 package() {
   tar -xf data.tar.gz -C "${pkgdir}/"
