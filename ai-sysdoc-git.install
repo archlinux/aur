@@ -1,0 +1,11 @@
+post_install() {
+  cat <<'MSG'
+==> ai-sysdoc: per-user setup
+    systemctl --user enable --now ai-sysdoc-watch.service
+    # agent skill links (Claude Code / Codex):
+    for d in ~/.claude/skills ~/.codex/skills ~/.agents/skills; do
+      mkdir -p "$d" && ln -sfn /usr/share/ai-sysdoc/skills/sysdoc-diagnose "$d/sysdoc-diagnose"; done
+    ai-sysdoc doctor
+MSG
+}
+post_upgrade() { :; }
