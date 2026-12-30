@@ -1,6 +1,6 @@
 pkgbase = flickterm
 	pkgdesc = Cross-platform terminal app powered by libghostty and GTK4
-	pkgver = 0.1.19
+	pkgver = 0.1.20
 	pkgrel = 1
 	url = https://github.com/mfat/flickterm
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = flickterm
 	depends = glib2
 	optdepends = python-gobject: plugins in Python
 	optdepends = curl: install plugins from Preferences
-	source = flickterm-0.1.19.tar.gz::https://github.com/mfat/flickterm/archive/v0.1.19.tar.gz
-	sha256sums = 2afe63074bcd94773631061da5ea5f608da663b3593807567e128a86371eec60
+	source = flickterm-0.1.20.tar.gz::https://github.com/mfat/flickterm/archive/v0.1.20.tar.gz
+	sha256sums = dd717d3435125455e74781a61906c7d21dce93644a580bf0f567860e67a3ea0c
 
 pkgname = flickterm
