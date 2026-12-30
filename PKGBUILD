@@ -1,6 +1,6 @@
 # Maintainer: Ricky Banks <your@email.com>
 pkgname=niri-display-manager
-pkgver=0.9.5
+pkgver=0.9.6
 pkgrel=1
 pkgdesc="GUI display manager for the Niri Wayland window manager"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ optdepends=(
     'niri: the Wayland compositor this tool manages'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('69c63eda63409a6204a2c2419de1cba598ff41f870a3f09963e04ccae298e987')
+sha256sums=('d2af10751b8199edf77fac4bab8ccfdab409264853d358aa7c4aa4143ca9bf93')
 
 build() {
     cd "niri_display_manager-$pkgver"

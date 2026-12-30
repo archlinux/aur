@@ -1,6 +1,6 @@
 pkgbase = niri-display-manager
 	pkgdesc = GUI display manager for the Niri Wayland window manager
-	pkgver = 0.9.5
+	pkgver = 0.9.6
 	pkgrel = 1
 	url = https://github.com/rickycbanks/niri_display_manager
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = niri-display-manager
 	depends = pyside6
 	depends = python-pyudev
 	optdepends = niri: the Wayland compositor this tool manages
-	source = niri-display-manager-0.9.5.tar.gz::https://github.com/rickycbanks/niri_display_manager/releases/download/v0.9.5/niri-display-manager-0.9.5.tar.gz
-	sha256sums = 69c63eda63409a6204a2c2419de1cba598ff41f870a3f09963e04ccae298e987
+	source = niri-display-manager-0.9.6.tar.gz::https://github.com/rickycbanks/niri_display_manager/releases/download/v0.9.6/niri-display-manager-0.9.6.tar.gz
+	sha256sums = d2af10751b8199edf77fac4bab8ccfdab409264853d358aa7c4aa4143ca9bf93
 
 pkgname = niri-display-manager
