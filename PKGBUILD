@@ -1,6 +1,6 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 pkgname=dbx
-pkgver=0.6.85
+pkgver=0.6.86
 pkgrel=1
 pkgdesc="Open-source database management tool (Tauri-based)"
 arch=('x86_64')
@@ -38,7 +38,7 @@ conflicts=("$pkgname-bin")
 # empty and gdb-add-index errors out. Skip the debug subpackage entirely.
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9dc6040a19d54200fcee402eba52a0013050b1bda66dc0fd366625a9156b9ef5')
+sha256sums=('e9740d4d066e1a42437d3d4bf33b54f4b021b5e6a9f0599d268cf6665cfdb0c7')
 
 # rustup provides an unversioned "rust" package, so check the actual toolchain.
 _check_rust_version() {
