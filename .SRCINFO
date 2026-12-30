@@ -1,0 +1,23 @@
+pkgbase = rusthound-ce-bin
+	pkgdesc = BloodHound CE collector written in Rust with LDAP(S) or ADWS support (binary release)
+	pkgver = 2.5.54
+	pkgrel = 1
+	url = https://github.com/g0h4n/rusthound-ce
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = krb5
+	provides = rusthound-ce
+	conflicts = rusthound-ce
+	conflicts = rusthound-ce-git
+	options = !strip
+	source = LICENSE::https://github.com/g0h4n/rusthound-ce/raw/v2.5.54/LICENSE
+	sha256sums = 9ae972dca0cef6475d3b4509934e5259a5e1d73f78614b2c3b8a346838a717e1
+	source_x86_64 = rusthound-ce-v2.5.54-x86_64.tar.gz::https://github.com/g0h4n/rusthound-ce/releases/download/v2.5.54/rusthound-ce-Linux-gnu-x86_64.tar.gz
+	sha256sums_x86_64 = 3f6373a5a69ce43dba11182d7f5e69af9d220d947f5f63ae80499bc5b4595326
+	source_aarch64 = rusthound-ce-v2.5.54-aarch64.tar.gz::https://github.com/g0h4n/rusthound-ce/releases/download/v2.5.54/rusthound-ce-Linux-gnu-arm64.tar.gz
+	sha256sums_aarch64 = d34c3f158228fe54d663a8aadd0b16b9f39cf1d94f90ac179ffe4b1dc53a852c
+
+pkgname = rusthound-ce-bin
