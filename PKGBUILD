@@ -1,7 +1,7 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=gora-desktop-bin
 _pkgname=gora-desktop
-pkgver=0.0.121
+pkgver=0.0.122
 pkgrel=1
 pkgdesc="Desktop workspace for AI agents (Claude Code, Codex and others): chats, projects, notes and server in one window"
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::https://github.com/coytx/gora/releases/download/v${pkgver}/Gora-${pkgver}-linux-amd64.deb"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/coytx/gora/v${pkgver}/LICENSE")
 noextract=("LICENSE-${pkgver}")
-sha256sums=('6dd217bd034aba85227ebc136b114411d8f6b802b65d3479cf81f185c502d54e'
+sha256sums=('911d074610dba9aff0082fdd200f80dfc35c8bc05066b1d1e5159ce97273bb74'
             '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
 
 package() {
