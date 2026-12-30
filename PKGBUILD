@@ -8,7 +8,7 @@ pkgname=(
   ruby4-bundled-gems
   ruby4-stdlib
 )
-pkgver=4.0.7
+pkgver=4.1.0
 pkgrel=1
 pkgdesc='An object-oriented language for quick and easy programming'
 url='https://www.ruby-lang.org/en/'
@@ -37,51 +37,62 @@ options=('!emptydirs')
 source=(
   "https://cache.ruby-lang.org/pub/ruby/${pkgver:0:3}/ruby-${pkgver}.tar.xz"
 )
-sha512sums=('d1d345c25bff43aa86f536b22cd04746a7d3372077bf47ec75ef1820c0b43d0dbe3573dd5e5c55ee517796f46f0cdbd22c7506aebd06581241eefb5ffd9d2e5f')
-b2sums=('9a315547a49fc1057d2439a6097dc04dd483bb66aa9cbc3037f246bc08f3f536c3b671fd97a142a54190252ec9be46111f12b13e0843aaf1fa8a014cad4f53a7')
+sha512sums=('c6d9370b576ac9e0481271c033ad1022e0ef323ae6becd2f202aa72b383d60d606faf9f993cd7f6775d63718b1ed39327d674084e73ff8a44bf27738a2692dcd')
+b2sums=('7a35f3b194c478d02a6380339012bdef314b7d40b0da9eea2cb8eb18b6939e0bdb0a1944f9dfad5c4e8597c4a827aaf086e62fd1a3658efb966d6bc95b68b222')
 
 _bootstrap=1
 _rubyver="${pkgver:0:3}.0"
 _bundled_gems=(
   abbrev
   base64
+  benchmark
   bigdecimal
   csv
   debug
   drb
+  fiddle
   getoptlong
+  irb
+  logger
   matrix
   minitest
   mutex_m
-  net-ftp
   net-imap
-  net-pop
   net-smtp
   nkf
   observer
+  ostruct
   power_assert
   prime
+  prism
+  pstore
   racc
   rake
   rbs
+  rdoc
+  readline
+  reline
   repl_type_completor
   resolv-replace
   rexml
   rinda
   rss
   test-unit
+  tsort
   syslog
   typeprof
 )
 _bundled_gems_bins=(
+  irb
   racc
   rake
   rbs
   rdbg
+  rdoc
+  ri
   typeprof
 )
 _default_gems=(
-  benchmark
   cgi
   date
   delegate
@@ -91,7 +102,6 @@ _default_gems=(
   error_highlight
   etc
   fcntl
-  fiddle
   fileutils
   find
   forwardable
@@ -100,22 +110,16 @@ _default_gems=(
   io-wait
   ipaddr
   json
-  logger
   net-http
   net-protocol
   open-uri
   open3
   openssl
   optparse
-  ostruct
   pathname
-  prism
   pp
   prettyprint
-  pstore
   psych
-  readline
-  reline
   resolv
   ruby2_keywords
   securerandom
@@ -129,7 +133,6 @@ _default_gems=(
   time
   timeout
   tmpdir
-  tsort
   un
   uri
   weakref
@@ -139,8 +142,6 @@ _default_gems=(
 _default_tool_gems=(
   bundler
   erb
-  irb
-  rdoc
   rubygems
 )
 _default_tool_gems_bins=(
@@ -148,9 +149,6 @@ _default_tool_gems_bins=(
   bundler
   erb
   gem
-  irb
-  rdoc
-  ri
 )
 
 prepare() {
@@ -206,16 +204,16 @@ package_ruby4() {
   )
   optdepends=(
     'tk: for Ruby/TK'
-    'ruby-docs: Documentation for Ruby'
-    'ruby-default-gems: Default gems which are part of Ruby StdLib'
-    'ruby-bundled-gems: Bundled gems which are part of Ruby StdLib'
-    'ruby-stdlib: Full Ruby StdLib including default gems, bundled gems and tools'
+    'ruby4-docs: Documentation for Ruby'
+    'ruby4-default-gems: Default gems which are part of Ruby StdLib'
+    'ruby4-bundled-gems: Bundled gems which are part of Ruby StdLib'
+    'ruby4-stdlib: Full Ruby StdLib including default gems, bundled gems and tools'
   )
   provides=(
+    "ruby=${pkgver}"
     libruby.so
   )
   replaces=(
-    ruby-benchmark
     ruby-cgi
     ruby-date
     ruby-delegate
@@ -224,7 +222,6 @@ package_ruby4() {
     ruby-english
     ruby-etc
     ruby-fcntl
-    ruby-fiddle
     ruby-fileutils
     ruby-find
     ruby-forwardable
@@ -233,12 +230,9 @@ package_ruby4() {
     ruby-io-wait
     ruby-ipaddr
     ruby-json
-    ruby-logger
     ruby-net-http
     ruby-open-uri
-    ruby-prism
     ruby-psych
-    ruby-reline
     ruby-ruby2_keywords
     ruby-set
     ruby-stringio
@@ -246,7 +240,7 @@ package_ruby4() {
     ruby-tmpdir
     ruby-uri
   )
-  conflicts=("${replaces[@]}")
+  conflicts=(ruby "${replaces[@]}")
   provides+=("${_default_gems[@]/#/ruby-}")
 
   cd "ruby-${pkgver}"
@@ -324,6 +318,8 @@ _remove_default_tool_gems() {
 
 package_ruby4-docs() {
   pkgdesc='Documentation files for Ruby'
+  provides=("ruby-docs=${pkgver}")
+  conflicts=(ruby-docs)
 
   cd "ruby-${pkgver}"
   make DESTDIR="${pkgdir}" install-doc install-capi
@@ -332,8 +328,9 @@ package_ruby4-docs() {
 
 package_ruby4-bundled-gems() {
   pkgdesc='Bundled gems which are part of Ruby StdLib'
+  provides=("ruby-bundled-gems=${pkgver}")
   replaces=(ruby-bundledgems)
-  conflicts=(ruby-bundledgems)
+  conflicts=(ruby-bundled-gems ruby-bundledgems)
   depends=("${_bundled_gems[@]/#/ruby-}")
 
   cd "ruby-${pkgver}"
@@ -342,6 +339,8 @@ package_ruby4-bundled-gems() {
 
 package_ruby4-default-gems() {
   pkgdesc='Default gems which are part of Ruby StdLib'
+  provides=("ruby-default-gems=${pkgver}")
+  conflicts=(ruby-default-gems)
   depends=("${_default_tool_gems[@]/#/ruby-}")
 
   cd "ruby-${pkgver}"
@@ -350,7 +349,9 @@ package_ruby4-default-gems() {
 
 package_ruby4-stdlib() {
   pkgdesc='Full Ruby StdLib including default gems, bundled gems and tools'
-  depends=(ruby-default-gems ruby-bundled-gems)
+  provides=("ruby-stdlib=${pkgver}")
+  conflicts=(ruby-stdlib)
+  depends=(ruby4-default-gems ruby4-bundled-gems)
 
   cd "ruby-${pkgver}"
   install --verbose -D --mode=0644 BSDL COPYING --target-directory "${pkgdir}/usr/share/licenses/${pkgname}"
