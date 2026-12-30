@@ -1,6 +1,6 @@
 pkgbase = tscircuit-desktop-bin
 	pkgdesc = Desktop app for designing electronics with tscircuit and AI, with chat alongside a live Circuit JSON preview
-	pkgver = 0.1.84
+	pkgver = 0.1.85
 	pkgrel = 1
 	url = https://github.com/tscircuit/tscircuit-desktop
 	arch = x86_64
@@ -37,9 +37,9 @@ pkgbase = tscircuit-desktop-bin
 	optdepends = vulkan-icd-loader: GPU accelerated speech transcription
 	provides = tscircuit-desktop
 	conflicts = tscircuit-desktop
-	noextract = tscircuit-desktop-0.1.84-amd64.deb
+	noextract = tscircuit-desktop-0.1.85-amd64.deb
 	options = !strip
-	source = https://github.com/tscircuit/tscircuit-desktop/releases/download/v0.1.84/tscircuit-desktop-0.1.84-amd64.deb
-	sha256sums = fcc0f48452c28d7b7897a60ef1a7fcda19355c0b8c7a76a6fdbf722fe79471d2
+	source = https://github.com/tscircuit/tscircuit-desktop/releases/download/v0.1.85/tscircuit-desktop-0.1.85-amd64.deb
+	sha256sums = 19ae1bff5d5ae36096622388362c38a78eff3edf00cb417d75235b01e169c7ff
 
 pkgname = tscircuit-desktop-bin

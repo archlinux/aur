@@ -1,6 +1,6 @@
 # Maintainer: Jonas Leder <info@jonasled.de>
 pkgname=tscircuit-desktop-bin
-pkgver=0.1.84
+pkgver=0.1.85
 pkgrel=1
 pkgdesc="Desktop app for designing electronics with tscircuit and AI, with chat alongside a live Circuit JSON preview"
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=(!strip)
 _debfile="tscircuit-desktop-${pkgver}-amd64.deb"
 source=("${url}/releases/download/v${pkgver}/${_debfile}")
 noextract=("${_debfile}")
-sha256sums=('fcc0f48452c28d7b7897a60ef1a7fcda19355c0b8c7a76a6fdbf722fe79471d2')
+sha256sums=('19ae1bff5d5ae36096622388362c38a78eff3edf00cb417d75235b01e169c7ff')
 
 package() {
     bsdtar -xOf "${_debfile}" 'data.tar.*' | bsdtar -xf - -C "${pkgdir}"
