@@ -1,6 +1,6 @@
 pkgbase = xfce4-genmon-plugin-git
 	pkgdesc = plugin that monitors customizable programs stdout for the Xfce4 panel
-	pkgver = r1458.7ebca78
+	pkgver = r1467.1eddde3
 	pkgrel = 1
 	arch = x86_64
 	license = LGPL2
