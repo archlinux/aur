@@ -5,10 +5,10 @@ makedepends=('meson' 'git' 'wayland-protocols')
 _pkgbase=vala-panel-appmenu
 pkgname=appmenu-gtk-module-git
 _path=subprojects/appmenu-gtk-module
-pkgver=25.04.r182.gaa5b558
+pkgver=26.12.1.r1.gb2fd128
 pkgrel=1
 pkgdesc="Gtk module for exporting menus"
-depends=('gtk3' 'appmenu-glib-translator>=26.11' 'wayland')
+depends=('gtk4' 'gtk3' 'appmenu-glib-translator>=26.11' 'wayland')
 provides=(appmenu-gtk-module)
 conflicts=(appmenu-gtk-module)
 options=('!strip')
@@ -30,7 +30,7 @@ pkgver() {
 }
 
 build() {
-  arch-meson build "${srcdir}/${_pkgbase}/${_path}" -Dgtk=3 -Dwayland=true
+  arch-meson build "${srcdir}/${_pkgbase}/${_path}" -Dgtk=3,4 -Dwayland=true
   meson compile -C build
 }
 

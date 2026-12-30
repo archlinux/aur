@@ -1,6 +1,6 @@
 pkgbase = appmenu-gtk-module-git
 	pkgdesc = Gtk module for exporting menus
-	pkgver = 25.04.r182.gaa5b558
+	pkgver = 26.12.1.r1.gb2fd128
 	pkgrel = 1
 	url = https://gitlab.com/vala-panel-project/vala-panel-appmenu
 	arch = i686
@@ -9,6 +9,7 @@ pkgbase = appmenu-gtk-module-git
 	makedepends = meson
 	makedepends = git
 	makedepends = wayland-protocols
+	depends = gtk4
 	depends = gtk3
 	depends = appmenu-glib-translator>=26.11
 	depends = wayland
