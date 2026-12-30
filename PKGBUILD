@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=all-smi-git
-pkgver=r685.688cf15
+pkgver=r721.c4659a5
 pkgrel=1
 pkgdesc='Command-line utility for monitoring GPU hardware (git version)'
 arch=('x86_64' 'aarch64')

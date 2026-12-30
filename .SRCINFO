@@ -1,6 +1,6 @@
 pkgbase = all-smi-git
 	pkgdesc = Command-line utility for monitoring GPU hardware (git version)
-	pkgver = r685.688cf15
+	pkgver = r721.c4659a5
 	pkgrel = 1
 	url = https://github.com/lablup/all-smi
 	arch = x86_64
