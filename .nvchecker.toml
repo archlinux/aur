@@ -1,0 +1,5 @@
+[zpeek-bin]
+source = "github"
+github = "alaleks/zpeek"
+use_latest_release = true
+prefix = "v"

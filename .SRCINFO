@@ -1,0 +1,21 @@
+pkgbase = zpeek-bin
+	pkgdesc = A lightweight database TUI written in Zig for PostgreSQL, MySQL, SQLite, and ClickHouse
+	pkgver = 0.0.31
+	pkgrel = 1
+	url = https://github.com/alaleks/zpeek
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = zpeek
+	conflicts = zpeek
+	options = !strip
+	source = README-0.0.31.md::https://raw.githubusercontent.com/alaleks/zpeek/v0.0.31/README.md
+	source = LICENSE-0.0.31::https://raw.githubusercontent.com/alaleks/zpeek/v0.0.31/LICENSE
+	sha256sums = cb5a6e3c9b83849e0f0dd1583455498a77cd7dba05c681e0edb52dc0590c40c2
+	sha256sums = b916913284794278914863eb02193f92c57c03ca0bb357c6aed68d82dbfdef44
+	source_x86_64 = zpeek-x86_64-0.0.31.tgz::https://github.com/alaleks/zpeek/releases/download/v0.0.31/zpeek-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 950d6e910ef58a46124fe846d4d0d664f3d986403cf7fb9c8abfad573a5cffd5
+	source_aarch64 = zpeek-aarch64-0.0.31.tgz::https://github.com/alaleks/zpeek/releases/download/v0.0.31/zpeek-linux-aarch64.tar.gz
+	sha256sums_aarch64 = b55a86dcaa38a40ad6915ec77c59460ca56a913735babfe01531cd0d82bca87f
+
+pkgname = zpeek-bin
