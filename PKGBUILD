@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Tools for reviewing code in the agentic era"
 
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-cli-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-cli-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('d21055ce413cde1c3e19d5ccc4c1b8aa72af1b85d2505b2874b54b55fc851fec')
-sha256sums_aarch64=('8b9996c4f2e7f8c387f36fd8e513e9196399a93210dfaacc2f5013aa09a93353')
+sha256sums_x86_64=('7b84d1aa42d0a9f80aed79abd9bc9a6bc8a1dfc2434d3fa56ffa5be78cd608f3')
+sha256sums_aarch64=('2baed9402296a99f5812b519e40572764b48a71dc812e72f137e9c82ea5654ea')
 
 case ${CARCH} in
   ${arch[0]})
