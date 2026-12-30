@@ -1,7 +1,7 @@
 # Maintainer: Damjan Georgievski <gdamjan@gmail.com>
 pkgname=ferriskey
 # renovate: datasource=github-tags depName=ferriskey/ferriskey
-pkgver=0.12.1
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="open-source IAM solution designed for modern cloud-native environments, high-performance and written in Rust"
 arch=("x86_64")
@@ -34,7 +34,7 @@ build() {
 }
 
 package() {
-  for bin in ferriskey-api ferriskey-core ferriskey-operator; do
+  for bin in ferriskey-api ferriskey-core; do
     install -Dm0755 $pkgname-$pkgver/target/$CARCH-unknown-linux-gnu/release/$bin "$pkgdir"/usr/bin/$bin
   done
 
@@ -42,4 +42,4 @@ package() {
   cp -r $pkgname-$pkgver/front/dist/. "$pkgdir"/usr/share/webapps/$pkgname
 }
 
-sha256sums=('8d8f6393496d74849ba41b40dad9b6ac73b05f483567ae0f815145b3c2548314')
+sha256sums=('9965fdda1ad0d62f3f542af90a1224e73daffd6e1b05216fde9000c5d3665059')
