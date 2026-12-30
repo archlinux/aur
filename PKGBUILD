@@ -6,7 +6,7 @@ pkgname="${_name}"
 _ver=2.0.0
 _subver=alpha.4
 pkgver="${_ver}.${_subver}"
-pkgrel=1
+pkgrel=2
 pkgdesc="${_desc}"
 arch=('x86_64')
 url="https://github.com/rhysd/Shiba"
@@ -23,8 +23,8 @@ prepare() {
     --pkgname="${_name}" \
     --exec="/usr/bin/shiba" \
     --comment="${_desc}" \
-    -o "$srcdir/${_name}.desktop"
-    ../PKGBUILD
+    -o "$srcdir/${_name}.desktop" \
+    "$srcdir/../PKGBUILD"
 
   cd "$srcdir/${_name}"
   sed -i 's|src/assets/index.html|ui/index.html|g' Makefile
