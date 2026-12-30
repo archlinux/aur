@@ -1,6 +1,6 @@
 pkgbase = ddev-gui-edge-bin
 	pkgdesc = Experimental GUI app for DDEV, with a window and a tray menu (edge)
-	pkgver = 1.26.0_alpha1
+	pkgver = 1.26.0_alpha2
 	pkgrel = 1
 	url = https://github.com/ddev/ddev
 	license = Apache-2.0
@@ -17,10 +17,10 @@ pkgbase = ddev-gui-edge-bin
 	conflicts = ddev-gui
 	provides = ddev-gui
 	arch = aarch64
-	source_aarch64 = ddev-gui-edge-bin_1.26.0_alpha1_aarch64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-arm64.v1.26.0-alpha1.tar.gz
-	sha256sums_aarch64 = 420b4ef412a5438b7cda5cf73bb61ed305947465aab47f03b828bea51e69894f
+	source_aarch64 = ddev-gui-edge-bin_1.26.0_alpha2_aarch64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha2/ddev_linux-arm64.v1.26.0-alpha2.tar.gz
+	sha256sums_aarch64 = c85c5988943fc6035895217cb7c50a1ee47d65f7665bd7e22e3dcc31436786eb
 	arch = x86_64
-	source_x86_64 = ddev-gui-edge-bin_1.26.0_alpha1_x86_64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-amd64.v1.26.0-alpha1.tar.gz
-	sha256sums_x86_64 = 0054ded76747d767f2e884ac41296fed2a2e28600fa5a0a316b418a49d764142
+	source_x86_64 = ddev-gui-edge-bin_1.26.0_alpha2_x86_64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha2/ddev_linux-amd64.v1.26.0-alpha2.tar.gz
+	sha256sums_x86_64 = d395542e976a907fbf25db8c401e2cbfc6d97d268649a2d19cf54eb696557432
 	
 pkgname = ddev-gui-edge-bin

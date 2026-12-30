@@ -3,7 +3,7 @@
 # Maintainer: Stas Zhuk <stas.zhuk@ddev.com>
 
 pkgname='ddev-gui-edge-bin'
-pkgver=1.26.0_alpha1
+pkgver=1.26.0_alpha2
 pkgrel=1
 pkgdesc='Experimental GUI app for DDEV, with a window and a tray menu (edge)'
 url='https://github.com/ddev/ddev'
@@ -14,11 +14,11 @@ conflicts=('ddev-gui')
 depends=('ddev' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libsoup3' 'libx11' 'webkitgtk-6.0')
 optdepends=('gnome-shell-extension-appindicator: tray icon on GNOME' 'xdg-utils: open links, folders and editors')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-arm64.v1.26.0-alpha1.tar.gz")
-sha256sums_aarch64=('420b4ef412a5438b7cda5cf73bb61ed305947465aab47f03b828bea51e69894f')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha2/ddev_linux-arm64.v1.26.0-alpha2.tar.gz")
+sha256sums_aarch64=('c85c5988943fc6035895217cb7c50a1ee47d65f7665bd7e22e3dcc31436786eb')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha1/ddev_linux-amd64.v1.26.0-alpha1.tar.gz")
-sha256sums_x86_64=('0054ded76747d767f2e884ac41296fed2a2e28600fa5a0a316b418a49d764142')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/ddev/ddev/releases/download/v1.26.0-alpha2/ddev_linux-amd64.v1.26.0-alpha2.tar.gz")
+sha256sums_x86_64=('d395542e976a907fbf25db8c401e2cbfc6d97d268649a2d19cf54eb696557432')
 
 package() {
   install -Dm755 "./ddev-gui" "${pkgdir}/usr/bin/ddev-gui"
