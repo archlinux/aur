@@ -1,0 +1,27 @@
+pkgbase = moss-workstation
+	pkgdesc = Native desktop control hub for the MOSS ecosystem — MOSS-v5 AI chat & RSI deck, MossCraftProtocol QUIC/zstd tunnel, mcp-daemon, and local web proxy.
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://gitlab.com/Bingusfan360/moss-workstation
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	makedepends = pkgconf
+	depends = glibc
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = hicolor-icon-theme
+	optdepends = moss: local MahoragaOS agentic node backend
+	optdepends = moss-roots: multi-agent coordinator, QR pairing, and remote host wake/standby daemon
+	optdepends = moss-ai: local MOSS-v5 inference server and MOSS Studio GUI
+	optdepends = moss-ai-cli: terminal control deck for MOSS-v5
+	optdepends = moss-language: compile and run the native MOSS-BROWSER (browser/moss_browser.moss)
+	optdepends = moss-app: browser-based MOSS WebAssembly protocol cockpit
+	optdepends = sdl2: SDL2 runtime for MOSS-BROWSER
+	options = !lto
+	options = !debug
+	source = https://gitlab.com/Bingusfan360/moss-workstation/-/archive/v0.3.0/moss-workstation-v0.3.0.tar.gz
+	sha256sums = bf9928875666d7ea275b49b640a9febe6d1f5404eb576514e57e7483ad96f80d
+
+pkgname = moss-workstation
