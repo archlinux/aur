@@ -1,9 +1,9 @@
 pkgname=blood-lang
-pkgver=0.0.27
+pkgver=0.0.28
 pkgrel=1
 # The Blood compiler is written in Blood. This is the release that upstream pins
 # in .github/release/seed.json to compile pkgver. The package does not install it.
-_seedver=0.0.26
+_seedver=0.0.27
 pkgdesc="Stupidly fast language for building anything"
 arch=('x86_64')
 url="https://github.com/anomalyco/blood"
@@ -22,8 +22,8 @@ source=(
   "${url}/archive/refs/tags/v${pkgver}.tar.gz"
   "${url}/releases/download/v${_seedver}/blood-${_seedver}-linux-x86_64.tar.gz"
 )
-sha256sums=('015059a654854868d4cd66f79d1fc7edcede6a4fd2ff69f0289f77eb409e55d4'
-            '48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6')
+sha256sums=('e17887a617fc51a5b75e21d86ca3c5bb9fe53cf51bafbd142d64c20af16fdb31'
+            'cf8ed8424b7a6bf28425c3464ba9f4d4c005bd0a3c424a14df612ece0e28878a')
 
 prepare() {
   # Stop if the seed is not the file that upstream pins for this release.
