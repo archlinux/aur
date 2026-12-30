@@ -1,47 +1,52 @@
-# Maintainer: Nova King <technobaboo@proton.me>
+# Maintainer: Schmarni <marnistromer@gmail.com>
+# Contributor: Nova King <technobaboo@proton.me>
+pkgdesc="Glide around your space, in Stardust XR"
 
-_clientname="solar-sailer"
-pkgdesc="Momentum based playspace mover for Stardust XR"
-
-pkgname="stardust-xr-$_clientname"
-pkgver="0.51.1"
-pkgrel="0"
+pkgname=stardust-xr-solar-sailer
+pkgver=0.53.0
+pkgrel=1
 arch=("x86_64" "aarch64")
-url="https://github.com/StardustXR/$_clientname"
-license=("MIT")
-depends=()
+url=https://github.com/StardustXR/solar-sailer/
+license=(MIT)
+depends=(
+	"glibc"
+	"libgcc"
+	stardust-xr-server
+)
 makedepends=(
 	"cargo"
 	"git"
 )
 source=(
-    "git+https://github.com/StardustXR/$_clientname.git#tag=$pkgver"
+    $pkgname-$pkgver.tar.gz::https://github.com/StardustXR/solar-sailer/archive/refs/tags/0.53.0.tar.gz
 )
-sha256sums=("SKIP")
-OPTIONS=(strip lto !debug)
+sha256sums=(dfe448d6794271dc2d155e8ee07ecb79756cb2dcac407394d6adcc254d4ded4b)
+options=(!lto !debug)
 
 prepare() {
-    cd "$srcdir/$_clientname"
+	cd solar-sailer-0.53.0
+
+	sed -i 's/ --sync config\/Cargo\.toml//' justfile
     export RUSTUP_TOOLCHAIN=stable
-    cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+	just vendor
 }
 
 build() {
-    cd "$srcdir/$_clientname"
+	cd solar-sailer-0.53.0
     export RUSTUP_TOOLCHAIN=stable
-    export CARGO_TARGET_DIR=target
-    export STARDUST_RES_PREFIXES="/usr/share/$pkgname"
-    cargo build --frozen --release --target "$CARCH-unknown-linux-gnu"
+    export CARGO_TARGET_DIR=$PWD/target
+	just build-vendored
 }
 
 package() {
-    cd "$srcdir/$_clientname"
-    install -Dm755 "target/$CARCH-unknown-linux-gnu/release/$_clientname" "$pkgdir/usr/bin/$_clientname"
+	cd solar-sailer-0.53.0
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=$PWD/target
+	just rootdir="$pkgdir" prefix="/usr" install
     install -Dm644 \
-		LICENSE \
-		"$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-	install -Dm644 \
-		README.md \
-		"$pkgdir/usr/share/doc/$pkgname/README.md"
-    cp -r "res/solar_sailer" "$pkgdir/usr/share/$pkgname"
+	    LICENSE \
+	    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 \
+	    README.md \
+	    "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
