@@ -1,0 +1,13 @@
+--- a/vibe/app_server/_workspace_assets.py
++++ b/vibe/app_server/_workspace_assets.py
+@@ -314,6 +314,10 @@
+         target: Path | None = None
+         if path is not None:
+             try:
++                try:
++                    path.stat()
++                except (FileNotFoundError, NotADirectoryError):
++                    pass
+                 target = path.resolve(strict=False)
+             except (OSError, RuntimeError):
+                 target = None

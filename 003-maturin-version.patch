@@ -1,0 +1,20 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -139,7 +139,7 @@
+ Documentation = "https://github.com/mistralai/mistral-vibe#readme"
+ 
+ [build-system]
+-requires = ["maturin==1.14.1"]
++requires = ["maturin==1.17.1"]
+ build-backend = "maturin_backend"
+ backend-path = ["build_backend"]
+ 
+@@ -226,7 +226,7 @@
+ [dependency-groups]
+ dev = [
+     "cryptography>=48.0.0",
+-    "maturin==1.14.1",
++    "maturin==1.17.1",
+     "pre-commit-uv>=4.3.0",
+     "pre-commit>=4.2.0",
+     "pyinstrument>=5.1.2",

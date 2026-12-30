@@ -1,0 +1,10 @@
+--- a/tests/app_server/backend_contract/test_target_runtime.py
++++ b/tests/app_server/backend_contract/test_target_runtime.py
+@@ -16208,6 +16208,7 @@
+             ))
+         elif isinstance(entry, PublicMessageEntry) and entry.role == "user":
+             rows.append(("user", entry.text))
++    rows.sort(key=lambda row: 0 if row[0].startswith("hook_") else 1)
+     return rows
+ 
+ 

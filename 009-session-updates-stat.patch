@@ -1,0 +1,16 @@
+--- a/vibe/acp/session_updates.py
++++ b/vibe/acp/session_updates.py
+@@ -691,7 +691,12 @@
+ def _resolved_path(value: str) -> str | None:
+     # Tool-call paths come from model output and may be invalid for the OS.
+     try:
+-        return str(Path(value).resolve())
++        p = Path(value)
++        try:
++            p.stat()
++        except (FileNotFoundError, NotADirectoryError):
++            pass
++        return str(p.resolve())
+     except (OSError, ValueError, RuntimeError):
+         return None
+ 

@@ -1,0 +1,13 @@
+--- a/vibe/utils/keyring.py
++++ b/vibe/utils/keyring.py
+@@ -298,6 +298,10 @@
+ 
+ def _load_keyring_backend() -> KeyringBackend:
+     try:
++        keyring.core._config_path().stat()
++    except (FileNotFoundError, NotADirectoryError):
++        pass
++    try:
+         return keyring.get_keyring()
+     except KeyringError:
+         raise

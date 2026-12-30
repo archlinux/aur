@@ -1,0 +1,19 @@
+--- a/build_backend/maturin_backend.py
++++ b/build_backend/maturin_backend.py
+@@ -165,14 +165,14 @@
+             target = f"{platform.machine().lower()}-unknown-linux-{libc}"
+         arguments = _wheel_arguments(arguments, target, portable)
+         if "--zig" in arguments:
+-            requirements.append("ziglang==0.16.0")
++            requirements.append("ziglang==0.17.1")
+         return requirements
+     with _maturin_environment(
+         config_settings, portable_linux_wheel=portable
+     ) as settings:
+         requirements = hook(settings)
+         if "--zig" in shlex.split(os.environ["MATURIN_PEP517_ARGS"]):
+-            requirements.append("ziglang==0.16.0")
++            requirements.append("ziglang==0.17.1")
+         return requirements
+ 
+ 

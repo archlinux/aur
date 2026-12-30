@@ -1,0 +1,62 @@
+--- a/vibe/observability/sentry.py
++++ b/vibe/observability/sentry.py
+@@ -390,8 +390,7 @@
+ 
+     if _holding and transport is None:
+         _close_sentry()
+-    if sentry_sdk.is_initialized():
+-        _started = True
++    if _started:
+         return True
+ 
+     # Pass `transport` only when holding: an explicit `None` would replace the
+@@ -409,6 +408,14 @@
+         else _acp_integrations(),
+         auto_enabling_integrations=False,
+         server_name="vibe-app-server" if cli else "vibe-acp",
++        # sentry-sdk 3.x: include_local_variables was replaced by
++        # data_collection. stack_frame_variables defaults to True and
++        # frame_context_lines to 5 — both can leak secrets from local
++        # variables and source lines into events.
++        data_collection={
++            "stack_frame_variables": False,
++            "frame_context_lines": 0,
++        },
+         before_send=_before_send_cli if cli else _before_send,
+         **transport_kwargs,
+     )
+@@ -434,9 +441,19 @@
+ 
+ 
+ def _acp_integrations() -> list[Any]:
++    import logging
++
+     from sentry_sdk.integrations.asyncio import AsyncioIntegration
++    from sentry_sdk.integrations.logging import LoggingIntegration
+ 
+-    return [AsyncioIntegration()]
++    # sentry-sdk 3.x removed LoggingIntegration from the default integrations.
++    # event_level=ERROR captures error logs as events (the 2.x default);
++    # level=None and breadcrumb_level=None disable the 3.x-only Sentry Logs
++    # and breadcrumb capture.
++    return [
++        AsyncioIntegration(),
++        LoggingIntegration(level=None, event_level=logging.ERROR, breadcrumb_level=None),
++    ]
+ 
+ 
+ def _cli_integrations() -> list[Any]:
+@@ -455,10 +472,9 @@
+ 
+     _started = False
+     _holding = False
+-    if sentry_sdk.is_initialized():
+-        sentry_sdk.get_isolation_scope().end_session()
+-        sentry_sdk.get_client().close()
+-        sentry_sdk.get_global_scope().set_client(None)
++    sentry_sdk.get_isolation_scope().end_session()
++    sentry_sdk.get_client().close()
++    sentry_sdk.get_global_scope().set_client(None)
+ 
+ 
+ def capture_sentry_exception(

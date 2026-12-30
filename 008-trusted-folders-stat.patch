@@ -1,0 +1,33 @@
+--- a/vibe/app_server/_trusted_folders.py
++++ b/vibe/app_server/_trusted_folders.py
+@@ -13,6 +13,7 @@
+ import asyncio
+ from collections.abc import Callable
+ import os
++import stat
+ from pathlib import Path
+ from typing import Any, Concatenate, Literal
+ 
+@@ -232,7 +233,9 @@
+ 
+ def _is_folder(path: Path, typed: str) -> bool:
+     try:
+-        return path.is_dir()
++        return stat.S_ISDIR(path.stat().st_mode)
++    except (FileNotFoundError, NotADirectoryError):
++        return False
+     except OSError as exc:
+         # A folder the user cannot read, or a name longer than the system allows.
+         raise WorkspaceTrustError(f"Not a usable path: {typed}") from exc
+@@ -240,7 +243,10 @@
+ 
+ def _exists(path: Path, typed: str) -> bool:
+     try:
+-        return path.exists()
++        path.stat()
++        return True
++    except (FileNotFoundError, NotADirectoryError):
++        return False
+     except OSError as exc:
+         raise WorkspaceTrustError(f"Not a usable path: {typed}") from exc
+ 

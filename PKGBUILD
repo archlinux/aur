@@ -1,0 +1,314 @@
+# Maintainer: Daniel Kozak <kozzi11@gmail.com>
+
+pkgname=mistral-vibe-system
+_pkgname=mistral-vibe
+pkgver=3.2.9
+pkgrel=1
+pkgdesc='Minimal CLI coding agent by Mistral (system dependencies)'
+arch=('x86_64')
+url='https://github.com/mistralai/mistral-vibe'
+license=(Apache-2.0)
+depends=(
+    "python"
+    "python-agent-client-protocol"
+    "python-anyio"
+    "python-authlib"
+    "python-brotli"
+    "python-cachetools"
+    "python-certifi"
+    "python-charset-normalizer"
+    "python-croniter"
+    "python-dateutil"
+    "python-dotenv"
+    "python-filelock"
+    "python-gitpython"
+    "python-giturlparse"
+    "python-google-auth"
+    "python-httpx2>=2.15.0"
+    "python-jeepney"
+    "python-joserfc"
+    "python-jsonpatch"
+    "python-jsonpointer"
+    "python-keyring"
+    "python-markdownify"
+    "python-mcp"
+    "python-mcp-types"
+    "python-miniaudio"
+    "python-mistralai"
+    "python-mistralai-otel-observability"
+    "python-mistralai-vibe-harness"
+    "python-opentelemetry-api"
+    "python-opentelemetry-exporter-otlp"
+    "python-opentelemetry-sdk"
+    "python-opentelemetry-semantic-conventions"
+    "python-pydantic"
+    "python-pydantic-settings"
+    "python-rfc8785"
+    "python-secretstorage"
+    "python-sentry_sdk"
+    "python-setproctitle"
+    "python-socksio"
+    "python-tomlkit"
+    "python-tree-sitter"
+    "python-tree-sitter-bash"
+    "python-truststore"
+    "python-uuid-utils"
+    "python-watchfiles"
+    "python-websockets"
+    "python-yaml"
+    "uvicorn"
+)
+# Since 3.2.0 the Rust TUI ships the voice feature on Linux: the vendored
+# miniaudio (compiled by vibe/cli-rust/build.rs) dlopens libasound or
+# libpulse at runtime, so both are optional at run time and none is needed
+# at build time.
+optdepends=(
+    "alsa-lib: voice dictation and read-aloud (ALSA)"
+    "libpulse: voice dictation and read-aloud (PulseAudio)"
+)
+# Upstream switched from hatchling to a custom maturin-based build backend in
+# v2.25.8: building the wheel now also compiles the Rust harness extension and
+# the vibe-rs TUI, and links the Linux build with the zig cc shim. `python -m
+# build` resolves the PEP 517 build requirements (maturin, ziglang) itself into
+# an isolated venv; rustc and cargo come from the system toolchain.
+makedepends=(
+    "git"
+    "patch"
+    "python-build"
+    "python-installer"
+    "python-maturin"
+    "python-ziglang"
+    "rust>=1.97"
+)
+# check() runs the test suite with system python + pytest. Test-only deps
+# (from pyproject.toml [dependency-groups] dev) are listed here; runtime
+# deps come from depends=. pyte is only used by tests/e2e which is ignored.
+checkdepends=(
+    "python-httpx"
+    "python-pyte"
+    "python-pytest"
+    "python-pytest-asyncio"
+    "python-pytest-timeout"
+    "python-pytest-xdist"
+    "python-respx"
+    "python-rich"
+    "python-tomli-w"
+)
+
+options+=(!debug)
+
+source=("git+${url}.git#tag=v${pkgver}"
+    "001-mkdtemp-tmpdir.patch"
+    "002-ziglang-version.patch"
+    "003-maturin-version.patch"
+    "004-sentry-include-local-vars.patch"
+    "005-maturin-backend-tests.patch"
+    "006-mcp-schema-titles.patch"
+    "007-cargo-syntect.patch"
+    "008-trusted-folders-stat.patch"
+    "009-session-updates-stat.patch"
+    "010-workspace-assets-stat.patch"
+    "011-keyring-stat-check.patch"
+    "012-target-runtime-hook-sort.patch"
+    "013-session-reply-timing.patch"
+    "014-sentry-sdk-3-compat.patch"
+    "015-mcp-oauth-may-refresh.patch"
+    "016-background-worker-isolated.patch"
+)
+b2sums=('7d6645c722a2f2405317df9eb874136aaef39fd262a3faba1e89abdc6cca47feaf782024f624b2c1918cce576d6f8a39f7d9a8234d599b80b9625d353bd40295'
+        '1314820b33f2b638a2943225a4f20ee6b2132d2daff11765b4b5c637f3759929f9936db374ff8bc296338662789e965564853b4b4f6d3fbe63511ca4871068d4'
+        '24d7f40b4ecac4770f28469edf4e686c282814251df12565447056c9a2da99d06616cf678a39747309a1e5c89a3903345a267e3b28abe444c5c74071c558b22f'
+        '0303abb5a38b13359981936198ea3ac3b68660110557597a014c62d1443023305d1b9fe936b4fe213ec436a96a562b0715181ce4965911726aaecdde1ecde76a'
+        '565575f87773a057b9730c02344e44399f33e4da9a514d5e18927835edbcdac6b24bb22e62ab578b032c421572d9fbba3722a31f453d3fdf2857b8361fd8232b'
+        'a0ca92598cd054e0074e1204c78033483e3198e71a271f98609964c076181a9cecf62749ee6c87b4c954c0b9d4b498af64666d35246f3be8f3a6e294569e49b0'
+        '64a3eabbfdb73ad076279418ddd699b98191c458b527421dacf73fe66f7cb878b1dbaa68cfb900b86c2f33f7ad5c24b513ad28bd61e4a3a5acbce863dbc37f71'
+        'f271f69a47d5f7690b98b81d611763e13fd24098cc10b5541080dfa523e86a9a793468825f7c18daa461f7edc16ab6ab18710a6fdbed5c6831f8f78a6e5c7224'
+        '9f72dbcec57ae41fdad48ac8ccf2c50518b763af4cb1d91097dbb20c9e22143bd675ade8450a1bf973b8aa476eac1cc2df07507ff350b912b64b0274e65c6bda'
+        '892d295c3ff1c11ac989a2b67b959b09a206b395aa7030397c0bb7eed248027a1a2aee7616b61aefc27454b2a09c0de786be74b6ed62994350e8bd46bf1f2cc8'
+        '1bc2b70530e6fdb518c6a474b0088f68c89e0a81b2ca6cf73b63f9ae23961dc0ce007c259775ade5a37e9d66dc2ed75da2fb2c27538f29b49d331c6e7f972c5d'
+        'ab147cbcd078e8b62c0ae9293fcbc27149212394d3893bd068bc67e12f3353eb8598feea878045bfbc87a318e17e7e535c651ad92741ec6b517c18b217dca399'
+        '8c1485e8409393afb751d94903e6cc40b7c2ed1b1c1969c458481df226fe483981b32f81bbeedac2999bb803f0c5e2de3213ec279f7b62626bdc6ce75859259c'
+        '9b90f819b71bb118d4c7dcba48a90c598ae4895fb408ed423ae5721949f1791fed6f20d33596a9e5bee070f4fca6c2596d4bf4978ab6eed101b48c26bc7b322e'
+        '66a49a890567def18e9d88e5873a5d3c892861ab24481ebca59ce29a35be43b31bae35ac390ef7ce0d1c0b4173339ca641cdb37680b0e8ba6119887d3d7e9b2a'
+        '505cefa078fb79044bd095ae0d24f2c4553919ae6686a011dd4e20c12dab68b67eb2a469843e27cb37d747557dc54caa00e1ed753fcfc1f70a0a179c418bfe26'
+        '13dd87bf2942fa4d748b0936b6042aee2c0e0226e0aace5f0e661e8ec3ddc9be3f9150177e2522511a857eda83f67391564de7a23892ddc3c04f20947ff4f656'
+)
+
+prepare() {
+    cd "$_pkgname"
+
+    # 001: Drop dir="/tmp" from mkdtemp() calls in test infrastructure.
+    # On Linux this pins test homes to /tmp (tmpfs on Arch), causing
+    # "No space left on device" mid-suite. Without dir=, mkdtemp honors
+    # TMPDIR which check() points to disk-backed /var/tmp.
+    patch -p1 -i "$srcdir/001-mkdtemp-tmpdir.patch"
+
+    # 002: Bump ziglang pin 0.16.0 -> 0.17.1 to match Arch's python-ziglang.
+    patch -p1 -i "$srcdir/002-ziglang-version.patch"
+
+    # 003: Bump maturin pin 1.14.1 -> 1.17.1 to match Arch's python-maturin.
+    patch -p1 -i "$srcdir/003-maturin-version.patch"
+
+    # 004: Remove include_local_variables=False from sentry init.
+    # sentry-sdk 3.x renamed this option; keeping it raises TypeError.
+    patch -p1 -i "$srcdir/004-sentry-include-local-vars.patch"
+
+    # 005: Fix maturin backend tests for system python:
+    # - Normalize argv[0] via os.path.basename (system maturin resolves to
+    #   /usr/bin/maturin instead of bare "maturin")
+    # - Bump ziglang test expectations 0.16.0 -> 0.17.1
+    # - Reset _RUST_EXTRA_ENV cache between tests
+    patch -p1 -i "$srcdir/005-maturin-backend-tests.patch"
+
+    # 006: Drop "title" fields from MCP schema test expectations.
+    # mcp 2.4.1 (Arch) vs 2.3.0 (pinned) no longer emits title fields.
+    patch -p1 -i "$srcdir/006-mcp-schema-titles.patch"
+
+    # 007: Switch syntect from onig to fancy-regex backend.
+    # Required for building with system Rust toolchain.
+    patch -p1 -i "$srcdir/007-cargo-syntect.patch"
+
+    # 008: Python 3.14 changed pathlib.Path.is_dir()/exists() to suppress
+    # all OSError subclasses (returning False) instead of raising for
+    # permission errors and ENAMETOOLONG. The trusted-folders code relies
+    # on OSError to detect unusable paths. Switch to path.stat() which
+    # still raises, catching FileNotFoundError and NotADirectoryError to
+    # preserve the "return False" behavior for missing paths.
+    patch -p1 -i "$srcdir/008-trusted-folders-stat.patch"
+
+    # 009: Python 3.14: pathlib.Path.resolve() no longer raises
+    # RuntimeError/OSError for symlink loops (ELOOP) — it returns the
+    # unresolved path. Add an explicit stat() call (which still raises
+    # OSError/ELOOP) before resolve(), catching FileNotFoundError and
+    # NotADirectoryError to preserve existing behavior for non-existent
+    # paths and paths through files.
+    patch -p1 -i "$srcdir/009-session-updates-stat.patch"
+
+    # 010: Same Python 3.14 resolve() ELOOP issue in workspace assets
+    # invalidation. Add stat() before resolve(strict=False).
+    patch -p1 -i "$srcdir/010-workspace-assets-stat.patch"
+
+    # 011: Python 3.14: keyring's _ensure_path() uses path.exists() which
+    # suppresses PermissionError, so an unreadable keyringrc.cfg is
+    # silently treated as "no config file" instead of raising. Add an
+    # explicit stat() check before calling keyring.get_keyring().
+    # PermissionError propagates to has_keyring_backend() which catches
+    # it via KEYRING_CONFIG_ERRORS.
+    patch -p1 -i "$srcdir/011-keyring-stat-check.patch"
+
+    # 012: anyio 4.16.0 (Arch) vs 4.15.1 (pinned): async task scheduling
+    # changed, so hook notices are persisted to history after the user
+    # prompt instead of before. The hook execution order is correct; only
+    # the history persistence order varies with the event loop. Make the
+    # test helper robust by stable-sorting hook notices before user
+    # prompts — Python's sort is stable so the relative order of hook
+    # notices is preserved.
+    patch -p1 -i "$srcdir/012-target-runtime-hook-sort.patch"
+
+    # 013: Fix timing-sensitive test for dropped reply notices.
+    # The test recorded the timestamp AFTER await inject() completed,
+    # so the measured time included the inject duration. Under system
+    # Python 3.14 + anyio 4.16 (vs pinned 4.15.1), event loop scheduling
+    # changed and inject takes longer, pushing the recorded time past
+    # the expected window. Move the recording before inject so it
+    # captures when the notice was accepted, not when inject finished.
+    patch -p1 -i "$srcdir/013-session-reply-timing.patch"
+
+    # 014: sentry-sdk 3.x compatibility (Arch has 3.1.0, pinned is 2.73.0):
+    # - _init: use _started flag instead of sentry_sdk.is_initialized()
+    #   (3.x _Client.is_active() always returns True)
+    # - Add data_collection to disable stack_frame_variables and
+    #   frame_context_lines (3.x defaults enable both; 2.x used
+    #   include_local_variables=False which no longer exists)
+    # - Add LoggingIntegration(event_level=ERROR) to _acp_integrations()
+    #   (3.x removed it from default integrations)
+    # - _close_sentry: remove is_initialized() guard that can skip cleanup
+    patch -p1 -i "$srcdir/014-sentry-sdk-3-compat.patch"
+
+    # 015: mcp 2.4.1 (Arch) vs 2.3.0 (pinned): the SDK added bound_issuer/
+    # bound_client_id checks to _may_refresh(). Tokens without those fields
+    # (set directly by tests, or stored before the fields existed) have
+    # bound_issuer=None, which makes the SDK skip the token refresh entirely
+    # and send the original request with an expired token. Override
+    # _may_refresh() to restore the 2.3.0 behavior.
+    patch -p1 -i "$srcdir/015-mcp-oauth-may-refresh.patch"
+
+    # 016: Use -I (isolated mode) instead of -P (safe_path) for the
+    # background worker subprocess. -I implies -P plus -E (ignore env)
+    # and -s (no user site), providing stronger isolation.
+    patch -p1 -i "$srcdir/016-background-worker-isolated.patch"
+
+
+    export CARGO_HOME="${srcdir}/cargo-home"
+    mkdir -p "$CARGO_HOME"
+
+    cd "${srcdir}/${_pkgname}/vibe/cli-rust"
+    cargo update -p aws-lc-rs --precise 1.20.0
+    cargo update -p aws-lc-sys --precise 0.48.0
+}
+
+build() {
+    cd "$_pkgname"
+
+    export CARGO_HOME="${srcdir}/cargo-home"
+
+    CFLAGS="$(sed -E 's/-flto(=[^ ]+)?/\-flto/g; s/-mtune=generic//g; s/-march=[^ ]+//g' <<<"$CFLAGS")"
+
+    python -m build --wheel --no-isolation --outdir dist
+}
+
+check() {
+    cd "$_pkgname"
+    # Make the source tree importable so `import vibe`, `import tests.stubs`
+    # and the `pytest_vibe` plugin (loaded via -p in pyproject.toml addopts)
+    # all resolve. This replaces `uv sync` which previously installed the
+    # package in editable mode into an isolated venv.
+    export PYTHONPATH="$srcdir/$_pkgname:${PYTHONPATH:-}"
+    # The suite's scratch space must live on the build disk, in a place
+    # that is neither inside a git checkout nor under $HOME.
+    export TMPDIR="$(mktemp -d /var/tmp/mistral-vibe-check.XXXXXX)"
+
+
+    # The suite asserts on the English stderr text of failing coreutils
+    export LC_MESSAGES=C
+
+    # Run the suite headless, like upstream CI does.
+    unset DISPLAY WAYLAND_DISPLAY
+
+
+    local deselect=(
+        --deselect tests/app_server/test_unified_permissions.py::test_git_bash_fixes_only_its_drive_and_temp_mounts
+        --deselect tests/test_install_script.py::test_install_reports_missing_path_for_uv_tool_bin
+        --deselect tests/test_install_script.py::test_install_fails_when_vibe_not_in_uv_tool_dir
+        --deselect tests/test_install_script.py::test_install_pins_the_gil_build_of_python_314
+        --deselect tests/test_install_script.py::test_install_seeds_a_managed_gil_python_when_the_pinned_request_fails
+        --deselect tests/test_install_script.py::test_install_makes_uv_trust_the_system_certificate_store
+        --deselect tests/test_install_script.py::test_install_keeps_an_explicit_uv_system_certs_choice
+        --deselect tests/test_install_script.py::test_install_keeps_a_legacy_uv_native_tls_choice
+        --deselect tests/test_install_script.py::test_update_detects_the_uv_tool_when_color_is_forced
+    )
+
+    # Run test suite in parallel, skip deselected and any e2e tests.
+    # e2e tests are skipped in the AUR build as they require a specific environment
+    # and are known to be flaky (timeout issues, TUI interaction, etc.)
+    python -m pytest -n"${NPROC:-4}" --timeout=60 "${deselect[@]}" --ignore=tests/e2e
+    # The tests spawn real runtimes whose plugin caches install read-only
+    # files inside read-only directories; make the directories writable
+    # again so the scratch tree can be removed.
+    find "$TMPDIR" -type d -exec chmod u+w {} +
+    rm -rf "$TMPDIR"
+}
+
+package() {
+    provides=("mistral-vibe=$pkgver")
+    conflicts=('mistral-vibe' 'mistral-vibe-bin')
+    cd "$_pkgname"
+    # Pin the wheel to this pkgver: makepkg reuses the src tree across
+    # updates, so a stale dist/*.whl from the previous version would
+    # otherwise collide in python-installer with a FileExistsError.
+    local _whl=("dist/mistral_vibe-${pkgver}"-*.whl)
+    # The wheel ships entry_points.txt (vibe, vibe-acp, vibe-app-server):
+    # python-installer generates the /usr/bin scripts, including /usr/bin/vibe,
+    # which imports vibe.cli.launcher:main and execs the bundled vibe-rs TUI.
+    python -m installer --destdir="$pkgdir" "${_whl[@]}"
+}

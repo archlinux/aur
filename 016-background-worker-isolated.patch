@@ -1,0 +1,11 @@
+--- a/vibe/app_server/_background_worker.py
++++ b/vibe/app_server/_background_worker.py
+@@ -473,7 +473,7 @@
+     # launcher script, which the bare interpreter run here does not run.
+     return [
+         sys.executable,
+-        "-P",
++        "-I",
+         "-c",
+         f"import sys; path = {_import_path()!r}; "
+         "sys.path[:] = [*path, *(entry for entry in sys.path if entry not in path)]; "

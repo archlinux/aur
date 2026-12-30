@@ -1,0 +1,14 @@
+--- a/vibe/cli-rust/Cargo.toml
++++ b/vibe/cli-rust/Cargo.toml
+@@ -41,9 +41,9 @@
+ unicode-segmentation = "1"
+ unicode-width = "0.2"
+ caseless = "0.2"
+-syntect = "5"
++syntect = { version = "5.3", default-features = false, features = ["default-fancy"] }
+ two-face = { version = "0.5", default-features = false, features = [
+-    "syntect-default-onig",
++    "syntect-default-fancy",
+ ] }
+ toml_edit = "0.25"
+ tempfile = "3"

@@ -1,0 +1,10 @@
+--- a/vibe/observability/sentry.py
++++ b/vibe/observability/sentry.py
+@@ -409,7 +409,6 @@
+         else _acp_integrations(),
+         auto_enabling_integrations=False,
+         server_name="vibe-app-server" if cli else "vibe-acp",
+-        include_local_variables=False,
+         before_send=_before_send_cli if cli else _before_send,
+         **transport_kwargs,
+     )

@@ -1,0 +1,19 @@
+--- a/vibe/core/auth/_mcp_oauth_provider.py
++++ b/vibe/core/auth/_mcp_oauth_provider.py
+@@ -162,6 +162,16 @@
+         await super()._initialize()
+         self.context.token_expiry_time = self._storage.token_expiry_time
+ 
++    def _may_refresh(self) -> bool:
++        # mcp 2.4.1 (Arch) vs 2.3.0 (pinned): the SDK added bound_issuer/
++        # bound_client_id checks to _may_refresh(). Tokens stored before
++        # those fields existed (or set directly by applications, as tests
++        # do) have bound_issuer=None, which makes the SDK skip the refresh
++        # entirely and send the original request with an expired token.
++        # Restore the 2.3.0 behavior: refresh whenever a refresh token and
++        # client info are present.
++        return self.context.can_refresh_token()
++
+     async def _auth_flow(
+         self, request: httpx2.Request
+     ) -> AsyncGenerator[httpx2.Request, httpx2.Response]:

@@ -1,0 +1,13 @@
+--- a/tests/app_server/test_local_mcp_tools.py
++++ b/tests/app_server/test_local_mcp_tools.py
+@@ -47,9 +47,8 @@
+ RICH_SERVER = Path(__file__).parent / "fixtures" / "fake_rich_mcp_server.py"
+ CHART_SCHEMA = {
+     "type": "object",
+-    "properties": {"title": {"title": "Title", "type": "string"}},
++    "properties": {"title": {"type": "string"}},
+     "required": ["title"],
+-    "title": "chartArguments",
+ }
+ 
+ 

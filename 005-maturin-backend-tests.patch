@@ -1,0 +1,46 @@
+--- a/tests/test_maturin_backend.py
++++ b/tests/test_maturin_backend.py
+@@ -75,7 +75,7 @@
+ 
+     assert backend.get_requires_for_build_wheel() == [
+         "maturin-runtime",
+-        "ziglang==0.16.0",
++        "ziglang==0.17.1",
+     ]
+ 
+ 
+@@ -1216,7 +1216,7 @@
+     before = os.environ.copy()
+     expected = [] if disabled else ["puccinialin"]
+     if zig and (hook == "wheel" or "--zig" in arguments):
+-        expected.append("ziglang==0.16.0")
++        expected.append("ziglang==0.17.1")
+     assert getattr(backend, f"get_requires_for_build_{hook}")(settings) == expected
+     assert dict(os.environ) == before
+     assert settings["maturin.build-args"] == arguments
+@@ -1269,6 +1269,7 @@
+     monkeypatch.setattr(installer, "setup_rust", bootstrap_rust, raising=False)
+     monkeypatch.setitem(sys.modules, "puccinialin", installer)
+     monkeypatch.setattr(backend.maturin, "_get_env", real_maturin._get_env)
++    monkeypatch.setattr(real_maturin, "_RUST_EXTRA_ENV", None, raising=False)
+ 
+     def run(command, **kwargs):
+         assert os.environ["PATH"] == "/mock/rust/bin"
+@@ -2106,7 +2107,7 @@
+             built.parent.mkdir(parents=True)
+             built.write_bytes(b"cli")
+             return subprocess.CompletedProcess(command, 0)
+-        assert command[:3] == ["maturin", "pep517", "build-wheel"]
++        assert [os.path.basename(c) for c in command[:3]] == ["maturin", "pep517", "build-wheel"]
+         boundary = command.index("--")
+         assert backend._cargo_target_triple(command[:boundary]) == target
+         assert command[boundary:] == trailing
+@@ -2206,7 +2207,7 @@
+             built.parent.mkdir(parents=True)
+             built.write_bytes(b"cli")
+             return subprocess.CompletedProcess(command, 0)
+-        assert command[:3] == ["maturin", "pep517", "build-wheel"]
++        assert [os.path.basename(c) for c in command[:3]] == ["maturin", "pep517", "build-wheel"]
+         assert backend._cargo_target_triple(command) == "i686-pc-windows-msvc"
+         return subprocess.CompletedProcess(command, 0, stdout=b"/mock/result.whl\n")
+ 

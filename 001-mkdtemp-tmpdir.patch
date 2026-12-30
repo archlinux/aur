@@ -1,0 +1,44 @@
+--- a/tests/app_server/_shared_servers.py
++++ b/tests/app_server/_shared_servers.py
+@@ -53,7 +53,7 @@
+ @contextlib.contextmanager
+ def short_vibe_home() -> Iterator[Path]:
+     # Short, under /tmp: a socket path must fit in 104 bytes on macOS.
+-    home = Path(tempfile.mkdtemp(prefix="vs-", dir="/tmp"))
++    home = Path(tempfile.mkdtemp(prefix="vs-"))
+     try:
+         yield home
+     finally:
+--- a/tests/app_server/test_peer_process.py
++++ b/tests/app_server/test_peer_process.py
+@@ -221,7 +221,7 @@
+ def test_a_peer_that_exited_is_not_the_process_its_pid_names() -> None:
+     """Its pid may name another process by then."""
+     # Short, under /tmp: a socket path must fit in 104 bytes on macOS.
+-    path = Path(tempfile.mkdtemp(prefix="vs-", dir="/tmp")) / "s"
++    path = Path(tempfile.mkdtemp(prefix="vs-")) / "s"
+     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
+         listener.bind(os.fspath(path))
+         listener.listen()
+--- a/tests/stubs/fake_agent_server.py
++++ b/tests/stubs/fake_agent_server.py
+@@ -66,7 +66,7 @@
+     """
+     if os.name == "nt":
+         pytest.skip("needs Unix domain sockets")
+-    directory = Path(tempfile.mkdtemp(prefix="vibe-sb-", dir="/tmp"))
++    directory = Path(tempfile.mkdtemp(prefix="vibe-sb-"))
+     directory.chmod(0o700)
+     try:
+         yield directory / "sandbox.sock"
+--- a/tests/scripts/perf/test_perf_socket_client.py
++++ b/tests/scripts/perf/test_perf_socket_client.py
+@@ -97,7 +97,7 @@
+     fake: _FakeSharedServer,
+ ) -> AsyncIterator[tuple[socket_client.SocketAppServer, Path]]:
+     # Short, under /tmp: a socket path must fit in 104 bytes on macOS.
+-    run_dir = Path(tempfile.mkdtemp(prefix="vsbt-", dir="/tmp"))
++    run_dir = Path(tempfile.mkdtemp(prefix="vsbt-"))
+     path = run_dir / "k.sock"
+     listener = await asyncio.start_unix_server(fake.handle, path=os.fspath(path))
+     server = socket_client.SocketAppServer(
