@@ -5,30 +5,33 @@
 
 pkgname=idjc
 pkgver=0.9.12 # renovate: datasource=git-tags depName=https://git.code.sf.net/p/idjc/code
-pkgrel=1
+pkgrel=2
 pkgdesc='Powerful client for individuals interested in streaming live radio shows'
 url='https://idjc.sourceforge.net/'
 license=('GPL-2.0-or-later')
 arch=('x86_64')
 depends=(
-  'desktop-file-utils'
   'ffmpeg'
   'flac'
   'glib2'
+  'glibc'
+  'gtk3'
   'jack'
   'lame'
   'libebur128'
-  'libmad'
+  'libogg'
   'libsamplerate'
   'libshout-idjc'
   'libsndfile'
+  'libvorbis'
+  'mpg123'
+  'opus'
   'python'
   'python-dbus'
   'python-gobject'
   'python-mutagen'
   'speex'
   'twolame'
-  'vorbis-tools'
 )
 optdepends=('python-mysqlclient: Ampache and Prokyon 3 support'
   'python-irc: IRC notification support')
