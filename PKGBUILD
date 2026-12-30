@@ -1,13 +1,13 @@
 # Maintainer: Axel H. <noirbizarre@gmail.com>
 #
-# Prebuilt binary package. `0.20.1`, `c39cfe0aee320543b3c53dcf5c5b3a5267948fa6e4167b18a68e06b8bb112628` and `609665fc4df6753e7fdd6826f98b555c3991e63061af187e98545dc144860ee5`
+# Prebuilt binary package. `0.21.0`, `ccd5af553f3bb744abb501f6ddb643e441f38ca7f9233a58870d57d905ce96bb` and `915be3f506655f1fc42465ffe8b6178628ba06d2a399fdd685c07e787cffdd35`
 # are substituted by .github/workflows/aur.yaml from the published release
 # assets, and the result is pushed to the AUR. Edit this template, never the
 # PKGBUILD in the AUR repository: that one is regenerated at every release.
 
 pkgname=git-tpl-bin
 _pkgname=git-tpl
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Git-native project templates (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -32,8 +32,8 @@ options=('!strip' '!debug')
 # tags without a `v` prefix, so the tag is `$pkgver` as-is.
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/$pkgver/git-tpl_${pkgver}_linux-amd64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver/git-tpl_${pkgver}_linux-arm64.tar.gz")
-sha256sums_x86_64=('c39cfe0aee320543b3c53dcf5c5b3a5267948fa6e4167b18a68e06b8bb112628')
-sha256sums_aarch64=('609665fc4df6753e7fdd6826f98b555c3991e63061af187e98545dc144860ee5')
+sha256sums_x86_64=('ccd5af553f3bb744abb501f6ddb643e441f38ca7f9233a58870d57d905ce96bb')
+sha256sums_aarch64=('915be3f506655f1fc42465ffe8b6178628ba06d2a399fdd685c07e787cffdd35')
 
 # Fetched separately because the release archive carries no licence file, and
 # MIT is not one of the licences Arch keeps in /usr/share/licenses/common — so
@@ -47,6 +47,8 @@ package() {
 	# exactly `git-tpl` on PATH.
 	install -Dm755 "$srcdir/git-tpl" "$pkgdir/usr/bin/git-tpl"
 	install -Dm644 "$srcdir/LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	# Unlike the licence, this one is in the archive.
+	install -Dm644 "$srcdir/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
 
 	# Beside the binary, the archive carries the man pages and the completion
 	# scripts, generated at release time. The man page is what makes
