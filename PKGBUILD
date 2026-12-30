@@ -1,11 +1,12 @@
 # Maintainer: Sheyiyuan <sheyiyuantan90@qq.com>
 pkgname=well-laid-plans-cli-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Agent-native Go CLI (wlp) and companion Agent Skill for Well-Laid Plans"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Sheyiyuan/well-laid-plans"
 license=('MIT')
+depends=('libwebp-utils')
 provides=('well-laid-plans-cli' 'wlp')
 conflicts=('well-laid-plans-cli' 'wlp')
 options=('!strip' '!debug')
@@ -20,13 +21,13 @@ source_aarch64=(
   "wlp_${pkgver}_linux_arm64.tar.gz::${url}/releases/download/v${pkgver}/wlp_${pkgver}_linux_arm64.tar.gz"
 )
 sha256sums=(
-  '9fd64ba257a8303c16391e52333c207fa2cda3a8223a3fefbc061b60972f0100'
+  '98f6849faffb53c29ee4d3cae3c57204691cf266c5db4b06b5b51f85c09d9d0a'
 )
 sha256sums_x86_64=(
-  '1a92990da0c48af1b3fc7dbaff5c4c14c37b20358d6d86ee18e465b9b8b3d4f0'
+  '7c17ae64e32f56a300262281008ead25aa347ec3d7e48bd1724da3033a9346ee'
 )
 sha256sums_aarch64=(
-  '87ebc269f1bf28500f95984aaaa5ba906b3e71de1ce667a23dad6ec0f9499551'
+  '3dd29b39face8d439c4b8280cabf3725221ed2c06ccbc4cdcbed8222c0b329ee'
 )
 
 package() {
