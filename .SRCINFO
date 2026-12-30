@@ -1,0 +1,18 @@
+pkgbase = roc-bin
+	pkgdesc = A fast, friendly, functional programming language
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://www.roc-lang.org
+	arch = x86_64
+	arch = aarch64
+	license = UPL-1.0
+	provides = roc
+	conflicts = roc
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/roc-lang/roc/releases/download/0.1.0/roc-linux_x86_64-0.1.0.tar.gz
+	sha256sums_x86_64 = 40f3e43f762dbf18597201739a6f645badcd05edbf9ea353805c5453a9336cfd
+	source_aarch64 = https://github.com/roc-lang/roc/releases/download/0.1.0/roc-linux_arm64-0.1.0.tar.gz
+	sha256sums_aarch64 = 635c38a0128fdc77cfe4f225ecd2e213e24f04fe65e3ccbafea5ca20e041d01f
+
+pkgname = roc-bin
