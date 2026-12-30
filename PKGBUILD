@@ -2,7 +2,7 @@
 # Issues and fixes: https://github.com/shbernal/aur-packages
 
 pkgname=opensky
-pkgver=0.9.13
+pkgver=0.9.21
 pkgrel=1
 pkgdesc='Control your desktop by voice or text'
 arch=('x86_64')
@@ -26,7 +26,7 @@ install=opensky.install
 source=("opensky-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'opensky.sh'
         'opensky.desktop')
-sha256sums=('81303307b0c4ac09cc8f3db8b049248990079df7cedc0fd5051882c1cfc007b0'
+sha256sums=('4f47576bf51465305116c77100a5102b0dbb21cb663f93910d202c64574d6e92'
             'cc35924ffff235885606b549d5e89b08909b6689ef227f3324b6ef660fe68317'
             '132d10240d2727f89b246bbc09f68b5cd92bd2e5e9fe63909a38350c7965b5d5')
 
