@@ -1,8 +1,8 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Nemotron 3.5 Lightning 30B A3B.
+# Created with assistance from DeepSeek V4.1 Flash.
 pkgname=lib32-vkbasalt-overlay
-pkgver=0.1.2
-pkgrel=6
+pkgver=0.4.0
+pkgrel=1
 pkgdesc="Vulkan post-processing layer with in-game ImGui overlay (32-bit library)"
 arch=('x86_64')
 url="https://github.com/Boux/vkBasalt_overlay"
@@ -15,7 +15,7 @@ options=('!libtool')
 # vkbasalt + lib32-vkbasalt): lib32- пакет содержит только 32-битную библиотеку.
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Boux/vkBasalt_overlay/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('dcaba2e47d4a1956d9ff892ac95e1f76ac0e55a806c6119a94ab591c04b1b03c')
+sha256sums=('9c89c8305194b398242f6123e7f60705aeb4f054ddd225aa504e8f80f9c58ccd')
 
 build() {
     cd "vkBasalt_overlay-${pkgver}"
