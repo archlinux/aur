@@ -1,0 +1,19 @@
+pkgbase = moss-roots
+	pkgdesc = Open-source, ToS-safe, stdlib-only multi-agent coordinator and remote wake daemon for the MOSS ecosystem.
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://gitlab.com/Bingusfan360/moss-roots
+	arch = any
+	license = AGPL-3.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python>=3.12
+	optdepends = moss: MahoragaOS node daemon
+	optdepends = moss-language: MOSS compiler for moss_check tool
+	optdepends = moss-ai: local moss-v5-server AI backend
+	source = https://gitlab.com/Bingusfan360/moss-roots/-/archive/v0.1.0/moss-roots-v0.1.0.tar.gz
+	sha256sums = 627af5c956c03e4368739e0da7875e39dec335a60c710509da180fa8c2a46e69
+
+pkgname = moss-roots
