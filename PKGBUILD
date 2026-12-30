@@ -2,43 +2,45 @@
 # Contributor: Tobias Luther <tobias [at] tonstrom [dot] de>
 
 pkgname=idjc-git
-pkgver=0.9.9.r0.f473297
+pkgver=0.9.12.r3.3d37a4f
 pkgrel=1
 pkgdesc="Powerful client for individuals interested in streaming live radio shows"
-url='http://idjc.sourceforge.net/'
-license=('GPL2')
-arch=('i686' 'x86_64')
+url='https://idjc.sourceforge.io/'
+license=('GPL-2.0-or-later')
+arch=('x86_64')
 depends=(
-  'desktop-file-utils'
   'ffmpeg'
   'flac'
   'glib2'
+  'glibc'
+  'gtk3'
   'jack'
   'lame'
   'libebur128'
-  'libmad'
+  'libogg'
   'libsamplerate'
   'libshout-idjc'
   'libsndfile'
+  'libvorbis'
+  'mpg123'
+  'opus'
   'python'
   'python-dbus'
   'python-gobject'
   'python-mutagen'
   'speex'
   'twolame'
-  'vorbis-tools'
 )
-makedepends=('git')
+makedepends=('git' 'imagemagick' 'python-pygments')
 optdepends=('python-mysqlclient: Ampache and Prokyon 3 support'
   'python-irc: IRC notification support')
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
-source=('idjc::git+https://git.code.sf.net/p/idjc/code'
-  makefile.patch)
+source=('idjc::git+https://git.code.sf.net/p/idjc/code')
 
-prepare() {
+pkgver() {
   cd "${srcdir}/${pkgname%-git}"
-  patch -Np1 -i "${srcdir}/makefile.patch"
+  git describe --long --tags | sed 's/\([^-]*-\)g/r\1/;s/-/./g'
 }
 
 build() {
@@ -55,16 +57,9 @@ build() {
 package() {
   cd "${srcdir}/${pkgname%-git}"
 
-  make DESTDIR=${pkgdir} install
-
-  sed -i "s/Icon=\/usr\/share\/pixmaps\/${pkgname%%-git}.png/Icon=${pkgname%%-git}/g" \
-    ${pkgdir}/usr/share/applications/${pkgname%%-git}.desktop
+  # As (fake)root, upstream collects the git build info through su, which can't
+  # work in fakeroot. Overriding WHOAMI selects the plain git path.
+  make WHOAMI=builder DESTDIR="${pkgdir}" install
 }
 
-pkgver() {
-  cd "${srcdir}/${pkgname%-git}"
-  printf "%s" "$(git describe --long | sed 's/\([^-]*-\)g/r\1/;s/-/./g')"
-}
-
-sha256sums=('SKIP'
-  '53e4225264d04ca5b0a070e58e840690bc431f7275271fbb9451cd866f0fca80')
+sha256sums=('SKIP')
