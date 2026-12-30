@@ -2,7 +2,7 @@
 
 pkgname=dxvk-sarek
 pkgver=1.15.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Vulkan 1.1/1.2 based implementation of Direct3D 3/5/6/7/8/9/10/11 for Linux / Wine"
 arch=('x86_64')
 url="https://github.com/pythonlover02/$pkgname"
@@ -15,7 +15,7 @@ source=("git+${url}.git#tag=v$pkgver"
 sha256sums=('d8f19d576dbbaefec82e2a412fa60e1a60adff3f9482e6320b8f83b48acb73ce'
             'SKIP'
             'SKIP'
-            '04a247b043d2360d2e234e75881f878219acb2f9525a3f7e69d3f2ff9dd047db')
+            '33a0cd8d4881bba0f56fa6836d59be17f2099c2daec07053c4f49c000fbb19ab')
 
 # TODO: Update package according to OpenGL implementation when released
 
