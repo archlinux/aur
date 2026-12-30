@@ -1,7 +1,7 @@
 pkgbase = relic-catppuccin-gtk-theme
 	pkgdesc = Catppuccin GTK theme by Fausto-Korpsvart (archived upstream), with the relic GTK 3/4 geometry fixes
-	pkgver = 2026.06.25.r34.5060d58
-	pkgrel = 1
+	pkgver = 2026.06.25.r47.1137c9b
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/gaou-piou/Catppuccin-GTK-Theme
 	arch = any
