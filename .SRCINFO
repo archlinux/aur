@@ -11,9 +11,9 @@ pkgbase = ya-gt-git
 	noextract = ya-gt-1.5.0-1-x86_64.pkg.tar.zst
 	noextract = ya-gt-1.5.0-1-aarch64.pkg.tar.zst
 	options = !strip
-	source_x86_64 = https://github.com/ic8tem/ya-gt/releases/download/v1.5.0/ya-gt-1.5.0-1-x86_64.pkg.tar.zst
+	source_x86_64 = https://github.com/ic8tem/YA-GT/releases/download/v1.5.0/ya-gt-1.5.0-1-x86_64.pkg.tar.zst
 	sha256sums_x86_64 = 95416bf9a6df61453099aa93635be0cbc3e5d3aae3b618e3fc33f1cfaee48368
-	source_aarch64 = https://github.com/ic8tem/ya-gt/releases/download/v1.5.0/ya-gt-1.5.0-1-aarch64.pkg.tar.zst
+	source_aarch64 = https://github.com/ic8tem/YA-GT/releases/download/v1.5.0/ya-gt-1.5.0-1-aarch64.pkg.tar.zst
 	sha256sums_aarch64 = b9c1a54efc04b6967e29dc3c41ceaafd2462351b39c7fcf17b0f2246c4d00514
 
 pkgname = ya-gt-git
