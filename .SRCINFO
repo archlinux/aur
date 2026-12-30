@@ -1,14 +1,19 @@
 pkgbase = stardust-xr-flatland
-	pkgdesc = 3D window-manager like program for non-egocentric 2D app compaatibility
-	pkgver = 0.51.1
-	pkgrel = 0
-	url = https://github.com/StardustXR/flatland
+	pkgdesc = 3D window-manager like program for non-egocentric 2D app compatibility
+	pkgver = 0.53.0
+	pkgrel = 1
+	url = https://github.com/StardustXR/flatland/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	source = git+https://github.com/StardustXR/flatland.git#tag=0.51.1
-	sha256sums = SKIP
+	depends = glibc
+	depends = libgcc
+	depends = stardust-xr-server
+	options = !lto
+	options = !debug
+	source = stardust-xr-flatland-0.53.0.tar.gz::https://github.com/StardustXR/flatland/archive/refs/tags/0.53.0.tar.gz
+	sha256sums = 4e91312d018e73a30fc11645f6b72094b52ff69b6966da0ad494494b53d22a01
 
 pkgname = stardust-xr-flatland
