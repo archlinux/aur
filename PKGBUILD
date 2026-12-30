@@ -1,6 +1,6 @@
 # Maintainer: John Oberhauser <j.aur@obez.io>
 pkgname=okshell
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="A customizable shell for Wayland"
 license=('GPL-3.0-only')
@@ -40,7 +40,7 @@ makedepends=(
 )
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('c320f3ec7459e0b24b06c9bd04d96ac7dc3611c26b7585b16b247ca602c7bdd6')
+sha256sums=('698c33d3db198d6d8bd8216f7b0f27c4c5bc7908e868714e75ae702bb0cba74b')
 
 build() {
     cd "OkShell-$pkgver"
