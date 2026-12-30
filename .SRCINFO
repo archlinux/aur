@@ -1,7 +1,7 @@
 pkgbase = snipline
 	pkgdesc = Wayland screenshot, recording, QR and OCR selector
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/lufimio/snipline
 	arch = x86_64
 	license = MIT
@@ -11,7 +11,8 @@ pkgbase = snipline
 	makedepends = wayland-protocols>=1.41
 	makedepends = hyprland-protocols>=0.8
 	depends = curl
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = qt6-base>=6.5
 	depends = qt6-declarative

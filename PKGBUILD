@@ -3,13 +3,13 @@
 # They intentionally remain invalid until a real GitHub release exists.
 pkgname=snipline
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Wayland screenshot, recording, QR and OCR selector'
 arch=('x86_64')
 url='https://github.com/lufimio/snipline'
 license=('MIT')
 depends=('curl'
-  'gcc-libs' 'glibc'
+  'libgcc' 'libstdc++' 'glibc'
   'qt6-base>=6.5' 'qt6-declarative' 'qt6-wayland' 'qt6-svg'
   'layer-shell-qt' 'wayland' 'grim'
   'gstreamer>=1.20' 'gst-plugins-base-libs' 'gst-plugins-base' 'gst-plugins-good'
