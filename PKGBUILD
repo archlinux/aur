@@ -2,7 +2,7 @@
 # Maintainer: Gaurav Gosain <itsgauravgosain@gmail.com>
 
 pkgname='tuios-web-bin'
-pkgver=0.13.3
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='Web terminal server for TUIOS - Serves TUIOS through the browser'
 url='https://github.com/Gaurav-Gosain/tuios'
@@ -12,20 +12,20 @@ provides=('tuios-web')
 conflicts=('tuios-web')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tuios-web_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('33e3cb960490810d94b52d43e8ca39dafc93d0039d41f338b967f2050dd88f7a')
+sha256sums_aarch64=('48e65f2c8c2388202b91e6f7c77379294bd6bec95364297226cf284112454221')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tuios-web_${pkgver}_Linux_armv7.tar.gz")
-sha256sums_armv7h=('10879bc72a293ac1bd56605676121e231d421b08b9078e7bb452a0daccce202f')
+sha256sums_armv7h=('b7996f9b0c827d67ebb90ad7844852eaeedc4d5ff0234d67a700627059e3fc34')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tuios-web_${pkgver}_Linux_i386.tar.gz")
-sha256sums_i686=('62d823b719cda234f7525a7cab7bb8887164f57dc36c7c824435a3f3abdff64d')
+sha256sums_i686=('30fb308d5562ebbb416ac8d5445f833eab5e3444e71d4ebe3455d2bddcf150ea')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tuios-web_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('209531f847fdebeee8998ccab00140b6d254218210f452e30bdb770e93a4c1ca')
+sha256sums_x86_64=('052b92e637e90cbbe173ae130bbae415e34f16dcc0840fe6d545013409430564')
 
 package() {
   # bin
-  install -Dm755 "./tuios-web" "${pkgdir}/usr/bin/tuios-web"
+  install -Dm555 "./tuios-web" "${pkgdir}/usr/bin/tuios-web"
 
   # license
   install -Dm644 "./LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
