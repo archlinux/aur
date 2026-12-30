@@ -1,0 +1,19 @@
+pkgbase = msiecctl-git
+	pkgdesc = Settings of MSI laptops: performance profile, fans, charge limit, LEDs
+	pkgver = r2.9c60f6d
+	pkgrel = 1
+	url = https://github.com/dimgerasimou/msiecctl
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = dbus
+	depends = glibc
+	depends = systemd
+	optdepends = msi-ec-dkms-git: the driver, for laptops the one in the kernel lacks
+	provides = msiecctl
+	conflicts = msiecctl
+	options = !debug
+	source = msiecctl::git+https://github.com/dimgerasimou/msiecctl.git
+	sha256sums = SKIP
+
+pkgname = msiecctl-git
