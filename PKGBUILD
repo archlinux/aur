@@ -1,6 +1,6 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 pkgname=speshell-bin
-pkgver=r140.g22d90ac
+pkgver=r143.g6884021
 pkgrel=1
 pkgdesc="A desktop shell for Wayland: a bar, a dashboard, a launcher and animated themes"
 url="https://github.com/vcoscrato/speshell"
@@ -53,19 +53,13 @@ optdepends=(
   'matugen: theming other apps from the Speshell palette'
   'openconnect: OpenConnect VPN logins'
   'libsecret: remembering VPN passwords in the keyring'
-  'grim: screenshot, copy text, and scan code tools'
-  'hyprpicker: pick color tool'
-  'slurp: area selection for the screenshot, copy text, record, and scan code tools'
-  'swappy: annotating screenshots'
+  'gpu-screen-recorder: record and clip tools'
   'tesseract: copy text tool (with a tesseract-data package per language)'
-  'wf-recorder: record tool'
-  'onnxruntime-cpu: local Parakeet dictation on CPU'
   'wtype: pasting copies and dictations into apps, outside Hyprland'
-  'zbar: scan code tool'
 )
 options=('!strip' '!debug')
-source=('https://github.com/vcoscrato/speshell/releases/download/r140.g22d90ac/speshell-r140.g22d90ac-x86_64.tar.zst')
-sha256sums=('cfac23a59f001e74b4939eb20088b3904a5c7dde5f1fc76b0fbd8cd4d33111a3')
+source=('https://github.com/vcoscrato/speshell/releases/download/r143.g6884021/speshell-r143.g6884021-x86_64.tar.zst')
+sha256sums=('438f9af5fcec522aa29a25f5b6d1adc525cf94e419b9cef9141530bbd652b29e')
 
 package() {
   cp -a usr "$pkgdir/"
