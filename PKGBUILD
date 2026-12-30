@@ -36,7 +36,7 @@
 # longer 'any'.  sysmanage.install configures, starts, initializes and
 # unseals it with the deb/RPM helper.
 pkgname=sysmanage
-pkgver=3.16.1.67
+pkgver=3.16.1.71
 pkgrel=1
 pkgdesc="Centralized system management server with web-based interface"
 arch=('x86_64' 'aarch64')
@@ -56,8 +56,8 @@ _baover=2.5.4
 makedepends=('nodejs' 'npm')
 backup=('etc/sysmanage.yaml' 'etc/nginx/conf.d/sysmanage-nginx.conf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bceverly/sysmanage/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('93501eccbcb17948e4344acd67fe40f247a2248f1c530558c1ab0e264a8c604f')
-sha512sums=('0b5b220f959f979bd096ab357eadbaf50ca731769f463b8d62d725e2a0e5fef452efeebf955387017d0c994ff3378f28cb307e392010c2ebbe0f2cc1f82962af')
+sha256sums=('a838016f9ebaa2515650ffe1f32764d053ec1113e6bfb83571ce9d4fe6736bd1')
+sha512sums=('cafa56d8be9b94e18f4fe3dafe4a241e5dd048908d10148c8634cf8df32db1c826127f2d4d5a2ae79888cd4b055f1e3bd036c8670f993bd36c9fc41953a9cbc0')
 source_x86_64=("bao_${_baover}_Linux_x86_64.tar.gz::https://github.com/openbao/openbao/releases/download/v${_baover}/bao_${_baover}_Linux_x86_64.tar.gz")
 source_aarch64=("bao_${_baover}_Linux_arm64.tar.gz::https://github.com/openbao/openbao/releases/download/v${_baover}/bao_${_baover}_Linux_arm64.tar.gz")
 sha256sums_x86_64=('7690853adccaf9bc413768e6bfed4d0ac5222b67f808ba71af0930189f22f94f')
