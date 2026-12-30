@@ -1,0 +1,20 @@
+pkgbase = lyra-bin
+	pkgdesc = Ultra-lightweight desktop YouTube Music client built with Rust and Slint (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/ryhndastra/lyra
+	arch = x86_64
+	license = MIT
+	depends = alsa-lib
+	depends = dbus
+	depends = fontconfig
+	optdepends = webkit2gtk-4.1: Native Google and Spotify sign-in popup (isolated lyra-login helper)
+	optdepends = yt-dlp: Fallback stream resolver and offline downloads
+	optdepends = ffmpeg: Offline audio muxing and embedded cover art
+	optdepends = xdg-desktop-portal: Native Wayland file picker for custom playlist covers
+	provides = lyra
+	conflicts = lyra
+	source = lyra-bin-0.1.0.tar.gz::https://github.com/ryhndastra/lyra/releases/download/v0.1.0/lyra-0.1.0-linux-x86_64.tar.gz
+	sha256sums = 90ff5cfd1769f02e6c8f42a8756882118472ff1aac5f3ffaf85ff80fdbe20a06
+
+pkgname = lyra-bin
