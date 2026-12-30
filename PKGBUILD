@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=niri-fx-git
-pkgver=0.22.1.r83.ge624114
+pkgver=0.22.2.r90.g987ea02
 provides=("niri-fx=${pkgver%%.r*}")
 conflicts=('niri-fx')
-_niri_revision=8ed0da44d974c32c6877d2f4630c314da0717ecb
+_niri_revision=916ab0abcf2f5cb1021fd9c8e10689c01908aa54
 pkgrel=1
 pkgdesc='Complete NiriFX compositor, presets, CLI and visual Studio for Niri'
 arch=('x86_64')
