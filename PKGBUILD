@@ -1,12 +1,12 @@
 # maintainer: bipin <kbipinkumar@pm.me>
 pkgname=libgff
 pkgver=2.0.1
-pkgrel=3
+pkgrel=5
 pkgdesc="GFF/GTF parsing from gffread as a library"
 arch=(x86_64)
 url="https://github.com/COMBINE-lab/libgff"
 license=('BSL-1.0')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/COMBINE-lab/libgff/archive/refs/tags/v${pkgver}.tar.gz"
     'libgff-dynamic-build-corrected.patch')
