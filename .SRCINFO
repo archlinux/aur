@@ -1,6 +1,6 @@
 pkgbase = codedaddy-cn-m87-bin
 	pkgdesc = CodeBuddy CN desktop enhancement assistant (CodeDaddy CN M87 community fork, Linux DEB repack)
-	pkgver = 5.2.0.24
+	pkgver = 5.2.0.25
 	pkgrel = 1
 	url = https://github.com/M87shaonv/workdaddy-M87
 	arch = x86_64
@@ -19,13 +19,13 @@ pkgbase = codedaddy-cn-m87-bin
 	optdepends = zenity: graphical launcher dialogs (channel menu, restart confirmation, wallpaper folder picker)
 	provides = codedaddy-cn
 	conflicts = codedaddy-cn
-	noextract = CodeDaddy-CN_5.2.0.24_amd64.deb
-	noextract = CodeDaddy-CN_5.2.0.24_arm64.deb
+	noextract = CodeDaddy-CN_5.2.0.25_amd64.deb
+	noextract = CodeDaddy-CN_5.2.0.25_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = CodeDaddy-CN_5.2.0.24_amd64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.24/CodeDaddy-CN_5.2.0.24_amd64.deb
-	sha256sums_x86_64 = cf52b56488c22cf2ec09775639ac7f45f00488cfbcd1b15d57640f46685988d4
-	source_aarch64 = CodeDaddy-CN_5.2.0.24_arm64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.24/CodeDaddy-CN_5.2.0.24_arm64.deb
-	sha256sums_aarch64 = 68fab5fa2f5ad9a95e09ddc791924231288bca38f757869bae8aa65f5361742c
+	source_x86_64 = CodeDaddy-CN_5.2.0.25_amd64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.25/CodeDaddy-CN_5.2.0.25_amd64.deb
+	sha256sums_x86_64 = 6faba163d227cb8978e74057a8afb567f6e2b078662030e511bbe46d0dab4d98
+	source_aarch64 = CodeDaddy-CN_5.2.0.25_arm64.deb::https://github.com/M87shaonv/workdaddy-M87/releases/download/v5.2.0.25/CodeDaddy-CN_5.2.0.25_arm64.deb
+	sha256sums_aarch64 = 25ad7a20c9fcbc08e77efb2e56daadfac55037d60efb25409e7c0b2afba056bf
 
 pkgname = codedaddy-cn-m87-bin

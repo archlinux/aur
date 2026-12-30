@@ -1,7 +1,7 @@
 # Maintainer: pika02 <pikakolendo02 at gmail dot com>
 
 pkgname=codedaddy-cn-m87-bin
-pkgver=5.2.0.24
+pkgver=5.2.0.25
 pkgrel=1
 pkgdesc='CodeBuddy CN desktop enhancement assistant (CodeDaddy CN M87 community fork, Linux DEB repack)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ noextract=("CodeDaddy-CN_${pkgver}_amd64.deb" "CodeDaddy-CN_${pkgver}_arm64.deb"
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("CodeDaddy-CN_${pkgver}_amd64.deb::${_dl}/CodeDaddy-CN_${pkgver}_amd64.deb")
 source_aarch64=("CodeDaddy-CN_${pkgver}_arm64.deb::${_dl}/CodeDaddy-CN_${pkgver}_arm64.deb")
-sha256sums_x86_64=('cf52b56488c22cf2ec09775639ac7f45f00488cfbcd1b15d57640f46685988d4')
-sha256sums_aarch64=('68fab5fa2f5ad9a95e09ddc791924231288bca38f757869bae8aa65f5361742c')
+sha256sums_x86_64=('6faba163d227cb8978e74057a8afb567f6e2b078662030e511bbe46d0dab4d98')
+sha256sums_aarch64=('25ad7a20c9fcbc08e77efb2e56daadfac55037d60efb25409e7c0b2afba056bf')
 
 package() {
   local _deb
