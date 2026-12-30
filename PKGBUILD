@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=agent-of-empires-bin
-pkgver=1.31.0
+pkgver=1.32.0
 pkgrel=1
 pkgdesc='Terminal session manager for AI coding agents (Claude Code, Codex, OpenCode)'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ source=("${pkgname}-${pkgver}.LICENSE::${url}/raw/main/LICENSE")
 source_x86_64=("${pkgname}-x86_64-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/aoe-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-aarch64-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/aoe-linux-arm64.tar.gz")
 sha256sums=('b37140699c292ab0346f8e2fc4b98a668227388805d3eca0e9e14d026542ead0')
-sha256sums_x86_64=('2da2b445f9d8a70da95388acf93baa324c368f941bf60a3d240f734df3b81ff2')
-sha256sums_aarch64=('e0b66f48508df4d84fde54905edc01006421c075a1d2941526aa521ad368124f')
+sha256sums_x86_64=('2c0619a108cf09cc5ff59e4c9ecc94734f375f7889d488e3eb1dd7744160bd99')
+sha256sums_aarch64=('72adf8bb7a5636d49407a85c160ed2a982a6c95dc7709812d72f12165f34b76a')
 
 package() {
     if [ "$CARCH" = "x86_64" ]; then
