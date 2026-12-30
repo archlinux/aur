@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=roughenough-git
-pkgver=r659.0e7ee82
+pkgver=r671.73fa07e
 pkgrel=1
 pkgdesc='Roughtime (RFC 10049) server and client (git version)'
 arch=('x86_64' 'aarch64')

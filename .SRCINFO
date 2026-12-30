@@ -1,6 +1,6 @@
 pkgbase = roughenough-git
 	pkgdesc = Roughtime (RFC 10049) server and client (git version)
-	pkgver = r659.0e7ee82
+	pkgver = r671.73fa07e
 	pkgrel = 1
 	url = https://github.com/int08h/roughenough
 	arch = x86_64
