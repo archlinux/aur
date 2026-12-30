@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=hyprdown-git
 _pkgname=hyprdown
-pkgver=0.3.1_r1_gefbb663
+pkgver=0.3.1_r2_g20f1dab
 pkgrel=1
 pkgdesc='Close every app running under Hyprland without user input, then exit, power off, reboot or log out (git version)'
 arch=('x86_64' 'aarch64')
