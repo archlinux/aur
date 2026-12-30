@@ -1,13 +1,13 @@
 # Maintainer: HttpAnimations
 pkgname=devinorium
-pkgver=0.146.0
+pkgver=0.149.0
 pkgrel=1
 pkgdesc="Self-hosted web UI for AI coding agents - desktop client"
 arch=('x86_64')
 url="https://gitlab.com/HttpAnimations/devinorium"
 license=('AGPL-3.0-only')
 options=('!lto')
-depends=('gtk3' 'glibc' 'gcc-libs' 'git')
+depends=('gtk3' 'webkit2gtk-4.1' 'glibc' 'gcc-libs' 'git')
 makedepends=('cargo' 'git' 'clang' 'cmake' 'ninja' 'pkgconf' 'unzip' 'zip' 'curl')
 optdepends=('openssh: clone repositories over SSH'
             'xdg-utils: open URLs from the app'
@@ -17,7 +17,7 @@ source=("devinorium-v$pkgver.tar.gz::https://github.com/justacalico/devinorium/r
         "flutter_linux_${_flutterver}-stable.tar.xz::https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${_flutterver}-stable.tar.xz"
         "devinorium.desktop"
         "devinorium.svg")
-sha256sums=('9ad2ee75f5521f915b24cc018f1648430813d60ad72825df04473d9656f7f45b'
+sha256sums=('b17013653138800d3a7abad4c580a10373d9c46cd55f5460abb7b0619036374d'
             'af7455f540df951184c7953fbe3cf884766e7541dacf8571f9f582db03dd6230'
             'SKIP'
             'SKIP')
