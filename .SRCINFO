@@ -1,12 +1,14 @@
 pkgbase = realesrgan-ncnn-vulkan-bin
 	pkgdesc = Real-ESRGAN aims at developing Practical Algorithms for General Image Restoration
 	pkgver = 0.2.5.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan
 	arch = x86_64
 	license = BSD-3-Clause
+	depends = glibc
+	depends = libgcc
+	depends = libgomp
 	depends = vulkan-icd-loader
-	depends = gcc-libs
 	provides = realesrgan-ncnn-vulkan
 	conflicts = realesrgan-ncnn-vulkan
 	source = https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip

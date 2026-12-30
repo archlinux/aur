@@ -2,11 +2,11 @@
 
 pkgname=realesrgan-ncnn-vulkan-bin
 pkgver=0.2.5.0
-pkgrel=1
+pkgrel=2
 _release_date=20220424
 pkgdesc="Real-ESRGAN aims at developing Practical Algorithms for General Image Restoration"
 arch=("x86_64")
-depends=("vulkan-icd-loader" "gcc-libs")
+depends=("glibc" "libgcc" "libgomp" "vulkan-icd-loader")
 provides=('realesrgan-ncnn-vulkan')
 conflicts=('realesrgan-ncnn-vulkan')
 url="https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan"
