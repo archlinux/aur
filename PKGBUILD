@@ -1,6 +1,6 @@
 # Maintainer: Undercat037 <deltacatdeveloper@gmail.com>
 pkgname=aura-emerge
-pkgver=3.1.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc="A standalone Gentoo-style emerge for Arch Linux - installs from official repos, the AUR, and ABS, scans PKGBUILDs for supply-chain red flags before building, and runs untrusted build steps inside a bwrap sandbox."
 arch=('x86_64')
@@ -22,7 +22,7 @@ backup=('etc/portage/world' 'etc/portage/ae-repos.conf' 'etc/portage/repos.conf/
   'var/db/portage/profiles/1.0/custom/base/make.defaults'
   'var/db/portage/profiles/1.0/custom/base/services')
 source=("$pkgname::git+https://github.com/Undercat037/aura-emerge.git#tag=v$pkgver")
-sha256sums=('4a287e1e1bd065f88acc84289c4c39b5aa8ff415f2c14a18427e9000f9345070')
+sha256sums=('ca476d92c8ee2885d2fe3d7c5ea50b4070d481d81fab9466b33bf4f897bf08eb')
 
 build() {
   cd "$srcdir/$pkgname" || return 1
