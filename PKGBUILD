@@ -1,7 +1,7 @@
 # Maintainer: Fred Mitchell <fred at atomlogik dot de>
 
 pkgname=powerdeck
-pkgver=0.1.5.0
+pkgver=0.1.6.0
 pkgrel=1
 pkgdesc="Set up and run Elgato Stream Decks, with animated keys and a GTK window"
 arch=('x86_64')
@@ -20,7 +20,7 @@ makedepends=('ghc' 'ghc-static' 'cabal-install')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Filled in by `make aur-prepare`, once the tag is on GitHub
-sha256sums=('d714d236383f2f93fe35b3e80b7ae311cdc3442eca39c3c10c6f96c9e30ac386')
+sha256sums=('30bf86f6b0a2e1100601fcddfde6f4c1fcf87c8a58a9668612047de3e43c93d4')
 
 # Full RELRO, and only the shared libraries actually used get linked.
 # (No PIE: the static Haskell libraries aren't position-independent.)

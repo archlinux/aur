@@ -1,6 +1,6 @@
 pkgbase = powerdeck
 	pkgdesc = Set up and run Elgato Stream Decks, with animated keys and a GTK window
-	pkgver = 0.1.5.0
+	pkgver = 0.1.6.0
 	pkgrel = 1
 	url = https://github.com/flajann2/powerdeck
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = powerdeck
 	optdepends = xdotool: keystrokes in X11
 	optdepends = xorg-xprop: pages for applications in X11
 	options = !debug
-	source = powerdeck-0.1.5.0.tar.gz::https://github.com/flajann2/powerdeck/archive/refs/tags/v0.1.5.0.tar.gz
-	sha256sums = d714d236383f2f93fe35b3e80b7ae311cdc3442eca39c3c10c6f96c9e30ac386
+	source = powerdeck-0.1.6.0.tar.gz::https://github.com/flajann2/powerdeck/archive/refs/tags/v0.1.6.0.tar.gz
+	sha256sums = 30bf86f6b0a2e1100601fcddfde6f4c1fcf87c8a58a9668612047de3e43c93d4
 
 pkgname = powerdeck
