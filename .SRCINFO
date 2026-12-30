@@ -1,0 +1,24 @@
+pkgbase = opensgolf
+	pkgdesc = Open source engine for Sid Meier's SimGolf (2002), with free art included or your own game files
+	pkgver = 0.9.29
+	pkgrel = 1
+	url = https://github.com/crspytopgn/opensgolf
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later AND BSD-3-Clause AND OFL-1.1 AND (MIT OR Apache-2.0)
+	makedepends = cargo
+	depends = alsa-lib
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libglvnd
+	depends = libx11
+	depends = libxi
+	depends = libxkbcommon
+	depends = systemd-libs
+	optdepends = xdg-desktop-portal: file picker for your own SimGolf files or CD
+	options = !lto
+	source = opensgolf-0.9.29.tar.gz::https://github.com/crspytopgn/opensgolf/archive/refs/tags/v0.9.29.tar.gz
+	sha256sums = 04be03d36c9d4d25cefff4212925675f7baf7eb8e08825dda024ba01485fdc6d
+
+pkgname = opensgolf
