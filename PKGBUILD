@@ -2,7 +2,7 @@
 pkgname=jb-bin
 provides=('jb')
 conflicts=('jb')
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="极简后台任务登记簿：启动、停止、查看长驻后台命令"
 arch=('x86_64' 'aarch64')
