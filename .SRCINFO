@@ -1,6 +1,6 @@
 pkgbase = vsys-git
 	pkgdesc = Terminal dashboard for Linux machines that run AI agents (tracks main)
-	pkgver = 0.10.0.r1022.g27f7308
+	pkgver = 0.10.0.r1036.g66d31fc
 	pkgrel = 1
 	url = https://github.com/vanillagreencom/vsys
 	arch = x86_64
