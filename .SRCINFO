@@ -1,0 +1,26 @@
+pkgbase = tgk-bin
+	pkgdesc = Render images, web pages and charts inline in the terminal
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/terminal-graphics/tgk
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libatomic
+	depends = libdrm
+	depends = libpipewire
+	depends = libpulse
+	depends = vulkan-icd-loader
+	depends = ca-certificates
+	depends = fontconfig
+	depends = ttf-liberation
+	provides = tgk=0.2.0
+	conflicts = tgk
+	conflicts = topgit
+	options = !strip
+	source = https://github.com/terminal-graphics/tgk/releases/download/v0.2.0/tgk-0.2.0-linux-x86_64.tar.gz
+	sha256sums = b2ec90f67a7fba18fb4f71813334d36d8ea070726868f2d1a15c0413aac9a02a
+
+pkgname = tgk-bin
