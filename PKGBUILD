@@ -1,8 +1,10 @@
 pkgname=atomsk-shell-git
-pkgver=0.7.3.r1.g6c38d52
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='Hyprland and Quickshell desktop environment with dynamic theming (development version)'
-arch=('any')
+arch=('x86_64' 'aarch64')
+# The binary is stripped at link time, so a debug package would be empty.
+options=('!debug')
 url='https://github.com/kristyancarvalho/atomsk'
 license=('MIT')
 depends=(
@@ -68,7 +70,7 @@ optdepends=(
   'zathura-pdf-mupdf: PDF support for Zathura'
 )
 backup=('etc/pam.d/atomsk-lock')
-makedepends=('git')
+makedepends=('git' 'go')
 provides=("atomsk-shell=${pkgver}")
 conflicts=('atomsk-shell' 'hyprism-shell' 'hyprism-shell-git')
 replaces=('hyprism-shell-git')
@@ -87,6 +89,11 @@ pkgver() {
   else
     printf '%s.r%s.g%s' "$version" "$distance" "$revision"
   fi
+}
+
+build() {
+  cd atomsk
+  make build GOFLAGS='-buildmode=pie -trimpath -mod=readonly -modcacherw'
 }
 
 package() {
