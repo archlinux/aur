@@ -1,6 +1,6 @@
 pkgbase = gloomberb-bin
 	pkgdesc = Finance terminal, in your terminal
-	pkgver = 0.21.10
+	pkgver = 0.21.11
 	pkgrel = 1
 	url = https://github.com/vincelwt/gloomberb
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = gloomberb-bin
 	provides = gloomberb
 	conflicts = gloomberb
 	options = !strip
-	source = README-0.21.10.md::https://raw.githubusercontent.com/vincelwt/gloomberb/v0.21.10/README.md
-	source = LICENSE-0.21.10::https://raw.githubusercontent.com/vincelwt/gloomberb/v0.21.10/LICENSE
+	source = README-0.21.11.md::https://raw.githubusercontent.com/vincelwt/gloomberb/v0.21.11/README.md
+	source = LICENSE-0.21.11::https://raw.githubusercontent.com/vincelwt/gloomberb/v0.21.11/LICENSE
 	sha256sums = 75f071e5fc4f3f26c6f88b7a58cac8bc90a4f7e13b096dd490aa3759b84b9d67
 	sha256sums = 621768803b2a602fa8033ee7434d90bbda73622041c2bd26d7ce739485178728
-	source_x86_64 = gloomberb-x86_64-0.21.10.gz::https://github.com/vincelwt/gloomberb/releases/download/v0.21.10/gloomberb-linux-x64.gz
-	sha256sums_x86_64 = e0f4715adbd67addb2455b150766c47f02714dec126cb781aa2a87c161aa3fe8
-	source_aarch64 = gloomberb-aarch64-0.21.10.gz::https://github.com/vincelwt/gloomberb/releases/download/v0.21.10/gloomberb-linux-arm64.gz
-	sha256sums_aarch64 = d22c40977e1b754a559f43604bd8f77a9eb1f48f4d8060fda04580fd3a4a46ef
+	source_x86_64 = gloomberb-x86_64-0.21.11.gz::https://github.com/vincelwt/gloomberb/releases/download/v0.21.11/gloomberb-linux-x64.gz
+	sha256sums_x86_64 = 1e81390e012270b4af65bafa59b9935005ff5818dce0f8a666268e6340393bb1
+	source_aarch64 = gloomberb-aarch64-0.21.11.gz::https://github.com/vincelwt/gloomberb/releases/download/v0.21.11/gloomberb-linux-arm64.gz
+	sha256sums_aarch64 = f993f58f2b63b5f99f3220be6f2aee3b4bf3269f5ff296789b9b35f68a762627
 
 pkgname = gloomberb-bin
