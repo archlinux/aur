@@ -1,6 +1,6 @@
 pkgbase = anvil-manager
 	pkgdesc = A self-hosted pacman GUI
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/Hamza-b93/anvil
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = anvil-manager
 	optdepends = homebrew: Homebrew package manager support
 	provides = anvil
 	conflicts = anvil
-	source = anvil-manager-0.8.0.tar.gz::https://github.com/Hamza-b93/anvil/archive/refs/tags/v0.8.0.tar.gz
-	sha256sums = 0899459a71d071ba8f126f328f9fa435820291e154d181dcb429634ecb07bf80
+	source = anvil-manager-0.8.1.tar.gz::https://github.com/Hamza-b93/anvil/archive/refs/tags/v0.8.1.tar.gz
+	sha256sums = e1170783a2ef590ab521d79d768731fc535d581773fcd4c5e2bfca2686358e7f
 
 pkgname = anvil-manager
