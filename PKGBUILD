@@ -7,8 +7,8 @@
 # of that is reproduced here.
 
 pkgname=claude-desktop
-pkgver=20.3155.2
-pkgrel=2
+pkgver=20.10192.1
+pkgrel=1
 pkgdesc="Official Claude AI desktop app from Anthropic — Chat, Cowork, and Claude Code"
 arch=('x86_64' 'aarch64')
 url="https://claude.com/download"
@@ -97,8 +97,8 @@ source=("${pkgname}.sh")
 source_x86_64=("${_baseurl}/${pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("${_baseurl}/${pkgname}_${pkgver}_arm64.deb")
 sha256sums=('2b50c019e70b263750255c446bab8db6ab1e50c7396d37ef6547cf118131da65')
-sha256sums_x86_64=('e99991bef3885b50237c0abd65259d2c501f1d4f86638efc708320f0e9dbcdd0')
-sha256sums_aarch64=('0f4e299dbffd9cec7bc96be3cdfdbe4f0576fa1e24559f30caa27ff7ddb3ce67')
+sha256sums_x86_64=('0c9cffaaa1a3d0f8e52b950351eeb9338f110a67ebf2a2dfedb017aed05a2b61')
+sha256sums_aarch64=('742553fe4c8b27408a54ab02e5e0366e8a3e135188966396da9e48cf98f4273e')
 
 package() {
   # A .deb is an ar archive, which makepkg unpacks like any other source:
