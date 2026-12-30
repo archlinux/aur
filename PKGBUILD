@@ -1,6 +1,6 @@
 # Maintainer: Leonid Lednev <leonidledn at gmail dot com>
 pkgname=rusthound-ce
-pkgver=2.5.53
+pkgver=2.5.54
 pkgrel=1
 pkgdesc="BloodHound CE collector written in Rust"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ makedepends=(
   'clang'
 )
 source=("git+$url#tag=v$pkgver")
-b2sums=('ca0c47c48e2723a18a1e7e317ae88b0cbb827b734f086ddfe87dc7040423cca4b0726f7e503e30ad0cea8152fc050c66e9cc5c8f57e15ca1e2bec0098f12c77d')
+b2sums=('5eda8d84cb384f9e2d3ee552e62037abc2eaf467ca4c45813691512b8472fc52878dc16c7378b4452c2e630e54327fa670f35549131450af9db7fc569186bdd3')
 options=('!lto')
 
 prepare() {
