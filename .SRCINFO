@@ -1,6 +1,6 @@
 pkgbase = tuxmix-bin
 	pkgdesc = Open-source mixer for RME audio interfaces on Linux (prebuilt)
-	pkgver = 0.5.4
+	pkgver = 0.5.5
 	pkgrel = 1
 	url = https://github.com/ismail-bahloul/TuxMix
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = tuxmix-bin
 	depends = glibc
 	depends = libgl
 	depends = systemd-libs
-	provides = tuxmix=0.5.4
+	provides = tuxmix=0.5.5
 	conflicts = tuxmix
 	options = !strip
 	options = !debug
-	source = https://github.com/ismail-bahloul/TuxMix/releases/download/v0.5.4/tuxmix-0.5.4-x86_64.tar.gz
-	sha256sums = 3a0bb4b6e411bafcd1efc2d2b4bd01c1b04e3926b508b155c48dec845789a49e
+	source = https://github.com/ismail-bahloul/TuxMix/releases/download/v0.5.5/tuxmix-0.5.5-x86_64.tar.gz
+	sha256sums = 2942e9376f5240b865d3c1255c996e333cb187a34b8c2ac2babe8c5e243149e3
 
 pkgname = tuxmix-bin
