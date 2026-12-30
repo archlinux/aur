@@ -1,0 +1,15 @@
+pkgbase = python-types-croniter
+	pkgdesc = Typing stubs for croniter
+	pkgver = 8.0.1.20261229
+	pkgrel = 1
+	url = https://github.com/python/typeshed
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	source = https://files.pythonhosted.org/packages/source/t/types-croniter/types_croniter-8.0.1.20261229.tar.gz
+	sha256sums = 168052a794ff3d34b0758651183bec63bceb82bd945b3bc577b3b5d3fe820bf1
+
+pkgname = python-types-croniter
