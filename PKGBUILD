@@ -31,7 +31,7 @@ prepare() {
 }
 
 build() {
-    cmake -B build -S "${_pkgname}"
+    cmake -B build -S "${_pkgname}" -DCMAKE_BUILD_TYPE=Release
     cmake --build build -j 4
 }
 
