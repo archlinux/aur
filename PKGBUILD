@@ -10,7 +10,7 @@ license=('GPL-2.0-only' 'Apache-2.0' 'MIT' 'OFL-1.1')
 depends=('clamav' 'wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader' 'glibc' 'gcc-libs')
 makedepends=('cargo' 'rust' 'pkgconf' 'clang' 'cmake' 'vulkan-headers')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ivlev-dev/rustyclam/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('01756335f1db9abf7ee096a03150f52976056a277acc204ade275707865fc6b0')
+sha256sums=('cc4af07e5dda7be10a3181704378714b1ade3cb554da3e2b2a8e189eee7232c2')
 
 build() {
   cd "$pkgname-$pkgver"
