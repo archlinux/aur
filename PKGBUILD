@@ -1,7 +1,7 @@
 # Maintainer: @aardbol
 pkgname=mercurygram-desktop-bin
 _pkgname=mercurygram
-pkgver=7.5.3.3
+pkgver=7.5.4.1
 pkgrel=1
 pkgdesc='Mercurygram Desktop messaging app'
 arch=('x86_64' 'aarch64')
@@ -56,8 +56,8 @@ sha256sums=('e94a745912b7c9852d3f9cda31056af33375a3915f3182a6126ab114f78de847'
             'e7b1f3fdc5b92977f29eb08b6936dd94539da928bac4253ccbc53d9110a4252b'
             '64650964193d328389b2cf4be9fdfb6ccc56b17fb932e46d0589a8c0f779f3cf'
             '3cd0d6b3d46b406e8f2458e744a87d22713f049cf1615269347697e1282577d0')
-sha256sums_x86_64=('315b2911062c15e22aa0b71acc871d19acecb705ceba248a4ae17b00380174cd')
-sha256sums_aarch64=('a4048195286f327cea8e1ae462a54fa1f4b449eeac1efb9f122104a23feb830d')
+sha256sums_x86_64=('dc8bb37f98db101df69bb56de0bed8d4a10474efc2798cd2eab77c38d2939486')
+sha256sums_aarch64=('a20667b83fa38cef42b6fcca6f91d875aac4fd600bc7816b97fa5dfb9cfa2283')
 
 package() {
   install -Dm755 "${_pkgname^}" "$pkgdir/usr/bin/${_pkgname^}"
