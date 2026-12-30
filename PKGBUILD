@@ -2,8 +2,8 @@
 # Contributor: gilcu3
 
 pkgname=jellyfin-ffmpeg-bin
-_pkgver=8.1.3
-_pkgrel_upstream=2
+_pkgver=8.1.4
+_pkgrel_upstream=1
 pkgver="${_pkgver}.${_pkgrel_upstream}"
 pkgrel=1
 _debver="${_pkgver}-${_pkgrel_upstream}"
@@ -16,8 +16,8 @@ conflicts=('jellyfin-ffmpeg')
 depends=('glibc')
 source_x86_64=("https://repo.jellyfin.org/files/ffmpeg/linux/8.x/$_debver/amd64/jellyfin-ffmpeg_${_debver}_portable_linux64-gpl.tar.xz")
 source_aarch64=("https://repo.jellyfin.org/files/ffmpeg/linux/8.x/$_debver/arm64/jellyfin-ffmpeg_${_debver}_portable_linuxarm64-gpl.tar.xz")
-sha256sums_x86_64=('1df84d04c4322902dba81c290508cdf3d89524d210b9fe03154bea6c4e3bfbb6')
-sha256sums_aarch64=('6522585818059cc886363fb1dee86ac9b8579fec3b914337fb92974ef9eb9884')
+sha256sums_x86_64=('76c57d490b07fdcba9b36f1537350a7dae02fc3680a11563b113e8a3057f3d55')
+sha256sums_aarch64=('78a8a7b1f7fd26fa963f90961fba5aa8d58dc944c352ede54b0629808d02dfc8')
 
 package() {
     install -dm755 "$pkgdir/usr/lib/jellyfin-ffmpeg"
