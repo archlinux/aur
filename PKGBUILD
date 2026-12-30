@@ -10,7 +10,16 @@ url="https://github.com/scalpelpoe/scalpel"
 license=("AGPL-3.0-only")
 options=(!strip)
 depends=(
+    "alsa-lib"
     "fuse2"
+    "gtk3"
+    "libxt"
+    "nss"
+)
+optdepends=(
+    "grim: game capture on Hyprland and niri"
+    "org.freedesktop.secrets: encrypted storage for Scalpel Stream keys"
+    "xdg-utils: open links in the browser"
 )
 makedepends=(
     "git"
@@ -21,7 +30,6 @@ makedepends=(
     "libxkbcommon-x11"
     "libxkbfile"
     "libxrandr"
-    "libxt"
     "libxtst"
     "nodejs-lts-jod"
     "npm"
