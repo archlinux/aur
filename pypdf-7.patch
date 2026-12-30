@@ -1,0 +1,18 @@
+Author: Markus Wamser
+
+Upstream: https://gitlab.com/pdftools/pdfposter/-/issues/27
+
+--- a/pdfposter/__init__.py
++++ b/pdfposter/__init__.py
+@@ -260,6 +260,11 @@
+                    inbox['width'], inbox['height'])
+     ncols, nrows, scale, rotate = decide_num_pages(inbox, mediabox,
+                                                    posterbox, scale)
++    # attach the page to a Writer as required by pypdf >= 7.0.0
++    writer = PdfWriter()
++    writer.add_page(page)
++    page = writer.pages[0]
++
+     mediabox = mediabox.copy()
+     page.scale_by(scale)
+     if rotate:

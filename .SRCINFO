@@ -1,7 +1,7 @@
 pkgbase = pdfposter-git
 	pkgdesc = Print large posters on multiple sheets
 	pkgver = 0.9.1.r8.ga5b30f1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://pdfposter.readthedocs.io
 	arch = any
 	license = GPL-3.0-or-later
@@ -13,6 +13,8 @@ pkgbase = pdfposter-git
 	depends = python-pypdf
 	options = !emptydirs
 	source = git+https://gitlab.com/pdftools/pdfposter.git
+	source = pypdf-7.patch
 	sha256sums = SKIP
+	sha256sums = f58e7c45d9e82e607ae91e75fc322bdc721eaff613bf04b92eb1cf8407dcdde2
 
 pkgname = pdfposter-git
