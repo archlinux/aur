@@ -1,6 +1,6 @@
 pkgbase = xjtutoolbox
 	pkgdesc = 仙交百宝箱：西安交通大学一站式校园服务工具（混合依赖模式：Official + AUR + Venv）
-	pkgver = 1.4.1
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://github.com/yan-xiaoo/XJTUToolBox
 	arch = any
@@ -21,7 +21,6 @@ pkgbase = xjtutoolbox
 	depends = python-lxml
 	depends = python-pillow>=13.0.0
 	depends = python-keyring
-	depends = python-numpy
 	depends = python-icalendar
 	depends = python-peewee
 	depends = python-tqdm
@@ -43,7 +42,7 @@ pkgbase = xjtutoolbox
 	depends = python-xcffib
 	provides = xjtutoolbox
 	conflicts = xjtutoolbox
-	source = xjtutoolbox-1.4.1.tar.gz::https://github.com/yan-xiaoo/XJTUToolBox/archive/refs/tags/v1.4.1.tar.gz
-	sha256sums = 10991d1296bc25139dc45651afb64576e5617c1401b261d1863efb81f8ecb4e6
+	source = xjtutoolbox-1.4.2.tar.gz::https://github.com/yan-xiaoo/XJTUToolBox/archive/refs/tags/v1.4.2.tar.gz
+	sha256sums = c110f60e2ea2c37969fdc240a2a8aecad090760793bb9ca01928fff17340578e
 
 pkgname = xjtutoolbox

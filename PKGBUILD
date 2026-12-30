@@ -1,7 +1,7 @@
 # Maintainer: Your Name <your.email@example.com>
 pkgbase=xjtutoolbox
 pkgname=xjtutoolbox
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="仙交百宝箱：西安交通大学一站式校园服务工具（混合依赖模式：Official + AUR + Venv）"
 arch=('any')
@@ -24,7 +24,6 @@ depends=(
     'python-lxml'
     'python-pillow>=13.0.0'
     'python-keyring'
-    'python-numpy'
     'python-icalendar'
     'python-peewee'
     'python-tqdm'
@@ -50,7 +49,7 @@ makedepends=('git' 'python-pip')
 provides=("${pkgbase}")
 conflicts=("${pkgbase}")
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/yan-xiaoo/XJTUToolBox/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('10991d1296bc25139dc45651afb64576e5617c1401b261d1863efb81f8ecb4e6')
+sha256sums=('c110f60e2ea2c37969fdc240a2a8aecad090760793bb9ca01928fff17340578e')
 
 package() {
   cd "XJTUToolBox-${pkgver}"
