@@ -3,8 +3,8 @@
 _reponame=dxvk-sarek
 pkgname=$_reponame-bin
 pkgver=1.15.0
-pkgrel=1
-pkgdesc="Vulkan 1.1/1.2 based implementation of Direct3D 3/5/6/7/8/9/10/11 for Linux / Wine"
+pkgrel=2
+pkgdesc="Vulkan 1.1/1.2 based implementation of Direct3D 3/5/6/7/8/9/10/11 for Linux / Wine (binary)"
 arch=('x86_64')
 url="https://github.com/pythonlover02/$_reponame"
 license=('Zlib')
