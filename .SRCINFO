@@ -1,6 +1,6 @@
 pkgbase = unsloth-rocm-git
 	pkgdesc = 2x faster LLM fine-tuning + Studio web UI (Unsloth full stack, ROCm python stack)
-	pkgver = 2026.12.17
+	pkgver = 2026.12.18
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/unslothai/unsloth
@@ -86,18 +86,18 @@ pkgbase = unsloth-rocm-git
 	depends = unsloth-llama.cpp
 	depends = unsloth-whisper.cpp
 	depends = unsloth-audio.cpp
-	provides = python-unsloth=2026.12.17
+	provides = python-unsloth=2026.12.18
 	conflicts = python-unsloth
 	options = !strip
 	options = !debug
 	backup = etc/unsloth-studio/env
-	source = unsloth-2026.12.17-py3-none-any.whl::https://files.pythonhosted.org/packages/93/38/6167d49edfb187b1c48f6c42e468a8a617db0b5887bc5883d27452e30401/unsloth-2026.12.17-py3-none-any.whl
+	source = unsloth-2026.12.18-py3-none-any.whl::https://files.pythonhosted.org/packages/1b/e0/bfdb655caf54528d504627329f779054d4dc01741ac7ccd14dbdfdc6f475/unsloth-2026.12.18-py3-none-any.whl
 	source = unsloth-studio.service
 	source = unsloth-studio.user.service
 	source = unsloth-studio.sysusers
 	source = unsloth-studio.tmpfiles
 	source = unsloth-studio.env
-	sha256sums = bc366df9bbe9d1122096a35470f3dc8778ba884f0b7e8414b7285d628370de54
+	sha256sums = 5f1c1de92f8bd9d18667a9b02fca827464432b5320c43f3087bf01858d3edc4a
 	sha256sums = 9ff5f9e0dedacc90ebacfa2aec1125416ef57c7832c233358d417e46f58d0155
 	sha256sums = 6f21621a80cb537c992d4660ddc641684015caccfd73180165c0dbf06f66db75
 	sha256sums = d7461d6db19c6cb0535b1288c7264957fe30a56b94819d25298cdefc0bc80c29
