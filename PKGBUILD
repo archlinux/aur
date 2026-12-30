@@ -4,8 +4,8 @@
 # project (see LICENSE.port-tool). Not affiliated with Tencent. See DISCLAIMER.
 
 pkgname=workbuddy-international-bin
-_pkgver=5.12.4.46031840
-_build=59e2205b
+_pkgver=5.13.4.47406245
+_build=82cc282b
 _electronver=37.10.3
 pkgver=${_pkgver}_${_build}
 pkgrel=1
@@ -25,10 +25,10 @@ options=(!strip !debug)
 # The Electron runtime version matches the one bundled in the app.
 _zip="WorkBuddy-darwin-x64-${_pkgver}-${_build}.zip"
 _electronzip="electron-v${_electronver}-linux-x64.zip"
-source=("${_zip}::https://download.codebuddy.ai/workbuddy/saas/darwin-x64/${_zip}"
+source=("${_zip}::https://download.workbuddystatic-intl.com/workbuddy/saas/darwin-x64/${_zip}"
         "${_electronzip}::https://github.com/electron/electron/releases/download/v${_electronver}/${_electronzip}"
         "workbuddy-international.desktop")
-sha256sums=('666d2ceacf18d4124bb92363fa5c88b026beb572b834152c40ea3416beb13a7b'
+sha256sums=('ad6be9f42b79bcf0356175d9e936ebc584f76db2660f48c39941c29302dbe41d'
             'c0b4edd6bd9858cda4cf7ab299e69a2d3ecd2e5fcca78507bc0851ba35614660'
             '6fcbfa4cba8e730e603b68fcca484c7963aacdaf56a3f6c5c47ff320a5189e85')
 

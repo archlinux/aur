@@ -24,7 +24,7 @@ full cross-platform core and only needs its platform binaries swapped:
    (`node-pty`, plus `better-sqlite3` when present), install Linux platform
    packages (`@lydell/node-pty-linux-x64`, `@vscode/ripgrep`).
 4. Apply runtime patches where still needed (the patcher is anchor-tolerant
-   and skips fixes already applied upstream; 5.12.x handles the E2BIG
+   and skips fixes already applied upstream; 5.12+ handles the E2BIG
    product-config env issue natively, no longer needs the tray-menu patch,
    and degrades gracefully to "no update channel" for the Linux updater).
 
