@@ -4,14 +4,14 @@
 
 pkgname=clap-validator
 pkgver=0.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc='An automatic CLAP validation and testing tool'
 arch=(aarch64 x86_64)
 url='https://github.com/free-audio/clap-validator'
 license=(MIT)
 groups=(pro-audio)
-depends=(gcc-libs)
-makedepends=(cargo)
+depends=(glibc libgcc)
+makedepends=(cargo git)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/free-audio/$pkgname/archive/refs/tags/$pkgver.tar.gz")
 sha256sums=('21edbabfd92707a730ae93b98d850dfd61aceb3aa80f5b39e7eb2e7e9e9d77c7')
 
