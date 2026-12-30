@@ -1,14 +1,19 @@
 # Maintainer: hyperpuncher
 pkgname=blood-lang-git
 pkgver=0.0.21.r202.g339a341
-pkgrel=1
+pkgrel=2
 pkgdesc='Self-hosting systems language written in Blood'
 arch=('x86_64' 'aarch64')
 url='https://blood-lang.org'
 license=('MIT')
-depends=('glibc')
-makedepends=('clang' 'curl' 'git' 'jq')
-optdepends=('clang: native code generation')
+depends=('clang' 'glibc')
+makedepends=('curl' 'git' 'jq')
+optdepends=(
+	'git: Git package dependencies'
+	'lld: WebAssembly builds and link-time optimization'
+	'perf: profiling with blood profile'
+	'samply: profiling with blood profile'
+)
 provides=("blood-lang=${pkgver}")
 conflicts=('blood-lang')
 options=('!debug' '!strip')
@@ -31,6 +36,9 @@ prepare() {
 
 build() {
 	cd "${srcdir}/blood"
+	export HOME="${srcdir}/home"
+	export XDG_CACHE_HOME="${HOME}/.cache" XDG_STATE_HOME="${HOME}/.local/state"
+	export BLOOD_STD_STORE=0 BLOOD_OBJ_CACHE=0
 	local seed="${srcdir}/seed/blood"
 	local out="${srcdir}/out"
 	local ws="${srcdir}/ws"
@@ -38,10 +46,9 @@ build() {
 
 	chmod -R u+rwX "${out}" 2>/dev/null || true
 	rm -rf "${out}" "${ws}" "${bdev_ws}" "${srcdir}/db" "${srcdir}/bdev-db"
-	mkdir -p "${out}"
+	mkdir -p "${HOME}" "${out}"
 	sh tools/stage-bootstrap-ws.sh "${ws}" .
 
-	export BLOOD_STD_STORE=0 BLOOD_OBJ_CACHE=0
 	(
 		cd "${ws}"
 		"${seed}" --db "${srcdir}/db" build blood.drive.main -o "${out}/blood"
@@ -67,6 +74,20 @@ build() {
 	version=$("${out}/blood" --version | awk 'NR == 1 { print $2 }')
 	sh tools/stage-compiler-share.sh --stage --root . --version "${version}" \
 		--bdev "${out}/blood-dev" --share-out "${out}/share" --readme-out "${out}/README.md"
+	# Without --prev-dir, stage-compiler-share writes a placeholder initial-release diff.
+	rm -f "${out}/share/migrations/api-diff.txt"
+}
+
+check() {
+	export HOME="${srcdir}/home"
+	export XDG_CACHE_HOME="${HOME}/.cache" XDG_STATE_HOME="${HOME}/.local/state"
+	unset BLOOD_STD_STORE
+	mkdir -p "${HOME}"
+	rm -rf "${srcdir}/hello"
+	"${srcdir}/out/blood" new "${srcdir}/hello"
+	cd "${srcdir}/hello"
+	"${srcdir}/out/blood" test
+	"${srcdir}/out/blood" run
 }
 
 package() {
