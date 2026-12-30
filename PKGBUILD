@@ -9,7 +9,7 @@
 
 _pkgname=Flexget
 pkgname=${_pkgname,,}
-pkgver=3.23.0
+pkgver=3.24.0
 pkgrel=1
 pkgdesc="A program aimed to automate downloading or processing content (torrents, podcasts, etc.) from different sources like RSS-feeds, html-pages, various sites and more."
 arch=(any)
@@ -117,12 +117,12 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         "${pkgname}.user.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('5df30653f3bf80ac1301b9dab7de8a14f512341b6d415b4ab38586db5d2e98ee'
-            '8dc5035d934f9163509a7e2f085c45db11857cc7110ff4d096677d3a5622e833'
+sha256sums=('5f099b16564ebd8d0a1a449193a0d1d6b78b04cd971b92902c221b018ab1cd64'
+            '40d126a9177f7f2938987dbf84bc51f166a21346cd9ae9b93288a73a85490116'
             'a79330c58603e606511164d9f033fc3b5758144b8df072aead87b70fe510d28d'
             'f9564d79e62b9e4d078e2695ebe062772c89b3f135b25abc6c73bdcd5124fdee'
             '919115d2ce9bdc49161c38897dc4b0b7fe9682c15b3f1a6b2c557a8534af6915'
-            '81625d5cd816eadb179974a68a1a2ce80f316cd8e097c0d873f0aa7ead794909')
+            'ee83aaa3dc22ba3cce2d47228fbff8bf81b11440fc6d1111c9fb6029693804d6')
 options=("!strip")
 
 build() {

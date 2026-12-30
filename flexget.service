@@ -4,6 +4,7 @@ Documentation=https://www.flexget.com
 After=network.target
 
 [Service]
+StateDirectory=flexget
 Type=simple
 RemainAfterExit=yes
 ExecStart=/usr/bin/flexget daemon start
