@@ -1,6 +1,6 @@
 pkgbase = rubylight-bin
 	pkgdesc = Game streaming host for Nightjar, Moonlight and web browsers (upstream binary)
-	pkgver = 8.2.0
+	pkgver = 8.2.1
 	pkgrel = 1
 	url = https://github.com/RamazanKara/Rubylight
 	install = rubylight-bin.install
@@ -39,13 +39,13 @@ pkgbase = rubylight-bin
 	optdepends = xterm: Work terminal
 	optdepends = pipewire-pulse: Work audio and games using PulseAudio
 	optdepends = wireplumber: private Work audio sessions
-	provides = rubylight=8.2.0
+	provides = rubylight=8.2.1
 	conflicts = rubylight
 	options = !strip
 	options = !debug
-	source = https://github.com/RamazanKara/Rubylight/releases/download/v8.2.0/rubylight-8.2.0-linux-x86_64.pkg.tar.zst
-	source = postinstall-8.2.0.sh::https://raw.githubusercontent.com/RamazanKara/Rubylight/v8.2.0/packaging/linux/postinstall.sh
-	sha256sums = 1d00386bf205082980103247f9e8a7d717fe6f12669a50f286895d448e0471b3
+	source = https://github.com/RamazanKara/Rubylight/releases/download/v8.2.1/rubylight-8.2.1-linux-x86_64.pkg.tar.zst
+	source = postinstall-8.2.1.sh::https://raw.githubusercontent.com/RamazanKara/Rubylight/v8.2.1/packaging/linux/postinstall.sh
+	sha256sums = 9909c532cecaa7f95f93244b27a6872754420a88534097b26671722752a9994f
 	sha256sums = b2bdd61ae464939d809aaa6b55cda017099b04a310743d9dae4a1970de9ecbfe
 
 pkgname = rubylight-bin
