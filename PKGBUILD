@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 _pkgname=libddcci
 pkgname=libddcci-git
-pkgver=0.5.0.r4.g923ce70
+pkgver=0.5.0.r5.gc51708a
 pkgrel=1
 pkgdesc='DDC/CI (VESA MCCS) C Library'
 arch=('x86_64')
