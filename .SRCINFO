@@ -1,6 +1,6 @@
 pkgbase = g0v0-git
 	pkgdesc = g0v0! -- free and open rhythm experience! (a community project based on osu!lazer codebase)
-	pkgver = 2026.1224.1.r20.gd8bb8ff
+	pkgver = 2026.1224.1.r24.gb33e5e1
 	pkgrel = 1
 	url = https://github.com/GooGuTeam/g0v0
 	arch = x86_64
