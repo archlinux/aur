@@ -1,8 +1,8 @@
 diff --git a/src/pins.rs b/src/pins.rs
-index 9489cac..7019569 100644
+index 0876945..7b0b74f 100644
 --- a/src/pins.rs
 +++ b/src/pins.rs
-@@ -42,7 +42,10 @@ impl Note {
+@@ -44,7 +44,10 @@ impl Note {
      fn learn(&mut self, booted: u64) { if let Some((g, at)) = self.trying.take() { if at < booted { self.failed(g); } } }
  }
  

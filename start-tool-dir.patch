@@ -1,32 +1,62 @@
 diff --git a/tools/start.py b/tools/start.py
-index 0711083..36d9c77 100644
+index 1541050..c92dc55 100644
 --- a/tools/start.py
 +++ b/tools/start.py
-@@ -11,7 +11,8 @@ model; they are passed on as options here. Needs nothing but Python.
- import json, os, re, signal, socket, subprocess, sys, time, urllib.error, urllib.request
+@@ -1,9 +1,9 @@
+-"""Starts and stops the Pyroclast server on Linux, as pyroclast.ps1 does on Windows. Called by pyroclast.sh:
++"""Starts and stops the Pyroclast server on Linux, as pyroclast.ps1 does on Windows. Called by pyroclast:
+ 
+-  ./pyroclast.sh start [NAME] [--model MODEL] [any engine option ...]   a server that runs with other options is stopped first
+-  ./pyroclast.sh stop
+-  ./pyroclast.sh status
+-  ./pyroclast.sh restart                                                with the model and options of the last start, or the model that the page has started since
++  pyroclast start [NAME] [--model MODEL] [any engine option ...]   a server that runs with other options is stopped first
++  pyroclast stop
++  pyroclast status
++  pyroclast restart                                                with the model and options of the last start, or the model that the page has started since
+ 
+ MODEL is any name or path the engine accepts. Without --model, NAME is the model; with it, NAME is only a label for the
+ log and settings.json. Without both, the model is nemochonk. All other options go to the engine as they are, and they win
+@@ -13,7 +13,8 @@ Needs nothing but Python.
+ import argparse, json, os, re, signal, socket, subprocess, sys, time, urllib.error, urllib.request
  
  ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 -EXE, LOGS, PORT = os.path.join(ROOT, "target", "release", "pyroclast"), os.path.join(ROOT, "logs"), 8083
 +HOME = os.path.join(os.path.expanduser("~"), ".pyroclast")
 +EXE, LOGS, PORT = os.path.join(ROOT, "target", "release", "pyroclast"), os.path.join(HOME, "logs"), 8083
+ # Only nicer names for the log. A model that is not listed here works too.
  MODELS = {"nemochonk": "NemoChonk Nano 95B MXFP4_MOE", "qwen4": "Qwen4 35B-A3B UD-Q8_K_XL", "qwen4-4bit": "Qwen4 35B-A3B UD-Q4_K_XL", "qwen4-3bit": "Qwen4 35B-A3B UD-Q3_K_XL", "qwen4-unbound": "Qwen4 35B-A3B Unbound v2.0 Q4_K_M-Paired",
            "muse": "Muse Glimmer 1.5 30B Q4_K_M", "muse-int4": "Muse Glimmer 1.5 30B INT4", "muse-3bit": "Muse Glimmer 1.5 30B GSQ-RCO IQ3_XXS",
-           "flash-next": "Qwen3.8-Flash-Next UD-Q4_K_XL", "deepseek": "DeepSeek V4.1 Flash 1214 GSQ-RCO IQ2_XXS"}
-@@ -29,7 +30,7 @@ def say(model, text):
- def chosen(model):
-     """The options from settings.json for this model. Only known names and plain values get through."""
+@@ -55,7 +56,7 @@ def chosen(name, given):
+     """The options from settings.json, without those on the command line. Only known names and plain values get through."""
+     have = {x.split("=")[0] for x in given}
      try:
--        with open(os.path.join(ROOT, "settings.json"), encoding="utf-8-sig") as f: mine = json.load(f).get(model) or {}
-+        with open(os.path.join(HOME, "settings.json"), encoding="utf-8-sig") as f: mine = json.load(f).get(model) or {}
-         return [x for o, v in mine.items() if o in KNOWN and re.fullmatch(r"[\w.]+", str(v)) and (o != "kv-window" or mine.get("kv-spill")) for x in ("--" + o, str(v))]
+-        with open(os.path.join(ROOT, "settings.json"), encoding="utf-8-sig") as f: mine = json.load(f).get(name) or {}
++        with open(os.path.join(HOME, "settings.json"), encoding="utf-8-sig") as f: mine = json.load(f).get(name) or {}
+         return [x for o, v in mine.items() if o in KNOWN and "--" + o not in have and re.fullmatch(r"[\w.]+", str(v)) and (o != "kv-window" or mine.get("kv-spill")) for x in ("--" + o, str(v))]
      except FileNotFoundError: return []
-     except (OSError, ValueError, AttributeError): say(model, "settings.json cannot be read and is ignored"); return []
-@@ -90,7 +91,7 @@ def start(model, again):
+     except (OSError, ValueError, AttributeError): say(name, "settings.json cannot be read and is ignored"); return []
+@@ -136,7 +137,7 @@ def start(name, model, given, again):
          if os.path.exists(f"{LOGS}/{f}.log"): os.replace(f"{LOGS}/{f}.log", f"{LOGS}/{f}.prev.log")
-     opts = chosen(model); say(model, f"starting Pyroclast ({MODELS[model]}) on http://127.0.0.1:{PORT}/v1" + (f", settings: {' '.join(opts)}" if opts else ""))
+     say(name, f"starting Pyroclast ({MODELS.get(model, model)}) on http://{host}:{port}/v1" + (f", options: {' '.join(opts + given)}" if opts or given else ""))
      with open(f"{LOGS}/server.log", "wb") as out, open(f"{LOGS}/engine.log", "wb") as err:  # a session of its own: closing the terminal does not end it
--        p = subprocess.Popen([EXE, "serve", "--model", model, *opts], cwd=ROOT, env={**os.environ, **env}, stdin=subprocess.DEVNULL, stdout=out, stderr=err, start_new_session=True)
-+        p = subprocess.Popen([EXE, "serve", "--model", model, *opts], cwd=HOME, env={**os.environ, **env}, stdin=subprocess.DEVNULL, stdout=out, stderr=err, start_new_session=True)
-     with open(os.open(NOTE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf8") as f: json.dump(dict(pid=p.pid, env=env), f)
-     open_page(model, env)
+-        p = subprocess.Popen(line, cwd=ROOT, env={**os.environ, **env}, stdin=subprocess.DEVNULL, stdout=out, stderr=err, start_new_session=True)
++        p = subprocess.Popen(line, cwd=HOME, env={**os.environ, **env}, stdin=subprocess.DEVNULL, stdout=out, stderr=err, start_new_session=True)
+     with open(os.open(NOTE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf8") as f: json.dump(dict(pid=p.pid, env=env, name=name, model=model, args=given), f)
+     open_page(name, env)
      for i in range(300):
+@@ -153,7 +154,7 @@ def start(name, model, given, again):
+ 
+ def parse_args():
+     """(command, name, model, options for the engine)"""
+-    ap = argparse.ArgumentParser(prog="pyroclast.sh", usage="%(prog)s COMMAND [NAME] [--model MODEL] [any engine option ...]",
++    ap = argparse.ArgumentParser(prog="pyroclast", usage="%(prog)s COMMAND [NAME] [--model MODEL] [any engine option ...]",
+                                  description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+     ap.add_argument("command", choices=("start", "stop", "status", "restart"))
+     ap.add_argument("-m", "--model", help="any model name or path the engine accepts")
+@@ -190,4 +191,4 @@ def main():
+ 
+ if __name__ == "__main__":
+     try: sys.exit(main())
+-    except KeyboardInterrupt: print("Pyroclast goes on by itself; ./pyroclast.sh stop ends it."); sys.exit(130)
++    except KeyboardInterrupt: print("Pyroclast goes on by itself; pyroclast stop ends it."); sys.exit(130)

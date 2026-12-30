@@ -1,8 +1,61 @@
 diff --git a/src/main.rs b/src/main.rs
-index e5bf5d3..33868be 100644
+index 99561b1..402eb01 100644
 --- a/src/main.rs
 +++ b/src/main.rs
-@@ -112,7 +112,11 @@ fn model_dir(a: &Args) -> Result<PathBuf, String> {
+@@ -40,29 +40,29 @@ use std::time::Instant;
+ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+ const USAGE: &str = "Pyroclast - NemoChonk Nano 95B, Qwen4 35B-A3B, Muse Glimmer 1.5 30B or Gemma 4 (31B, 26B-A4B) on this PC, with one Radeon (RDNA 2, 3 or 4)
+ 
+-  pyroclast serve [--port 8083,8082] [--park 8]                      OpenAI-compatible server (--park: GiB of RAM for conversations set aside)
+-                 [--slots 1]                                        chats at once; more requests than that wait in line
+-                  [--turns reading|even|writing]                     with --slots, who comes first while a long prompt is read
+-                  [--keep-chats GIB]                                 long chats stay on the SSD, in the folder saved-chats, and outlast a restart
+-                  [--learn on|off]                                   with experts on the SSD: note which ones the chats use, for the next start
+-                  [--slot-save-path DIR]                             POST /slots/0?action=save|restore with {\"filename\":\"chat1.bin\"}
+-                  [--tailscale on|off]                               discover this machine's Tailscale Serve name (default off)
+-                  [--hosts NAME,NAME]                                names under which a proxy on this PC is reached
+-                  [--bind ADDR]                                      the address that answers (default 127.0.0.1, only for this PC; 0.0.0.0 for every device that reaches it)
+-                  [--lan on|off]                                     other devices in this PC's network may use it too (default off); the page can switch it while a model runs
+-                  [--progress SEC]                                   print the speed every SEC seconds while reading and writing (default 0: only at the end)
+-  pyroclast ui [--port 8090] [--browser off] [--models DIR]           a page in the browser: start and stop models, settings, chat (also without the word ui)
+-  pyroclast chat TEXT [--file DOCUMENT] [--picture FILE] [--system TEXT] [--effort none|low|high|max]   one answer, printed as it is written
+-  pyroclast bench [--pp 4096] [--tg 256] [--rounds 3]                speed of reading and writing
+-  pyroclast logits --ids FILE --from N --out FILE [--mode decode|prefill]   raw logits of both paths
+-  pyroclast check [--at 60,3000] [--n 12] [--text FILE]               do both paths give the same answers?
+-  pyroclast same [--at 900,5000] [--n 200]                           does guessing ahead leave the text unchanged?
+-  pyroclast tune --set bar|memory|swaps|guess --to 0.2,0.3           writing speed in chats for several settings
+-  pyroclast profile                                                  time of every decode kernel
+-  pyroclast tokens TEXT | --file FILE                                token ids
+-  pyroclast see FILE [--out FILE]                                    reads one picture with the picture reader alone
+-  pyroclast probe                                                    hardware checks, no model needed
+-  pyroclast --version                                                which version this is
++  pyroclast-engine serve [--port 8083,8082] [--park 8]                 OpenAI-compatible server (--park: GiB of RAM for conversations set aside)
++                         [--slots 1]                                   chats at once; more requests than that wait in line
++                         [--turns reading|even|writing]                with --slots, who comes first while a long prompt is read
++                         [--keep-chats GIB]                            long chats stay on the SSD, in the folder saved-chats, and outlast a restart
++                         [--learn on|off]                              with experts on the SSD: note which ones the chats use, for the next start
++                         [--slot-save-path DIR]                        POST /slots/0?action=save|restore with {\"filename\":\"chat1.bin\"}
++                         [--tailscale on|off]                          discover this machine's Tailscale Serve name (default off)
++                         [--hosts NAME,NAME]                           names under which a proxy on this PC is reached
++                         [--bind ADDR]                                 the address that answers (default 127.0.0.1, only for this PC; 0.0.0.0 for every device that reaches it)
++                         [--lan on|off]                                other devices in this PC's network may use it too (default off); the page can switch it while a model runs
++                         [--progress SEC]                              print the speed every SEC seconds while reading and writing (default 0: only at the end)
++  pyroclast-engine ui [--port 8090] [--browser off] [--models DIR]           a page in the browser: start and stop models, settings, chat (also without the word ui)
++  pyroclast-engine chat TEXT [--file DOCUMENT] [--picture FILE] [--system TEXT] [--effort none|low|high|max]   one answer, printed as it is written
++  pyroclast-engine bench [--pp 4096] [--tg 256] [--rounds 3]                speed of reading and writing
++  pyroclast-engine logits --ids FILE --from N --out FILE [--mode decode|prefill]   raw logits of both paths
++  pyroclast-engine check [--at 60,3000] [--n 12] [--text FILE]               do both paths give the same answers?
++  pyroclast-engine same [--at 900,5000] [--n 200]                           does guessing ahead leave the text unchanged?
++  pyroclast-engine tune --set bar|memory|swaps|guess --to 0.2,0.3           writing speed in chats for several settings
++  pyroclast-engine profile                                                  time of every decode kernel
++  pyroclast-engine tokens TEXT | --file FILE                                token ids
++  pyroclast-engine see FILE [--out FILE]                                    reads one picture with the picture reader alone
++  pyroclast-engine probe                                                    hardware checks, no model needed
++  pyroclast-engine --version                                                which version this is
+ 
+ Common: --model nemochonk|qwen4|muse|gemma-31b|gemma-26b-qat|DIR  --ple FILE (Qwen4: n-gram table from a separate GGUF)  --lora FILE (Muse: GGUF LoRA adapter)  --lora-scale F (default 1; 0 = off)  --ctx N (longest chat in tokens; without it what the model was made for, if it fits)  --chunk 16384  --reserve GIB (VRAM left for others)  --swaps 16 (8-bit Qwen4: 32)  --guess N (most tokens guessed per pass: 5 for Qwen, 15 for Gemma 31B, otherwise 3; 0 = off)  --draft DIR|off (draft head or draft model)
+         --gpu N (which graphics card, if there are several)  --card GIB (use no more VRAM than a card of this size has)  --ram GIB (use no more RAM than this)
+@@ -120,7 +120,11 @@ fn model_dir(a: &Args) -> Result<PathBuf, String> {
          m => return Ok(m.into()),
      };
      let exe = std::env::current_exe().map_err(|e| e.to_string())?;
@@ -15,3 +68,12 @@ index e5bf5d3..33868be 100644
      Ok(if file.is_empty() { d } else { d.join(file) })
  }
  
+@@ -873,7 +877,7 @@ fn validate_progress_interval() {
+ }
+ 
+ fn main() {
+-    if std::env::args().nth(1).is_some_and(|a| matches!(a.as_str(), "--version" | "-V" | "version")) { return println!("pyroclast {VERSION}"); }
++    if std::env::args().nth(1).is_some_and(|a| matches!(a.as_str(), "--version" | "-V" | "version")) { return println!("pyroclast {VERSION} (AUR)"); }
+     if std::env::args().nth(1).is_some_and(|a| matches!(a.as_str(), "--help" | "-h" | "help")) { return println!("{USAGE}"); }
+     let r = Args::parse(std::env::args().skip(1)).inspect(|a| NEXT_TESTS.store(a.str("model") == Some("flash-next"), std::sync::atomic::Ordering::Relaxed)).and_then(|a| { picture_tokens(&a)?; Ok(a) }).and_then(|a| match a.pos.first().map(|s| s.as_str()) {
+         Some("probe") => gpu_wanted(&a).and_then(probe::run),

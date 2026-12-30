@@ -1,9 +1,9 @@
 diff --git a/pyroclast.sh b/pyroclast.sh
-index 8a60fe2..c7afa50 100755
+index 005baa2..4a8cb0f 100755
 --- a/pyroclast.sh
 +++ b/pyroclast.sh
 @@ -1,3 +1,3 @@
  #!/bin/sh
- # Start or stop the Pyroclast server on Linux, and open its page in the browser: ./pyroclast.sh start|stop|status|restart [MODEL]. See tools/start.py.
+ # Start or stop the Pyroclast server on Linux, and open its page in the browser: ./pyroclast.sh start|stop|status|restart [NAME] [--model MODEL] [options]. See tools/start.py.
 -exec python3 "$(dirname "$0")/tools/start.py" "$@"
 +exec python3 "$(dirname "$(readlink -f "$0")")/tools/start.py" "$@"
