@@ -3,7 +3,7 @@
 _reponame="Agent2API"
 pkgbase="${_reponame,,}"
 pkgname=("${pkgbase}-server" "${pkgbase}-desktop")
-pkgver=3.7.9
+pkgver=3.7.10
 pkgrel=1
 pkgdesc="Local AI routing gateway with Agent client takeover"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "${pkgbase}-user.service"
         "${pkgbase}.sysusers"
         "${pkgbase}.desktop")
-sha256sums=('3f636a289556130c5d9bf30ae57f006d079c7670c0790b8ad512dbc72f17775f'
+sha256sums=('dca9b2a117a7cb8aa0867d60b19647388e1e0b6bad8a490dc7dd4a3e500b8ba4'
             '0bb2bbc05c3b00e3d81aa390bda22abce45f18ba4588660a65674a9a4b1c6076'
             '5fef97ef316fc2881328735180fc99e18d23dd0e5948cc8d75b107f2c0e748ce'
             '486d304a714cc0770781265c53264f6d5b1aba269dfd43855e63968db35dd2a2'
