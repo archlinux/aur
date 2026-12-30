@@ -2,7 +2,7 @@
 
 _pyname=huey
 pkgname=python-$_pyname
-pkgver=3.5.6
+pkgver=3.6.0
 pkgrel=1
 pkgdesc='huey, a little task queue'
 arch=(any)
@@ -16,7 +16,7 @@ checkdepends=(python-pytest
               python-redis)
 _archive="$_pyname-$pkgver"
 source=("$url/archive/$pkgver/$_archive.tar.gz")
-sha256sums=('d78498f664783c4b281ec0ac09cbf50a9eb23c508a84e29a655dd02d74b2aae0')
+sha256sums=('8a0f7da1bda8223e2dd0d799951bbd8457aaaaca51d59c98a79f0a2a32072734')
 
 build() {
 	cd "$_archive"
