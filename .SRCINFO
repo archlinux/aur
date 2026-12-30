@@ -1,6 +1,6 @@
 pkgbase = cjvs-bin
 	pkgdesc = 仓颉Cangjie版本切换工具
-	pkgver = 0.4.3
+	pkgver = 0.4.4
 	pkgrel = 1
 	url = https://github.com/ystyle/cjvs
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = cjvs-bin
 	depends = openssl
 	provides = cjvs
 	conflicts = cjvs
-	source = https://github.com/ystyle/cjvs/releases/download/v0.4.3/cjvs_v0.4.3_linux_amd64.zip
-	sha256sums = b0a12924df74fb8ddcadd05edbed098f73674ed4066dc50695e01e4900ffcec7
+	source = https://github.com/ystyle/cjvs/releases/download/v0.4.4/cjvs_v0.4.4_linux_amd64.zip
+	sha256sums = 6ddbe716df528d05225ee717a87e374342f5cc430c02461d6efbc7c060b9303c
 
 pkgname = cjvs-bin
