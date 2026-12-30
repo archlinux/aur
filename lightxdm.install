@@ -1,6 +1,6 @@
 post_install() {
     cat <<'AURGEN_MESSAGES'
-lightXDM is installed, but nothing is set up yet. As your regular user, run: lightxdm-install
+If lightXDM is not set up on this computer yet, run as your regular user: lightxdm-install
 The first install on a clean machine records your account as the TTY1 login owner. Preview with lightxdm-install --de <id> --dry-run.
 AURGEN_MESSAGES
 }
