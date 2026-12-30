@@ -1,22 +1,27 @@
 pkgbase = gptfdisk-git
 	pkgdesc = A text-mode partitioning tool that works on GUID Partition Table (GPT) disks - GIT Version
-	pkgver = 1.0.5.r201.g6528173
+	pkgver = 1.0.10.2.r269.ge32052d
 	pkgrel = 1
 	url = https://www.rodsbooks.com/gdisk/
 	arch = x86_64
 	license = GPL2
 	checkdepends = bash
 	makedepends = git
-	depends = gcc-libs
-	depends = popt
-	depends = libuuid.so
+	depends = glibc
+	depends = libgcc
+	depends = libgcc_s.so
+	depends = libstdc++
+	depends = libstdc++.so
+	depends = ncurses
 	depends = libncursesw.so
-	provides = gptfdisk=1.0.5.r201.g6528173
-	provides = gdisk=1.0.5.r201.g6528173
+	depends = popt
+	depends = util-linux-libs
+	depends = libuuid.so
+	provides = gptfdisk=1.0.10.2.r269.ge32052d
+	provides = gdisk=1.0.10.2.r269.ge32052d
 	conflicts = gptfdisk
 	conflicts = gdisk
 	source = gptfdisk::git+https://git.code.sf.net/p/gptfdisk/code#branch=master
 	sha256sums = SKIP
 
 pkgname = gptfdisk-git
-
