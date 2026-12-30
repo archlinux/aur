@@ -6,7 +6,7 @@
 # Contributor: justinus <jestine.paul@gmail.com>
 
 pkgname='libcs50'
-pkgver=11.0.5
+pkgver=11.0.6
 pkgrel=1
 pkgdesc="CS50 Library for C"
 arch=('i686' 'x86_64')
@@ -19,7 +19,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/cs50/${pkgname}/archive/v${pkgver}.tar.gz"
   'Makefile-FLAGS.patch'
 )
-sha256sums=('260a4a4b86ca9f8963d5ee5e8658274992d4f6b3b895804c3d5793a36d000f57'
+sha256sums=('25add3a4d5ce0f4799854058cdcef03bd155001cb06d81605310adb38adc34a9'
             '777a4af1f33c47eb5bc28b32153603928325b19dd705613d97eaf822e7123752')
 install=libcs50.install
 
