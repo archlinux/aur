@@ -1,0 +1,11 @@
+[Desktop Entry]
+Categories=Utility;
+Comment=Fast multi-connection download manager
+Exec=prism %U
+StartupWMClass=prism
+Icon=prism
+Name=Prism
+Terminal=false
+Type=Application
+MimeType=application/x-bittorrent;x-scheme-handler/magnet;
+
