@@ -1,16 +1,16 @@
 pkgbase = rename.pl
-	pkgdesc = Rename files using perl expressions
-	pkgver = 2.0.0
-	pkgrel = 2
-	url = https://github.com/kugland/rename.pl
+	pkgdesc = Rename files using Perl expressions (rpl, formerly rename.pl)
+	pkgver = 3.4.0
+	pkgrel = 1
+	url = https://github.com/kugland/rpl
 	arch = any
-	license = mit
-	depends = gcc-libs
-	depends = perl>=5.3.0
-	depends = perl-try-tiny
-	optdepends = perl-text-unidecode: unidecode support
-	source = https://github.com/kugland/rename.pl/archive/2.0.0.tar.gz
-	sha256sums = 230b357e2012f29eb444181b0d9ca2a7cf01c0ba9779b68079b92824fd761780
+	license = MIT
+	checkdepends = perl-test-exception
+	checkdepends = perl-text-unidecode
+	depends = perl>=5.36
+	optdepends = perl-text-unidecode: unidecode expression and utility
+	conflicts = rpl
+	source = rpl-3.4.0.tar.gz::https://github.com/kugland/rpl/archive/refs/tags/v3.4.0.tar.gz
+	sha256sums = d109d4dc9988b936ea6c6117ec2b83ae1e088ae7b60db3e5a0135972796829d3
 
 pkgname = rename.pl
-

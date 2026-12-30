@@ -1,23 +1,29 @@
 # Maintainer: kugland <kugland at gmail dot com>
 
 pkgname=rename.pl
-pkgver=2.0.0
-pkgrel=2
-pkgdesc='Rename files using perl expressions'
+_name=rpl
+pkgver=3.4.0
+pkgrel=1
+pkgdesc='Rename files using Perl expressions (rpl, formerly rename.pl)'
 arch=('any')
-url='https://github.com/kugland/rename.pl'
-license=('mit')
-depends=('gcc-libs' 'perl>=5.3.0' 'perl-try-tiny')
-optdepends=('perl-text-unidecode: unidecode support')
-source=("https://github.com/kugland/rename.pl/archive/$pkgver.tar.gz")
-sha256sums=('230b357e2012f29eb444181b0d9ca2a7cf01c0ba9779b68079b92824fd761780')
+url='https://github.com/kugland/rpl'
+license=('MIT')
+depends=('perl>=5.36')
+optdepends=('perl-text-unidecode: unidecode expression and utility')
+checkdepends=('perl-test-exception' 'perl-text-unidecode')
+# The unrelated AUR package rpl (a text replacement tool) also installs /usr/bin/rpl.
+conflicts=('rpl')
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('d109d4dc9988b936ea6c6117ec2b83ae1e088ae7b60db3e5a0135972796829d3')
+
+check() {
+  cd "$_name-$pkgver"
+  LC_ALL=C.UTF-8 /usr/bin/core_perl/prove rpl.t
+}
 
 package() {
-  DIR="rename.pl-$pkgver"
-  tar -xzf "$pkgver.tar.gz"
-  gzip -9 ${DIR}/rename.pl.1
-  install -Dm755 ${DIR}/rename.pl ${pkgdir}/usr/bin/rename.pl
-  install -Dm644 ${DIR}/rename.pl.1.gz ${pkgdir}/usr/share/man/man1/rename.pl.1.gz
-  install -Dm644 ${DIR}/README.md ${pkgdir}/usr/share/doc/rename-pl/README.md
-  install -Dm644 ${DIR}/LICENSE ${pkgdir}/usr/share/doc/rename-pl/LICENSE
+  cd "$_name-$pkgver"
+  install -Dm755 rpl "$pkgdir/usr/bin/rpl"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
