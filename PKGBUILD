@@ -1,7 +1,7 @@
 # Maintainer: Emanuele Sparvoli <sparvoli@gmail.com>
 pkgname=wireview-linux-bin
-pkgver=1.6.0.0
-pkgrel=2
+pkgver=1.6.0.1
+pkgrel=1
 pkgdesc="Unofficial Linux GUI for the Thermal Grizzly WireView Pro II, with WireView Mini (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/emaspa/wireview-linux"
@@ -18,7 +18,7 @@ options=('!strip')
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::$url/releases/download/v$pkgver/wireview-linux-$pkgver-linux-x64.tar.gz"
         "wireview-linux.desktop"
         "wireview-linux.png")
-sha256sums=('9c7edfe8de20deaa4d5d46f67b6a38c7bcdfb5121ee8bfe3f579cf48e1aab6bf'
+sha256sums=('278397417ba46b5c1bd4bbc012b964bc80f62b9dbae9ee5b4fc68318b0e7e661'
             '57c8565769d8ef620411bb40b2e59e82272eecd71802d5e8fd3f995591df6008'
             '5bdcde4399af5bd57824af8dcacdd05c6421eddbb18993210ddab805ef1aaff3')
 
