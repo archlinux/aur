@@ -1,14 +1,11 @@
 pkgbase = frostedglass-icon-theme
 	pkgdesc = Frosted milky-glass icon theme for GNOME with selectable folder colours
-	pkgver = 6.0.53
+	pkgver = 6.0.56
 	pkgrel = 1
-	url = https://www.gnome-look.org/p/2383782
+	url = https://github.com/szon/FrostedGlass-icon-theme
 	install = frostedglass-icon-theme.install
 	arch = any
-	license = AGPL-3.0-only
-	makedepends = curl
-	makedepends = jq
-	makedepends = libarchive
+	license = GPL-3.0-only
 	depends = hicolor-icon-theme
 	depends = gtk-update-icon-cache
 	optdepends = yaru-icon-theme: Yaru fallback icons (the theme inherits from Yaru)
@@ -16,5 +13,7 @@ pkgbase = frostedglass-icon-theme
 	optdepends = python-gobject: frostedglass_logo.py puts logos of uncovered apps on a tile
 	optdepends = gnome-shell: the bundled dynamic-icons extension (FROSTEDGLASS_ICONS=dynamic)
 	options = !strip
+	source = frostedglass-icon-theme-6.0.56.tar.gz::https://github.com/szon/FrostedGlass-icon-theme/releases/download/6.0.56/frostedglass-icon-theme-6.0.56.tar.gz
+	sha256sums = 0ba7ee60cad78c48408be9dd389d33e76ce0daa94af8faa1e27dd8ed12436c4d
 
 pkgname = frostedglass-icon-theme

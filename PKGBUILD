@@ -1,27 +1,21 @@
 # Maintainer: Gaou Piou <i.am.piou@gmail.com>
 pkgname=frostedglass-icon-theme
-pkgver=6.0.53
+pkgver=6.0.56
 pkgrel=1
 pkgdesc="Frosted milky-glass icon theme for GNOME with selectable folder colours"
 arch=('any')
-url="https://www.gnome-look.org/p/2383782"
-license=('AGPL-3.0-only')
+url="https://github.com/szon/FrostedGlass-icon-theme"
+license=('GPL-3.0-only')
 install="$pkgname.install"
 depends=('hicolor-icon-theme' 'gtk-update-icon-cache')
-makedepends=('curl' 'jq' 'libarchive')
 optdepends=('yaru-icon-theme: Yaru fallback icons (the theme inherits from Yaru)'
             'adwaita-icon-theme: fallback for icons not covered by FrostedGlass'
             'python-gobject: frostedglass_logo.py puts logos of uncovered apps on a tile'
             'gnome-shell: the bundled dynamic-icons extension (FROSTEDGLASS_ICONS=dynamic)')
 options=('!strip')
 
-# gnome-look/pling only hands out short-lived signed download URLs, so the
-# archive cannot be listed in source=(). It is fetched at the start of build()
-# through the project's OCS API and verified against the checksum below.
-# When upstream releases a new version, bump pkgver and _sha256.
-_project=2383782
-_tarball="frostedglass-icon-theme-${pkgver}.tar.gz"
-_sha256='a6099804738f682d8b328daa46354f45c5901be59a26ac432b4f3f348f447487'
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('0ba7ee60cad78c48408be9dd389d33e76ce0daa94af8faa1e27dd8ed12436c4d')
 
 # Everything the theme itself carries is chosen at build time. When makepkg
 # runs in a terminal you are asked; otherwise the defaults below are used.
@@ -189,22 +183,7 @@ _make_theme() {
 }
 
 build() {
-  cd "$srcdir"
-  local _json _url _name
-  _json=$(curl -fsSL -A "Mozilla/5.0" \
-    "https://api.gnome-look.org/ocs/v1/content/data/${_project}?format=json")
-  _url=$(printf '%s' "$_json" | jq -r '.data[0].downloadlink1 // empty')
-  _name=$(printf '%s' "$_json" | jq -r '.data[0].downloadname1 // empty')
-  [[ -n $_url ]] || { echo "Error: could not get a download URL for $_project" >&2; return 1; }
-  [[ "$_name" == "$_tarball" ]] || {
-    echo "Error: upstream now offers '$_name' instead of '$_tarball'; bump pkgver and _sha256" >&2
-    return 1
-  }
-  curl -fSL --retry 3 -o "$_tarball" "$_url"
-  echo "$_sha256  $_tarball" | sha256sum -c -
-  bsdtar -xf "$_tarball"
-
-  _srcname="frostedglass-icon-theme-${pkgver}"
+  _srcname="$pkgname-$pkgver"
   cd "$srcdir/$_srcname"
   rm -rf "$srcdir/dist" "$srcdir/ext"
   mkdir -p "$srcdir/dist"
