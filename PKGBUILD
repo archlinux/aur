@@ -3,7 +3,7 @@
 # Contributor: Tobias Powalowski <tpowa@archlinux.org>
 # Contributor: Sébastien "Seblu" Luttringer <seblu@seblu.net>
 
-# This follows Arch Linux's qemu PKGBUILD (11.1.3-1) with Nephrite's names:
+# This follows Arch Linux's qemu PKGBUILD (11.2.0-1) with Nephrite's names:
 # Nephrite installs its programs and files under names of its own, so these
 # packages install next to QEMU's.
 
@@ -31,7 +31,7 @@ pkgname=(
   nephrite-vmsr-helper
   nephrite-{base,desktop,emulators-full,full}
 )
-pkgver=0.5.0
+pkgver=0.7.3
 pkgrel=1
 pkgdesc="A fork of QEMU, the generic and open source machine emulator and virtualizer"
 arch=(x86_64)
@@ -40,6 +40,7 @@ license=(
   BSD-2-Clause
   BSD-2-Clause-Patent
   BSD-3-Clause
+  BSD-3-Clause-Clear
   CC0-1.0
   FSFAP
   GPL-1.0-or-later
@@ -127,6 +128,8 @@ makedepends=(
   vde2
   virglrenderer
   vte3
+  wayland
+  wayland-protocols
   zlib
   zlib-static  # for nephrite-user-static
   zstd
@@ -137,11 +140,11 @@ source=(
   nephrite-ga.conf
   99-nephrite-guest-agent.rules
 )
-sha512sums=('ab99b30219c8d7250f8a90f6cc7f3d4c3a26e67553ae7db2fc71b1ee34241b641c0683bd91d38754ea1c9c1a89975af918381f363375f7587df7b52a5d0e455a'
+sha512sums=('be522d16f2b50bc63ffe736189d84b3bdd3c86f738037dcf817e4762d6624e2f1ae3507369d70272fb66062a3060ea29017844ca5eed956284884d3325d324f4'
             '7b412ffa5dcda47b0a4ec9e2c5e5e1d9eaaaf0a087b7ea3ead3e706ba4c9cafb919beadd088a0299b6f7aab753b81a5eafb545b4842ee5f26646d16544dd02a7'
             '2f05da2f8f4a0b4ba2af2b1b191b6ac09d05a998dabc849805334ec0d7e479656a778c4e30fb840484d0f66d5ac87cdba09b7d0fab2f2eee29f0a4b3b4c52181'
             'b9baac812dbe9b9154b6123e5d69f5d82c572e714255694ef0ead990e08ebe2c5721102b29bce9ab2fc6e126465c3a887a94e58fcb708c993e9bbcb1a3fb7924')
-b2sums=('f1778e807a6958f1d2438607e7d59b730a013aed7cf06ca12e434e43fe27cd3406ad4d4f9679447c01381ef9f648e0a1aba02963212574647e9af0001ca7e3f9'
+b2sums=('d3f6173b12c189a97b35399bf1a016214d4bf1a3ecd64eab013cef313e268ff8bd7c42226adcca2ea4c3b9a0ab33341d65777df5aba9f4d78c4adbfbc76d71b6'
         'b1eca364aa60f130ff5e649f5d004d3fcb75356d3421a4542efdfc410d39b40d9434d15e1dd7bbdbd315cb72b5290d3ea5f77f9c41961a5601cd28ef7bbe72e8'
         'dccdcf35b9636802aa136414e96c16a110f25586539d0f7432f4d1135654e81c525d8e6975ea3cb43d0a5865118699fc2861acc10f7edb7a06be91e95b6ade88'
         '6200f483136aaa27a3ddefde1e8122a512ad1047127a97ba4b76cc6faee086a4cdb0de0e7d37ca85990950c1dfdafd460af8898e1815bdf0212bc2b05bd91433')
@@ -491,8 +494,6 @@ package_nephrite-common() {
     _pick nephrite-system-arm usr/share/man/man1/nephrite-system-arm.1*
 
     _pick nephrite-system-arm-firmware usr/share/nephrite/{ast27x0,npcm{7,8}xx}_bootrom.bin
-    # NOTE: QEMU no longer provides the 32-bit ARM edk2 images (edk2-arm-*.fd
-    # and their 60-edk2-arm.json) that Arch Linux's qemu 11.1 packages here.
 
     _pick nephrite-system-avr usr/bin/nephrite-system-avr
     _pick nephrite-system-avr usr/share/man/man1/nephrite-system-avr.1*
@@ -638,7 +639,7 @@ package_nephrite-audio-oss() {
 
 package_nephrite-audio-pa() {
   pkgdesc="Nephrite PulseAudio audio driver"
-  depends=(glibc libpulse libpulse.so nephrite-common=$pkgver-$pkgrel)
+  depends=(glibc libgcc libpulse libpulse.so nephrite-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -1094,7 +1095,7 @@ package_nephrite-ui-dbus() {
 
 package_nephrite-ui-egl-headless() {
   pkgdesc="Nephrite EGL headless UI driver"
-  depends=(glibc libepoxy pixman libpixman-1.so nephrite-common=$pkgver-$pkgrel nephrite-ui-opengl=$pkgver-$pkgrel)
+  depends=(glibc libepoxy libepoxy.so pixman libpixman-1.so nephrite-common=$pkgver-$pkgrel nephrite-ui-opengl=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -1114,6 +1115,7 @@ package_nephrite-ui-gtk() {
     nephrite-common=$pkgver-$pkgrel
     nephrite-ui-opengl
     vte3 libvte-2.91.so
+    wayland libwayland-client.so
   )
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
