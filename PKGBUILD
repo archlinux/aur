@@ -2,7 +2,7 @@
 
 pkgname=anicraft-bin
 _pkgname=anicraft
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Open-source native 2D animation studio, Adobe Animate alternative (binary release)'
 arch=('x86_64' 'aarch64')
@@ -13,13 +13,17 @@ _repo='https://github.com/storytold/anicraft'
 # embed, with their crates.io licenses, completed from Cargo.lock for
 # the crates that leave no path (Linux targets, non-dev dependencies),
 # and the fonts and icons compiled into anicraft (anicraft-cli has only
-# the app icon). Upstream's docs/legal/third-party-inventory.txt
-# predates v0.2.0. A crate that offers MIT or Apache-2.0 adds nothing;
-# only the other terms are listed. Left out: clipboard-win and
-# error-code (BSL-1.0, Windows only), webpki-root-certs
-# (CDLA-Permissive-2.0, wasm builds only), boa_engine (test tooling
-# only). The update check (Help > Check for Updates, craft-update)
-# brings an HTTPS client and signature checks. Embedded fonts: egui's
+# the app icon). Upstream's docs/legal/third-party-inventory.txt covers
+# every platform, not just Linux. A crate that offers MIT or Apache-2.0
+# adds nothing; only the other terms are listed. Left out: clipboard-win
+# and error-code (BSL-1.0, Windows only), webpki-root-certs
+# (CDLA-Permissive-2.0, not used on Linux), boa_engine (test tooling
+# only), and crates of the shared craft-ui that the linker drops, as the
+# binaries hold neither their strings nor their system calls: notify
+# (CC0-1.0) with xxhash-rust (BSL-1.0), and resvg with arrayref
+# (BSD-2-Clause). The update check (Help > Check for Updates,
+# craft-update) brings an HTTPS client and signature checks. The H.264
+# and AAC encoders are craft-libs' own code. Embedded fonts: egui's
 # Ubuntu Light and Hack, egui-icons (five glyphs of emoji-icon-font),
 # and Noto Sans Georgian and Noto Sans Hebrew from craft-fonts; egui no
 # longer embeds Noto Emoji. Inter and JetBrains Mono, named in NOTICE,
@@ -37,7 +41,8 @@ license=(
   'Apache-2.0'
   # exr, lebe (OpenEXR images); alloc-no-stdlib, alloc-stdlib
   # (brotli-decompressor, JPEG XL metadata); the WHATWG tables of
-  # encoding_rs; subtle (rustls), verifysign (update signatures)
+  # encoding_rs; subtle (rustls), curve25519-dalek, ed25519-dalek
+  # (update signatures)
   'BSD-3-Clause'
   # libloading; ring, rustls-webpki, untrusted (update check); Lucide
   # icons
@@ -49,7 +54,8 @@ license=(
   # Unicode CLDR (src/i18n/plural.rs)
   'Unicode-3.0'
   # symphonia and its sub-crates (sound decoding, through craft-audio),
-  # unmodified; NOTICE says where their source code is
+  # option-ext (dirs, finds the Documents folder), all unmodified;
+  # ATTRIBUTION.md says where their source code is
   'MPL-2.0'
   # jpeg-encoder (JPEG export, through craft-image-codecs): its forward
   # DCT comes from libjpeg-turbo; NOTICE makes the statement IJG asks for
@@ -82,7 +88,7 @@ depends=(
   'wayland'
 )
 optdepends=(
-  'ffmpeg: import video, export video (WebM, MP4)'
+  'ffmpeg: import video, export WebM, and MP4 beyond the built-in encoder'
   'pipewire-alsa: play sound through PipeWire'
   'pulseaudio-alsa: play sound through PulseAudio'
   'vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)'
@@ -96,17 +102,17 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 _raw="https://raw.githubusercontent.com/storytold/$_pkgname/v$pkgver"
 # The version of jpeg-encoder in upstream's Cargo.lock, and its commit
-_jpegenc=0.6.1
-_jpegenc_commit=d85bc4c329b1d9060e1c87ac8fff79a48cc4c734
+_jpegenc=0.7.1
+_jpegenc_commit=baf40191ae25a32e56a884fa6e001c4fe938d451
 # License texts that the tarball lacks: the fonts embedded by egui, the
-# Lucide icons (ISC, some derived from Feather, MIT), and the IJG terms,
-# which jpeg-encoder only states in the header of its fdct.rs
+# Lucide icons (ISC, some derived from Feather, MIT), and the IJG terms
+# of jpeg-encoder
 source=(
   "$_pkgname-$pkgver-UFL-1.0-Ubuntu-font.txt::$_raw/licenses/fonts/UFL-1.0-Ubuntu-font.txt"
   "$_pkgname-$pkgver-LICENSE-Hack.txt::$_raw/licenses/fonts/LICENSE-Hack.txt"
   "$_pkgname-$pkgver-LICENSE-emoji-icon-font.txt::$_raw/licenses/fonts/LICENSE-emoji-icon-font.txt"
   "$_pkgname-$pkgver-LICENSE-lucide.txt::$_raw/licenses/icons/LICENSE-lucide.txt"
-  "jpeg-encoder-$_jpegenc-fdct.rs::https://raw.githubusercontent.com/vstroebel/jpeg-encoder/$_jpegenc_commit/src/fdct.rs"
+  "jpeg-encoder-$_jpegenc-LICENSE-IJG.txt::https://raw.githubusercontent.com/vstroebel/jpeg-encoder/$_jpegenc_commit/LICENSE-IJG"
 )
 # Upstream signs the tarballs, but its key is on no keyserver: the
 # signatures are checked on each update, not by makepkg
@@ -116,9 +122,9 @@ sha256sums=('2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002'
             '47c0cccbeec7e8614548cc485588b28149e7874188df5f41b36efebcee285c87'
             'b9d2c1d909aa149996fd4c91dcb92b2362a04431640c1d200959da94caf8cde1'
             'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57'
-            '0b59244bbd05b2593ded252ecf0d010a8a4c6ec1d4713b3caeb6fb724586e4d6')
-sha256sums_x86_64=('c83b78c1293bf37920aefe8bdca4443cf1d53fec450499872fc7fe5243eb114d')
-sha256sums_aarch64=('3244bd8b26ffd96602559524a9f3a068777a0f421ce870d5c57dd578a6d30e82')
+            'a21e92ec88aefc6823f0c51994783571a849e8d9b43d9ade61ec9d886776721e')
+sha256sums_x86_64=('6a52dcea6c424e83358e5d116d1f7a8abfaa8e0a10355dd36e478f97fc484f29')
+sha256sums_aarch64=('0de3c80b1054664804dc268fc2df2bc4cf16ec3671eb606689c5865aad2ccf6d')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
@@ -145,7 +151,6 @@ package() {
     LICENSE-emoji-icon-font.txt LICENSE-lucide.txt; do
     install -Dm644 "$_pkgname-$pkgver-$_file" "$_lic/$_file"
   done
-  # The IJG notice, without the comment markers of the Rust source
-  sed -n '/Ported from mozjpeg/,/assumed by the product vendor/s/^ \*[ ]\{0,1\}//p' \
-    "jpeg-encoder-$_jpegenc-fdct.rs" > "$_lic/IJG-jpeg-encoder.txt"
+  install -Dm644 "jpeg-encoder-$_jpegenc-LICENSE-IJG.txt" \
+    "$_lic/IJG-jpeg-encoder.txt"
 }
