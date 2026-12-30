@@ -32,7 +32,7 @@
 pkgname=kahawai-gstreamer
 pkgver=1.28.10
 pkgrel=1
-_kahawai=0.0.31-rc.1
+_kahawai=0.0.32-rc.1
 _prefix=/opt/kahawai-gstreamer
 pkgdesc="GStreamer with Kahawai's patches, isolated in /opt/kahawai-gstreamer"
 arch=(x86_64 aarch64)
@@ -87,7 +87,7 @@ source=(
 )
 sha256sums=('f641245d0227deaf1ca4f257f53084e05a78ba5dce2b460dde7d6eb8a9c2ede2'
             '117927484ab7531073276b374d0269c1ed7e2d3ccbd461dfcdcf9f64001a8833'
-            'f87800a8cd0417528dd26c8ad589bc5169a0e3c951498f5674806548edf3dc49'
+            '953f3023bba9109f085ca4564d23202f44b1cdd10e19db9e89fcb6645c01e17a'
             'ae3fa961395406d8309f7d493a28c084e6350e639b009203d8bee59ef02f2086')
 
 die() { error "$*"; exit 1; }
