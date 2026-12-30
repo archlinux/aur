@@ -1,6 +1,6 @@
 # Maintainer: lee <lee@yizhisec.com>
 #
-# Rendered by .github/workflows/release.yml — 0.3.3 / dd6af746f9c492f38b781b3daba8f4ab9478fac2878f0403d5dde01740f125ea are
+# Rendered by .github/workflows/release.yml — 0.4.0 / 941ccf954ba5deb976e6330b499cba8b50be674faac3276f2b152f3964413252 are
 # substituted with the tag and the checksum of the published release's
 # auto-generated source tarball.
 #
@@ -11,19 +11,24 @@
 # takes a minute or two.
 
 pkgname=inm
-pkgver=0.3.3
+pkgver=0.4.0
 # Resets to 1 with every new pkgver, which is every time this template is
 # rendered — it only ever moves when the same pkgver is repackaged, and that
 # is not something release.yml can do.
 pkgrel=1
-pkgdesc="Native manager for Incus virtual machines with the SPICE console embedded in the app"
+pkgdesc="Remote desktop client for Windows RDP and Incus virtual machines with SPICE"
 arch=('x86_64')
 url="https://github.com/loyalpartner/inm"
 license=('MIT')
-depends=('spice-gtk' 'vulkan-icd-loader' 'libxkbcommon-x11')
-makedepends=('cargo' 'pkgconf')
+depends=('alsa-lib' 'spice-gtk' 'vulkan-icd-loader' 'libxkbcommon-x11')
+makedepends=('cmake' 'cargo' 'pkgconf')
+optdepends=(
+    'incus: manage Incus remote registrations'
+    'wl-clipboard: copy screenshots and transfer RDP files on Wayland'
+    'xclip: copy screenshots and transfer RDP files on X11'
+)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('dd6af746f9c492f38b781b3daba8f4ab9478fac2878f0403d5dde01740f125ea')
+sha256sums=('941ccf954ba5deb976e6330b499cba8b50be674faac3276f2b152f3964413252')
 
 build() {
     cd "${pkgname}-${pkgver}"
@@ -40,7 +45,7 @@ build() {
     export CFLAGS="${CFLAGS//-flto=auto/}"
     export CXXFLAGS="${CXXFLAGS//-flto=auto/}"
     export LDFLAGS="${LDFLAGS//-flto=auto/}"
-    cargo build --release --locked
+    cargo build --release --locked --target-dir target
 }
 
 package() {

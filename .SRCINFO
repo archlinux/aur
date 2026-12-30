@@ -1,16 +1,21 @@
 pkgbase = inm
-	pkgdesc = Native manager for Incus virtual machines with the SPICE console embedded in the app
-	pkgver = 0.3.3
+	pkgdesc = Remote desktop client for Windows RDP and Incus virtual machines with SPICE
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/loyalpartner/inm
 	arch = x86_64
 	license = MIT
+	makedepends = cmake
 	makedepends = cargo
 	makedepends = pkgconf
+	depends = alsa-lib
 	depends = spice-gtk
 	depends = vulkan-icd-loader
 	depends = libxkbcommon-x11
-	source = inm-0.3.3.tar.gz::https://github.com/loyalpartner/inm/archive/refs/tags/v0.3.3.tar.gz
-	sha256sums = dd6af746f9c492f38b781b3daba8f4ab9478fac2878f0403d5dde01740f125ea
+	optdepends = incus: manage Incus remote registrations
+	optdepends = wl-clipboard: copy screenshots and transfer RDP files on Wayland
+	optdepends = xclip: copy screenshots and transfer RDP files on X11
+	source = inm-0.4.0.tar.gz::https://github.com/loyalpartner/inm/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 941ccf954ba5deb976e6330b499cba8b50be674faac3276f2b152f3964413252
 
 pkgname = inm
