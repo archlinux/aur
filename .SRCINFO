@@ -1,6 +1,6 @@
 pkgbase = dblab-bin
 	pkgdesc = Interactive client for PostgreSQL, MySQL, SQLite3, Oracle and SQL Server
-	pkgver = 0.56.0
+	pkgver = 0.57.0
 	pkgrel = 1
 	url = https://github.com/danvergara/dblab
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = dblab-bin
 	license = MIT
 	provides = dblab
 	conflicts = dblab
-	source_x86_64 = dblab_0.56.0_x86_64.tgz::https://github.com/danvergara/dblab/releases/download/v0.56.0/dblab_0.56.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = abdb1844669771da6fa62b54e242d6041b679f398c2a40bad68bb4a421756010
-	source_aarch64 = dblab_0.56.0_aarch64.tgz::https://github.com/danvergara/dblab/releases/download/v0.56.0/dblab_0.56.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 5f1eb9c5ca3d036880a84cc12b785050cb92ccd136e52e508a8655a1ab2c4b7c
+	source_x86_64 = dblab_0.57.0_x86_64.tgz::https://github.com/danvergara/dblab/releases/download/v0.57.0/dblab_0.57.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = daff3331eb82489a424025ec565691f2dbc694b12a6f4246ff6bcf79a3ce683b
+	source_aarch64 = dblab_0.57.0_aarch64.tgz::https://github.com/danvergara/dblab/releases/download/v0.57.0/dblab_0.57.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d65ac21876035d7af24ae94afd9503210098903af7b4a72d81ca3568519b8c1a
 
 pkgname = dblab-bin
