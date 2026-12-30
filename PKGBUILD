@@ -3,12 +3,12 @@
 
 pkgname=btllib
 pkgver=1.8.0
-pkgrel=1
+pkgrel=3
 pkgdesc="Bioinformatics Technology Lab common code library https://doi.org/10.21105/joss.04720"
 arch=('x86_64')
 url="https://github.com/bcgsc/btllib"
 license=(GPL3)
-depends=('gcc-libs' 'samtools' 'python')
+depends=('libgcc' 'libstdc++' 'libgomp' 'samtools' 'python')
 makedepends=('meson' 'ninja' 'cmake' 'git' 'doxygen' 'swig')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/btllib-${pkgver}.tar.gz")
 sha256sums=('c78449648f9a512ceb2bc4e95ee349bad4edd864197a63fd6d399e759018eb91')
