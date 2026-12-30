@@ -1,6 +1,6 @@
 pkgbase = gortex-bin
 	pkgdesc = High-performance code-intelligence engine for AI agents and IDEs, indexing repositories into a knowledge graph
-	pkgver = 0.64.15
+	pkgver = 0.64.16
 	pkgrel = 1
 	url = https://gortex.dev
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = gortex-bin
 	conflicts = gortex
 	options = !strip
 	options = !debug
-	source_x86_64 = gortex_linux_amd64.deb::https://github.com/zzet/gortex/releases/download/v0.64.15/gortex_linux_amd64.deb
-	sha256sums_x86_64 = 2f8bf5cc8cf164c6628b257639bae48912a2a7d13160aca1289d8e28ee8d6d20
-	source_aarch64 = gortex_linux_arm64.deb::https://github.com/zzet/gortex/releases/download/v0.64.15/gortex_linux_arm64.deb
-	sha256sums_aarch64 = 1ca4e2cc3236af01da8f42b0010c2de4552461624c4011567ee4076baaa798b3
+	source_x86_64 = gortex_linux_amd64.deb::https://github.com/zzet/gortex/releases/download/v0.64.16/gortex_linux_amd64.deb
+	sha256sums_x86_64 = 93975974374d6516cdd8bad510dd129ff6d11d90cdf77077df12577569213f5b
+	source_aarch64 = gortex_linux_arm64.deb::https://github.com/zzet/gortex/releases/download/v0.64.16/gortex_linux_arm64.deb
+	sha256sums_aarch64 = 6ee88edd410203dceb7d6050855acb014fbea958a51dbbdb2369f0e0f7c41550
 
 pkgname = gortex-bin
