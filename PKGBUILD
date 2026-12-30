@@ -39,14 +39,14 @@ _detect_variant() {
 _variant="$(_detect_variant)"
 if [ "${CARCH:-$(uname -m)}" = "aarch64" ]; then
   _asset="rustyclam-${pkgver}-1-aarch64_arm64.pkg.tar.zst"
-  _sha256="f47ac216eccd7269c7e8d4f311dec2f3f2041810476bfd8d434095d337fb5e72"
+  _sha256="a396401ccb864c6dc2f5e47b8c3501446194bbb95f225f392f0ec8ac3f4ff9fc"
 else
   _asset="rustyclam-${pkgver}-1-x86_64_${_variant}.pkg.tar.zst"
   case "$_variant" in
-    v1) _sha256="1a5924c6ada2dd9859a6685dd868eb443ef34425feb25165a65e42938eff1a37" ;;
-    v2) _sha256="07c02ecc05fedaa7046ddd8438226fb3b2f72cb084256d844e6975889d2640b8" ;;
-    v3) _sha256="ead4912e1c062cc962eaec55843403780a1223a14a194dd00090f3cee7dd60da" ;;
-    v4) _sha256="876f97d6dca69ad1a4fef9ff5c396d129a31dfac1fcfddb03c6cabce947e0a30" ;;
+    v1) _sha256="20323c480b033a7b374ff9e2024c8a25f8a6901c142f46dc3977a7aa644d36f7" ;;
+    v2) _sha256="c128edac30516bc9781cec96292c570cd50f97f2de2c79e4daa6e13350b2a4f9" ;;
+    v3) _sha256="f08bb9dc9201a769e632dc0afa53e45fac8658f9fbfd5790b8b4e864ff92f9d0" ;;
+    v4) _sha256="723ddc4b707ab8ad32688b7aacec80cea63b6add712b7ada43e168b7c2a420e2" ;;
   esac
 fi
 
