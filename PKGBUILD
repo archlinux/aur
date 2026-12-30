@@ -1,44 +1,40 @@
-# Maintainer: Deepjyoti <deep.barman30@gmail.com>
-pkgname=youtube-search-python-git
+gitname=yewtube-search-python
+oldname=${gitname//yew/you}
+pkgname=$gitname-git
 
 pkgver() {
-  cd "youtube-search-python"
-    printf '%s.r%s.%s' \
-    "$(grep version= setup.py | sed 's/^\s*version="\(.*\)".*/\1/')" \
+  cd $gitname
+  printf '%s.r%s.g%s' "$(awk -F'"' '/^ *version=/{print $2}' setup.py)" \
     "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
-pkgver=1.6.0.r221.980e440
+pkgver=1.6.7.r278.g0b64942
 pkgrel=1
-
-pkgdesc="Search for YouTube videos, channels & playlists & get video information using link WITHOUT YouTube Data API v3"
+pkgdesc="yewtube's fork of youtube-search-python"
 arch=("any")
-url="https://github.com/alexmercerind/youtube-search-python"
+url="https://github.com/iamtalhaasghar/$gitname"
 license=('MIT')
-depends=(
-		"python>=3.6"
-		"python-httpx>=0.14.2"
-		)
-makedepends=("git" "python-setuptools")
+depends=(python-httpx)
+makedepends=(git python-build python-installer python-setuptools python-wheel)
 optdepends=()
-provides=("${pkgname%-git}")
-conflicts=("${pkgname%-git}")
-replaces=()
-backup=()
-options=()
-install=
-changelog=
-source=("git+https://github.com/alexmercerind/youtube-search-python.git")
-noextract=()
+provides=( {python-,}{$oldname,ytsp}{,-git} {python-,}$gitname{,-git}=$pkgver)
+conflicts=({python-,}{$oldname,ytsp}{,-git} {python-,}$gitname{,-git})
+source=("git+$url.git")
 md5sums=("SKIP")
-validpgpkeys=()
+
+prepare() {
+  cd $gitname/${oldname//-}
+  touch handlers/__init__.py
+
+  # until upstream accepts fix
+  sed -Ei 's/(, )?proxies=self\.proxy//g' core/requests.py
+}
 
 build() {
-	cd "youtube-search-python"
-	python3 setup.py build
+  cd $gitname
+  python -m build --wheel --no-isolation
 }
 
 package() {
-	cd "youtube-search-python"
-	python3 setup.py install --prefix=/usr --root="$pkgdir/" --optimize=1 --skip-build
-	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  cd $gitname
+  python -m installer --destdir="$pkgdir" dist/*.whl
 }

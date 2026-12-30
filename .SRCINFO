@@ -1,17 +1,41 @@
-pkgbase = youtube-search-python-git
-	pkgdesc = Search for YouTube videos, channels & playlists & get video information using link WITHOUT YouTube Data API v3
-	pkgver = 1.4.6.r116.539137a
+pkgbase = yewtube-search-python-git
+	pkgdesc = yewtube's fork of youtube-search-python
+	pkgver = 1.6.7.r278.g0b64942
 	pkgrel = 1
-	url = https://github.com/alexmercerind/youtube-search-python
+	url = https://github.com/iamtalhaasghar/yewtube-search-python
 	arch = any
 	license = MIT
 	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
 	makedepends = python-setuptools
-	depends = python>=3.6
-	depends = python-httpx>=0.14.2
+	makedepends = python-wheel
+	depends = python-httpx
+	provides = python-youtube-search-python
+	provides = python-youtube-search-python-git
+	provides = python-ytsp
+	provides = python-ytsp-git
 	provides = youtube-search-python
+	provides = youtube-search-python-git
+	provides = ytsp
+	provides = ytsp-git
+	provides = python-yewtube-search-python=1.6.7.r278.g0b64942
+	provides = python-yewtube-search-python-git=1.6.7.r278.g0b64942
+	provides = yewtube-search-python=1.6.7.r278.g0b64942
+	provides = yewtube-search-python-git=1.6.7.r278.g0b64942
+	conflicts = python-youtube-search-python
+	conflicts = python-youtube-search-python-git
+	conflicts = python-ytsp
+	conflicts = python-ytsp-git
 	conflicts = youtube-search-python
-	source = git+https://github.com/alexmercerind/youtube-search-python.git
+	conflicts = youtube-search-python-git
+	conflicts = ytsp
+	conflicts = ytsp-git
+	conflicts = python-yewtube-search-python
+	conflicts = python-yewtube-search-python-git
+	conflicts = yewtube-search-python
+	conflicts = yewtube-search-python-git
+	source = git+https://github.com/iamtalhaasghar/yewtube-search-python.git
 	md5sums = SKIP
 
-pkgname = youtube-search-python-git
+pkgname = yewtube-search-python-git
