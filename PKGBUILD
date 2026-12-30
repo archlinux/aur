@@ -3,12 +3,12 @@
 _pkg=kmedoids
 pkgname=python-${_pkg}
 pkgver=0.5.5
-pkgrel=1
+pkgrel=3
 pkgdesc="Fast K-Medoids clustering in Python with FasterPAM"
 arch=("x86_64")
 url="https://github.com/kno10/python-kmedoids"
 license=('GPL-3.0-only')
-depends=('python' 'python-numpy' 'python-scikit-learn' 'gcc-libs' 'glibc')
+depends=('python' 'python-numpy' 'python-scikit-learn' 'libgcc' 'glibc')
 makedepends=('maturin' 'cargo' 'cmake' 'python-installer' 'git' 'python-pip' 'python-pytest')
 options=('!lto')
 _tag=v${pkgver}
