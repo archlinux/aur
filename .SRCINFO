@@ -1,6 +1,6 @@
 pkgbase = yuview
 	pkgdesc = The Free and Open Source Cross Platform YUV Viewer with an advanced analytics toolset
-	pkgver = 2.15
+	pkgver = 2.16
 	pkgrel = 1
 	url = https://github.com/IENT/YUView
 	install = yuview.install
@@ -15,7 +15,7 @@ pkgbase = yuview
 	provides = yuview
 	conflicts = yuview
 	conflicts = YUView
-	source = git+https://github.com/IENT/YUView.git#tag=v2.15
+	source = git+https://github.com/IENT/YUView.git#tag=v2.16
 	source = archlinux.patch
 	md5sums = SKIP
 	md5sums = 46be4d900fcbbef79fe6129290dd6998
