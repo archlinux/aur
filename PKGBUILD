@@ -3,7 +3,7 @@
 
 pkgname=php-phalcon-git
 _pkgname=cphalcon
-pkgver=5.23.0.r0.g33f1076
+pkgver=5.25.0.r0.g0a8cf14
 pkgrel=1
 pkgdesc="Web framework delivered as a C-extension for PHP (development version)"
 url="https://phalcon.io"
@@ -66,6 +66,6 @@ package() {
   make INSTALL_ROOT="$pkgdir" install
   echo 'extension=phalcon.so' > phalcon.ini
   install -Dm644 phalcon.ini "$pkgdir/etc/php/conf.d/phalcon.ini"
-  install -Dm644 "$srcdir/$_pkgname/LICENSE.txt" \
+  install -Dm644 "$srcdir/$_pkgname/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
 }
