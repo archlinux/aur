@@ -1,0 +1,26 @@
+pkgbase = bloodcube-bin
+	pkgdesc = Native Rubik's cube webcam scanner, 3-method solver, and 3D voice coach written in Blood
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/saatvik333/bloodcube
+	arch = x86_64
+	license = MIT
+	depends = fontconfig
+	depends = freetype2
+	depends = glibc
+	depends = harfbuzz
+	depends = libxcb
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = pipewire-audio: spoken move-by-move voice instructions via pw-play
+	optdepends = libpulse: spoken move-by-move voice instructions via paplay
+	optdepends = alsa-utils: spoken move-by-move voice instructions via aplay
+	provides = bloodcube
+	conflicts = bloodcube
+	options = !strip
+	options = !debug
+	source = bloodcube-0.1.0-linux-x86_64.tar.gz::https://github.com/saatvik333/bloodcube/releases/download/v0.1.0/bloodcube-0.1.0-linux-x86_64.tar.gz
+	sha256sums = 8924a02eda85da9d79df0ccc1a30da1dbf0118f1ad54714e5e1bb7e59550956d
+
+pkgname = bloodcube-bin
