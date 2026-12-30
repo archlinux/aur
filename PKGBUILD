@@ -2,7 +2,7 @@
 
 pkgbase='zl-limiter'
 pkgname=('zl-limiter-vst3' 'zl-limiter-lv2' 'zl-limiter')
-pkgver='0.1.0'
+pkgver='0.1.1'
 pkgrel=1
 pkgdesc='Mastering limiter plugin'
 arch=('x86_64' 'aarch64')
@@ -29,14 +29,17 @@ makedepends=(
   'ninja'
 )
 
-_jucecommit=e4b04d7d2ffea1e780eb5ac4288f7bd2ae7a1961
+_jucecommit=5539d77a6c09ac3dabcc7de720ada91a7fd9e3e5
+_guicommit=75b96cfa3935694bb54669fbba370b88575d878e
 
 source=(
   "${pkgbase}_${pkgver}.zip::https://github.com/ZL-Audio/ZLLimiter/archive/refs/tags/${pkgver}.tar.gz"
   "juce_${_jucecommit}.zip::https://github.com/ZL-Audio/JUCE/archive/${_jucecommit}.zip"
+  "gui_${_guicommit}.zip::https://github.com/ZL-Audio/ZLGUI/archive/${_guicommit}.zip"
 )
-sha256sums=('4680214a0e67dcd9bc53cfb8ae7e76ecfdcc089df0eda2b39dc3384ce2c04d51'
-            '17a5ed36f1f7b38b07a793b10ae76dc0d1c9ab7362de1527d67c23bc5130f8b3')
+sha256sums=('9e6d41a38f5f3a78ef36240ef0184237e75d1ee18d152ed358c50556556a8a10'
+            '607674b25fb31b56997b1d996f70c8582b3541dbd19e19583abc0fa0873c459e'
+            '55c7e7c3101e5afecf246ec85546342fd9b555e51b88bda9b40d692250b99d09')
 
 prepare() {
   cd "ZLLimiter-${pkgver}/"
@@ -44,11 +47,10 @@ prepare() {
   # These need to be a subdirectory for makepkg to pick it up.
   # Would it be better to set them as noextract and then manually unzip them to
   # the correct palce?
-  # Alternatively we could extract them to the normal location and then re-write
-  # the cmake build file to search for them there instead of moving them
-  # in-tree.
   rm -rf JUCE
   mv ../JUCE-${_jucecommit} JUCE
+  rm -rf source/gui
+  mv ../ZLGUI-${_guicommit} source/gui
 
   # Use system libraries
   sed 's|add_subdirectory(highway)|find_package(hwy CONFIG REQUIRED)|' -i CMakeLists.txt
