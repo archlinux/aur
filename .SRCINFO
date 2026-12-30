@@ -1,6 +1,6 @@
 pkgbase = openecraft-bin
 	pkgdesc = Electrical CAE editor for schematics, reports and 3D panel layout
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/nilres/openecraft
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = openecraft-bin
 	conflicts = openecraft
 	options = !strip
 	options = !debug
-	source_x86_64 = openecraft-0.1.7-x86_64.tar.gz::https://github.com/nilres/openecraft/releases/download/v0.1.7/OpenECraft-0.1.7-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 9a23d1e169497bc22388b1a794dbd983489739f1d3e98b54ae1b0cfe06bcb696
+	source_x86_64 = openecraft-0.1.8-x86_64.tar.gz::https://github.com/nilres/openecraft/releases/download/v0.1.8/OpenECraft-0.1.8-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 910831c834e3476fa1a17286f052645f1ad0c4c66cffd3aab61db37a7b8d0e86
 
 pkgname = openecraft-bin
