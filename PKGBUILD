@@ -2,12 +2,12 @@
 
 pkgname=audirvana-studio
 pkgver=3.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Audirvana Studio audio player"
 arch=('x86_64' 'aarch64')
 url="https://audirvana.com/"
 license=('custom')
-depends=('glibc' 'gcc-libs' 'alsa-lib' 'avahi' 'curl' 'libxml2')
+depends=('glibc' 'libgcc' 'libstdc++' 'alsa-lib' 'avahi' 'curl' 'libxml2')
 source_x86_64=("https://audirvana.com/delivery/linux/apt-repo/pool/non-free/audirvana-studio/audirvana-studio_"$pkgver"_amd64.deb")
 source_aarch64=("https://audirvana.com/delivery/linux/apt-repo/pool/non-free/audirvana-studio/audirvana-studio_"$pkgver"_arm64.deb")
 source=('audirvanaStudio.service')
