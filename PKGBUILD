@@ -1,11 +1,11 @@
 # Maintainer: Nikolas Koesling <nikolas@koesling.info>
 
 pkgname=ncfuse
-pkgver=0.4.0
-pkgrel=2
+pkgver=0.4.1
+pkgrel=1
 pkgdesc='Nextcloud FUSE client: on-demand download, offline pinning and two-way sync'
 arch=('x86_64' 'aarch64')
-url='https://gitlab.com/NikolasK-source/ncfuse'
+url='https://gitlab.com/nikolask-source-apps/ncfuse'
 license=('GPL-3.0-only')
 depends=('fuse3' 'glibc' 'libgcc' 'systemd')
 makedepends=('cargo' 'git')
@@ -17,7 +17,7 @@ optdepends=(
 )
 # GCC LTO objects (bundled SQLite via cc) cannot be linked by rust-lld.
 options=('!lto')
-source=("git+https://gitlab.com/NikolasK-source/ncfuse.git#tag=v${pkgver}")
+source=("git+https://gitlab.com/nikolask-source-apps/ncfuse.git#tag=v${pkgver}")
 sha256sums=('SKIP')
 
 prepare() {
