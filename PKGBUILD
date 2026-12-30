@@ -3,7 +3,7 @@
 
 pkgname=oleafly-bin
 _upstream_name=Oleafly
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Local-first AI research workspace for LaTeX, Typst, and Markdown (prebuilt)'
 arch=('x86_64')
@@ -49,11 +49,11 @@ source=(
 )
 noextract=("${_upstream_name}_${pkgver}_amd64.deb")
 sha256sums=(
-  '93398e63829557c26f6da3fbcb17818ab0d7427ce90513d6f90d5672b2382aa0'
-  'da0a871027f8125b3e3f636cd115fddbecf83b613caa47eb25b7d0f937650200'
+  '2359f67176adade95d7ca6380a2d909e15e544882a6710d68ea73303810c8794'
+  'fe6eef394b4b6368e11997a98aa3d497dc0a7405bde9687be1a565522cf6b93b'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
   '63162ec77d20609025b4dd83ea0d5c4a002488748d4954675e30cf598beadb29'
-  '1e19ba80c6be45c563df72ece2a380acf46215649154ed6e227525d71777f788'
+  '9a14803f550e288dbccd2ab876fad50ea315e7906391bbf8df90d8d6afc9b112'
   'bb414de32bcdfd4cc9de5c2299b2a8c877e32e70e68c3bfebc6d7f6aa104a7dc'
 )
 
