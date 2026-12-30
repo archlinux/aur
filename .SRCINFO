@@ -1,13 +1,13 @@
 pkgbase = flyctl
 	pkgdesc = Command line tools for fly.io services
-	pkgver = 0.5.44
+	pkgver = 0.5.45
 	pkgrel = 1
 	url = https://github.com/superfly/flyctl
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = go
 	makedepends = ruby-rake
-	source = https://github.com/superfly/flyctl/archive/v0.5.44/flyctl-0.5.44.tar.gz
-	b2sums = 26c755f74b1f1c44bf52c1d0a97abaab164b8a6939d606c4122ba1a0300e64f72d13ac8480b29d3ca9b5d3d19d4218bc63f6099d21f3b17cdd59c52e39cf8dc0
+	source = https://github.com/superfly/flyctl/archive/v0.5.45/flyctl-0.5.45.tar.gz
+	b2sums = 26b3d0c427d469843cb89ce15bbe612d6c84ada167aabd93bb386b4d78d58b0c2ec9880fd2412026c4ea075f36f6b45933fde43c9c3509e23cc215bca033c0e7
 
 pkgname = flyctl
