@@ -1,6 +1,6 @@
 # Maintainer: Arvid Norlander <VorpalBlade@users.noreply.github.com>
 pkgname=filkoll
-_pkgver=0.2.9
+_pkgver=0.2.10
 pkgver=${_pkgver/-/.}
 pkgrel=1
 pkgdesc="Fast command-not-found handler for Arch Linux"
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 makedepends=('cargo')
 options=('!lto') # LTO breaks with C dependencies
 source=("$pkgname-${_pkgver}.tar.gz::https://github.com/VorpalBlade/$pkgname/archive/refs/tags/v${_pkgver}.tar.gz")
-sha256sums=('ccf582b7040bcaec7d7373e54e9541043c4e1ab584208dd78d5a25337d6c0101')
+sha256sums=('ada01c24c8e07770f20d213d4520b0b14f24874d75cd0273c167a4d4aa0b37b7')
 _unpacked_dir="${pkgname}-${_pkgver}"
 
 prepare() {

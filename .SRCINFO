@@ -1,6 +1,6 @@
 pkgbase = filkoll
 	pkgdesc = Fast command-not-found handler for Arch Linux
-	pkgver = 0.2.9
+	pkgver = 0.2.10
 	pkgrel = 1
 	url = https://github.com/VorpalBlade/filkoll
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = filkoll
 	license = GPL-3.0-only
 	makedepends = cargo
 	options = !lto
-	source = filkoll-0.2.9.tar.gz::https://github.com/VorpalBlade/filkoll/archive/refs/tags/v0.2.9.tar.gz
-	sha256sums = ccf582b7040bcaec7d7373e54e9541043c4e1ab584208dd78d5a25337d6c0101
+	source = filkoll-0.2.10.tar.gz::https://github.com/VorpalBlade/filkoll/archive/refs/tags/v0.2.10.tar.gz
+	sha256sums = ada01c24c8e07770f20d213d4520b0b14f24874d75cd0273c167a4d4aa0b37b7
 
 pkgname = filkoll
