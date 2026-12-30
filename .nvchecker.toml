@@ -1,0 +1,3 @@
+[wibo]
+source = "git"
+git = "https://github.com/decompals/wibo.git"
