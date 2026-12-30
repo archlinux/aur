@@ -4,7 +4,7 @@ _pkgauthor=kkdai
 _pkgname=youtube
 _appname=youtubedr
 pkgname=${_appname}-bin
-pkgver=2.11.1
+pkgver=2.12.0
 pkgrel=1
 _pkgvername=v${pkgver}
 pkgdesc="Download YouTube videos"
@@ -19,8 +19,8 @@ conflicts=("${_pkgname}")
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_appname}_${pkgver}_linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_appname}_${pkgver}_linux_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('875522ac023acf775c312292283c22ae1e083b161a80aff9ffd7c41f3e91d5a6')
-sha256sums_aarch64=('297de1aa18e92a5bb6912c65683ef6fd534e51eb3d5c35c4f86f634d42617b64')
+sha256sums_x86_64=('d04302ef0313be10a37cbac1a393bc539174f32e3ecc416dffcb17b221816f58')
+sha256sums_aarch64=('83a8ee9c61e160f6b58149fd370fce5e8a792617742ac917eaa9a86c7a4a82ba')
 
 
 package() {
