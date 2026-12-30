@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=luvus-bin
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc="Mission control for your AI coding agents"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source_x86_64=(
 source_aarch64=(
     "luvus-${pkgver}-aarch64.tar.gz::https://github.com/RizRiyz/luvus/releases/download/v${pkgver}/luvus-v${pkgver}-aarch64-unknown-linux-musl.tar.gz"
 )
-sha256sums_x86_64=('5ed40c0e5265fcc5cf542810b3f09e819e6a7fb853b45fcb47472f1224055381')
-sha256sums_aarch64=('ca82389691f5d435ff1f28c139e36101743235af86f910e2f5fe6abdbf9ad4d8')
+sha256sums_x86_64=('17969d120f08706efe64879c42d62a3af50d503593b29309573be8b78d04dd55')
+sha256sums_aarch64=('6257e47659de839125299e7420b9a78d1164d248b8482f33e03ac52a7b735483')
 
 package() {
     local _archive="${srcdir}/luvus-${pkgver}-${CARCH}.tar.gz"
