@@ -1,15 +1,12 @@
-# Maintainer: ajs124 < aur AT ajs124 DOT de > 
-# Contributer: meyithi <mail at meyithi dot com>
-
 pkgname=unigine-valley
 _pkgname=Unigine_Valley
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Latest Interactive Unigine Benchmark"
 arch=('i686' 'x86_64')
 url="http://www.unigine.com"
 license=('custom:UNIGINE Engine')
-depends=('libgl' 'gcc-libs' 'libxrandr' 'libxinerama' 'fontconfig')
+depends=('libgl' 'libgcc' 'libstdc++' 'libxrandr' 'libxinerama' 'fontconfig')
 optdepends=('openal: sound support')
 source=("https://assets.unigine.com/d/"${_pkgname}"-"${pkgver}".run"
 $pkgname.desktop)
