@@ -1,4 +1,14 @@
+# Sync before 2.2.2 could leave this file owned by the user who ran it
+_fix_config_owner() {
+    local config=/etc/greetd/config.toml
+    if [[ -f $config && ! -L $config && ! -O $config ]]; then
+        chown root:root "$config"
+        chmod 644 "$config"
+    fi
+}
+
 post_install() {
+    _fix_config_owner
     cat << MSG
 
 ==> Configuration required:
@@ -26,6 +36,7 @@ MSG
 }
 
 post_upgrade() {
+    _fix_config_owner
     cat << MSG
 
 ==> dms-greeter is now a single binary with the UI embedded.
