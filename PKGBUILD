@@ -6,7 +6,7 @@ _iconname=dev.duxlabs.calendar
 _desktopid=dev.duxlabs.calendar
 
 pkgname=dux-calendar-bin
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc="Local, Google, Microsoft, and CalDAV calendars for the Dux desktop (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -36,9 +36,9 @@ sha256sums=('a5b49222ed7b2e61fc82bc0d834be0729d9c4d4ed55798ff563c6ad0474178ad'
             'b106da747ef05222230e888d37724da310432daef9d6820953f28de976e58af0'
             '4ca116a3853362bfe7513ebe10be3c06fb244520e5cca997c66d8d562d03fc12'
             '052c537b8c89def49a530b6d9e3b6fa743faeed2244584b96ee881fa60302745'
-            '1c91814fa6ceba179c20f50c4ab81948903982ce1e277f8f7c60f786750ae228')
-sha256sums_x86_64=('296c5b2041d42955378d7527bc8d73564ab3f4a9fc9049400c58050aa89bf02e')
-sha256sums_aarch64=('aac886ac7ed96f078d6c465c3c482298947cc37cf0f17240b1d2e2a9fc55ec6f')
+            'c929be592aed11fa971135046fa0bb4f5fa537bb76c95c47295d185a314e3558')
+sha256sums_x86_64=('e06d1dc6a7ca94d822ab092f05294d13eddce25a105fc58845dcbf482185af81')
+sha256sums_aarch64=('2cd22830479bcff7c79182d3811473acd57d6b29df984285fafe7423e19cfd32')
 
 # makepkg's mime sniffing does not reliably detect a gzipped ELF, so decompress it ourselves
 noextract=("${_binname}-${arch[0]}-${pkgver}.gz" "${_binname}-${arch[1]}-${pkgver}.gz")
