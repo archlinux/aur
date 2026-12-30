@@ -1,7 +1,7 @@
 # Maintainer: CoderDayton <coderdayton14@gmail.com>
 
 pkgname=nightcap-mac-git
-pkgver=0.3.2.r0.gf4334f9c
+pkgver=0.3.3.r0.g5a129bd7
 pkgrel=1
 pkgdesc="Runs Roblox's macOS client on Linux (latest main)"
 arch=('x86_64')
@@ -12,7 +12,6 @@ depends=(
   'curl'
   'ffmpeg'
   'fontconfig'
-  'gcc-libs'
   'gdk-pixbuf2'
   'glib2'
   'glibc'
@@ -23,9 +22,11 @@ depends=(
   'kirigami'
   'kwindowsystem'
   'libelf'
+  'libgcc'
   'libpng'
   'libsecret'
   'libsoup3'
+  'libstdc++'
   'libyaml'
   'llvm-libs>=22'
   'minizip'
