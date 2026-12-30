@@ -1,6 +1,6 @@
 pkgbase = firefox-extension-bitwarden
 	pkgdesc = Bitwarden browser extension for Firefox
-	pkgver = 2026.11.2
+	pkgver = 2026.11.3
 	pkgrel = 1
 	url = https://github.com/bitwarden/clients
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = firefox-extension-bitwarden
 	makedepends = unzip
 	makedepends = zip
 	optdepends = firefox
-	source = firefox-extension-bitwarden-2026.11.2.tar.gz::https://github.com/bitwarden/clients/archive/refs/tags/browser-v2026.11.2.tar.gz
-	b2sums = 9017b4a8e5cdb23a396b6b4282684e7301794207c0958ad63f052d59dc3da06534fab46c7bff3d6bab5a1e800f15a972557e37318e8c544a7e0d4ed265004866
+	source = firefox-extension-bitwarden-2026.11.3.tar.gz::https://github.com/bitwarden/clients/archive/refs/tags/browser-v2026.11.3.tar.gz
+	b2sums = b506542878c230034a949567a2179a6eecb73fe2a2602ece740a55d7185b4b992d9948cec7318734daede436180bb4702a597c80d9f5af138151828242f8d5a2
 
 pkgname = firefox-extension-bitwarden
