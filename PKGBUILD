@@ -1,7 +1,7 @@
 # Maintainer: Fred Mitchell <fred at atomlogik dot de>
 
 pkgname=powerdeck
-pkgver=0.1.3.0
+pkgver=0.1.4.0
 pkgrel=1
 pkgdesc="Set up and run Elgato Stream Decks, with animated keys and a GTK window"
 arch=('x86_64')
@@ -10,13 +10,17 @@ license=('MIT')
 # Haskell libraries are linked statically (needs ghc-static), so updates to
 # Arch's dynamic ghc-libs can't break it. C libraries stay dynamic.
 depends=('cairo' 'fontconfig' 'glib2' 'glibc' 'gmp' 'gtk4' 'hicolor-icon-theme'
-         'hidapi' 'librsvg' 'libwebp' 'pango' 'zeromq')
+         'hidapi' 'librsvg' 'libwebp' 'libxkbcommon' 'pango' 'wayland'
+         'zeromq' 'zlib')
+optdepends=('wtype: keystrokes in Hyprland and Sway'
+            'xdotool: keystrokes in X11'
+            'xorg-xprop: pages for applications in X11')
 makedepends=('ghc' 'ghc-static' 'cabal-install')
 # GHC binaries carry no debug info: a -debug package would be empty.
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Filled in by `make aur-prepare`, once the tag is on GitHub
-sha256sums=('9e31fd69a72a2e1bfdf99f0a293179dfe30849f6f19ffdc3776fb6229ecf49d5')
+sha256sums=('97d614740702ab79868409244ec20a6fb19f92712258973b15f697060548ab12')
 
 # Full RELRO, and only the shared libraries actually used get linked.
 # (No PIE: the static Haskell libraries aren't position-independent.)
