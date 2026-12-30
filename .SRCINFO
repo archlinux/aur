@@ -1,6 +1,6 @@
 pkgbase = thufur-bin
 	pkgdesc = Modern virtual machines with accelerated graphics, cross-architecture translation and MCP support (prebuilt Debian binary)
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/zhs852/thufur
 	arch = x86_64
@@ -16,10 +16,10 @@ pkgbase = thufur-bin
 	depends = polkit
 	optdepends = alsa-lib: sound devices in virtual machines
 	optdepends = librsvg: SVG icon rendering
-	noextract = thufur_1.0.0-1_amd64.deb
+	noextract = thufur_1.0.1-1_amd64.deb
 	options = !strip
 	options = !debug
-	source = thufur_1.0.0-1_amd64.deb::https://github.com/zhs852/thufur/releases/download/v1.0.0/thufur_1.0.0-1_amd64.deb
-	sha256sums = f430e7d43d671eed2fd2373f27d1c346e9c9b6aadd60fdda35bfe54493789a3d
+	source = thufur_1.0.1-1_amd64.deb::https://github.com/zhs852/thufur/releases/download/v1.0.1/thufur_1.0.1-1_amd64.deb
+	sha256sums = ba6304d62e4d160d4c646ba28f246f8fc1fdf74682981fc32dc2a6d05803b6ab
 
 pkgname = thufur-bin

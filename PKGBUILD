@@ -30,7 +30,7 @@
 #   App settings are stored in $XDG_CONFIG_HOME/moe.zhs.thufur/settings.json; the MCP agent socket is $XDG_RUNTIME_DIR/moe.zhs.thufur/agents.sock.
 #   Virtual machines need hardware virtualization (/dev/kvm and the user in the kvm group); USB and bridged networking use /usr/libexec/thufur/thufur-helper through the polkit action moe.zhs.thufur.helper.
 pkgname='thufur-bin'
-pkgver='1.0.0'
+pkgver='1.0.1'
 pkgrel=1
 pkgdesc='Modern virtual machines with accelerated graphics, cross-architecture translation and MCP support (prebuilt Debian binary)'
 arch=('x86_64')
@@ -44,9 +44,9 @@ conflicts=()
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('thufur_1.0.0-1_amd64.deb::https://github.com/zhs852/thufur/releases/download/v1.0.0/thufur_1.0.0-1_amd64.deb')
-sha256sums=('f430e7d43d671eed2fd2373f27d1c346e9c9b6aadd60fdda35bfe54493789a3d')
-noextract=('thufur_1.0.0-1_amd64.deb')
+source=('thufur_1.0.1-1_amd64.deb::https://github.com/zhs852/thufur/releases/download/v1.0.1/thufur_1.0.1-1_amd64.deb')
+sha256sums=('ba6304d62e4d160d4c646ba28f246f8fc1fdf74682981fc32dc2a6d05803b6ab')
+noextract=('thufur_1.0.1-1_amd64.deb')
 
 prepare() {
 cd "$srcdir"
