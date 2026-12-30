@@ -1,6 +1,6 @@
 # Maintainer: jakeb-grant
 pkgname=hyprpier-git
-pkgver=0.2.6.r2.g024ef0b
+pkgver=0.2.7.r0.g024ef0b
 pkgrel=1
 pkgdesc="Hyprland monitor profile manager with Thunderbolt dock detection (unmaintained)"
 arch=('x86_64')
