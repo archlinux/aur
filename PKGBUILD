@@ -3,12 +3,12 @@
 pkgname=mashmap
 _pkgname=MashMap
 pkgver=3.1.3
-pkgrel=1
+pkgrel=3
 pkgdesc='Fast approximate aligner for long DNA sequences' 
 arch=(x86_64)
 url="https://github.com/marbl/MashMap"
 license=('custom: Public Domain')
-depends=('glibc' 'gsl' 'zlib' 'gcc-libs' 'perl' 'python' 'htslib')
+depends=('glibc' 'gsl' 'zlib' 'libgcc' 'libstdc++' 'perl' 'python' 'htslib')
 makedepends=('cmake' 'git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/marbl/MashMap/archive/refs/tags/v${pkgver}.tar.gz"
         )
