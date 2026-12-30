@@ -1,6 +1,6 @@
 pkgbase = backup-warden
 	pkgdesc = Streamline your backup management with ease and simplicity
-	pkgver = 1.0.16
+	pkgver = 1.0.17
 	pkgrel = 1
 	url = https://github.com/charles-001/backup-warden
 	arch = any
@@ -26,7 +26,7 @@ pkgbase = backup-warden
 	depends = python-humanfriendly
 	depends = python-paramiko
 	provides = backup-warden
-	source = backup-warden-1.0.16.tar.gz::https://github.com/charles-001/backup-warden/archive/1.0.16.tar.gz
-	sha256sums = 7b51bc50fd1271c09801a934ed5ba8a51c0c3f21796cd042fc6e994462a481cd
+	source = backup-warden-1.0.17.tar.gz::https://github.com/charles-001/backup-warden/archive/1.0.17.tar.gz
+	sha256sums = 7cd91cb02d557307a46e8bb2c576f416d34f61197cec143ec5b16508579a741d
 
 pkgname = backup-warden

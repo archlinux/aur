@@ -3,7 +3,7 @@
 _pkgauthor='charles-001'
 _pkgname='backup-warden'
 pkgname=${_pkgname}
-pkgver=1.0.16
+pkgver=1.0.17
 pkgrel=1
 pkgdesc="Streamline your backup management with ease and simplicity"
 
@@ -23,7 +23,7 @@ depends=('python' 'python-dateutil' 'python-invoke' 'python-slack-sdk' 'python-t
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/${pkgver}.tar.gz")
-sha256sums=('7b51bc50fd1271c09801a934ed5ba8a51c0c3f21796cd042fc6e994462a481cd')
+sha256sums=('7cd91cb02d557307a46e8bb2c576f416d34f61197cec143ec5b16508579a741d')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/"
