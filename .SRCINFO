@@ -1,6 +1,6 @@
 pkgbase = devknx
 	pkgdesc = KNX monitor with CLI, TUI, GUI, REST and MCP
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/metaneutrons/devknx
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = devknx
 	conflicts = devknx-bin
 	options = !lto
 	options = !debug
-	source = https://github.com/metaneutrons/devknx/releases/download/v0.6.0/devknx-v0.6.0-source.tar.gz
-	sha256sums = 58c6c33d06fbc7798fc167090a737006bb2b1927e4a8bb3a9013756aa1738598
+	source = https://github.com/metaneutrons/devknx/releases/download/v0.6.1/devknx-v0.6.1-source.tar.gz
+	sha256sums = 3a40a8e16e827c0e74a1e8090fc34935f1ae66ac05159e1a75a9470187748d8e
 
 pkgname = devknx
