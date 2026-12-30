@@ -7,7 +7,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A simple and easy to use api testing tools aims to help developers to test their api endpoints. It support http and grpc protocols."
 
-pkgver=0.14.1
+pkgver=0.14.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=(!strip)
 
 source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-linux-${_gitversion}-${_barch[0]}.tar.xz")
-sha256sums=('c766b818f57a400891f6f4d3f63b591264e16a551c74d7f0cedb843ed1ebf5c1')
-sha256sums_x86_64=('8641f5dc4e8c152931b774999912271701f8840cd7c84b8d11087b4f3fa0b7ba')
+sha256sums=('65415c5d67589c90687501716f8d78aa7835ac09d0e3e24b54b47d092ece4a4e')
+sha256sums_x86_64=('f8561a1da3a0bc5bcf9570278283d437ea749df7bb2351df344b19684b80c557')
 
 
 prepare() {
