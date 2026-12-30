@@ -2,18 +2,18 @@
 # Generator  : CPANPLUS::Dist::Arch 1.32
 
 pkgname='perl-mojo-pg'
-pkgver='5.01'
+pkgver='5.02'
 pkgrel='1'
 pkgdesc="Mojolicious ♥ PostgreSQL"
 arch=('any')
 license=('Artistic-2.0' 'GPL-1.0-or-later')
 options=('!emptydirs')
-depends=('perl-dbd-pg>=3.7.4' 'perl-mojolicious>=7.53' 'perl-mojo-sql>=0.02' 'perl-sql-abstract-pg>=1.0' 'perl>=5.20')
+depends=('perl-dbd-pg>=3.7.4' 'perl-mojolicious>=7.53' 'perl-mojo-sql>=0.02' 'perl-sql-abstract-xs>=1.02' 'perl>=5.20')
 makedepends=('perl-test-deep')
 url='https://metacpan.org/release/Mojo-Pg'
 source=("https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojo-Pg-${pkgver}.tar.gz")
-md5sums=('ce8713a6591269dbf49aae3683ade69e')
-sha512sums=('875aba7ebc35b1f11cc23747473e53c1f6383e543ac857bb0a03188f4b6940479042d4953b8ff667394f293ede911822c08a8daa1e8dbc32f6f4e835b6f2a9cd')
+md5sums=('e43bfba2a37025144af82bcfb8f5c1ad')
+sha512sums=('9c28f9205f6a32dd12ea7530b229ac99abf45b894bb8b09342070beddb927612e409e413d3c654756693f025a4e22dae2d6b2a79bc055066ef3e82a4ea07340b')
 _distdir="Mojo-Pg-${pkgver}"
 
 build() {
