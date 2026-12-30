@@ -1,0 +1,30 @@
+pkgbase = porthole-bin
+	pkgdesc = Play multiplayer games with friends without port forwarding
+	pkgver = 4.0.0
+	pkgrel = 1
+	url = https://github.com/SeStudio/porthole
+	arch = x86_64
+	license = GPL-3.0-or-later AND LicenseRef-Porthole-Assets
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = sh
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = polkit: administrator prompts for Virtual LAN and firewall rules
+	optdepends = steam: connect through the Steam client
+	optdepends = steamcmd: Steam runtime for use without the Steam client
+	provides = porthole=4.0.0
+	conflicts = porthole
+	options = !strip
+	options = !debug
+	source = https://github.com/SeStudio/porthole/releases/download/v4.0.0/porthole-4.0.0-linux-x86_64.zip
+	sha256sums = fdfb46a68ec8664fcaf67b78218ef9c5a270ba4f5f2c189eb8156b2627193410
+
+pkgname = porthole-bin
