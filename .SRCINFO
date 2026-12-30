@@ -1,6 +1,6 @@
 pkgbase = python-smithy-test
 	pkgdesc = Test-support helpers for generated Smithy clients.
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/smithy-lang/smithy-python/tree/develop/packages/smithy-test
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = python-smithy-test
 	depends = python-smithy-core
 	depends = python-smithy-http
 	depends = python-smithy-aws-core
-	source = smithy-test-0.8.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-test/v0.8.0.tar.gz
-	sha256sums = ead1d61c085ad06b61bff7464a5c18c6b3eb4b0efe47d89eac78069776f860aa
+	source = smithy-test-0.9.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-test/v0.9.0.tar.gz
+	sha256sums = 95ae87627bfe98eb5dc1f2da8a04a3680cf9c77b0f840aceb0d2ce7eb66b1736
 
 pkgname = python-smithy-test

@@ -2,7 +2,7 @@
 
 _name=smithy-test
 pkgname=python-$_name
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Test-support helpers for generated Smithy clients.'
 arch=('any')
@@ -26,7 +26,7 @@ checkdepends=('python-pytest'
               'python-smithy-aws-event-stream'
               'python-smithy-json')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('ead1d61c085ad06b61bff7464a5c18c6b3eb4b0efe47d89eac78069776f860aa')
+sha256sums=('95ae87627bfe98eb5dc1f2da8a04a3680cf9c77b0f840aceb0d2ce7eb66b1736')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
