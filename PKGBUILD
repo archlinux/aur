@@ -1,6 +1,6 @@
 # Maintainer: CallMeAlphabet
 pkgname=fastwc-bin
-pkgver=44
+pkgver=47
 pkgrel=1
 pkgdesc="fastwc, a fast wc rewrite, prebuilt binary"
 arch=('x86_64')
@@ -11,8 +11,8 @@ provides=('fastwc')
 conflicts=('fastwc')
 source=("fastwc-$pkgver::https://github.com/CallMeAlphabet/fastwc/releases/download/latest/fastwc-x86_64-linux-musl"
         "fastwc-$pkgver.sha256::https://github.com/CallMeAlphabet/fastwc/releases/download/latest/fastwc-x86_64-linux-musl.sha256")
-sha256sums=('dbaa7e1b32031e2ae3fd6e9faff693de767a8fd57f4addbc63ca19c9d8c318d3'
-            '58d5544dff51eacd417ba03e033c724bd080645989821019ddc2f8f4fd5cea79')
+sha256sums=('018f3f9608eb0f5cb2d2229e94053fa0dfc10b3358f4be070684d29864aade98'
+            '897e27887d9e8e4f3f7f285475e4d2cd25aec92d336d76e4b516261b5b888f05')
 
 check() {
     cd "$srcdir"
