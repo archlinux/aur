@@ -7,7 +7,10 @@ pkgdesc="A monitor of resources"
 arch=(x86_64)
 url="https://github.com/aristocratos/btop"
 license=('Apache-2.0')
-depends=('gcc-libs')
+depends=(glibc
+         hicolor-icon-theme
+         libgcc
+         libstdc++)
 makedepends=('gcc' 'make' 'lowdown' 'git')
 optdepends=(
   'nvidia-utils: NVIDIA GPU support'
