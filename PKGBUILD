@@ -1,6 +1,6 @@
 pkgbase=rust-dos
 pkgname=('rust-dos' 'libretro-rust-dos')
-pkgver=1.11.1
+pkgver=1.11.2
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/dividebysandwich/rust-dos"
@@ -13,7 +13,7 @@ makedepends=('cargo')
 options=('!lto' '!debug')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Update with updpkgsums once v$pkgver is tagged.
-sha256sums=('dcc6480fb3c6e3ad11ccad009dd2cb151b9134af92346a8f78a97ddc8dcc44bc')
+sha256sums=('ed0e0b7d649777731cc82b5df400254136d314737aae01245b7531cad1cc52b0')
 
 # Cargo's environment for build() and check(). The job count follows the
 # memory free when the build starts, about 2 GB a job, for a machine with
