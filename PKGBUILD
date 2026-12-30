@@ -4,12 +4,14 @@ _pkgbase=hem-plugins
 pkgname=(
 	hem-assistant-git
 	hem-look-git
+	hem-memory-git
 	hem-msiecctl-git
+	hem-ollama-git
 	hem-powerprofile-git
 	hem-shade-git
 	hem-updates-git
 )
-pkgver=r2.4d4ad24
+pkgver=r3.33a0228
 pkgrel=1
 pkgdesc="Plugins for the hem desktop shell"
 arch=(any)
@@ -50,12 +52,29 @@ package_hem-look-git() {
 	_install look
 }
 
+package_hem-memory-git() {
+	pkgdesc="Memory and graphics memory in use, for the hem desktop shell"
+	depends=(hem)
+	optdepends=('nvidia-utils: memory of NVIDIA cards')
+	provides=(hem-memory)
+	conflicts=(hem-memory)
+	_install memory
+}
+
 package_hem-msiecctl-git() {
 	pkgdesc="Charge limit of MSI laptops for the hem desktop shell"
 	depends=(hem msiecctl)
 	provides=(hem-msiecctl)
 	conflicts=(hem-msiecctl)
 	_install msiecctl
+}
+
+package_hem-ollama-git() {
+	pkgdesc="Loaded models of Ollama for the hem desktop shell"
+	depends=(hem curl ollama)
+	provides=(hem-ollama)
+	conflicts=(hem-ollama)
+	_install ollama
 }
 
 package_hem-powerprofile-git() {

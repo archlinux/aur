@@ -1,6 +1,6 @@
 pkgbase = hem-plugins-git
 	pkgdesc = Plugins for the hem desktop shell
-	pkgver = r2.4d4ad24
+	pkgver = r3.33a0228
 	pkgrel = 1
 	url = https://github.com/dimgerasimou/hem-plugins
 	arch = any
@@ -28,12 +28,27 @@ pkgname = hem-look-git
 	provides = hem-look
 	conflicts = hem-look
 
+pkgname = hem-memory-git
+	pkgdesc = Memory and graphics memory in use, for the hem desktop shell
+	depends = hem
+	optdepends = nvidia-utils: memory of NVIDIA cards
+	provides = hem-memory
+	conflicts = hem-memory
+
 pkgname = hem-msiecctl-git
 	pkgdesc = Charge limit of MSI laptops for the hem desktop shell
 	depends = hem
 	depends = msiecctl
 	provides = hem-msiecctl
 	conflicts = hem-msiecctl
+
+pkgname = hem-ollama-git
+	pkgdesc = Loaded models of Ollama for the hem desktop shell
+	depends = hem
+	depends = curl
+	depends = ollama
+	provides = hem-ollama
+	conflicts = hem-ollama
 
 pkgname = hem-powerprofile-git
 	pkgdesc = Power profiles of powerprofile for the hem desktop shell
