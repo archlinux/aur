@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=zero-git
-pkgver=r873.cda89f2
+pkgver=r991.3f42260
 pkgrel=1
 pkgdesc='Fast, multi-provider terminal coding agent (git version)'
 arch=('x86_64' 'aarch64')

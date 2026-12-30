@@ -1,6 +1,6 @@
 pkgbase = zero-git
 	pkgdesc = Fast, multi-provider terminal coding agent (git version)
-	pkgver = r873.cda89f2
+	pkgver = r991.3f42260
 	pkgrel = 1
 	url = https://github.com/Twigpine/zero
 	arch = x86_64
