@@ -1,0 +1,15 @@
+pkgbase = python-types-python-xlib
+	pkgdesc = Typing stubs for python-xlib
+	pkgver = 0.33.0.20261229
+	pkgrel = 1
+	url = https://github.com/python/typeshed
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	source = https://files.pythonhosted.org/packages/source/t/types-python-xlib/types_python_xlib-0.33.0.20261229.tar.gz
+	sha256sums = de1ee4b26de885f05785651eac26c4273d995bbce97c0736d70c8f91b7f5d556
+
+pkgname = python-types-python-xlib
