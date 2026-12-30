@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=yogurt-bin
 _pkgname=Yogurt
-pkgver=0.3.127
+pkgver=0.3.128
 _electronversion=44
 pkgrel=1
 pkgdesc="Private AI meeting notes that stay on your computer."
@@ -27,10 +27,10 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('ce46a840e6f7aed9bd23de14698b0d4e4b03190e31bd84af918a5149648f80e5'
-            '5c7f0de8bbe8ee8a29540939bfdd83adf000e8c2817587d618c9637347dd34ec'
-            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
-            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
+sha256sums=('f2e6ba1cfa6c651710680f22ff5ae9c14cc222b60b6437cf39fa9ced9a3c74ee'
+			'5c7f0de8bbe8ee8a29540939bfdd83adf000e8c2817587d618c9637347dd34ec'
+			'6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
