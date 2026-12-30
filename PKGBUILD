@@ -4,13 +4,13 @@
 _projectname=Mamba
 pkgname="${_projectname,,}"
 pkgver=2.6
-pkgrel=1
+pkgrel=2
 pkgdesc='A virtual MIDI keyboard and file player/recorder for ALSA/JACK'
 arch=(x86_64 aarch64)
 url="https://github.com/brummer10/$_projectname"
 license=(0BSD MIT)
-depends=(gcc-libs glibc cairo libx11)
-makedepends=(alsa-lib fluidsynth graphite jack liblo libsigc++ libsmf xxd)
+depends=(alsa-lib cairo fluidsynth glibc jack libgcc liblo libsigc++ libsmf libstdc++ libx11)
+makedepends=(xxd)
 optdepends=('new-session-manager: for NSM support')
 groups=(pro-audio)
 source=("https://github.com/brummer10/Mamba/releases/download/v$pkgver/${_projectname}_$pkgver.tar.gz")
@@ -22,8 +22,8 @@ build() {
 }
 
 package() {
-  depends+=(libasound.so libfluidsynth.so libjack.so liblo.so libsigc-2.0.so
-            libsmf.so)
+  depends+=(libasound.so libcairo.so libfluidsynth.so libgcc_s.so libjack.so liblo.so
+            libsigc-2.0.so libsmf.so libstdc++.so)
   cd ${_projectname}_$pkgver
   make DESTDIR="$pkgdir" PREFIX=/usr install
   install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname
