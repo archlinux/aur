@@ -1,7 +1,7 @@
 # Maintainer: Konstantin Liberty <jon9097 at gmail dot com>
 
 pkgname=obs-studio-liberty
-pkgver=33.0.3
+pkgver=33.1.0
 pkgrel=1
 pkgdesc="Free, open source software for live streaming and recording. With Browser Source support. Without the need to install ffmpeg-obs, etc."
 arch=('x86_64')
@@ -56,6 +56,7 @@ depends=(
   "util-linux-libs" # Deps of libobs
   "v4l-utils" # Deps of V4L2 plugin
   "vlc" # It is necessary to build the package and work
+  "vst3sdk" # Deps of VST3 plugin
   "wayland" # Deps of libobs, libobs-opengl and CEF
   "x264" # Deps of the X264 plugin
   "zlib" # Deps of libobs
@@ -97,7 +98,7 @@ source=(
   #"qt_fix.patch"
 )
 
-sha512sums=('67b3fd07ffdba9bbf0a208707f51114e775ffec5593436b5e5c0964e6a4b7b7d0fa7fc0eccb4bc0464531ed8955f8ff75c13425a723ed47f75ec3b302ec5a74d'
+sha512sums=('0b4135f765ce6eeb3216e79e71b72d14bc2c69b6bd6a285dfaa44ae64dbd4cadf4ca6fcc86f6eb667c6de2990e24b2560a97f8b882eea5bf4f862ca5204d9839'
             'SKIP'
             'SKIP'
             '0e87b98c0324de896e10c541ecec5d8468b4d9dc57a8ca0c425f5398ff8861876962c4b57ca288399a21021eb74e7a1053bfaa649811a001ed0f327780a2aa8b')
@@ -159,6 +160,10 @@ local cmake_options=(
     -DMbedtls_LIBRARY="/usr/lib/mbedtls3/libmbedtls.so"
     -DMbedcrypto_LIBRARY="/usr/lib/mbedtls3/libmbedcrypto.so"
     -DMbedx509_LIBRARY="/usr/lib/mbedtls3/libmbedx509.so"
+
+    # VST 3
+    -DENABLE_VST3=ON
+    -DSTEINBERG_VST3_PATH="/usr/src/vst3sdk"
 
     -Wno-dev
 )

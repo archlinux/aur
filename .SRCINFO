@@ -1,6 +1,6 @@
 pkgbase = obs-studio-liberty
 	pkgdesc = Free, open source software for live streaming and recording. With Browser Source support. Without the need to install ffmpeg-obs, etc.
-	pkgver = 33.0.3
+	pkgver = 33.1.0
 	pkgrel = 1
 	url = https://github.com/obsproject/obs-studio
 	arch = x86_64
@@ -55,6 +55,7 @@ pkgbase = obs-studio-liberty
 	depends = util-linux-libs
 	depends = v4l-utils
 	depends = vlc
+	depends = vst3sdk
 	depends = wayland
 	depends = x264
 	depends = zlib
@@ -78,7 +79,7 @@ pkgbase = obs-studio-liberty
 	optdepends = libva-intel-driver: VAAPI encoder support (<= Haswell)
 	optdepends = libva-mesa-driver: VAAPI encoder support
 	optdepends = v4l2loopback-dkms: V4L2 virtual camera output
-	provides = obs-studio=33.0.3
+	provides = obs-studio=33.1.0
 	provides = obs-vst
 	provides = obs-websocket
 	provides = obs-browser
@@ -92,11 +93,11 @@ pkgbase = obs-studio-liberty
 	conflicts = obs-studio-browser
 	conflicts = obs-vst
 	conflicts = obs-studio-plugin-browser
-	source = obs-studio::git+https://github.com/obsproject/obs-studio.git#tag=33.0.3
+	source = obs-studio::git+https://github.com/obsproject/obs-studio.git#tag=33.1.0
 	source = obs-browser::git+https://github.com/obsproject/obs-browser.git
 	source = obs-websocket::git+https://github.com/obsproject/obs-websocket.git
 	source = https://cdn-fastly.obsproject.com/downloads/cef_binary_7871_linux_x86_64_v2.tar.xz
-	sha512sums = 67b3fd07ffdba9bbf0a208707f51114e775ffec5593436b5e5c0964e6a4b7b7d0fa7fc0eccb4bc0464531ed8955f8ff75c13425a723ed47f75ec3b302ec5a74d
+	sha512sums = 0b4135f765ce6eeb3216e79e71b72d14bc2c69b6bd6a285dfaa44ae64dbd4cadf4ca6fcc86f6eb667c6de2990e24b2560a97f8b882eea5bf4f862ca5204d9839
 	sha512sums = SKIP
 	sha512sums = SKIP
 	sha512sums = 0e87b98c0324de896e10c541ecec5d8468b4d9dc57a8ca0c425f5398ff8861876962c4b57ca288399a21021eb74e7a1053bfaa649811a001ed0f327780a2aa8b
