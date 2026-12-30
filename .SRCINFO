@@ -1,13 +1,15 @@
 pkgbase = bracken
 	pkgdesc = Bayesian Reestimation of Abundance with KrakEN. https://doi.org/10.7717/peerj-cs.104
 	pkgver = 3.1
-	pkgrel = 1
+	pkgrel = 3
 	url = https://ccb.jhu.edu/software/bracken/
 	arch = i686
 	arch = x86_64
 	license = GPL3
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libgomp
+	depends = libstdc++
 	depends = bash
 	depends = python
 	optdepends = kraken2: To generate kraken database as input

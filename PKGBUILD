@@ -2,12 +2,12 @@
 pkgname=bracken
 _pkgname=Bracken
 pkgver=3.1
-pkgrel=1
+pkgrel=3
 pkgdesc="Bayesian Reestimation of Abundance with KrakEN. https://doi.org/10.7717/peerj-cs.104"
 arch=('i686' 'x86_64')
 url="https://ccb.jhu.edu/software/bracken/"
 license=('GPL3')
-depends=('glibc' 'gcc-libs' 'bash' 'python')
+depends=('glibc' 'libgcc' 'libgomp' 'libstdc++' 'bash' 'python')
 optdepends=('kraken2: To generate kraken database as input')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/jenniferlu717/Bracken/archive/refs/tags/v${pkgver}.tar.gz" 
         )        
