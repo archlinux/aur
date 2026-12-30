@@ -1,7 +1,7 @@
 # Generated from verified aros-tools release manifests.
-# Source commit: d546816a6a2aa479a0827208203338bd3b27c707
+# Source commit: 5c31aef3e40601a45629185ccd13a5cd1521d7cf
 pkgname=aros-tools-bin
-pkgver=0.6.28
+pkgver=0.6.29
 pkgrel=1
 pkgdesc='Reproducible host-side build and development tools for AROS'
 arch=('x86_64' 'aarch64')
@@ -11,10 +11,10 @@ depends=('glibc' 'gcc-libs' 'ca-certificates' 'cmake' 'curl' 'git' 'ninja' 'patc
 provides=('aros-tools')
 conflicts=('aros-tools')
 options=('!strip')
-source_x86_64=('https://github.com/metaneutrons/aros-tools/releases/download/v0.6.28/aros-tools-v0.6.28-x86_64-unknown-linux-gnu.tar.gz')
-sha256sums_x86_64=('e881aefbc659d1f7820e7b07a969571e32dc4dd61cc6f9a5a9d7ff9336d127c1')
-source_aarch64=('https://github.com/metaneutrons/aros-tools/releases/download/v0.6.28/aros-tools-v0.6.28-aarch64-unknown-linux-gnu.tar.gz')
-sha256sums_aarch64=('f6c6a835fc8f4faf647e86a0b0f8792c9edc107a15b9f787fd8c5b7707edbda4')
+source_x86_64=('https://github.com/metaneutrons/aros-tools/releases/download/v0.6.29/aros-tools-v0.6.29-x86_64-unknown-linux-gnu.tar.gz')
+sha256sums_x86_64=('763f050499d013f4980896758a0600d908ac55f0a3b899fc113927e5ce7f1d05')
+source_aarch64=('https://github.com/metaneutrons/aros-tools/releases/download/v0.6.29/aros-tools-v0.6.29-aarch64-unknown-linux-gnu.tar.gz')
+sha256sums_aarch64=('5a336d2ec4d0a92eb28d443fe1661d83f3b35873e7c99e954a71dbfc296f457f')
 
 package() {
   local target
@@ -23,8 +23,8 @@ package() {
     aarch64) target='aarch64-unknown-linux-gnu' ;;
     *) return 1 ;;
   esac
-  local root="$srcdir/aros-tools-v0.6.28-$target"
+  local root="$srcdir/aros-tools-v0.6.29-$target"
   install -Dm755 "$root"/bin/* -t "$pkgdir/usr/bin"
   install -Dm644 "$root/README.md" -t "$pkgdir/usr/share/doc/aros-tools"
-  install -Dm644 "$root/LICENSE" -t "$pkgdir/usr/share/licenses/aros-tools"
+  install -Dm644 "$root/LICENSE" "$root/THIRD-PARTY-NOTICES" -t "$pkgdir/usr/share/licenses/aros-tools"
 }
