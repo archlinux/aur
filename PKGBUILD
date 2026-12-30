@@ -1,6 +1,6 @@
 # Maintainer: Student Wei <studentweis@gmail.com>
 pkgname=ropy-prerelease-bin
-pkgver=0.9.0alpha
+pkgver=0.9.0alpha.1
 pkgrel=1
 pkgdesc='A clipboard manager built with Rust and GPUI (prerelease channel)'
 arch=('x86_64')
@@ -11,12 +11,12 @@ optdepends=('xdg-desktop-portal: desktop-approved global shortcuts (requires a c
 provides=("ropy=$pkgver")
 conflicts=('ropy')
 options=('!strip' '!debug')
-source=("ropy-$pkgver.svg::$url/raw/refs/tags/v0.9.0-alpha/assets/logo.svg"
+source=("ropy-$pkgver.svg::$url/raw/refs/tags/v0.9.0-alpha.1/assets/logo.svg"
         'ropy.desktop')
-source_x86_64=("ropy-$pkgver-x86_64.tar.xz::$url/releases/download/v0.9.0-alpha/ropy-x86_64-unknown-linux-gnu.tar.xz")
+source_x86_64=("ropy-$pkgver-x86_64.tar.xz::$url/releases/download/v0.9.0-alpha.1/ropy-x86_64-unknown-linux-gnu.tar.xz")
 sha256sums=('755f4243b270ccc1447984c4f24b8e8d675c7dcb068df47b6e4aefbac84eefa0'
             '4246519d23a0b2b6399674d56690ed6b703f5f03671b31463441ebe63caa27ec')
-sha256sums_x86_64=('97cac6a0cd7acd3993e570644c846f0414c862022148864d225bdf12be6e96a3')
+sha256sums_x86_64=('dde129a1bbdbb107c539f2ab723f9360bc01c1cd3a79efd0eddb6c9c3dff4702')
 
 package() {
     local release_dir="$srcdir/ropy-$CARCH-unknown-linux-gnu"
