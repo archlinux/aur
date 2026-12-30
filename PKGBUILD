@@ -2,7 +2,7 @@
 
 pkgname=cli-adventure-sheet-bin
 _name=cli_adventure_sheet
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='Terminal character sheets for fifth edition games (client for a self-hosted server)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("cli-adventure-sheet=$pkgver")
 conflicts=('cli-adventure-sheet')
 options=('!debug')
 source=("$url/releases/download/v$pkgver/$_name-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('e9a357b40a75d2e0e59c1d12a52cc79aabf15f8685b3ae076bf3577c6ebfbb8c')
+sha256sums=('992fd57934d9ff95c284d07cf2734b19a1970dbbe46570da4d61799e67815bd2')
 
 package() {
   cd "$_name-$pkgver"
