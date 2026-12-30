@@ -2,8 +2,8 @@
 
 _pkgname=fastembed
 pkgname=python-fastembed
-pkgver=0.10.0
-pkgrel=2
+pkgver=0.10.1
+pkgrel=1
 pkgdesc="Fast, lightweight Python library for embedding generation using ONNX Runtime"
 arch=('x86_64' 'aarch64')
 url="https://github.com/qdrant/fastembed"
@@ -29,7 +29,7 @@ makedepends=(
 provides=("python-fastembed=$pkgver")
 conflicts=('python-fastembed')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/qdrant/fastembed/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f4a9da0d2d82a8c1e6cf7b00f21559750859d384dfaa407205dc5ee73bf03519')
+sha256sums=('023695824a47da44468c537a4350e611ba6cf8ff1272f2f8b8618197f24ae729')
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
