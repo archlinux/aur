@@ -2,7 +2,7 @@
 
 pkgname=ckb-bin
 _pkgname=ckb
-pkgver=0.210.0
+pkgver=0.211.0
 pkgrel=1
 pkgdesc="Full node for the Nervos CKB layer 1 blockchain"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ options=('!strip' '!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/ckb_v${pkgver}_x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/ckb_v${pkgver}_aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('68a94c191109bae172f8dcb71828dbdf0383e2c314e0658743db217472b27bdf')
-sha256sums_aarch64=('dad07124d695c3e803c1ce3998f98932e94a6884c39346ab003747b3825c6bfe')
+sha256sums_x86_64=('a751dca346db97a9f78718238adaa12c830a849608804824396debb869b247b7')
+sha256sums_aarch64=('b1948d1465cf7ddb618b0bc30e11be42f33edb0f961395835ab0ebfebb991f32')
 
 package() {
   cd "ckb_v${pkgver}_${CARCH}-unknown-linux-gnu"
