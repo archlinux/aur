@@ -1,10 +1,10 @@
 # Maintainer: @RubenKelevra <rubenkelevra@gmail.com>
 
 _pkgname='endeavouros'
-_release_name='Titan-Nova'
+_release_name='Triton'
 pkgname="libvirt-iso-${_pkgname}-bin"
-pkgver=2026.08.15
-pkgrel=3
+pkgver=2026.12.28
+pkgrel=1
 pkgdesc='Official EndeavourOS installation ISO for libvirt'
 arch=('x86_64')
 url='https://endeavouros.com/'
@@ -22,7 +22,7 @@ source=(
 )
 noextract=("${_iso}")
 sha512sums=(
-	'3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa'
+	'f2908952462a8be15315fc8dd6e90d38fe2d26b464011a9fb0f5b8b16ff5f1bf0497c2bc89bfb3f0f0e9ac1028c1d785531eac850bb1f8a34d12474b0e85c4ba'
 	'SKIP'
 	'e9646093ab4151048815230efa2de326f2fc932e7e5704bb1c08aa1ca29aa70107221c5e803ff7bbcf84fca2e0b7be47dc6c144b021cdbf0f898fb3ce64bc152'
 )
