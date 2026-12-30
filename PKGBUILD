@@ -1,7 +1,7 @@
 # Maintainer: Agil Mammadov <mammadovagil@proton.me>
 
 pkgname=foundation-bin
-pkgver=1.7.5
+pkgver=1.7.8
 pkgrel=1
 pkgdesc="Compiled programming language with declarative services, routes and contracts (prebuilt SDK)"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ options=('!debug')
 
 source_x86_64=("https://github.com/mirkobrombin/foundation-lang/releases/download/v${pkgver}/foundation-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/mirkobrombin/foundation-lang/releases/download/v${pkgver}/foundation-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('290184f417b1d93678af1f51617ebe4e6815c9da0fe615a6e150dcf697a3e57a')
-sha256sums_aarch64=('45d08e05138ab539ccef8fcf0faf1bf1b66ef082807b3b15836ac6007b0ecad8')
+sha256sums_x86_64=('cb19882bd2e6487aaab2a492aa27e7dbb60dc8423256ef17329424381a9f1e02')
+sha256sums_aarch64=('55c7ea8b31b22be695b303ef1ec818a7ef5e4a3aafaa3759095f2a0cddfbdf36')
 
 package() {
   local _sdk="${pkgdir}/usr/lib/foundation"
