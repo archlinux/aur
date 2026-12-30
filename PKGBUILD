@@ -121,7 +121,7 @@
 # ————————————————————————————— PKGBUILD —————————————————————————————————
 _pkgname=chatto-desktop
 pkgname=chatto-desktop-bin
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc='Team and group chat desktop application'
 arch=('x86_64' 'aarch64')
@@ -138,8 +138,8 @@ source=("${_pkgname}.desktop")
 source_x86_64=("https://github.com/chattocorp/chatto/releases/download/v${pkgver}/${_pkgname}_${pkgver}_Linux_X64.tar.gz")
 source_aarch64=("https://github.com/chattocorp/chatto/releases/download/v${pkgver}/${_pkgname}_${pkgver}_Linux_ARM64.tar.gz")
 sha256sums=('1cf89029fc7da60e0e1b5d1d9b2af120a65baf904e7d4509282d16e18a8d8b7e')
-sha256sums_x86_64=('6e50cc942b47fa0a1ed7020dd9d5a16da26832fad3828682d6bc3a43de8f2024')
-sha256sums_aarch64=('02a084b0362558b4733edab68a6e84ee2733b12318c5b1e44e6175a82aa01a3d')
+sha256sums_x86_64=('1a9156711acf5f1b57ed36a48434ccd5486016da0721916e46e62ae41673c2b2')
+sha256sums_aarch64=('a012010f02accabd064f6de2ed55afa65892bcff26239c5cbf17e23f5e5f717b')
 
 package() {
     #---------------- /OPT (app incl. libffmpeg.so, libvk_swiftshader.so and resources/build/icons)
