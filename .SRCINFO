@@ -1,6 +1,6 @@
 pkgbase = remoteman-viewer-bin
 	pkgdesc = Remote desktop viewer with hardware-decoded video, sound, camera, pen and game controllers (upstream AppImage)
-	pkgver = 0.1.41
+	pkgver = 0.1.42
 	pkgrel = 1
 	url = https://github.com/ruxnlabs/remoteman
 	arch = x86_64
@@ -31,10 +31,10 @@ pkgbase = remoteman-viewer-bin
 	optdepends = org.freedesktop.secrets: remember the password of a computer
 	provides = remoteman-viewer
 	conflicts = remoteman-viewer
-	noextract = remoteman-viewer-bin-0.1.41.AppImage
+	noextract = remoteman-viewer-bin-0.1.42.AppImage
 	options = !strip
 	options = !debug
-	source = remoteman-viewer-bin-0.1.41.AppImage::https://files.ruxn.com/p/remoteman/remoteman-viewer-0.1.41-x86_64.AppImage
-	sha256sums = f409a63e353ce55b35e2c1667040095724100868f0e8987721c18a58e6f0bfdf
+	source = remoteman-viewer-bin-0.1.42.AppImage::https://files.ruxn.com/p/remoteman/remoteman-viewer-0.1.42-x86_64.AppImage
+	sha256sums = ddef6e2d3fa9234a85a5271abbcbafd33940b943166b60dce6181e408ad0cf75
 
 pkgname = remoteman-viewer-bin

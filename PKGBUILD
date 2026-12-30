@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=remoteman-viewer-bin
-pkgver=0.1.41
+pkgver=0.1.42
 pkgrel=1
 pkgdesc="Remote desktop viewer with hardware-decoded video, sound, camera, pen and game controllers (upstream AppImage)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ conflicts=('remoteman-viewer')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::https://files.ruxn.com/p/remoteman/remoteman-viewer-${pkgver}-x86_64.AppImage")
 noextract=("${pkgname}-${pkgver}.AppImage")
-sha256sums=('f409a63e353ce55b35e2c1667040095724100868f0e8987721c18a58e6f0bfdf')
+sha256sums=('ddef6e2d3fa9234a85a5271abbcbafd33940b943166b60dce6181e408ad0cf75')
 
 prepare() {
   chmod +x "$srcdir/${pkgname}-${pkgver}.AppImage"
