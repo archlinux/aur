@@ -1,29 +1,44 @@
-# Maintainer: Rodrigo Sakaguchi <rodrigosaka@outlook.com>
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: Rodrigo Sakaguchi <rodrigosaka@outlook.com>
 
-pkgname=gnome-pomodoro-extension
-pkgver=0.28.0
+_name=focustimer
+pkgname="gnome-${_name}"
+pkgver=1.1.8
 pkgrel=1
-pkgdesc='A time management utility for GNOME based on the pomodoro technique'
+pkgdesc='GNOME Shell extension that manages focus and break cycles with the Pomodoro technique'
 arch=('i686' 'x86_64')
-url='https://github.com/gnome-pomodoro/gnome-pomodoro'
-license=('GPL3')
-depends=('gobject-introspection' 'glib2' 'gom' 'gtk3' 'cairo' 'glibc' 'libpeas' 'sqlite' 'gstreamer' 'libcanberra')
+url='https://github.com/focustimerhq/FocusTimer'
+license=('GPL-3.0-or-later')
+depends=(
+  'glib2'
+  'gtk4'
+  'libadwaita'
+  'graphene'
+  'pango'
+  'gom'
+  'libpeas-2'
+  'wayland'
+  'sqlite'
+  'gstreamer'
+  'json-glib'
+  'cairo'
+  'gobject-introspection'
+  'dconf'
+  'hicolor-icon-theme'
+)
 makedepends=('meson' 'vala')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/gnome-pomodoro/gnome-pomodoro/archive/$pkgver.tar.gz")
-sha256sums=('31c0ad477dc4f22e3c4fa284b51a415faa2e807f91aa580798b07f90973b7271')
 
-prepare() {
-  cd "$srcdir/gnome-pomodoro-$pkgver"
-}
+source=("${_name}-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
+sha256sums=('bb5f9650589bb23b0d9b651c15fab0e9d155bff6e81a108f9d3456e2d89bf88f')
 
 build() {
-  cd "$srcdir/gnome-pomodoro-$pkgver"
+  cd "$srcdir/FocusTimer-$pkgver"
   arch-meson build
   meson compile -C build
 }
 
 package() {
-  cd "$srcdir/gnome-pomodoro-$pkgver"
+  cd "$srcdir/FocusTimer-$pkgver"
   meson install -C build --destdir "$pkgdir"
 }
 
