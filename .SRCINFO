@@ -1,14 +1,15 @@
 pkgbase = gffread
 	pkgdesc = GFF/GTF utility providing format conversions, region filtering, FASTA sequence extraction and more
 	pkgver = 0.12.9
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/gpertea/gffread
 	arch = x86_64
 	license = MIT
 	makedepends = make
 	makedepends = git
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	source = https://github.com/gpertea/gffread/archive/refs/tags/v0.12.9.tar.gz
 	source = gclib::git+https://github.com/gpertea/gclib.git

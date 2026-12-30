@@ -1,12 +1,12 @@
 # Maintainer: Guoyi
 pkgname=gffread
 pkgver=0.12.9
-pkgrel=1
+pkgrel=3
 pkgdesc="GFF/GTF utility providing format conversions, region filtering, FASTA sequence extraction and more"
 arch=('x86_64')
 url="https://github.com/gpertea/gffread"
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'zlib')
+depends=('glibc' 'libgcc' 'libstdc++' 'zlib')
 makedepends=('make' 'git')
 optdepends=()
 source=(https://github.com/gpertea/gffread/archive/refs/tags/v${pkgver}.tar.gz
