@@ -1,0 +1,26 @@
+pkgbase = shiba2
+	pkgdesc = Simple, performant, and keyboard-centric Markdown browser
+	pkgver = 2.0.0.alpha.4
+	pkgrel = 1
+	url = https://github.com/rhysd/Shiba
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = gendesk
+	depends = zstd
+	depends = xdotool
+	depends = libsoup3
+	depends = cairo
+	depends = glib2
+	depends = gtk3
+	depends = gdk-pixbuf2
+	depends = webkit2gtk-4.1
+	depends = hicolor-icon-theme
+	conflicts = shiba2-git
+	source = shiba2::git+https://github.com/rhysd/Shiba.git#tag=v2.0.0-alpha.4
+	sha256sums = f7a42ec27498b5d052e972c2d4928a000743c30cd65bcdb77491049826ecc53c
+
+pkgname = shiba2
