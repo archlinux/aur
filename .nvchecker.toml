@@ -1,0 +1,3 @@
+[calibre-web]
+source = "git"
+git = "https://github.com/janeczku/calibre-web.git"
