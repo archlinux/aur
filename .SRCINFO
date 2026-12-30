@@ -1,17 +1,20 @@
 pkgbase = stucanvas-bin
-	pkgdesc = C++23 creative coding, CAD/CGAL/OpenVDB modeling, Shadow UI, Storm multiphysics, and Vulkan/Vortex rendering SDK (no proprietary NVIDIA SDK bundled)
-	pkgver = 0.2.0
+	pkgdesc = C++26 (GCC 16+ -freflection) Linux NVIDIA (CUDA/OptiX) creative coding, CAD/CGAL/OpenVDB modeling, Shadow UI, Storm multiphysics & Vortex SDK (no proprietary NVIDIA SDK bundled)
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://stucanvas.org
 	arch = x86_64
 	license = GPL-3.0-or-later
-	depends = clang
-	depends = cmake
+	depends = gcc>=16
+	depends = cuda
+	depends = cmake>=4.0
 	depends = ninja
 	depends = mold
+	depends = python
 	depends = onetbb
 	depends = opencascade
 	depends = cgal
+	depends = verdict
 	depends = eigen
 	depends = manifold
 	depends = openvdb
@@ -32,17 +35,16 @@ pkgbase = stucanvas-bin
 	depends = libjpeg-turbo
 	depends = libwebp
 	depends = openssl
-	optdepends = cuda: optional local NVIDIA GPU ray tracing via Vortex
 	optdepends = openmpi: optional OpenFOAM subprocess runtime for Storm CFD
 	optdepends = noto-fonts: recommended typography rendering
 	optdepends = noto-fonts-cjk: recommended CJK typography rendering
 	provides = stucanvas
 	conflicts = stucanvas
-	noextract = stucanvas-0.2.0-linux-x86_64.tar.zst
+	noextract = stucanvas-0.3.0-linux-x86_64.tar.zst
 	options = !strip
 	options = !debug
 	options = staticlibs
-	source = https://github.com/Friendships6666/StuCanvas/releases/download/v0.2.0/stucanvas-0.2.0-linux-x86_64.tar.zst
-	sha256sums = 7aad2ed21e36cfe00001644bbcd3a90a3ae4f8fa581754c6a50a8db341a11b01
+	source = https://github.com/Friendships6666/StuCanvas/releases/download/v0.3.0/stucanvas-0.3.0-linux-x86_64.tar.zst
+	sha256sums = 44db4d33b2c107dda88b0cc505003f21d39836d0f8b33d52a371fb2b3ac0fad3
 
 pkgname = stucanvas-bin

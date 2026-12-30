@@ -1,21 +1,24 @@
 # Maintainer: Friendships6666 <tianfs6x6@gmail.com>
 pkgname=stucanvas-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="C++23 creative coding, CAD/CGAL/OpenVDB modeling, Shadow UI, Storm multiphysics, and Vulkan/Vortex rendering SDK (no proprietary NVIDIA SDK bundled)"
+pkgdesc="C++26 (GCC 16+ -freflection) Linux NVIDIA (CUDA/OptiX) creative coding, CAD/CGAL/OpenVDB modeling, Shadow UI, Storm multiphysics & Vortex SDK (no proprietary NVIDIA SDK bundled)"
 arch=('x86_64')
 url="https://stucanvas.org"
 license=('GPL-3.0-or-later')
 provides=('stucanvas')
 conflicts=('stucanvas')
 depends=(
-    'clang'
-    'cmake'
+    'gcc>=16'
+    'cuda'
+    'cmake>=4.0'
     'ninja'
     'mold'
+    'python'
     'onetbb'
     'opencascade'
     'cgal'
+    'verdict'
     'eigen'
     'manifold'
     'openvdb'
@@ -38,7 +41,6 @@ depends=(
     'openssl'
 )
 optdepends=(
-    'cuda: optional local NVIDIA GPU ray tracing via Vortex'
     'openmpi: optional OpenFOAM subprocess runtime for Storm CFD'
     'noto-fonts: recommended typography rendering'
     'noto-fonts-cjk: recommended CJK typography rendering'
@@ -46,7 +48,7 @@ optdepends=(
 options=('!strip' '!debug' 'staticlibs')
 noextract=("stucanvas-${pkgver}-linux-x86_64.tar.zst")
 source=("https://github.com/Friendships6666/StuCanvas/releases/download/v${pkgver}/stucanvas-${pkgver}-linux-x86_64.tar.zst")
-sha256sums=('7aad2ed21e36cfe00001644bbcd3a90a3ae4f8fa581754c6a50a8db341a11b01')
+sha256sums=('44db4d33b2c107dda88b0cc505003f21d39836d0f8b33d52a371fb2b3ac0fad3')
 
 package() {
     install -dm755 "${pkgdir}/opt/stucanvas"
