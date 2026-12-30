@@ -1,6 +1,6 @@
 pkgbase = driftwm
 	pkgdesc = Trackpad-first infinite canvas Wayland compositor
-	pkgver = 0.24.0
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/malbiruk/driftwm
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = driftwm
 	optdepends = grim: screenshots
 	optdepends = slurp: region selection for screenshots
 	optdepends = adwaita-fonts: Adwaita Sans SSD title bars matching GTK apps
-	source = driftwm-0.24.0.tar.gz::https://github.com/malbiruk/driftwm/archive/refs/tags/v0.24.0.tar.gz
-	sha256sums = 9421abd92b1d3814498de4d7543031535b42ddd02e18f4d87f153da4e77f3136
+	source = driftwm-0.25.0.tar.gz::https://github.com/malbiruk/driftwm/archive/refs/tags/v0.25.0.tar.gz
+	sha256sums = 38e0ac8812d14bc1394763375c8f634e120c385c466817f6134d4d0bbb195a81
 
 pkgname = driftwm

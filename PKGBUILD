@@ -1,6 +1,6 @@
 # Maintainer: Klim Kostiuk <2601074@gmail.com>
 pkgname=driftwm
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="Trackpad-first infinite canvas Wayland compositor"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=(
     'adwaita-fonts: Adwaita Sans SSD title bars matching GTK apps'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9421abd92b1d3814498de4d7543031535b42ddd02e18f4d87f153da4e77f3136')
+sha256sums=('38e0ac8812d14bc1394763375c8f634e120c385c466817f6134d4d0bbb195a81')
 
 build() {
     cd "$pkgname-$pkgver"
