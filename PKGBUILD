@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=nsh-cli-bin
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='Build and run nsh apps (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -21,14 +21,14 @@ source_aarch64=("nsh-$pkgver-aarch64.tar.gz::$url/releases/download/$_tag/nsh-li
         "nsh-gpui-$pkgver-aarch64.tar.gz::$url/releases/download/$_tag/nsh-gpui-linux-arm64.tar.gz"
         "nsh-tui-$pkgver-aarch64.tar.gz::$url/releases/download/$_tag/nsh-tui-linux-arm64.tar.gz")
 sha256sums=('ec75427ad955e3c740f22e7dc3f6db6fc5b2cc1d9135c2af91cece8dd47a2d38'
-            'ff93fe790e0443219fe157598dee6bf35bc5cd7c7b6cfbd9a352f2ad72d613f3'
+            '40ea13cb20c3de7aa9c103f639432f640dee311004269d7ddad4e6844d29136a'
             '6202f5f0c2894273a3e780d08a8c59c9b73cf358537e47dec1efcdc7bf48a4c3')
-sha256sums_x86_64=('2458511b198e31e2c561a5ca4ac34bc84d0f4bcf3359eff6980d3c23385087b5'
-                   '39474b41fee0b6515638fa671ba85eae360328bf95970decdde815dfcee5df89'
-                   '5da0da737282608a38e81f6d7162939106625d81b8b5511d0a2549a561b8a813')
-sha256sums_aarch64=('e5e0d2682134d42f060d3e081e18db92f96632b795269995d5ddeb85867a2e23'
-                    '98a749aab7d5e444cb411074c38ef6df7d13b36ecf06dc49759d113be595197e'
-                    '4f5a44ecf080ffe9bfb01585f97e2d5513e7ee1da2d41f85b617e5b777219971')
+sha256sums_x86_64=('51bfac1ad4a0cda659142aa786fb90de2f141ef26c8c93571348c13a9a693cb0'
+                   '15b5aef677839eaeaab9ab017d92c14f372a4da87dbb819bf1ed74bcfbb3f38f'
+                   '10d86aeb272475247893e272ee76d7ac5b8379c1344c105dd74bc42cefd0f5b4')
+sha256sums_aarch64=('f944b07238214d1e625d49dde7a15652d838f759e44524fbe62a3a9ba0d3cbf3'
+                    'e52ed10cc6de8cc1a40a158f0fb7e8015ec1b5e8b9234bcd9d1d4a64343d9db5'
+                    '095380d4be930e0984c9599814d6523fde3d0aaf0f7c2599f4b3e6d66793dd4a')
 
 package() {
   cd "$srcdir/nsh"
