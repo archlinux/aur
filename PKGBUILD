@@ -1,8 +1,8 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=wattage
-pkgver=1.5.2
+pkgver=1.6.0
 pkgrel=1
-pkgdesc="An application designed for monitoring the health and status of your power devices."
+pkgdesc="Monitor the health and status of power devices."
 arch=('x86_64')
 url="https://github.com/v81d/wattage"
 license=('GPL-3.0-or-later')
@@ -18,7 +18,7 @@ makedepends=(
   'vala'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('2e2bcdf2573f8eaa9bb763ae57bbae5831f4c5bdbe508f89dcc71607d232ed4c')
+sha256sums=('ca7476eda353c3db5ddd92378ff5735888a1e66d1fb49e8257cef4c90c1bfa5b')
 
 build() {
   arch-meson "$pkgname-$pkgver" build

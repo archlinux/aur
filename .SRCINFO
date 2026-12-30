@@ -1,6 +1,6 @@
 pkgbase = wattage
-	pkgdesc = An application designed for monitoring the health and status of your power devices.
-	pkgver = 1.5.2
+	pkgdesc = Monitor the health and status of power devices.
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/v81d/wattage
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = wattage
 	depends = libadwaita
 	depends = libgee
 	depends = upower
-	source = wattage-1.5.2.tar.gz::https://github.com/v81d/wattage/archive/refs/tags/1.5.2.tar.gz
-	sha256sums = 2e2bcdf2573f8eaa9bb763ae57bbae5831f4c5bdbe508f89dcc71607d232ed4c
+	source = wattage-1.6.0.tar.gz::https://github.com/v81d/wattage/archive/refs/tags/1.6.0.tar.gz
+	sha256sums = ca7476eda353c3db5ddd92378ff5735888a1e66d1fb49e8257cef4c90c1bfa5b
 
 pkgname = wattage
