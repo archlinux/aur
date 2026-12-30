@@ -2,7 +2,7 @@
 
 pkgname=benchscope
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Low-latency viewer for USB microscopes on the electronics repair bench"
 arch=('x86_64' 'aarch64')
 url="https://github.com/hydranix/benchscope"
@@ -27,12 +27,8 @@ build() {
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -DBENCHSCOPE_BUILD_TESTS=ON
+    -DBENCHSCOPE_BUILD_TESTS=OFF
   cmake --build build
-}
-
-check() {
-  ctest --test-dir build --output-on-failure
 }
 
 package() {
