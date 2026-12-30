@@ -6,7 +6,7 @@
 _pkgname=openh264
 pkgname=lib32-openh264
 pkgver=2.7.0
-pkgrel=1
+pkgrel=2
 # https://github.com/cisco/openh264/blob/v2.7.0/Makefile#L33
 _gtestver=1.15.2
 pkgdesc='H.264 encoder and decoder (32-bit)'
@@ -16,7 +16,7 @@ license=('BSD-2-Clause')
 depends=(
     'lib32-gcc-libs'
     'lib32-glibc'
-    "${_pkgname}=${pkgver}")
+    "${_pkgname}>=${pkgver}")
 makedepends=(
     'nasm')
 provides=('libopenh264.so')
