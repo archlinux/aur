@@ -2,7 +2,7 @@
 
 _name=fasta2a
 pkgname=python-$_name
-pkgver=2.1.4
+pkgver=2.1.5
 pkgrel=1
 pkgdesc="Convert an AI Agent into a A2A server! ✨"
 arch=('any')
@@ -21,12 +21,19 @@ checkdepends=('python-anyio'
               'python-dirty-equals'
               'python-httpx'
               'python-inline-snapshot'
-              'python-pytest')
-optdepends=('python-logfire: logfire'
+              'python-pytest'
+              'python-a2a-sdk'
+              'python-grpcio')
+optdepends=('python-a2a-sdk: grpc'
+            'python-grpcio: grpc'
+            'python-grpcio-tools: grpc'
+            'python-grpcio-reflection: grpc'
+
+            'python-logfire: logfire'
 
             'python-pydantic-ai-slim: pydantic-ai')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4826a7d6bd6e12b4a4d971db6bc1293a1b2fd112b74a647a53ee397a487ba93e')
+sha256sums=('2fd0c20f0f8cc644984d2e6a9aec6cb645d9c3244b4ab1eff7246fb3580eb295')
 
 build() {
   cd "$_name-$pkgver"
