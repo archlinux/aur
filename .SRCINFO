@@ -1,0 +1,26 @@
+pkgbase = waterball-git
+	pkgdesc = Modern PTT/BBS client built with Tauri
+	pkgver = 0.1.15.r2.35960e0
+	pkgrel = 1
+	url = https://github.com/cerebellum92/waterball
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = npm
+	makedepends = git
+	makedepends = appmenu-gtk-module
+	makedepends = libappindicator-gtk3
+	makedepends = librsvg
+	makedepends = xdotool
+	depends = webkit2gtk-4.1
+	depends = nodejs
+	optdepends = appmenu-gtk-module
+	optdepends = libappindicator-gtk3
+	options = !debug
+	options = !lto
+	source = git+https://github.com/cerebellum92/waterball.git
+	source = update-cargo.diff
+	sha256sums = SKIP
+	sha256sums = bf633b34d65cae5df3e255da62081598cf73587169a567c6ad96d87dc2d75bef
+
+pkgname = waterball-git
