@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=nexus-virt
-pkgver=0.156.3
+pkgver=0.157.0
 pkgrel=1
 pkgdesc='VM lifecycle daemon for containerd and Kata Containers, and a cluster job scheduler'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ source_aarch64=("https://github.com/prometheus/node_exporter/releases/download/v
               "https://github.com/Work-Fort/Anvil/releases/download/v${_anvil_kernel_ver}/Image-${_anvil_kernel_ver}-aarch64.xz")
 noextract=("vmlinux-${_anvil_kernel_ver}-x86_64.xz"
            "Image-${_anvil_kernel_ver}-aarch64.xz")
-sha256sums=('fb9474643ee93822a1108de95b1ce41a4696c8e05d2d0dcce19f26be3c471e83')
+sha256sums=('9e6c371611102005328cabe931c1f034f586ef8859088cf54b2f92f45de1d7ef')
 sha256sums_x86_64=('c46e5b6f53948477ff3a19d97c58307394a29fe64a01905646f026ddc32cb65b'
                    '6f12bb335921fdc1334c288e52ad7cbf60c10ceabc6a0d0c8ad10f55d66eadef')
 sha256sums_aarch64=('de69ec8341c8068b7c8e4cfe3eb85065d24d984a3b33007f575d307d13eb89a6'
@@ -60,6 +60,8 @@ build() {
     go build -trimpath -ldflags "-s -w" -o nexus-nft ./cmd/nexus-nft/
     go build -trimpath -ldflags "-s -w" -o nexus-vm-logger ./cmd/nexus-vm-logger/
     go build -trimpath -ldflags "-s -w" -o nexus-isolated-gate ./cmd/nexus-isolated-gate/
+    go build -trimpath -ldflags "-s -w" -o nexus-isolated-netns ./cmd/nexus-isolated-netns/
+    go build -trimpath -ldflags "-s -w" -o nexus-isolated-verify ./cmd/nexus-isolated-verify/
     go build -trimpath -ldflags "-s -w" -o containerd-shim-kata-isolated-v2 ./cmd/containerd-shim-kata-isolated-v2/
 }
 
@@ -74,6 +76,8 @@ package() {
     install -Dm750 nexus-dns "${pkgdir}/usr/bin/nexus-dns"
     install -Dm750 nexus-vmm-kill "${pkgdir}/usr/bin/nexus-vmm-kill"
     install -Dm750 nexus-nft "${pkgdir}/usr/bin/nexus-nft"
+    install -Dm750 nexus-isolated-netns "${pkgdir}/usr/bin/nexus-isolated-netns"
+    install -Dm750 nexus-isolated-verify "${pkgdir}/usr/bin/nexus-isolated-verify"
     # run by the Kata shim, so it needs neither capabilities nor the nexus group
     install -Dm755 nexus-vm-logger "${pkgdir}/usr/bin/nexus-vm-logger"
     # the gate runs inside isolated guests; containerd finds the shim by its name on PATH
