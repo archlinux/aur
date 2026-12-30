@@ -1,6 +1,6 @@
 # Maintainer: Nilesh Kevlani <njkevlani@gmail.com>
 pkgname=openlogi-bin
-pkgver=v0.9.0
+pkgver=v0.9.1
 pkgrel=1
 pkgdesc="A native, local-first alternative to Logitech Options+"
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=('!emptydirs' '!strip')
 makedepends=('libarchive') # For bsdtar
 
 source=("https://github.com/AprilNEA/OpenLogi/releases/download/$pkgver/openlogi-$pkgver-linux-amd64.deb")
-sha256sums=('a53d485ba25db1dc71c3d49f82eee0ce9ba8b449f05a50f110895b310ef2cefb')
+sha256sums=('4c6ad4ca68d65e5043faf2eca28e7d06c19aa8ee4545f527ffe5ad076aa4ddab')
 
 package() {
 	bsdtar -xf data.tar.* -C "$pkgdir/"
