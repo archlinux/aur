@@ -1,6 +1,6 @@
 pkgbase = artcraft-anicraft-bin
 	pkgdesc = Open-source native 2D animation studio, Adobe Animate alternative (binary release)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://getartcraft.com/apps/anicraft
 	arch = x86_64
@@ -38,26 +38,26 @@ pkgbase = artcraft-anicraft-bin
 	optdepends = xdg-desktop-portal: native open and save dialogs
 	optdepends = xdg-utils: open links with xdg-open
 	optdepends = zenity: open and save dialogs without a desktop portal
-	provides = anicraft=0.3.0
+	provides = anicraft=0.4.0
 	conflicts = anicraft
 	conflicts = anicraft-bin
 	conflicts = anicraft-git
 	conflicts = ai.storyteller.anicraft
 	options = !strip
 	options = !debug
-	source = anicraft-0.3.0-UFL-1.0-Ubuntu-font.txt::https://raw.githubusercontent.com/storytold/anicraft/v0.3.0/licenses/fonts/UFL-1.0-Ubuntu-font.txt
-	source = anicraft-0.3.0-LICENSE-Hack.txt::https://raw.githubusercontent.com/storytold/anicraft/v0.3.0/licenses/fonts/LICENSE-Hack.txt
-	source = anicraft-0.3.0-LICENSE-emoji-icon-font.txt::https://raw.githubusercontent.com/storytold/anicraft/v0.3.0/licenses/fonts/LICENSE-emoji-icon-font.txt
-	source = anicraft-0.3.0-LICENSE-lucide.txt::https://raw.githubusercontent.com/storytold/anicraft/v0.3.0/licenses/icons/LICENSE-lucide.txt
+	source = anicraft-0.4.0-UFL-1.0-Ubuntu-font.txt::https://raw.githubusercontent.com/storytold/anicraft/v0.4.0/licenses/fonts/UFL-1.0-Ubuntu-font.txt
+	source = anicraft-0.4.0-LICENSE-Hack.txt::https://raw.githubusercontent.com/storytold/anicraft/v0.4.0/licenses/fonts/LICENSE-Hack.txt
+	source = anicraft-0.4.0-LICENSE-emoji-icon-font.txt::https://raw.githubusercontent.com/storytold/anicraft/v0.4.0/licenses/fonts/LICENSE-emoji-icon-font.txt
+	source = anicraft-0.4.0-LICENSE-lucide.txt::https://raw.githubusercontent.com/storytold/anicraft/v0.4.0/licenses/icons/LICENSE-lucide.txt
 	source = jpeg-encoder-0.6.1-fdct.rs::https://raw.githubusercontent.com/vstroebel/jpeg-encoder/d85bc4c329b1d9060e1c87ac8fff79a48cc4c734/src/fdct.rs
 	sha256sums = 2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002
 	sha256sums = 47c0cccbeec7e8614548cc485588b28149e7874188df5f41b36efebcee285c87
 	sha256sums = b9d2c1d909aa149996fd4c91dcb92b2362a04431640c1d200959da94caf8cde1
 	sha256sums = b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57
 	sha256sums = 0b59244bbd05b2593ded252ecf0d010a8a4c6ec1d4713b3caeb6fb724586e4d6
-	source_x86_64 = https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = c83b78c1293bf37920aefe8bdca4443cf1d53fec450499872fc7fe5243eb114d
-	source_aarch64 = https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3244bd8b26ffd96602559524a9f3a068777a0f421ce870d5c57dd578a6d30e82
+	source_x86_64 = https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 6a52dcea6c424e83358e5d116d1f7a8abfaa8e0a10355dd36e478f97fc484f29
+	source_aarch64 = https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 0de3c80b1054664804dc268fc2df2bc4cf16ec3671eb606689c5865aad2ccf6d
 
 pkgname = artcraft-anicraft-bin

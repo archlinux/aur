@@ -5,7 +5,7 @@
 
 pkgname=artcraft-anicraft-bin
 _pkgname=anicraft
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Open-source native 2D animation studio, Adobe Animate alternative (binary release)'
 arch=('x86_64' 'aarch64')
@@ -122,8 +122,8 @@ sha256sums=('2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002'
             'b9d2c1d909aa149996fd4c91dcb92b2362a04431640c1d200959da94caf8cde1'
             'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57'
             '0b59244bbd05b2593ded252ecf0d010a8a4c6ec1d4713b3caeb6fb724586e4d6')
-sha256sums_x86_64=('c83b78c1293bf37920aefe8bdca4443cf1d53fec450499872fc7fe5243eb114d')
-sha256sums_aarch64=('3244bd8b26ffd96602559524a9f3a068777a0f421ce870d5c57dd578a6d30e82')
+sha256sums_x86_64=('6a52dcea6c424e83358e5d116d1f7a8abfaa8e0a10355dd36e478f97fc484f29')
+sha256sums_aarch64=('0de3c80b1054664804dc268fc2df2bc4cf16ec3671eb606689c5865aad2ccf6d')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
