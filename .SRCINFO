@@ -1,14 +1,19 @@
 pkgbase = stardust-xr-protostar
 	pkgdesc = Prototype app launchers for Stardust XR
-	pkgver = 0.51.1
-	pkgrel = 0
-	url = https://github.com/StardustXR/protostar
+	pkgver = 0.53.0
+	pkgrel = 1
+	url = https://github.com/StardustXR/protostar/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	source = git+https://github.com/StardustXR/protostar.git#tag=0.51.1
-	sha256sums = SKIP
+	depends = glibc
+	depends = libgcc
+	depends = stardust-xr-server
+	options = !lto
+	options = !debug
+	source = stardust-xr-protostar-0.53.0.tar.gz::https://github.com/StardustXR/protostar/archive/refs/tags/0.53.0.tar.gz
+	sha256sums = e46ff192adc8d2aefa371f00209999947f54acce2d98ad5d12ed1dac68380a6d
 
 pkgname = stardust-xr-protostar

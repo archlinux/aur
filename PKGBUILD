@@ -1,49 +1,52 @@
-# Maintainer: Nova King <technobaboo@proton.me>
-
-_clientname="protostar"
+# Maintainer: Schmarni <marnistromer@gmail.com>
+# Contributor: Nova King <technobaboo@proton.me>
 pkgdesc="Prototype app launchers for Stardust XR"
 
-pkgname="stardust-xr-$_clientname"
-pkgver="0.51.1"
-pkgrel="0"
+pkgname=stardust-xr-protostar
+pkgver=0.53.0
+pkgrel=1
 arch=("x86_64" "aarch64")
-url="https://github.com/StardustXR/$_clientname"
-license=("MIT")
-depends=()
+url=https://github.com/StardustXR/protostar/
+license=(MIT)
+depends=(
+	"glibc"
+	"libgcc"
+	stardust-xr-server
+)
 makedepends=(
 	"cargo"
 	"git"
 )
 source=(
-    "git+https://github.com/StardustXR/$_clientname.git#tag=$pkgver"
+    $pkgname-$pkgver.tar.gz::https://github.com/StardustXR/protostar/archive/refs/tags/0.53.0.tar.gz
 )
-sha256sums=("SKIP")
-OPTIONS=(strip lto !debug)
+sha256sums=(e46ff192adc8d2aefa371f00209999947f54acce2d98ad5d12ed1dac68380a6d)
+options=(!lto !debug)
 
 prepare() {
-    cd "$srcdir/$_clientname"
-    cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+	cd protostar-0.53.0
+
+	sed -i 's/ --sync config\/Cargo\.toml//' justfile
+    export RUSTUP_TOOLCHAIN=stable
+	just vendor
 }
 
 build() {
-    cd "$srcdir/$_clientname"
+	cd protostar-0.53.0
     export RUSTUP_TOOLCHAIN=stable
-    export CARGO_TARGET_DIR=target
-    export STARDUST_RES_PREFIXES="/usr/share/$pkgname"
-    cargo build --frozen --release --target "$CARCH-unknown-linux-gnu"
+    export CARGO_TARGET_DIR=$PWD/target
+	just build-vendored
 }
 
 package() {
-    cd "$srcdir/$_clientname"
-    mkdir -p "$pkgdir/usr/bin"
-    # install -Dm755 "target/$CARCH-unknown-linux-gnu/release/app_grid" "$pkgdir/usr/bin/"
-    install -Dm755 "target/$CARCH-unknown-linux-gnu/release/hexagon_launcher" "$pkgdir/usr/bin/"
-    install -Dm755 "target/$CARCH-unknown-linux-gnu/release/sirius" "$pkgdir/usr/bin/"
+	cd protostar-0.53.0
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=$PWD/target
+	just rootdir="$pkgdir" prefix="/usr" install
     install -Dm644 \
 	    LICENSE \
 	    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 \
 	    README.md \
 	    "$pkgdir/usr/share/doc/$pkgname/README.md"
-    cp -r "res" "$pkgdir/usr/share/$pkgname"
 }
