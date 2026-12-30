@@ -5,7 +5,7 @@
 # so installing this package never compiles anything on the user's machine.
 
 pkgname=meridian-picture-loader-bin
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc='Decodes one picture for Meridian, shut off from everything but its input and output (prebuilt)'
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=(
   'dav1d: AV1/AVIF decoding'
 )
 source=("meridian-picture-loader-$pkgver-1-x86_64.pkg.tar.zst::https://github.com/zsh-ncursed/meridian-picture-loader/releases/download/v$pkgver/meridian-picture-loader-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('e626ce756fbb085aa7584ce81022874e1e2e7d6bdf9c8370e99a77226d50736c')
+sha256sums=('4dc3ab37e5a644c8b7db00039283da3e73bf9be401d6db818f2d426b3bb38833')
 
 package() {
   # The artifact is already a complete Arch package; unpack its payload as-is.
