@@ -3,7 +3,7 @@
 
 pkgname=v2-bin
 _pkgname=v2
-pkgver=0.19.0
+pkgver=0.19.1
 pkgrel=1
 pkgdesc='A local-first, privacy oriented rich text editor with Git-style version control'
 arch=(x86_64 aarch64)
@@ -20,8 +20,8 @@ conflicts=(v2)
 options=(!strip !debug)
 source_x86_64=("$_url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.AppImage")
 source_aarch64=("$_url/releases/download/v$pkgver/$_pkgname-$pkgver-arm64.AppImage")
-sha256sums_x86_64=('28464897e0af824e87004705da9b557cf6b2c17d6dcf83eafa4ff760061a74f6')
-sha256sums_aarch64=('73ca7adfc3ead8b382d128b68bcd6037260717ff5873125822e091b74278b5d8')
+sha256sums_x86_64=('411c41c477d28ee683133b47315d4f08943e9d9be8a6f81262740f7e1f2b5780')
+sha256sums_aarch64=('0752a7965431ee86f07bd60b24ee6a818e600223d141a46d0bb03f1aff339ead')
 
 _source="source_$CARCH"
 _appimage=${!_source[0]##*/}
