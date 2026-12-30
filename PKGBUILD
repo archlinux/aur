@@ -2,7 +2,7 @@
 
 _pkgname=ellinify
 pkgname=ellinify-bin
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc='Safely install and restore Greek game localizations (prebuilt)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('ellinify')
 source=("${_pkgname}-${pkgver}.deb::https://github.com/RemiZlatinis/ellinify/releases/download/v${pkgver}/Ellinify_${pkgver}_amd64.deb"
         "ellinify-LICENSE::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v${pkgver}/LICENSE"
         "ellinify-1024.png::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v${pkgver}/assets/brand/icon-1024.png")
-sha256sums=('1b6f8a2020380c44014a806c56dd9a3790b06e2157ea49023a6548839de7a326'
+sha256sums=('be8bce3529e556c9f19abe29f901f3c8fd87e50e4219225395ec19e1c00b8c07'
             '943a22d07dd6d2f92e2af730c3944ecaba938853fb3a983afd43437a83ed6398'
             '4b08a9b20836b01ae5ab5df88d86506141646193ede004e969da83bfdbbc3da1')
 
