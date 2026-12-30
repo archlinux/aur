@@ -1,6 +1,6 @@
 pkgbase = z-code-bin
 	pkgdesc = ZCode - AI Agents combined with existing toolchains for planning, coding, review and deployment
-	pkgver = 4.2.3
+	pkgver = 4.2.4
 	pkgrel = 1
 	url = https://zcode.z.ai
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = z-code-bin
 	conflicts = zcode-desktop-bin
 	options = !strip
 	options = !debug
-	source_x86_64 = z-code-bin-4.2.3-amd64::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.3/linux-x64/ZCode-4.2.3-linux-x64.deb
-	sha256sums_x86_64 = 1d7dd15f8325d431b03d3a91591168d7753c9c8322b7a333ae700d601ca8cc0e
-	source_aarch64 = z-code-bin-4.2.3-arm64::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.3/linux-arm64/ZCode-4.2.3-linux-arm64.deb
-	sha256sums_aarch64 = 100f49306a3df619b6d2bb556bf7555e2a899eb1ebc2b8cac277ac2178916d01
+	source_x86_64 = z-code-bin-4.2.4-amd64::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.4/linux-x64/ZCode-4.2.4-linux-x64.deb
+	sha256sums_x86_64 = 8011443a4128d26c1624fe89f30705853114da752d60c1dc36c7b07cdd086599
+	source_aarch64 = z-code-bin-4.2.4-arm64::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.4/linux-arm64/ZCode-4.2.4-linux-arm64.deb
+	sha256sums_aarch64 = c32064bd2bbc0c65c2c2b1000ddccbe353385c3912b89b4720d418f604983e3c
 
 pkgname = z-code-bin
