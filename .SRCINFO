@@ -1,13 +1,13 @@
 pkgbase = dinky
 	pkgdesc = A terminal text editor for those who just want to edit some text
-	pkgver = 0.11.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/sedwards2009/dinky
 	arch = x86_64
 	license = MIT
-	makedepends = go>=1.24
+	makedepends = go>=1.24.1
 	conflicts = dinky-git
-	source = dinky-0.11.0.tar.gz::https://github.com/sedwards2009/dinky/archive/refs/tags/v0.11.0.tar.gz
-	sha256sums = aa0e9ad3f23f7b5a85c7da9037980af9dcd9eac99d0d1147ff4658644114f47f
+	source = dinky-1.0.0.tar.gz::https://github.com/sedwards2009/dinky/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = d132c3c29257a281ad21df46372a72fdab4fb510c59eecd2e3fc3c1b675b7fe3
 
 pkgname = dinky
