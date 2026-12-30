@@ -1,6 +1,6 @@
 pkgbase = gvisor-bin
 	pkgdesc = OCI container sandbox runtime focused on security, efficiency, and ease of use
-	pkgver = 20261207.4
+	pkgver = 20261230.0
 	pkgrel = 1
 	url = https://gvisor.dev
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = gvisor-bin
 	optdepends = containerd: containerd shim integration
 	provides = gvisor
 	conflicts = gvisor
-	source_x86_64 = gvisor-bin-x86_64-20261207.4.tar.zst::https://github.com/google/gvisor/releases/download/release-20261207.4/gvisor-x86_64.tar.zstd
-	sha512sums_x86_64 = f28c69c5312596b0fcb828158cb95476b58178b0062372f0c0ac3081bb2597316d2341ff2659fcc2c01f89c4d9dfde2e667ca8624af903c25f79fcb8bd2c4bf8
-	source_aarch64 = gvisor-bin-aarch64-20261207.4.tar.zst::https://github.com/google/gvisor/releases/download/release-20261207.4/gvisor-aarch64.tar.zstd
-	sha512sums_aarch64 = f614efefc88fae5f1cf120dc1889df470b2b703a33adc2a5846d29a41d9b6ead39fe56791250b133fb5a9bcda1749d3f22dfd82d91c11b0cd3d10bb7fd26b984
+	source_x86_64 = gvisor-bin-x86_64-20261230.0.tar.zst::https://github.com/google/gvisor/releases/download/release-20261230.0/gvisor-x86_64.tar.zstd
+	sha512sums_x86_64 = 6f463958aa5e810876abd5e5d0bcf36e4dbfd3b9777e69c2680ce2d8e025ae90568612e07b5b901ad4fe1a72898c43023fc651ec1e050bde0bac2aefccaad9bf
+	source_aarch64 = gvisor-bin-aarch64-20261230.0.tar.zst::https://github.com/google/gvisor/releases/download/release-20261230.0/gvisor-aarch64.tar.zstd
+	sha512sums_aarch64 = 60562d919e04b60e067fc9828f3295a1c0f19a07737b14bb956bd744e688d2b2484e3d123255ba98417a1c1cc249d129996196d0505c839c94abc154212840d0
 
 pkgname = gvisor-bin
