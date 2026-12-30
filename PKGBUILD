@@ -2,7 +2,7 @@
 # Portable builds only in rgy-search-bin; never detect builder CPU in package().
 pkgname=rgy-search-znver4-bin
 install='rgy-search-znver4-bin.install'
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Whole-filesystem name search and content search in one stack (AMD Zen 4/5 binary release)"
 arch=('x86_64')
@@ -25,8 +25,8 @@ optdepends=(
 provides=('rgy-search' 'rgy-search-bin')
 conflicts=('rgy-search' 'rgy-search-bin' 'rgy-search-avx2-bin' 'rgy-search-git')
 options=('!strip' '!debug')
-source=('rgy-v0.9.2-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.2/rgy-v0.9.2-znver4-linux.tar.gz')
-sha256sums=('2a4372456744bc36ac87665d1911b3c0f487dc864cbd6cb9d77350617a8b3e7d')
+source=('rgy-v0.9.3-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.3/rgy-v0.9.3-znver4-linux.tar.gz')
+sha256sums=('4dbbdcfe632098b490cac534e7123c0882ea0d47fa2af51d501059c356f6c142')
 
 package() {
     cd "${srcdir}"
