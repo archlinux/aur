@@ -1,14 +1,14 @@
 pkgbase = nodejs-appium-execute-driver-plugin
 	pkgdesc = Plugin for batching and executing driver commands with Appiums
-	pkgver = 9.0.2
+	pkgver = 9.0.3
 	pkgrel = 1
 	url = https://www.npmjs.com/package/@appium/execute-driver-plugin
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = nodejs-appium-execute-driver-plugin-9.0.2.tgz
-	source = nodejs-appium-execute-driver-plugin-9.0.2.tgz::https://registry.npmjs.org/@appium/execute-driver-plugin/-/execute-driver-plugin-9.0.2.tgz
-	sha256sums = 57f48c7b410493877906f605aa00799c3bf788705cda72d88d58e31475f6d380
+	noextract = nodejs-appium-execute-driver-plugin-9.0.3.tgz
+	source = nodejs-appium-execute-driver-plugin-9.0.3.tgz::https://registry.npmjs.org/@appium/execute-driver-plugin/-/execute-driver-plugin-9.0.3.tgz
+	sha256sums = e078a942a1885baa15f9d0f032daeeca6243ed8dd1a02fcb0303799a27c03635
 
 pkgname = nodejs-appium-execute-driver-plugin
