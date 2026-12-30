@@ -5,12 +5,12 @@ _gitname="advanced-weather-widget"
 pkgname="plasma6-applets-advanced-weather-widget"
 _id="org.kde.plasma.${_gitname}"
 pkgdesc="Modern weather widget for KDE Plasma 6"
-pkgver=1.9.3
+pkgver=1.9.4
 pkgrel=1
 arch=('any')
 url="https://github.com/pnedyalkov91/advanced-weather-widget"
-source=("${url}/archive/refs/tags/1.9.3.tar.gz")
-sha256sums=('630cc6d1fd568fde3880b31c986c891821e87d86b7bf0824247d8831992ce934')
+source=("${url}/archive/refs/tags/1.9.4.tar.gz")
+sha256sums=('c48c92e38c999ed395895ffb20c2121b5041737a0a3496b42f695e09d23c1a23')
 
 depends=(
     qt6-location
