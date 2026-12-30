@@ -3,12 +3,12 @@
 pkgname=viewrs-bin
 _pkgname=viewrs
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI"
 arch=('x86_64')
 url="https://github.com/pandaJS404/ViewRS"
 license=('LicenseRef-MITNC-1.0')
-depends=('glibc' 'gcc-libs' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb')
+depends=('glibc' 'libgcc' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb')
 optdepends=('wayland: native Wayland backend'
   'vulkan-icd-loader: Vulkan rendering'
   'libglvnd: EGL/OpenGL runtime'

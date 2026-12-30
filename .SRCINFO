@@ -1,12 +1,12 @@
 pkgbase = viewrs-bin
 	pkgdesc = Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/pandaJS404/ViewRS
 	arch = x86_64
 	license = LicenseRef-MITNC-1.0
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = libxcb
