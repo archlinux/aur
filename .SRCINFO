@@ -1,7 +1,7 @@
 pkgbase = cramino
 	pkgdesc = A fast tool for BAM/CRAM quality evaluation of long reads. https://doi.org/10.1093/bioinformatics/btad311
 	pkgver = 2.1.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/wdecoster/cramino
 	arch = x86_64
 	license = MIT
@@ -9,7 +9,7 @@ pkgbase = cramino
 	makedepends = rust
 	makedepends = cmake
 	makedepends = clang
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = bzip2
 	options = !lto

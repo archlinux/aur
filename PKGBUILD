@@ -1,10 +1,10 @@
 # Maintainer: bipin kumar <kbipinkumar@pm.me>
 pkgname=cramino
 pkgver=2.1.0
-pkgrel=1
+pkgrel=3
 pkgdesc='A fast tool for BAM/CRAM quality evaluation of long reads. https://doi.org/10.1093/bioinformatics/btad311'
 arch=(x86_64)
-depends=('gcc-libs' 'glibc' 'bzip2')
+depends=('libgcc' 'glibc' 'bzip2')
 makedepends=('git' 'rust' 'cmake' 'clang')
 url='https://github.com/wdecoster/cramino'
 license=('MIT')
