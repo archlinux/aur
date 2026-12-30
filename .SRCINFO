@@ -1,6 +1,6 @@
 pkgbase = kaltvox-style-neo
 	pkgdesc = Dark Spotify-inspired UI style (ui.js) for KaltVox
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/KaltVox
 	install = kaltvox-style-neo.install
@@ -8,7 +8,7 @@ pkgbase = kaltvox-style-neo
 	license = GPL-3.0-or-later
 	makedepends = esbuild
 	depends = kaltvox
-	source = kaltvox-0.1.2.tar.gz::https://github.com/BlucherSKK/KaltVox/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = 5b78b298cd114b8687f4cebb02d2b1f98c2ed666675b66bd4714c28c6fca5022
+	source = kaltvox-0.1.3.tar.gz::https://github.com/BlucherSKK/KaltVox/archive/refs/tags/v0.1.3.tar.gz
+	sha256sums = 5a9d75b576204125bbcf46d8e1ca43b45fc8f80fff8f9043588e39d012894436
 
 pkgname = kaltvox-style-neo
