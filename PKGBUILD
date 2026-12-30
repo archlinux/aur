@@ -4,13 +4,14 @@ pkgname=python-ziglang
 _pkgname=ziglang
 _zigver=0.17.1
 pkgver=${_zigver}
-pkgrel=1
+pkgrel=2
 pkgdesc='Zig is a general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software (built from zig-pypi source)'
 arch=('x86_64' 'aarch64')
 url='https://codeberg.org/ziglang/zig-pypi'
 license=('MIT')
 depends=('python')
 makedepends=('python-wheel' 'python-installer')
+options+=(!debug)
 
 # zig-pypi repository snapshot (rolling main branch)
 # Pin to a specific commit hash for reproducible builds
