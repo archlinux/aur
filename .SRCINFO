@@ -1,7 +1,7 @@
 pkgbase = abnt2-ext
 	pkgdesc = ABNT2 extended keyboard
 	pkgver = 3.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/kugland/abnt2ext
 	install = abnt2-ext.install
 	arch = any

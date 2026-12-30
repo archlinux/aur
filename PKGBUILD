@@ -3,7 +3,7 @@
 pkgname=abnt2-ext
 _reponame=abnt2ext
 pkgver=3.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="ABNT2 extended keyboard"
 arch=(any)
 url="https://github.com/kugland/$_reponame"
@@ -37,6 +37,6 @@ package() {
   # Console maps, with a normal Caps Lock and with Caps Lock as Control
   local keymaps="$pkgdir/usr/share/kbd/keymaps/i386/qwerty"
   install -D -m 644 abnt2ext.map "$keymaps/abnt2ext.map"
-  { cat abnt2ext.map; echo "keycode 58 = Control"; } > "$keymaps/abnt2ext-ctrl.map"
-  chmod 644 "$keymaps/abnt2ext-ctrl.map"
+  { cat abnt2ext.map; echo "keycode 58 = Control"; } > "$keymaps/abnt2ext-caps-ctrl.map"
+  chmod 644 "$keymaps/abnt2ext-caps-ctrl.map"
 }

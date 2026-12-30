@@ -7,7 +7,7 @@ post_install() {
     echo ""
     echo "  localectl set-keymap --no-convert abnt2ext"
     echo ""
-    echo "Use abnt2ext-ctrl instead to make Caps Lock act as Control there."
+    echo "Use abnt2ext-caps-ctrl instead to make Caps Lock act as Control there."
     echo ""
 }
 
