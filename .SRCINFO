@@ -1,14 +1,19 @@
 pkgbase = ya-histo-git
 	pkgdesc = QSO counter and statistics from ADIF files (WSJT-X), by Costantino IC8TEM (precompiled)
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/ic8tem/YA-HISTO
 	arch = x86_64
 	arch = aarch64
 	license = GPL3
-	makedepends = curl
 	provides = ya-histo
 	conflicts = ya-histo
+	noextract = ya-histo-0.6.0-1-x86_64.pkg.tar.zst
+	noextract = ya-histo-0.6.0-1-aarch64.pkg.tar.zst
 	options = !strip
+	source_x86_64 = https://github.com/ic8tem/YA-HISTO/releases/download/v0.6.0/ya-histo-0.6.0-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 606222183110e461ab648f7c12b08d83e3faa4fefeb3cd6753f951cd0260c39c
+	source_aarch64 = https://github.com/ic8tem/YA-HISTO/releases/download/v0.6.0/ya-histo-0.6.0-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = d7bf68d61fc0453b36b317129f78a8743b57e8a38372e54af7eaff0cc8ce89b4
 
 pkgname = ya-histo-git
