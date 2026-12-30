@@ -5,7 +5,7 @@
 # Maintainer: tee < teeaur at duck dot com >
 
 pkgname=dgraph-bin
-pkgver=25.5.1
+pkgver=25.5.2
 pkgrel=1
 #pkgdesc='Fast, transactional, distributed graph database'
 #pkgdesc='A high-performance graph database for real-time use cases'
@@ -25,8 +25,8 @@ source=("dgraph-$pkgver.tar.gz::$_git/releases/download/v$pkgver/dgraph-linux-am
         "$_experimental/raw/shiva/contrib/dgraph-contrib/systemd/centos/dgraph-alpha.service"
         "$_experimental/raw/shiva/contrib/dgraph-contrib/systemd/centos/dgraph-zero.service"
         "$_experimental/raw/shiva/contrib/dgraph-contrib/systemd/centos/dgraph-ui.service")
-sha256sums=('f3e7c9d696a35ca2fe7dc4d7cab632f6aa139481abf6cea1e7c6f0b8a3cfd485'
-            'e78d3ee0b97b47ad175e02490b2e3c4fde92d6fa10c953eac5173516c617e46c'
+sha256sums=('663bbbe57f26dd58412a8fc27d7496f61dc6872fb033c2fe552094a0c017052d'
+            '4aeebe32c3ce07e281263cb0b30db5aa51c6a9318eb1d84fa3f337fd388bfb97'
             'c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08'
             '3ae6aa66dc54919f3183ef0abec35ed11122f2ea49fa30c328b376a3fac69afd'
             'b0436225ea1b65e47cea0e4bc039bcf5c795330f352b6333a99e84f5bd000d23'
