@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=lib32-reshade-linux-git
 _pkgname=reshade-linux
-pkgver=6.8.0.1_r5_gea4b56e
+pkgver=6.8.0.1_r6_gc1fce57
 pkgrel=1
 pkgdesc="crosire's ReShade post-processing injector as a native Vulkan layer (32-bit) (git version)"
 arch=('x86_64')
