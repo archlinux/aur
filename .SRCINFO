@@ -1,8 +1,8 @@
 pkgbase = hyprswitch
 	pkgdesc = A CLI/GUI that allows switching between windows in Hyprland
-	pkgver = 6.1.1
+	pkgver = 6.1.2
 	pkgrel = 1
-	url = https://github.com/egnrse/hyprswitch/
+	url = https://codeberg.org/egnrse/hyprswitch/
 	arch = any
 	license = MIT
 	makedepends = cargo
@@ -10,7 +10,7 @@ pkgbase = hyprswitch
 	depends = gtk4-layer-shell
 	depends = gtk4
 	backup = etc/default/hyprswitch
-	source = hyprswitch-6.1.1.tar.gz::https://github.com/egnrse/hyprswitch/archive/refs/tags/v6.1.1.tar.gz
-	sha256sums = 1b69eb62de6664a238334497a2c388ef293b7910600cb4ac34f95c57fdf0b936
+	source = hyprswitch-6.1.2.tar.gz::https://codeberg.org/egnrse/hyprswitch/archive/v6.1.2.tar.gz
+	sha256sums = 7deff7cfb2a14565e8ee44ba60fc4e11f806ad5fd5d4bc5ea96d32627f8791c9
 
 pkgname = hyprswitch
