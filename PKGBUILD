@@ -2,7 +2,7 @@
 
 pkgname=updates
 _npmname=updates
-pkgver=20.1.0
+pkgver=20.1.1
 pkgrel=1
 pkgdesc="Update npm, uv, cargo, go, docker and Actions dependencies"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/updates-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('221ee66b2c4e5abef8156ebf60c602d3c3e62e67094ea90e71ad4384ba70b563')
+sha256sums=('c3be4535505a687636275aa4dd53565b0fee5b7b269010411d79af4323c0453c')
 
 package() {
   npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
