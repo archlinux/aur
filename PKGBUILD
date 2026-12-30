@@ -6,7 +6,7 @@
 # optional sudo approval service (docs/sudo-approver.md).
 # pacman updates them: they are built without the tag direct_download.
 pkgname=workfort
-pkgver=0.152.0
+pkgver=0.152.1
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -36,7 +36,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4d24fd6c8dee1b59965c791f2c0e7e699aa1696c0bd80797559ad305fb47c92f')
+sha256sums=('6a3b32cca25411504919bd890717c78f1fe4b963b4a28653c6eb174e7ba2888a')
 
 # User tool managers (mise) put shims ahead of /usr/bin, which would build with
 # other versions, or fail on config files they don't trust. Build with the Arch
