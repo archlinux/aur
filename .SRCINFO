@@ -1,6 +1,6 @@
 pkgbase = benchscope-git
 	pkgdesc = Low-latency viewer for USB microscopes on the electronics repair bench
-	pkgver = 0.1.0.r0.gd69fc09
+	pkgver = 0.1.0.r5.gdd3b011
 	pkgrel = 1
 	url = https://github.com/hydranix/benchscope
 	arch = x86_64

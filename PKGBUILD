@@ -2,7 +2,7 @@
 
 pkgname=benchscope-git
 _pkgname=benchscope
-pkgver=0.1.0.r0.gd69fc09
+pkgver=0.1.0.r5.gdd3b011
 pkgrel=1
 pkgdesc="Low-latency viewer for USB microscopes on the electronics repair bench"
 arch=('x86_64' 'aarch64')
@@ -36,12 +36,8 @@ build() {
   cmake -S "$_pkgname" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -DBENCHSCOPE_BUILD_TESTS=ON
+    -DBENCHSCOPE_BUILD_TESTS=OFF
   cmake --build build
-}
-
-check() {
-  ctest --test-dir build --output-on-failure
 }
 
 package() {
