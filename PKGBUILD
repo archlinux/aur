@@ -1,6 +1,6 @@
 # Maintainer: Leo <i@hardrain980.com>
 pkgname=qbittorrent-enhanced-nox
-pkgver=5.3.1.10
+pkgver=5.3.2.10
 pkgrel=1
 pkgdesc="A bittorrent client powered by C++, Qt and libtorrent (Enhanced Edition), w/o GUI"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
 	"qbittorrent-nox.tmpfiles"
 )
 sha256sums=(
-	'7eb7778f013a38bdc4fe21f000556d5f92138a1c157a1b8c4c7e46c2f1261458'
+	'43d3af0473380e49f673298044a10c1a35aa37ee72c98d444045ed0c77cc37b4'
 	'SKIP'
 	'SKIP'
 	'SKIP'
