@@ -2,9 +2,9 @@
 
 _suffix=tytan652
 pkgname="obs-studio-${_suffix}"
-_pkgver=33.0.2
+_pkgver=33.1.0
 pkgver="${_pkgver//-/_}"
-pkgrel=2
+pkgrel=1
 pkgdesc="Free and open source software for video recording and live streaming. With everything except service integrations. Plus my bind interface PR, and sometimes backported fixes"
 arch=("x86_64" "aarch64")
 url="https://github.com/obsproject/obs-studio"
@@ -82,6 +82,7 @@ makedepends=(
   "uthash" # Deps of libobs (headers-only lib)
   "nlohmann-json" # Deps of Websocket plugin (headers-only lib)
   "swig" # Deps of Scripting plugin
+  "vst3sdk" # Deps of VST3 plugin
   "websocketpp" # Deps of Websocket plugin (headers-only lib)
 )
 optdepends=(
@@ -160,6 +161,8 @@ build() {
     -DCMAKE_COMPILE_WARNING_AS_ERROR=OFF \
     -DCMAKE_INCLUDE_PATH="/usr/include/mbedtls3;/usr/include" \
     -DMbedTLS_ROOT="/usr/lib/mbedtls3/cmake/MbedTLS" \
+    -DENABLE_VST3=ON \
+    -DSTEINBERG_VST3_PATH="/usr/src/vst3sdk" \
     -Wno-dev
 
   cmake --build build
