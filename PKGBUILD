@@ -16,7 +16,7 @@
 # is an absolute symlink — safe by design.
 
 pkgname=c0wrk
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc='Desktop AI coding-agent built with Wails (Go + React) — CPU flavor, upstream release binaries'
 arch=(x86_64 aarch64)
@@ -32,13 +32,13 @@ options=(!strip)
 # entry is local. Kept on single lines — bump-release.sh rewrites these arrays
 # wholesale.
 source=("LICENSE::$url/raw/v$pkgver/LICENSE" 'c0wrk.desktop' 'c0wrk.png')
-sha256sums=('26a0f4863f365c987a6762b0a48e987136543118989b2f00f2d57c70a45ffd15' '817980d6896b98a304ade9b151125408e83bdc00c0e7f006eb5f6d7bb486fe62' '7004f261089ce6744435156a4c6952e2d4d87ad6eec1a1a9af347ae6a1f76938')
+sha256sums=('26a0f4863f365c987a6762b0a48e987136543118989b2f00f2d57c70a45ffd15' '817980d6896b98a304ade9b151125408e83bdc00c0e7f006eb5f6d7bb486fe62' '9a360f641a6ae2801d2a3e47a1ff093808c2d3623d67d6b33c4b5b8555c8f34c')
 
 source_x86_64=("c0wrk-desktop-$pkgver-linux-amd64.tar.gz::$url/releases/download/v$pkgver/c0wrk-desktop-linux-amd64.tar.gz")
-sha256sums_x86_64=('2766bdd0fc8f165e8e4c27290ecaf12e4e08692826a313c1dcc284db916a7623')
+sha256sums_x86_64=('5ab61d519d41a5e8da8901137cc6c69fdc31d6e18eeed75b5eb4bcec658dac6c')
 
 source_aarch64=("c0wrk-desktop-$pkgver-linux-arm64.tar.gz::$url/releases/download/v$pkgver/c0wrk-desktop-linux-arm64.tar.gz")
-sha256sums_aarch64=('ad9500a5ee628b6bc66425a9bea486721dbfaf279b59b34af91dae0c1019792c')
+sha256sums_aarch64=('ea06065825b7f6a77e34e5810ff1ca1c3f9807df0d39a4730ccfc6846431b088')
 
 package() {
   cd "$srcdir"
