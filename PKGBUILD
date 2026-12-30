@@ -1,5 +1,5 @@
 pkgname=uefictl
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Show the motherboard firmware (UEFI or legacy BIOS) settings as the setup menu shows them"
 arch=('x86_64')
@@ -9,8 +9,8 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 conflicts=('uefictl-git' 'uefictl-bin')
 options=('!debug' '!lto')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8481147242e5f8a52acd842667eac14f9fcdf2b15b99c1ad87c48ba7f24dbff8')
+source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('25c650f825b331b49922ccbab37c0bb523cfeececbd3a081913246b7d8eedcde')
 
 prepare() {
   cd "uefictl-${pkgver}"
