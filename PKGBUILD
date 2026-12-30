@@ -2,7 +2,7 @@
 
 pkgname=easyshot
 _repo=mah3uz/easyshot
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Screenshot, annotation and screen-recording app for Linux/Wayland'
 install=easyshot.install
@@ -14,7 +14,7 @@ depends=(
   'vulkan-icd-loader' 'fontconfig' 'freetype2' 'dbus' 'alsa-lib' 'hicolor-icon-theme'
   'gstreamer' 'gst-plugins-base-libs' 'gst-plugins-good' 'gst-libav'
 )
-makedepends=('rustup')
+makedepends=('rustup' 'cmake' 'clang')
 optdepends=(
   'gpu-screen-recorder: fastest screen recording'
   'wf-recorder: screen recording on wlroots compositors'
@@ -30,7 +30,7 @@ provides=('easyshot')
 conflicts=('easyshot-bin')
 options=('!lto' '!strip' '!debug')
 source=("$pkgname-$pkgver.tar.zst::https://github.com/$_repo/releases/download/v$pkgver/$pkgname-$pkgver-vendored.tar.zst")
-sha256sums=('a0ff25b1ecedc51b052bb5d9692c0053c15e19c16eb54f3a91e8f8fa641bc97f')
+sha256sums=('2e746392dcf4643920dda3da45d7c4d104ade94eadbdf5fb070e35d921e74316')
 
 _toolchain() { sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml; }
 
@@ -45,13 +45,14 @@ build() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=$(_toolchain) EASYSHOT_RELEASE=1 CARGO_TARGET_DIR=target
   export RUSTFLAGS="--remap-path-prefix=$srcdir=/build --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$HOME/.rustup=/rustup"
-  cargo build --frozen --release -p easyshot --features sound,player,evdev-input
+  cargo build --frozen --release -p easyshot --features sound,player,evdev-input,studio
   packaging/stage.sh target/release . "$srcdir/stage"
 }
 
 package() {
   cd stage
   install -Dm755 easyshot -t "$pkgdir/usr/bin"
+  cp -P --no-preserve=ownership estudio "$pkgdir/usr/bin/"
   install -d "$pkgdir/usr/share/icons"
   cp -r --no-preserve=ownership icons/hicolor "$pkgdir/usr/share/icons/"
   install -Dm644 applications/*.desktop -t "$pkgdir/usr/share/applications"
@@ -59,8 +60,10 @@ package() {
   install -Dm644 dbus/*.service -t "$pkgdir/usr/share/dbus-1/services"
   install -Dm644 metainfo/*.metainfo.xml -t "$pkgdir/usr/share/metainfo"
   install -Dm644 completions/easyshot.bash "$pkgdir/usr/share/bash-completion/completions/easyshot"
+  install -Dm644 completions/easyshot.bash "$pkgdir/usr/share/bash-completion/completions/estudio"
   install -Dm644 completions/easyshot.zsh "$pkgdir/usr/share/zsh/site-functions/_easyshot"
   install -Dm644 completions/easyshot.fish -t "$pkgdir/usr/share/fish/vendor_completions.d"
+  install -Dm644 completions/easyshot.fish "$pkgdir/usr/share/fish/vendor_completions.d/estudio.fish"
   install -Dm644 MANUAL.md CHANGELOG.md -t "$pkgdir/usr/share/doc/$pkgname"
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
   cp -r --no-preserve=ownership LICENSES "$pkgdir/usr/share/licenses/$pkgname/"
