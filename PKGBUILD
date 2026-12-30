@@ -1,7 +1,7 @@
 # Maintainer: Amin Vakil <info AT aminvakil DOT com>
 
 pkgname=paqet
-pkgver=1.0.0_alpha.21
+pkgver=1.0.0_alpha.22
 pkgrel=1
 pkgdesc="Ferries Packets Across Forbidden Boundaries"
 arch=("any")
@@ -10,7 +10,7 @@ license=("MIT")
 depends=("libpcap")
 makedepends=("git" "go")
 source=("git+${url}.git#tag=v${pkgver//_/-}")
-sha256sums=('0fc47f081244014ef65f68d42e100cff33dbb1e2b7267880af5870f078dff8a1')
+sha256sums=('89bae27f79d495efdc0b45ae9a2ae88040c23c4ea18c66a152cb6482fc2cdd48')
 
 prepare() {
   cd "${srcdir}/${pkgname}"

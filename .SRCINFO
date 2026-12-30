@@ -1,6 +1,6 @@
 pkgbase = paqet
 	pkgdesc = Ferries Packets Across Forbidden Boundaries
-	pkgver = 1.0.0_alpha.21
+	pkgver = 1.0.0_alpha.22
 	pkgrel = 1
 	url = https://github.com/hanselime/paqet
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = paqet
 	makedepends = git
 	makedepends = go
 	depends = libpcap
-	source = git+https://github.com/hanselime/paqet.git#tag=v1.0.0-alpha.21
-	sha256sums = 0fc47f081244014ef65f68d42e100cff33dbb1e2b7267880af5870f078dff8a1
+	source = git+https://github.com/hanselime/paqet.git#tag=v1.0.0-alpha.22
+	sha256sums = 89bae27f79d495efdc0b45ae9a2ae88040c23c4ea18c66a152cb6482fc2cdd48
 
 pkgname = paqet
