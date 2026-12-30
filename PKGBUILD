@@ -1,6 +1,6 @@
 # Maintainer: blucher <rus.bondarenko2007@gmail.com>
 pkgname=kaltvox
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc='Fast local desktop music player built with Rust and Tauri'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('xdg-desktop-portal: native folder chooser dialog')
 provides=('kaltvox')
 conflicts=('kaltvox-bin')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/BlucherSKK/KaltVox/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5a9d75b576204125bbcf46d8e1ca43b45fc8f80fff8f9043588e39d012894436')
+sha256sums=('155c7a7cb86fd48e925fa2ec02b9bd9061ec6b39d0d05eaacc2490c2f900eb31')
 
 prepare() {
     cd "KaltVox-${pkgver}"
