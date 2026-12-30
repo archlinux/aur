@@ -1,0 +1,61 @@
+diff --git a/vendor/androp/Sources/huawei_runtime.py b/vendor/androp/Sources/huawei_runtime.py
+index 551d656..f6175d9 100644
+--- a/vendor/androp/Sources/huawei_runtime.py
++++ b/vendor/androp/Sources/huawei_runtime.py
+@@ -629,6 +629,14 @@ class HuaweiRuntime:
+                         except (OSError, ValueError): pass
+                         raise
+                 if output.exists(): state = json.loads(output.read_text())
++                # LOCAL DEBUG: persist failed child state for diagnosis (upstream drops it with the temp dir).
++                if not state.get('dfile_transfer_done_received'):
++                    try:
++                        dbg = Path(os.path.expanduser('~/.cache/huawei-share-debug'))
++                        dbg.mkdir(parents=True, exist_ok=True)
++                        (dbg / 'last-send-state.json').write_text(json.dumps(state, indent=1, default=str))
++                    except OSError:
++                        pass
+                 if state.get('status') == 'receiver_declined_or_cancelled':
+                     # Phones set to "devices shared with" reject unknown senders with no prompt.
+                     raise TransferError(t('The phone cancelled the transfer.', '对方已取消传输。') if state.get('receiver_accepted') else
+diff --git a/vendor/androp/scripts/huawei-transfer-probe.py b/vendor/androp/scripts/huawei-transfer-probe.py
+index 985c00c..e25e72a 100644
+--- a/vendor/androp/scripts/huawei-transfer-probe.py
++++ b/vendor/androp/scripts/huawei-transfer-probe.py
+@@ -217,19 +217,29 @@ def send_file_preview(process, device_hash, session_key, byte_key, filenames, re
+     # before previewOK. Petal handles that notification separately. Discard
+     # only this bounded, authenticated auxiliary payload; never save it or
+     # mistake it for approval to transmit the files.
+-    for _ in range(4):
++    for _ in range(8):
+         _, _, response = framing.read_bytes(process, byte_key)
+         body = decrypt_frame(auth.frame(9, 0, response), session_key)
+         result.setdefault('file_preview_responses', []).append(summarize_control(body))
+         save()
++        print(json.dumps(result['file_preview_responses'][-1]), flush=True)
+         commands = tlvs(body)
+-        if commands == [(1, auth.tlv(8, b'previewOK'))]:
+-            result['file_preview_ack_verified'] = True
+-            save()
+-            return
+-        fields = tlvs(commands[0][1]) if len(commands) == 1 and commands[0][0] == 1 else []
+-        if len(fields) != 1 or fields[0][0] != 15 or len(fields[0][1]) > 65536:
+-            raise ValueError('file preview was not acknowledged')
++        # LOCAL COMPAT: newer HarmonyOS receivers (e.g. Mate 80 / HarmonyOS 6)
++        # may join extra sibling fields onto the command-1 notification. Accept
++        # previewOK / avatar by presence within a single command-1 field rather
++        # than exact equality; still authenticated and size-bounded. The exact
++        # MatePad frames remain a subset of what this accepts.
++        if len(commands) == 1 and commands[0][0] == 1:
++            fields = tlvs(commands[0][1])
++            if any(tag == 8 and value == b'previewOK' for tag, value in fields):
++                result['file_preview_ack_verified'] = True
++                save()
++                return
++            # LOCAL COMPAT: phones send a large avatar notification (tag 15)
++            # before previewOK; Mate 80 / HarmonyOS 6 sent ~114 KB here.
++            if any(tag == 15 and len(value) <= 1024 * 1024 for tag, value in fields):
++                continue
++        raise ValueError('file preview was not acknowledged')
+     raise ValueError('file preview acknowledgement limit exceeded')
+ 
+ 

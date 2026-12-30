@@ -1,0 +1,16 @@
+[Unit]
+Description=Huawei Share local network service
+Documentation=https://github.com/Octopustank/huawei-share-linux
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/share/huawei-share-linux
+ExecStart=/usr/bin/huawei-share-daemon
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=2
+Slice=app.slice
+
+[Install]
+WantedBy=default.target

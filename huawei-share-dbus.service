@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=io.github.octopustank.HuaweiShare
+Exec=/usr/bin/huawei-share-daemon
+SystemdService=huawei-share.service
