@@ -1,6 +1,6 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 pkgname=pg_rum-git
-pkgver=1.3.15.r35.gc341a57
+pkgver=1.3.15.r36.g06b2407
 pkgrel=1
 pkgdesc='RUM access method for PostgreSQL - inverted index with additional information in posting lists (git version)'
 arch=('x86_64')
