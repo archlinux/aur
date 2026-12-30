@@ -2,7 +2,7 @@
 
 _appname=quota_warning
 pkgname=nextcloud-app-quota-warning
-pkgver=1.25.0
+pkgver=1.25.1
 pkgrel=1
 pkgdesc="Send notifications to users when they have reached 85, 90 and 95% of their quota."
 arch=('any')
@@ -10,7 +10,7 @@ url="https://github.com/nextcloud/quota_warning"
 license=('AGPL-3.0-or-later')
 makedepends=('yq' 'rsync')
 source=("${_appname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha512sums=('32f63f50423aad115af1302fb23827465714bfb6d5c5db2909df80e40d3bb0f4e2e871ff04e3838872db3778b9c7bf9844e098a203835df36b8d537b68367fa1')
+sha512sums=('a83f2f54742212e302401e978befdb19b230a56a188bcaaaa6dc9784fca88d5a20e5a44bdbcae733225a7a64e14d70cfd428b44bea7877469a697ea52867e2c7')
 
 # BEGIN Boilerplate nextcloud version calculation adopted from other packages
 _get_nextcloud_versions() {
