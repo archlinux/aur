@@ -1,6 +1,6 @@
 pkgbase = sysmanage-agent
 	pkgdesc = Cross-platform system management agent for SysManage
-	pkgver = 3.16.1.71
+	pkgver = 3.16.1.73
 	pkgrel = 1
 	url = https://github.com/bceverly/sysmanage-agent
 	install = sysmanage-agent.install
@@ -26,7 +26,7 @@ pkgbase = sysmanage-agent
 	options = !debug
 	backup = etc/sysmanage-agent.yaml
 	backup = etc/sysmanage-agent-helper.json
-	source = sysmanage-agent-3.16.1.71.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v3.16.1.71.tar.gz
-	sha256sums = 6285bec5966b40e4e7378bd8f22adc0b35716bb06a02341960ba12552be05afb
+	source = sysmanage-agent-3.16.1.73.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v3.16.1.73.tar.gz
+	sha256sums = 120ad53974fff848a68f73722f80b26d2052b6407d41863501a664f6ff211604
 
 pkgname = sysmanage-agent
