@@ -1,7 +1,7 @@
 pkgbase = bayestraits
 	pkgdesc = A computer package for performing analyses of trait evolution among groups of species for which a phylogeny or sample of phylogenies is available
 	pkgver = 5.0.4
-	pkgrel = 1
+	pkgrel = 3
 	url = http://www.evolution.reading.ac.uk/BayesTraits.html
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -17,7 +17,6 @@ pkgname = bayestraits
 	depends = gsl
 	depends = cblas
 	depends = glibc
-	depends = gcc-libs
 
 pkgname = bayestraits-mpi
 	depends = nlopt
@@ -25,4 +24,4 @@ pkgname = bayestraits-mpi
 	depends = gsl
 	depends = cblas
 	depends = glibc
-	depends = gcc-libs
+	depends = libgomp
