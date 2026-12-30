@@ -1,5 +1,5 @@
 pkgname=niri_window_buttons
-pkgver=0.4.10
+pkgver=0.4.11
 pkgrel=1
 pkgdesc="A Waybar module for displaying and managing traditional window buttons in the Niri compositor"
 arch=('x86_64')
@@ -8,7 +8,7 @@ license=('GPL-3.0-or-later')
 depends=('niri' 'waybar' 'gtk3' 'libpulse')
 makedepends=('rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/adelmonte/niri_window_buttons/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c13af7a53a0dcd550927a8b2328714daf4ae725add6c01c3730f129844fa38de')
+sha256sums=('e12a566344f828938cdcbbfd918fdfbec44ac7f788134d9b3d99e198c7e4bbf9')
 
 build() {
   cd "$srcdir/niri_window_buttons-$pkgver"
