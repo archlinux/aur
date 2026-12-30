@@ -1,6 +1,6 @@
 pkgbase = emeraldian-bin
 	pkgdesc = A terminal UI for your Obsidian vault: live-preview notes, backlinks, images, a force-directed graph and an assistant
-	pkgver = 0.10.4
+	pkgver = 0.10.6
 	pkgrel = 1
 	url = https://github.com/iamrohithrnair/emeraldian
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = emeraldian-bin
 	provides = emeraldian
 	conflicts = emeraldian
 	options = !strip
-	source_x86_64 = emeraldian-x86_64-0.10.4.tgz::https://github.com/iamrohithrnair/emeraldian/releases/download/v0.10.4/emeraldian-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d20e87683a2dc26a092e1c771135f1187b6a8902a85c912476ae4c91f6976f8f
-	source_aarch64 = emeraldian-aarch64-0.10.4.tgz::https://github.com/iamrohithrnair/emeraldian/releases/download/v0.10.4/emeraldian-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 30044ff4bbf43273d90247030721c3b4fe81935acff265375cbf1e766ef28caa
+	source_x86_64 = emeraldian-x86_64-0.10.6.tgz::https://github.com/iamrohithrnair/emeraldian/releases/download/v0.10.6/emeraldian-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 54f8ab3a38ddd54130ac16dd175ae952f1bd8895fef3151676a73be68d576da0
+	source_aarch64 = emeraldian-aarch64-0.10.6.tgz::https://github.com/iamrohithrnair/emeraldian/releases/download/v0.10.6/emeraldian-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = c66f3a377bfe630948534848da9275340885f201dccf80273b679a629e6d8261
 
 pkgname = emeraldian-bin
