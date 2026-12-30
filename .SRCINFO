@@ -1,0 +1,14 @@
+pkgbase = verdictan-sdk
+	pkgdesc = C and C++ clients for the Verdictan gateway and control-plane API
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://verdictan.com/docs/api/
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = curl
+	depends = glibc
+	source = verdictan-sdk-0.1.2.tar.gz::https://github.com/verdictan/sdk/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = 7b6c13cdb3eef32252329865902023121aec2ec4e5d4f742ddd254caa2e28db3
+
+pkgname = verdictan-sdk
