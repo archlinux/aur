@@ -1,6 +1,6 @@
 # Maintainer: Denis Kopin <deng@lixun.app>
 pkgname=lixun
-pkgver=0.7.10
+pkgver=0.7.13
 pkgrel=1
 pkgdesc="Spotlight-like launcher for Linux (core: daemon, gui, cli, preview)"
 arch=('x86_64')
@@ -32,9 +32,9 @@ optdepends=(
 )
 makedepends=('cargo' 'clang' 'cmake' 'protobuf')
 conflicts=('lixun-bin' 'lupa' 'lupa-bin')
-_commit=8e7e8d5a9fba14df49c24a40a3abcd04eb9c1371
+_commit=0a714ab0e77128901f52cc64131e39f9a7ffc1bf
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dengkeping/lixun/archive/$_commit.tar.gz")
-sha256sums=('a85f4e04fcf1705c7d41f8eed5e4d29cdc71af363df8e4e565a6f600434fc9dc')
+sha256sums=('1ff3673a6f9a2e74cdd5096a593583b2dc9bff6a3812c20a5beb24356b5337c7')
 
 prepare() {
   cd "$srcdir/lixun-$_commit"
