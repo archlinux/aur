@@ -2,7 +2,7 @@
 # Installs the prebuilt twofold binaries from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-twofold-bin
 _app=twofold
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Before and after side by side, for reviewing what an AI agent changed in pages, pictures and games (prebuilt binaries)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-twofold')
 conflicts=('soroi-twofold')
 options=('!debug' '!strip')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('11a6d7bcc31cf69ba697d9d99e3740d530942fee39cc5b4be054dec141587b76')
+sha256sums_x86_64=('2fdded0f4cb214c8118c06cf6640d59dadad88bb008f53aed9e1aebb3dc26caf')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"

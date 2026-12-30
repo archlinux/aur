@@ -1,6 +1,6 @@
 pkgbase = soroi-twofold-bin
 	pkgdesc = Before and after side by side, for reviewing what an AI agent changed in pages, pictures and games (prebuilt binaries)
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = soroi-twofold-bin
 	conflicts = soroi-twofold
 	options = !debug
 	options = !strip
-	source_x86_64 = twofold-0.2.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/twofold-v0.2.1/twofold-v0.2.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 11a6d7bcc31cf69ba697d9d99e3740d530942fee39cc5b4be054dec141587b76
+	source_x86_64 = twofold-0.3.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/twofold-v0.3.0/twofold-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2fdded0f4cb214c8118c06cf6640d59dadad88bb008f53aed9e1aebb3dc26caf
 
 pkgname = soroi-twofold-bin
