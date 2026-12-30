@@ -4,7 +4,7 @@
 pkgbase=edlib
 pkgname=('edlib' 'python-edlib')
 pkgver=1.3.9.post1
-pkgrel=1
+pkgrel=3
 pkgdesc='Lightweight, super fast C/C++ (& Python) library for sequence alignment using edit (Levenshtein) distance'
 arch=(x86_64)
 url=https://github.com/Martinsos/edlib
@@ -49,7 +49,7 @@ check() {
 }
 
 package_edlib() {
-    depends=('glibc' 'gcc-libs')
+    depends=('glibc' 'libgcc' 'libstdc++')
     pkgdesc='Lightweight, super fast C/C++ library for sequence alignment using edit (Levenshtein) distance'
 	cd "${srcdir}/${pkgbase}-${pkgver}"
 	install -vDm 644 README.md -t "${pkgdir}/usr/share/doc/${pkgbase}"
@@ -59,7 +59,7 @@ package_edlib() {
 
 package_python-edlib() {
 	pkgdesc="Python bindings for edlib"
-    depends=('python' 'glibc' 'gcc-libs' 'edlib')
+    depends=('python' 'glibc' 'libgcc' 'libstdc++' 'edlib')
 
 	cd "${srcdir}/${pkgbase}-${pkgver}/bindings/python"
 	python -m installer --destdir="${pkgdir}" dist/*.whl
