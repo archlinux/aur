@@ -6,7 +6,7 @@
 _pkgname=ugene
 pkgname='ugene'
 pkgver=53.1
-pkgrel=2
+pkgrel=4
 pkgdesc='A free open-source cross-platform bioinformatics software'
 arch=('x86_64')
 url='http://ugene.net'
@@ -19,7 +19,6 @@ depends=(
   qt5-svg
   qt5-websockets
   qt5-networkauth
-  gcc-libs
   glibc
   libx11
   libxext
