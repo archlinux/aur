@@ -1,6 +1,6 @@
 pkgbase = surd
 	pkgdesc = Exact calculator with numbers of any size, for the desktop and the command line
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/SoleSoul/surd
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = surd
 	depends = glibc
 	depends = libgcc
 	depends = hicolor-icon-theme
-	source = surd-0.1.0.tar.gz::https://github.com/SoleSoul/surd/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = ddec032e2f84ba9c09ee1629f806a1a3535e884d7b27d71764b42115adf271ba
+	source = surd-0.1.1.tar.gz::https://github.com/SoleSoul/surd/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = bcb0616fbfd15f8a6ce008fda8637e76c157b7791b40c61abb3022352392d7a6
 
 pkgname = surd
