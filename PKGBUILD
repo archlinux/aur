@@ -2,7 +2,7 @@
 # Maintainer: Gaurav Gosain <itsgauravgosain@gmail.com>
 
 pkgname='tuios-bin'
-pkgver=0.13.3
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='Terminal UI Operating System - A terminal-based window manager with tmux-style keybindings'
 url='https://github.com/Gaurav-Gosain/tuios'
@@ -12,20 +12,20 @@ provides=('tuios')
 conflicts=('tuios')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tuios_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('e8031f3653766480a4c9da05b57d5ec331b31c022284926126b8dea0f3521225')
+sha256sums_aarch64=('2fb0ce4988000ac3b4d2db954cc33e2ad9018c46b5f5a320667eb7176a0d4dd8')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tuios_${pkgver}_Linux_armv7.tar.gz")
-sha256sums_armv7h=('b1a15632f90004c54d4d4b6484468bb725c867c9da8ed40d0f8d01eabbd9e050')
+sha256sums_armv7h=('51e1c7578f0e5cfdafe362b8ef8769550de22937333551b37de859d0d37963d0')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tuios_${pkgver}_Linux_i386.tar.gz")
-sha256sums_i686=('751ac74ae0d5e6ba3190d66259ed2d508316fb2be21f54cb326cb52fd24e1bfa')
+sha256sums_i686=('4213d2a579d61c905eb6b14728b185ec98ade2ad27259b135ddf9aa7d17f4062')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tuios_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('7bf679bf35c5585f4f4a21aa3f9e9a270c5143f19c6c0c15c851e4cb149e724c')
+sha256sums_x86_64=('bf4ed6c2bf1178c48a04ffa695b1fd94d0dbdda395a40c18058bf23aec8874a5')
 
 package() {
   # bin
-  install -Dm755 "./tuios" "${pkgdir}/usr/bin/tuios"
+  install -Dm555 "./tuios" "${pkgdir}/usr/bin/tuios"
 
   # license
   install -Dm644 "./LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
