@@ -1,6 +1,6 @@
 pkgbase = genv-bin
 	pkgdesc = Track, sync, and reproduce your software environment across Linux, macOS, and WSL2.
-	pkgver = 4.8.3
+	pkgver = 4.8.4
 	pkgrel = 1
 	url = https://github.com/ks1686/genv
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = genv-bin
 	license = MIT
 	provides = genv
 	conflicts = genv
-	source_x86_64 = https://github.com/ks1686/genv/releases/download/v4.8.3/genv_4.8.3_linux_amd64.tar.gz
-	sha256sums_x86_64 = 5bdfca538a709d4e83a6cc1ac4e1098445f1aab5e0d176ed22deb5479e09bf2f
-	source_aarch64 = https://github.com/ks1686/genv/releases/download/v4.8.3/genv_4.8.3_linux_arm64.tar.gz
-	sha256sums_aarch64 = a7f23002e740379231855136782a06ea333e161cad746cdf4e59059b0972ad55
+	source_x86_64 = https://github.com/ks1686/genv/releases/download/v4.8.4/genv_4.8.4_linux_amd64.tar.gz
+	sha256sums_x86_64 = 42e2845a2a020124c0e691b60f70f7f991c10bdde5257451e5e53c34fc11564d
+	source_aarch64 = https://github.com/ks1686/genv/releases/download/v4.8.4/genv_4.8.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = f91547fcc6440804dc594309bef4b8d3e4f1119885b45221049aff34d6c8a6c5
 
 pkgname = genv-bin
