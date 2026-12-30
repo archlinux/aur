@@ -11,11 +11,10 @@
  
 --- a/src/app/CMakeLists.txt
 +++ b/src/app/CMakeLists.txt
-@@ -180,7 +180,16 @@
-     view_engine.cpp
-     voice_audition.cpp
+@@ -216,6 +216,15 @@
+     zip_archive.cpp
  )
--target_include_directories(emerick_app PUBLIC include)
+ target_include_directories(emerick_app PUBLIC include)
 +
 +target_include_directories(emerick_app BEFORE PRIVATE
 +    /usr/include/lua5.4
@@ -25,16 +24,15 @@
 +pkg_check_modules(LUA54 REQUIRED IMPORTED_TARGET lua54)
 +pkg_check_modules(TREE_SITTER_LUA REQUIRED IMPORTED_TARGET tree-sitter-lua)
 +pkg_check_modules(TREE_SITTER REQUIRED IMPORTED_TARGET tree-sitter)
-+
  qt_add_resources(emerick_app example_scripts
      PREFIX /
      BASE ${PROJECT_SOURCE_DIR}
-@@ -192,7 +201,7 @@
- qt_add_resources(emerick_app dexed_cartridges PREFIX /dexed BASE ${dexed_cartridges_SOURCE_DIR} FILES ${dexed_cartridges})
- target_compile_definitions(emerick_app PRIVATE EMERICK_VERSION="${PROJECT_VERSION}" SOL_PRINT_ERRORS=0)
+@@ -235,7 +244,7 @@
+     target_sources(emerick_app PRIVATE microphone_access_other.cpp)
+ endif()
  target_link_libraries(emerick_app
--    PRIVATE lua54 sol2::sol2 tree_sitter_lua PkgConfig::SNDFILE libremidi Qt6::GuiPrivate emerick_sampler_params
-+    PRIVATE PkgConfig::LUA54 sol2::sol2 PkgConfig::TREE_SITTER_LUA PkgConfig::TREE_SITTER PkgConfig::SNDFILE libremidi Qt6::GuiPrivate emerick_sampler_params
+-    PRIVATE lua54 sol2::sol2 tree_sitter_lua PkgConfig::SNDFILE libremidi Qt6::GuiPrivate emerick_sampler_params miniz
++    PRIVATE PkgConfig::LUA54 sol2::sol2 PkgConfig::TREE_SITTER_LUA PkgConfig::TREE_SITTER PkgConfig::SNDFILE libremidi Qt6::GuiPrivate emerick_sampler_params miniz
      PUBLIC Qt6::Core Qt6::Gui Qt6::Network Qt6::Quick Qt6::HttpServer emerick_core emerick_model emerick_engine
          emerick_view_data nlohmann_json::nlohmann_json)
  emerick_target(emerick_app)
@@ -117,14 +115,15 @@
      }
 --- a/src/engine/CMakeLists.txt
 +++ b/src/engine/CMakeLists.txt
-@@ -53,9 +53,19 @@
- target_include_directories(emerick_engine PUBLIC include)
+@@ -36,9 +36,19 @@
+ endif()
+ target_include_directories(emerick_engine PUBLIC include PRIVATE ${emerick_runtime_private_include})
  target_link_libraries(emerick_engine
-     PUBLIC emerick_core emerick_effects
--    PRIVATE libremidi readerwriterqueue PkgConfig::SNDFILE clap-helpers vst3_sdk ${CMAKE_DL_LIBS})
+     PUBLIC emerick_runtime
+-    PRIVATE libremidi readerwriterqueue PkgConfig::SNDFILE clap-helpers vst3_sdk rubberband ${CMAKE_DL_LIBS})
 +    PRIVATE libremidi PkgConfig::SNDFILE sdk_hosting ${CMAKE_DL_LIBS})
  emerick_target(emerick_engine)
- 
+
 +target_include_directories(emerick_engine PRIVATE
 +    /usr/include/readerwriterqueue
 +    /usr/include/miniaudio
@@ -137,8 +136,7 @@
 +
  add_executable(emerick-plugin-scanner scanner/plugin_scanner.cpp)
  target_link_libraries(emerick-plugin-scanner PRIVATE emerick_engine nlohmann_json::nlohmann_json)
- # MinGW's libstdc++ keeps std::print's Windows console support in a separate library.
-@@ -120,7 +130,7 @@
+@@ -106,7 +116,7 @@
          else()
              add_library(${name} MODULE tests/vst3/gain_plugin_test.cpp)
          endif()
@@ -169,13 +167,59 @@
  if(APPLE)
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -14,14 +14,112 @@
- option(EMERICK_BUILD_TESTS "Build unit tests" ON)
- option(EMERICK_VIEWER "Build only the read-only viewer and the layers it needs" OFF)
+@@ -32,14 +32,158 @@
+     endif()
+ endif()
  
 -include(cmake/Dependencies.cmake)
  include(cmake/Warnings.cmake)
  
++find_path(ONNXRUNTIME_INCLUDE_DIR
++    NAMES onnxruntime_cxx_api.h
++    PATH_SUFFIXES onnxruntime
++    REQUIRED
++)
++
++find_library(ONNXRUNTIME_LIBRARY
++    NAMES onnxruntime
++    REQUIRED
++)
++
++add_library(onnxruntime SHARED IMPORTED GLOBAL)
++set_target_properties(onnxruntime PROPERTIES
++    IMPORTED_LOCATION "${ONNXRUNTIME_LIBRARY}"
++    INTERFACE_INCLUDE_DIRECTORIES "${ONNXRUNTIME_INCLUDE_DIR}"
++)
++
++function(emerick_ship_onnxruntime target)
++    add_custom_command(TARGET ${target} POST_BUILD
++        COMMAND ${CMAKE_COMMAND} -E copy_if_different
++            "${ONNXRUNTIME_LIBRARY}"
++            "$<TARGET_FILE_DIR:${target}>"
++    )
++    if(APPLE)
++        set_property(TARGET ${target} APPEND PROPERTY BUILD_RPATH @loader_path)
++    elseif(UNIX)
++        set_property(TARGET ${target} APPEND PROPERTY BUILD_RPATH "$ORIGIN")
++    endif()
++endfunction()
++
++set(cmudict_SOURCE_DIR "${CMAKE_BINARY_DIR}/cmudict")
++file(MAKE_DIRECTORY "${cmudict_SOURCE_DIR}")
++
++foreach(file cmudict.dict LICENSE)
++    file(DOWNLOAD
++        "https://raw.githubusercontent.com/cmusphinx/cmudict/master/${file}"
++        "${cmudict_SOURCE_DIR}/${file}"
++        TLS_VERIFY ON
++        STATUS download_status
++    )
++    list(GET download_status 0 download_result)
++    if(NOT download_result EQUAL 0)
++        message(FATAL_ERROR "Failed to download cmudict ${file}: ${download_status}")
++    endif()
++endforeach()
++
  if(EMERICK_BUILD_TESTS)
      enable_testing()
 +    find_package(Catch2 3 REQUIRED)
@@ -281,6 +325,57 @@
 +)
 +
  add_subdirectory(src/core)
- add_subdirectory(src/model)
- add_subdirectory(src/engine)
+ if(NOT EMERICK_RUNTIME_ONLY)
+     add_subdirectory(src/model)
+
+--- a/src/vocal/CMakeLists.txt
++++ b/src/vocal/CMakeLists.txt
+@@ -27,6 +27,15 @@
+ target_link_libraries(emerick_vocal PUBLIC emerick_vocal_score PRIVATE emerick_engine world Qt6::Core PkgConfig::SNDFILE
+     onnxruntime rapidyaml nlohmann_json::nlohmann_json)
+ emerick_target(emerick_vocal)
++set_source_files_properties(
++    ${cmudict_SOURCE_DIR}/cmudict.dict
++    PROPERTIES QT_RESOURCE_ALIAS cmudict.dict
++)
++set_source_files_properties(
++    ${cmudict_SOURCE_DIR}/LICENSE
++    PROPERTIES QT_RESOURCE_ALIAS LICENSE
++)
++
+ qt_add_resources(emerick_vocal cmudict PREFIX /cmudict BASE ${cmudict_SOURCE_DIR}
+     FILES ${cmudict_SOURCE_DIR}/cmudict.dict ${cmudict_SOURCE_DIR}/LICENSE)
+ qt_add_resources(emerick_vocal readings PREFIX /readings BASE data
+@@ -33,6 +33,9 @@
+     FILES data/chinese.txt data/unidic-BSD data/pypinyin-LICENSE)
+ qt_add_resources(emerick_vocal japanese_readings PREFIX /readings BASE data BIG_RESOURCES OPTIONS -no-compress
+     FILES data/japanese.bin)
++set_property(TARGET emerick_vocal_japanese_readings_obj
++    PROPERTY INTERPROCEDURAL_OPTIMIZATION FALSE)
++target_compile_options(emerick_vocal_japanese_readings_obj PRIVATE -fno-lto)
+ 
+ if(EMERICK_BUILD_TESTS)
+     emerick_test(emerick_vocal_tests
+--- a/src/runtime/CMakeLists.txt
++++ b/src/runtime/CMakeLists.txt
+@@ -33,7 +33,7 @@
+     src/true_peak.cpp
+     src/virtual_midi_backend.cpp)
+ target_include_directories(emerick_runtime PUBLIC include)
+-target_link_libraries(emerick_runtime PUBLIC emerick_core emerick_effects PRIVATE readerwriterqueue nlohmann_json::nlohmann_json)
++target_link_libraries(emerick_runtime PUBLIC emerick_core emerick_effects PRIVATE nlohmann_json::nlohmann_json)
+ emerick_target(emerick_runtime)
+ # The engine builds on the runtime's realtime parts, so it reads their private headers too.
+ set(emerick_runtime_private_include ${CMAKE_CURRENT_SOURCE_DIR}/src PARENT_SCOPE)
+--- a/src/vocal/yaml_reading.hpp
++++ b/src/vocal/yaml_reading.hpp
+@@ -2,7 +2,7 @@
+ 
+ #include <filesystem>
+ #include <optional>
+-#include <rapidyaml.v0.16.0.singlehdr.hpp>
++#include <ryml.hpp>
+ #include <string>
+ #include <string_view>
+ #include <vector>
 
