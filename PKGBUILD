@@ -6,7 +6,7 @@ pkgname=skykeep
 pkgver=0.5.0
 pkgrel=1
 pkgdesc="Native iCloud apps: Notes, Reminders, Calendar, Contacts, Drive and Photos, offline and in sync"
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url="https://github.com/YashwanthKamireddi/Skykeep"
 license=('GPL-3.0-only')
 # What the binary links (readelf -d), plus the GStreamer plugins it loads for
