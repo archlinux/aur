@@ -1,7 +1,7 @@
 # Maintainer: sphekes <sphekes@qq.com>
 
 pkgname=token-monitor-appimage
-pkgver=0.116.0
+pkgver=0.117.0
 pkgrel=1
 pkgdesc='Real-time token, cost, and AI limits widget for AI coding tools (AppImage)'
 arch=('x86_64')
@@ -36,7 +36,7 @@ noextract=("${_appimage}")
 sha256sums=('cf9536343d5ef463300eb302ab7d60a2e0aebf550b8269859ff996a35daa6f8a'
             'ca66b161bd2a769b6dc6f29da3ac42e28362f555f586bb49b2e128f886e53176'
             'a47fdfe634cd20878646402151137f58a12a0cf92658be88279b00b1ce0e0855'
-            '1806748327593b176fd36a15b1c5807b8f864966b5f018664bc452769dd0d7c3'
+            '2f4e88379f554ad6702513e7ea4354ac7bc61f433a7df4b0248c8e0b662872c9'
             '250136de456c31d659e54c1804c43a27dadad175336b67226e9509d6310f923c')
 
 prepare() {
