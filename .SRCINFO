@@ -1,0 +1,11 @@
+pkgbase = zest-wallpapers-extra
+	pkgdesc = 300 anime wallpapers for the Zest desktop, 2560x1440, adult characters in swimwear and lingerie
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/lemonxah/zest-wallpapers-extra
+	arch = any
+	license = CC-BY-NC-4.0
+	source = https://github.com/lemonxah/zest-wallpapers-extra/releases/download/v0.1.0/zest-wallpapers-extra-0.1.0.tar.gz
+	sha256sums = 0ac6b87d690cb83e3d97088ee07581c8f47c6e544b60a21eddfbe81cc4646608
+
+pkgname = zest-wallpapers-extra
