@@ -1,7 +1,7 @@
 pkgbase = kryoptic
 	pkgdesc = A PKCS #11 software token written in Rust
 	pkgver = 1.5.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/latchset/kryoptic
 	arch = x86_64
 	license = Apache-2.0
@@ -21,7 +21,7 @@ pkgbase = kryoptic
 	source = pin-cargo-lock.patch
 	source = token.conf
 	sha256sums = 8ccc273c58d8ec901f86a6eb4cd1cf258b4c7e83826d92f2c10190893b5d98c5
-	sha256sums = 39e74f68d08a2761d7a5179d093799c831671bfa533f1200a913ea85b18537fc
+	sha256sums = 236b4e3889958b23022316e925297923213c7f68996167d9b1c18ad34d11a74e
 	sha256sums = 84ab4485a53f12cfa385109756f44d0269f27ec056f82e2f8cba91301abe15a1
 
 pkgname = kryoptic
