@@ -1,6 +1,6 @@
 # Maintainer: Michael E. Gruen <contact@michaelgruen.com>
 pkgname=tailport
-pkgver=0.3.9
+pkgver=0.3.10
 pkgrel=1
 pkgdesc="TUI to share local ports on your tailnet or publicly (Funnel, Caddy, Cloudflare)"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ depends=('glibc' 'tailscale' 'iproute2')
 # any current Arch `go` satisfies comfortably.
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/gruen/tailport/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1f13e3d6a19bc16dfcf1cfe78bc001900f1a076d2719029e9497cde1875c9aac')
+sha256sums=('49df9aeb15cdd1df55036cc5975b7fea59323383fc0c48906abd18bc92344e19')
 
 build() {
   cd "$pkgname-$pkgver"
