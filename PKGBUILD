@@ -16,7 +16,7 @@
 
 pkgname=omniroute
 pkgver=3.8.56
-pkgrel=2
+pkgrel=3
 pkgdesc='Unified AI router with 160+ providers, RTK+Caveman compression, auto fallback, MCP/A2A, desktop, PWA, and OpenAI-compatible APIs.'
 arch=('x86_64')
 url='https://omniroute.online'
@@ -33,7 +33,7 @@ source=(
   'omniroute-system-chromium.patch'
 )
 sha256sums=('4387dbcbff2ff0f8d7b703dd8488a2aebbf166d482b13cf6d8dd63f57adf6b49'
-            '7f001e6dbcc9baf8cdb5e00345be7a953eee42757a5254b1e4fe8ae2edd4b1ba')
+            '0c561c298f4fb778f9fc63f2241bd105869c7c82dd592db91c1991afa026e445')
 
 build() {
   cd "${srcdir}"
@@ -45,6 +45,26 @@ build() {
   # the pacman-managed Chromium (optdepends) when present, instead of asking
   # users to download a browser into ~/.cache/ms-playwright with npx.
   patch -Np1 -d package -i "${srcdir}/omniroute-system-chromium.patch"
+
+  # `omniroute serve` runs the precompiled Next.js standalone bundle, so the
+  # TypeScript patch above is not enough for Gemini Web: its compiled browser
+  # launcher (in the server chunks) must also honor the Chromium override.
+  local _patched=0
+  local _chunk
+  while IFS= read -r _chunk; do
+    [ -n "$_chunk" ] || continue
+    perl -0pi -e 's/\Qc||(c=b=>a.launch(b),k.set(b,c)),c\E/c||(c=b=>a.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{...b,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:b),k.set(b,c)),c/g' "$_chunk"
+    if ! grep -qF 'process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{...b,executablePath:' "$_chunk"; then
+      echo "ERROR: failed to patch compiled Gemini Web browser launcher: $_chunk" >&2
+      return 1
+    fi
+    _patched=$((_patched + 1))
+  done < <(grep -rlF 'c||(c=b=>a.launch(b),k.set(b,c)),c' package/dist/.build/next/server/chunks || true)
+  if [ "$_patched" -eq 0 ]; then
+    echo "ERROR: compiled Gemini Web browser launcher not found; update the Chromium patch" >&2
+    return 1
+  fi
+  echo ":: Patched ${_patched} compiled Gemini Web browser launcher chunk(s)"
 
   cd package
 

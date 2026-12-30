@@ -1,3 +1,18 @@
+--- a/bin/omniroute.mjs
++++ b/bin/omniroute.mjs
+@@ -55,6 +55,12 @@
+ const __dirname = dirname(__filename);
+ const ROOT = join(__dirname, "..");
+ 
++// Arch package: use the pacman-managed Chromium (optdepends) for
++// Playwright-backed providers unless the caller set an explicit browser.
++if (!process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH && existsSync("/usr/bin/chromium")) {
++  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = "/usr/bin/chromium";
++}
++
+ const operatorAgyEnv = captureNativeAgyEnvironment(nativeAgyCommand);
+ 
+ // Fast-path a bare `--version`/`-V` query BEFORE the tsx/esm registration, the
 --- a/open-sse/utils/playwrightChromium.ts
 +++ b/open-sse/utils/playwrightChromium.ts
 @@ -1,4 +1,4 @@
