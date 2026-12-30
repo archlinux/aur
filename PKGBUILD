@@ -9,7 +9,7 @@
 # with a login that starts nothing until you run `gozellij login-setup -install`, which is a state
 # you can log in from.
 pkgname=gozellij-git
-pkgver=0.r307.552026f
+pkgver=0.r310.6ad3e4f
 pkgrel=1
 pkgdesc="gozellij - a host-native process fabric with a terminal UI, in Go (replaces gezellij)"
 arch=('x86_64' 'aarch64')
