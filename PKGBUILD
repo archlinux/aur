@@ -1,7 +1,7 @@
 # Maintainer: Harsh Sharma <harsh@codelif.in>
 
 pkgname=ytuff
-pkgver=1.0.4
+pkgver=1.0.5
 pkgrel=1
 pkgdesc="Terminal music player for local files and YouTube Music"
 arch=('x86_64')
@@ -26,7 +26,7 @@ makedepends=(
 provides=()
 conflicts=('ytuff-bin')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/life2harsh/ytuff/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1ccd98da8f171ad5771e6c6f7e3b93cb0a940fe40ded28ba790a4b0e7c647871')
+sha256sums=('9b4779460bb63c3f98d18ebadcac17be98148ae3175bf5559ae5784919548e54')
 
 prepare() {
   cd "ytuff-${pkgver}"
