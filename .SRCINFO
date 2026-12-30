@@ -1,6 +1,6 @@
 pkgbase = seerrng-deb
 	pkgdesc = Seerr fork with music, books and audiobooks support. Installed from .deb, hardened service file
-	pkgver = 3.72.81
+	pkgver = 3.72.82
 	pkgrel = 1
 	url = https://github.com/snapetech/seerrng
 	install = seerrng-deb.install
@@ -14,9 +14,9 @@ pkgbase = seerrng-deb
 	conflicts = seerrng-bin
 	options = !strip
 	options = !emptydirs
-	source = seerrng-deb-3.72.81.deb::https://github.com/snapetech/seerrng/releases/download/v3.72.81/seerrng_3.72.81_amd64.deb
+	source = seerrng-deb-3.72.82.deb::https://github.com/snapetech/seerrng/releases/download/v3.72.82/seerrng_3.72.82_amd64.deb
 	source = seerrng.service
-	sha256sums = 79daf0549867dc2a12af1e813b7ca0bddd49498451ba1843d4f4f94f3630ec47
+	sha256sums = e5d24a8387612b3ef4a4ad70b87a757ca58af9a54dff36db62cee2915ebe89b7
 	sha256sums = SKIP
 
 pkgname = seerrng-deb

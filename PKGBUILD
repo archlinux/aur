@@ -1,7 +1,7 @@
 # Maintainer: Shira
 # Contributor: Shira
 pkgname=seerrng-deb
-_srcver="v3.72.81"
+_srcver="v3.72.82"
 pkgver="${_srcver#v}"
 pkgrel=1
 pkgdesc="Seerr fork with music, books and audiobooks support. Installed from .deb, hardened service file"
@@ -15,7 +15,7 @@ options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/seerrng_${pkgver}_amd64.deb"
 	"seerrng.service")
-sha256sums=('79daf0549867dc2a12af1e813b7ca0bddd49498451ba1843d4f4f94f3630ec47'
+sha256sums=('e5d24a8387612b3ef4a4ad70b87a757ca58af9a54dff36db62cee2915ebe89b7'
 	    'SKIP')
 
 package(){
