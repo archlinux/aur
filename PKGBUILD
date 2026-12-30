@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A lightweight database TUI written in Zig for PostgreSQL, MySQL, SQLite, and ClickHouse"
 
-pkgver=0.0.31
+pkgver=0.0.32
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,10 +28,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('cb5a6e3c9b83849e0f0dd1583455498a77cd7dba05c681e0edb52dc0590c40c2'
+sha256sums=('a959e201a5328178068a165b269ec0beef1d816fb9cd326a616e681a4fbf2dde'
             'b916913284794278914863eb02193f92c57c03ca0bb357c6aed68d82dbfdef44')
-sha256sums_x86_64=('950d6e910ef58a46124fe846d4d0d664f3d986403cf7fb9c8abfad573a5cffd5')
-sha256sums_aarch64=('b55a86dcaa38a40ad6915ec77c59460ca56a913735babfe01531cd0d82bca87f')
+sha256sums_x86_64=('4b5a3844456c3d87a1eb5b3c1cb93a450d809c2f09e37cd001915dfbb04f141c')
+sha256sums_aarch64=('7ecc1b5ee6536531b2f3c56a37ca952b0cbd73ed0fce5eee84780439c0a1c0d0')
 
 
 package() {
