@@ -2,7 +2,7 @@
 
 pkgname=coxia-bin
 _pkgname=coxia
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Brings up development environments that span several repositories, configured in Lua (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -15,11 +15,11 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 _releases='https://github.com/ItzTas/coxia/releases/download'
-_tag=v0.1.1
+_tag=v0.2.0
 source_x86_64=("$_releases/$_tag/$_pkgname-$pkgver-x86_64.tar.gz")
 source_aarch64=("$_releases/$_tag/$_pkgname-$pkgver-aarch64.tar.gz")
-sha256sums_x86_64=('e42a884c7128fe0dac80e7e65c2f0001fd983b39b88d71352ceb8e21a533985c')
-sha256sums_aarch64=('cfd3d6e56841a655b74282bc17de2094edeb7f19ba0e09f4c251dfa02afca349')
+sha256sums_x86_64=('58d1e7ec9278126e4cf75ed468c27e24cddff61fb87f12beb7d637f6660ec9c7')
+sha256sums_aarch64=('a0eb2b05c93051865a3968dc12f46c33ebe1dfffe1a3577024f01cfb6ada6fc8')
 
 package() {
 	cd "$_pkgname-$pkgver-$CARCH"
