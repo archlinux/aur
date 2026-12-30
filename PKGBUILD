@@ -1,6 +1,6 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 pkgname=speshell-bin
-pkgver=r139.ga060774
+pkgver=r140.g22d90ac
 pkgrel=1
 pkgdesc="A desktop shell for Wayland: a bar, a dashboard, a launcher and animated themes"
 url="https://github.com/vcoscrato/speshell"
@@ -46,6 +46,7 @@ optdepends=(
   'hyprland: workspaces, window switching, the Displays panel, keyboard layouts, turning the displays off on idle, and hosting the login screen'
   'hyprshutdown: closing apps gracefully on logging out of Hyprland'
   'tailscale: Tailscale in the Network panel'
+  'udisks2: opening and ejecting USB drives'
   'power-profiles-daemon: the system power profile following the power mode'
   'greetd: the login screen'
   'sway: hosting the login screen'
@@ -63,8 +64,8 @@ optdepends=(
   'zbar: scan code tool'
 )
 options=('!strip' '!debug')
-source=('https://github.com/vcoscrato/speshell/releases/download/r139.ga060774/speshell-r139.ga060774-x86_64.tar.zst')
-sha256sums=('a54d29241f0c1c790ed93d78ab5994e18d95a1eeaae473361f156c900dc95e43')
+source=('https://github.com/vcoscrato/speshell/releases/download/r140.g22d90ac/speshell-r140.g22d90ac-x86_64.tar.zst')
+sha256sums=('cfac23a59f001e74b4939eb20088b3904a5c7dde5f1fc76b0fbd8cd4d33111a3')
 
 package() {
   cp -a usr "$pkgdir/"
