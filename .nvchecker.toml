@@ -1,0 +1,4 @@
+[kometa]
+source = "git"
+git = "https://github.com/Kometa-Team/Kometa.git"
+prefix = "v"
