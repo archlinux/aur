@@ -1,0 +1,15 @@
+pkgbase = python-types-polib
+	pkgdesc = Typing stubs for polib.
+	pkgver = 1.2.0.20261229
+	pkgrel = 1
+	url = https://github.com/python/typeshed
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	source = https://files.pythonhosted.org/packages/source/t/types-polib/types_polib-1.2.0.20261229.tar.gz
+	sha256sums = ff49cc767d3cc06a2d1962dcbb45a71632ce9c9c53a943e7b8dab2ea75040432
+
+pkgname = python-types-polib
