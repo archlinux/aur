@@ -1,6 +1,6 @@
 pkgbase = vkbasalt-overlay
 	pkgdesc = Vulkan post-processing layer with in-game ImGui overlay
-	pkgver = 0.1.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/Boux/vkBasalt_overlay
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = vkbasalt-overlay
 	depends = libxi
 	optdepends = lib32-vkbasalt-overlay: 32-bit library for native 32-bit Vulkan apps
 	options = !libtool
-	source = vkbasalt-overlay-0.1.2.tar.gz::https://github.com/Boux/vkBasalt_overlay/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = dcaba2e47d4a1956d9ff892ac95e1f76ac0e55a806c6119a94ab591c04b1b03c
+	source = vkbasalt-overlay-0.4.0.tar.gz::https://github.com/Boux/vkBasalt_overlay/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 9c89c8305194b398242f6123e7f60705aeb4f054ddd225aa504e8f80f9c58ccd
 
 pkgname = vkbasalt-overlay
