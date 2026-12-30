@@ -3,7 +3,7 @@
 
 pkgname=deepseek-harness-appimage
 _pkgname=deepseek-harness
-_pkgver=0.4.0-rc.1
+_pkgver=0.4.0-rc.2
 pkgver=${_pkgver//-/}
 pkgrel=1
 pkgdesc='DeepSeek Harness desktop application (unpacked from official AppImage)'
@@ -60,7 +60,7 @@ source=(
     "${_pkgname}.desktop"
 )
 noextract=("${_appimage}")
-sha256sums=('e4143a9576d331b013b86b71b566a4ac73f8faeb705e425e6f105938822324f6'
+sha256sums=('12bd5c60a393b1cbe0fcaa2a39ce18e4ac0a82ce0524b33748fb662ee0648b4b'
             'ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be'
             '68fdecb1d913d9b87b59b11e9f45669f77862be017d3d96d0998fb8e770f51c9'
             '1cd0af4f9cc70e58f14159363ee7e19d60bee7271085907334a54c86122855d2')
