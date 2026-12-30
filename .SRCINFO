@@ -1,6 +1,6 @@
 pkgbase = wallpiper-hyprland
 	pkgdesc = Hyprland portal for wallpiper
-	pkgver = 2.0.1
+	pkgver = 2.2.1
 	pkgrel = 1
 	url = https://github.com/shdwmtr/wallpiper
 	arch = x86_64
@@ -8,9 +8,15 @@ pkgbase = wallpiper-hyprland
 	makedepends = git
 	makedepends = wayland
 	makedepends = wayland-protocols
+	makedepends = libx11
+	makedepends = libxrandr
+	makedepends = mesa
 	depends = wallpiper
 	depends = wayland
-	source = wallpiper-hyprland::git+https://github.com/shdwmtr/wallpiper.git#tag=v2.0.1
+	depends = libx11
+	depends = libxrandr
+	depends = mesa
+	source = wallpiper-hyprland::git+https://github.com/shdwmtr/wallpiper.git#tag=v2.2.1
 	sha256sums = SKIP
 
 pkgname = wallpiper-hyprland
