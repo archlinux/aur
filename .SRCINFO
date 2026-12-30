@@ -1,7 +1,7 @@
 pkgbase = mistral-vibe-system
 	pkgdesc = Minimal CLI coding agent by Mistral (system dependencies)
 	pkgver = 3.2.9
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/mistralai/mistral-vibe
 	arch = x86_64
 	license = Apache-2.0

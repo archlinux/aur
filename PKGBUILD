@@ -3,7 +3,7 @@
 pkgname=mistral-vibe-system
 _pkgname=mistral-vibe
 pkgver=3.2.9
-pkgrel=4
+pkgrel=5
 pkgdesc='Minimal CLI coding agent by Mistral (system dependencies)'
 arch=('x86_64')
 url='https://github.com/mistralai/mistral-vibe'
@@ -259,14 +259,24 @@ build() {
 
 check() {
     cd "$_pkgname"
+    # The suite's scratch space must live on the build disk, in a place
+    # that is neither inside a git checkout nor under $HOME.
+    export TMPDIR="$(mktemp -d /var/tmp/mistral-vibe-check.XXXXXX)"
+
     # Make the source tree importable so `import vibe`, `import tests.stubs`
     # and the `pytest_vibe` plugin (loaded via -p in pyproject.toml addopts)
     # all resolve. This replaces `uv sync` which previously installed the
     # package in editable mode into an isolated venv.
-    export PYTHONPATH="$srcdir/$_pkgname:${PYTHONPATH:-}"
-    # The suite's scratch space must live on the build disk, in a place
-    # that is neither inside a git checkout nor under $HOME.
-    export TMPDIR="$(mktemp -d /var/tmp/mistral-vibe-check.XXXXXX)"
+    #
+    # The mistralai_vibe_local_harness package ships a compiled Rust extension
+    # (_native.abi3.so) that only exists inside the built wheel, not in the
+    # source tree. Extract the wheel and append it to PYTHONPATH so the
+    # extension is importable. The source tree stays first so tests exercise
+    # the patched sources rather than the wheel copies.
+    local _whl=("dist/mistral_vibe-${pkgver}"-*.whl)
+    mkdir -p "$TMPDIR/wheel"
+    python -m zipfile -e "${_whl[0]}" "$TMPDIR/wheel/"
+    export PYTHONPATH="$srcdir/$_pkgname:$TMPDIR/wheel:${PYTHONPATH:-}"
 
 
     # The suite asserts on the English stderr text of failing coreutils
