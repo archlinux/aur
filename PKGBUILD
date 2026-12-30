@@ -4,7 +4,7 @@
 # Bruno Pagani <archange@archlinux.org>
 # Caleb Maclennan <caleb@alerque.com>
 pkgname=electron45-bin
-pkgver=45.8.2
+pkgver=45.8.3
 pkgrel=1
 pkgdesc="Build cross platform desktop apps with web technologies — prebuilt"
 arch=(
@@ -51,10 +51,10 @@ source_x86_64=(
 	"${pkgname%-bin}-${pkgver}-x86_64.zip::${_ghurl}/releases/download/v${pkgver}/electron-v${pkgver}-linux-x64.zip"
 )
 sha256sums=('3fc91f3cbd94eeff7f37420454a13fc30b5f6caaaa4c338bc9d63530c4dcc728')
-sha256sums_aarch64=('4a3d5441057e8924a455893c7c9d5b99934e5bc47f9a9426fc354bc6b133b843'
-                    '95495383472fad0dd0ad369db46ec53b59ec74b47ce44efc3f67011b8b31eecc')
-sha256sums_x86_64=('5dc9874950d708649de10188755c1e2dcf8d0876fefa0f1d381e5fd5dbdb327c'
-                   'fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3')
+sha256sums_aarch64=('d576d2ab0890900102b5a5d531331161ce8ca07d05d58811fa97f8efd5d38b3d'
+                    '25f49e194042f771abd72b5524ed4750112d4da7101a3ee35f788c8ddbe1f447')
+sha256sums_x86_64=('97b5f12f5e57c2666b22a3d5fcfb1bf91746c02faa580281f58e1c86f539af0d'
+                   '274b637d90afc70e027efac2423161769b4ccc953c3af248d0287af6e6fe5d4c')
 prepare() {
 	sed -i "s/@ELECTRON@/${pkgname%-bin}/g" "${srcdir}/${pkgname%-bin}.sh"
 	install -Dm755 -d "${srcdir}/${pkgname%-bin}"
