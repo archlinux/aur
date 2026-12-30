@@ -1,7 +1,7 @@
 # Maintainer: meanlint <meanlint@outlook.com>
 # Contributor: wasdxl <xiaotianjuewo@foxmail.com>
 pkgname=tauritavern-canary-bin
-pkgver=20261228
+pkgver=20261230
 pkgrel=1
 pkgdesc="A Tauri-based frontend for SillyTavern"
 arch=('x86_64')
@@ -22,7 +22,7 @@ conflicts=('tauritavern')
 
 source=("https://github.com/Darkatse/TauriTavern/releases/download/Canary/TauriTavern-${pkgver}-canary-linux-x64.deb")
 
-sha256sums=('db17209475573a922642453f91ceaa6fdc5265ae0b454779fa40521a76d9c937')
+sha256sums=('c5aea4df5527dc66f5e414ce28d43070830c13a587ddb867482747365f83cf59')
 
 package() {
     cd "${srcdir}"
