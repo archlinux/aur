@@ -1,6 +1,6 @@
 pkgbase = lwpe-ng-git
 	pkgdesc = use steam's wallpaperengine on linux (community fork)
-	pkgver = r825.deaee33
+	pkgver = r830.78d2a69
 	pkgrel = 1
 	url = https://github.com/AakrishtSP/lwpe-ng
 	arch = x86_64
