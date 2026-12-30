@@ -1,6 +1,6 @@
 pkgbase = gptme-bin
 	pkgdesc = Your agent in your terminal, equipped with local tools: writes code, uses the terminal, browses the web
-	pkgver = 0.41.1
+	pkgver = 0.41.2
 	pkgrel = 1
 	url = https://github.com/gptme/gptme
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = gptme-bin
 	provides = gptme
 	conflicts = gptme
 	options = !debug
-	source = gptme-bin-0.41.1-LICENSE::https://raw.githubusercontent.com/gptme/gptme/v0.41.1/LICENSE
+	source = gptme-bin-0.41.2-LICENSE::https://raw.githubusercontent.com/gptme/gptme/v0.41.2/LICENSE
 	sha256sums = 57efff501c55fb6466314bab6b07318d27d99d5f5ab0fe4d39a689631cb0c2ac
-	source_x86_64 = gptme-bin-0.41.1-x86_64.tar.gz::https://github.com/gptme/gptme/releases/download/v0.41.1/gptme-server-bin-0.41.1-linux-x64.tar.gz
-	sha256sums_x86_64 = 4355408659a6cd82f2731b465e80b27f52625333b93ffa5d2e0c3284b791835f
+	source_x86_64 = gptme-bin-0.41.2-x86_64.tar.gz::https://github.com/gptme/gptme/releases/download/v0.41.2/gptme-server-bin-0.41.2-linux-x64.tar.gz
+	sha256sums_x86_64 = deaa52d8f4538b24f59eef21d858ee4bb1a33e9d84c99297edf7546b1a9630e1
 
 pkgname = gptme-bin
