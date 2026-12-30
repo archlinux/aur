@@ -1,17 +1,17 @@
 pkgbase = soma-monitor
 	pkgdesc = System monitor for Linux, a Genoma app in Bioma's style: applications, services, sensors
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Soma
 	arch = any
 	license = MIT
-	depends = genoma>=0.1.57
+	depends = genoma>=0.1.65
 	depends = systemd
 	depends = polkit
 	depends = coreutils
 	depends = util-linux
 	depends = hicolor-icon-theme
-	source = soma-monitor-1.0.0.tar.gz::https://github.com/AkusenArcade/Soma/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = a53d92f0b88e7e166f89b19c08946e6ccf40419c1c1b1635af45306c0a32b2be
+	source = soma-monitor-1.0.1.tar.gz::https://github.com/AkusenArcade/Soma/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 04e0f5149fb5db4b2ec0ea72ae38c36025d3a5dead449a8a404ec10d826702a4
 
 pkgname = soma-monitor
