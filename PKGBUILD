@@ -6,12 +6,12 @@
 
 pkgname=klick
 pkgver=0.14.2
-pkgrel=3
+pkgrel=4
 pkgdesc='An advanced command line based metronome for JACK'
 arch=(aarch64 x86_64)
 url='http://das.nasophon.de/klick/'
 license=(GPL-2.0-only)
-depends=(glibc gcc-libs)
+depends=(glibc libgcc libstdc++)
 makedepends=(boost jack liblo libsndfile rubberband scons)
 # Fork of upstream with Python 3 and SCons build fixes
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Allfifthstuning/klick/archive/refs/tags/$pkgver.tar.gz")
