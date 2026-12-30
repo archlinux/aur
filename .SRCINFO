@@ -1,6 +1,6 @@
 pkgbase = mcstatus
 	pkgdesc = Provides an easy way to query Minecraft servers for any information they can expose.
-	pkgver = 15.0.1
+	pkgver = 15.0.2
 	pkgrel = 1
 	url = https://github.com/py-mine/mcstatus
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = mcstatus
 	depends = python-dnspython
 	depends = python-asyncio-dgram
 	depends = python-typing_extensions
-	source = mcstatus-15.0.1.tar.gz::https://files.pythonhosted.org/packages/source/m/mcstatus/mcstatus-15.0.1.tar.gz
-	sha256sums = 6a8a0d5104699cc1048a52b1b05d1e3fe078aee793494c6c31e55d18eb0b920c
+	source = mcstatus-15.0.2.tar.gz::https://files.pythonhosted.org/packages/source/m/mcstatus/mcstatus-15.0.2.tar.gz
+	sha256sums = 4ce73e6b83e287dedf46cacb3439db74c84d6b15859643968deaa1c73dba7965
 
 pkgname = mcstatus

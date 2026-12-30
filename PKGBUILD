@@ -3,7 +3,7 @@
 # Contributor: Stephanie Wilde-Hobbs (RX14) <steph@rx14.co.uk>
 
 pkgname=mcstatus
-pkgver=15.0.1
+pkgver=15.0.2
 pkgrel=1
 pkgdesc="Provides an easy way to query Minecraft servers for any information they can expose."
 arch=(any)
@@ -12,7 +12,7 @@ license=('Apache-2.0')
 depends=(python python-dnspython python-asyncio-dgram python-typing_extensions)
 makedepends=('python-build' 'python-hatchling' 'python-installer' 'python-uv-dynamic-versioning')
 source=("${pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/m/${pkgname}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('6a8a0d5104699cc1048a52b1b05d1e3fe078aee793494c6c31e55d18eb0b920c')
+sha256sums=('4ce73e6b83e287dedf46cacb3439db74c84d6b15859643968deaa1c73dba7965')
 
 latestver() {
     gh api repos/py-mine/mcstatus/releases/latest --jq '.tag_name' | sed 's/^v//'
