@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=qimgv-gtk-git
 _pkgname=qimgv-gtk
-pkgver=0.1.1_r1_gae1f435
+pkgver=0.1.1_r2_ge1e886e
 pkgrel=1
 pkgdesc='Fast and easy to use image viewer, GTK 3 rewrite of qimgv with JPEG XL, AVIF, HEIF, APNG and RAW support (git version)'
 arch=('x86_64' 'aarch64')
