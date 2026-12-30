@@ -1,6 +1,6 @@
 pkgbase = soroi-nib
 	pkgdesc = A minimal code editor with Vim keys, made to review the code your AI agent writes
-	pkgver = 0.2.6
+	pkgver = 0.2.7
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-nib
 	optdepends = git: change marks, blame, diffs and the git graph
 	optdepends = wl-clipboard: share the clipboard on Wayland
 	optdepends = xclip: share the clipboard on X11
-	source = soroi-nib-0.2.6.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/nib-v0.2.6.tar.gz
-	sha256sums = e416b52b1d032b2eea210ca56e647bae5623174d91fc21561f4ba083dfac9a02
+	source = soroi-nib-0.2.7.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/nib-v0.2.7.tar.gz
+	sha256sums = 20231d5aad4a8b209ff092427b3e7fdf9471a306f6c6821306772e55d5c3ab5a
 
 pkgname = soroi-nib
