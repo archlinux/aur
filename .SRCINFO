@@ -1,6 +1,6 @@
 pkgbase = fastwc
 	pkgdesc = fastwc, a fast wc rewrite, builds from source
-	pkgver = 29
+	pkgver = 30
 	pkgrel = 1
 	url = https://github.com/CallMeAlphabet/fastwc
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = fastwc
 	depends = gcc-libs
 	provides = fastwc
 	conflicts = fastwc-bin
-	source = fastwc-29-c38ded73f2403696521ee48fc0fe23d17c62441c.tar.gz::https://github.com/CallMeAlphabet/fastwc/archive/c38ded73f2403696521ee48fc0fe23d17c62441c.tar.gz
+	source = fastwc-30-b775d69ce87dac8f412df97f0a94e63f3630e7b3.tar.gz::https://github.com/CallMeAlphabet/fastwc/archive/b775d69ce87dac8f412df97f0a94e63f3630e7b3.tar.gz
 	sha256sums = SKIP
 
 pkgname = fastwc
