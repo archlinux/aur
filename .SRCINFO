@@ -1,14 +1,19 @@
 pkgbase = stardust-xr-armillary
-	pkgdesc = Turntable 3D model viewer for Stardust XR
-	pkgver = 0.51.1
+	pkgdesc = 3D model turntable for Stardust XR
+	pkgver = 0.53.0
 	pkgrel = 1
-	url = https://github.com/StardustXR/armillary
+	url = https://github.com/StardustXR/armillary/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	source = git+https://github.com/StardustXR/armillary.git#tag=0.51.1
-	sha256sums = SKIP
+	depends = glibc
+	depends = libgcc
+	depends = stardust-xr-server
+	options = !lto
+	options = !debug
+	source = stardust-xr-armillary-0.53.0.tar.gz::https://github.com/StardustXR/armillary/archive/refs/tags/0.53.0.tar.gz
+	sha256sums = 339613b6f3b0e656ee2fc952e4944a704ce9aacca0ff3e114b34012b4890ff33
 
 pkgname = stardust-xr-armillary
