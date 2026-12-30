@@ -6,7 +6,7 @@ _appid=dev.duxlabs.files
 _portalservice=org.freedesktop.impl.portal.desktop.dfiles.service
 
 pkgname=dux-files-bin
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc="File manager for Wayland from Dux Labs (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -53,9 +53,9 @@ sha256sums=('0c4c01a73eb7d2d1286a7e60e580dd53b605636dc46a57c9c3318e8e23efc676'
             '1cf796976f0381a7967dd8785ef326414d6b62eb0fde1ff3691e06a744577669'
             '705b8b9636c11c3ef62acffea7870000b92481df6dd73d6b1ffa4ae3d54863c6'
             '1eba0dcc62a8acf9525c4e8ba5ee80b178da3c6a0deab78936618485643be0f4'
-            '9a3a6e46e2e2e7b0dda6fe245ce00f68e0da9e1070186369bc68177deed6f4a0')
-sha256sums_x86_64=('42f5c5d96911469bd81e6ac6e45ce77355fb5dbe24e59c1cc5a79111cb734e28')
-sha256sums_aarch64=('72d15f4521161db36b83b74913d17c6ff2844d71296e99670adb659351013a80')
+            'cbc87b6238e2e9de3a4b3eaefa1e320e72a25cea257f0c5319eab8712dfd0fa7')
+sha256sums_x86_64=('4c17b90072e9f20ef8d69255abe0eea56fd9e973d535f6f7594ac899c24351ce')
+sha256sums_aarch64=('0b1d374cd8c94767297abaee3c21eb0851ceea2b3cb634f1541ead8ccfef46da')
 
 # makepkg's mime sniffing does not reliably detect a gzipped ELF, so decompress it ourselves
 noextract=("${_binname}-${arch[0]}-${pkgver}.gz" "${_binname}-${arch[1]}-${pkgver}.gz")
