@@ -2,7 +2,7 @@
 # Maintainer: icyleaf <icyleaf.cn at gmail dot com>
 
 pkgname='hypr-input-switcher-bin'
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Smart input method switcher for Hyprland'
 url='https://github.com/icyleaf/hypr-input-switcher'
@@ -14,10 +14,10 @@ depends=('fcitx5' 'hyprland')
 optdepends=('fcitx5-rime: Chinese input support' 'fcitx5-mozc: Japanese input support' 'fcitx5-hangul: Korean input support' 'dunst: Desktop notifications')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/icyleaf/hypr-input-switcher/releases/download/${pkgver}/hypr-input-switcher_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('29c75a19475d91c3a3c5fc641db1ded010ab994b4d99c405d475e98be418cb33')
+sha256sums_aarch64=('52561ccd9b2493c93f11f6e198d3620e796dd2eb3fcd056a0f62dab33ca56b0b')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/icyleaf/hypr-input-switcher/releases/download/${pkgver}/hypr-input-switcher_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('33963508882ed1c40b6dfecb2c47b95bfe319042b27def5a896bf8c84be8b26a')
+sha256sums_x86_64=('37ef61382af190887022ac7065c49407196680134a3d7e1e0bfa91cdde935b04')
 
 package() {
   install -Dm755 "./hypr-input-switcher" "${pkgdir}/usr/bin/hypr-input-switcher"
