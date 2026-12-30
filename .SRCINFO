@@ -1,14 +1,14 @@
 pkgbase = auto-editor
 	pkgdesc = A command line application for automatically editing video and audio.
 	pkgver = 31.13.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://auto-editor.com/
 	arch = x86_64
 	license = Unlicense
 	makedepends = nim
 	makedepends = git
 	depends = lame
-	depends = gcc-libs
+	depends = libstdc++
 	depends = dav1d
 	depends = x264
 	depends = ffmpeg
