@@ -1,8 +1,8 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty
-pkgver=0.0.14
-pkgrel=3
-pkgdesc="Fast, feature-rich, cross-platform terminal emulator written in V (source build)"
+pkgver=0.0.15
+pkgrel=1
+pkgdesc="Fast, native terminal built for humans and AI agents, written in V (source build)"
 arch=('x86_64' 'aarch64')
 url="https://witty-terminal.github.io/"
 license=('MIT')
@@ -22,37 +22,36 @@ depends=(
   'libxi'
   'libxrandr'
   'oniguruma'
+  'wayland'
   'zlib'
 )
-# Bootstrap the exact V 0.5.3 and vc commits recorded in the 0.0.14 release SBOM
-# because AUR vlang (0.5.2-1) fails to compile witty 0.0.14.
+# Bootstrap the exact V and vc commits recorded in the 0.0.15 release SBOM
+# because AUR vlang (0.5.2-1) fails to compile witty 0.0.15.
 makedepends=(
   'clang'
   'gettext'
   'make'
   'ncurses'
   'pkgconf'
-  'wayland'
   'wayland-protocols'
 )
 optdepends=(
   'bash-completion: Bash completion support'
   'fish: Fish shell integration and completions'
   'nautilus-python: Nautilus file manager extension'
-  'wayland: Wayland session support'
   'zsh: Zsh shell integration and completions'
 )
 conflicts=('witty-bin')
-_vcommit=3b18e429c26c075f6fb6fdc8c316c656bb85dbfa
-_vccommit=34ff2b419e67e69a01ccb4832aefad2c2d72e017
+_vcommit=afb71cba36032c14a5aaa2193d12c7b1b9099a35
+_vccommit=2fe3b09a2b0a06426771be95423ad4223d20f01b
 _uicommit=ff934e46656379ee41b37729865597fbbf00c8fe
 source=("witty-${pkgver}.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/${pkgver}.tar.gz"
         "v-${_vcommit}.tar.gz::https://github.com/vlang/v/archive/${_vcommit}.tar.gz"
         "vc-${_vccommit}.tar.gz::https://github.com/vlang/vc/archive/${_vccommit}.tar.gz"
         "ui-${_uicommit}.tar.gz::https://github.com/vlang/ui/archive/${_uicommit}.tar.gz")
-sha256sums=('d24e7333aaac1f5fc93b4afb7dc390dd6b71794c35ae4a5d77684dafec1e585c'
-            '0dd6b1e3919c2ec72c3091f333d3f8d452275ff72dcfe05b1208ed4278102609'
-            'd556f1737afc86fadca57200fb63b9d9d012829ecebeabef473c9e19e1ccb55f'
+sha256sums=('8359328eb6e0ebf4a1c8f7ef40654afda3146135c988f7841fcb415420a32382'
+            '2f660866ff4bb6b70b205da5607319657cc2455272b2b10c58fddb0dbecf2a8b'
+            'd95ebe675ae717b51452188f34ce968281402ef639ad869377a91f207e83d893'
             'b75c49f029c270a6d8a5db1c3a8f2c876eeee41220f732d58a44f07f0e94cade')
 
 prepare() {
