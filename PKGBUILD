@@ -1,9 +1,9 @@
 # Maintainer: Ada <ada@timfalken.com>
 # CI (desktop/packaging/aur/publish.sh) zet pkgver, _tag en sha256sums.
 pkgname=kluis-bin
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
-_tag=v0.2.2
+_tag=v0.2.3
 pkgdesc='Kluis: wachtwoorden zoeken en kopiëren met je SSH-sleutel (tray-app en CLI)'
 arch=('x86_64')
 url='https://projects.timfalken.com/kluis'
@@ -16,7 +16,7 @@ provides=('kluis')
 conflicts=('kluis')
 options=('!strip' '!debug')
 source=("kluis-${_tag}-x86_64-linux.tar.gz::${_repo}/-/releases/${_tag}/assets/kluis-${_tag}-x86_64-linux.tar.gz")
-sha256sums=('cd5db18de81a3da6352cffbcd8ff5225376edb20bf0f4b9ae17096280a6b63b8')
+sha256sums=('ec646a3dca12ad49bfdc999423219db70936c1ab1f5dfa2d3f1bee5010ad90c8')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
