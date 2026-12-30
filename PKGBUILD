@@ -3,7 +3,7 @@
 pkgname=python-mistralai-vibe-harness
 _pkgname=mistralai_vibe_harness
 pkgver=0.1.55
-pkgrel=1
+pkgrel=2
 pkgdesc="Mistral Vibe Harness runtime & bindings"
 arch=('x86_64' 'aarch64')
 url="https://pypi.org/project/mistralai-vibe-harness/"
@@ -24,6 +24,8 @@ makedepends=(
     'python-installer'
     'rust'
 )
+
+options+=(!debug)
 
 source=(
     "https://files.pythonhosted.org/packages/a9/5e/e8bdf94e1bf80749b8a53d4f01e01001d726b7c0caeced382aea5ba0ed87/${_pkgname}-${pkgver}.tar.gz"
