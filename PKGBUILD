@@ -1,6 +1,6 @@
 # Maintainer: Anıl Akpınar <4ni1ak@gmail.com>
 pkgname=openlogi
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Local-first companion for Logitech HID++ peripherals (native alternative to Logitech Options+)"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ provides=('openlogi')
 conflicts=('openlogi-bin')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/AprilNEA/OpenLogi/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ffcba3261ba8e918db011316c1323913f7535a75c2f98c69131ea80aa3a7ac5e')
+sha256sums=('80bd5ddf7b9d0abbbd9c8c764b937a4040d17d66aa6421c7544b717265f6812b')
 
 prepare() {
   cd "OpenLogi-$pkgver"
