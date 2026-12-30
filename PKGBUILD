@@ -1,6 +1,6 @@
 # Maintainer: Giosuel <arch@giosuel.ch>
 pkgname=containerlab-bin
-pkgver=0.83.0
+pkgver=0.84.0
 pkgrel=1
 pkgdesc='Container-based networking labs'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('BSD 3-Clause')
 
 source=("${pkgname/-bin/}-${pkgver}.tar.gz::https://github.com/srl-labs/containerlab/releases/download/v${pkgver}/containerlab_${pkgver}_Linux_amd64.tar.gz")
 
-sha256sums=('1ee43b8fd5979d8baa205e267480d69177f7461b2d1bf512df144800c08cfe2c')
+sha256sums=('fcd01de1016e6505e0ccd8c1882df2b39abd532a825fd6a705b208ef02dc3209')
 
 package() {
     install -Dm755 ${pkgname/-bin/} "$pkgdir"/usr/bin/${pkgname/-bin/}
