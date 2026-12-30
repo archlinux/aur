@@ -2,7 +2,7 @@
 
 pkgname=dlx
 _binary=deeplx
-pkgver=1.3.2
+pkgver=1.3.3
 pkgrel=1
 pkgdesc="Self-hosted translation API server. Unofficial; not affiliated with DeepL SE"
 arch=('x86_64' 'aarch64' 'i686' 'mips')
@@ -17,7 +17,7 @@ conflicts=("${_binary}" "${_binary}-bin" "${_binary}-git"
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "${pkgname}.install")
-b2sums=('0076ec0ce555c3b3d5c2af22eddc15b715e5db19abf2cf7b35dc76ad389e873cd207dbc08303dead53722ffb5ecff856b924d4dee60004348763bda4bcada23e'
+b2sums=('e50d15968e1dd507c800a164b8046e40f2b38a9d7ea4725724e29ca79c33632271ccaa5c50712c0ddfa4cf0c9481108941faa99fea7de9c03b5ed7c7638f98ee'
         'd759538dd2271ce506dc146d22dbc60d79d34d35e24ddb7fe31029d1f61088f358a183d4eb140980a7f4ac2e707bd9c3c49449a2af03bffbca9f50a7863ae643')
 
 export CGO_CPPFLAGS="${CPPFLAGS}"
