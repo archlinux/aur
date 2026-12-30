@@ -1,6 +1,6 @@
 pkgbase = orgamnesia-bin
 	pkgdesc = Lightweight Obsidian: second brain and personal wiki in Rust. Markdown and/or Emacs Org-mode notes. (prebuilt)
-	pkgver = 2.8.1
+	pkgver = 2.8.3
 	pkgrel = 1
 	url = https://github.com/thomas-louvigne/orgamnesia
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = orgamnesia-bin
 	conflicts = orgamnesia
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/thomas-louvigne/orgamnesia/releases/download/v2.8.1/orgamnesia-2.8.1-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = e0f44553ed3e81d554631ecb535b31fa6a0165b4a868c4dc1e0763192a76781d
+	source_x86_64 = https://github.com/thomas-louvigne/orgamnesia/releases/download/v2.8.3/orgamnesia-2.8.3-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = a2526b9fdc7eac78d495b10f555b86f07715cecf9608ca6a756194eb07175354
 
 pkgname = orgamnesia-bin
