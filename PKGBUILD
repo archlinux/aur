@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=sda-gtk4-git
 _pkgname=sda-gtk4
-pkgver=0.1.0_r1_g83396ef
+pkgver=0.1.0_r2_g33cd27d
 pkgrel=1
 pkgdesc='Choose which application opens which type of file: a GTK 4 rewrite of selectdefaultapplication (git version)'
 arch=('x86_64' 'aarch64')
