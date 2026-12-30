@@ -1,9 +1,9 @@
 # Maintainer: Kainoa Kanter <kainoa@t1c.dev>
 
 pkgname=eigenwallet-bin
-_pkgver="5.3.1"
+_pkgver="5.3.2"
 pkgver=${_pkgver/-beta./.}
-pkgrel=2
+pkgrel=1
 epoch=
 pkgdesc="λ eigenwallet (previously UnstoppableSwap) is a GUI for trustless cross-chain XMR<>BTC Atomic Swaps."
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=(
 	'eigenwallet-developertools-bin: developer & maker tools for eigenwallet'
 )
 source=("https://github.com/EigenWallet/core/releases/download/${_pkgver}/eigenwallet_${_pkgver}_amd64.deb")
-sha256sums=('b111eff2ba650e224559a15657855ce62cebad90d97d02d445d4c4f5b8a1ccf4')
+sha256sums=('52a6587efdcd3f7a46df1704be4544bc40b5178bf3ca6985f39b5fd81782f708')
 validpgpkeys=()
 
 package() {
