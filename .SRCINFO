@@ -1,6 +1,6 @@
 pkgbase = pawbar-bin
 	pkgdesc = Status bar made of kitty windows (prebuilt)
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/nekorg/pawbar
 	arch = x86_64
@@ -18,18 +18,18 @@ pkgbase = pawbar-bin
 	optdepends = pipewire-pulse: volume module (or pulseaudio)
 	optdepends = xdg-desktop-portal: awake module
 	optdepends = libnotify: startup warnings as notifications
-	provides = pawbar=0.3.0
+	provides = pawbar=0.3.1
 	conflicts = pawbar
 	options = !strip
 	options = !debug
 	validpgpkeys = E67627614BDDA9C01076F211F558B2A2512E1295
-	source_x86_64 = https://github.com/nekorg/pawbar/releases/download/v0.3.0/pawbar-v0.3.0-linux-x86_64.tar.gz
-	source_x86_64 = https://github.com/nekorg/pawbar/releases/download/v0.3.0/pawbar-v0.3.0-linux-x86_64.tar.gz.asc
-	sha256sums_x86_64 = aa7712a77db67d57da6ec62c234bedbf9d346efdebed5f8ab11a43c5aa2c8264
+	source_x86_64 = https://github.com/nekorg/pawbar/releases/download/v0.3.1/pawbar-v0.3.1-linux-x86_64.tar.gz
+	source_x86_64 = https://github.com/nekorg/pawbar/releases/download/v0.3.1/pawbar-v0.3.1-linux-x86_64.tar.gz.asc
+	sha256sums_x86_64 = 81d3bdbbb02e6dd4305e4d4a57b89a19ba588aeab1aca71feb43355059540e87
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = https://github.com/nekorg/pawbar/releases/download/v0.3.0/pawbar-v0.3.0-linux-aarch64.tar.gz
-	source_aarch64 = https://github.com/nekorg/pawbar/releases/download/v0.3.0/pawbar-v0.3.0-linux-aarch64.tar.gz.asc
-	sha256sums_aarch64 = cde91bca539740df63ecae690a25d6d86da0e3e7f4dc4163bbb0cffa08da21cc
+	source_aarch64 = https://github.com/nekorg/pawbar/releases/download/v0.3.1/pawbar-v0.3.1-linux-aarch64.tar.gz
+	source_aarch64 = https://github.com/nekorg/pawbar/releases/download/v0.3.1/pawbar-v0.3.1-linux-aarch64.tar.gz.asc
+	sha256sums_aarch64 = da632760677d8e83a5e5adf4c3b04c2223ac66a3a5248056407e81c6b8ef560b
 	sha256sums_aarch64 = SKIP
 
 pkgname = pawbar-bin
