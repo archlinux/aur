@@ -1,6 +1,6 @@
 pkgbase = neo4j-mcp-git
 	pkgdesc = Neo4j official MCP server (git version)
-	pkgver = r1438.a036f9f
+	pkgver = r1444.75785c5
 	pkgrel = 1
 	url = https://github.com/neo4j/mcp
 	install = neo4j-mcp.install

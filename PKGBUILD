@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=neo4j-mcp-git
-pkgver=r1438.a036f9f
+pkgver=r1444.75785c5
 pkgrel=1
 pkgdesc='Neo4j official MCP server (git version)'
 arch=('x86_64' 'aarch64')
