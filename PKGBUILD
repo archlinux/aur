@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rota-bin
-pkgver=3.0.2
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="Proxy rotation engine with IP management and health monitoring"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rota_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rota_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('f456aae7fb9f0af3f91470b2c11093c93f61bfa72a2b1cca2bc0cd4bd132c79b')
-sha256sums_aarch64=('d5856cc0dc417f5b5bd66c42c185753e3a22258735fdc907024c95510c05885a')
+sha256sums_x86_64=('d241e6627d9a1b6fb1ffff944ef76b1e6e82c79df6383fb9a4a6fe4cdddb4375')
+sha256sums_aarch64=('db436cff64bf7f751703a4f84c3f235ec90f059f3ff788b10a2b595bebec8ace')
 
 package() {
   local _dir
