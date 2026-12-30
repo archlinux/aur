@@ -4,7 +4,19 @@
     <param name="filename">AyuGram-7.2.9-full.tar.gz</param>
   </service>
   <service name="download_url">
-    <param name="url">https://github.com/tdlib/td/archive/bc9c263e2bfee06aaab41e82db51a103376030bc.tar.gz</param>
-    <param name="filename">td-bc9c263e2bfee06aaab41e82db51a103376030bc.tar.gz</param>
+    <param name="url">https://github.com/google/crc32c/archive/21fc8ef30415a635e7351ffa0e5d5367943d4a94.tar.gz</param>
+    <param name="filename">crc32c-21fc8ef30415a635e7351ffa0e5d5367943d4a94.tar.gz</param>
+  </service>
+  <service name="download_url">
+    <param name="url">https://gitlab.com/chromiumsrc/libyuv/-/archive/04821d1e7d60845525e8db55c7bcd41ef5be9406/libyuv-04821d1e7d60845525e8db55c7bcd41ef5be9406.tar.gz</param>
+    <param name="filename">libyuv-04821d1e7d60845525e8db55c7bcd41ef5be9406.tar.gz</param>
+  </service>
+  <service name="download_url">
+    <param name="url">https://github.com/tdlib/td/archive/51743dfd01dff6179e2d8f7095729caa4e2222e9.tar.gz</param>
+    <param name="filename">td-51743dfd01dff6179e2d8f7095729caa4e2222e9.tar.gz</param>
+  </service>
+  <service name="download_url">
+    <param name="url">https://github.com/desktop-app/tg_owt/archive/a9d098a8f126dff818889d56f4241d7d2aaac9c1.tar.gz</param>
+    <param name="filename">tg_owt-a9d098a8f126dff818889d56f4241d7d2aaac9c1.tar.gz</param>
   </service>
 </services>
