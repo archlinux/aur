@@ -1,6 +1,6 @@
 pkgbase = novabrowser-bin
 	pkgdesc = AVX2-optimized keyboard-driven web browser on Chromium (CEF), configured in TypeScript (prebuilt)
-	pkgver = 0.1.28
+	pkgver = 0.1.29
 	pkgrel = 1
 	url = https://github.com/Novaturiente/nova-browser
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = novabrowser-bin
 	conflicts = novabrowser-git
 	options = !strip
 	options = !debug
-	source = novabrowser-0.1.28-x86_64.tar.zst::https://github.com/Novaturiente/nova-browser/releases/download/v0.1.28/novabrowser-0.1.28-x86_64.tar.zst
-	sha256sums = f183983080519806e23295d2d3a3b2148c7a0cd8f2765553303e35443608f22e
+	source = novabrowser-0.1.29-x86_64.tar.zst::https://github.com/Novaturiente/nova-browser/releases/download/v0.1.29/novabrowser-0.1.29-x86_64.tar.zst
+	sha256sums = 36fa71966c17ac1da3357b2fcaf3377fd273a7207db5c3fdae30353b8cb44f5d
 
 pkgname = novabrowser-bin
