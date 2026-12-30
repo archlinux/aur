@@ -1,6 +1,6 @@
 pkgbase = podbox
 	pkgdesc = Podman-native container environment manager
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/bethropolis/podbox
 	arch = aarch64
@@ -13,7 +13,7 @@ pkgbase = podbox
 	conflicts = podbox-bin
 	provides = podbox
 	
-	source = podbox_0.10.0.tar.gz::https://github.com/bethropolis/podbox/archive/refs/tags/v0.10.0.tar.gz
-	sha256sums = 0e56ab9475e5da9caf87be67ebd8ecfe4d9f822d38ce09b3e54b3f52736548aa
+	source = podbox_0.11.0.tar.gz::https://github.com/bethropolis/podbox/archive/refs/tags/v0.11.0.tar.gz
+	sha256sums = 5bdaabe9ca288039f9d5a9fa678fa3b24664d61d962d4d210ce64d4f112217ce
 	
 pkgname = podbox
