@@ -1,6 +1,6 @@
 pkgbase = guitarist-tools-appimage
 	pkgdesc = Local-first guitar practice studio and Neural Amp Modeler rig (AppImage)
-	pkgver = 2.48.1
+	pkgver = 2.49.2
 	pkgrel = 1
 	url = https://guitarist.tools
 	arch = x86_64
@@ -24,12 +24,12 @@ pkgbase = guitarist-tools-appimage
 	conflicts = guitarist-tools
 	conflicts = guitarist-tools-bin
 	conflicts = guitarist-tools-git
-	noextract = Guitarist.Tools_2.48.1_amd64.AppImage
+	noextract = Guitarist.Tools_2.49.2_amd64.AppImage
 	options = !strip
 	options = !debug
-	source = Guitarist.Tools_2.48.1_amd64.AppImage::https://github.com/Guitarist-Tools/guitarist.tools/releases/download/v2.48.1/Guitarist.Tools_2.48.1_amd64.AppImage
-	source = LICENSE-2.48.1::https://raw.githubusercontent.com/Guitarist-Tools/guitarist.tools/v2.48.1/LICENSE
-	sha256sums = 5b0d829a1ae9d8f553263b7e72bf24dc2111e2eb516c1d97ff4c4a33fd96a674
+	source = Guitarist.Tools_2.49.2_amd64.AppImage::https://github.com/Guitarist-Tools/guitarist.tools/releases/download/v2.49.2/Guitarist.Tools_2.49.2_amd64.AppImage
+	source = LICENSE-2.49.2::https://raw.githubusercontent.com/Guitarist-Tools/guitarist.tools/v2.49.2/LICENSE
+	sha256sums = fca3712ba396bbf436ec9d80cae2f36f1e704c1d75ff1fd279c3f42b3bea239f
 	sha256sums = 2130d8694c3b35ac340097c9ba4019a4fb0ef1d3b353b4308b5a6a2436eea200
 
 pkgname = guitarist-tools-appimage
