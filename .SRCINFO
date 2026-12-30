@@ -1,11 +1,12 @@
 pkgbase = cohesion-git
 	pkgdesc = Notion client for Linux
-	pkgver = r194.g6dbadfb
-	pkgrel = 3
+	pkgver = r214.gf6add45
+	pkgrel = 2
 	url = https://github.com/brunofin/cohesion
 	arch = x86_64
 	license = MIT
 	makedepends = git
+	makedepends = nodejs
 	depends = electron
 	depends = libxss
 	depends = nss
