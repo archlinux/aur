@@ -3,11 +3,11 @@
 pkgbase=kalign3
 pkgname=('kalign3' 'python-kalign3')
 pkgver=4.0.0
-pkgrel=1
+pkgrel=3
 arch=('x86_64')
 url="https://github.com/TimoLassmann/kalign"
 license=('Apache-2.0')
-makedepends=('cmake' 'gcc-libs' 'python-build' 'python-installer' 'python-wheel' 'python-scikit-build-core' 'pybind11' 'python-numpy' 'python-biopython')
+makedepends=('cmake' 'python-build' 'python-installer' 'python-wheel' 'python-scikit-build-core' 'pybind11' 'python-numpy' 'python-biopython')
 source=("${pkgbase}-${pkgver}.tar.gz::https://github.com/TimoLassmann/kalign/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('3292ac61a6d2af195e5100650b26cf87dcab75d14167ce39d5b4d5b78ebe5b77')
 
@@ -41,7 +41,7 @@ check() {
 
 package_kalign3() {
   pkgdesc="A fast and accurate multiple sequence alignment algorithm (v3)"
-  depends=('glibc' 'gcc-libs' 'libgomp' 'libgcc')
+  depends=('glibc' 'libgomp' 'libgcc')
   provides=("kalign")
 
   DESTDIR="$pkgdir" cmake --install build
@@ -51,7 +51,7 @@ package_kalign3() {
 
 package_python-kalign3() {
   pkgdesc="Python wrapper for the Kalign multiple sequence alignment engine"
-  depends=('python' 'python-numpy' 'gcc-libs' 'libgomp' 'libgcc' 'python-biopython')
+  depends=('python' 'python-numpy' 'libstdc++' 'libgomp' 'libgcc' 'python-biopython')
 
   cd "kalign-${pkgver}"
   python -m installer --destdir="$pkgdir" dist/*.whl
