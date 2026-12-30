@@ -2,7 +2,7 @@
 
 pkgbase='ahriman'
 pkgname=('ahriman' 'ahriman-core' 'ahriman-triggers' 'ahriman-web')
-pkgver=2.25.0
+pkgver=2.25.1
 pkgrel=1
 pkgdesc="ArcH linux ReposItory MANager"
 arch=('any')
@@ -95,7 +95,7 @@ package_ahriman-web() {
 
     install -Dm644 "$pkgdir/usr/share/$pkgbase/settings/ahriman.ini.d/00-web.ini" "$pkgdir/etc/ahriman.ini.d/00-web.ini"
 }
-sha256sums=('7cc59342fbd9ccd2db3a6fde123a2c3fc7b471820ddc17db7b9cd18f5128fac5'
+sha256sums=('304a75e0f096f2ecbdcd58ad25ded6fcf4bcadb4e3eebd59a7254baa24cceabe'
             '0c1cb37a57c47b5159c626f69c08d094c58241319e2a5a3b29c76170b92f09c8'
             '720a02af47ac718b31acd9feb73b1b81a5eed4f0bc4ca7a18dfc299dc0da5013'
             '93771f1059a184635ccbec731130db6b2704533df76923f5b0b6a4cf3d0a3f9d')
