@@ -1,17 +1,16 @@
 pkgbase = usearch
 	pkgdesc = Open-source usearch
 	pkgver = 12.0_beta1
-	pkgrel = 1
+	pkgrel = 4
 	url = https://github.com/rcedgar/usearch12
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = gcc
 	makedepends = make
 	makedepends = ccache
-	depends = gcc-libs
 	source = https://github.com/rcedgar/usearch12/archive/refs/tags/v12.0-beta1.tar.gz
 	source = gcc15.patch::https://github.com/rcedgar/usearch12/compare/master...starsareintherose:usearch12:master.patch
 	sha256sums = dbb06e4733801dab1c405616880261bd885ab171dfdb1d44e8ede48d739cdc43
-	sha256sums = 3a1b57feb3c647133e3473fc55f02410cd5004b622fe9dd55e4ad223e21a8430
+	sha256sums = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 
 pkgname = usearch
