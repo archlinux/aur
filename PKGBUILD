@@ -1,6 +1,6 @@
 # Maintainer: Boris Brock <gabrielborisbrock@gmail.com>
 pkgname=rawpower
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Fast RAW photo editor that develops photos on the graphics card'
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cargo' 'cmake')
 optdepends=('lensfun: database for the correction of lenses')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('748777b89c60557b6ede68cf520b70f61af1ce08443bd50b757d54ba35c1765f')
+sha256sums=('42c58cd71c48b13030f391ab0803b3a59e27ffae52915a950b2dd3d911c50133')
 
 prepare() {
   cd "RawPower-$pkgver"
