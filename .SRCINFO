@@ -1,6 +1,6 @@
 pkgbase = q2-bin
 	pkgdesc = Quarto 2 [experimental]
-	pkgver = 2.0.55
+	pkgver = 2.0.56
 	pkgrel = 1
 	url = https://github.com/quarto-dev/q2
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = q2-bin
 	depends = libgcc
 	conflicts = q2
 	options = !debug
-	source_x86_64 = q2-bin-2.0.55.tar.gz::https://github.com/quarto-dev/q2/releases/download/v2.0.55/q2-2.0.55-linux_amd64.tar.gz
-	source_x86_64 = LICENSE-2.0.55::https://raw.githubusercontent.com/quarto-dev/q2/refs/tags/v2.0.55/LICENSE
-	provides_x86_64 = q2=2.0.55
-	sha256sums_x86_64 = 4bd390aabe8f63afeef374f7f03ef824b338819c61f113f8bb14cdd010935647
+	source_x86_64 = q2-bin-2.0.56.tar.gz::https://github.com/quarto-dev/q2/releases/download/v2.0.56/q2-2.0.56-linux_amd64.tar.gz
+	source_x86_64 = LICENSE-2.0.56::https://raw.githubusercontent.com/quarto-dev/q2/refs/tags/v2.0.56/LICENSE
+	provides_x86_64 = q2=2.0.56
+	sha256sums_x86_64 = a6fbebfe306f9a8d78d2712c7b329251313ded0328ed8720b8d26a91e7ea9f5b
 	sha256sums_x86_64 = ea2890b709b444613cf7ae578b3ba6d4ca03a31899207ed5936ebbc532e433b9
 
 pkgname = q2-bin
