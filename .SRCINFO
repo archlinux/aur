@@ -1,6 +1,6 @@
 pkgbase = akort-design-bin
 	pkgdesc = Pure-Rust headless UI design engine, .fig codec, linter, and MCP server
-	pkgver = 1.2.0
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/akort-org/akort-design
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = akort-design-bin
 	optdepends = vulkan-icd-loader: GPU-accelerated Vulkan rendering backend
 	provides = akort-design
 	conflicts = akort-design
-	source_x86_64 = https://github.com/akort-org/akort-design/releases/download/v1.2.0/akort-design-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 5e402c0bbd09faec46fd06d85e7ebeebd5c95e38270d8b4145a0c8df2baa1287
-	source_aarch64 = https://github.com/akort-org/akort-design/releases/download/v1.2.0/akort-design-v1.2.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 61ffeaf309de179a3663f9456ed8b0a419b9a144225116ef7ed91772921d16aa
+	source_x86_64 = https://github.com/akort-org/akort-design/releases/download/v1.3.0/akort-design-v1.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 327ffcd2e6638e3cf9e4e49059edfd0526400b07e2dfb8b27cd09e475adfb173
+	source_aarch64 = https://github.com/akort-org/akort-design/releases/download/v1.3.0/akort-design-v1.3.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 5dbaafe9930e8b9da2bd278c5d5821d3c6ca6ab898a1ba8eab117f3aa63d950f
 
 pkgname = akort-design-bin
