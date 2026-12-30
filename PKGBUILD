@@ -2,7 +2,7 @@
 # Contributor: ArkFlame Studios <maintainers@arkflame.dev>
 
 pkgname=flamewm-bin
-pkgver=0.2.78
+pkgver=0.2.102
 pkgrel=1
 pkgdesc='Fast Rust X11 window manager and desktop session, with a preliminary Wayland compositor'
 arch=('x86_64')
@@ -14,8 +14,7 @@ license=('LGPL-2.0-only' 'MIT' 'LGPL-3.0-or-later' 'GPL-3.0-only')
 # The X11 renderer and the Wayland compositor resolve Xft, fontconfig, Xrender,
 # Xext, Xcursor, Xcomposite, Xdamage, XCB, EGL, GLES and libwayland through
 # dlopen, so they never appear as NEEDED entries and are declared here.
-# Upstream implements its own systemd-logind seat session, so neither libseat
-# nor seatd is required; both upstream's Arch and Debian metadata confirm it.
+# seatd provides libseat, which the Wayland compositor links directly.
 depends=(
   'bash'
   'dbus'
@@ -41,6 +40,7 @@ depends=(
   'mesa'
   'pam'
   'python'
+  'seatd'
   'systemd-libs'
   'wayland'
   'xorg-xwayland'
@@ -103,7 +103,7 @@ source=(
   "flamewm-${pkgver}-amd64.deb::https://github.com/ArkFlame/flamewm/releases/download/${_tag}/flamewm_${_debver}_amd64.deb"
   "flamewm-lock.pam::https://raw.githubusercontent.com/ArkFlame/flamewm/${_tag}/packaging/arch/flamewm-lock.pam"
 )
-sha256sums=('fde9a2cf8f8a8ec9863dde22d270c70ae9c382d72d144343a041cd49b567d043'
+sha256sums=('6f162e6ff5e8700512146ddf4ffad6f226c4dc2368428e31bd322c8ac80889e4'
             '2f9b7a7a8a8583ed40969240ee7d0d42ffba4a44b69a7d241bd60634795a8e84')
 
 package() {
@@ -125,15 +125,36 @@ package() {
   find "${pkgdir}" -type f -perm -u+x -exec chmod 755 {} +
   find "${pkgdir}" -type f ! -perm -u+x -exec chmod 644 {} +
 
-  # Arch has no /usr/libexec, and neither the binaries nor the wrappers name it
-  # (the wrappers resolve their own directory from BASH_SOURCE), so only the two
-  # session entries that exec them have to follow the move.
+  # Arch has no /usr/libexec; upstream's own Arch staging relocates to
+  # /usr/lib/flamewm and omits FlameDM, whose switch and tmpfiles entry use
+  # Debian's /etc/X11/default-display-manager and _greetd account (Arch greetd
+  # runs as greeter). Most wrappers derive their directory from BASH_SOURCE, but
+  # the session entries, flamewm-startx and flamewm-doctor's package-layout
+  # default name the moved paths.
   install -d "${pkgdir}/usr/lib/flamewm"
   mv "${pkgdir}/usr/libexec/flamewm/"* "${pkgdir}/usr/lib/flamewm/"
-  rmdir "${pkgdir}/usr/libexec/flamewm" "${pkgdir}/usr/libexec"
+  rm -rf "${pkgdir}/usr/libexec/flamedm" \
+    "${pkgdir}/usr/lib/flamedm" \
+    "${pkgdir}/usr/bin/flamedm-switch" \
+    "${pkgdir}/usr/lib/systemd/system/flamedm-fallback.service" \
+    "${pkgdir}/usr/lib/systemd/system/greetd.service.d" \
+    "${pkgdir}/usr/lib/tmpfiles.d/flamedm.conf" \
+    "${pkgdir}/usr/share/flamedm" \
+    "${pkgdir}/usr/share/doc/flamedm"
+  rmdir "${pkgdir}/usr/libexec/flamewm" "${pkgdir}/usr/libexec" \
+    "${pkgdir}/usr/lib/tmpfiles.d" "${pkgdir}/usr/lib/systemd/system"
   sed -i 's|/usr/libexec/flamewm/|/usr/lib/flamewm/|' \
     "${pkgdir}/usr/share/xsessions/flamewm.desktop" \
-    "${pkgdir}/usr/share/wayland-sessions/flamewm-wayland.desktop"
+    "${pkgdir}/usr/share/wayland-sessions/flamewm-wayland.desktop" \
+    "${pkgdir}/usr/bin/flamewm-startx"
+  sed -i -e 's|layout_libexec=/usr/libexec/flamewm|layout_libexec=/usr/lib/flamewm|' \
+    -e 's|/usr/bin, /usr/libexec/flamewm and|/usr/bin, /usr/lib/flamewm and|' \
+    -e 's|or /usr/libexec/flamewm|or /usr/lib/flamewm|' \
+    "${pkgdir}/usr/bin/flamewm-doctor"
+  # A package installs /usr/share/flamewm as well, which the doctor otherwise
+  # reads as an install.sh --prefix tree and then looks for /usr/libexec/flamewm.
+  sed -i 's@ || \[ -d "\$self_prefix/share/flamewm" \]@@' \
+    "${pkgdir}/usr/bin/flamewm-doctor"
 
   # The .deb ships the Debian PAM include layout. Arch has no common-auth, so
   # the service must include system-auth or the lock screen cannot authenticate.
@@ -167,8 +188,24 @@ package() {
     echo 'flamewm-bin: payload still installs into /usr/libexec' >&2
     return 1
   }
+  if [[ -n "$(find "${pkgdir}/usr" -name '*flamedm*' -print -quit)" ]]; then
+    echo 'flamewm-bin: Debian FlameDM wiring is still in the package' >&2
+    return 1
+  fi
   grep -qx 'auth       include      system-auth' "${pkgdir}/etc/pam.d/flamewm-lock" || {
     echo 'flamewm-bin: PAM service is not the system-auth layout' >&2
     return 1
   }
+  grep -q 'WRAPPER=/usr/lib/flamewm/flamewm-session-wrapper' "${pkgdir}/usr/bin/flamewm-startx" || {
+    echo 'flamewm-bin: flamewm-startx still names the pre-move wrapper path' >&2
+    return 1
+  }
+  if grep -q '/usr/libexec/flamewm' "${pkgdir}/usr/bin/flamewm-doctor"; then
+    echo 'flamewm-bin: flamewm-doctor still names the pre-move libexec path' >&2
+    return 1
+  fi
+  if ! grep -qF 'if [ -d "$self_prefix/libexec/flamewm" ]; then' "${pkgdir}/usr/bin/flamewm-doctor"; then
+    echo 'flamewm-bin: flamewm-doctor still treats /usr/share/flamewm as a prefix-install marker' >&2
+    return 1
+  fi
 }
