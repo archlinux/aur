@@ -1,6 +1,6 @@
 # Maintainer: gilbus <aur (AT) tinkershell.eu>
 pkgname=workout-tracker
-pkgver=3.1.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc='A workout tracking web application for personal use (or family, friends), geared towards running and other GPX-based activities'
 url="https://github.com/jovandeginste/workout-tracker"
@@ -10,7 +10,7 @@ makedepends=('go' 'make' 'npm')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
 	"${pkgname}.service"
 	"${pkgname}.env.dist")
-sha256sums=('7066e7416d938f3b80c7d40f3ecf99382d15df37441b50f105f1d950724bd2dc'
+sha256sums=('7303648baa723834d441ccbdc15ca4e5b70e5c6c07db84aebf7a0533757aa7a5'
             '341941ad9a8ef27d09b3527058597709c9624d80d1319f36252aaa4e60073014'
             'b06f581b4d7ec4991b89ddad9547da284de49f3ad349186e4a2787e9daeb7930')
 backup=("etc/$pkgname/env")
