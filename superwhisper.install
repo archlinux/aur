@@ -1,0 +1,25 @@
+post_install() {
+  cat <<'MSG'
+==> This package is unofficial. Report packaging problems with it on its AUR page, not to Superwhisper:
+      https://aur.archlinux.org/packages/superwhisper
+==> Open Superwhisper from your launcher, or start it at every login with:
+      systemctl --user enable --now superwhisper.service
+==> If you installed it with Superwhisper's own script before, remove that copy first,
+    because it takes precedence over this package:
+      ~/.local/share/superwhisper/app/current/uninstall.sh
+MSG
+}
+
+post_upgrade() {
+  cat <<'MSG'
+==> If Superwhisper is running, it stays on the old version until you log in again, or run:
+      systemctl --user restart superwhisper.service
+MSG
+}
+
+post_remove() {
+  cat <<'MSG'
+==> Your settings, recordings and downloaded models are still in
+      ~/.config/superwhisper and ~/.local/share/superwhisper
+MSG
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=Superwhisper voice dictation
+Documentation=https://superwhisper.com/docs/linux
+PartOf=graphical-session.target
+After=graphical-session.target pipewire-pulse.service wireplumber.service xdg-desktop-portal.service
+
+[Service]
+ExecStart=/usr/bin/superwhisper daemon
+# Also after a crash: give back the audio it turned down, and the shortcuts it took.
+ExecStopPost=/usr/bin/superwhisper playback-restore
+ExecStopPost=/usr/bin/superwhisper desktop-release
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+# Recordings and history are for the user's eyes only.
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target
