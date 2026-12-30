@@ -2,7 +2,7 @@
 pkgbase=wireview-hwmon
 pkgname=('wireview-hwmon' 'wireview-hwmon-dkms')
 # Must match the top-level VERSION file ("make check-version").
-pkgver=2.0.1
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="WireView Pro II and WireView II hwmon daemon, CLI and DKMS kernel module"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!debug')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgbase.sysusers"
         "$pkgbase.tmpfiles")
-sha256sums=('afdc5c2edd9f54e584e49deb45f001bf8601edbc4ba0a176be55a6e60d0130da'
+sha256sums=('8f60795f2f5d22085b1ff89a713198b4d61fa19791ceac84f8cd4d71ec7d037c'
             'dec7ef8e8cc0bcfb7a692a0484b9df3fbd8909f89ee63658f1c3f77ab20d7660'
             '01ca092a9409307d362c4edbe4421d21837b02f7de443cc34c053284952407cf')
 
