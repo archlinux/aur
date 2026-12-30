@@ -1,9 +1,9 @@
 # Maintainer: Kainoa Kanter <kainoa@t1c.dev>
 
 pkgname=eigenwallet-developertools-bin
-_pkgver="5.3.1"
+_pkgver="5.3.2"
 pkgver=${_pkgver/-beta./.}
-pkgrel=2
+pkgrel=1
 epoch=
 pkgdesc="λ eigenwallet developer tools are command-line tools for debugging purposes or to run a a maker (to provide liquidity) for eigenwallet's XMR<>BTC atomic swaps"
 arch=('x86_64')
@@ -26,11 +26,11 @@ source=(
 	"https://github.com/eigenwallet/core/releases/download/${_pkgver}/orchestrator_${_pkgver}_Linux_x86_64.tar"
 	"https://github.com/eigenwallet/core/releases/download/${_pkgver}/rendezvous-node_${_pkgver}_Linux_x86_64.tar"
 )
-sha256sums=('e2fde063d55fc05f33912b79a8ec241073106c607f088142766953558c0636c0'
-            '06ee666f89e7a643de7a79b9f4123d70e48c4133e014f2adc25c82edf4e06798'
-            '85cb8979f1aa716b3f57822763ee3c01bd206d5b829e2777862a7bad23275a26'
-            '5c9cb687cc044a7561b6381bbbf2687b43cf7833b4039db17051589fc87ff598'
-            '75d0830bda96ae1052fac26bc1b651e0f95a43323860b0492b034d91743d33c1')
+sha256sums=('a4c8f9cf97f819b1c6c4bc28e1230e25b717468a5a9370393c0b7a6a567639fe'
+            '897de02f39fe3cf689dbcd9a865fe466559b56526475f5d295631c3e33c59766'
+            'dcb434e88d6caf382a998cbd222f143ed3f22833dcf015cf0d12d9769fe3d5e5'
+            '698ebb72681f8b782eceff7ddd04f47f20961ef0bb7d32670fa94b7e1727babc'
+            '9c258f74012af24faae6ce2f2ff038c068235e8c6ced3c41201e6e9b06fbe45d')
 validpgpkeys=()
 install="$pkgname.install"
 
