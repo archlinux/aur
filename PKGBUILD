@@ -1,7 +1,7 @@
 # Maintainer: AakrishtSP <akrisht62@gmail.com>
 pkgname=lwpe-ng-git
 _pkgname=linux-wallpaperengine
-pkgver=r830.78d2a69
+pkgver=r831.077d011
 pkgrel=1
 pkgdesc="use steam's wallpaperengine on linux (community fork)"
 arch=('x86_64')
