@@ -2,7 +2,7 @@
 
 pkgname=abrowser-bin
 _pkgname=${pkgname%-*}
-pkgver=162.0.1
+pkgver=162.0.3
 pkgrel=1
 pkgdesc="Binary version of Abrowser, safe and easy web browser from Mozilla"
 arch=('x86_64')
@@ -11,9 +11,9 @@ url="https://trisquel.info/en/wiki/abrowser-help"
 depends=(alsa-lib  gtk3)
 makedepends=(curl)
 _ubuntu=24.04.1
-_pkgver_x86_64=$(curl -s 'https://archive.trisquel.info/trisquel/pool/main/f/firefox/?C=M;O=D' | grep abrowser_${pkgver}+ | cut -d+ -f2,3 | cut -d'"' -f1 | grep -e ${_ubuntu} | grep amd64)
-source=("https://archive.trisquel.info/trisquel/pool/main/f/firefox/${_pkgname}_${pkgver}+${_pkgver_x86_64}")
-sha256sums=('fa6cd0d51c6b9cdae31bba8bdee6c27a991e3d7fb79ba426f229254b30891c8a')
+_pkgver_x86_64=$(curl -s 'http://us.archive.trisquel.info/trisquel/pool/main/f/firefox/?C=M;O=D' | grep abrowser_${pkgver}+ | cut -d+ -f2,3 | cut -d'"' -f1 | grep -e ${_ubuntu} | grep amd64)
+source=("http://us.archive.trisquel.info/trisquel/pool/main/f/firefox/${_pkgname}_${pkgver}+${_pkgver_x86_64}")
+sha256sums=('702badaf56ed5d69487a48eb3440c1a30a25831dd231db5a9153e3a3b4c91705')
 
 package() {
   tar xaf ${srcdir}/data.tar.* -C ${pkgdir}/
