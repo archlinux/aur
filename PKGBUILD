@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=k86-software-git
 _pkgname=k86-software
-pkgver=0.2.1.r2.g668039b
+pkgver=0.2.1.r3.g62f3ce9
 pkgrel=1
 pkgdesc='Configuration software for the Attack Shark K86 keyboard (CLI, GTK 3 GUI and C library, git version)'
 arch=('x86_64' 'aarch64')
