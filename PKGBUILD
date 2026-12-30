@@ -1,7 +1,7 @@
 # Maintainer: pika02 <pikakolendo02 at gmail dot com>
 
 pkgname=workdaddy-cn-m87-bin
-pkgver=5.2.0.24
+pkgver=5.2.0.25
 pkgrel=1
 pkgdesc='WorkBuddy CN desktop enhancement assistant (WorkDaddy CN M87 community fork, Linux DEB repack)'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ noextract=("WorkDaddy-CN_${pkgver}_amd64.deb" "WorkDaddy-CN_${pkgver}_arm64.deb"
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("WorkDaddy-CN_${pkgver}_amd64.deb::${_dl}/WorkDaddy-CN_${pkgver}_amd64.deb")
 source_aarch64=("WorkDaddy-CN_${pkgver}_arm64.deb::${_dl}/WorkDaddy-CN_${pkgver}_arm64.deb")
-sha256sums_x86_64=('dcdfbfc3ebcd17b5728501535c3cf365857d04e11f4963aa89fed31b84fa90a7')
-sha256sums_aarch64=('ac483ef5f5fcb0ba0868ea1f359be1fa5198c0701ddc3c7e16e12026de0350a8')
+sha256sums_x86_64=('f61053c51807a0319f5bee08574464b80d093577713d3928cda0dcb832db0b0a')
+sha256sums_aarch64=('3ddd759204d79d5b556405f2424c07abf3fc6f87512c8bbfc3f83ef2eee167c8')
 
 package() {
   local _deb
