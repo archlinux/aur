@@ -1,0 +1,17 @@
+pkgbase = agent-wechat-bin
+	pkgdesc = WeChat desktop client and local agent-wechat hub
+	pkgver = 4.18.0
+	pkgrel = 1
+	url = https://github.com/thisnick/agent-wechat
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = webkit2gtk-4.1
+	depends = libappindicator
+	options = !debug
+	source_x86_64 = https://github.com/thisnick/agent-wechat/releases/download/v4.18.0/AgentWechat-v4.18.0-linux-x64.deb
+	sha256sums_x86_64 = SKIP
+	source_aarch64 = https://github.com/thisnick/agent-wechat/releases/download/v4.18.0/AgentWechat-v4.18.0-linux-arm64.deb
+	sha256sums_aarch64 = SKIP
+
+pkgname = agent-wechat-bin
