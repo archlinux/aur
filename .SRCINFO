@@ -1,14 +1,14 @@
 pkgbase = stigma
 	pkgdesc = Screenshot editor for Linux, a Genoma app in Bioma's style: arrows, steps, text, blur, redaction, crop
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Stigma
 	arch = any
 	license = MIT
-	depends = genoma>=0.1.50
+	depends = genoma>=0.1.65
 	depends = wl-clipboard
 	depends = hicolor-icon-theme
-	source = stigma-1.0.1.tar.gz::https://github.com/AkusenArcade/Stigma/archive/refs/tags/v1.0.1.tar.gz
-	sha256sums = 9f0a5c4fe143340807025d4d3746ea48dbe6d3313d06714ccbdacf4ac6e697fc
+	source = stigma-1.0.2.tar.gz::https://github.com/AkusenArcade/Stigma/archive/refs/tags/v1.0.2.tar.gz
+	sha256sums = 9fd59912100cdfc54ca2f67fad675384001506bd109e428ba6df689f433400c1
 
 pkgname = stigma
