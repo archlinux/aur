@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=keep-sorted-git
-pkgver=r112.2073fa4
+pkgver=r117.340f1f9
 pkgrel=1
 pkgdesc='Language-agnostic formatter that sorts lines between two markers in a larger file (git version)'
 arch=('x86_64' 'aarch64')
