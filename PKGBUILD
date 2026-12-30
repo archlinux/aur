@@ -1,5 +1,5 @@
 pkgname=atomsk-shell-git
-pkgver=0.7.3
+pkgver=0.7.3.r1.g6c38d52
 pkgrel=1
 pkgdesc='Hyprland and Quickshell desktop environment with dynamic theming (development version)'
 arch=('any')
