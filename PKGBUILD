@@ -1,5 +1,5 @@
 pkgname=qt-calc
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A clean, simple calculator with standard, scientific, programmer and graphing modes and unit converters"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ makedepends=(
 source=(
   "git+https://github.com/wheat32/qt-calc.git#tag=v${pkgver}"
 )
-sha256sums=('382d6dedaf00266b9fa9db2ffeebf247fab7d5e02724be1ddf8d394e79905e07')
+sha256sums=('7c0d4a61d5fd82bd28d2124198f8739f9fd0d67f9990e971ac6a07c0f0db2df4')
 
 build() {
     cmake -S "${srcdir}/${pkgname}/src" \
