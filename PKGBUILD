@@ -4,7 +4,7 @@ srcname=LenovoLegion
 # Development package of the current state of the repository (the release package is lenovo-legion-linux-toolkit-release
 # in the AUR, built from the tag release/<version>), version by pkgver(): <last release>.r<commits>.g<commit>
 pkgver=2.33.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
 url="git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/${pkgver}"
@@ -13,7 +13,7 @@ license=('GPL-2.0-only')
 depends=("qt6-base" "qt6-5compat" "qt6-declarative" "qt6-svg" "protobuf" "hidapi" "dkms" "make" "gcc")
 makedepends=("git" "cuda" "rust" "pkgconf")
 optdepends=("nvidia-utils: NVIDIA GPU (NVML module: clocks, power, temperature, clock offsets)")
-conflicts=("lenovo-legion-linux-toolkit")
+conflicts=("lenovo-legion-linux-toolkit" "lenovo-legion-linux-toolkit-beta")
 source=("$pkgname-$pkgver::$url")
 sha256sums=('SKIP')
 install=default.install
