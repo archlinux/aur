@@ -4,7 +4,7 @@ pkgname=forge-server-unstable
 pkgdesc="Forge is a free, open-source modding API all of your favourite mods use!"
 url="https://minecraftforge.net"
 
-pkgver=68.0.2
+pkgver=68.0.4
 pkgrel=1
 _minecraftver=26.4.1
 _licensever=26.4.1
@@ -14,7 +14,7 @@ arch=("any")
 license=("custom")
 depends=("jdk-openjdk")
 optdepends=("tar: needed in order to create world backups")
-provides=("forge-server-unstable=68.0.2")
+provides=("forge-server-unstable=68.0.4")
 backup=("opt/forge-server-unstable/banned-ips.json"
         "opt/forge-server-unstable/banned-players.json"
         "opt/forge-server-unstable/config"
@@ -34,7 +34,7 @@ source=("https://raw.githubusercontent.com/MinecraftForge/MinecraftForge/${_lice
         "eula.txt")
 noextract=("forge-${_minecraftver}-${pkgver}-installer.jar")
 sha512sums=("1f30ec90fae7f3b450affdd73cf3dce738287eecc274fd6d066a575bf75b19d6988b482144a33c80603326485d6b69b0cac866dc5ab25feccfce912d920712fa"
-            "6543c305f8ac3a1235c3cb54f7ef8c14edd4cad8cd10fe47d4b83f0cfe7d09b36c31004c5b7d886f08884dbf8f126090957c85a0c333a25b88a33f4dcbb80777"
+            "01d593ae66c4a1915deac1e00a93bbcc3116de11509dd1b91f6271ad4f7076d8b45b789474db66d1bb9fc2b673a411d9e5c1ae48056d7c3788d18bcb7c46e3e4"
             "bfda8a268b2fcb9877fe716d2d3f68b6bc11ba056d8890178c40e51995fa067b2b4f2e1865c0dcc7489dd037f22fe95ae8b5d50b9cb7000ce4854c48072c042d"
             "68205ffc60327c67a5ebe778598c3350d64b48aad9dacf52fcde435a535a074ba2056db30dff1b18e3c8e38510acd6ececa298b13cd4c4203636560fa4cf70cb")
 
