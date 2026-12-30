@@ -2,7 +2,7 @@
 # Maintainer: ingitdb <hello@ingitdb.com>
 
 pkgname='ingitdb-bin'
-pkgver=0.71.3
+pkgver=0.71.4
 pkgrel=1
 pkgdesc='ingitdb – a CLI for a developer-grade, schema-validated, AI-native database whose storage engine is a Git repository.'
 url='https://ingitdb.com'
@@ -12,10 +12,10 @@ provides=('ingitdb')
 conflicts=('ingitdb')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/ingitdb/ingitdb-cli/releases/download/v${pkgver}/ingitdb_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('c3c477cb1ebf265c759d36a4f2f4df12159391a346dcc5c6a453a0f722ac97d5')
+sha256sums_aarch64=('28a10e68289152e1401e300e2d1700746a60479c5c98d6972382b1cc83a24b17')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/ingitdb/ingitdb-cli/releases/download/v${pkgver}/ingitdb_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('caff87ad8a2ad3e4156c50c2fd77bfd25c4debc3e4ae07f4f0ef52ca2f753854')
+sha256sums_x86_64=('bf2f18cc7787a5f3e5365225d71bb6682a8e8f59f6ac983c4576320e28dd8d1c')
 
 package() {
   install -Dm755 "./ingitdb" "${pkgdir}/usr/bin/ingitdb"
