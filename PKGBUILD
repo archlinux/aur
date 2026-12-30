@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=ddc-controls-git
 _pkgname=ddc-controls
-pkgver=0.1.1_r1_g5f41b15
+pkgver=0.1.1_r2_g87e5bd2
 pkgrel=1
 pkgdesc='GTK3 monitor control panel for DDC/CI (libddcci) and backlights, with a waybar module (git version)'
 arch=('x86_64' 'aarch64')
