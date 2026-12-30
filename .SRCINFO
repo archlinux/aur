@@ -1,6 +1,6 @@
 pkgbase = stencil-tern-bin
 	pkgdesc = Native terminal workspace whose sessions outlive the window
-	pkgver = 1.0.6
+	pkgver = 1.0.7
 	pkgrel = 1
 	url = https://github.com/stencil-hq/tern
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = stencil-tern-bin
 	conflicts = tern
 	options = !strip
 	options = !debug
-	source = Tern-1.0.6-linux-x86_64.tar.gz::https://build.stencil.so/d/tern/20261228-030442-d6485d8/Tern-1.0.6-linux-x86_64.tar.gz
-	sha256sums = 7fcca1a344404fc92d71c4fa32658f0bfdb2a86307193aee922c2f2e961d2afb
+	source = Tern-1.0.7-linux-x86_64.tar.gz::https://build.stencil.so/d/tern/20261229-042324-e66a2e0/Tern-1.0.7-linux-x86_64.tar.gz
+	sha256sums = b785dba718aa350cc7c2526124dd524a835c8f6735363b822bfdb25bdfa3bd32
 
 pkgname = stencil-tern-bin

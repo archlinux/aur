@@ -22,9 +22,9 @@
 #   auto-update setting is `auto_update` in ~/.config/tern/settings.json.
 
 pkgname=stencil-tern-bin
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
-_build=20261228-030442-d6485d8
+_build=20261229-042324-e66a2e0
 pkgdesc="Native terminal workspace whose sessions outlive the window"
 arch=('x86_64')
 url="https://github.com/stencil-hq/tern"
@@ -60,7 +60,7 @@ optdepends=(
 conflicts=('tern') # jackc/tern also installs /usr/bin/tern
 options=('!strip' '!debug')
 source=("Tern-$pkgver-linux-x86_64.tar.gz::https://build.stencil.so/d/tern/$_build/Tern-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('7fcca1a344404fc92d71c4fa32658f0bfdb2a86307193aee922c2f2e961d2afb')
+sha256sums=('b785dba718aa350cc7c2526124dd524a835c8f6735363b822bfdb25bdfa3bd32')
 
 package() {
 	install -Dm755 "$srcdir/tern/tern" "$pkgdir/usr/bin/tern"
