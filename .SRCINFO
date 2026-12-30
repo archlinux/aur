@@ -1,6 +1,6 @@
 pkgbase = tamery-bin
 	pkgdesc = AI-powered tool for working with Postgres, MySQL, MSSQL, ClickHouse and SQLite.
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://tamery.app
 	arch = x86_64
@@ -35,7 +35,7 @@ pkgbase = tamery-bin
 	options = !emptydirs
 	source = LICENSE
 	sha256sums = 6e2b4f63c7804f533a01a4341929a82fc51ca58e843d134f7556c9cfa057a1a3
-	source_x86_64 = tamery-1.0.4.deb::https://download.tamery.app/versions/1.0.4/linux/deb/x64
-	sha256sums_x86_64 = 8a3519560b481eefa67302987199c4dc3e58aafa151d8cda109ec40f5eb0640b
+	source_x86_64 = tamery-1.0.5.deb::https://download.tamery.app/versions/1.0.5/linux/deb/x64
+	sha256sums_x86_64 = 8b676f9490f5ae56da1a4398758247c3612cedaf0126d7171873e520fea65768
 
 pkgname = tamery-bin
