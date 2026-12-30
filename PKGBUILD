@@ -3,14 +3,14 @@
 pkgname=adapterremoval3
 _pkgname=adapterremoval
 pkgver=3.0.2
-pkgrel=1
+pkgrel=3
 pkgdesc='Rapid adapter trimming, identification, and read merging of NGS sequence reads'
 arch=('x86_64')
 url='https://github.com/MikkelSchubert/adapterremoval'
 license=('GPL-3.0-or-later')
 provides=('adapterremoval')
 conflicts=('adapterremoval')
-depends=('glibc' 'gcc-libs' 'libdeflate' 'isa-l' 'libstdc++' 'libgcc')
+depends=('glibc' 'libdeflate' 'isa-l' 'libstdc++' 'libgcc')
 makedepends=('python-sphinx' 'meson' 'ninja' 'uv' 'mold' 'python-fastjsonschema')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/MikkelSchubert/adapterremoval/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('905f7c3289f743a90d228226ad6a50aec101343830bfdef5608ec9bb69af0ca7')
