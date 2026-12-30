@@ -1,6 +1,6 @@
 pkgbase = zestshell
 	pkgdesc = Bar, tray, launcher, notifications, polkit agent, wallpaper and settings for Hyprland and zestwm
-	pkgver = 0.1.8
+	pkgver = 0.1.9
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestshell
 	arch = x86_64
@@ -37,7 +37,7 @@ pkgbase = zestshell
 	provides = polkit-agent
 	options = !lto
 	options = !debug
-	source = zestshell-0.1.8.tar.gz::https://github.com/lemonxah/zestshell/archive/refs/tags/v0.1.8.tar.gz
-	sha256sums = ada51b84563f4e0fbff021d339ce25a6e30681b508222a836658800cd5b09d7b
+	source = zestshell-0.1.9.tar.gz::https://github.com/lemonxah/zestshell/archive/refs/tags/v0.1.9.tar.gz
+	sha256sums = 27cd3883463e04a5984bea4dee0923a5769430341e504e58ff724016766b2902
 
 pkgname = zestshell
