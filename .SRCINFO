@@ -1,6 +1,6 @@
 pkgbase = rmpd-bin
 	pkgdesc = A flexible, powerful, server-side application for playing music
-	pkgver = 0.23.0
+	pkgver = 0.24.0
 	pkgrel = 1
 	url = https://github.com/M0Rf30/rmpd
 	arch = x86_64
@@ -16,11 +16,11 @@ pkgbase = rmpd-bin
 	provides = rmpd
 	conflicts = rmpd
 	conflicts = rmpd-git
-	source = rmpd.service::https://github.com/M0Rf30/rmpd/raw/0.23.0/contrib/systemd/rmpd.service
+	source = rmpd.service::https://github.com/M0Rf30/rmpd/raw/0.24.0/contrib/systemd/rmpd.service
 	sha256sums = 9335066109d9ba6da761b7f2b2d8c627c50c60b06eafb822fcc692f58b7fb677
-	source_x86_64 = rmpd-0.23.0-x86_64.tar.gz::https://github.com/M0Rf30/rmpd/releases/download/0.23.0/rmpd-0.23.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 8daa981c471aad8658e32e0c6878893e5f2b4e071afb2478bfd7098de120f374
-	source_aarch64 = rmpd-0.23.0-aarch64.tar.gz::https://github.com/M0Rf30/rmpd/releases/download/0.23.0/rmpd-0.23.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = bc90f69bee7f8965d43279267ea60d4a8d63caba905376744501a4ca9f5b2663
+	source_x86_64 = rmpd-0.24.0-x86_64.tar.gz::https://github.com/M0Rf30/rmpd/releases/download/0.24.0/rmpd-0.24.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2cbea0080f161b33668f8a542fea702aa4bdf9608d73c608ffab3fc8d4063ccd
+	source_aarch64 = rmpd-0.24.0-aarch64.tar.gz::https://github.com/M0Rf30/rmpd/releases/download/0.24.0/rmpd-0.24.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 7b8e3c81ad0ebc7e4fcbfe5b46ffdb09ef947ef79b71822bb7d65aa4f9635288
 
 pkgname = rmpd-bin
