@@ -1,4 +1,5 @@
-# Maintainer: Alexandre Demers <alexandre.f.demers@gmail.com>
+# Maintainer: Gijs Vermeulen <gijsvrm at gmail dot com>
+# Contributor: Alexandre Demers <alexandre.f.demers@gmail.com>
 # Contributor: GodronGR <ntheo1979@gmail.com>
 # Contributor: Maxime Gauduin <alucryd@archlinux.org>
 # Contributor: Ionut Biru <ibiru@archlinux.org>
