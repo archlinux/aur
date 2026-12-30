@@ -2,7 +2,7 @@
 
 pkgbase=lazy-tmux
 pkgname=('lazy-tmux' 'lazy-tmux-fzf')
-pkgver=0.3.10
+pkgver=0.3.11
 pkgrel=2
 pkgdesc="Fast tmux session manager"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_aarch64=(
   "lazy-tmux_${pkgver}_linux_arm64.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v${pkgver}/lazy-tmux_linux_arm64.tar.gz"
   "lazy-tmux_${pkgver}_linux_arm64_fzf.tar.gz::https://github.com/alchemmist/lazy-tmux/releases/download/v${pkgver}/lazy-tmux_linux_arm64_fzf.tar.gz"
 )
-sha256sums_x86_64=('f0764965db1bc9968663d5aa7628b4f32175ced6623aceec76b0d34a44be3322' 'fed8a9c83373e77f3557c7dc1d4764e773251b74deeadd69a656fc9ca945e27d')
-sha256sums_aarch64=('428677f4b01c5ef8b63a03aa8445ff44ac87619317b1c519d930e998bbb9d3cd' '8dee58f94f9c73699da8a2ef7b56bc54e821b21a80897110dfa36c75722ebda7')
+sha256sums_x86_64=('ed5d7c1cd54b976e8f9edeb2797170052958909deed14e08050393bf855449d2' '416521e485bdb594a64d8578a581c536f7feb61c2652c1b2918dc9ab630cf7aa')
+sha256sums_aarch64=('234a07e0cf40384efcb7994274833f85a799409d5180a6bf33da5c25597e7429' '5fc2fa717740f74e01cc03ca9311d924a7be2ed040d60484658d8881b287acc7')
 
 _package_arch_suffix() {
   case "$CARCH" in
