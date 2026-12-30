@@ -1,7 +1,7 @@
 pkgbase = froststrap-git
 	pkgdesc = A fork of Fishstrap/Bloxstrap, focused on performance and customization
 	pkgver = 2.0.12.r3.gf412e902
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Froststrap/Froststrap
 	arch = x86_64
 	license = MPL-2.0
@@ -15,6 +15,7 @@ pkgbase = froststrap-git
 	depends = dbus
 	depends = fontconfig
 	depends = hicolor-icon-theme
+	depends = gcc-libs
 	provides = froststrap
 	conflicts = froststrap
 	source = git+https://github.com/Froststrap/Froststrap.git

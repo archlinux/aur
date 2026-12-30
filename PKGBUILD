@@ -2,12 +2,12 @@
 # Maintainer: ofatrii <pub@oftr.me>
 pkgname=froststrap-git
 pkgver=2.0.12.r3.gf412e902
-pkgrel=1
+pkgrel=2
 pkgdesc="A fork of Fishstrap/Bloxstrap, focused on performance and customization"
 arch=('x86_64')
 url="https://github.com/Froststrap/Froststrap"
 license=('MPL-2.0' 'OFL-1.1')
-depends=('icu' 'dbus' 'fontconfig' 'hicolor-icon-theme')
+depends=('icu' 'dbus' 'fontconfig' 'hicolor-icon-theme' 'gcc-libs')
 # main targets net11.0; Arch extra does not ship an 11 SDK yet (CachyOS
 # provides it as dotnet-sdk-bin)
 makedepends=('dotnet-sdk-11.0' 'git' 'rust' 'clang' 'zlib')
