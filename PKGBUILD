@@ -1,6 +1,6 @@
 # Maintainer: tee < teeaur at duck dot com >
 pkgname=sling-cli-bin
-pkgver=1.6.9
+pkgver=1.6.10
 pkgrel=1
 pkgdesc="Sling is a CLI tool that extracts data from a source storage/database"
 arch=(x86_64)
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 provides=('sling')
 conflicts=('sling')
 source=("$pkgname-$pkgver.tgz::https://github.com/slingdata-io/sling-cli/releases/download/v$pkgver/sling_linux_amd64.tar.gz")
-b2sums=('731d8d145520e0e12da65f909ff1da741d6171e199c0fe58f8dea584909a3e51eb7684fbd26800e50d762f8089b033f98e2beb023f85760636eaa9bfee9dea26')
+b2sums=('f56e68c6e775028c90862ff2dcfc53c3dcf244bc6c96ffa8b5a6e44f9167e53eddbf910e40a9e265c7ad164a9abedcc9ca513667c4436dd36515808ecd30cd3d')
 
 package() {
   install -Dm755 sling -t "$pkgdir/usr/bin"
