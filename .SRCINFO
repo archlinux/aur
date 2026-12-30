@@ -1,12 +1,13 @@
 pkgbase = jriver-media-center
 	pkgdesc = The Most Comprehensive Media Software
 	pkgver = 36.0.65
-	pkgrel = 1
+	pkgrel = 2
 	url = http://www.jriver.com/
 	arch = x86_64
 	license = custom
 	depends = alsa-lib
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = libx11
 	depends = libxext
 	depends = libxcb
