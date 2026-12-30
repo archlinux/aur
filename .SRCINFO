@@ -1,21 +1,30 @@
 pkgbase = lettuceai-cuda-bin
-	pkgdesc = LettuceAI desktop app (prebuilt binary, CUDA variant)
-	pkgver = 1.6.0
+	pkgdesc = AI character chat and roleplay (NVIDIA CUDA, prebuilt binary)
+	pkgver = 3.0.0
 	pkgrel = 1
-	url = https://github.com/LettuceAI/app
+	url = https://www.lettuceai.app
 	arch = x86_64
 	license = AGPL-3.0-only
+	depends = glibc>=2.39
+	depends = gcc-libs
 	depends = gtk3
 	depends = webkit2gtk-4.1
-	depends = libayatana-appindicator
-	depends = librsvg
-	depends = speech-dispatcher
-	depends = openssl
-	depends = cuda
-	provides = lettuceai
+	depends = libsoup3
+	depends = dbus
+	depends = alsa-lib
+	depends = wayland
+	depends = libx11
+	depends = xdg-utils
+	depends = nvidia-utils
+	optdepends = xdg-desktop-portal: file dialogs (requires a desktop portal backend)
+	optdepends = gnome-keyring: system keyring for API keys
+	provides = lettuceai=3.0.0
+	conflicts = lettuceai
 	conflicts = lettuceai-bin
 	conflicts = lettuceai-vulkan-bin
-	source = lettuceai-linux-x86_64-cuda.tar.gz::https://github.com/LettuceAI/app/releases/download/desktop-release-1.6.0/lettuceai-linux-x86_64-cuda.tar.gz
-	sha256sums = 70e33f0fc39c6cce6ff1709c43f86d535826d3cbde7fcacbf09b63c1374ce28d
+	options = !strip
+	options = !debug
+	source = LettuceAI_3.0.0_linux-x64-cuda.tar.gz::https://github.com/LettuceAI/app/releases/download/v3.0.0/LettuceAI_3.0.0_linux-x64-cuda.tar.gz
+	sha256sums = 1f26415e667f041a7dbed0d39dfec55269fc69510137c132ed63a124c701cb48
 
 pkgname = lettuceai-cuda-bin
