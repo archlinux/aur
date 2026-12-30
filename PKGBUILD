@@ -4,7 +4,7 @@
 
 pkgname='caelestia-shell'
 pkgver=2.7.0
-pkgrel=3
+pkgrel=4
 pkgdesc='The desktop shell for the Caelestia dotfiles'
 arch=('x86_64' 'aarch64')
 url='https://github.com/caelestia-dots/shell'
@@ -43,7 +43,6 @@ depends=(
     'qt6-m3shapes-git'
 
     # Extra functionality
-    'swappy'
     'fish'
     'bash'
 )
