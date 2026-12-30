@@ -1,18 +1,18 @@
-# Maintainer: murkl <murkl@users.noreply.github.com>
-# Stamped by tools/aur.sh at a release. The placeholders are filled there.
+# Maintainer: Moritz Schaal <22978275+murkl@users.noreply.github.com>
+# Stamped by aur/release.sh at a release, which fills the placeholders.
 
 pkgname=plymouth-theme-arch-os
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Boot splash of Arch OS for Plymouth'
 arch=('any')
 url='https://github.com/murkl/plymouth-theme-arch-os'
 license=('GPL-2.0-or-later')
 depends=('plymouth' 'adwaita-fonts')
-source=("${url}/releases/download/${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('4f9a0846a0ae7e75f4488a55fb65443fd34cee56e430d66d00a3f86d3332c864')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('5909a8fedbfed6bed4e7f70f1ef503494203a009560bdf97244772acd66077d8')
 
 package() {
     cd "${pkgname}-${pkgver}"
-    install -Dm644 src/* -t "${pkgdir}/usr/share/plymouth/themes/arch-os"
+    make DESTDIR="$pkgdir" PREFIX=/usr install
 }

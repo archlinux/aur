@@ -1,13 +1,13 @@
 pkgbase = plymouth-theme-arch-os
 	pkgdesc = Boot splash of Arch OS for Plymouth
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/murkl/plymouth-theme-arch-os
 	arch = any
 	license = GPL-2.0-or-later
 	depends = plymouth
 	depends = adwaita-fonts
-	source = https://github.com/murkl/plymouth-theme-arch-os/releases/download/1.0.0/plymouth-theme-arch-os-1.0.0.tar.gz
-	sha256sums = 4f9a0846a0ae7e75f4488a55fb65443fd34cee56e430d66d00a3f86d3332c864
+	source = plymouth-theme-arch-os-1.1.0.tar.gz::https://github.com/murkl/plymouth-theme-arch-os/archive/refs/tags/1.1.0.tar.gz
+	sha256sums = 5909a8fedbfed6bed4e7f70f1ef503494203a009560bdf97244772acd66077d8
 
 pkgname = plymouth-theme-arch-os
