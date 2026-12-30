@@ -1,7 +1,7 @@
 # Maintainer: Pater Kleomenis <paterkleomenis@protonmail.com>
 pkgname=connected-desktop-bin
 _pkgname=connected-desktop
-pkgver=3.6.1
+pkgver=3.6.2
 pkgrel=1
 pkgdesc="High-speed, offline, cross-platform ecosystem bridging devices (Binary)"
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ sha256sums=('baf3b2e0d55d9fcb23630a7a6c0eff68eb9b708f8f0ce8e698dcf8ea611666ad'
             '1779fd850557e2b6a16736057486d348682f2068e0f1b9882eaa2b68cf6a173d'
             'fdc5b45803bf8f5d4435509da25399414072b3d95badd6b09b2e84c2f1f198d5'
             '6bbe4ace8a1818f89b96dfdda9f9d4b9a178bc047c3dc2511a3d93d51f86d7ae')
-sha256sums_x86_64=('4b2c06f5f51ee9e908c4126256863eeb26da6d2d5e3db8cf7bfbed5c05ea17d4')
-sha256sums_aarch64=('ed8ec82a2796fbd3fdcacce35ecca173fdc9cf45ce2bb596b18630cc4a0a13da')
+sha256sums_x86_64=('2510187bc04fa1f757f26e3295688770ff6a3f5a7d2983190cf9309c8368f9d9')
+sha256sums_aarch64=('2aca9fe67a63282e6f752e8ef6ac3d2fb5018f6ed17a5fb444af8d7b6f58fd21')
 
 
 package() {
