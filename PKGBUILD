@@ -10,7 +10,7 @@
 # hence the provides/conflicts on the main package.
 pkgbase=wdm-wayland
 pkgname=('wdm-wayland' 'wdm-greeter')
-pkgver=0.10.2
+pkgver=0.10.3
 pkgrel=1
 pkgdesc='A Wayland display manager that is its own compositor'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ source=("wdm-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Never SKIP. SKIP would let makepkg accept whatever arrives, which for a source
 # that is a URL is the wrong failure — a tarball substituted upstream would be
 # built and installed without a word.
-sha256sums=('6b5fe3c225edf3a33da8e1cb9a03810c42d93dd721d214bd04756f3b40a97327')
+sha256sums=('4409f87e9a5c85f613ea296be842dd85dbc31f392eacad62bbbd01329649f801')
 
 # The tarball is the whole workspace whatever the pkgbase is, so the source
 # directory is named for the project rather than for this package.
