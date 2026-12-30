@@ -2,13 +2,13 @@
 
 pkgname=lvb
 pkgver=4.2
-pkgrel=0
+pkgrel=3
 pkgdesc="parsimony and simulated annealing in the search for phylogenetic trees \
 	 https://doi.org/10.1093/bioinformatics/btg402"
 arch=('x86_64')
 url="https://github.com/phylolvb/lvb"
 license=('custom')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'libstdc++' 'libgomp' 'glibc')
 makedepends=('make')
 source=($url/archive/refs/tags/$pkgver.tar.gz)
 sha256sums=('cdd51333fb82ab4ea356f5bc6cb3dc973d524bfed82cec63db6089f33f494da2')
