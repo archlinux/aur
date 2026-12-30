@@ -1,0 +1,11 @@
+pkgbase = zest-wallpapers
+	pkgdesc = Default wallpapers of the Zest desktop, 2560x1440
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/lemonxah/zest-wallpapers
+	arch = any
+	license = CC0-1.0
+	source = https://github.com/lemonxah/zest-wallpapers/releases/download/v0.1.0/zest-wallpapers-0.1.0.tar.gz
+	sha256sums = 5c0bb71a8df6d75c4360fa8e2015c5bbe707ffa740f58a4b56efe4b05d19a239
+
+pkgname = zest-wallpapers
