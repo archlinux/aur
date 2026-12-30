@@ -1,8 +1,8 @@
 # Maintainer: crimist <aur at crim dot ist>
 
 pkgname=beszel-agent-bin
-pkgver=0.21.2
-pkgrel=2
+pkgver=0.22.0
+pkgrel=1
 pkgdesc="Beszel monitoring agent"
 arch=('x86_64' 'aarch64' 'armv7h' 'armv6h' 'mips64' 'riscv64')
 url="https://github.com/henrygd/beszel"
@@ -26,12 +26,12 @@ source=(
 sha256sums=('4fbe92f62dbc1832371d69abd522ab609cb45c62a18ff48331cec60823fb3dda'
             '36386e355041676f72e55052ed02be90b1c307bfb5be9497b3e32d44e2982fac'
             '6e992c72a857fe49f562a6dc58a6b6c62d991bf122b43b80ae1c5ae6636ae7ce')
-sha256sums_x86_64=('55e2b860b681bbabb647b34c415580c95365e76db05ab70832ce0abd8a89f788')
-sha256sums_aarch64=('4f5dcea27c3f9e2ba30218e7d7039f4df548ded1c470df9eefe00975722aad13')
-sha256sums_armv7h=('57075d4ae419a50d5d378a23dbc40fef12cf9dedaa4fd2f3fce23620d6ca0a3f')
-sha256sums_armv6h=('57075d4ae419a50d5d378a23dbc40fef12cf9dedaa4fd2f3fce23620d6ca0a3f')
-sha256sums_mips64=('275c5c8e328e52cc1fb756ee14f0265e4b2134ebf75401b4789457dec36442ba')
-sha256sums_riscv64=('3e33574939a96f6f5a0000af4bc106c00ac8cb86febb47d3b0de3b4f89193999')
+sha256sums_x86_64=('e171e5d50c41ba64f55e8811477c57557f587e7c82e0982af4287667e077566d')
+sha256sums_aarch64=('1b2a51bd255c8fc24bcecec6d6ca0895831a6255cb26cfb98f0d38d941a317cf')
+sha256sums_armv7h=('84a093daf971aef0e67447bb0833b32a05d0caf44c9e3207942df4dd2e84c2f8')
+sha256sums_armv6h=('84a093daf971aef0e67447bb0833b32a05d0caf44c9e3207942df4dd2e84c2f8')
+sha256sums_mips64=('b0fedf7ffe59376dcb8b795a1437ee222eb8a3c2c959602dc72cedadeb41e777')
+sha256sums_riscv64=('231581cac004534cd3278c8f22f197e06137d8dbd15935c990a4c85c1e13ca48')
 
 source_x86_64=("beszel-agent_linux_amd64_glibc-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/beszel-agent_linux_amd64_glibc.tar.gz")
 source_aarch64=("beszel-agent_linux_arm64-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/beszel-agent_linux_arm64.tar.gz")
