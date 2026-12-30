@@ -1,6 +1,6 @@
 pkgbase = pactui
 	pkgdesc = Terminal UI for pacman that can also run old package versions, from the repos and the AUR
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://gitlab.com/bullbytes/pactui
 	arch = any
@@ -14,11 +14,11 @@ pkgbase = pactui
 	optdepends = git: AUR packages and their old versions
 	optdepends = base-devel: install packages from the AUR
 	optdepends = less: review AUR build files
-	source = pactui-0.2.2::https://gitlab.com/bullbytes/pactui/-/raw/v0.2.2/pactui
-	source = pactui-0.2.2.1::https://gitlab.com/bullbytes/pactui/-/raw/v0.2.2/man/pactui.1
-	source = LICENSE-0.2.2::https://gitlab.com/bullbytes/pactui/-/raw/v0.2.2/LICENSE
-	b2sums = 8d813d80c0a060960d3b84dc2c688a078fc6edd62cb3ecf3443369b083159ce59fc20f3043d93ff42994761cc07a63a8139ad56517c201f6fbf96a45fcdd5e16
-	b2sums = 66841ba503c5e9f59f5cf1c951d1626d46a6bd26ccd883e642fb1cf3a3a09e343abf42865dca80fe3b9f5e63198b30771500fc93d6a69bd6209de5f97ac8d64d
+	source = pactui-0.2.3::https://gitlab.com/bullbytes/pactui/-/raw/v0.2.3/pactui
+	source = pactui-0.2.3.1::https://gitlab.com/bullbytes/pactui/-/raw/v0.2.3/man/pactui.1
+	source = LICENSE-0.2.3::https://gitlab.com/bullbytes/pactui/-/raw/v0.2.3/LICENSE
+	b2sums = d8dd67cecbfc1d79eecf70f11f7211d3c3205ce1edd38b60d199f1412cdbad63ebc3e64f32102eb24a76a8616539e308a8817a115976edb18f4f1e0e7258e3df
+	b2sums = b71a669c23e8723d45347c9dbb4ec29cad1cf01476770e81b9108d94fbbeaffd688a6b62926e3a670743140a4021769441df4ab62f43e376083f4fb0b8ca53c2
 	b2sums = b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec
 
 pkgname = pactui
