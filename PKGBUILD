@@ -2,7 +2,7 @@
 # Published to the AUR by .github/workflows/aur.yml. The in-tree
 # packaging/arch/PKGBUILD builds from the local checkout instead.
 pkgname=scampi
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="SSH/SFTP/RDP connection manager with a native Qt UI and Rust core"
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=(
     'tailscale: Tailscale network status'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1107958490e1235c28956c21c74d61283184b23da37a53e2aed78b619b09546f')
+sha256sums=('a5bf2de4a6be99bf9461f489307210fe09b96b4802a0f79aa04876e627a0af5b')
 
 prepare() {
     export CARGO_HOME="$srcdir/cargo-home"
