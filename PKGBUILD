@@ -1,7 +1,7 @@
 # Maintainer: mfat <https://github.com/mfat>
 
 pkgname=cassa
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='Manage Docker and Podman containers, locally or over SSH'
 url='https://github.com/mfat/cassa'
@@ -21,7 +21,7 @@ _ghostty_vt=1.0.0
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "https://release.files.ghostty.org/libghostty-vt/${_ghostty_vt}/libghostty-vt-${_ghostty_vt}.tar.gz"
         "https://release.files.ghostty.org/libghostty-vt/${_ghostty_vt}/libghostty-vt-${_ghostty_vt}-deps.tar.gz")
-sha256sums=('3face5eda279f85e20c9290aa473daf6eeca7d8e5062f998207f70938da08db6'
+sha256sums=('4fb5c2ba96c1b343854e8e1ac2ce96ab1cbb70119edce9c4de88c144231ca4a9'
             '4a6ef758be721923e1969e7b81b443dcc92d8dd3fb5a39600c03a8817a753676'
             '4d5ea5e448e4c7ea8fb55ccbaa8668f2a97d44f438cee831e2b7ecd162d85c29')
 
