@@ -1,7 +1,7 @@
 pkgbase = wdm-wayland
 	pkgdesc = A Wayland display manager that is its own compositor
 	pkgver = 0.10.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/quinnjr/wdm
 	arch = x86_64
 	arch = aarch64
