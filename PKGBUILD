@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=limitbatt-git
 _pkgname=limitbatt
-pkgver=0.1.0_r1_ge515f44
+pkgver=0.1.0_r2_gbe55371
 pkgrel=1
 pkgdesc='Set a battery charge limit on a laptop and keep it over boot, sleep and battery swaps (git version)'
 arch=('x86_64' 'aarch64')
