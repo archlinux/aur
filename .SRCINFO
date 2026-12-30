@@ -1,0 +1,19 @@
+pkgbase = nerdic-greeter
+	pkgdesc = Login screen in the look of nerdic, based on greetd and ReGreet
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://git.nerdstuff.org/mipi/nerdic/
+	install = nerdic-greeter.install
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = make
+	depends = cage
+	depends = greetd
+	depends = greetd-regreet
+	depends = nerdic
+	depends = sudo
+	optdepends = gnome-keyring: unlocking the keyring at login
+	source = nerdic-greeter-0.1.0.tar.gz::https://git.nerdstuff.org/mipi/nerdic/archive/0.1.0.tar.gz
+	sha256sums = 767879ff0886fa48a3fb2a25a56b1ee72849629f640951f202ad59ea6ce48aee
+
+pkgname = nerdic-greeter

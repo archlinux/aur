@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Michael Picht <mipi@fsfe.org>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+post_install() {
+  cat <<'EOF'
+==> The login screen of nerdic is not in use yet. Replace the current login manager, e.g. GDM:
+      sudo systemctl disable gdm
+      sudo systemctl enable nerdic-greeter
+    After the next start, it appears with the default theme. To use yours: nerdic-greeter-theme
+EOF
+}
