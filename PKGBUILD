@@ -1,7 +1,7 @@
 # Maintainer: Yusuf Aktepe <yusuf at yusufaktepe dot com>
 
 pkgname=saklasak
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc='Clipboard history manager for X11 and Wayland'
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ optdepends=(
   'xdg-terminal-exec: open the editor from rofi-saklasak without $TERMINAL'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('4217e16b282347071cfca612ef335f602ded7e0667f7aacf0518914628de9f77')
+sha256sums=('947426324f7b752c59141ac2a0cce57243857ccf40153fc674cc633fc6e1ff6d')
 
 prepare() {
   cd "$pkgname-$pkgver"
