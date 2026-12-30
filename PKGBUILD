@@ -1,8 +1,8 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=genoma
-_tag=v0.1.61
-pkgver=0.1.61
+_tag=v0.1.62
+pkgver=0.1.62
 pkgrel=1
 pkgdesc="A Wayland shell toolkit: a Rust core drawing through Vulkan, interfaces written in Luau and reloaded live"
 arch=('x86_64' 'aarch64')
@@ -47,9 +47,11 @@ optdepends=(
 makedepends=('cargo' 'clang')
 # libspa builds a small C shim that makepkg's LTO turns into bitcode, which
 # Rust's linker cannot resolve (undefined spa_format_parse_libspa_rs).
-options=('!lto')
+# The function names stay in (package() takes out the rest): a crash report
+# without them says nothing.
+options=('!lto' '!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('aba1d8c4301bdde2b76bfd63f89df38327e68047a6c12a0375cb93b2f9e14852')
+sha256sums=('3c042e8d5317fef9cda828fae57538297b796376c61d36dfe0c09a951d7ec17e')
 
 _srcdir() {
     printf '%s/Genoma-%s' "$srcdir" "${_tag#v}"
@@ -71,6 +73,7 @@ build() {
 package() {
     cd "$(_srcdir)"
     install -Dm755 target/release/genoma "$pkgdir/usr/bin/genoma"
+    strip --strip-debug "$pkgdir/usr/bin/genoma"
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
