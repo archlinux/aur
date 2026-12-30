@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=tmxr-bin
 _pkgname=tmxr
-pkgver=0.21.2
+pkgver=0.21.3
 pkgrel=1
 pkgdesc="Tmux-style terminal multiplexer for Linux, macOS and Windows (binary release)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ depends=('glibc>=2.28')
 
 source_x86_64=("tmxr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/tmxr/releases/download/v${pkgver}/tmxr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("tmxr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/tmxr/releases/download/v${pkgver}/tmxr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('06920755413f17690790b4022061e438d7100455c9bae561d5c9b3a2e76de861')
-sha256sums_aarch64=('88a8bf2fe23cee03761815330f756dddb84b968bf424e8923bc0522b33ec477f')
+sha256sums_x86_64=('6b3afd5c74789fb55379e2c2213486e7bfdc7d556525bdbf0475bb040770d3b4')
+sha256sums_aarch64=('2951d6303a5a8b2ff24a2dbc6e3d35faf80ca93679feb4efca4f7134b212cdd3')
 
 package() {
     install -Dm755 "$srcdir/tmxr" "$pkgdir/usr/bin/tmxr"
