@@ -1,6 +1,6 @@
 pkgbase = bioma-shell
 	pkgdesc = Desktop shell for niri, Hyprland, Umbriel and Stroma: living surfaces rather than a bar
-	pkgver = 1.0.0beta125
+	pkgver = 1.0.0beta126
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Bioma
 	install = bioma-shell.install
@@ -9,7 +9,7 @@ pkgbase = bioma-shell
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	makedepends = clang
-	depends = genoma>=0.1.65
+	depends = genoma>=0.1.66
 	depends = genoma<0.2.0
 	depends = python
 	depends = python-dateutil
@@ -76,7 +76,7 @@ pkgbase = bioma-shell
 	optdepends = wf-recorder: screen recording in the capture cell, on NVIDIA cards
 	options = !lto
 	backup = etc/xdg/autostart/bioma.desktop
-	source = bioma-shell-1.0.0beta125.tar.gz::https://github.com/AkusenArcade/Bioma/archive/refs/tags/v1.0.0-beta.125.tar.gz
-	sha256sums = 82b82b951b9042a1942f24330ca7d26d86784dfc2fbf8d99126ce461a3b64514
+	source = bioma-shell-1.0.0beta126.tar.gz::https://github.com/AkusenArcade/Bioma/archive/refs/tags/v1.0.0-beta.126.tar.gz
+	sha256sums = cb17236a07b5e824c16691324efe1855dbecb192dffbe141fb7aa7bb4d5407f7
 
 pkgname = bioma-shell
