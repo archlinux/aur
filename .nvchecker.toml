@@ -1,0 +1,5 @@
+[qdelay]
+source = "github"
+github = "tiagolr/qdelay"
+use_max_tag = true
+prefix = "v"
