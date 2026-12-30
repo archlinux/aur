@@ -6,7 +6,7 @@ _appname=${_pkgname}
 pkgname=${_pkgname}-bin
 pkgdesc="A powerful time tracking tool for the command line"
 
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,8 +25,8 @@ options=('!strip')
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_Linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_Linux_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('6c9c85c5de2f8490b831827b605914a1d69109a5ead60ad3a3c88efb0004de16')
-sha256sums_aarch64=('4567ee7bfe5dffaa994a6e50fee9d8c73f44aa750eb9f52d3e2bbf867d2a9c8b')
+sha256sums_x86_64=('845963069e612ad608a57a1b90cee07bda19ba1a4108cb1fd9825eee1af18294')
+sha256sums_aarch64=('eb8c85592ed89ac07027c1bf30f815a1349625d59d3d0817d502d536114820bd')
 
 
 package() {
