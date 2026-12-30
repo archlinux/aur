@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="It turns typing into pretty bars. That's it."
 
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,10 +28,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('94cfed17606591783c2ace7cfbd2ceab9d05b37c5eed52e4bda98afb5ac8dd09'
+sha256sums=('2056b52f32766529beffb28533df5047513ed3c4f32372488f8b2a1feb469c1c'
             '0c9678eacfc3ebe402241ed021c115b28d5e83a32f0e29a5b28924faec83902a')
-sha256sums_x86_64=('760c7684c00a25fca9e3d8039f742dbb8d59b50b2cae71ae46fdff9b0b4abc26')
-sha256sums_aarch64=('4c7bba409e7e78e3fbba5483c846348de54054154074fb262512a2cf56d245a2')
+sha256sums_x86_64=('09ab453906f09e7e54a8a20db3cd048194740f53be8f11bc4086e0903e489e71')
+sha256sums_aarch64=('881dbfbc65ab7706bfbcccd808f7bf0e23808b74dfdd87b99be3e2b0b32a60bb')
 
 
 package() {
