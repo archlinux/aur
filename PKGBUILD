@@ -18,6 +18,7 @@ else
             "git+https://github.com/flutter/flutter.git#tag=${_flutter_version}")
     sha256sums=('db23a2441c06e9f4bb8376ce1b5160fd589e857ea4e960f33633fc786b7e112c'
                 'SKIP')
+    makedepends+=(git)
 fi
 
 _GM_PSK_URL='https://key.9esim.com/psk'
