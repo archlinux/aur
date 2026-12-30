@@ -23,6 +23,6 @@ pkgbase = darkly
 	depends = frameworkintegration
 	options = !emptydirs
 	source = https://github.com/Bali10050/darkly/archive/refs/tags/v0.6.4.tar.gz
-	sha256sums = 09a25e95869b97403a3dd786907759b79091cf1f3a034579016cb6fc1cbbe0ed
+	sha256sums = 7c0ad71128907df24e09016503fb83365a6aa7da8d6c87a160b10b961d653cf4
 
 pkgname = darkly
