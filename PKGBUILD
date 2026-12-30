@@ -1,17 +1,18 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty-bin
 pkgver=0.0.14
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, feature-rich, cross-platform terminal emulator written in V (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://witty-terminal.github.io/"
 license=('MIT')
 depends=(
-  'freetype2'
-  'gcc-libs'
   'glib2'
   'glibc'
+  'hicolor-icon-theme'
+  'libgcc'
   'libglvnd'
+  'libstdc++'
   'libx11'
   'libxcursor'
   'libxi'
@@ -20,11 +21,17 @@ depends=(
 optdepends=(
   'bash-completion: Bash completion support'
   'fish: Fish shell integration and completions'
+  'nautilus-python: Nautilus file manager extension'
   'wayland: Wayland session support'
   'zsh: Zsh shell integration and completions'
 )
 provides=('witty')
 conflicts=('witty')
+options=('!debug' '!strip')
+source=("witty-${pkgver}-LICENSE::https://raw.githubusercontent.com/witty-terminal/witty/${pkgver}/LICENSE"
+        "witty-${pkgver}-NOTICE::https://raw.githubusercontent.com/witty-terminal/witty/${pkgver}/NOTICE")
+sha256sums=('c5110179be0ecc8dd083838f4f606e479d5e214f44397c6d2223b742ec796c09'
+            '4e4d3e90bc40dcf87400548372eac5ac8966c4a3e6f82f0594c0da53dff6d8e3')
 source_x86_64=("witty-${pkgver}-linux-x86_64.tar.gz::https://github.com/witty-terminal/witty/releases/download/${pkgver}/witty-linux-x86_64.tar.gz")
 sha256sums_x86_64=('0fc7c46680d50e0da9ca8bb0bf20cac2fc229d27ad632517d73fb8e3f9e12d69')
 source_aarch64=("witty-${pkgver}-linux-aarch64.tar.gz::https://github.com/witty-terminal/witty/releases/download/${pkgver}/witty-linux-aarch64.tar.gz")
@@ -55,6 +62,8 @@ package() {
       install -Dm644 "${root}/${doc}" "${pkgdir}/usr/share/licenses/${pkgname}/${doc}"
     elif [[ -f "${root}/share/licenses/witty/${doc}" ]]; then
       install -Dm644 "${root}/share/licenses/witty/${doc}" "${pkgdir}/usr/share/licenses/${pkgname}/${doc}"
+    elif [[ -f "${srcdir}/witty-${pkgver}-${doc}" ]]; then
+      install -Dm644 "${srcdir}/witty-${pkgver}-${doc}" "${pkgdir}/usr/share/licenses/${pkgname}/${doc}"
     fi
   done
 
