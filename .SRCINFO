@@ -1,6 +1,6 @@
 pkgbase = yakuda-connect
 	pkgdesc = Manage WiVRn, VR games and controller bindings on Linux (Rust)
-	pkgver = 2.0.2
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://github.com/yakuda-stack/yakuda-connect
 	arch = x86_64
@@ -40,7 +40,7 @@ pkgbase = yakuda-connect
 	conflicts = yakuda-connect-git
 	options = !lto
 	options = !debug
-	source = yakuda-connect-2.0.2.tar.gz::https://github.com/yakuda-stack/yakuda-connect/archive/refs/tags/v2.0.2.tar.gz
-	sha256sums = 38cc92023090c0c3f90aacfb4dff6f3926545f561e3df218799c8c75037a504d
+	source = yakuda-connect-2.0.3.tar.gz::https://github.com/yakuda-stack/yakuda-connect/archive/refs/tags/v2.0.3.tar.gz
+	sha256sums = 60ded46c53f511f66a0f59e31dafa834a8d2a5ca402cca9845b4d4652f80c594
 
 pkgname = yakuda-connect
