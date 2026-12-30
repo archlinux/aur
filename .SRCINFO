@@ -1,0 +1,36 @@
+pkgbase = openmoka-git
+	pkgdesc = Open-source desktop focus cat companion and distraction guard (git)
+	pkgver = 1.6.2.r0.g4f091d5
+	pkgrel = 1
+	url = https://github.com/rebizzz/openmoka
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	makedepends = git
+	makedepends = bun
+	makedepends = cargo
+	makedepends = rust
+	makedepends = pkgconf
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = libayatana-appindicator
+	depends = gtk-layer-shell
+	depends = alsa-lib
+	depends = libx11
+	depends = libxtst
+	depends = libxi
+	depends = librsvg
+	depends = glib-networking
+	depends = gstreamer
+	depends = gst-plugins-base-libs
+	depends = openssl
+	optdepends = xdotool: X11 active window tab closing fallback
+	optdepends = wtype: Wayland virtual keyboard tab closing
+	optdepends = ydotool: compositor-agnostic uinput tab closing
+	optdepends = kdotool: KDE Plasma Wayland active window detection
+	provides = openmoka=1.6.2.r0.g4f091d5
+	conflicts = openmoka
+	source = openmoka-git::git+https://github.com/rebizzz/openmoka.git
+	sha256sums = SKIP
+
+pkgname = openmoka-git
