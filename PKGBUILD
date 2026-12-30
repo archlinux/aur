@@ -5,7 +5,7 @@
 # this file and on ../vgshell/PKGBUILD. makepkg rewrites pkgver from pkgver().
 
 pkgname=vgshell-git
-pkgver=0.1.4.r1264.g19132fe
+pkgver=0.1.4.r1299.g7c23ad0
 pkgrel=1
 pkgdesc='Desktop shell for Hyprland, built on Quickshell (development version)'
 arch=('any')
@@ -125,6 +125,7 @@ optdepends=(
   'avahi: finds TVs on the network for Screen mirroring'
   'cast-helper: shares your screen with Google Cast TVs'
   'doubletake: shares your screen with AirPlay TVs'
+  'uxplay: receives AirPlay on this computer'
 )
 makedepends=('git' 'qt6-shadertools')
 install=vgshell-git.install
