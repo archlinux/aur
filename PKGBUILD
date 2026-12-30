@@ -6,7 +6,7 @@ _appname=pixelterm
 pkgname=${_appname}-c-bin
 pkgdesc="A high-performance terminal image/video/book browser written in C, based on the Chafa library"
 
-pkgver=1.9.7
+pkgver=1.9.8
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -32,11 +32,11 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 		"${_appname}-${pkgver}.FISH::${_urlraw}/completions/fish/${_appname}.fish")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_appname}-${_barch[0]}.tar.gz")
 sha256sums=('a30b218bb0c27aa7264ea96b9bdbff18fb52702ad35d44212bcf019c391f83e5'
-            '4ba5f6b1a29048051541d4a7c864ea1c5c9a3eeeb28e3add7f91781f67c68b82'
+            '6fa73bc45a7b4bfbef392e3779014a0e4524ea10dba1239fd63b49673977ff49'
             'fb775cf18c7c7461d35e65d3375832d61f5df062abab526532c5821ed13f213e'
             'f2be33e527d535e742bd67d3f4a334d492506664d4dfe809512237c9b98b5c1c'
             '3a5d806117395da68bdbfdd293ad624d3e4ba2e1c52d381c47d10566968ab64b')
-sha256sums_x86_64=('9a27212f47b16a787e181a4dc2451c646fbcb8fa819f6f5ccfbaa4c501d6ea6a')
+sha256sums_x86_64=('143c6bb2ec24e99ce983837c908a76568b711e4005239e694b5e7b7fece11bee')
 
 
 case ${CARCH} in
