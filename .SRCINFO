@@ -1,6 +1,6 @@
 pkgbase = witty
 	pkgdesc = Fast, feature-rich, cross-platform terminal emulator written in V (source build)
-	pkgver = 0.0.13
+	pkgver = 0.0.14
 	pkgrel = 1
 	url = https://witty-terminal.github.io/
 	arch = x86_64
@@ -33,9 +33,9 @@ pkgbase = witty
 	optdepends = zsh: Zsh shell integration and completions
 	provides = witty
 	conflicts = witty-bin
-	source = witty-0.0.13.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/0.0.13.tar.gz
+	source = witty-0.0.14.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/0.0.14.tar.gz
 	source = ui-ff934e46656379ee41b37729865597fbbf00c8fe.tar.gz::https://github.com/vlang/ui/archive/ff934e46656379ee41b37729865597fbbf00c8fe.tar.gz
-	sha256sums = f7eaad76f098558332454531c9c56e76081af0bd2df9ebdabed69141a8e15fcb
+	sha256sums = d24e7333aaac1f5fc93b4afb7dc390dd6b71794c35ae4a5d77684dafec1e585c
 	sha256sums = b75c49f029c270a6d8a5db1c3a8f2c876eeee41220f732d58a44f07f0e94cade
 
 pkgname = witty
