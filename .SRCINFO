@@ -1,0 +1,17 @@
+pkgbase = betterleaks-git
+	pkgdesc = Secrets scanner for git repositories, files and directories (development version)
+	pkgver = 2.0.3.r89.g45718e1
+	pkgrel = 1
+	url = https://github.com/betterleaks/betterleaks
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	provides = betterleaks=2.0.3.r89.g45718e1
+	conflicts = betterleaks
+	source = git+https://github.com/betterleaks/betterleaks.git
+	sha256sums = SKIP
+
+pkgname = betterleaks-git
