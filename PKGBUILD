@@ -1,12 +1,12 @@
-#Maintainer: EMPTY <testerthe60@gmail.com>
+#Maintainer: Lyna Stral <testerthe60@gmail.com>
 pkgname=numworks-upsilon-git
-pkgver=1.22.1.E15.r580.g195337126
+pkgver=1.22.1.E15.r826.g22ef5feec
 pkgrel=1
 pkgdesc="A simulator for the Numworks graphic calculator (Upsilon firmware)"
 arch=('x86_64')
 url="https://getupsilon.web.app/"
 license=('custom:CC-BY-NC-SA')
-depends=('gcc-libs' 'libxext' 'libjpeg-turbo')
+depends=('libxext' 'libjpeg-turbo' "libgcc" "libstdc++")
 provides=('numworks-upsilon')
 conflicts=('numworks-upsilon')
 makedepends=('freetype2' 'gendesk')
