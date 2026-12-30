@@ -2,11 +2,11 @@
 
 pkgname=fastahack
 pkgver=1.0.0
-pkgrel=3
+pkgrel=5
 pkgdesc="utilities for indexing and sequence extraction from FASTA files"
 arch=('x86_64')
 url='https://github.com/ekg/fastahack'
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('quilt')
 license=('MIT')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ekg/fastahack/archive/refs/tags/v${pkgver}.tar.gz"
