@@ -1,30 +1,20 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ya-nec-git
-pkgver=1.12.2
+pkgver=1.13.0
 pkgrel=1
 pkgdesc="Yet Another NEC hamradio antennas calculator, by Costantino IC8TEM (precompiled)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ic8tem/YA-NEC"
 license=('GPL3')
-makedepends=('curl')
 provides=('ya-nec')
 conflicts=('ya-nec')
 options=('!strip')
-source=()
-sha256sums=()
-
-pkgver() {
-    curl -sL "https://api.github.com/repos/ic8tem/YA-NEC/releases/latest" \
-        | grep -m1 '"tag_name":' \
-        | sed -E 's/.*"v?([^"]+)".*/\1/'
-}
-
-build() {
-    cd "$srcdir"
-    local url="https://github.com/ic8tem/YA-NEC/releases/download/v${pkgver}/ya-nec-${pkgver}-1-${CARCH}.pkg.tar.zst"
-    curl -fSL "$url" -o "ya-nec-${pkgver}-1-${CARCH}.pkg.tar.zst"
-}
+source_x86_64=("https://github.com/ic8tem/YA-NEC/releases/download/v${pkgver}/ya-nec-${pkgver}-1-x86_64.pkg.tar.zst")
+sha256sums_x86_64=('de0d1c4f1f413d6a9b27e9716514e09ec95f72978399f591f071124c0328a5fd')
+source_aarch64=("https://github.com/ic8tem/YA-NEC/releases/download/v${pkgver}/ya-nec-${pkgver}-1-aarch64.pkg.tar.zst")
+sha256sums_aarch64=('e8f4a79d64240cc7fa7779743fbf38507bf5b3a7d4b76e6d937e7e1cb4c2a8ea')
+noextract=("ya-nec-${pkgver}-1-x86_64.pkg.tar.zst" "ya-nec-${pkgver}-1-aarch64.pkg.tar.zst")
 
 package() {
     tar --use-compress-program=unzstd -xf "${srcdir}/ya-nec-${pkgver}-1-${CARCH}.pkg.tar.zst" -C "${pkgdir}"
