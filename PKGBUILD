@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=divemakeup-bin
-pkgver=0.10.2
+pkgver=0.11.2
 pkgrel=1
 pkgdesc="Real-time visual desktop tutor and AI computer-use companion (Linux preview)"
 arch=('x86_64' 'aarch64')
@@ -14,12 +14,12 @@ provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/web-casa/divemakeup/releases/download/v${pkgver}/DiveMakeup-${pkgver}-linux-amd64-preview.tar.gz")
-sha256sums_x86_64=('4c6d8c29bb2895085d3eeec7daf144cb80a15eb7c7c05feef5d3182e46472bc6')
-sha256sums_aarch64=('ac7b749d895fac2e6246331c7c647b65b052caca3681373195f59ce18c4bbfb5')
+sha256sums_x86_64=('62326f381b946026874538ef99973673ab91d96777cd4737137cbac292e4b1d8')
+sha256sums_aarch64=('dbd29096d914c18709236d6b70e60b6d6b38b9975359f1bbce5b5d576c6c53d6')
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/web-casa/divemakeup/releases/download/v${pkgver}/DiveMakeup-${pkgver}-linux-arm64-preview.tar.gz")
 
-# The payload is already-stripped Go binaries: stripping removes nothing but still
-# rewrites the ELF containers, so upstream's exact bytes are what gets installed.
+# The payload is an already-stripped Go binary: stripping removes nothing but still
+# rewrites the ELF container, so upstream's exact bytes are what gets installed.
 options=('!strip' '!debug')
 
 latestver() {
@@ -28,18 +28,16 @@ latestver() {
 }
 
 package() {
-  local _upstream_arch _src _bin
+  local _upstream_arch _src
   case "${CARCH}" in
     x86_64) _upstream_arch=amd64 ;;
     aarch64) _upstream_arch=arm64 ;;
   esac
   _src="DiveMakeup-${pkgver}-linux-${_upstream_arch}-preview"
 
-  # dive-launcher resolves its peers from its own executable directory, so the
-  # whole process family must stay together.
-  for _bin in dive dive-launcher dive-broker dive-approval dive-supervisor dive-runtime dive-mcp; do
-    install -Dm755 "${_src}/${_bin}" "${pkgdir}/opt/divemakeup/${_bin}"
-  done
+  # Upstream ships the launcher as its only executable; the former peer
+  # binaries are built into it.
+  install -Dm755 "${_src}/dive-launcher" "${pkgdir}/opt/divemakeup/dive-launcher"
   install -d "${pkgdir}/usr/bin"
   ln -s /opt/divemakeup/dive-launcher "${pkgdir}/usr/bin/divemakeup"
 
