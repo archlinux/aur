@@ -1,7 +1,7 @@
 # Maintainer: Jonatan Jonasson <notes@madeingotland.com> https://aur.archlinux.org/account/Notes
 
 pkgname=blud-bin
-pkgver=0.44.3
+pkgver=0.45.0
 pkgrel=1
 pkgdesc='Unofficial native app for T3 Code: see which coding agent needs you, and read, answer and steer them all'
 arch=('x86_64')
@@ -40,6 +40,7 @@ package() {
   cd "blud-$pkgver-linux-x86_64"
 
   install -Dm755 blud "$pkgdir/usr/lib/blud/blud"
+  install -Dm755 install.sh "$pkgdir/usr/lib/blud/install.sh"
   install -Dm755 lib/libwgpu_native.so "$pkgdir/usr/lib/blud/lib/libwgpu_native.so"
   install -Dm644 -t "$pkgdir/usr/lib/blud/fonts" fonts/*.ttf
   install -Dm644 -t "$pkgdir/usr/lib/blud/sounds" sounds/*.wav
@@ -52,4 +53,4 @@ package() {
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" licenses/*.txt
 }
-sha256sums=('b405e9fabfe0a9cd555d17da04a483b9bf56d3296bc8940ef19b35f7d804f8e0')
+sha256sums=('f22a68659f80091389ccc483d521a7852b261c67729581dcd2dcb1f29b2555b9')
