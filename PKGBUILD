@@ -1,7 +1,7 @@
 # Maintainer: Giovanni Scafora <scafora.giovanni@gmail.com>
 
 pkgname=leolink-git
-pkgver=0.3.0+r11+ge8f66fc
+pkgver=0.4.0+r96+g1a6a14f
 pkgrel=1
 pkgdesc="Native Linux client for Reolink cameras: live view, motion alerts, recording - git version"
 arch=('x86_64')
