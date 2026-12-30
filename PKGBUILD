@@ -1,13 +1,13 @@
 # Maintainer: Ethan Alexander <ethanjalexander@hotmail.ca>
 
 pkgname="wallpiper-kde"
-pkgver=2.0.1
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="KDE Plasma 6 portal for wallpiper"
 arch=('x86_64')
 url="https://github.com/shdwmtr/wallpiper"
 license=('MIT')
-depends=('wallpiper' 'qt6-base' 'qt6-declarative' 'mesa' 'libx11' 'libxrandr')
+depends=('wallpiper' 'qt6-base' 'qt6-declarative' 'qt6-multimedia' 'qt6-multimedia-ffmpeg' 'mesa' 'libx11' 'libxrandr')
 makedepends=('git' 'cmake' 'extra-cmake-modules' 'qt6-base' 'qt6-declarative' 'mesa' 'libx11' 'libxrandr')
 install="wallpiper-kde.install"
 source=("$pkgname::git+$url.git#tag=v$pkgver")
