@@ -1,7 +1,7 @@
 pkgbase = deepskystacker-bin
 	pkgdesc = Register and stack deep sky astrophotography images (prebuilt)
-	pkgver = 6.3.0
-	pkgrel = 3
+	pkgver = 6.3.1
+	pkgrel = 1
 	url = https://github.com/TheElevatedOne/DSSP
 	arch = x86_64
 	license = BSD-3-Clause
@@ -21,11 +21,11 @@ pkgbase = deepskystacker-bin
 	depends = wayland
 	depends = zlib
 	optdepends = kchmviewer: show the built-in help
-	provides = deepskystacker=6.3.0
+	provides = deepskystacker=6.3.1
 	conflicts = deepskystacker
 	options = !strip
 	options = !debug
-	source = DeepSkyStacker-6.3.0-3-linux-x86_64-usr.tar.gz::https://github.com/TheElevatedOne/DSSP/releases/download/6.3.0/DeepSkyStacker-6.3.0-linux-x86_64-usr.tar.gz
-	sha256sums = 2f3ec5972f6913c63bc55b5e05cc7998880b1612a8337542f65e81ef29fb7a65
+	source = DeepSkyStacker-6.3.1-1-linux-x86_64-usr.tar.gz::https://github.com/TheElevatedOne/DSSP/releases/download/6.3.1/DeepSkyStacker-6.3.1-linux-x86_64-usr.tar.gz
+	sha256sums = acaf1ed08c95212f35c3c2946fd54aeace2b8c050e517af8a11d2dc2260424ed
 
 pkgname = deepskystacker-bin

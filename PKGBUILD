@@ -1,9 +1,9 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=deepskystacker-bin
 _pkgname=deepskystacker
-pkgver=6.3.0
-pkgrel=3
+pkgver=6.3.1
+pkgrel=1
 pkgdesc='Register and stack deep sky astrophotography images (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/DSSP'
@@ -35,7 +35,7 @@ options=('!strip' '!debug')
 # Portable build of the upstream release with the same tag, laid out as usr/.
 # pkgrel is part of the local name: the asset is rebuilt for packaging fixes.
 source=("DeepSkyStacker-$pkgver-$pkgrel-linux-x86_64-usr.tar.gz::$url/releases/download/$pkgver/DeepSkyStacker-$pkgver-linux-x86_64-usr.tar.gz")
-sha256sums=('2f3ec5972f6913c63bc55b5e05cc7998880b1612a8337542f65e81ef29fb7a65')
+sha256sums=('acaf1ed08c95212f35c3c2946fd54aeace2b8c050e517af8a11d2dc2260424ed')
 
 package() {
   cp -a usr "$pkgdir/"
