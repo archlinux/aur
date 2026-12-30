@@ -1,6 +1,6 @@
 pkgbase = python-cysqlite
 	pkgdesc = Python SQLite driver
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/coleifer/cysqlite
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-cysqlite
 	depends = python
 	depends = cython
 	depends = sqlite
-	source = https://files.pythonhosted.org/packages/source/c/cysqlite/cysqlite-0.5.0.tar.gz
-	sha256sums = 48cef6ef909e60b9b3b8f42dcd92d700235a402bdb76a28f063a5cfc351f815f
+	source = https://files.pythonhosted.org/packages/source/c/cysqlite/cysqlite-0.5.1.tar.gz
+	sha256sums = 5d25067199e7ca7e32de12e0f8b490af6da3e7134ba633507db0d0f581ff7ee5
 
 pkgname = python-cysqlite
