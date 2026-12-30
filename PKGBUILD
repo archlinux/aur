@@ -1,7 +1,7 @@
 # Maintainer: Carlos Prieto Ortiz <prietus@live.com>
 
 pkgname=hasklets
-pkgver=0.1.14.0
+pkgver=0.1.15.1
 pkgrel=1
 pkgdesc='Desktop widgets for Wayland (weather, system, media, music servers, disks, processes, calendar, journal, backups, batteries) in Haskell'
 url='https://github.com/prietus/hasklets'
@@ -12,8 +12,9 @@ depends=('gtk4' 'gtk4-layer-shell' 'cairo' 'pango' 'gdk-pixbuf2' 'glib2'
 optdepends=('curl: weather, calendars and cover art served over HTTP'
             'evolution-data-server: the calendars of GNOME Calendar'
             'inter-font: the font of most themes'
-            'systemd: the journal widget'
-            'upower: the batteries widget')
+            'systemd: the journal widget, and the earbuds in the batteries widget'
+            'upower: the batteries widget'
+            'bluez-utils: AirPods and Beats in the batteries widget')
 # hasklets is a plain program, nothing is compiled against it at run time,
 # and Arch has no packages of the GTK 4 bindings it uses (gi-gtk4,
 # gi-gtk4-layer-shell). So the Haskell libraries come from Hackage and are
@@ -22,7 +23,7 @@ makedepends=('ghc' 'ghc-static' 'cabal-install' 'gobject-introspection')
 # The C parts of the libraries end up in archives that GHC links, without LTO.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('37d0243466bfc9d97c3f569fde3ade619b6877a39f182896d1206a4ca93ecae9')
+sha256sums=('e713ba985867c0edf72abbf8186f790b272ffa6f025e4ad4f3b6dfa6638ececd')
 
 # Arch's haskell-* packages (cabal-install itself depends on some) are
 # registered in GHC's global package database, so cabal would pick them
