@@ -1,6 +1,6 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=floema
-pkgver=1.0.5
+pkgver=1.0.6
 pkgrel=1
 pkgdesc="Terminal emulator for Linux where every command is a living capsule, a Genoma app in Bioma's style"
 arch=('any')
@@ -8,11 +8,11 @@ url="https://github.com/AkusenArcade/Floema"
 license=('MIT')
 # genoma runs the pty, the emulation and the grid; JetBrains Mono is the
 # grid's font when the desktop's theme file names none.
-depends=('genoma>=0.1.47' 'hicolor-icon-theme' 'fontconfig' 'ttf-jetbrains-mono')
+depends=('genoma>=0.1.65' 'hicolor-icon-theme' 'fontconfig' 'ttf-jetbrains-mono')
 optdepends=('xdg-terminal-exec: Floema as the desktop'"'"'s terminal, switched in its settings'
             'libnotify: commands that end unseen, told')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('39bf28b7e4b77f4b2b9951c8c6cd5e08428388de400abff60f7a9675a238d5f7')
+sha256sums=('fe539491a5cf69b2e9fc099cb8189e5db355d72dd38951b03e5d0092045a3fe4')
 
 package() {
   cd "Floema-$pkgver"
