@@ -9,7 +9,7 @@
 
 pkgname=kyocera_universal
 pkgver=10.1.20260709
-pkgrel=3
+pkgrel=4
 
 major=$(cut -d '.' -f 1 <<< $pkgver)
 minor=$(cut -d '.' -f 2 <<< $pkgver)
@@ -21,11 +21,11 @@ url="https://www.kyocera.com/"
 license=('other')
 
 depends=('cups-filters'
+    'libcups'
     'dbus'
-    'gcc-libs'
+    'libstdc++'
     'glibc'
     'krb5'
-    'libcups'
     'libgcrypt'
     'python-reportlab'
     'python-setuptools'
