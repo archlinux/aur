@@ -3,14 +3,15 @@
 
 pkgname=centrifuge
 pkgver=1.0.4.2
-pkgrel=1
+pkgrel=3
 pkgdesc="Rapid and memory-efficient tool for classification of metagenomic sequences"
 arch=('x86_64')
 url=https://ccb.jhu.edu/software/centrifuge/
 license=('GPL3')
 depends=(
          'glibc'
-         'gcc-libs'
+         'libgcc'
+         'libstdc++'
          'python'
          'perl'
          'bash'
