@@ -3,12 +3,12 @@
 pkgname=fastani
 _pkgname=FastANI
 pkgver=1.34
-pkgrel=1
+pkgrel=3
 pkgdesc='Fast alignment-free computation of whole-genome Average Nucleotide Identity (ANI).' 
 arch=(x86_64)
 url="https://github.com/ParBLiSS/FastANI"
-license=('Apache')
-depends=('glibc' 'gsl' 'zlib' 'gcc-libs' 'bash')
+license=('Apache-2.0')
+depends=('glibc' 'gsl' 'zlib' 'libgcc' 'libgomp' 'libstdc++' 'bash')
 optdepends=('python-pyfastani: Cython bindings and Python interface to FastANI')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ParBLiSS/FastANI/archive/refs/tags/v${pkgver}.tar.gz"
         )
