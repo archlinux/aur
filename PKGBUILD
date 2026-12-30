@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=kubernetes-mcp-server-git
-pkgver=r1422.7a6cf41
+pkgver=r1423.04c50dc
 pkgrel=1
 pkgdesc='Model Context Protocol (MCP) server for Kubernetes and OpenShift (git version)'
 arch=('x86_64' 'aarch64' 'powerpc64le')

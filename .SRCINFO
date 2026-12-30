@@ -1,6 +1,6 @@
 pkgbase = kubernetes-mcp-server-git
 	pkgdesc = Model Context Protocol (MCP) server for Kubernetes and OpenShift (git version)
-	pkgver = r1422.7a6cf41
+	pkgver = r1423.04c50dc
 	pkgrel = 1
 	url = https://github.com/containers/kubernetes-mcp-server
 	arch = x86_64
