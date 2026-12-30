@@ -2,7 +2,7 @@
 
 _name=smithy-cbor
 pkgname=python-$_name
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='CBOR serialization and deserialization support for Smithy tooling.'
 arch=('any')
@@ -16,7 +16,7 @@ makedepends=('python-hatchling'
              'python-installer')
 checkdepends=('python-pytest')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('44979ded64e17715c31a120cd6e5b86e2c6202d988e263880ffbcc4df48c6311')
+sha256sums=('3ab19c1ead8faee6ff71b5aadb937358575214c28dac8b0b27691d75f44e3b4f')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
