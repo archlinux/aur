@@ -1,6 +1,6 @@
 pkgbase = python-p115rsacipher
 	pkgdesc = 115 webdisk RSA encryption and decryption.
-	pkgver = 0.0.2
+	pkgver = 0.0.3
 	pkgrel = 1
 	url = https://pypi.org/project/p115rsacipher
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-p115rsacipher
 	conflicts = python-p115rsacipher
 	options = !strip
 	options = !debug
-	source = p115rsacipher-0.0.2.tar.gz::https://files.pythonhosted.org/packages/source/p/p115rsacipher/p115rsacipher-0.0.2.tar.gz
-	sha256sums = b1d1929d8acbf7ca1acd695d8602cca74bac1c1d97bf563761218b83e4be0b68
+	source = p115rsacipher-0.0.3.tar.gz::https://files.pythonhosted.org/packages/source/p/p115rsacipher/p115rsacipher-0.0.3.tar.gz
+	sha256sums = 64005f1560bba17a78171c45fd3ee786e0a7631a729febaa249b6c11a9e6b202
 
 pkgname = python-p115rsacipher

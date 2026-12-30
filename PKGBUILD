@@ -2,7 +2,7 @@
 
 pkgname=python-p115rsacipher
 _name=${pkgname#python-}
-pkgver=0.0.2
+pkgver=0.0.3
 pkgrel=1
 epoch=
 pkgdesc="115 webdisk RSA encryption and decryption."
@@ -24,7 +24,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('b1d1929d8acbf7ca1acd695d8602cca74bac1c1d97bf563761218b83e4be0b68')
+sha256sums=('64005f1560bba17a78171c45fd3ee786e0a7631a729febaa249b6c11a9e6b202')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
