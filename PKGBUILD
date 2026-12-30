@@ -4,7 +4,7 @@
 
 pkgname=php-phalcon
 _pkgname=cphalcon
-pkgver=5.23.0
+pkgver=5.25.0
 pkgrel=1
 pkgdesc="Web framework delivered as a C-extension for PHP"
 url="https://phalcon.io"
@@ -15,7 +15,7 @@ backup=('etc/php/conf.d/phalcon.ini')
 source=(
   "${_pkgname}-${pkgver}.tar.gz::https://github.com/phalcon/cphalcon/archive/refs/tags/v${pkgver}.tar.gz"
 )
-b2sums=('64a48aa35d8f1242a9c0613ceeb8f0dc2b498b16f0bc670895a758a0a3f8bdf9bbf2bff295468c4834eac774f8b663b59ba6af3bef84aa2a3ba8681db03e8f7a')
+b2sums=('ba87ac8623608ff17c1bb4512b111e808ad612895ef6365d484dfd884f173d8d19401758079bcbdd29987d9a74da3cf9ee0f0c5e9fb7661a738546e8936a1cb3')
 
 prepare() {
   cd "$srcdir/$_pkgname-$pkgver/build"
@@ -68,5 +68,5 @@ package() {
   make INSTALL_ROOT="$pkgdir" install
   echo 'extension=phalcon.so' > phalcon.ini
   install -Dm644 phalcon.ini "$pkgdir/etc/php/conf.d/phalcon.ini"
-  install -Dm644 "$srcdir/$_pkgname-$pkgver/LICENSE.txt" "$pkgdir/usr/share/licenses/php-phalcon/LICENSE.txt"
+  install -Dm644 "$srcdir/$_pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/php-phalcon/LICENSE.txt"
 }
