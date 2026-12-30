@@ -1,6 +1,6 @@
 pkgbase = threatcl-bin
 	pkgdesc = Document threat models with HCL
-	pkgver = 0.6.15
+	pkgver = 0.6.16
 	pkgrel = 1
 	url = https://github.com/threatcl/threatcl
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = threatcl-bin
 	provides = threatcl
 	conflicts = threatcl
 	options = !debug
-	source_x86_64 = threatcl-bin-0.6.15-x86_64.tar.gz::https://github.com/threatcl/threatcl/releases/download/v0.6.15/threatcl_0.6.15_linux_amd64.tar.gz
-	sha256sums_x86_64 = f59343fa71045ad9021be2d7686506b1db5c71bbe207bf5a8856802b31c49dba
-	source_aarch64 = threatcl-bin-0.6.15-aarch64.tar.gz::https://github.com/threatcl/threatcl/releases/download/v0.6.15/threatcl_0.6.15_linux_arm64.tar.gz
-	sha256sums_aarch64 = acff809b3d97dd532574d91082c3f50fac4ed54549a4a638fcd07bd204299053
+	source_x86_64 = threatcl-bin-0.6.16-x86_64.tar.gz::https://github.com/threatcl/threatcl/releases/download/v0.6.16/threatcl_0.6.16_linux_amd64.tar.gz
+	sha256sums_x86_64 = cc89b09baaa5e7c3ec1d4ba56b22d9b9a8e69f052b2890d0785ba0d8dcb6675a
+	source_aarch64 = threatcl-bin-0.6.16-aarch64.tar.gz::https://github.com/threatcl/threatcl/releases/download/v0.6.16/threatcl_0.6.16_linux_arm64.tar.gz
+	sha256sums_aarch64 = 71037593c705229a12220ff5c0634d354b76a8040f1f13a8ca2e586fed5cc604
 
 pkgname = threatcl-bin
