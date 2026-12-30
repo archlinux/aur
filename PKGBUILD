@@ -4,13 +4,13 @@
 _name=Carla
 _pkgname=${_name,,}
 pkgname=$_pkgname-git
-pkgver=2.5.1.r415.gdd092c74a
+pkgver=2.5.1.r571.g97a9e0740
 pkgrel=1
 epoch=1
 pkgdesc="Audio Plugin Host"
 arch=(x86_64)
 url='https://kx.studio/Applications:Carla'
-license=(GPL2)
+license=(GPL-2.0-or-later)
 conflicts=($_pkgname)
 provides=(
   $_pkgname
@@ -23,12 +23,14 @@ provides=(
 )
 depends=(
   alsa-lib
-  gcc-libs
   glibc
   hicolor-icon-theme
+  libgcc
   libglvnd
+  libstdc++
   libx11
   libxcursor
+  libxext
   libxrandr
   python-pyqt5
   qt5-base
@@ -69,8 +71,8 @@ build() {
 }
 
 package() {
-  depends+=(libasound.so libfluidsynth.so libfreetype.so libGL.so liblo.so libmagic.so
-            libsndfile.so)
+  depends+=(libgcc_s.so libfluidsynth.so libGL.so liblo.so libmagic.so libsndfile.so
+            'libstdc++.so')
   cd $_pkgname
   make \
     DEFAULT_QT=5 \
@@ -79,3 +81,4 @@ package() {
     PREFIX=/usr \
     install
 }
+
