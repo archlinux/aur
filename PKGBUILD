@@ -1,18 +1,18 @@
 # Maintainer: Renan BS <renan.biegel@gmail.com>
 pkgname=orca-ade-bin
 pkgver=1.4.328
-pkgrel=1
+pkgrel=2
 pkgdesc='Next-gen IDE for parallel agentic development'
 arch=('x86_64' 'aarch64')
 url='https://onorca.dev/'
 license=('MIT')
 depends=(
-  'alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2'
-  'glibc' 'gtk3' 'hicolor-icon-theme' 'libcups' 'libnotify' 'libsecret'
-  'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes'
-  'libxkbcommon' 'libxrandr' 'libxss' 'libxtst' 'mesa' 'nspr' 'nss' 'pango'
-  'python' 'python-gobject' 'systemd-libs' 'util-linux-libs' 'xclip'
-  'xdg-utils' 'xdotool' 'xorg-server-xvfb'
+  'alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2' 'glibc'
+  'gtk3' 'hicolor-icon-theme' 'libcups' 'libgcc' 'libnotify' 'libsecret'
+  'libstdc++' 'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext'
+  'libxfixes' 'libxkbcommon' 'libxrandr' 'libxss' 'libxtst' 'mesa' 'nspr'
+  'nss' 'pango' 'python' 'python-gobject' 'systemd-libs' 'util-linux-libs'
+  'xclip' 'xdg-utils' 'xdotool' 'xorg-server-xvfb'
 )
 optdepends=(
   'libappindicator-gtk3: system tray indicator'
