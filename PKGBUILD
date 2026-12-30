@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=localsr-bin
-pkgver=0.8.2beta
+pkgver=0.8.3beta
 pkgrel=1
 pkgdesc="Offline AI image and video upscaling, denoising and restoration desktop app"
 arch=('x86_64')
@@ -41,7 +41,7 @@ options=('!debug')
 _upver="${pkgver/beta/-beta}"
 _deb="LocalSR-v${_upver}-Linux-CPU-amd64.deb"
 source=("${_deb}::https://github.com/HerRei/local-upscale/releases/download/v${_upver}/${_deb}")
-sha256sums=('3ab86304bbd4439a6dab48aabe0a66d7cd3fcde4e44ec28c59eb691d1be72eda')
+sha256sums=('b5c134057130f06893c36a9919679e4abb8ef4cebdf54b7907ca099e34903f67')
 
 latestver() {
   gh api repos/HerRei/local-upscale/releases/latest --jq '.tag_name' |
