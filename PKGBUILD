@@ -1,6 +1,6 @@
 # Maintainer: VectorFruit <vectorfruit@outlook.com>
 pkgname=huawei-share-kde-plugin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Huawei Share Plasma 6 applet and KDE integration"
 arch=('any')
@@ -9,7 +9,7 @@ license=('GPL-3.0-only')
 depends=('huawei-share-linux' 'plasma-workspace' 'plasma5support' 'qt6-tools' 'python')
 optdepends=('dolphin: file manager context menu integration')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('83ea1a8aa63c192b66a32b746bdd153aeabe4f8ea5b04fc4546604dd9323f8e6')
+sha256sums=('e63c977a6b974e9a976a94045dcd8340873d1432058adeb5dab32ad083d9cb33')
 
 package() {
   cd "$srcdir/huawei-share-kde-plugin-$pkgver"

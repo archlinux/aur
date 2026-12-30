@@ -1,6 +1,6 @@
 pkgbase = huawei-share-kde-plugin
 	pkgdesc = Huawei Share Plasma 6 applet and KDE integration
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/VectorFruit/huawei-share-kde-plugin
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = huawei-share-kde-plugin
 	depends = qt6-tools
 	depends = python
 	optdepends = dolphin: file manager context menu integration
-	source = huawei-share-kde-plugin-1.0.0.tar.gz::https://github.com/VectorFruit/huawei-share-kde-plugin/archive/v1.0.0.tar.gz
-	sha256sums = 83ea1a8aa63c192b66a32b746bdd153aeabe4f8ea5b04fc4546604dd9323f8e6
+	source = huawei-share-kde-plugin-1.0.1.tar.gz::https://github.com/VectorFruit/huawei-share-kde-plugin/archive/v1.0.1.tar.gz
+	sha256sums = e63c977a6b974e9a976a94045dcd8340873d1432058adeb5dab32ad083d9cb33
 
 pkgname = huawei-share-kde-plugin
