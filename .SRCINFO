@@ -1,6 +1,6 @@
 pkgbase = clin-rs-bin
 	pkgdesc = Encrypted terminal note-taking app
-	pkgver = 1.0.2
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/reekta92/clin-rs
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = clin-rs-bin
 	provides = clin
 	conflicts = clin-rs
 	options = !strip
-	source_x86_64 = clin-x86_64-1.0.2.txz::https://github.com/reekta92/clin-rs/releases/download/v1.0.2/clin-rs-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 7932bae4a5162a640130aaab24a11c5751e2559bbf1d1c54636347df85b0faf8
-	source_aarch64 = clin-aarch64-1.0.2.txz::https://github.com/reekta92/clin-rs/releases/download/v1.0.2/clin-rs-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 801ec2b46089afe339f4e14596e8788dcdbfcefb05b7be52582774e51b28c3b6
+	source_x86_64 = clin-x86_64-1.0.3.txz::https://github.com/reekta92/clin-rs/releases/download/v1.0.3/clin-rs-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = eb96d54c83df04912499fe92e5c45b93c600cf757de725c3e07198cf84a69519
+	source_aarch64 = clin-aarch64-1.0.3.txz::https://github.com/reekta92/clin-rs/releases/download/v1.0.3/clin-rs-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 9fddac764cdf40320d193d26250ac249ece1cc360fde18c5a0218946ebd4ed78
 
 pkgname = clin-rs-bin

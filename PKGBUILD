@@ -7,7 +7,7 @@ _appname=${_gitname%%-${_appsufix}}
 pkgname=${_gitname}-bin
 pkgdesc="Encrypted terminal note-taking app"
 
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[0]}.tar.xz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}.tar.xz")
-sha256sums_x86_64=('7932bae4a5162a640130aaab24a11c5751e2559bbf1d1c54636347df85b0faf8')
-sha256sums_aarch64=('801ec2b46089afe339f4e14596e8788dcdbfcefb05b7be52582774e51b28c3b6')
+sha256sums_x86_64=('eb96d54c83df04912499fe92e5c45b93c600cf757de725c3e07198cf84a69519')
+sha256sums_aarch64=('9fddac764cdf40320d193d26250ac249ece1cc360fde18c5a0218946ebd4ed78')
 
 
 case ${CARCH} in
