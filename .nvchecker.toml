@@ -1,0 +1,4 @@
+[libite]
+source = "git"
+git = "https://github.com/troglobit/libite.git"
+prefix = "v"
