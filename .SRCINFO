@@ -1,6 +1,6 @@
 pkgbase = quark-ide-git
 	pkgdesc = A batteries-included IDE written in Rust with Tauri, Leptos, and Tailwind CSS
-	pkgver = 0.2.0.r6.g3290ace
+	pkgver = 0.5.0.r0.g724d35e
 	pkgrel = 1
 	url = https://github.com/JamesClarke7283/Quark
 	arch = x86_64
@@ -52,7 +52,7 @@ pkgbase = quark-ide-git
 	optdepends = rustup: Alternative to rust and rust-analyzer, with a choice of toolchains
 	optdepends = ty: Type-aware Python language intelligence
 	optdepends = typescript-language-server: Type-aware JavaScript and TypeScript language intelligence
-	optdepends = uv: Managing Python environments and running MCP servers with uvx
+	optdepends = uv: Creating Python environments, adding packages, and running MCP servers with uvx
 	provides = quark-ide
 	conflicts = quark-ide
 	options = !lto

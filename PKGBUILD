@@ -3,7 +3,7 @@
 pkgname=quark-ide-git
 _pkgname=quark-ide
 _gitname=Quark
-pkgver=0.2.0.r6.g3290ace
+pkgver=0.5.0.r0.g724d35e
 pkgrel=1
 pkgdesc='A batteries-included IDE written in Rust with Tauri, Leptos, and Tailwind CSS'
 arch=('x86_64' 'aarch64')
@@ -57,7 +57,7 @@ optdepends=(
   'rustup: Alternative to rust and rust-analyzer, with a choice of toolchains'
   'ty: Type-aware Python language intelligence'
   'typescript-language-server: Type-aware JavaScript and TypeScript language intelligence'
-  'uv: Managing Python environments and running MCP servers with uvx'
+  'uv: Creating Python environments, adding packages, and running MCP servers with uvx'
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
