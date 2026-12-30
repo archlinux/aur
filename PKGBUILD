@@ -3,7 +3,7 @@
 _pkgname=celestia
 pkgname=${_pkgname}-bin
 pkgver=1.7.0
-pkgrel=52
+pkgrel=53
 pkgdesc="Real-time space simulation"
 arch=('x86_64')
 url="https://celestiaproject.space/"
@@ -18,9 +18,9 @@ _download_url="https://download.opensuse.org/repositories/home:/munix9:/celestia
 _archive_extension="pkg.tar.zst"
 _celestia_ui="qt6"
 
-_version_cspice="67-8.2"
-_version_celestia_app="git20261207+0fbdfd8-2.2"
-_version_celestia_data="git20261215+8513433-1.1"
+_version_cspice="67-9.1"
+_version_celestia_app="git20261230+6e17cd9-1.1"
+_version_celestia_data="git20261223+b361bb6-1.1"
 
 source=(
 	"$_download_url/celestia-data-${pkgver}~${_version_celestia_data}-any.${_archive_extension}"
@@ -35,14 +35,14 @@ source_x86_64=(
 
 	"$_download_url/cspice-${_version_cspice}-${arch[0]}.${_archive_extension}"
 )
-sha256sums=('c8fa9b9b7b819b83aa429eceb7831f64206c007b43692a4c7fb2e7f6977c3e1f'
-            '8deb6186a88fac3029b2a45ddbbdd7e87262230dcf161bf77bcb44356485b104'
-            '75d10ebd52c81462eec89205ea078864048910e89d94e39514d0782320a1dd37'
-            '7c97e628921045a26392ac923bd50e32da89ab0eb30fbb04d2aeed36f7f3b9ed')
-sha256sums_x86_64=('07b7b8eed23586faaa1985d9588e7890c1b1b36c198f5446c88a036a07321c65'
-                   'c161f3c334c0ca0f48df07702f1e44b85642ba0e2e10288f0f61ea47f4fbb294'
-                   'd453d73fe12b299a56e3e0df1514cf621e275401868bb68dbe59513bde3885ee'
-                   '01e33c421575d4d1d2f4ea0468146f35b4ad1f0891fbfdb7e8cf075408cca8a2')
+sha256sums=('317113f9b43efa24eb786fcdc1ac739784af49b3cbcf3fb13418c9802482bef1'
+            '98e0090de32982ec576774f16fb169e9a6f56f94c93c0a1ce0489eb0b4f98d05'
+            '78044faa44c418aa2c6be09c014dc741b38b7c64a18ae81b8dc61ba9a5b77e96'
+            '18f8b607fa1b691c7a5f399a92542c67defeb9ef1ce1baef055228243fb14e87')
+sha256sums_x86_64=('37a29020aa6bb183e4ffddb40dab42ec53e4b677bbb82e0fd79a3c3bc109d9d7'
+                   '8f2ab16aa961ea05e0a2984c029bd89e515ea78a1f1d405adaf8682c10e2ccc9'
+                   '3ee848d0af447e2ecb082eae6bf687d5f187d4635e1cec9ed14c1f597267aab1'
+                   '9cb7120565627d620415c3d88450f06681c30f12a4acdb26c266b072cb2b1345')
 
 
 prepare() {
