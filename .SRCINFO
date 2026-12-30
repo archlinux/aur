@@ -1,7 +1,7 @@
 pkgbase = snipline-git
 	pkgdesc = Wayland screenshot, recording, QR and OCR selector (Git version)
-	pkgver = 0.1.0.r2.g62c4cb6
-	pkgrel = 1
+	pkgver = 0.1.0.r1.g62d32ea
+	pkgrel = 2
 	url = https://github.com/lufimio/snipline
 	arch = x86_64
 	license = MIT
@@ -12,7 +12,8 @@ pkgbase = snipline-git
 	makedepends = wayland-protocols>=1.41
 	makedepends = hyprland-protocols>=0.8
 	depends = curl
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = qt6-base>=6.5
 	depends = qt6-declarative
@@ -32,7 +33,7 @@ pkgbase = snipline-git
 	optdepends = tesseract: OCR recognition
 	optdepends = ffmpeg: GIF export
 	optdepends = gst-plugins-bad: optional hardware encoders and additional codecs
-	provides = snipline=0.1.0.r2.g62c4cb6
+	provides = snipline=0.1.0.r1.g62d32ea
 	conflicts = snipline
 	options = !debug
 	source = snipline::git+https://github.com/lufimio/snipline.git
