@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=figcraft-nightly-bin
-pkgver=0.21.0.nightly.20261228.52226430303.1.g2e7a502f1287
+pkgver=0.21.0.nightly.20261230.52664077498.1.g5b6d121fe943
 pkgrel=1
 pkgdesc="FigCraft interface design editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/figcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/figcraft/releases/download/v0.21.0-nightly.20261228.52226430303.1.g2e7a502f1287/figcraft-0.21.0-nightly.20261228.52226430303.1.g2e7a502f1287-linux-x86_64-nightly.tar.gz")
-sha256sums=('40418b9d60fdf8d9368cd00dbe61ce362815eac2ab8c9b8394d44d5d631b01eb')
+source=("https://github.com/storytold/figcraft/releases/download/v0.21.0-nightly.20261230.52664077498.1.g5b6d121fe943/figcraft-0.21.0-nightly.20261230.52664077498.1.g5b6d121fe943-linux-x86_64-nightly.tar.gz")
+sha256sums=('2f3c6346c55f7c98a55f489d856d1addf5cfe96ec427792f84e4c8fd1fc5904a')
 
 package() {
     install -Dm755 "figcraft" "$pkgdir/usr/bin/figcraft-nightly"
