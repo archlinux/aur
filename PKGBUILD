@@ -1,5 +1,5 @@
 pkgname=agentee-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='Electronic design for agents: boards, schematics and layouts as plain TOML, checked and drawn by a CLI, MCP server and viewer'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ options=('!debug')
 _asset=agentee-v$pkgver
 source_x86_64=("$_asset-x86_64-unknown-linux-gnu.tar.gz::https://github.com/v0l/agentee/releases/download/v$pkgver/$_asset-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_asset-aarch64-unknown-linux-gnu.tar.gz::https://github.com/v0l/agentee/releases/download/v$pkgver/$_asset-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('d328dab5b0d0d3679fb6afbfb5e92df0d3dff693659ef8d24740f923d6df4b68')
-sha256sums_aarch64=('1d0fbaf5955c1a8840001f54b2d44e96a45ed4bcd359e7d7f266ab63905ff014')
+sha256sums_x86_64=('aae1df6108204421a51200adda61b67d6a7fb9a475b278cffdf8520eae8aa667')
+sha256sums_aarch64=('393875a7e984c70bbb18196a10b330882818e769c50040e7eff9d6cdba7b7520')
 
 package() {
     cd "$srcdir/$_asset-$CARCH-unknown-linux-gnu"
