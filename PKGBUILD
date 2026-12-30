@@ -1,20 +1,23 @@
 # Maintainer: Friendships6666 <tianfs6x6@gmail.com>
 pkgname=stucanvas
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="C++23 creative coding, CAD/CGAL/OpenVDB modeling, Shadow UI, Storm multiphysics, and Vulkan/Vortex rendering SDK"
+pkgdesc="C++26 (GCC 16+ -freflection) Linux NVIDIA (CUDA/OptiX) creative coding, CAD/CGAL/OpenVDB modeling, Shadow UI, Storm multiphysics & Vortex SDK"
 arch=('x86_64')
 url="https://stucanvas.org"
 license=('GPL-3.0-or-later')
 conflicts=('stucanvas-bin')
 depends=(
-    'clang'
-    'cmake'
+    'gcc>=16'
+    'cuda'
+    'cmake>=4.0'
     'ninja'
     'mold'
+    'python'
     'onetbb'
     'opencascade'
     'cgal'
+    'verdict'
     'eigen'
     'manifold'
     'openvdb'
@@ -39,47 +42,69 @@ depends=(
 makedepends=(
     'git'
     'curl'
-    'python'
     'pkgconf'
     'rust'
     'cargo'
-    'llvm'
     'tar'
 )
 optdepends=(
-    'cuda: optional local NVIDIA GPU ray tracing via Vortex'
     'openmpi: optional OpenFOAM subprocess runtime for Storm CFD'
     'noto-fonts: recommended typography rendering'
     'noto-fonts-cjk: recommended CJK typography rendering'
 )
 options=('!strip' '!debug' 'staticlibs')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Friendships6666/StuCanvas/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4c6a0ca78c06b19c0c3199bcd34e298641ef81fc6100e9c729e12bf7242ef77e')
+sha256sums=('0c460211c2fd935688a550d3dd752ef8f0107c347e60b3977ecaa6b681d38288')
+
+_find_optix_include() {
+    local cand
+    for cand in "${OPTIX_INCLUDE_DIR:-}" /opt/optix/include /usr/include/optix /usr/local/include/optix; do
+        if [[ -n "$cand" && -f "${cand}/optix.h" ]]; then
+            printf '%s\n' "$cand"
+            return 0
+        fi
+    done
+    return 1
+}
 
 prepare() {
+    local optix_dir
+    if ! optix_dir=$(_find_optix_include); then
+        error "NVIDIA OptiX SDK headers (optix.h) are REQUIRED and NOT redistributed by this package."
+        error "Download NVIDIA OptiX SDK 9.1+ yourself from https://developer.nvidia.com/designworks/optix/download"
+        error "and run: OPTIX_INCLUDE_DIR=/path/to/optix/include makepkg -si"
+        return 1
+    fi
+
     cd "${srcdir}/StuCanvas-${pkgver}"
     if [[ ! -d third_party/vortex/.git ]]; then
         rm -rf third_party/vortex
         git clone --depth 1 https://github.com/Friendships6666/vortex.git third_party/vortex
     fi
-    ./scripts/setup_third_party.sh
+    OPTIX_INCLUDE_DIR="${optix_dir}" ./scripts/setup_third_party.sh
 }
 
 build() {
+    local optix_dir
+    optix_dir=$(_find_optix_include) || return 1
+
     cd "${srcdir}/StuCanvas-${pkgver}"
-    cmake --preset clang-dev \
+    cmake --preset gcc-dev \
         -DSTUCANVAS_BUILD_TESTS=OFF \
         -DSTUCANVAS_USE_PREBUILT_PHYSICS=OFF \
-        -DVORTEX_ENABLE_OPTIX=OFF
-    cmake --build --preset clang-dev --target stucanvas -j "$(nproc)"
+        -DVORTEX_ENABLE_OPTIX=ON \
+        -DVORTEX_REQUIRE_OPTIX=ON \
+        -DVORTEX_OPTIX_INCLUDE_DIR="${optix_dir}" \
+        -DVORTEX_NGX_SDK_DIR=/nonexistent
+    cmake --build --preset gcc-dev --target stucanvas -j "$(nproc)"
 }
 
 package() {
     cd "${srcdir}/StuCanvas-${pkgver}"
-    ./scripts/build_oci_image.sh --compiler clang --build-dir build-clang-dev --stage-only
+    ./scripts/build_oci_image.sh --compiler gcc --build-dir build-gcc-dev --stage-only
 
     install -dm755 "${pkgdir}/opt/stucanvas"
-    cp -a build-oci-stage-clang/opt_stucanvas/. "${pkgdir}/opt/stucanvas/"
+    cp -a build-oci-stage-gcc/opt_stucanvas/. "${pkgdir}/opt/stucanvas/"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
     install -dm755 "${pkgdir}/etc/profile.d"
