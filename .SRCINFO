@@ -1,6 +1,6 @@
 pkgbase = fluxer-bin
 	pkgdesc = Fluxer Desktop Application
-	pkgver = 2026.1228.220037
+	pkgver = 2026.1229.191201
 	pkgrel = 1
 	url = https://fluxer.app
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = fluxer-bin
 	options = !strip
 	source = app.fluxer.FluxerDesktop.desktop
 	sha256sums = d14f917714dd3cb1bfe84911f973690fba79ee04b1dffb88a88d75581c38c3f7
-	source_x86_64 = fluxer-2026.1228.220037-x64.tar.gz::https://api.fluxer.app/dl/desktop/stable/linux/x64/2026.1228.220037/tar_gz
-	sha256sums_x86_64 = 599ee74324fad637532023da4ed6e57fc081d3a19831c580773e4484e905cfe4
-	source_aarch64 = fluxer-2026.1228.220037-arm64.tar.gz::https://api.fluxer.app/dl/desktop/stable/linux/arm64/2026.1228.220037/tar_gz
-	sha256sums_aarch64 = d13646c93546a5f158fd7e986130f690dfcfd6c72674f15959d4661fbdd5a1dc
+	source_x86_64 = fluxer-2026.1229.191201-x64.tar.gz::https://api.fluxer.app/dl/desktop/stable/linux/x64/2026.1229.191201/tar_gz
+	sha256sums_x86_64 = a6c46d9c7fb43f549f0fb210a438846ffecd2da7db6e32e635246eef397c8dbf
+	source_aarch64 = fluxer-2026.1229.191201-arm64.tar.gz::https://api.fluxer.app/dl/desktop/stable/linux/arm64/2026.1229.191201/tar_gz
+	sha256sums_aarch64 = 3596604eaa6ebd8861460642fcd7d55d4773273e1fb57dd245a691399cbc4541
 
 pkgname = fluxer-bin
