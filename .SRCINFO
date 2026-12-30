@@ -1,6 +1,6 @@
 pkgbase = searxngr
 	pkgdesc = SearXNG search from the command line, inspired by ddgr and googler
-	pkgver = 0.10.0
+	pkgver = 0.10.1
 	pkgrel = 1
 	url = https://github.com/scross01/searxngr
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = searxngr
 	depends = python-pyperclip
 	depends = python-rich
 	depends = python-xdg-base-dirs
-	source = searxngr-0.10.0.tar.gz::https://github.com/scross01/searxngr/archive/v0.10.0.tar.gz
-	sha256sums = 63703deb69b623d9e2ef3da03549bd198d4cbf0680e6cd917bf2f6679a58658d
+	source = searxngr-0.10.1.tar.gz::https://github.com/scross01/searxngr/archive/v0.10.1.tar.gz
+	sha256sums = 8d3b0701a916835ff0f048dc483f99fad3b93bbffd7ca66714d2c356d0465826
 
 pkgname = searxngr
