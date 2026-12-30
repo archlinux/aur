@@ -1,6 +1,6 @@
 pkgbase = gloamy
 	pkgdesc = Secure on-device personal agents
-	pkgver = 0.1.9
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/ibz-04/gloamy
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = gloamy
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = gloamy-0.1.9.tar.gz::https://github.com/ibz-04/gloamy/archive/refs/tags/v0.1.9.tar.gz
-	sha256sums = 9ee960becee671e622c71b609a1fd27024c8b4688085e1a6e439e11d134fff2f
+	source = gloamy-1.0.1.tar.gz::https://github.com/ibz-04/gloamy/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = ccfa05782f5deb601cca67dc4df851149f432ce86f29c14cbf0c93b5620b1356
 
 pkgname = gloamy

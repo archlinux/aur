@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gloamy
-pkgver=0.1.9
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Secure on-device personal agents"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9ee960becee671e622c71b609a1fd27024c8b4688085e1a6e439e11d134fff2f')
+sha256sums=('ccfa05782f5deb601cca67dc4df851149f432ce86f29c14cbf0c93b5620b1356')
 
 prepare() {
   cd "gloamy-${pkgver}"
