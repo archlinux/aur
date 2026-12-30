@@ -4,11 +4,11 @@
 pkgname=unified-remote-server
 pkgver=3.14.0.2574
 build=2574
-pkgrel=1
+pkgrel=2
 pkgdesc="Unified Remote Server"
 arch=('x86_64')
 url="http://www.unifiedremote.com/"
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 license=('freeware')
 install=$pkgname.install
 source=("https://www.unifiedremote.com/static/builds/server/linux-x64/$build/urserver-$pkgver.deb" "urserver.service")
