@@ -1,17 +1,17 @@
 pkgbase = recursh-relay-bin
 	pkgdesc = Zero-knowledge discovery, blind relay, and optional bounded mailbox server for Recursh
-	pkgver = 0.0.10
+	pkgver = 0.0.11
 	pkgrel = 1
 	url = https://github.com/jmylchreest/recursh
 	arch = x86_64
 	license = MIT
 	depends = glibc
 	depends = libgcc
-	provides = recursh-relay=0.0.10
+	provides = recursh-relay=0.0.11
 	conflicts = recursh-relay
 	options = !strip
 	options = !debug
-	source = recursh-relay-bin-0.0.10-x86_64-recursh-relay-x86_64-unknown-linux-gnu.tar.xz::https://github.com/jmylchreest/recursh/releases/download/v0.0.10/recursh-relay-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums = b0f604404fa54307c73fc0a8ba099bc99b3e22c07f88626c239666c1c72a6dd1
+	source = recursh-relay-bin-0.0.11-x86_64-recursh-relay-x86_64-unknown-linux-gnu.tar.xz::https://github.com/jmylchreest/recursh/releases/download/v0.0.11/recursh-relay-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums = 28661671cb00517d57bab178584ba5dcd300169938cfc3cec386ae4b8eb1231a
 
 pkgname = recursh-relay-bin
