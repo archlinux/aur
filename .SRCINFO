@@ -1,6 +1,6 @@
 pkgbase = iqtree-mpi
 	pkgdesc = Efficient phylogenomic software by maximum likelihood; multicore version (OMP). https://doi.org/10.1093/molbev/msaa015
-	pkgver = 3.0.1
+	pkgver = 3.1.4
 	pkgrel = 1
 	url = https://github.com/iqtree/iqtree3
 	arch = x86_64
@@ -12,11 +12,13 @@ pkgbase = iqtree-mpi
 	makedepends = boost
 	makedepends = eigen
 	depends = boost-libs
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
+	depends = libgomp
 	depends = zlib
 	depends = openmpi
 	depends = nvidia-utils
-	source = git+https://github.com/iqtree/iqtree3.git#tag=v3.0.1
-	md5sums = 8394c40b78f6c844655961d6d70ee1f2
+	source = git+https://github.com/iqtree/iqtree3.git#tag=v3.1.4
+	md5sums = 7f32d9b107d5000a9c0c70c40904c682
 
 pkgname = iqtree-mpi
