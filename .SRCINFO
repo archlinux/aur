@@ -1,6 +1,6 @@
 pkgbase = divvy
 	pkgdesc = Path of Exile 2 price-check overlay
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/BorrowedMirror/divvy
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = divvy
 	depends = libxkbcommon
 	depends = wayland
 	depends = webkit2gtk-4.1
-	source = divvy-0.4.0.tar.gz::https://github.com/BorrowedMirror/divvy/archive/refs/tags/v0.4.0.tar.gz
+	source = divvy-0.5.0.tar.gz::https://github.com/BorrowedMirror/divvy/archive/refs/tags/v0.5.0.tar.gz
 	source = divvy.desktop
-	sha256sums = ff64279ca2af4e64d2ca2d0b0844f6354ffe0c3e6ba11928964b821d7c82f59f
+	sha256sums = 82a6bdd8085dc4e0a36839c2e7ce39835252ad2b290b3b8dc82a3d6c6ee3ff1c
 	sha256sums = e977685a3f2ddf9e73558cbf09873f4f1478afbbd4276ce8dcc9b37663e080c3
 
 pkgname = divvy
