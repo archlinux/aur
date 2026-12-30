@@ -1,0 +1,18 @@
+pkgbase = lazyclash-bin
+	pkgdesc = A terminal UI for Mihomo (Clash Meta) with a familiar GUI experience
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/lazyclash/lazyclash
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	source_x86_64 = LICENSE::https://raw.githubusercontent.com/lazyclash/lazyclash/v0.4.0/LICENSE
+	source_x86_64 = https://github.com/lazyclash/lazyclash/releases/download/v0.4.0/lazyclash_v0.4.0_linux_amd64.gz
+	sha256sums_x86_64 = a3927b414994201f283cf636bd8f566aa6d941f835fcc9f61825852e0d3a9eb3
+	sha256sums_x86_64 = 7b3f9c64cf56375ee38bf1693634a4f0c6d91dfb5e5202810b96f5806f269db4
+	source_aarch64 = LICENSE::https://raw.githubusercontent.com/lazyclash/lazyclash/v0.4.0/LICENSE
+	source_aarch64 = https://github.com/lazyclash/lazyclash/releases/download/v0.4.0/lazyclash_v0.4.0_linux_arm64.gz
+	sha256sums_aarch64 = a3927b414994201f283cf636bd8f566aa6d941f835fcc9f61825852e0d3a9eb3
+	sha256sums_aarch64 = dca649dd1b26223c60a86351205d12eeeb9f945cd273ef69b22ed63a68eb310d
+
+pkgname = lazyclash-bin
