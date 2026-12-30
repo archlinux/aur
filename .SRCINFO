@@ -1,6 +1,6 @@
 pkgbase = kopuz-nightly-bin
 	pkgdesc = A modern music player, built nightly from the latest development code (pre-built binary)
-	pkgver = 1.4.0_nightly.20261228.3
+	pkgver = 1.4.0_nightly.20261230
 	pkgrel = 1
 	url = https://kopuz.moe
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = kopuz-nightly-bin
 	provides = kopuzd-nightly
 	provides = kopuzctl-nightly
 	conflicts = kopuz-nightly
-	source = kopuz-nightly-1.4.0_nightly.20261228.3-1.deb::https://github.com/Kopuz-org/kopuz/releases/download/v1.4.0-nightly.20261228.3/kopuz-nightly_1.4.0-nightly.20261228.3_amd64.deb
-	sha256sums = 1601134a2798c5fa7f62312258f1908413d49ed3232bcb83d29de0aa30e2be60
+	source = kopuz-nightly-1.4.0_nightly.20261230-1.deb::https://github.com/Kopuz-org/kopuz/releases/download/v1.4.0-nightly.20261230/kopuz-nightly_1.4.0-nightly.20261230_amd64.deb
+	sha256sums = c8ac9976256d49e17bdbad8a764d3f6b1203c5318693fabac76a3ae40621b50b
 
 pkgname = kopuz-nightly-bin
