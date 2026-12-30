@@ -1,14 +1,14 @@
 pkgbase = lzma-sdk
 	pkgdesc = The LZMA SDK provides the documentation, samples, header files, libraries, and tools you need to develop applications that use LZMA compression.
-	pkgver = 26.05
+	pkgver = 26.07
 	pkgrel = 1
 	url = https://www.7-zip.org/sdk.html
 	arch = any
 	license = public domain
 	depends = p7zip
-	noextract = lzma2605.7z
+	noextract = lzma2607.7z
 	options = !strip
-	source = https://github.com/ip7z/7zip/releases/download/26.05/lzma2605.7z
-	sha256sums = 668fda469b7f584f246008cf28359c66ef98d65fafb3b22a52672eebe6970c28
+	source = https://github.com/ip7z/7zip/releases/download/26.07/lzma2607.7z
+	sha256sums = bdea43c68b8b9aabe38b7c7f4ceac5a837ff3bfffa0fa69cdf71f17e3334b609
 
 pkgname = lzma-sdk

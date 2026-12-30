@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=lzma-sdk
-pkgver=26.05
+pkgver=26.07
 pkgrel=1
 epoch=
 pkgdesc="The LZMA SDK provides the documentation, samples, header files, libraries, and tools you need to develop applications that use LZMA compression."
@@ -22,7 +22,7 @@ install=
 changelog=
 source=("https://github.com/ip7z/7zip/releases/download/${pkgver}/lzma${pkgver//./}.7z")
 noextract=("lzma${pkgver//./}.7z")
-sha256sums=('668fda469b7f584f246008cf28359c66ef98d65fafb3b22a52672eebe6970c28')
+sha256sums=('bdea43c68b8b9aabe38b7c7f4ceac5a837ff3bfffa0fa69cdf71f17e3334b609')
 #validpgpkeys=()
 
 package() {
