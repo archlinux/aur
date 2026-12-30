@@ -1,15 +1,15 @@
 pkgbase = phylobayes
-	pkgdesc = phylogenetic reconstruction using infinite mixtures
-	pkgver = 4.1e
-	pkgrel = 1
+	pkgdesc = phylogenetic reconstruction using infinite mixtures. https://doi.org/10.1093/molbev/msh112
+	pkgver = 4.1c
+	pkgrel = 6
 	url = https://github.com/bayesiancook/phylobayes
 	arch = i686
 	arch = x86_64
-	license = custom
-	depends = gcc-libs
+	license = unknow
+	depends = libgcc
+	depends = libstdc++
 	conflicts = phylobayes-mpi
-	source = https://codeload.github.com/bayesiancook/phylobayes/tar.gz/refs/tags/v4.1e
-	md5sums = b7e915ecc83f3991142218d09aefd8c8
+	source = https://codeload.github.com/bayesiancook/phylobayes/tar.gz/refs/tags/v4.1c
+	md5sums = 2c53452f6bd2d6d846b3baccd7d8556e
 
 pkgname = phylobayes
-

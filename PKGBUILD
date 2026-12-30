@@ -2,16 +2,16 @@
 # Contributor: Christian Krause ("wookietreiber") <kizkizzbangbang@googlemail.com>
 
 pkgname=phylobayes
-pkgver=4.1e
-pkgrel=1
-pkgdesc="phylogenetic reconstruction using infinite mixtures"
+pkgver=4.1c
+pkgrel=6
+pkgdesc="phylogenetic reconstruction using infinite mixtures. https://doi.org/10.1093/molbev/msh112"
 arch=('i686' 'x86_64')
 url="https://github.com/bayesiancook/phylobayes"
-license=('custom')
+license=('unknow')
 conflicts=('phylobayes-mpi')
-depends=('gcc-libs')
+depends=('libgcc' 'libstdc++')
 source=("https://codeload.github.com/bayesiancook/phylobayes/tar.gz/refs/tags/v${pkgver}")
-md5sums=('b7e915ecc83f3991142218d09aefd8c8')
+md5sums=('2c53452f6bd2d6d846b3baccd7d8556e')
 
 build() {
   cd $srcdir/${pkgname}-${pkgver}/sources
