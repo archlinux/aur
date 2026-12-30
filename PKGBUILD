@@ -1,7 +1,7 @@
 # Maintainer: quantulr <35954003+quantulr@users.noreply.github.com>
 
 pkgname=gocut-bin
-pkgver=0.2.7
+pkgver=0.2.9
 pkgrel=1
 pkgdesc='Fast, local-first native video editor for creators'
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ options=('!strip' '!debug')
 # Debian 包与上游 tar.gz 内的二进制完全相同，且已按官方 Linux 布局排好。
 source_x86_64=("gocut-${pkgver}-amd64.deb::https://github.com/egoist/gocut-support/releases/download/v${pkgver}/gocut_${pkgver}_amd64.deb")
 source_aarch64=("gocut-${pkgver}-arm64.deb::https://github.com/egoist/gocut-support/releases/download/v${pkgver}/gocut_${pkgver}_arm64.deb")
-sha256sums_x86_64=('eb4de147f2502b14876cc05eded6cf6fbd4619b6094009b939853a442a8cc69a')
-sha256sums_aarch64=('df2151b7cbbaaba8386d7fbb4d5ed05c8a3cf38573817082ebcec31aace4d6f9')
+sha256sums_x86_64=('150ac5bfb7267fdc56f19b15e80aa873cb8aea0a35860d2b4f0135d68d44cc95')
+sha256sums_aarch64=('b38984a7735a26f94312a174afdc408babd2910cb685ca38088035a61f60bc6d')
 
 package() {
 	cd "$srcdir"
