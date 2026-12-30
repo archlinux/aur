@@ -1,6 +1,6 @@
 # Maintainer: Michael E. Gruen <contact@michaelgruen.com>
 pkgname=tailport-bin
-pkgver=0.3.9
+pkgver=0.3.10
 pkgrel=1
 pkgdesc="TUI to share local ports on your tailnet or publicly (Funnel, Caddy, Cloudflare) (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -25,9 +25,9 @@ source_aarch64=("tailport-$pkgver-aarch64::https://github.com/gruen/tailport/rel
 # The per-arch binary digests are published alongside the assets as
 # tailport-linux-amd64.sha256 / tailport-linux-arm64.sha256 (see build.yml).
 sha256sums=('6ab5a1c9312683bea5942efc33876a1fcef67cfa065029f2939c14392ee9ed7a'
-            'ff298665402bb22767865b47400889f2499156c688f28b809726c4679cf80cd6')
-sha256sums_x86_64=('e11fe959c5d95270a7e2bdd2c5a3bfb5891ab5b2801cc26d814a90ed56312684')
-sha256sums_aarch64=('4d5ccb048cab00446b4afdbf248e7958c9e87f2604ea8a741e87bd1a0350d251')
+            '86960f09e89a9a9a7f94c5fd49806a9b73d16f77dd994986d99f057c11c97b6b')
+sha256sums_x86_64=('47ff4bbd07c1ffa6a1df3d5461960e411057ef1e9be57d1858e9d2fb3089e16d')
+sha256sums_aarch64=('1f4bb16c3819d16897e194b6f57de1ead553e1322021eb0701f4b7a69068574d')
 
 package() {
   install -Dm755 "$srcdir/tailport-$pkgver-$CARCH" "$pkgdir/usr/bin/tailport"
