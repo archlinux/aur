@@ -1,0 +1,19 @@
+pkgbase = zsh-segment-bin
+	pkgdesc = Chinese word movement and deletion for Zsh, powered by jieba-rs
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/lingsamuel/zsh-segment
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = zsh
+	provides = zsh-segment=0.1.0
+	conflicts = zsh-segment
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/lingsamuel/zsh-segment/releases/download/v0.1.0/zsh-segment-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 59ac534cdc5050606d474c6732fd82f411d300872051bc50e2a7bb9c9038125f
+	source_aarch64 = https://github.com/lingsamuel/zsh-segment/releases/download/v0.1.0/zsh-segment-0.1.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 90eb4734d0f1ed5ab71c99b650540d0055aec624918070d290fe086510667172
+
+pkgname = zsh-segment-bin
