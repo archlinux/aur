@@ -1,4 +1,4 @@
-# Maintainer: Gijs Vermeulen <gijsvrm@gmail.com>
+# Maintainer: Gijs Vermeulen <gijsvrm at gmail dot com>
 # Contributor: Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
 # Contributor: Daniel Bermond <dbermond@archlinux.org>
 # Contributor: drakkan <nicola.murino at gmail dot com>
