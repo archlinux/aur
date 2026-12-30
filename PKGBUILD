@@ -3,19 +3,20 @@
 # Package Repository: https://github.com/patrickjaja/claude-desktop-extra
 
 pkgname=claude-desktop-extra
-pkgver=20.3155.2
-pkgrel=4
+pkgver=20.10192.1
+pkgrel=1
 # Number of the GitHub release (the -N in its tag and tarball name). Separate
 # from pkgrel so a packaging-only pkgrel bump does not change the source URL.
-_upstreamrel=4
+_upstreamrel=1
 pkgdesc="Claude Desktop (official Linux build) with extra features: Computer Use, custom themes, multi-profile, Quick Entry - for distros upstream does not ship"
 arch=('x86_64' 'aarch64')
 url="https://github.com/patrickjaja/claude-desktop-extra"
 license=('custom:Claude')
 # Linked or dlopened by the shipped ELFs, plus the official .deb's Depends.
+# libpulse is opened at run time by Anthropic's audio module (Quick write dictation).
 depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2'
          'glibc' 'gtk3' 'hicolor-icon-theme' 'libcap-ng' 'libcups' 'libdrm'
-         'libgcc' 'libnotify' 'libpipewire' 'libseccomp' 'libsecret' 'libstdc++'
+         'libgcc' 'libnotify' 'libpipewire' 'libpulse' 'libseccomp' 'libsecret' 'libstdc++'
          'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes'
          'libxkbcommon' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'systemd-libs'
          'xdg-desktop-portal' 'xdg-utils')
@@ -29,6 +30,7 @@ optdepends=('nodejs: System Node.js for MCP extensions that require specific ver
             'socat: Claude Code shell sandbox (with bubblewrap); also a faster Quick Entry toggle via socket (~2ms vs ~25ms python3)'
             'openssh: Claude Code SSH sessions over the system ssh client (without it the built-in SSH engine is used)'
             'bluez: Hardware Buddy (Nibblet BLE pet) - the daemon Web Bluetooth talks to; without it the in-app device scan finds nothing'
+            'pipewire-pulse: Quick write dictation records through a PulseAudio-compatible sound service (pulseaudio works too)'
             'gnome-keyring: credential storage backend for libsecret (KDE users: kwallet works too - upstream Recommends gnome-keyring | kwalletd)'
             'xdg-desktop-portal-gtk: portal backend for DEs without their own (GNOME/KDE ship xdg-desktop-portal-gnome/-kde) - file dialogs, screen sharing'
             'gjs: GNOME Shell search provider (Claude sessions in the Activities search; GNOME Shell already pulls it in)'
@@ -48,9 +50,9 @@ install="$pkgname.install"
 _tag="v${pkgver}"
 [[ $_upstreamrel == 1 ]] || _tag+="-${_upstreamrel}"
 source_x86_64=("${url}/releases/download/${_tag}/claude-desktop-${pkgver}-${_upstreamrel}-linux.tar.gz")
-sha256sums_x86_64=('733525c525e9b4694f651b364946bde04970857fdec728a110ef9ddf9d1a6993')
+sha256sums_x86_64=('4a782fefcf79a3af374db26fb5a20f39d586b6dffa10c498992f0dbe20537ca1')
 source_aarch64=("${url}/releases/download/${_tag}/claude-desktop-${pkgver}-${_upstreamrel}-linux-aarch64.tar.gz")
-sha256sums_aarch64=('fa23df86265f80cc7b0806389ad8f12eee8e710ba67bf5d1a079c47cad41565c')
+sha256sums_aarch64=('c124a6ccddba9308cfdde5d12d2b030b1890ebc948ebb3eea0b3ae80b3fde158')
 options=('!strip' '!emptydirs')
 
 package() {
@@ -84,7 +86,7 @@ package() {
 
     # Files that upstream's own package copies out of resources/ when it is
     # installed: the GNOME Shell search provider, the MIME types, and the polkit
-    # actions of the opt-in TPM and KVM access helpers.
+    # actions of the opt-in TPM, KVM and combined Cowork access helpers.
     install -pDm644 "$_res/gnome-search-provider/com.anthropic.Claude.search-provider.ini" \
         -t "$pkgdir/usr/share/gnome-shell/search-providers"
     install -pDm644 "$_res/gnome-search-provider/com.anthropic.Claude.SearchProvider.service" \
@@ -92,6 +94,7 @@ package() {
     install -pDm644 "$_res/linux-mime/com.anthropic.Claude.xml" -t "$pkgdir/usr/share/mime/packages"
     install -pDm644 "$_res/linux-udev/io.github.patrickjaja.claude-desktop-extra.tpm-access.policy" \
         "$_res/linux-udev/io.github.patrickjaja.claude-desktop-extra.kvm-access.policy" \
+        "$_res/linux-udev/io.github.patrickjaja.claude-desktop-extra.cowork-access.policy" \
         -t "$pkgdir/usr/share/polkit-1/actions"
 
     install -Dm644 copyright "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
