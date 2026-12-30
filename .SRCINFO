@@ -1,0 +1,18 @@
+pkgbase = lazyframe-git
+	pkgdesc = terminal video editor for everyday ffmpeg tasks
+	pkgver = 1.4.1.r0.gdc2e58f
+	pkgrel = 1
+	url = https://github.com/programmersd21/lazyframe
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0
+	makedepends = cargo
+	makedepends = git
+	depends = libgcc
+	provides = lazyframe
+	conflicts = lazyframe
+	options = !lto
+	source = lazyframe-git::git+https://github.com/programmersd21/lazyframe
+	sha256sums = SKIP
+
+pkgname = lazyframe-git
