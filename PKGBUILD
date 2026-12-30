@@ -3,7 +3,7 @@
 # Linux release tarball so that paru/pacman can manage it.
 
 pkgname=suzuri-bin
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='Writing environment built on Zed: Obsidian-style live preview, Typst/LaTeX preview, PDF pane'
 arch=('x86_64' 'aarch64')
@@ -41,8 +41,8 @@ conflicts=('suzuri' 'suzuri-git')
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/suzuri-v${pkgver}/suzuri-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/suzuri-v${pkgver}/suzuri-linux-aarch64.tar.gz")
-sha256sums_x86_64=('850bac45d33013a15c368821a0e6ae8a97ed8a4177f0d3259a8af28cb16acefe')
-sha256sums_aarch64=('bbfd51788a8d19e290189dda823ef5ea4da84f9ee2f8eeb45c69a01903eaf8ff')
+sha256sums_x86_64=('3b9b727b007ed63b12d9a52f9f656f73534048e19ca017007f74f642215d0936')
+sha256sums_aarch64=('718be95e6344efe44b5cde548a41b8fa62a96d8c90741e4eeb3c40b05c3c6e75')
 
 package() {
   cd 'suzuri.app'
