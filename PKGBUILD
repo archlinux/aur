@@ -6,7 +6,7 @@ _appname=${_gitname%-cli}
 pkgname=${_appname}-bin
 pkgdesc="Peer-to-peer voice and text chat for the terminal"
 
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('6d8ca0cc6e5f6ba2badcd6d468d639c47f18ac77a5765a9ab8591201e6cd206f'
+sha256sums=('4b13c7d22807475f34528b061f627a565a14a103d47f1b53749d35045fc3aecf'
             'd8fd0feeb37abd725f571dfa751fa76f1003ec9b89ef67f480ff48e2c8535d48')
-sha256sums_x86_64=('8c7777b62f8ea72b387aaf16f27689ee1dbff51b94bb3d5a4de15b50935aea2b')
-sha256sums_aarch64=('10720d444e65447c11119b82ade7aeb14d12aa2396e7e94437301ae231905bde')
+sha256sums_x86_64=('3017fbf5d7ef15826637b9a09394a008616413277afcee6b8d338724898cda21')
+sha256sums_aarch64=('1450430418c91539bb29dd44e5a4c4e053c4da82fa1e512069bd26de85198f18')
 
 
 build() {
