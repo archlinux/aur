@@ -7,7 +7,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=antigravity-usage-lxl
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Show the five-hour and weekly Antigravity quota in the terminal'
 arch=('any')
@@ -17,8 +17,8 @@ validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
 depends=('nodejs' 'procps-ng' 'iproute2')
 makedepends=('npm')
 optdepends=('antigravity-cli: read the quota with agy while the IDE is closed')
-source=("https://github.com/eserlxl/antigravity-usage-lxl/releases/download/v0.4.0/antigravity-usage-lxl-0.4.0.tar.gz" "https://github.com/eserlxl/antigravity-usage-lxl/releases/download/v0.4.0/antigravity-usage-lxl-0.4.0.tar.gz.sig")
-b2sums=('87c534343be623a7817b70413d9ab81e3f8e57e027556573d455a9301cf68b4af9990aaf85236e37018f7c280dea47b496125e9784390bbfefb19c96e82a5743'
+source=("https://github.com/eserlxl/antigravity-usage-lxl/releases/download/v0.4.1/antigravity-usage-lxl-0.4.1.tar.gz" "https://github.com/eserlxl/antigravity-usage-lxl/releases/download/v0.4.1/antigravity-usage-lxl-0.4.1.tar.gz.sig")
+b2sums=('0ad6317ced2b6a3551b5fa0c7b9109643397c189e275cdf3cc2f5a582a2306be7bc7742b0492080d1b5793164d9d0c88810c4323ace128fd82a34404d9670590'
         'SKIP')
 
 build() {
