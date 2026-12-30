@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 
 pkgname=toggl-cli-bin
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='Unofficial CLI for Toggl Track written in Rust, using the v9 API.'
 arch=(x86_64)
@@ -16,8 +16,8 @@ source=(
   "$pkgname-$pkgver.sha256::$url/releases/download/v$pkgver/x86_64-unknown-linux-gnu.sha256"
   "LICENSE_$pkgver::$_rawurl/LICENSE.md"
 )
-sha256sums=('4172c5727ad4c9a210558f2453ceea60712e79746aad5bbbd91e732cd3116b75'
-            'a4f2f550aaf3c2a33ba1ede99b591131464a505f5aba87e8f1fc363d74aac147'
+sha256sums=('330246cade76df0954b7baf9c75f1de6c5aac73e7fbe57a25d26ff22916e9357'
+            'e85e8e75f42ad60513850b2d0714fd662fa17376a98bc7c3af39f8077c0bc5cf'
             'be8efd1a409a68795d48504036a83ed0293016524f8d79565f45d47b3a0c82da')
 
 package() {
