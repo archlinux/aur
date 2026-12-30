@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=noca-git
-pkgver=r139.0807956
+pkgver=r173.647b9ba
 pkgrel=1
 pkgdesc='Run computer-use AI agents in sandboxes against desktops, browsers and terminals (git version)'
 arch=('x86_64' 'aarch64')

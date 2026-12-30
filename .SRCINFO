@@ -1,6 +1,6 @@
 pkgbase = noca-git
 	pkgdesc = Run computer-use AI agents in sandboxes against desktops, browsers and terminals (git version)
-	pkgver = r139.0807956
+	pkgver = r173.647b9ba
 	pkgrel = 1
 	url = https://github.com/NVIDIA/NOCA
 	arch = x86_64
