@@ -1,7 +1,7 @@
 # Maintainer: Keshav Bhatt <keshavnrj@gmail.com>
 
 pkgname=glate
-pkgver=4.6.1
+pkgver=4.7.0
 pkgrel=1
 pkgdesc="Translate text and listen to it, online or offline on your computer"
 arch=('x86_64' 'aarch64')
@@ -32,9 +32,10 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/keshavbhatt/glate-ng/ar
         "ruy-2d950b3bfa7e.tar.gz::https://github.com/google/ruy/archive/2d950b3bfa7ebfbe7a97ecb44b1cc4da5ac1d6f0.tar.gz"
         "cpuinfo-5916273f79a2.tar.gz::https://github.com/pytorch/cpuinfo/archive/5916273f79a21551890fd3d56fc5375a78d1598d.tar.gz"
         "onnxjs-924924b08e95.tar.gz::https://github.com/browsermt/onnxjs/archive/924924b08e9596b41aeebada4a172f026be95f5a.tar.gz"
-        "simd_utils-d0793d86aea9.tar.gz::https://github.com/browsermt/simd_utils/archive/d0793d86aea9036a5bc77b9ca7791dff024168ca.tar.gz")
-noextract=(translations-69455acaecbe.tar.gz ssplit-cpp-a311f9865ade.tar.gz sentencepiece-ae41b7740d70.tar.gz intgemm-f7401513da71.tar.gz ruy-2d950b3bfa7e.tar.gz cpuinfo-5916273f79a2.tar.gz onnxjs-924924b08e95.tar.gz simd_utils-d0793d86aea9.tar.gz)
-sha256sums=('fa3b22bcd90882f7c38a260cb7328efe1c7db9f9e5f9ac20499ab00b039907a5'
+        "simd_utils-d0793d86aea9.tar.gz::https://github.com/browsermt/simd_utils/archive/d0793d86aea9036a5bc77b9ca7791dff024168ca.tar.gz"
+        "cld2-84b58a5d7690.tar.gz::https://github.com/CLD2Owners/cld2/archive/84b58a5d7690ebf05a91406f371ce00c3daf31c0.tar.gz")
+noextract=(translations-69455acaecbe.tar.gz ssplit-cpp-a311f9865ade.tar.gz sentencepiece-ae41b7740d70.tar.gz intgemm-f7401513da71.tar.gz ruy-2d950b3bfa7e.tar.gz cpuinfo-5916273f79a2.tar.gz onnxjs-924924b08e95.tar.gz simd_utils-d0793d86aea9.tar.gz cld2-84b58a5d7690.tar.gz)
+sha256sums=('e11dcdca3ac19585102be0304fee91a0bf7932327aa63a795983ba78fe440134'
             'd55b241742191d634622dbaf21d6af50d911bb5bf46fc781a32080f20823f2a4'
             '937ded1229ee69f340772056a4ff6daaede5b899f12c4c7b091c40f430c56fd8'
             '4d2148ae7e240cd113586004d2cf0102f7ab1bae363b91b2934ee83c5ae3dbbe'
@@ -42,7 +43,8 @@ sha256sums=('fa3b22bcd90882f7c38a260cb7328efe1c7db9f9e5f9ac20499ab00b039907a5'
             '6593ec4323ae69e542bde97711d5680069cb802301512063289b1103c5374244'
             'f3c16d5d393d6d1fa6b6ed8621dd0a535552df9bc88cbba739375dde38a93142'
             '3821ba42d187d7011cc860dc1133fb295ac9d97a0a35c5bf08554229fc7b44cd'
-            '829325e164ee2be5dffed51ccf8cc4b776edbb4269d174e79f6708fd89fca59f')
+            '829325e164ee2be5dffed51ccf8cc4b776edbb4269d174e79f6708fd89fca59f'
+            'c62843912c4db36bc8cac9bd65143e5bcd2b8f73c04597db34b63e59c2d6de39')
 
 _unpack() {
   mkdir -p "$2"
@@ -59,6 +61,7 @@ prepare() {
   _unpack cpuinfo-5916273f79a2.tar.gz third_party/translations/inference/marian-fork/src/3rd_party/ruy/third_party/cpuinfo
   _unpack onnxjs-924924b08e95.tar.gz third_party/translations/inference/marian-fork/src/3rd_party/onnxjs
   _unpack simd_utils-d0793d86aea9.tar.gz third_party/translations/inference/marian-fork/src/3rd_party/simd_utils
+  _unpack cld2-84b58a5d7690.tar.gz third_party/cld2
 }
 
 build() {
@@ -67,6 +70,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DGLATE_BUILD_TESTS=OFF \
     -DGLATE_ENGINE_PREFETCHED=ON \
+    -DGLATE_CLD2_PREFETCHED=ON \
     -Wno-dev
   cmake --build build
 }
