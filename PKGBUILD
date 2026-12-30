@@ -2,7 +2,7 @@
 
 pkgname=faf-cli
 _npmname=faf-cli
-pkgver=8.18.0
+pkgver=8.19.0
 pkgrel=1
 pkgdesc="Write and maintain context files for AI coding agents"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/faf-cli-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('bfe78d00ab621682ebb9739e7b29d6f713a9552211a9fe0bf48912f3f17b5d2f')
+sha256sums=('80595ab34943850d1dab55106c16f2907a399cdd28ed0ef8a813ce8dbb6e8fc8')
 
 package() {
   npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
