@@ -1,6 +1,6 @@
 pkgbase = hyprpier-git
-	pkgdesc = Hyprland monitor profile manager with Thunderbolt dock detection
-	pkgver = 0.2.6.r1.g6c36db2
+	pkgdesc = Hyprland monitor profile manager with Thunderbolt dock detection (unmaintained)
+	pkgver = 0.2.6.r2.g024ef0b
 	pkgrel = 1
 	url = https://github.com/jakeb-grant/hyprpier
 	arch = x86_64
