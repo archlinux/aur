@@ -1,0 +1,4 @@
+[git-xargs]
+source = "git"
+git = "https://github.com/gruntwork-io/git-xargs.git"
+prefix = "v"

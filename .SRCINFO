@@ -1,13 +1,13 @@
 pkgbase = git-xargs
-	pkgdesc = git-xargs is a command-line tool (CLI) for making updates across multiple Github repositories with a single command.
-	pkgver = 0.1.7
+	pkgdesc = A command-line tool (CLI) for making updates across multiple Github repositories with a single command
+	pkgver = 0.1.19
 	pkgrel = 1
 	url = https://github.com/gruntwork-io/git-xargs
-	arch = i686
 	arch = x86_64
-	license = Apache
+	license = Apache-2.0
 	makedepends = go
-	source = https://github.com/gruntwork-io/git-xargs/archive/refs/tags/v0.1.7.tar.gz
-	b2sums = 900273067e1928fbe6491d8248007878711161b3ed0b906f486c75a3ebd1cc9958792c149d00e59842a986936abd5ce981874916abeb9100cdfee17e15324a65
+	depends = glibc
+	source = git-xargs-0.1.19.tar.gz::https://github.com/gruntwork-io/git-xargs/archive//v0.1.19.tar.gz
+	b2sums = ba2e9a80b56c21736ebbbc64e739e38cf664b7b80b546e5431bef835484de0ccc9ed8a1515d23dc45afa34d57d2e7c9da9e1d2896cdb832a65a95783256cb301
 
 pkgname = git-xargs
