@@ -2,7 +2,7 @@
 
 _name=aws_sdk_transcribe_streaming
 pkgname=python-$_name
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='aws_sdk_transcribe_streaming client.'
 arch=('any')
@@ -29,7 +29,7 @@ checkdepends=('python-smithy-xml'
               'python-awscrt')
 optdepends=('python-awscrt: awscrt')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/${_name//_/-}/v$pkgver.tar.gz")
-sha256sums=('41309fa5e7d2e9fd4af8352b0d133a0931a712f6db399e9f0d9b8f45106f6528')
+sha256sums=('08da56106bd5724828c7156dd7e56b3084c2b6a40a2a194755d3662eba8d1eff')
 
 build() {
   cd "aws-sdk-python-${_name//_/-}-v$pkgver/clients/${_name//_/-}"

@@ -1,6 +1,6 @@
 pkgbase = python-aws_sdk_transcribe_streaming
 	pkgdesc = aws_sdk_transcribe_streaming client.
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/awslabs/aws-sdk-python/tree/develop/clients/aws-sdk-transcribe-streaming
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = python-aws_sdk_transcribe_streaming
 	depends = python-yarl
 	depends = python-urllib3
 	optdepends = python-awscrt: awscrt
-	source = aws_sdk_transcribe_streaming-0.15.0.tar.gz::https://github.com/awslabs/aws-sdk-python/archive/refs/tags/aws-sdk-transcribe-streaming/v0.15.0.tar.gz
-	sha256sums = 41309fa5e7d2e9fd4af8352b0d133a0931a712f6db399e9f0d9b8f45106f6528
+	source = aws_sdk_transcribe_streaming-0.16.0.tar.gz::https://github.com/awslabs/aws-sdk-python/archive/refs/tags/aws-sdk-transcribe-streaming/v0.16.0.tar.gz
+	sha256sums = 08da56106bd5724828c7156dd7e56b3084c2b6a40a2a194755d3662eba8d1eff
 
 pkgname = python-aws_sdk_transcribe_streaming
