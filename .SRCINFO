@@ -1,0 +1,20 @@
+pkgbase = steamrollbackr-lite-bin
+	pkgdesc = Linux GUI utility to roll back the Steam client and lock or unlock updates
+	pkgver = 0.1.5
+	pkgrel = 1
+	url = https://github.com/foodiemonster/SteamRollbackrLite
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	optdepends = steam: native Steam client support
+	optdepends = flatpak: Steam Flatpak support
+	provides = steamrollbackr-lite=0.1.5
+	conflicts = steamrollbackr-lite
+	options = !strip
+	options = !debug
+	source = steamrollbackr-lite-bin-0.1.5.tar.gz::https://github.com/foodiemonster/SteamRollbackrLite/releases/download/v0.1.5/steamrollbackr-lite-linux-x86_64.tar.gz
+	sha256sums = 20a32b7f2f9f0a4dd0697d4a781681e02f0d1de0ad55cf2bc0d9b1635756c867
+
+pkgname = steamrollbackr-lite-bin
