@@ -7,7 +7,7 @@
 # on its own.
 pkgname=wdm-gtk-greeter
 backup=('etc/wdm/gtk-greeter.toml')
-pkgver=0.10.2
+pkgver=0.10.3
 pkgrel=1
 pkgdesc='GTK4 greeter for wdm'
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ provides=('wdm-greeter-implementation')
 source=("wdm-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # See the note in the `wdm-wayland` package: this is the checksum of the tarball GitHub
 # published, and all four wdm packages build from the same one.
-sha256sums=('6b5fe3c225edf3a33da8e1cb9a03810c42d93dd721d214bd04756f3b40a97327')
+sha256sums=('4409f87e9a5c85f613ea296be842dd85dbc31f392eacad62bbbd01329649f801')
 
 # The tarball is the whole workspace whatever the pkgbase is, so the source
 # directory is named for the project rather than for this package.
