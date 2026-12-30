@@ -1,13 +1,13 @@
 # Maintainer: Siiire <siiire@pm.me>
 pkgname=jellium-desktop-bin
 pkgver=0.r1302.f1c05fd
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="An unofficial desktop client for Jellyfin"
 arch=('x86_64')
 url="https://github.com/andrewrabert/jellium-desktop"
 license=('GPL-2.0-only')
-depends=('glibc' 'gcc-libs' 'libglvnd' 'mesa' 'vulkan-icd-loader' 'libpulse' 'hicolor-icon-theme')
+depends=('glibc' 'libgcc' 'libstdc++' 'libglvnd' 'mesa' 'vulkan-icd-loader' 'libpulse' 'hicolor-icon-theme')
 provides=('jellyfin-desktop' 'jellium-desktop')
 conflicts=('jellyfin-desktop' 'jellyfin-media-player' 'jellium-desktop')
 options=('!strip')

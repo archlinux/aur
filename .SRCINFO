@@ -1,13 +1,14 @@
 pkgbase = jellium-desktop-bin
 	pkgdesc = An unofficial desktop client for Jellyfin
 	pkgver = 0.r1302.f1c05fd
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/andrewrabert/jellium-desktop
 	arch = x86_64
 	license = GPL-2.0-only
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = libglvnd
 	depends = mesa
 	depends = vulkan-icd-loader
