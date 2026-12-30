@@ -1,0 +1,17 @@
+diff --git a/YUViewLib/src/statistics/StatisticUIHandler.cpp b/YUViewLib/src/statistics/StatisticUIHandler.cpp
+index 25567f5..9036a07 100644
+--- a/YUViewLib/src/statistics/StatisticUIHandler.cpp
++++ b/YUViewLib/src/statistics/StatisticUIHandler.cpp
+@@ -322,6 +322,12 @@ void StatisticUIHandler::updateStatisticsHandlerControls()
+     return;
+   }
+ 
++  // The controls are created together with the properties widget. If that widget was never
++  // shown (for example while opening a file), there is nothing to update yet. The controls will
++  // be created from the current statistics types once the properties widget is shown.
++  if (!ui.created())
++    return;
++
+   // First run a check if all statisticsTypes are identical
+   bool  controlsStillValid = true;
+   auto &statTypes          = this->statisticsData->getStatisticsTypes();

@@ -16,15 +16,18 @@ makedepends=('git')
 provides=("$pkgname")
 conflicts=("$pkgname" "$_pkgname")
 source=("git+$url.git#tag=v$pkgver"
-        'archlinux.patch')
+        'archlinux.patch'
+        'statistics-ui-not-created.patch')
 noextract=()
 md5sums=('SKIP'
-         '46be4d900fcbbef79fe6129290dd6998')
+         '46be4d900fcbbef79fe6129290dd6998'
+         'f1b6b119fe0948c7fc0f4b105be02b5a')
 install="$pkgname.install"
 
 prepare() {
     cd "${_pkgname}"
     patch -p1 < "${srcdir}/archlinux.patch"
+    patch -p1 < "${srcdir}/statistics-ui-not-created.patch"
 }
 
 build() {
