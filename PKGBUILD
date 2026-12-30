@@ -7,7 +7,7 @@ pkgdesc="Vulkan post-processing layer with in-game ImGui overlay (32-bit library
 arch=('x86_64')
 url="https://github.com/Boux/vkBasalt_overlay"
 license=('Zlib')
-depends=('vkbasalt-overlay' 'lib32-gcc-libs' 'lib32-libx11' 'lib32-libxi')
+depends=('vkbasalt-overlay' 'lib32-gcc-libs' 'lib32-libx11' 'lib32-libxi' 'lib32-wayland' 'lib32-libxkbcommon')
 makedepends=('meson' 'ninja' 'glslang' 'lib32-glibc' 'spirv-headers' 'vulkan-headers')
 options=('!libtool')
 
