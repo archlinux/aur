@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=mootool-bin
 _pkgname=MooTool
-pkgver=2.0.1
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="Handy tool set for developers.开发者常备小工具"
 arch=('x86_64')
@@ -17,13 +17,13 @@ depends=(
 	'hicolor-icon-theme'
 )
 source=(
-	"${pkgname%-bin}-${pkgver}.rpm::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x86_64.rpm"
+	"${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.deb"
 	"LICENSE-${pkgver}.txt::https://raw.githubusercontent.com/rememberber/MooTool/v${pkgver}/LICENSE.txt"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('2f186b6e9f74e6ab57e27ee6b4d57c56ad8bb0f9df6fd89508217a4647ff14bf'
-			'91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333'
-			'1cc9b430ebd57da069aeffe6ec72da5932bdf07148c39e72621cb268d4913a6b')
+sha256sums=('a2cc16d4c07ebb2c0fd463e68a0402c4d04778cae9c6f6f4eab73203526cfe16'
+            '91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333'
+            '1cc9b430ebd57da069aeffe6ec72da5932bdf07148c39e72621cb268d4913a6b')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/opt/${_pkgname}/${_pkgname}.png"
@@ -43,17 +43,18 @@ prepare() {
 		s/@appname@/${pkgname%-bin}/g
 		s/@runname@/${_pkgname}/g
 	" "${srcdir}/${pkgname%-bin}.sh"
+	bsdtar -xf "${srcdir}/data."*
 	sed -i -e "
-		s/\/opt\/${_pkgname}\/${_pkgname} %U/${pkgname%-bin} %U/g
-		s/\/opt\/${_pkgname}\/${_pkgname}.png/${pkgname%-bin}/g
-		s/Categories=Utility/Categories=Development;/g
-	" "${srcdir}/opt/${_pkgname}/${_pkgname}.desktop"
+		s/^Exec=.*/Exec=${pkgname%-bin} %U/g
+		s/^Icon=.*/Icon=${pkgname%-bin}/g
+		s/^Categories=.*/Categories=Development;/g
+	" "${srcdir}/usr/share/applications/${_pkgname}.desktop"
 }
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
 	install -Dm755 -d "${pkgdir}/usr/lib/${pkgname%-bin}"
 	cp -a "${srcdir}/opt/${_pkgname}/." "${pkgdir}/usr/lib/${pkgname%-bin}"
-	install -Dm644 "${srcdir}/opt/${_pkgname}/${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
+	install -Dm644 "${srcdir}/usr/share/applications/${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
 	_generate_icons
 	install -Dm644 "${srcdir}/LICENSE-${pkgver}.txt" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.txt"
 }
