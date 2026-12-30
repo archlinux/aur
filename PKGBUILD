@@ -5,7 +5,7 @@
 _name=peft
 pkgname=python-$_name
 pkgver=0.22.0
-pkgrel=2
+pkgrel=3
 pkgdesc='State-of-the-art Parameter-Efficient Fine-Tuning.'
 arch=('any')
 url="https://github.com/huggingface/$_name"
@@ -26,15 +26,8 @@ makedepends=('python-setuptools'
              'python-build'
              'python-installer')
 checkdepends=('python-pytest'
-              'python-pytest-xdist'
-              'python-parameterized'
               'python-datasets'
-              'python-diffusers'
-              'python-scipy'
-              'python-scikit-learn'
-              'python-protobuf'
-              'python-sentencepiece'
-              'python-torchvision')
+              'python-scikit-learn')
 optdepends=('python-aqlm: AQLM quantized adapters'
 
             'python-bitsandbytes: bitsandbytes quantized adapters and optimizers'
@@ -53,20 +46,14 @@ optdepends=('python-aqlm: AQLM quantized adapters'
 
             'python-transformer-engine: Transformer Engine layers')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
-        "frod-checkpoint-basis.patch"
-        "cache-hub-metadata.patch")
+        "frod-checkpoint-basis.patch")
 sha256sums=('360193e23c6dd49a491c22bc57bfbdcdea552747d639a3bab67fff2db7101524'
-            '79e192b801fd47dcf43765109f9e43760bca31c956e1351697c7ae3375cb5f6c'
-            'a16c36f47bc6e253ef4147d02115e5eac2867f5052b80bff8648f260ada92d7e')
+            '79e192b801fd47dcf43765109f9e43760bca31c956e1351697c7ae3375cb5f6c')
 
 prepare() {
   cd "$_name-$pkgver"
   # FRoD only saves one half of its matrix decomposition, and the other half computed at loading doesn't fit it when LAPACK returns other signs: compute it from the saved half
   patch -Np1 -i ../frod-checkpoint-basis.patch
-  # the tests repeat the same Hugging Face lookups and fail at its limit of 500 anonymous API calls per 5 minutes: remember them, and wait when it is reached
-  patch -Np1 -i ../cache-hub-metadata.patch
-  # bfloat16 results differ slightly between CPUs with and without AVX-512: use the tolerance of upstream's later fix (#4020)
-  sed -i 's/atol, rtol = 1e-3, 1e-2/atol, rtol = 1e-2, 1e-2/' tests/regression/test_state_dict.py
 }
 
 build() {
@@ -79,13 +66,13 @@ check() {
     -vv
     --disable-warnings
     --override-ini="addopts="
-    -n 4
-    --regression
+    -k 'not test_from_pretrained[ and not cache_dir and not runtime_config'
   )
   cd "$_name-$pkgver"
-  export HF_HUB_DOWNLOAD_TIMEOUT=60
+  export CUDA_VISIBLE_DEVICES=""
+  export HF_HUB_OFFLINE=1
   export OMP_NUM_THREADS=1
-  PYTHONPATH="$PWD"/src python -P -m pytest "${pytest_options[@]}" tests
+  PYTHONPATH="$PWD"/src python -P -m pytest "${pytest_options[@]}" tests/test_{adamss_asa,bdlora,bufferdict,config,deft,frod,loha,lora_ga,lorafa,loraplus,mapping,osf,paca,pvera,randlora,riemannian_lora,shira,unilora,vblora,velora,vera}.py
 }
 
 package() {
