@@ -2,7 +2,7 @@
 
 pkgname=nanocoder
 pkgauthor=Nano-Collective
-pkgver=1.32.0
+pkgver=1.33.0
 pkgrel=1
 
 _npmname=nanocoder
@@ -26,7 +26,7 @@ changelog="changelog.md"
 source=("https://registry.npmjs.org/${_npmauthor}/${_npmname}/-/${pkgname}-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
 
-b2sums=('32ee46f18f174a35e092926f19a574e867735a471ae77c5ecf718ea383560bf6955e09067717c44ba35a64702cfbba787f367ff79e2127b7e4e95ef0bd904d7a')
+b2sums=('da3bf831924712f4cf7ed0af1ac8c854a72b665cf333f085cb384a3242b3cf5b52f7e88b933d152eddf4881b930e7ae95d211f0fed2668d7735e6be2a21e89c4')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
 build() {
