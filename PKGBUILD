@@ -2,11 +2,11 @@
 
 pkgname=stacks
 pkgver=2.68
-pkgrel=2
+pkgrel=4
 pkgdesc="building loci from short-read sequences https://dx.doi.org/10.1111/mec.15253"
 arch=('x86_64')
 url="https://catchenlab.life.illinois.edu/stacks/"
-depends=('gcc-libs' 'r' 'perl' 'python')
+depends=('libgcc' 'libstdc++' 'libgomp' 'r' 'perl' 'python')
 makedepends=('make' 'gcc' 'openmpi')
 optdepends=('openmpi: for parallel')
 license=('GPL-3.0-or-later')
