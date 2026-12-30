@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=bleed-bin
-pkgver=0.1.0alpha.8
+pkgver=0.1.0alpha.11
 pkgrel=1
 pkgdesc='Design tool for layout, photo editing, live shaders, and code on one canvas'
 arch=('x86_64')
@@ -33,7 +33,7 @@ _release="v${pkgver/alpha/-alpha}"
 _release="${_release/beta/-beta}"
 _release="${_release/rc/-rc}"
 source_x86_64=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/${_release}/Bleed-linux-x86_64.tar.gz")
-sha256sums_x86_64=('d4b999ab084a8023f681e6aeb85f8c65b63478a5b7977069fbc4878b6e8c16c8')
+sha256sums_x86_64=('3dbb50b2eb351071d831e66907b83de9f7761ae65bd1c35bc34cba5fdf40ac44')
 
 package() {
 	local root="${srcdir}/Bleed.AppDir/usr"
