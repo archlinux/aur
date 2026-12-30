@@ -1,6 +1,6 @@
 pkgbase = shoes
 	pkgdesc = A multi-protocol proxy server written in Rust
-	pkgver = 0.3.8
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/cfal/shoes
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = shoes
 	depends = glibc
 	depends = jemalloc
 	depends = libgcc
-	source = shoes-0.3.8.tar.gz::https://github.com/cfal/shoes/archive/v0.3.8.tar.gz
-	sha256sums = 253a428457731bbabfce80261a97d6f53b7d5ed7f959d62d831288e475461e19
+	source = shoes-0.4.0.tar.gz::https://github.com/cfal/shoes/archive/v0.4.0.tar.gz
+	sha256sums = d4e60e0bd74f621a1aac6b95c009c27da84fed37d1973202bb283892631d9b3c
 
 pkgname = shoes
