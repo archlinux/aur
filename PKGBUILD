@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dshackle-bin
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Fault-tolerant load balancer for Ethereum and Bitcoin APIs"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/emeraldpay/dshackle/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/dshackle-linux-x64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('6607a9a197e3a9db1e6b44aa177ad6de3068c50c1ae6e13af9c6fdca22f0e993')
+sha256sums_x86_64=('352d44d9bd22fce96297bda22e635652d98817bc58e8fd480e463f8396fdc34b')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/dshackle"

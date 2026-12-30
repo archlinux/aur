@@ -1,6 +1,6 @@
 pkgbase = dshackle-bin
 	pkgdesc = Fault-tolerant load balancer for Ethereum and Bitcoin APIs
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://github.com/emeraldpay/dshackle
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = dshackle-bin
 	provides = dshackle
 	conflicts = dshackle
 	options = !debug
-	source = dshackle-bin-0.18.0-LICENSE::https://raw.githubusercontent.com/emeraldpay/dshackle/v0.18.0/LICENSE
+	source = dshackle-bin-0.19.0-LICENSE::https://raw.githubusercontent.com/emeraldpay/dshackle/v0.19.0/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = dshackle-bin-0.18.0-x86_64::https://github.com/emeraldpay/dshackle/releases/download/v0.18.0/dshackle-linux-x64
-	sha256sums_x86_64 = 6607a9a197e3a9db1e6b44aa177ad6de3068c50c1ae6e13af9c6fdca22f0e993
+	source_x86_64 = dshackle-bin-0.19.0-x86_64::https://github.com/emeraldpay/dshackle/releases/download/v0.19.0/dshackle-linux-x64
+	sha256sums_x86_64 = 352d44d9bd22fce96297bda22e635652d98817bc58e8fd480e463f8396fdc34b
 
 pkgname = dshackle-bin
