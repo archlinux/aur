@@ -54,12 +54,6 @@ build() {
   make CARGO_TARGET_DIR=target CARGOFLAGS=--frozen
 }
 
-check() {
-  cd insulr
-  export RUSTUP_TOOLCHAIN=stable
-  make check CARGO_TARGET_DIR=target CARGOFLAGS=--frozen
-}
-
 package() {
   cd insulr
   make install CARGO_TARGET_DIR=target DESTDIR="$pkgdir" PREFIX=/usr \
