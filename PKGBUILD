@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=zero-bin
-pkgver=0.15.1
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='Fast, multi-provider terminal coding agent (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source=("zero-${pkgver}-LICENSE::https://raw.githubusercontent.com/Twigpine/zero
 source_x86_64=("${_release}/zero-v${pkgver}-linux-x64.tar.gz")
 source_aarch64=("${_release}/zero-v${pkgver}-linux-arm64.tar.gz")
 sha256sums=('67b7a613596a56e90712dd5a8450a4507ec3cb5a6db09425cf7a72a4b0ec89b7')
-sha256sums_x86_64=('d3f6c503b4fac727eda9c9c1fef95506f3fd591c2bb2bc84e7cb900c1fb61f4f')
-sha256sums_aarch64=('26c2b4325342adc47fd5bad0d055b7d4644661b3a5f46be4436d59cffde52a11')
+sha256sums_x86_64=('50eec7934b13fbdfef6401d78b2bc371d3a381cbec5c2d940cd4a4dd5fb725f9')
+sha256sums_aarch64=('2846eb261f1cdc16e3658c8317bd2f103d013733f7224c5eca0cb27ba3eb3cfe')
 
 _home_env() {
   export HOME="${srcdir}/home"
