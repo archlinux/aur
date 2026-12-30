@@ -1,12 +1,12 @@
 # Maintainer: Emanuele Sparvoli <sparvoli@gmail.com>
 pkgname=wireview-linux-bin
 pkgver=1.6.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Unofficial Linux GUI for the Thermal Grizzly WireView Pro II, with WireView Mini (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/emaspa/wireview-linux"
 license=('custom')
-depends=('glibc' 'gcc-libs' 'zlib' 'fontconfig' 'freetype2' 'libx11')
+depends=('glibc' 'libgcc' 'libstdc++' 'zlib' 'fontconfig' 'freetype2' 'libx11')
 optdepends=('wireview-hwmon: hwmon + daemon mode (2.0.1 or later for the WireView II family)'
             'dfu-util: in-app and WireView Mini firmware flashing')
 provides=('wireview-linux')
