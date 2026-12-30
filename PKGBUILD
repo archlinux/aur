@@ -1,6 +1,6 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 pkgname=speshell-system-bin
-pkgver=r137.gb5b730e
+pkgver=r140.g22d90ac
 pkgrel=1
 pkgdesc="Plan and apply declarative Arch Linux configurations"
 url="https://github.com/vcoscrato/speshell"
@@ -34,8 +34,8 @@ optdepends=(
   'git: sharing the configuration between computers'
 )
 options=('!strip' '!debug')
-source=('https://github.com/vcoscrato/speshell/releases/download/r137.gb5b730e/speshell-system-r137.gb5b730e-x86_64.tar.zst')
-sha256sums=('0ca199ea889aebe28cfd304bb99c7af431116c4db9cf20f4d97cc1977709f830')
+source=('https://github.com/vcoscrato/speshell/releases/download/r140.g22d90ac/speshell-system-r140.g22d90ac-x86_64.tar.zst')
+sha256sums=('746837f3c47425bb871461deb279945f1a6fe0b97dbb2abb424070ea030223b9')
 
 package() {
   cp -a usr "$pkgdir/"
