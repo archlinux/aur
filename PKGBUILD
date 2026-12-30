@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=7zipl-git
 _pkgname=7zipl
-pkgver=0.1.0_r1_g3f13d97
+pkgver=0.1.0_r2_g6aef8fc
 pkgrel=1
 pkgdesc='7-Zip File Manager for Linux with a plain GTK 4 interface, using the system 7-Zip library (git version)'
 arch=('x86_64' 'aarch64')
