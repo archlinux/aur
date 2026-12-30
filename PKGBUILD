@@ -7,23 +7,24 @@
 #
 # In-tree test build:
 #   cd packaging/aur/ravel-browser
-#   RAVEL_GIT_URL="file://$(realpath ../../..)" RAVEL_GIT_REF="branch=main" makepkg -si
-# Published AUR build defaults to https://github.com/TheAirick/ravel.git at tag=v${_release_ver}.
+#   RAVEL_GIT_URL="file://$(realpath ../../..)" RAVEL_GIT_REV="$(git rev-parse HEAD)" makepkg -si
+# Published AUR build defaults to https://github.com/TheAirick/ravel.git at a fixed commit.
 
 pkgname=ravel-browser
-_release_ver=0.1.0-nightly.15
-pkgver=0.1.0nightly.15
+_release_ver=0.1.0-nightly.16
+pkgver=0.1.0nightly.16
 pkgrel=1
 # Must equal "rev" in pins/ladybird.json and pins/content-blocker-lists.json for this Ravel release.
 _ladybird_rev=ef58971aa5f22669abfd178a22b1c19b9b104ce8
 _easylist_rev=63b9d3c5f4cdd59e26d76815da7adb9902d7e2e1
 _ravel_git="${RAVEL_GIT_URL:-https://github.com/TheAirick/ravel.git}"
-_ravel_git_ref="${RAVEL_GIT_REF:-tag=v${_release_ver}}"
+_ravel_rev=ba0f6487d3948d1602e8b908cbbb41b7ca419d5a
+_ravel_rev=${RAVEL_GIT_REV:-$_ravel_rev}
 _engine_prefix=/usr/lib/ravel/ladybird
 pkgdesc="Web browser composed for Linux, built on the independent Ladybird engine"
 arch=('x86_64' 'aarch64')
 url="https://ravelbrowser.com"
-license=('BSD-2-Clause' 'OFL-1.1')
+license=('BSD-2-Clause' 'OFL-1.1' 'ISC' 'MIT' 'GPL-3.0-or-later' 'CC-BY-SA-3.0')
 # Both Ravel and the unrelated GNOME viewer (AUR ravel-bin / ravel-git, which provide ravel)
 # install /usr/bin/ravel, as did Ravel's own earlier manual/source packages named ravel.
 conflicts=('ravel-browser-bin' 'ravel')
@@ -37,6 +38,7 @@ depends=(
   'libva'
   'libxkbcommon'
   'openssl'
+  'sqlite'
   'qt6-base'
   'qt6-declarative'
   'qt6-svg'
@@ -80,7 +82,7 @@ optdepends=(
 # libicudata.so.78 ELF headers (causing ld.so SIGSEGV during relocation).
 options=('!lto' '!debug' '!strip')
 source=(
-  "ravel::git+${_ravel_git}#${_ravel_git_ref}"
+  "ravel::git+${_ravel_git}#commit=${_ravel_rev}"
   "ladybird::git+https://github.com/LadybirdBrowser/ladybird.git#commit=${_ladybird_rev}"
   "easylist-${_easylist_rev}.tar.gz::https://github.com/easylist/easylist/archive/${_easylist_rev}.tar.gz"
 )
@@ -178,6 +180,7 @@ build() {
   # the checkout: a build folder inside it makes git report changes, and every version label then says
   # +dev (RAV-198).
   cd "$srcdir/ravel"
+  export CXXFLAGS="${CXXFLAGS:-} -ffile-prefix-map=$srcdir=. -fmacro-prefix-map=$srcdir=."
   local cmake_extra=()
   if [ -n "${RAVEL_BUILD_VERSION:-}" ]; then
     cmake_extra+=(-DRAVEL_BUILD_VERSION="$RAVEL_BUILD_VERSION")
@@ -193,7 +196,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_C_COMPILER=clang \
     -DCMAKE_CXX_COMPILER=clang++ \
-    -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld -Wl,--enable-new-dtags" \
+    -DCMAKE_EXE_LINKER_FLAGS="${LDFLAGS:-} -fuse-ld=lld -Wl,--enable-new-dtags -Wl,-z,relro,-z,now" \
     -DRAVEL_LADYBIRD_SDK_DIR="$srcdir/ladybird-sdk" \
     -DRAVEL_LADYBIRD_RUNTIME_PREFIX="$_engine_prefix" \
     -DRAVEL_CHANNEL="${RAVEL_CHANNEL:-Nightly}" \
@@ -204,6 +207,7 @@ build() {
   cmake --build "$srcdir/build-shell"
 
   # 5. Rust CLI and opt-in automation daemon.
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=. -C link-arg=-Wl,-z,relro,-z,now"
   cargo build --release --locked --offline -p raveld -p ravel-cli
 }
 
@@ -269,6 +273,17 @@ package() {
   cp -r integrations/launchers "$pkgdir/usr/share/ravel/launchers"
   # RAV-71: offline content-blocking filter lists and their licenses.
   cp -r "$srcdir/content-blocking" "$pkgdir/usr/share/ravel/content-blocking"
+  install -Dm644 shell/qml/licenses/lucide.txt "$pkgdir/usr/share/licenses/$pkgname/lucide.txt"
+  # This recipe also builds tagged releases predating the shared notice script.
+  python - > "$pkgdir/usr/share/licenses/$pkgname/Rust-crates.txt" <<'PYNOTICE'
+import tomllib
+from pathlib import Path
+print("Third-party Rust packages in Ravel's lockfile")
+for crate in tomllib.loads(Path("Cargo.lock").read_text())["package"]:
+    if "source" in crate:
+        name, version = crate["name"], crate["version"]
+        print(f"{name} {version}  https://crates.io/crates/{name}/{version}")
+PYNOTICE
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "$srcdir/ladybird/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.ladybird"
   # RAV-195: Inter, the interface font inside ravel-shell.

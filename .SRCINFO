@@ -1,12 +1,16 @@
 pkgbase = ravel-browser
 	pkgdesc = Web browser composed for Linux, built on the independent Ladybird engine
-	pkgver = 0.1.0nightly.15
+	pkgver = 0.1.0nightly.16
 	pkgrel = 1
 	url = https://ravelbrowser.com
 	arch = x86_64
 	arch = aarch64
 	license = BSD-2-Clause
 	license = OFL-1.1
+	license = ISC
+	license = MIT
+	license = GPL-3.0-or-later
+	license = CC-BY-SA-3.0
 	makedepends = autoconf-archive
 	makedepends = cargo
 	makedepends = cbindgen
@@ -38,6 +42,7 @@ pkgbase = ravel-browser
 	depends = libva
 	depends = libxkbcommon
 	depends = openssl
+	depends = sqlite
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-svg
@@ -55,7 +60,7 @@ pkgbase = ravel-browser
 	options = !lto
 	options = !debug
 	options = !strip
-	source = ravel::git+https://github.com/TheAirick/ravel.git#tag=v0.1.0-nightly.15
+	source = ravel::git+https://github.com/TheAirick/ravel.git#commit=ba0f6487d3948d1602e8b908cbbb41b7ca419d5a
 	source = ladybird::git+https://github.com/LadybirdBrowser/ladybird.git#commit=ef58971aa5f22669abfd178a22b1c19b9b104ce8
 	source = easylist-63b9d3c5f4cdd59e26d76815da7adb9902d7e2e1.tar.gz::https://github.com/easylist/easylist/archive/63b9d3c5f4cdd59e26d76815da7adb9902d7e2e1.tar.gz
 	sha256sums = SKIP
