@@ -1,0 +1,22 @@
+pkgbase = rush-sh-git
+	pkgdesc = Fast interactive shell written in Rust with Ruby syntax and fish-like defaults (git version)
+	pkgver = 0.1.0.r0.g23eafd1
+	pkgrel = 1
+	url = https://github.com/kjmcnamara1/rush
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	depends = ruby
+	provides = rush-sh=0.1.0
+	provides = rush=0.1.0
+	conflicts = rush-sh
+	conflicts = rush
+	conflicts = rush-shell
+	source = rush::git+https://github.com/kjmcnamara1/rush.git
+	sha256sums = SKIP
+
+pkgname = rush-sh-git
