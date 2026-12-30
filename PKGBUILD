@@ -2,14 +2,14 @@
 
 pkgname=drumlabooh
 pkgver=14.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='LV2/VSTi drum machine that supports Hydrogen, Drumlabooh and SFZ drumkits'
 arch=('x86_64')
 license=('GPL')
 url='https://github.com/psemiletov/drumlabooh'
 groups=('lv2-plugins' 'pro-audio')
 makedepends=('git' 'cmake')
-depends=('glibc' 'gcc-libs' 'alsa-lib' 'freetype2' 'libx11' 'libxcomposite' 'libxcursor' 'libxext' 'libxinerama' 'libxrandr' 'libxrender')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'alsa-lib' 'freetype2' 'libx11' 'libxcomposite' 'libxcursor' 'libxext' 'libxinerama' 'libxrandr' 'libxrender')
 provides=("drumlabooh")
 source=("https://github.com/psemiletov/drumlabooh/archive/${pkgver}.tar.gz")
 md5sums=('04a4c8a67ae84712bfe31428f64abb11')
