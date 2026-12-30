@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 
 pkgname=rufin-nightly-bin
-pkgver=0.23.0.23
+pkgver=0.23.0.26
 pkgrel=1
 pkgdesc='Native music player for Jellyfin, Navidrome/OpenSubsonic, Plex, and Emby servers;  local folders,  WebDAV including a direct Nextcloud browser login path, Samba and NAS shares.'
 arch=('x86_64')
@@ -27,8 +27,8 @@ depends=(
 provides=("rufin-nightly=${pkgver}")
 conflicts=('rufin-nightly')
 options=('!strip' '!debug')
-source_x86_64=("https://github.com/rufin-app/rufin-nightly/releases/download/v0.23.0.23/rufin-nightly-0.23.0.23-archlinux-x86_64.tar.zst")
-sha256sums_x86_64=('14232e55c42852f527d48a6cf58172d70cd96c6bcb37344d9bed535f789d4e93')
+source_x86_64=("https://github.com/rufin-app/rufin-nightly/releases/download/v0.23.0.26/rufin-nightly-0.23.0.26-archlinux-x86_64.tar.zst")
+sha256sums_x86_64=('a0990aba601336ebfb3c8df1525198d3d193f3bc0ab71e2c296414ca217d7f91')
 
 # The app keeps to /opt/rufin-nightly, so it installs beside a released Rufin; /usr has its
 # launcher, metadata, icons and the rufin-nightly command.
