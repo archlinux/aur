@@ -1,7 +1,7 @@
 pkgbase = mistral-vibe-system
 	pkgdesc = Minimal CLI coding agent by Mistral (system dependencies)
 	pkgver = 3.2.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mistralai/mistral-vibe
 	arch = x86_64
 	license = Apache-2.0
@@ -22,7 +22,7 @@ pkgbase = mistral-vibe-system
 	makedepends = python-ziglang
 	makedepends = rust>=1.97
 	depends = python
-	depends = python-agent-client-protocol
+	depends = python-agent-client-protocol=1.0.0
 	depends = python-anyio
 	depends = python-authlib
 	depends = python-brotli

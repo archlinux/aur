@@ -3,14 +3,14 @@
 pkgname=mistral-vibe-system
 _pkgname=mistral-vibe
 pkgver=3.2.9
-pkgrel=1
+pkgrel=2
 pkgdesc='Minimal CLI coding agent by Mistral (system dependencies)'
 arch=('x86_64')
 url='https://github.com/mistralai/mistral-vibe'
 license=(Apache-2.0)
 depends=(
     "python"
-    "python-agent-client-protocol"
+    "python-agent-client-protocol=1.0.0"
     "python-anyio"
     "python-authlib"
     "python-brotli"
