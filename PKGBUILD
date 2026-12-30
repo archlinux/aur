@@ -3,8 +3,8 @@
 pkgname=png2lvgl
 # Measured from the source archive, not assumed to be $pkgname-$pkgver:
 # GitHub names the directory after the tag, and a prerelease tag differs.
-_srcdir=png2lvgl-0.3.12
-pkgver=0.3.12
+_srcdir=png2lvgl-0.3.14
+pkgver=0.3.14
 pkgrel=1
 pkgdesc="Convert PNG images to LVGL C arrays"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ url="https://github.com/metaneutrons/png2lvgl"
 license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/metaneutrons/png2lvgl/archive/refs/tags/v0.3.12.tar.gz")
-sha256sums=('9292d669e23c1665546f127847b254ceb7ef7f4190da0fb05b9353f193739fc1')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/metaneutrons/png2lvgl/archive/refs/tags/v0.3.14.tar.gz")
+sha256sums=('f0475b336f90ec6fe521446808e09e1a39fcef91bae26bea9a939d16c098383d')
 
 prepare() {
     cd "$_srcdir"
