@@ -2,7 +2,7 @@
 # AUR binary package for VPX Studio: repackages the official GitHub release tarball. packaging/release.sh sets the
 # version and the checksum, and pushes this with its .SRCINFO to ssh://aur@aur.archlinux.org/vpx-studio-bin.git
 pkgname=vpx-studio-bin
-pkgver=0.0.10
+pkgver=0.0.11
 pkgrel=1
 pkgdesc="Browse, install and play tables for Visual Pinball X"
 arch=('x86_64')
@@ -15,10 +15,12 @@ conflicts=('vpx-studio')
 depends=('fontconfig' 'freetype2' 'libglvnd' 'libx11' 'libxi' 'libxcursor' 'libxext' 'libxrandr' 'libxrender'
          'libice' 'libsm' 'icu' 'zlib' 'gcc-libs' 'openssl')
 optdepends=('libsecret: keep site logins in the desktop keyring'
-            'glib2: move removed tables to the trash')
+            'glib2: move removed tables to the trash'
+            'ffmpeg: record your games'
+            'libpulse: record the sound of your games')
 options=('!strip')   # a self-contained .NET bundle: stripping breaks it
 source=("$url/releases/download/v$pkgver/VPXStudio-$pkgver-linux-x64.tar.gz")
-sha256sums=('05052c5088706d2ac2a3bdafbb148cb054370d408e8f5c9e5e8f30ee7541b0a7')
+sha256sums=('e8a6c7375c0812e65ac852cc1eadf386a38e7b30d208d2d19289e52b59f8d9be')
 
 package() {
     local _from="$srcdir/VPXStudio-$pkgver" _lib="$pkgdir/usr/lib/vpx-studio" _id=io.github.codingncaffeine.VPXStudio
