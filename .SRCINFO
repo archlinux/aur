@@ -1,0 +1,21 @@
+pkgbase = tookie-osint
+	pkgdesc = OSINT tool that finds social media accounts by username
+	pkgver = 4.3
+	pkgrel = 1
+	url = https://github.com/Alfredredbird/tookie-osint
+	arch = any
+	license = MIT
+	depends = python
+	depends = python-colorama
+	depends = python-flask
+	depends = python-pysocks
+	depends = python-requests
+	depends = python-selenium
+	depends = python-urllib3
+	optdepends = chromium: browser and driver for the --webscraper mode
+	optdepends = google-chrome: alternative browser for the --webscraper mode
+	optdepends = tor: route traffic through Tor with --tor
+	source = tookie-osint-4.3.tar.gz::https://github.com/Alfredredbird/tookie-osint/archive/refs/tags/v4.3.tar.gz
+	sha256sums = b14f131a3e25a993845745c612e971cc372fa9167cc26615140d450d49f0b302
+
+pkgname = tookie-osint
