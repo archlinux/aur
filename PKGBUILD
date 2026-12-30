@@ -1,7 +1,7 @@
 # Maintainer: ItzTas <ts.aur@imts.aleeas.com>
 
 pkgname=coxia
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Brings up development environments that span several repositories, configured in Lua'
 arch=('x86_64' 'aarch64')
@@ -13,10 +13,10 @@ optdepends=('docker-compose: run services in containers'
 	'tmux: run processes in tmux windows')
 options=('!lto' '!debug')
 _releases='https://github.com/ItzTas/coxia/releases/download'
-_tag=v0.1.1
+_tag=v0.2.0
 _srcdir="$pkgname-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::$_releases/$_tag/$pkgname-$pkgver-src.tar.gz")
-sha256sums=('f837e3c09608da73f127efc78866dbe1fd74995a5d086e1d6bd65999b995720d')
+sha256sums=('650f694786c361fc693bc3f0f32e51bf334a8d48bfb237c5e4608acd72a9a31e')
 
 prepare() {
 	cd "$_srcdir"
