@@ -16,6 +16,6 @@ pkgbase = ai-sandbox
 	optdepends = bash-completion: tab-completion for ai-sandbox and oc-sandbox in bash
 	optdepends = zsh: tab-completion for ai-sandbox and oc-sandbox in zsh
 	source = ai-sandbox-0.12.1.tar.gz::https://github.com/renyuneyun/ai-sandbox/archive/refs/tags/v0.12.1.tar.gz
-	sha256sums = c4c2e31009d738373f8339745d7f85e532562abaf3636b25c0d407058c7c487d
+	sha256sums = a96789edaeeb98998e5638639bb38c491181986cf1338f719c0a3623f18527eb
 
 pkgname = ai-sandbox
