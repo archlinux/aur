@@ -62,7 +62,6 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/SOGo-$pkgver.tar.gz"
   sogo-vacation-messages.service
   sogo-vacation-messages.timer
   openssl-4-asn1-string.patch
-  html-injection-fail-closed.patch
   versit-named-values-any-order.patch)
 sha512sums=('2e21a5ffe2c3328ec91cac3fafe647d42defa3603ffbe123076068ea6d71ad0b80c47b66e83b00288c4f890073f813e45bc383b5bea18cee159aa1f963a86ef0'
   '6e50e094369cf7c17888ece338782ce58ad546f719f08d016a4f88e826aba47fcab48316dbeb92b6c4d30ae5123b108c6c7aed0085816c2746212032de14cf89'
@@ -75,7 +74,6 @@ sha512sums=('2e21a5ffe2c3328ec91cac3fafe647d42defa3603ffbe123076068ea6d71ad0b80c
   '374a629eb0eb6c9d4d44930365c0c45f347ffd2475ef3ad8fd3377491b4b5567a3aade0d38213420435d7ad23236b491dea4c25265b27afaa833aced3efeb6a7'
   'd32e1bdfaa7f81e56227ac60a52adea36ec9f51c2057597c931562333b3fcae16d3e2ae09eaf6e02ffd103319ca163726d233f3e5bf1db0b260bfe5d8d15f6f6'
   '16a6a965254f424247398d67b172addf05dcc82e746291c0deb13d58436584c8c4f5732a6b1d9972d145f5de7ed8ccc50a7bda4bdf3e76c1c0015e18bdba43a0'
-  'ed2af2acf39bb667eb7bca5514613f5fa185c5c78d83cbc2396f71348479fcf1a4a657aee609acf2481866c30c36416a7e18e5a24ea9dee03c19737975d70b3f'
   'bf386ff8a5e97d1868cab1ed960fa06bb57f24292f028e6372bd897755a12ca58c480a71b4c1c9217b125fd3effd3455050cd6988c382f87ddd34b313b9787e7')
 b2sums=('b40df07436e4644ab5fcfb49c5d37b22386a03000ce119f9a53a04d8e9da879a65d26690a712cb450761a747ef7a561980eb785d4836c4d6ad23241fe6506952'
   'ee8784f7a73eb256e956e90e5cc59eda03a64ff2cbed1da2da1761f48415b8e8a6c1b17b107601990e147f8312332ff664b9938f7ced84dcc325eb0547f1536a'
@@ -88,7 +86,6 @@ b2sums=('b40df07436e4644ab5fcfb49c5d37b22386a03000ce119f9a53a04d8e9da879a65d2669
   '98aa83c7b68272d6aaa9e5d9b13f71469207a61aa23f07cb0b88d1a60cda08c59288b6abcf97fbd3f6173cd5b360b917b1af00efa7b56e22e08c12ae305c78f4'
   '707de55b61b5185c778ad180ee6887d4a9bd6061941914dab3aa42b7a58a020bc38943dc46eb2e2a08951e7cd115519e1fca2a21a02eeca9372cca60263030d6'
   '7fbd0ea0d71e16be4c2ba4d487381fa34e58c4248791debf2990413a29743a0a48d7f63eef294ab2e7178a2aaf1cf9394981a90969162139dc0eac2cb74979a9'
-  'f41b7f9c1c7931e919ac794e0a28b2ce5947eb60838cc8e0c7154388ae402b7d71583552078f8086e5dc80679833f3eba8c2d08392efe21c88f435c954e668f5'
   '056f6543e265684ba758a5c5ab1987901ebff369a9ce737d9cbacb04f4b5d273b26b9635c50931611237ead899c093d62219ea8eb1f0885428a09f9c9aca0f51')
 
 prepare() {
@@ -97,15 +94,6 @@ prepare() {
   # Upstream fix: https://github.com/Alinto/sogo/pull/430
   # upstream: pending Alinto/sogo#430
   patch -Np1 -i "$srcdir/openssl-4-asn1-string.patch"
-
-  # The HTML injection filter returned a partially filtered string when one of its steps raised.
-  # With GNUstep, that happens whenever a step removes all that's left: its
-  # -stringByReplacingMatchesInString:... returns nil for an empty result (fixed in GNUstep, not
-  # released yet: https://github.com/gnustep/libs-base/issues/800), so "javajavascript:script:"
-  # came out as "javascript:". It returns an empty string instead now.
-  # Upstream fix: https://github.com/Alinto/sogo/pull/431
-  # upstream: pending Alinto/sogo#431
-  patch -Np1 -i "$srcdir/html-injection-fail-closed.patch"
 
   # The test of a versit element's named values only accepted the two orders older GNUstep releases
   # rendered them in, which follow the hash of the keys: gnustep-base 1.32 gives a third one
