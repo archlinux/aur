@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tailsocks-bin
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Route traffic through Tailscale exit nodes using a local SOCKS5 proxy"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tailsocks-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tailsocks-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('6037267cba84e13573b06b3553617a907ced71b835fb75377102833f7ab1ba88')
-sha256sums_aarch64=('78514e21c369bf802488f44e01bd22e1d40385f4547979faa234d42509b37554')
+sha256sums_x86_64=('67d07b5c7bacf8fa10d239ab99e1323f3ec7b5fe082af3a85ad244f39abeae1f')
+sha256sums_aarch64=('83e460b314d4f42dd7ee2f6b962f66b5e890489a65fc06027adb34280b4939e1')
 
 package() {
   local _dir
