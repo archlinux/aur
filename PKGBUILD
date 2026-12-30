@@ -1,6 +1,6 @@
 # Maintainer: Viridian <viridivn AT proton DOT me>
 pkgname=spirula-studio
-pkgver=2026.12.15
+pkgver=2026.12.30
 pkgrel=1
 pkgdesc="End-to-end 3D Gaussian Splatting pipeline (Vulkan backend)"
 arch=('x86_64' 'aarch64')
@@ -49,7 +49,7 @@ noextract=(
   "slang-${_slangver}-linux-x86_64.tar.gz"
   "slang-${_slangver}-linux-aarch64.tar.gz"
 )
-sha256sums=('3d74fa93fa2d8b87358803939aa9ea250efcbda11ecfa73e484ecffa805bccaa'
+sha256sums=('cdf0ac2a9ebd68c43429767b8d47c4e4aa6d7a9bbcf784483836b59412399466'
             'fecb33d33930e12ff53a34064e9d3a06c8f7c3e04408f14cd36c80e3faac863b'
             '9637abbeb17aa1fff2ba542ad17be4bd5d91b814008b620b2bedb950c2a7e0ca')
 sha256sums_x86_64=('bbd36968b5aefdf91c2ede0d2e131f8b552cba6ed2444da59f1a0bc0bfc6792d')
