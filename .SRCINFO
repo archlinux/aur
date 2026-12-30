@@ -1,0 +1,33 @@
+pkgbase = rexia-bin
+	pkgdesc = Unofficial native Linux client for Rex, built on GPUI (prebuilt binary)
+	pkgver = 0.14.2
+	pkgrel = 1
+	url = https://github.com/hackrdotsh/rexia
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-unknown
+	depends = fontconfig
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libglvnd
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = rex: local Rex server
+	optdepends = openssh: SSH hosts
+	optdepends = pipewire-audio: notification sounds
+	optdepends = libpulse: notification sounds (PulseAudio)
+	optdepends = polkit: binding privileged local ports
+	provides = rexia=0.14.2
+	conflicts = rexia
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/hackrdotsh/rexia/releases/download/v0.14.2/rexia-0.14.2-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 52b9e4e1739eb0d9c3ab9f49f4b9b581202cf3f2b5ddec6af96142631de08b2d
+	source_aarch64 = https://github.com/hackrdotsh/rexia/releases/download/v0.14.2/rexia-0.14.2-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = dc875f5e08b37a572e4ce5e35edeb8f541377d55c45ec599512b15614718c387
+
+pkgname = rexia-bin
