@@ -1,6 +1,6 @@
 # Maintainer: RogueOwl <rogueowl2751@proton.me>
 pkgname=arms-tui
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=1
 pkgdesc="Arms Room Management System - terminal UI for tracking arms room equipment"
 arch=('any')
@@ -17,7 +17,7 @@ install=arms-tui.install
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('python-pytest')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('21efb4ddf94f9af78220b0f38172637d98bef7af7264b1236614c08542546648')
+sha256sums=('ac8eecc6f9ab2feec96e66c4d4781ef001fe062b4a00a00ae2243fbc65be0225')
 
 build() {
   cd "ARMS-$pkgver"
