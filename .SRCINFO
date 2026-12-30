@@ -1,6 +1,6 @@
 pkgbase = faugus-launcher-bin
 	pkgdesc = Simple and lightweight app for running Windows games using UMU-Launcher (upstream binary)
-	pkgver = 2.7.3
+	pkgver = 2.7.4
 	pkgrel = 1
 	url = https://github.com/Faugus/faugus-launcher
 	arch = any
@@ -19,8 +19,8 @@ pkgbase = faugus-launcher-bin
 	optdepends = gamemode: feral gamemode integration
 	provides = faugus-launcher
 	conflicts = faugus-launcher
-	noextract = faugus-launcher-bin-2.7.3.deb
-	source = faugus-launcher-bin-2.7.3.deb::https://github.com/Faugus/faugus-launcher/releases/download/2.7.3/faugus-launcher_2.7.3-1_all.deb
-	sha256sums = ed74bba9140bf7ecd2f61ff63134ccbd0d0218611b6080b229daa6c9c635530e
+	noextract = faugus-launcher-bin-2.7.4.deb
+	source = faugus-launcher-bin-2.7.4.deb::https://github.com/Faugus/faugus-launcher/releases/download/2.7.4/faugus-launcher_2.7.4-1_all.deb
+	sha256sums = 2a769fad47bdd133dfb81a6c638fcd147a75fd208068f527a21722a7c43f5f05
 
 pkgname = faugus-launcher-bin

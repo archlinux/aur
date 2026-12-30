@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=faugus-launcher-bin
-pkgver=2.7.3
+pkgver=2.7.4
 pkgrel=1
 pkgdesc="Simple and lightweight app for running Windows games using UMU-Launcher (upstream binary)"
 arch=('any')
@@ -20,10 +20,10 @@ provides=('faugus-launcher')
 conflicts=('faugus-launcher')
 # The Debian revision in the asset name does not follow from pkgver, so the
 # exact name is tracked here and refreshed automatically.
-_asset="faugus-launcher_2.7.3-1_all.deb"
+_asset="faugus-launcher_2.7.4-1_all.deb"
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/${pkgver}/${_asset}")
 noextract=("${pkgname}-${pkgver}.deb")
-sha256sums=('ed74bba9140bf7ecd2f61ff63134ccbd0d0218611b6080b229daa6c9c635530e')
+sha256sums=('2a769fad47bdd133dfb81a6c638fcd147a75fd208068f527a21722a7c43f5f05')
 
 package() {
   local _deb="$srcdir/deb"
