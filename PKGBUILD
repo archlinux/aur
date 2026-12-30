@@ -3,14 +3,14 @@
 
 pkgname=auto-editor-bin
 pkgver=31.13.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A command line application for automatically editing video and audio."
 url="https://auto-editor.com/"
 arch=('x86_64')
 license=("Unlicense")
 provides=("auto-editor")
 conflicts=("auto-editor")
-depends=("glibc" "gcc-libs")
+depends=("glibc" "libgcc" "libstdc++")
 optdepends=(
   'yt-dlp: download and use URLs as inputs'
   'xdg-utils: automatically open completed files with xdg-open')
