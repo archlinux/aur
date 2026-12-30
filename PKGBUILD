@@ -2,12 +2,12 @@
 # Contributor: flying-sheep <flying-sheep@web.de>
 pkgname=kallisto
 pkgver=0.52.0
-pkgrel=1
+pkgrel=3
 pkgdesc='Quantify abundances of transcripts from RNA-Seq data. doi:10.1038/nbt.3519'
 url="http://pachterlab.github.io/$pkgname/"
 license=('BSD-2-Clause')
 arch=('x86_64')
-depends=('hdf5' 'zlib' 'glibc' 'gcc-libs' 'libgcc' 'libstdc++')
+depends=('hdf5' 'zlib' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'git')
 optdepends=('bustools')
 source=($pkgname-$pkgver.tar.gz::"https://github.com/pachterlab/$pkgname/archive/v$pkgver.tar.gz"
