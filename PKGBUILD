@@ -1,7 +1,7 @@
 # Maintainer: Oliver Schantz (frequency403)
 
 pkgname=openssh-gui-bin
-pkgver=3.8.0 # x-release-please-version
+pkgver=3.9.0 # x-release-please-version
 pkgrel=1
 pkgdesc="SSH key manager with a GUI: keys, SSH config, known_hosts, authorized_keys and SSH agent (release build)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ source=(
   "openssh-gui-${pkgver}.desktop::${_raw}/openssh-gui.desktop"
   "LICENSE-${pkgver}::${_raw}/LICENSE"
 )
-sha256sums=('8e8cfcf85178ed8b9e9ccf0ada1527b50a46ede20d94d88742f0defc5f3edd33'
+sha256sums=('5ba89c74e2505968e7ba502e234747f0b516ea634373ecf34bae9e8d67467701'
             '9c0a7832334523908dd6e23578f093093c702bc1fee3c8069d8d379f474596af'
             '19d7c119dcd8aaf1b2bac47325ebf73ac4b32bb3f757e62276a154845be49774'
             '06b2f0e1639a8ea7195b0df09686e1af0d3a3116115aeeb636fce9fb319677d4'
