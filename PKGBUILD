@@ -1,7 +1,7 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
 # Created with assistance from DeepSeek V4.1 Flash.
 pkgname=yourflix-bin
-pkgver=0.1.3
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Video player for Linux that shows your local media files in a beautiful Netflix-like interface (prebuilt)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('patchelf')
 
 source=("${pkgname}-${pkgver}-linux-x64.tar.xz::${url}/releases/download/v${pkgver}/yourflix-${pkgver}-linux-x64.tar.xz"
         "LICENSE::${url}/raw/v${pkgver}/LICENSE")
-sha256sums=('ed44e09a9da8f7c727aa63ff2aafc9270c96243f3766dcf77b7196f6e9501232'
+sha256sums=('613c12f04b44b98a62ec99a228fefb4cf00eb6e6c9a23bc9129559ffb18066e4'
             'e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052')
 
 package() {
