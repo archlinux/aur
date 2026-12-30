@@ -9,7 +9,7 @@ pkgname=(
 	hem-shade-git
 	hem-updates-git
 )
-pkgver=r1.9cc6f71
+pkgver=r2.4d4ad24
 pkgrel=1
 pkgdesc="Plugins for the hem desktop shell"
 arch=(any)
@@ -25,8 +25,6 @@ pkgver() {
 }
 
 _install() {
-	provides=("hem-$1")
-	conflicts=("hem-$1")
 	make -C "$_pkgbase" DESTDIR="$pkgdir" PLUGINS="$1" install
 }
 
@@ -39,38 +37,40 @@ package_hem-assistant-git() {
 		'wl-clipboard: copy answers'
 		'xdg-utils: open links'
 	)
+	provides=(hem-assistant)
+	conflicts=(hem-assistant)
 	_install assistant
 }
 
-# https://github.com/dimgerasimou/loom isn't in the repositories or the AUR
 package_hem-look-git() {
 	pkgdesc="Wallpapers and themes of loom for the hem desktop shell"
-	depends=(hem)
-	optdepends=('loom: what it shows and changes')
+	depends=(hem loom-theme)
+	provides=(hem-look)
+	conflicts=(hem-look)
 	_install look
 }
 
-# https://github.com/dimgerasimou/msiecctl isn't either
 package_hem-msiecctl-git() {
 	pkgdesc="Charge limit of MSI laptops for the hem desktop shell"
-	depends=(hem)
-	optdepends=('msiecctl: what sets it')
+	depends=(hem msiecctl)
+	provides=(hem-msiecctl)
+	conflicts=(hem-msiecctl)
 	_install msiecctl
 }
 
-# nor https://github.com/dimgerasimou/powerprofile
 package_hem-powerprofile-git() {
 	pkgdesc="Power profiles of powerprofile for the hem desktop shell"
-	depends=(hem)
-	optdepends=('powerprofile: what sets them')
+	depends=(hem powerprofile)
+	provides=(hem-powerprofile)
+	conflicts=(hem-powerprofile)
 	_install powerprofile
 }
 
-# nor https://github.com/dimgerasimou/shade
 package_hem-shade-git() {
 	pkgdesc="Brightness of monitors and the keyboard through shade, for the hem desktop shell"
-	depends=(hem)
-	optdepends=('shade: what changes it')
+	depends=(hem shade)
+	provides=(hem-shade)
+	conflicts=(hem-shade)
 	_install shade
 }
 
@@ -81,5 +81,7 @@ package_hem-updates-git() {
 		'kitty: default terminal for installing them'
 		'paru: updates from the AUR, and installing them'
 	)
+	provides=(hem-updates)
+	conflicts=(hem-updates)
 	_install updates
 }
