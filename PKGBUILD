@@ -2,7 +2,7 @@
 # Portable builds only in rgy-search-bin; never detect builder CPU in package().
 pkgname=rgy-search-bin
 install='rgy-search-bin.install'
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Whole-filesystem name search and content search in one stack (portable binary release)"
 arch=('x86_64' 'aarch64')
@@ -25,10 +25,10 @@ optdepends=(
 provides=('rgy-search')
 conflicts=('rgy-search' 'rgy-search-avx2-bin' 'rgy-search-znver4-bin' 'rgy-search-git')
 options=('!strip' '!debug')
-source_x86_64=('rgy-v0.9.2-x86_64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.2/rgy-v0.9.2-x86_64-linux.tar.gz')
-sha256sums_x86_64=('2bf304b035de7783d2fd8152ea18bd6481cae042a24676c206a9df47e450e5cb')
-source_aarch64=('rgy-v0.9.2-aarch64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.2/rgy-v0.9.2-aarch64-linux.tar.gz')
-sha256sums_aarch64=('46ba39bc66732d89457495e41627828cd0a25cedf687ba4dbcb408ed8e003d6b')
+source_x86_64=('rgy-v0.9.3-x86_64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.3/rgy-v0.9.3-x86_64-linux.tar.gz')
+sha256sums_x86_64=('2be4005745a2926f14d65cb86283a3605e3fc9c5748cc306c161a3d58a1be9f1')
+source_aarch64=('rgy-v0.9.3-aarch64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.9.3/rgy-v0.9.3-aarch64-linux.tar.gz')
+sha256sums_aarch64=('95d9f6516ff0d76f35dc01456cd223eb7b4a69f7b754333c772025da8b8e2c36')
 
 package() {
     cd "${srcdir}"
