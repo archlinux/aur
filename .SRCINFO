@@ -1,0 +1,12 @@
+pkgbase = python-timezonefinder-data
+	pkgdesc = Timezone boundary data used by python-timezonefinder
+	pkgver = 4.2026.6
+	pkgrel = 1
+	url = https://pypi.org/project/timezonefinder-data/
+	arch = any
+	license = ODbL
+	makedepends = python-setuptools
+	source = https://files.pythonhosted.org/packages/d1/3a/11646d57c8f2d1651ff39cc825f2c8bf6566028f3098576ce5dc4c61ee82/timezonefinder_data-4.2026.6-py3-none-any.whl
+	sha256sums = 35d6302b86e61693ff86c3aa2284da7126ec324df8c4254f6e910cf3e7e0e9e1
+
+pkgname = python-timezonefinder-data
