@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Aurestia
+Comment=Play local and self-hosted music
+Exec=aurestia %F
+Icon=aurestia
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+MimeType=audio/flac;audio/mpeg;audio/ogg;audio/x-wav;

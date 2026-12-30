@@ -1,0 +1,26 @@
+pkgbase = aurestia-bin
+	pkgdesc = Customizable music player for local, OpenSubsonic and Jellyfin libraries
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/E31n/Aurestia
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = alsa-lib
+	depends = glibc
+	depends = gcc-libs
+	depends = libxcb
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = fontconfig
+	depends = wayland
+	optdepends = vulkan-driver: GPU acceleration
+	optdepends = org.freedesktop.secrets: store server credentials
+	provides = aurestia=0.1.0
+	conflicts = aurestia
+	options = !strip
+	source = https://github.com/E31n/Aurestia/releases/download/v0.1.0/aurestia-0.1.0-linux-x86_64.tar.gz
+	source = aurestia.desktop
+	sha256sums = 55c0bb8d61316dadb74e12bbc61a98327bf7d299f1cca6f3f660416298a64890
+	sha256sums = b95250bfea923d6f2b40f39f404a6cef7804004b4ff43ce06af37c42d4f02eeb
+
+pkgname = aurestia-bin
