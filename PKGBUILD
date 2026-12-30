@@ -10,7 +10,7 @@ export DEBUG_CXXFLAGS="-g1"
 _pkgname=exdesktop
 pkgname="$_pkgname-git"
 pkgver=7.5.4.1.r13.ge5f576cd
-pkgrel=1
+pkgrel=2
 pkgdesc='Unofficial Telegram Desktop fork with exteraGram features, channel feed and Python plugins (git version)'
 arch=('x86_64')
 url='https://github.com/metawka/exDesktop'
@@ -27,6 +27,7 @@ depends=(
 	'hunspell'
 	'kcoreaddons'
 	'libavif'
+	'libdrm' # opened by tg_owt with dlopen
 	'libfido2'
 	'libgcc'
 	'libheif'
@@ -72,13 +73,16 @@ makedepends=(
 	'glib2-devel'
 	'gobject-introspection'
 	'gperf'
-	'libtg_owt'
+	'libepoxy'
+	'libva'
 	'microsoft-gsl'
 	'ninja'
+	'protobuf'
 	'qt6-shadertools'
 	'range-v3'
 	'tl-expected'
 	'vulkan-headers'
+	'yasm'
 )
 optdepends=(
 	'webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1 (gtk3)'
@@ -96,6 +100,9 @@ _pkgsrc_we=wallet-engine
 # The commit of tdlib with the tde2e library that the project builds against,
 # see Telegram/build/docker/centos_env/Dockerfile.
 _td_commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
+# WebRTC, pinned there as well. It was the package libtg_owt until the official
+# telegram-desktop package took it in.
+_tg_owt_commit=b0f60203a4348eb4062346a18276170a499f9234
 # The Rust libraries that upstream builds into one tdesktop_rust archive, and
 # the desktop-app/patches commit that carries the wallet-engine patch and the
 # manifest and lockfile of tdesktop_rust, all pinned the same way in that
@@ -111,6 +118,9 @@ _patches_commit=cd9c2782daac50d674a02c696dae4d257a1ea4b2
 source=(
 	"$_pkgsrc"::"git+$url.git${_commit:+#commit=$_commit}${_commit:-${_branch:+#branch=$_branch}}"
 	"$_pkgsrc_td"::"git+https://github.com/tdlib/td.git#commit=$_td_commit"
+	"tg_owt"::"git+https://github.com/desktop-app/tg_owt.git#commit=$_tg_owt_commit"
+	"libyuv"::"git+https://gitlab.com/chromiumsrc/libyuv.git"
+	"sframe"::"git+https://github.com/cisco/sframe.git"
 	"tlottie"::"git+https://github.com/dkaraush/tlottie.git#commit=$_tlottie_commit"
 	"$_pkgsrc_we"::"git+https://github.com/i582/wallet-engine.git#commit=$_we_commit"
 	"tinyasr"::"git+https://github.com/dkaraush/tinyasr.git#commit=$_tinyasr_commit"
@@ -123,6 +133,9 @@ source=(
 )
 sha256sums=('SKIP'
             '142098b7cb73193e14c5b37b014ee8f95e92ceceb4558cf5a89b7f8292d8b0c9'
+            '5a10f98b46344e4e0d950cdd8ea64c0f109f3212ba6f96c5db4ea093cffd9ed7'
+            'SKIP'
+            'SKIP'
             'e314c632a3d2029ad41e1dabdb978fd5b90e3dea1c1fca57d58a407b6c68b4b7'
             'b930f701b1ab75075f3239b8bcdd3896eaa560f22e98d878bc0d5c846e8e895c'
             '3c0891e1faed6c0a67b8e16c0cafd2e1c927b3664b773a5fb846e21fa8618b47'
@@ -158,6 +171,15 @@ prepare() {
 	# Keep the lockfile in sync with the wallet-engine serde pin above.
 	cargo update -p serde --precise 1.0.228
 	cargo fetch --locked --target "$_target"
+	cd ..
+
+	# abseil-cpp and libsrtp come from the system packages.
+	cd tg_owt
+	git rm -q src/third_party/{abseil-cpp,libsrtp}
+	git submodule init
+	git submodule set-url src/third_party/libyuv "$srcdir/libyuv"
+	git submodule set-url src/third_party/sframe/src "$srcdir/sframe"
+	git -c protocol.file.allow=always submodule update
 	cd ..
 
 	cd "$_pkgsrc"
@@ -209,6 +231,17 @@ build() {
 	cmake --build build_tde2e
 	DESTDIR="$srcdir/deps" cmake --install build_tde2e
 
+	# Build tg_owt, upstream supports only the static library
+	cmake -S tg_owt -B build_tg_owt \
+		-G Ninja \
+		-DCMAKE_BUILD_TYPE=None \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=OFF \
+		-Wno-dev
+	cmake --build build_tg_owt
+	DESTDIR="$srcdir/deps" cmake --install build_tg_owt
+
 	# The official API key that Telegram uses for its snap builds, the same one
 	# the telegram-desktop package in the official repositories uses:
 	# https://github.com/telegramdesktop/tdesktop/blob/8fab9167beb2407c1153930ed03a4badd0c2b59f/snap/snapcraft.yaml#L87-L88
@@ -219,6 +252,7 @@ build() {
 		-DCMAKE_INSTALL_LIBEXECDIR=lib \
 		-DCMAKE_PREFIX_PATH="$srcdir/deps/usr;$srcdir/deps" \
 		-Dtde2e_DIR="$srcdir/deps/usr/lib/cmake/tde2e" \
+		-Dtg_owt_DIR="$srcdir/deps/usr/lib/cmake/tg_owt" \
 		-DDESKTOP_APP_DISABLE_AUTOUPDATE=ON \
 		-DDESKTOP_APP_DISABLE_CRASH_REPORTS=ON \
 		-DTDESKTOP_API_ID=611335 \

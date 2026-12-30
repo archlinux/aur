@@ -1,7 +1,7 @@
 pkgbase = exdesktop-git
 	pkgdesc = Unofficial Telegram Desktop fork with exteraGram features, channel feed and Python plugins (git version)
 	pkgver = 7.5.4.1.r13.ge5f576cd
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/metawka/exDesktop
 	arch = x86_64
 	license = GPL-3.0-or-later WITH OpenSSL-exception
@@ -13,13 +13,16 @@ pkgbase = exdesktop-git
 	makedepends = glib2-devel
 	makedepends = gobject-introspection
 	makedepends = gperf
-	makedepends = libtg_owt
+	makedepends = libepoxy
+	makedepends = libva
 	makedepends = microsoft-gsl
 	makedepends = ninja
+	makedepends = protobuf
 	makedepends = qt6-shadertools
 	makedepends = range-v3
 	makedepends = tl-expected
 	makedepends = vulkan-headers
+	makedepends = yasm
 	depends = abseil-cpp
 	depends = ada
 	depends = cairo
@@ -31,6 +34,7 @@ pkgbase = exdesktop-git
 	depends = hunspell
 	depends = kcoreaddons
 	depends = libavif
+	depends = libdrm
 	depends = libfido2
 	depends = libgcc
 	depends = libheif
@@ -76,6 +80,9 @@ pkgbase = exdesktop-git
 	options = !lto
 	source = exDesktop::git+https://github.com/metawka/exDesktop.git#branch=main
 	source = telegram-tdlib::git+https://github.com/tdlib/td.git#commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
+	source = tg_owt::git+https://github.com/desktop-app/tg_owt.git#commit=b0f60203a4348eb4062346a18276170a499f9234
+	source = libyuv::git+https://gitlab.com/chromiumsrc/libyuv.git
+	source = sframe::git+https://github.com/cisco/sframe.git
 	source = tlottie::git+https://github.com/dkaraush/tlottie.git#commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
 	source = wallet-engine::git+https://github.com/i582/wallet-engine.git#commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
 	source = tinyasr::git+https://github.com/dkaraush/tinyasr.git#commit=bd8e59900de75a18ce1dc0041d6afb703a53c117
@@ -87,6 +94,9 @@ pkgbase = exdesktop-git
 	source = tdesktop_rust-cd9c2782daac50d674a02c696dae4d257a1ea4b2.Cargo.lock::https://github.com/desktop-app/patches/raw/cd9c2782daac50d674a02c696dae4d257a1ea4b2/tdesktop_rust/Cargo.lock
 	sha256sums = SKIP
 	sha256sums = 142098b7cb73193e14c5b37b014ee8f95e92ceceb4558cf5a89b7f8292d8b0c9
+	sha256sums = 5a10f98b46344e4e0d950cdd8ea64c0f109f3212ba6f96c5db4ea093cffd9ed7
+	sha256sums = SKIP
+	sha256sums = SKIP
 	sha256sums = e314c632a3d2029ad41e1dabdb978fd5b90e3dea1c1fca57d58a407b6c68b4b7
 	sha256sums = b930f701b1ab75075f3239b8bcdd3896eaa560f22e98d878bc0d5c846e8e895c
 	sha256sums = 3c0891e1faed6c0a67b8e16c0cafd2e1c927b3664b773a5fb846e21fa8618b47
