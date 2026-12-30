@@ -1,6 +1,6 @@
 pkgbase = komari-bin
 	pkgdesc = A simple server monitor tool
-	pkgver = 1.7.0
+	pkgver = 1.7.1
 	pkgrel = 1
 	url = https://github.com/komari-monitor/komari
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = komari-bin
 	provides = komari
 	conflicts = komari
 	options = !debug
-	source = komari-bin-1.7.0-LICENSE::https://raw.githubusercontent.com/komari-monitor/komari/1.7.0/LICENSE
+	source = komari-bin-1.7.1-LICENSE::https://raw.githubusercontent.com/komari-monitor/komari/1.7.1/LICENSE
 	sha256sums = 3f14ba28b2e275d15a274fb7c936e4fa9f6fe851d1ea96e7f7b9cd9badc4b016
-	source_x86_64 = komari-bin-1.7.0-x86_64::https://github.com/komari-monitor/komari/releases/download/1.7.0/komari-linux-amd64
-	sha256sums_x86_64 = 86d29588d92c0346caf2cdc90c325f4912d18d6813a5a39109769b3850bf1a4d
-	source_aarch64 = komari-bin-1.7.0-aarch64::https://github.com/komari-monitor/komari/releases/download/1.7.0/komari-linux-arm64
-	sha256sums_aarch64 = adf7f25aa5c4a0d5cc35902ecfdf56bcfc472e741672942a2ed5da0241899ee8
+	source_x86_64 = komari-bin-1.7.1-x86_64::https://github.com/komari-monitor/komari/releases/download/1.7.1/komari-linux-amd64
+	sha256sums_x86_64 = 69cba173b08793edb0d7506b1023e8e7097d7ba54f5f30ac61c473f917e9b66d
+	source_aarch64 = komari-bin-1.7.1-aarch64::https://github.com/komari-monitor/komari/releases/download/1.7.1/komari-linux-arm64
+	sha256sums_aarch64 = 6ef28fca5e7ee4861a1470f5b75da36010f56cb5b865994fce1c3785cc77cc59
 
 pkgname = komari-bin
