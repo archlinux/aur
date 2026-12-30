@@ -1,8 +1,8 @@
-# Maintainer:  Adam Mlady <adam.mlady@elevated.ovh>
+# Maintainer:  Adam Mlady <adam.mlady@elevated.red>
 
 pkgname="millennium-bin"
 pkgdesc="Open-source modding framework for creating and managing Steam Client themes and plugins"
-pkgrel=2
+pkgrel=1
 
 # Commented out pkgver function and makedepends as users report failing to package due to curl missing
 # as it is not in `base` package group.
@@ -18,7 +18,7 @@ pkgrel=2
 # }
 # _pkgver="$(pkgver)"
 
-pkgver=3.10.0
+pkgver=3.10.1_beta.1
 
 url="https://github.com/SteamClientHomebrew/Millennium"
 arch=('x86_64')
