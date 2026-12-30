@@ -3,7 +3,7 @@
 
 _pkgbase=vosu
 pkgname=${_pkgbase}-bin
-pkgver=1.2.8
+pkgver=1.2.9
 pkgrel=1
 pkgdesc='Native osu! telemetry daemon with a local dashboard'
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=('!strip')
 install=vosu.install
 _pkgfile="${_pkgbase}-${pkgver}-1-${CARCH}.pkg.tar.zst"
 source=("${_pkgfile}::${url}/releases/download/v${pkgver}/${_pkgfile}")
-sha256sums=('9615e5485af06c0d4e231c571d030cf10c6ad42cf7213fd93771b0d2a56cff91')
+sha256sums=('7477916f5429d3423a73c0b206424cd3e1364926fdb45ce6fa33469c7d38c0b3')
 
 package() {
     bsdtar -xf "${srcdir}/${_pkgfile}" \
