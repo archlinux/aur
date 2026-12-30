@@ -1,6 +1,6 @@
 pkgbase = lazarus-gtk2
 	pkgdesc = Delphi-like IDE for FreePascal GTK2 version
-	pkgver = 4.8
+	pkgver = 5.0RC2
 	pkgrel = 1
 	url = http://www.lazarus.freepascal.org/
 	arch = x86_64
@@ -15,8 +15,8 @@ pkgbase = lazarus-gtk2
 	options = libtool
 	options = staticlibs
 	options = !strip
-	source = https://gitlab.com/freepascal.org/lazarus/lazarus/-/archive/lazarus_4_8/lazarus-lazarus_4_8.tar.bz2
-	sha512sums = 461551b197d41502381be17e80bcb9194350e4c9acc018dc45d06b7d804de17b50fbfdb1b76acfc4ed8ffd8b2b84e9a8725d500084360978aaa4eebb26063dba
+	source = https://gitlab.com/freepascal.org/lazarus/lazarus/-/archive/lazarus_5_0_RC2/lazarus-lazarus_5_0_RC2.tar.bz2
+	sha512sums = 8f6ef623a54ebef65ece68652dd28d6b272c76d8f2ec50bee011761b0f418c605c78dedd07683d7542b6e49debb57384e84378a847a6d4e072e2f35725f3bed7
 
 pkgname = lazarus-gtk2
 	depends = lazarus

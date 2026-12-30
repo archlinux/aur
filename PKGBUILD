@@ -4,8 +4,8 @@
 # Contributor: Jens Adam <jra@byte.cx>
 
 pkgname=lazarus-gtk2
-_lazarus_tag=4_8
-pkgver=4.8
+_lazarus_tag=5_0_RC2
+pkgver=5.0RC2
 pkgdesc='Delphi-like IDE for FreePascal GTK2 version'
 pkgrel=1
 url='http://www.lazarus.freepascal.org/'
@@ -14,7 +14,7 @@ arch=('x86_64')
 makedepends=('fpc' 'fpc-src' 'gtk2' 'rsync')
 options=(!makeflags libtool staticlibs !strip)
 source=("https://gitlab.com/freepascal.org/lazarus/lazarus/-/archive/lazarus_${_lazarus_tag}/lazarus-lazarus_${_lazarus_tag}.tar.bz2")
-sha512sums=('461551b197d41502381be17e80bcb9194350e4c9acc018dc45d06b7d804de17b50fbfdb1b76acfc4ed8ffd8b2b84e9a8725d500084360978aaa4eebb26063dba')
+sha512sums=('8f6ef623a54ebef65ece68652dd28d6b272c76d8f2ec50bee011761b0f418c605c78dedd07683d7542b6e49debb57384e84378a847a6d4e072e2f35725f3bed7')
 
 build() {
   cd "lazarus-lazarus_${_lazarus_tag}"
