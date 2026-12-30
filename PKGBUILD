@@ -2,7 +2,7 @@
 
 pkgname=gitte
 _srcname=Gitte
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="A GTK4/libadwaita Git client for the GNOME desktop"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -26,7 +26,7 @@ depends=(
 )
 makedepends=('cargo' 'git' 'meson' 'ninja')
 source=("git+${url}.git#tag=${pkgver}")
-sha256sums=('f713c5b1e1c9a8081501fd32b3585fcd9cec185a003432e04170cbf32d71b978')
+sha256sums=('ebe53fbf20be0837c13a3266075d77a5a7b257ca4aecf13683cbb7040ebe2ce1')
 
 build() {
 	export CFLAGS+=" -ffat-lto-objects"
