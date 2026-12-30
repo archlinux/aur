@@ -1,6 +1,6 @@
 pkgbase = mprisence-bin
 	pkgdesc = Discord Rich Presence for MPRIS media players
-	pkgver = v1.11.1
+	pkgver = v1.12.0
 	pkgrel = 1
 	url = https://github.com/lazykern/mprisence
 	install = mprisence-bin.install
@@ -11,13 +11,13 @@ pkgbase = mprisence-bin
 	depends = libstdc++
 	depends = ca-certificates
 	provides = mprisence
-	source = https://github.com/lazykern/mprisence/releases/download/v1.11.1/mprisence-v1.11.1-x86_64-unknown-linux-gnu.tar.gz
+	source = https://github.com/lazykern/mprisence/releases/download/v1.12.0/mprisence-v1.12.0-x86_64-unknown-linux-gnu.tar.gz
 	source = mprisence-bin.install
 	source = mprisence.service
 	source = LICENSE
-	sha256sums = e514e4155a1bd052cb42351568e57a9721872c76313f869121cc1d362feefac2
-	sha256sums = 1e22f693b00c2d0f744375c0b517c25172e783f6ab8d48160472983a81bb5fe2
-	sha256sums = 636da738dc9ee5769fdf24a7ded3e196338ca7819d1e2c69571b79151b5446ee
+	sha256sums = 08a6186a15babf55faa6539c1c133e9db60511d73eb3c435c4ef0307653bfc69
+	sha256sums = 1b3dcbb602bd8ffa5220b7340d4ed5acaa90634f12875cb522c298c174e97edc
+	sha256sums = 0b282b019ece14992b4472547c684c3057805b02da750d1558269ca489979531
 	sha256sums = d7fa7468ebf10e9bf9938159b17e603a264cc948c339995cfcb47dd34cad5162
 
 pkgname = mprisence-bin

@@ -2,7 +2,7 @@
 
 pkgname=mprisence-bin
 _pkgname=${pkgname%-bin}
-pkgver=v1.11.1
+pkgver=v1.12.0
 pkgrel=1
 pkgdesc="Discord Rich Presence for MPRIS media players"
 arch=("x86_64")
@@ -16,14 +16,15 @@ source=("$url/releases/download/$pkgver/$_filename"
         "mprisence-bin.install"
         "mprisence.service"
         "LICENSE")
-sha256sums=('e514e4155a1bd052cb42351568e57a9721872c76313f869121cc1d362feefac2'
-            '1e22f693b00c2d0f744375c0b517c25172e783f6ab8d48160472983a81bb5fe2'
-            '636da738dc9ee5769fdf24a7ded3e196338ca7819d1e2c69571b79151b5446ee'
+sha256sums=('08a6186a15babf55faa6539c1c133e9db60511d73eb3c435c4ef0307653bfc69'
+            '1b3dcbb602bd8ffa5220b7340d4ed5acaa90634f12875cb522c298c174e97edc'
+            '0b282b019ece14992b4472547c684c3057805b02da750d1558269ca489979531'
             'd7fa7468ebf10e9bf9938159b17e603a264cc948c339995cfcb47dd34cad5162')
 
 package() {
     cd "$srcdir"
     install -Dm755 "mprisence" "$pkgdir/usr/bin/mprisence"
+    install -Dm755 "mprisenced" "$pkgdir/usr/bin/mprisenced"
     install -Dm644 "mprisence.service" "$pkgdir/usr/lib/systemd/user/mprisence.service"
     install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
