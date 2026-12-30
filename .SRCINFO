@@ -1,6 +1,6 @@
 pkgbase = videomass
 	pkgdesc = A cross-platform GUI for FFmpeg and youtube-dl or yt-dlp
-	pkgver = 6.1.20
+	pkgver = 6.1.40
 	pkgrel = 1
 	url = http://jeanslack.github.io/Videomass/
 	arch = any
@@ -18,8 +18,8 @@ pkgbase = videomass
 	depends = ffmpeg
 	optdepends = atomicparsley: For parsing MP4 metadata
 	optdepends = yt-dlp: Modernified version of youtube-dl, for extracting videos
-	source = https://files.pythonhosted.org/packages/source/v/videomass/videomass-6.1.20.tar.gz
-	sha256sums = e194572c8660914ef880278821f74fd0619faf7905b392b31d68f4b99da45d07
+	source = https://github.com/jeanslack/Videomass/archive/refs/tags/v6.1.40.tar.gz
+	sha256sums = 7fa365dbd5b961ad1e8f7d2b67c655ae631f30f101234c85f121e17a9c162027
 
 pkgname = videomass
 	depends = python
