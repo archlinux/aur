@@ -19,7 +19,7 @@ options=('!debug')
 # (artifacts are kept forever, expire_in: never). On update, read the new id from:
 #   curl -sI "${url}/-/jobs/artifacts/v${pkgver}/raw/gui/build/bin/porta-gui?job=build" | grep -i location
 _job=19146454990
-source=("${pkgname}-${pkgver}::${url}/-/jobs/${_job}/artifacts/raw/gui/build/bin/porta-gui"
+source=("${pkgname}-${pkgver}-${_job}::${url}/-/jobs/${_job}/artifacts/raw/gui/build/bin/porta-gui"
         "${pkgname}-${pkgver}.png::${url}/-/raw/v${pkgver}/gui/build/appicon.png"
         'porta-gui.desktop')
 sha256sums=('cce438123478f379d05cb7e594dfc05cbaae9deabc96d47f9a4aae6036bf6fde'
@@ -27,7 +27,7 @@ sha256sums=('cce438123478f379d05cb7e594dfc05cbaae9deabc96d47f9a4aae6036bf6fde'
             'c456f215581b1d380c669a1c2f36422c250ea0a1ac3f05f8eaf711c00ee5ef17')
 
 package() {
-  install -Dm755 "${pkgname}-${pkgver}" "${pkgdir}/usr/bin/porta-gui"
+  install -Dm755 "${pkgname}-${pkgver}-${_job}" "${pkgdir}/usr/bin/porta-gui"
   # Wails leaves the program name at the executable name, so the window's
   # Wayland app_id and X11 WM_CLASS are both "porta-gui", matching this file.
   install -Dm644 porta-gui.desktop "${pkgdir}/usr/share/applications/porta-gui.desktop"
