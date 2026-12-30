@@ -1,0 +1,56 @@
+pkgbase = fcitx5-wetypex-next-bin
+	pkgdesc = WeTypeX-Next compatibility layer for Fcitx5 (prebuilt, original runtime downloaded separately)
+	pkgver = 3.0.4.702
+	pkgrel = 2
+	url = https://github.com/FengYing1314/WeTypeX-Next
+	install = fcitx5-wetypex.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = ISC
+	license = BSD-2-Clause
+	license = curl
+	license = Apache-2.0 WITH LLVM-exception
+	depends = fcitx5>=5.1.9
+	depends = fcitx5-qt
+	depends = libime>=1.1.15
+	depends = libc++
+	depends = json-c
+	depends = bubblewrap
+	depends = util-linux
+	depends = python
+	depends = python-fonttools
+	depends = python-pillow
+	depends = fontconfig
+	depends = wayland
+	depends = qt6-base
+	depends = qt6-svg
+	depends = qt6-webengine
+	depends = layer-shell-qt
+	depends = wl-clipboard
+	depends = pipewire
+	depends = ffmpeg
+	depends = opencc
+	depends = libnotify
+	depends = polkit
+	optdepends = fcitx5-configtool: manage input methods
+	optdepends = qemu-user: original-engine compatibility for CPUs missing required instructions
+	optdepends = zenity: update installation dialog when notification actions are unavailable
+	optdepends = kdialog: KDE update installation dialog when notification actions are unavailable
+	provides = fcitx5-wetypex=3.0.4.702
+	conflicts = fcitx5-wetypex
+	noextract = fcitx5-wetypex-3.0.4.702-2-x86_64.pkg.tar.zst
+	noextract = fcitx5-wetypex-3.0.4.702-2-aarch64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/FengYing1314/WeTypeX-Next/releases/download/v3.0.4.702-2/fcitx5-wetypex-3.0.4.702-2-x86_64.pkg.tar.zst
+	depends_x86_64 = curl>=8.9
+	depends_x86_64 = libcurl.so
+	sha256sums_x86_64 = 97e7ae7c35f015518b60ee747715b5934d79b98b9d15b7e6ae582a0ae6c52bfc
+	source_aarch64 = https://github.com/FengYing1314/WeTypeX-Next/releases/download/v3.0.4.702-2/fcitx5-wetypex-3.0.4.702-2-aarch64.pkg.tar.zst
+	depends_aarch64 = curl
+	depends_aarch64 = libssl.so
+	depends_aarch64 = libcrypto.so
+	sha256sums_aarch64 = 06640e36b173dec788d1c540398fb0a2fc91ee63115796abbbcf594924dd86b0
+
+pkgname = fcitx5-wetypex-next-bin
