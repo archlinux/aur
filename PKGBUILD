@@ -3,7 +3,7 @@
 pkgname=all-contributors-cli
 _pkgscope='@all-contributors'
 _pkgname='cli'
-pkgver=7.2.1
+pkgver=7.2.2
 pkgrel=1
 pkgdesc="Automate acknowledging contributors to your open source projects"
 arch=('any')
@@ -13,7 +13,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("https://registry.npmjs.org/$_pkgscope/$_pkgname/-/$_pkgname-$pkgver.tgz")
 noextract=("$_pkgname-$pkgver.tgz")
-b2sums=('318d341dd16d02f4e0b468076928a51b400585b53712d2b92f707631d56bcabf35496c901243bca25f15a09e1e3a23a1b45942fc52ddb515c6ef54bc9889ad44')
+b2sums=('aa177fc7d349d18629e293cf2c212eca7516a8dc1e4a9c5c6a0aa9c0ab1fa51493abe9b4446b87431a2de7714283a8812b4a70e1d3ff036d22c6932823d91fea')
 
 package() {
   cd "$srcdir"
