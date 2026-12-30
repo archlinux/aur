@@ -1,6 +1,6 @@
 pkgbase = rustycrew-bin
 	pkgdesc = Run Claude Code, Codex and other coding agents from the browser: server and command line
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/TuroYT/rustycrew
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = rustycrew-bin
 	depends = glibc
 	depends = libgcc
 	optdepends = github-cli: pull requests
-	provides = rustycrew=0.3.1
+	provides = rustycrew=0.3.2
 	conflicts = rustycrew
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/TuroYT/rustycrew/releases/download/v0.3.1/rustycrew-v0.3.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 97e87a50dfe835a73bedf47ff2898d6f844eaffd93f3f864f0180c706c899948
-	source_aarch64 = https://github.com/TuroYT/rustycrew/releases/download/v0.3.1/rustycrew-v0.3.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = ae16767057f2f2148711986c27c6e93d2a03831c1f0fb4c4705041a553bc948e
+	source_x86_64 = https://github.com/TuroYT/rustycrew/releases/download/v0.3.2/rustycrew-v0.3.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 88cd020e65e7b52a1852b75c8c55d0f76c0216c54ed4d4dff56bd81e41d83b9d
+	source_aarch64 = https://github.com/TuroYT/rustycrew/releases/download/v0.3.2/rustycrew-v0.3.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f0c6613e73cf3e1c830a92b87d091dd45b62bf6c266f687d581e1ccccc46c61f
 
 pkgname = rustycrew-bin
