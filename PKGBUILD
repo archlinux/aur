@@ -1,6 +1,6 @@
 pkgname=zaptide-bin
-pkgver=1.0.0
-pkgrel=2
+pkgver=1.1.0
+pkgrel=1
 pkgdesc="Fast, native WhatsApp client in Rust, GTK4 and libadwaita (binary release)"
 arch=('x86_64')
 url="https://github.com/luminusOS/zaptide"
@@ -35,8 +35,8 @@ source=(
   "https://raw.githubusercontent.com/luminusOS/zaptide/v${pkgver}/packaging/flatpak/org.luminusos.ZapTide.metainfo.xml"
   "${url}/releases/download/v${pkgver}/zaptide-v${pkgver}-x86_64-linux-gnu.tar.gz"
 )
-sha256sums=('4324f5052c622065549f237b97228d0eba147510157264855b5a95280a314b89'
-            '09e6743da17fd5c2cddea6fe694e158c8ac21f3fc9b8d006e1a96451374ef4a7')
+sha256sums=('800270df3697e8d8ec5392880aef6eb58b2df20cc3224ba302933c203111296c'
+            '34c54a1f60c1218219969c108a9d3c36ce4bb946add3ab5d33e8c15212654a19')
 
 # Use the native archive, which contains no bundled shared libraries or launcher.
 # SQLCipher, OpenSSL and libopus are statically linked by upstream.
