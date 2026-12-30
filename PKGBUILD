@@ -1,17 +1,22 @@
 # Maintainer: Shimi Chen <shimi dot chen at gmail dot com>
 pkgname=python-yahooquery
 _name=${pkgname#python-}
-pkgver=2.4.1
-pkgrel=2
-pkgdesc="Python wrapper for an unofficial Yahoo Finance API "
+pkgver=3.8.1
+pkgrel=1
+pkgdesc="Python wrapper for an unofficial Yahoo Finance API"
 arch=('any')
-url="https://github.com/dpguthrie/yahooquery/"
+url="https://github.com/dpguthrie/yahooquery"
 license=('MIT')
-depends=('python' 'python-lxml' 'python-pandas' 'python-requests' 'python-requests-futures' 'python-tqdm' 'python-curl_cffi' 'python-hatchling')
-optdepends=('python-selenium')
-makedepends=('python-build' 'python-flit' 'python-installer' 'python-setuptools' 'python-wheel' 'python-poetry')
+depends=('python' 'python-certifi' 'python-curl_cffi' 'python-lxml' 'tzdata')
+optdepends=('python-pandas: pandas DataFrame output'
+            'python-polars: Polars DataFrame output'
+            'python-protobuf: streaming quotes'
+            'python-websockets: streaming quotes'
+            'python-mcp: MCP server (yahooquery-mcp)'
+            'python-pydantic: MCP server (yahooquery-mcp)')
+makedepends=('python-build' 'python-hatchling' 'python-installer')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e6093dac688d2d0d434a6f4c1c6bfdf6385fa47c5a3d08ef86a346119c6dabd7')
+sha256sums=('89a11fbfd2b81a657b3a145692347dfbe677cf788674560924abffb3d56e251f')
 
 build() {
   cd "$_name-$pkgver"
