@@ -1,6 +1,6 @@
 # Maintainer: Matthias Braun <me@matthiasbraun.eu>
 pkgname=aug-bin
-pkgver=0.16.0
+pkgver=0.16.1
 pkgrel=1
 pkgdesc="PDF and image editor: edit PDF text in its original font, move and remove elements, add text, shapes and notes, rearrange pages; annotate, crop and rotate images"
 arch=(x86_64)
@@ -51,11 +51,11 @@ source=(
     "aug-${pkgver}.desktop::https://gitlab.com/bullbytes/aug/-/raw/v${pkgver}/data/aug.desktop"
     "aug-${pkgver}.config::https://gitlab.com/bullbytes/aug/-/raw/v${pkgver}/data/config"
 )
-b2sums=('08aac6696483f2623404cde9cd342f8fcbd0e5bbc9da210dde8550d7f5da019fb5de3d6f4a4a30df88e23799c12dbd2ec40f3fdb242f58ac4108c6295712aa34'
+b2sums=('9454ef7929002e60e5fad8ab39f7f9cadcd00e2dbc2fb765f4731997a4af7235e1f20c9861b400f3da8cc353fb7a968b20a63266e20214351e218aa6240b0bf9'
         'b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec'
-        'ac22c4bb10ce784c60033ba530edc8af29cc25ce1b489bcd401cbd1db96037b258b3cf9072dcee23dc3141d9f4b1c16c0d350effc30f98dbfe5a63c929123a03'
+        'c5cad178c1f771570d6e6c97cfe827111c6945df7e8f250edbf86d85846314121cbb0e87eb16e3048155b2c4a5b79eb48fb719ebc9d747cb5962c58eff07570b'
         'fbd1ad28b211f1d47a037bb8c811ab64f865dfb4bbbfcad62ce57f12be9e194c8f90814981c545d54597d50189d7b19237cd3431f44be5bc1f2f6fe6081f0aca'
-        '2947a6c5bced69630f458c27e7fbb0b7986679c47726c52de994e64cae7bc556cd662b721a3bda91ca4309d2429f368c7bc1f0227f54ad7fd730abcbc86d2dfc')
+        'd643d18c57f681d14446f60fb6e8b4835394b14af47ad6741f4998f9e410d2d9d3ee9b910be39d46173ca4e42c5ea8070d5b25ae1f5eb87bd8938a967c1cdff5')
 
 package() {
     install -Dm755 "aug-${pkgver}-x86_64"   "$pkgdir/usr/bin/aug"
