@@ -2,7 +2,7 @@
 
 pkgname=faro-bin
 _pkgname=faro
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc='Terminal client for Signal, built for people who live in tmux (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$_pkgname-x86_64-unknown-linux-gnu-$pkgver.tar.xz::https://github.com/harababurel/faro/releases/download/v$pkgver/$_pkgname-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("$_pkgname-aarch64-unknown-linux-gnu-$pkgver.tar.xz::https://github.com/harababurel/faro/releases/download/v$pkgver/$_pkgname-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('9b2bcfc2eae4b9f91f158fb2a8498f14e93f0f31c27d22ee27bf193a89975b8f')
-sha256sums_aarch64=('a26d21dd6b3b54e7557f07b15187c1334b29e5e3453440e8865cccc787d990f4')
+sha256sums_x86_64=('735a44dd4fd943ed4d09b161a3f352e12aa0667dee164aabbb9f06ee096b6a53')
+sha256sums_aarch64=('bcb88b84f459fb612e6c3cf0edb529e4fd07085c7ccef7bf50a573ca3ef5dac1')
 
 package() {
   local _dir="$_pkgname-$CARCH-unknown-linux-gnu"
