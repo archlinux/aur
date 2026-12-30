@@ -1,7 +1,7 @@
 pkgbase = moss-ai
 	pkgdesc = MOSS-AI (moss_brain) — ground-up, brain-inspired neural architecture with predictive coding, complementary learning systems, metacognition, and zero-bf16 compact execution.
 	pkgver = 0.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/Bingusfan360/moss-ai
 	arch = any
 	license = MIT
@@ -19,6 +19,6 @@ pkgbase = moss-ai
 	optdepends = python-textual: interactive TUI
 	optdepends = moss-language: native MOSS DSL strategy evaluation
 	source = https://gitlab.com/Bingusfan360/moss-ai/-/archive/v0.4.1/moss-ai-v0.4.1.tar.gz
-	sha256sums = SKIP
+	sha256sums = 94fdafa25d88d481ed8c27a1fa140e399a8adb41931929e3d2e113d0122b623f
 
 pkgname = moss-ai
