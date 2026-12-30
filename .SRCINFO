@@ -1,0 +1,22 @@
+pkgbase = rush-sh-bin
+	pkgdesc = Fast interactive shell written in Rust with Ruby syntax and fish-like defaults (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/kjmcnamara1/rush
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = ruby
+	provides = rush-sh=0.1.0
+	provides = rush=0.1.0
+	conflicts = rush-sh
+	conflicts = rush
+	conflicts = rush-shell
+	source_x86_64 = rush-v0.1.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kjmcnamara1/rush/releases/download/v0.1.0/rush-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ac671ae3be23c6a3fc1a05ecf62f863a77307b6fb53048d134ea068b231ce690
+	source_aarch64 = rush-v0.1.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kjmcnamara1/rush/releases/download/v0.1.0/rush-v0.1.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = d7c523f9f15d5cc479ddd99aac7eff21e8858e3f64a0996ce680643538900928
+
+pkgname = rush-sh-bin
