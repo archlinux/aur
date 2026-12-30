@@ -1,4 +1,5 @@
-# Maintainer: Alexandre Demers <alexandre.f.demers@gmail.com>
+# Maintainer: Gijs Vermeulen <gijsvrm at gmail dot com>
+# Contributor: Alexandre Demers <alexandre.f.demers@gmail.com>
 
 _pkgbasename=openjpeg2
 pkgname="lib32-${_pkgbasename}"
