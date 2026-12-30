@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=swapmaid-git
 _pkgname=swapmaid
-pkgver=0.1.0_r2_g344676e
+pkgver=0.1.0_r3_g8f09b5d
 pkgrel=1
 pkgdesc='Move swap back into RAM, by hand or with a service once memory use has settled (git version)'
 arch=('x86_64' 'aarch64')
