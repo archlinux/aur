@@ -1,14 +1,19 @@
 pkgbase = stardust-xr-black-hole
-	pkgdesc = Minimize all your objects with 1 tap in Stardust XR
-	pkgver = 0.51.1
-	pkgrel = 0
-	url = https://github.com/StardustXR/black-hole
+	pkgdesc = Universal minimization of all Stardust objects onto your wrist
+	pkgver = 0.53.0
+	pkgrel = 1
+	url = https://github.com/StardustXR/black-hole/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	source = git+https://github.com/StardustXR/black-hole.git#tag=0.51.1
-	sha256sums = SKIP
+	depends = glibc
+	depends = libgcc
+	depends = stardust-xr-server
+	options = !lto
+	options = !debug
+	source = stardust-xr-black-hole-0.53.0.tar.gz::https://github.com/StardustXR/black-hole/archive/refs/tags/0.53.0.tar.gz
+	sha256sums = 72336f55aa0540925516c9c7b1e3035325a30a2cb9e1426550cfe57c73c21627
 
 pkgname = stardust-xr-black-hole
