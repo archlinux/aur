@@ -1,6 +1,6 @@
 pkgbase = colorshell-git
 	pkgdesc = A super "coolorful" shell for Hyprland! (latest-commit version)
-	pkgver = 2.1.4.r3.g1903772
+	pkgver = 2.1.4.r4.ge0491f9
 	pkgrel = 1
 	url = https://github.com/retrozinndev/colorshell
 	arch = any
