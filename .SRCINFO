@@ -1,0 +1,21 @@
+pkgbase = stardust-xr-wayland-service
+	pkgdesc = Wayland implementation for Stardust XR
+	pkgver = 0.53.0
+	pkgrel = 1
+	url = https://github.com/StardustXR/wayland-service/
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-only
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = stardust-xr-server
+	depends = vulkan-icd-loader
+	depends = vulkan-driver
+	options = !lto
+	options = !debug
+	source = stardust-xr-wayland-service-0.53.0.tar.gz::https://github.com/StardustXR/wayland-service/archive/refs/tags/0.53.0.tar.gz
+	sha256sums = 4ee156b5cdfa910a25d91a113a58c03b68be9a4759e885a8f753f235af4bbeda
+
+pkgname = stardust-xr-wayland-service
