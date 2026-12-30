@@ -1,0 +1,19 @@
+pkgbase = moss-ai-cli
+	pkgdesc = The beautiful, customisable control deck for the moss-ai model — TUI dashboard, streaming chat, lane manager, probes and benchmarks.
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://gitlab.com/Bingusfan360/moss-ai-cli
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python>=3.11
+	depends = python-rich
+	depends = python-typer
+	optdepends = moss-ai: local MOSS-AI runtime and Pure-MOSS coding agent backend
+	source = https://gitlab.com/Bingusfan360/moss-ai-cli/-/archive/v1.0.1/moss-ai-cli-v1.0.1.tar.gz
+	sha256sums = 3a43b96f547b93a53316733e102ec97292fe0ff44618f102d27b9e68d516ba75
+
+pkgname = moss-ai-cli
