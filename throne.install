@@ -1,0 +1,12 @@
+# Throne install script
+# Handles systemd service lifecycle during package install/upgrade/remove
+
+_services="throne.service throne-web.service"
+
+post_upgrade() {
+  systemctl try-restart $_services
+}
+
+pre_remove() {
+  systemctl disable --now $_services
+}

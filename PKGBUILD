@@ -2,7 +2,7 @@
 
 _appname=throne
 pkgname=$_appname-bin
-pkgver=1.4.7
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='Cross-platform GUI proxy utility (Empowered by sing-box)'
 arch=(x86_64 aarch64)
@@ -15,23 +15,27 @@ optdepends=(
   'xcb-util-wm: X11 window manager interaction support'
 )
 conflicts=(throne{,-git,-sysqt-bin} nekoray-mahdi-zarei-bin)
+backup=(etc/throne/{throne,web}.env)
 options=(!debug)
+install=$_appname.install
 _appver=${pkgver/[a-z]/-&}
 _dlurl='https://github.com/throneproj/Throne/releases/download'
 source=(Throne.{desktop,sh})
-source_x86_64=($_appname-$_appver-x86_64.zip::$_dlurl/$_appver/Throne-$_appver-linux-amd64.zip)
-source_aarch64=($_appname-$_appver-aarch64.zip::$_dlurl/$_appver/Throne-$_appver-linux-arm64.zip)
+source_x86_64=($_appname-$_appver-x86_64.deb::$_dlurl/$_appver/Throne-$_appver-debian-amd64.deb)
+source_aarch64=($_appname-$_appver-aarch64.deb::$_dlurl/$_appver/Throne-$_appver-debian-arm64.deb)
 sha256sums=('1d7019ed30127fb3c7219016ed9e08bdc4809c65af13d2b02e59eed87a69082d'
             '91adcc748f6e80b4030baeb1f4a5a5271f503cdf2cbea22733dfb297cd171f61')
-sha256sums_x86_64=('d249827be0b4636e80bd34a063d51c74fc1f71b775328893f957d473f034e442')
-sha256sums_aarch64=('3f33044dbf98cf2b980f54e249b7e85719fde63e51b72b17bb955e81ce86d281')
+sha256sums_x86_64=('cf4cd06f018dab9ca890835ea5653042fe68e8c8c54aa73879627d0663552bdd')
+sha256sums_aarch64=('09f6b0466fa217aa4d33b01504965a520036a31bff3215f1cd98fe89fc8a5952')
+
+prepare() {
+  rm -rf Throne && mkdir $_ && bsdtar -xf data.tar.xz -C $_
+  rm {control,data}.tar.xz debian-binary Throne/opt/Throne/updater
+  mv Throne/opt/Throne/Throne.png Throne/
+}
 
 package() {
-  install -Dm755 Throne/Throne{,Core} -t "$pkgdir"/opt/Throne/
-
-  for f in $(find Throne/usr -type f -printf "%P\n"); do
-    install -Dm644 Throne/usr/$f -T "$pkgdir"/opt/Throne/usr/$f
-  done
+  cp -a Throne/{opt,usr,etc} "$pkgdir"/
 
   install -Dm755 Throne.sh         -T "$pkgdir"/usr/bin/throne
   install -Dm644 Throne.desktop    -t "$pkgdir"/usr/share/applications/
