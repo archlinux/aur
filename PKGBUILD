@@ -2,7 +2,7 @@
 pkgname=lagrange-bin
 _pkgname=Lagrange
 _appname="fi.skyjake.${_pkgname}"
-pkgver=2.0.6
+pkgver=2.0.7
 pkgrel=1
 pkgdesc="A Beautiful Gemini Client."
 arch=(
@@ -35,10 +35,10 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/
 source_armv7h=("${pkgname%-bin}-${pkgver}-armv7h.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-armhf.AppImage")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.AppImage")
 sha256sums=('d8dd2acc4ba121ca7da3c899c8c443484ab54526ed5933e34fffae2cedb28fbe'
-            '92457ec25ef4808eb5481279d86c801e9d9bc15cfbb167b5ef68a54e13b44839')
-sha256sums_aarch64=('c84be83bfe26b90f7142e6dbc9baa9f1c160b9adcd2ac56e05e17d6d8cb92099')
-sha256sums_armv7h=('52de6069c1dbab0ed6efd6eb80274522432803fa5d2daecd1af7a35cc15014f5')
-sha256sums_x86_64=('69768dae445329c4ee2ece875f2f7b03619555fb73fe9f4f3c50b0fa6bca93e0')
+			'92457ec25ef4808eb5481279d86c801e9d9bc15cfbb167b5ef68a54e13b44839')
+sha256sums_aarch64=('3eec29e6f653ae4ad6669d353a40633bd7795820bba5a3c21512db368174afe5')
+sha256sums_armv7h=('ea58f7caa5319bbc56f1a0113bdc6546e68202979c3260b69166b7b69a7bcfbe')
+sha256sums_x86_64=('e4fb7d5030e1f5609e3b68f79878de36bf5d529cc4a7dd1b8c8d20905ebed582')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
