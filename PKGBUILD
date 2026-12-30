@@ -12,7 +12,7 @@
 # package, so an RC or preview build would downgrade every Arch user.
 
 pkgname=vibex-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Local-first AI coding workbench: Agent sessions, Git, terminals, and previews'
 arch=('x86_64' 'aarch64')
@@ -56,11 +56,11 @@ source_aarch64=(
   "vibex-${pkgver}-LICENSE::https://raw.githubusercontent.com/vibex-ai/vibex/v${pkgver}/LICENSE"
 )
 sha256sums_x86_64=(
-  'c08651790949e80a46310c0f699196efba5affd2d80b6be233cec303628ddcb7'
+  'aa1720642da5b827c329bd3d512e54a5e7098dbbf89daa16f728de6bc80fe378'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 sha256sums_aarch64=(
-  '405aac26c6d9a259b5d6597842e000fddebecb5dfcc377db87f5ab2f472c5b78'
+  '6396abc67bab015452f9159c1a0d30839cc00ba9b58520a10d25b572bf74f4bd'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 
@@ -85,7 +85,7 @@ prepare() {
   fi
   bsdtar -xf "${payload}" -C "${srcdir}/pkg"
 
-  # `vibex` is the character-grid client; `vibex-tui` is its explicit name.
+  # `vibex` and `vibex-tui` are multicall launchers forwarding to `vibex-desktop`.
   for binary in vibex-desktop vibex vibex-tui; do
     if [[ ! -x "${srcdir}/pkg/usr/bin/${binary}" ]]; then
       echo "the .deb payload is missing usr/bin/${binary}" >&2
@@ -96,10 +96,9 @@ prepare() {
 
 package() {
   install -Dm755 "${srcdir}/pkg/usr/bin/vibex-desktop" "${pkgdir}/usr/bin/vibex-desktop"
-  # The character-grid client ships alongside the GUI so a shell user never has
-  # to install anything extra.
+  # Multicall launchers forwarding to `vibex-desktop --vibex-cli`, so a shell
+  # user gets `vibex` and `vibex-tui` without a duplicate runtime binary.
   install -Dm755 "${srcdir}/pkg/usr/bin/vibex" "${pkgdir}/usr/bin/vibex"
-  # The explicit name is a launcher next to the client, not a second copy.
   install -Dm755 "${srcdir}/pkg/usr/bin/vibex-tui" "${pkgdir}/usr/bin/vibex-tui"
 
   # The GUI resolves PDFium at ../lib/vibex-desktop/pdfium relative to its own
