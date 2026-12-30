@@ -1,6 +1,6 @@
 pkgbase = ming-bin
 	pkgdesc = MingHub desktop client for the EasyTier control plane
-	pkgver = 0.1.53
+	pkgver = 0.1.54
 	pkgrel = 1
 	url = https://ca-x.github.io/minghub-web/
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = ming-bin
 	conflicts = ming-git
 	options = !strip
 	options = !debug
-	source_x86_64 = ming-bin-0.1.53-linux-x86_64.tar.gz::https://github.com/ca-x/minghub-web/releases/download/ming-v0.1.53/ming-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 94391524b07cf6fe05201be1cbdad499df82310ac5d1d584f641e6aa17325123
+	source_x86_64 = ming-bin-0.1.54-linux-x86_64.tar.gz::https://github.com/ca-x/minghub-web/releases/download/ming-v0.1.54/ming-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 52dce270786fda96f3268dfe60751dc9687fe7acae91a1a5d769744a308b3733
 
 pkgname = ming-bin
