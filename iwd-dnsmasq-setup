@@ -1,0 +1,33 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Make iwd hand its DHCP DNS/search domain to openresolv, which runs
+# iwd-dnsmasq-subscriber to write the matching dnsmasq rules.
+# Idempotent: safe to run again.
+set -eu
+
+iwd_conf="${IWD_CONF:-/etc/iwd/main.conf}"
+rc_conf="${RESOLVCONF_CONF:-/etc/resolvconf.conf}"
+
+# iwd: NameResolvingService=resolvconf in [Network]
+mkdir -p "$(dirname "$iwd_conf")"
+touch "$iwd_conf"
+if grep -Eq '^[[:space:]]*NameResolvingService[[:space:]]*=' "$iwd_conf"; then
+    sed -i -E 's/^([[:space:]]*NameResolvingService[[:space:]]*=).*/\1resolvconf/' "$iwd_conf"
+elif grep -Eq '^\[Network\]' "$iwd_conf"; then
+    sed -i '/^\[Network\]/a NameResolvingService=resolvconf' "$iwd_conf"
+else
+    printf '\n[Network]\nNameResolvingService=resolvconf\n' >> "$iwd_conf"
+fi
+
+# openresolv: keep dnsmasq as the only nameserver
+set_rc() {
+    key=$1 val=$2
+    if grep -Eq "^[[:space:]]*$key=" "$rc_conf"; then
+        return
+    fi
+    echo "$key=$val" >> "$rc_conf"
+}
+touch "$rc_conf"
+set_rc name_servers 127.0.0.1
+# drop the line written by 1.0.0, the subscriber replaces it
+sed -i '\#^dnsmasq_conf=/etc/dnsmasq.d/iwd.conf$#d' "$rc_conf"

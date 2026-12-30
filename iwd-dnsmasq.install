@@ -1,0 +1,19 @@
+_enable_conf_dir() {
+    mkdir -p /etc/dnsmasq.d
+    if ! grep -Eq '^[[:space:]]*conf-dir=/etc/dnsmasq\.d' /etc/dnsmasq.conf; then
+        echo 'conf-dir=/etc/dnsmasq.d/,*.conf' >> /etc/dnsmasq.conf
+        echo "==> enabled conf-dir=/etc/dnsmasq.d in /etc/dnsmasq.conf"
+    fi
+}
+
+post_install() {
+    _enable_conf_dir
+    /usr/bin/iwd-dnsmasq-setup
+    echo "==> iwd now uses openresolv: restart it with 'systemctl restart iwd'"
+    echo "==> DHCP search domains land in /etc/dnsmasq.d/iwd.conf"
+}
+
+post_upgrade() {
+    _enable_conf_dir
+    /usr/bin/iwd-dnsmasq-setup
+}

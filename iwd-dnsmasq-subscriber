@@ -1,0 +1,30 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# openresolv subscriber: iwd registers its DNS servers and its search
+# domain under separate keys, so openresolv's own dnsmasq subscriber
+# cannot pair them. Do it here from the merged SEARCH / NAMESERVERS.
+set -eu
+
+out=${IWD_DNSMASQ_OUT:-/etc/dnsmasq.d/iwd.conf}
+new=""
+
+for d in ${SEARCH:-}; do
+    seen=""
+    for ns in ${NAMESERVERS:-}; do
+        case " $seen " in *" $ns "*) continue ;; esac
+        seen="$seen $ns"
+        new="${new}server=/$d/$ns
+"
+    done
+done
+
+if [ -z "$new" ]; then
+    [ -e "$out" ] || exit 0
+    rm -f "$out"
+elif [ "$(cat "$out" 2>/dev/null)" != "$(printf %s "$new")" ]; then
+    printf %s "$new" > "$out"
+else
+    exit 0
+fi
+
+systemctl try-restart dnsmasq.service || true

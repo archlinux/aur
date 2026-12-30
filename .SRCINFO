@@ -1,0 +1,18 @@
+pkgbase = iwd-dnsmasq
+	pkgdesc = Forward the DHCP DNS and search domain received by iwd to dnsmasq
+	pkgver = 1.1.1
+	pkgrel = 1
+	install = iwd-dnsmasq.install
+	arch = any
+	license = MIT
+	depends = iwd
+	depends = dnsmasq
+	depends = openresolv
+	source = iwd-dnsmasq-setup
+	source = iwd-dnsmasq-subscriber
+	source = LICENSE
+	sha256sums = 6cb5f1bccd2ac0d51715c5e15aaad739e732179c137db6528f5e5af3a9ba589a
+	sha256sums = e0d14ae92dd720af05bc5bd38dce0b989ab9e8e8e0a2b8db5df547c6390d6e8c
+	sha256sums = 502852518896523b75a8670ea80d8f4545bca12a57259175fe0714b271c5c2cc
+
+pkgname = iwd-dnsmasq
