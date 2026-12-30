@@ -25,8 +25,8 @@
 pkgname=uu-remote-official-bin-hyprland
 _bridge_name=uuyc-hyprland-bridge
 _bridge_ver=0.1.3
-pkgver=4.50.0.7156
-pkgrel=4
+pkgver=4.53.0.8311
+pkgrel=1
 pkgdesc='Official NetEase UU Remote (UU远程) Linux client bundled with native Hyprland ScreenCast & virtual input bridge plugin'
 arch=('x86_64')
 url='https://github.com/crystaldust/uuyc-hyprland-bridge'
@@ -70,24 +70,27 @@ conflicts=(
 )
 options=('!strip' '!debug')
 install="$pkgname.install"
-noextract=('uuyc.deb')
+noextract=("uuyc-${pkgver}.deb")
 source=(
-  "uuyc.deb::https://api.nrd.nie.163.com/api/v1/release/dl/8?channel=gwqd"
+  "uuyc-${pkgver}.deb::https://api.nrd.nie.163.com/api/v1/release/dl/8?channel=gwqd"
   "${_bridge_name}-${_bridge_ver}.tar.gz::${url}/archive/refs/tags/v${_bridge_ver}.tar.gz"
   '90-uuyc-hyprland-bridge.hook'
 )
 sha256sums=(
-  'bab02c29816cbf4daa36177542849a657551e2084d668daf473216f4e68b9171'
+  '1a12441fc115fd023840990afc94afdc2feeb28a211a4f9d624685f4cb4b215c'
   '33b77b4de39bbdd4ea8ed32306a48f4995bb8f91fc514015958edfc0355c6a8d'
   'eebc4088c2b6a7b14d5284baeaf810b4e365223728d8939f0699927830ec67e0'
 )
 
-pkgver() {
-  local version
-  version=$(bsdtar -xOf "$srcdir/uuyc.deb" control.tar.zst \
+prepare() {
+  local deb_ver
+  deb_ver=$(bsdtar -xOf "$srcdir/uuyc-${pkgver}.deb" control.tar.zst \
     | bsdtar -xOf - ./control \
     | sed -n 's/^Version:[[:space:]]*//p')
-  printf '%s\n' "${version%-*}"
+  if [[ "${deb_ver%-*}" != "$pkgver" ]]; then
+    error "Upstream uuyc.deb version (${deb_ver}) does not match pkgver (${pkgver})"
+    return 1
+  fi
 }
 
 build() {
@@ -101,7 +104,7 @@ build() {
 
 package() {
   # 1. Extract official NetEase UU Remote FHS payload
-  bsdtar -xf "$srcdir/uuyc.deb" -C "$srcdir" data.tar.zst
+  bsdtar -xf "$srcdir/uuyc-${pkgver}.deb" -C "$srcdir" data.tar.zst
   bsdtar -xf "$srcdir/data.tar.zst" -C "$pkgdir"
   rm -f "$srcdir/data.tar.zst"
 
