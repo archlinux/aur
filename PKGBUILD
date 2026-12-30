@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=engraph-bin
-pkgver=1.7.2
+pkgver=1.7.4
 pkgrel=1
 pkgdesc="Local knowledge graph for AI agents"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/devwhodevs/engraph/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/engraph-linux-x86_64.tar.gz")
 sha256sums=('f41ff89c13b823de1d255e5cb885752b0f576b01737baed0c54144345045cff9')
-sha256sums_x86_64=('3942d553d82c8f7587d76f8a942562d04716726531538262761fb663fd8c14ab')
+sha256sums_x86_64=('09fe33521b1b440e1ad844e3f30740d9e22882156ecb9306be1184ea9146ca28')
 
 package() {
   install -Dm755 "engraph" "${pkgdir}/usr/bin/engraph"
