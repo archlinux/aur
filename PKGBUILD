@@ -1,7 +1,7 @@
 # Maintainer: enesehs <enesehs@protonmail.com>
 pkgname=konvert-bin
 pkgver=0.6.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, lightweight, native right-click file converter and optimizer for Linux (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/enesehs/konvert"
@@ -34,9 +34,6 @@ package() {
 
     install -Dm755 "konvert" "$pkgdir/usr/bin/konvert"
     install -Dm755 "konvert-settings" "$pkgdir/usr/bin/konvert-settings"
-    if [ -f "konvertfileitemaction.so" ]; then
-        install -Dm755 "konvertfileitemaction.so" "$pkgdir/usr/lib/qt6/plugins/kf6/kfileitemaction/konvertfileitemaction.so"
-    fi
     install -Dm644 "data/desktop/io.github.enesehs.konvert.desktop" "$pkgdir/usr/share/applications/io.github.enesehs.konvert.desktop"
     install -Dm644 "data/metainfo/io.github.enesehs.konvert.metainfo.xml" "$pkgdir/usr/share/metainfo/io.github.enesehs.konvert.metainfo.xml"
     install -Dm644 "data/icons/logo.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/konvert.svg"
@@ -51,7 +48,16 @@ package() {
     "./konvert" --completions zsh | install -Dm644 /dev/stdin "$pkgdir/usr/share/zsh/site-functions/_konvert"
     "./konvert" --completions fish | install -Dm644 /dev/stdin "$pkgdir/usr/share/fish/vendor_completions.d/konvert.fish"
 
-    mkdir -p "$pkgdir/usr/share/kio/servicemenus"
-    "./konvert" --sync-menu --menu-dir "$pkgdir/usr/share/kio/servicemenus" --menu-exec "konvert"
-    chmod 644 "$pkgdir/usr/share/kio/servicemenus"/*.desktop
+    # Install native KDE Plasma 6 Dolphin plugin (or fall back to .desktop ServiceMenus)
+    if [ -f "konvertfileitemaction.so" ]; then
+        install -Dm755 "konvertfileitemaction.so" "$pkgdir/usr/lib/qt6/plugins/kf6/kfileitemaction/konvertfileitemaction.so"
+    else
+        mkdir -p "$pkgdir/usr/share/kio/servicemenus"
+        (
+            _tmp_xdg="$(mktemp -d)"
+            trap 'rm -rf "$_tmp_xdg"' EXIT
+            XDG_CONFIG_HOME="$_tmp_xdg" "./konvert" --sync-menu --menu-dir "$pkgdir/usr/share/kio/servicemenus" --menu-exec "konvert"
+        )
+        chmod 644 "$pkgdir/usr/share/kio/servicemenus"/*.desktop
+    fi
 }

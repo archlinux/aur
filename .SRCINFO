@@ -1,7 +1,7 @@
 pkgbase = konvert-bin
 	pkgdesc = Fast, lightweight, native right-click file converter and optimizer for Linux (prebuilt binary)
 	pkgver = 0.6.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/enesehs/konvert
 	arch = x86_64
 	arch = aarch64
