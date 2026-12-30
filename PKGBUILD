@@ -3,7 +3,7 @@
 # Lamhix from the archive of a release, for Arch and what is built on it. It is written at
 # https://github.com/lamhix/lamhix, where tools/release sets the version and the sum.
 pkgname=lamhix-bin
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Keyboard launcher: apps, files, windows, clipboard history, snippets, sums and extensions in one box"
 arch=(x86_64)
@@ -26,7 +26,7 @@ options=(!strip !debug)
 install=lamhix.install
 _name="lamhix-$pkgver-linux-x86_64"
 source=("https://github.com/lamhix/lamhix/releases/download/v$pkgver/$_name.tar.gz")
-sha256sums=("971ff5e80fe0ebce8d6f90b4b1e685fb4ab1fd64db693429fd6a68cbde058f94")
+sha256sums=("aaf97df55a506d4efb4edf41b47a37a4bee5f97c043e00f9a1e399aa1e600773")
 
 package() {
   cd "$_name"
