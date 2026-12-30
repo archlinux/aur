@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=typr-bin
-pkgver=0.7.0 # renovate: datasource=github-releases depName=we-data-ch/typr
+pkgver=0.7.2 # renovate: datasource=github-releases depName=we-data-ch/typr
 pkgrel=1
 pkgdesc="A modern type system for R"
 arch=('x86_64')
@@ -22,5 +22,5 @@ package() {
     install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha256sums_x86_64=('52cad7fcc022df455cb4a97af35d2277d6da58c251dbdcac8e3dc387700e8783'
+sha256sums_x86_64=('8f4557b8b16e3c427d1cf2a9e38a075c39b4af898e8794ffddc67be8c812e4d9'
                    'c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c')
