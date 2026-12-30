@@ -1,7 +1,7 @@
 # Maintainer: David Yusaku <davidyusaku13 at gmail dot com>
 
 pkgname=termul-manager
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='Project-aware terminal that treats workspaces as first-class citizens'
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=(
   'linux-integration-fixes.patch'
   'form-control-theme.patch'
 )
-sha256sums=('e5ba1b4404a5935a80bbd5921150500b05fa5c9532b131bc238ce4a38dd218a7'
+sha256sums=('a7c8ab32fbf69a13360acd4e590308b8206605959e938f8ed3778d3d74546ac3'
             'f1eb85aacb293e1f72e7c68d156e733185081b92c2d1ae44a62966041a629e78'
             'ff9fc001c5824d2c889f9a719439d113874724fd5d8940036e7c586a36663afd'
             '01e5030b5add9fc9acfb303e45d4497ff7e2733e2e149dd2b836874edabc2169')
