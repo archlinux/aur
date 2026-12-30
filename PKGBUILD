@@ -2,8 +2,8 @@
 
 pkgbase=sdrmm
 pkgname=(sdrmm sdrmm-app)
-pkgver=2.5.5
-pkgrel=1
+pkgver=2.5.6
+pkgrel=2
 pkgdesc="Modular, client-server software-defined radio receiver"
 arch=('x86_64' 'aarch64')
 url="https://sdrmm.com"
@@ -33,7 +33,10 @@ checkdepends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2'
 # aws-lc-sys (rustls' provider, through the server's TLS and reqwest) builds a C archive, and
 # GCC -flto=auto from makepkg's lto option puts GCC bytecode in it, which rust-lld cannot read:
 # the link then fails with undefined aws_lc_* symbols. Rustc's own thin LTO is unaffected.
-options=('!lto')
+# !debug: makepkg's DEBUG_RUSTFLAGS (-C debuginfo=2 -C strip=none) overrides upstream's strip
+# and multiplies LLVM memory on large crates; it also produced a ~574 MB sdrmm-debug package
+# that tripped namcap and added heavy strip/compress I/O on this 8 GiB builder.
+options=('!lto' '!debug')
 _ffmpegver=9.0.2
 _fdkver=2.0.3
 # Packaged releases leave out cr8 (see upstream docs/src/development/building.md).
@@ -53,7 +56,7 @@ source=("$pkgbase-$pkgver-src.tar.gz::https://github.com/Newspicel/sdrmm/release
         "ffmpeg-$_ffmpegver.tar.xz::https://fossies.org/linux/misc/ffmpeg-$_ffmpegver.tar.xz"
         "fdk-aac-$_fdkver.tar.gz::https://github.com/mstorsjo/fdk-aac/archive/refs/tags/v$_fdkver.tar.gz"
         'sdrmm.service')
-sha256sums=('cfa30c62a5808a54927a0f11ff81b8fb4cf73ed815b4bd928fccaaf581ada891'
+sha256sums=('7929ee7ee47f6419ed0016c520d78399c0784504a753963d79dbe9a54fc94ea0'
             '8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e'
             'e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2ff178d6a3a78'
             'e98577de4b5d4112fd2de527c73467efe6733b3dbca8f3195df239897b4070ae')
@@ -103,6 +106,11 @@ build() {
     # gives both binaries the DT_RPATH they need to find them under /usr/lib/{sdrmm,sdrmm-app}.
     export FFMPEG_DIR="$srcdir/media"
     export LD_LIBRARY_PATH="$srcdir/media/lib"
+    # 2.5.6 added codegen-units = 1 to [profile.release] on top of lto = "thin". Together
+    # with debuginfo this pushed sdrmm-server/channels/voicechat rustc processes to 7-9.5 GB
+    # virtual memory each, causing swap thrashing and global OOM kills on this 8 GiB builder.
+    # Restore 2.5.5's parallel codegen (16 units) via Cargo's profile environment override.
+    export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
     local flags=(--release --locked --offline --no-default-features --features "$_features")
     cargo build "${flags[@]}" -p sdrmm
     # SDRMM_RELEASE deliberately unset: it is upstream's release-tag marker, and with it set the
