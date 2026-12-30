@@ -2,7 +2,7 @@
 
 _pkgname=cinnabar
 pkgname=$_pkgname-git
-pkgver=0.4.4.r38.g724597a
+pkgver=0.4.6.r25.g092a796
 pkgrel=1
 pkgdesc='Unofficial client compatible with Minecraft: Bedrock Edition, written in Rust'
 arch=('x86_64')
