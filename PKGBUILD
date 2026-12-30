@@ -5,7 +5,7 @@
 
 pkgname=forkgram-bin
 _pkgname=forkgram
-pkgver=7.5.4
+pkgver=7.6.0
 pkgrel=1
 pkgdesc="Forkgram is the fork of the official Telegram Desktop application - Static binary"
 arch=(x86_64)
@@ -40,7 +40,7 @@ source=(
 
 
 # Checksums
-sha256sums=('9dc1a102c1e8dc35a13571744a78e73fd85cfbd2b5e09fc6149d8885b1b38fc5'
+sha256sums=('e97dc9c922964ade4731aed1c0839135bc6e802e271e954fdeb765de0a63cf44'
             '75ce3ba1386180543d56731803a1505b40b8205e2c09165f14c1b45c767d8f4b'
             '9fd7d8ce9c4246ed414ddf15c2a19f6df1a749c1e6cb23ac1aac2fc0e6152fe7'
             '13c5b79d31f123ba4da10d57f93e11bf9490c78476dc44758a9d58f6b4488f0a'
