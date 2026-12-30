@@ -1,7 +1,7 @@
 # Maintainer: Donald Webster <fryfrog@gmail.com>
 
 pkgname=sabnzbd
-pkgver=5.2.0
+pkgver=5.2.1
 pkgrel=1
 pkgdesc='A web-interface based binary newsgrabber with NZB file support'
 url='http://www.sabnzbd.org'
@@ -63,7 +63,7 @@ source=(
   'sabnzbd.tmpfiles'
 )
         
-sha256sums=('19f52a95ea87730526942d551073142f39982e94e64b15f12e09618a10b1ce10'
+sha256sums=('399858a70c8ebf4ffa8679ce25e15ce726347a7e324068add164788df575e789'
             '5dc8b69f1cc88fa8a37e16585e6c61243745e3ac21c8d331f98a7012a86d6e7a'
             'fcc4e5a9ff4bc28cf4dd9fdb28f1ebd440669e630d8677a1afbef97349ac7466'
             '525f294372963fde09db08b0368c80078a16d4cefcb34f8179706336709afdf7'
