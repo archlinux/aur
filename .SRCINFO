@@ -1,0 +1,32 @@
+pkgbase = pass-gpd
+	pkgdesc = Terminal password and OTP manager compatible with the pass password store
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/goabonga/pass-gpd
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	checkdepends = python
+	checkdepends = git
+	makedepends = pkgconf
+	makedepends = toml11
+	makedepends = wayland-protocols
+	depends = ctui>=0.2.0
+	depends = ncurses
+	depends = json-c
+	depends = gnupg
+	depends = gpgme
+	depends = libgpg-error
+	depends = libgcrypt
+	depends = qrencode
+	depends = libgit2
+	depends = libxcb
+	depends = wayland
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	options = !debug
+	source = pass-gpd-0.1.0.tar.gz::https://github.com/goabonga/pass-gpd/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 63fa5fa2f141f51b57f25908f2ca2fe20439810a24c33edb16144a139faf8988
+
+pkgname = pass-gpd
