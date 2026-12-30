@@ -1,4 +1,5 @@
-# Maintainer: Alexandre Demers <alexandre.f.demers@gmail.com>
+# Maintainer: Gijs Vermeulen <gijsvrm at gmail dot com>
+# Contributor: Alexandre Demers <alexandre.f.demers@gmail.com>
 # Contributor: Maxime Gauduin <alucryd@archlinux.org>
 # Contributor: Gustavo Alvarez <sl1pkn07@gmail.com>
 
@@ -9,7 +10,7 @@ pkgrel=1
 pkgdesc='Scaling, colorspace conversion, and dithering library'
 arch=(x86_64)
 url=https://github.com/sekrit-twc/zimg
-license=(custom:WTFPL)
+license=(WTFPL)
 depends=(
   "${_pkgbasename}>=${pkgver}" 
   "lib32-glibc"
