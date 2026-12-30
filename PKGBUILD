@@ -6,7 +6,7 @@
 set -u
 pkgname='zoiper-bin'
 _pkgname='zoiper'
-pkgver='5.6.16'
+pkgver='5.6.17'
 pkgrel='1'
 pkgdesc='a SIP and IAX2 VoIP softphone'
 arch=('i686' 'x86_64')
@@ -26,7 +26,7 @@ source=(
 source+=('zoipdl.sh')
 noextract=("${_srcfil}")
 
-sha256sums=('4d6816c1e02b0c8d32532537660faf8ab6731f35af6092292c38bfd7627c298f'
+sha256sums=('3227156f04feaea026b10230151b907323024285c677d17e782057b0ffdd2f8f'
             '4ed406e6786163514ff0714af7417e680c56cbe1edcb297196d6dbee2ffa798b'
             '8d449a3f15d0a1f6307106bcb5f62ec8f921ba2279d5d42042bd0d2beb08f103'
             'b3dd0f8bb4314444177b122d032142459cba606b8f7812a8489d3cbbf83f2b3b'
