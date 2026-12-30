@@ -1,6 +1,6 @@
 pkgbase = blud-bin
 	pkgdesc = Unofficial native app for T3 Code: see which coding agent needs you, and read, answer and steer them all
-	pkgver = 0.43.0
+	pkgver = 0.43.1
 	pkgrel = 1
 	url = https://github.com/OneNoted/blud
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = blud-bin
 	conflicts = blud
 	options = !debug
 	options = !strip
-	source = https://github.com/OneNoted/blud/releases/download/v0.43.0/blud-0.43.0-linux-x86_64.tar.gz
-	sha256sums = 0f60081167939a9ff029e2e7a8ca4172232ef0655e2757341224ae1edd6574d4
+	source = https://github.com/OneNoted/blud/releases/download/v0.43.1/blud-0.43.1-linux-x86_64.tar.gz
+	sha256sums = 7504006f43e1d8167419c16ba94e0dbc59d7bbc24705dacbf547c150854b5b86
 
 pkgname = blud-bin
