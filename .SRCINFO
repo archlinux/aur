@@ -1,7 +1,7 @@
 pkgbase = kcd
 	pkgdesc = Lightweight, headless implementation of the KDE Connect protocol (v8) written in Go
 
-	pkgver = 2.2.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/bethropolis/kcd
 	arch = aarch64
@@ -21,7 +21,7 @@ pkgbase = kcd
 	conflicts = kcd-bin
 	provides = kcd
 	
-	source = kcd_2.2.0.tar.gz::https://github.com/bethropolis/kcd/releases/download/v2.2.0/kcd-2.2.0.tar.gz
-	sha256sums = 26c2107250c1674f7339a1a017027448d3a9090cadd46095e38a3f4d96d1c61e
+	source = kcd_2.3.0.tar.gz::https://github.com/bethropolis/kcd/releases/download/v2.3.0/kcd-2.3.0.tar.gz
+	sha256sums = ddfd1615965352e968d008c00f344f144477f1c6294e3e5dadd591acf547ba4a
 	
 pkgname = kcd
