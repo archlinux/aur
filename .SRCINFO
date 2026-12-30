@@ -1,6 +1,6 @@
 pkgbase = xjtutoolbox-git
 	pkgdesc = 仙交百宝箱：西安交通大学一站式校园服务工具（Git 最新源码版）
-	pkgver = 1.4.1
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://github.com/yan-xiaoo/XJTUToolBox
 	arch = any
@@ -21,7 +21,6 @@ pkgbase = xjtutoolbox-git
 	depends = python-lxml
 	depends = python-pillow>=13.0.0
 	depends = python-keyring
-	depends = python-numpy
 	depends = python-icalendar
 	depends = python-peewee
 	depends = python-tqdm

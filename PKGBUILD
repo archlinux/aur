@@ -1,7 +1,7 @@
 # Maintainer: Your Name <your.email@example.com>
 _pkgname=xjtutoolbox
 pkgname=xjtutoolbox-git
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="仙交百宝箱：西安交通大学一站式校园服务工具（Git 最新源码版）"
 arch=('any')
@@ -27,7 +27,6 @@ depends=(
     'python-lxml'
     'python-pillow>=13.0.0'
     'python-keyring'
-    'python-numpy'
     'python-icalendar'
     'python-peewee'
     'python-tqdm'
