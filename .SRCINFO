@@ -1,6 +1,6 @@
 pkgbase = juv-bin
 	pkgdesc = A universal programming language and toolchain
-	pkgver = 0.2.4
+	pkgver = 0.2.5
 	pkgrel = 1
 	url = https://github.com/fjjjuv/juv
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = juv-bin
 	provides = juv
 	conflicts = juv
 	options = !strip
-	source_x86_64 = juv-0.2.4-x86_64.tgz::https://github.com/fjjjuv/juv/releases/download/v0.2.4/juv-0.2.4-linux-x86_64.tar.gz
-	sha256sums_x86_64 = eb7b52e2285c1ca443a9ef237609454bbf9da4074f5aaca96782078ea03707c4
-	source_aarch64 = juv-0.2.4-aarch64.tgz::https://github.com/fjjjuv/juv/releases/download/v0.2.4/juv-0.2.4-linux-aarch64.tar.gz
-	sha256sums_aarch64 = d5ccae38b5270b9fb6d443c1070f3aaf93b23feb996cb7741452b737b2eb8a3d
+	source_x86_64 = juv-0.2.5-x86_64.tgz::https://github.com/fjjjuv/juv/releases/download/v0.2.5/juv-0.2.5-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 27561ad43c1d8975c087c611866f1dea79f3ee35eb23ad63fbf708d1d884e4a0
+	source_aarch64 = juv-0.2.5-aarch64.tgz::https://github.com/fjjjuv/juv/releases/download/v0.2.5/juv-0.2.5-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 298369659fe06636b4fc2c8fbfe9d95c8fe00acf8c74a335253fbf7b5590da7b
 
 pkgname = juv-bin
