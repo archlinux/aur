@@ -1,7 +1,7 @@
 pkgbase = monado-vulkan-layers-git
 	pkgdesc = Optional Vulkan Layers for Monado.
 	pkgver = 0.9.0.29.git.ae43cdc
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.freedesktop.org/monado/utilities/vulkan-layers
 	arch = i686
 	arch = x86_64
