@@ -1,6 +1,6 @@
 # Maintainer: daonm <https://github.com/the-daonm>
 pkgname=gopac
-pkgver=1.6.0
+pkgver=1.6.1
 pkgrel=1
 pkgdesc="A warm, beautiful TUI for Arch Linux package management"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('glibc')
 makedepends=('go' 'git')
 optdepends=('yay: AUR helper' 'paru: AUR helper')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('42a59689c6469317718690299eb901a79756875685b84edd7305aa73eb475ba9')
+sha256sums=('2fa2524534c0cae57c96603c5e525a49a889a3f2eff0d2d8de70a2154de2f3cf')
 
 build() {
   cd "$pkgname-$pkgver"
