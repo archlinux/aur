@@ -1,6 +1,6 @@
 pkgbase = rustow-git
 	pkgdesc = Rustow is a replacement of GNU Stow written in Rust. It support most of the features of Stow with some extensions.
-	pkgver = 1.0.r0.g6c9a9ab
+	pkgver = 1.0.r2.g29457cc
 	pkgrel = 1
 	url = https://gitlab.com/Erenoit/rustow
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = rustow-git
 	makedepends = cargo
 	makedepends = git
 	depends = glibc
-	depends = gcc-libs
+	depends = gcc
 	provides = rustow
 	source = rustow::git+https://gitlab.com/Erenoit/rustow.git
 	sha256sums = SKIP

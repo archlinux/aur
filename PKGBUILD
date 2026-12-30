@@ -1,13 +1,13 @@
 # Maintainer: Eren Önen <erenot@protonmail.com>
 _pkgname="rustow"
 pkgname="${_pkgname}-git"
-pkgver=1.0.r0.g6c9a9ab
+pkgver=1.0.r2.g29457cc
 pkgrel=1
 pkgdesc="Rustow is a replacement of GNU Stow written in Rust. It support most of the features of Stow with some extensions."
 arch=(any)
 url="https://gitlab.com/Erenoit/rustow"
 license=("GPL3")
-depends=("glibc" "gcc-libs")
+depends=("glibc" "gcc")
 makedepends=("cargo" "git")
 provides=(rustow)
 options=()
