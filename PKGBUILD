@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=lvce-bin
-pkgver=0.131.1
+pkgver=0.131.5
 _electronversion=45
 pkgrel=1
 pkgdesc="VS Code inspired text editor that mostly runs in a webworker."
@@ -29,9 +29,9 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-v${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-v${pkgver}_amd64.deb")
 sha256sums=('6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
-            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('74b8ff927f03e797750302653728eded5d3197692dc38447fdc50b05d2c6baf4')
-sha256sums_x86_64=('720014f70cd8890f500b18152ebf9a2ae00145037b0cc71d457600665ed51155')
+			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
+sha256sums_aarch64=('cd084ac78f5d9d7fcf9a2bd785098dd92576de9d0a1e23c72693ce5a7b622165')
+sha256sums_x86_64=('10d6d56e2244ea62e4dbc185a89d3d2c8306d37dd847c426d824a21018f24773')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
