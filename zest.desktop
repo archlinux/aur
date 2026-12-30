@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Zest
+Comment=zestwm with zestshell
+Exec=/usr/bin/zest-session
+TryExec=/usr/bin/zest-session
+Type=Application
+DesktopNames=zestwm
+Keywords=tiling;wayland;compositor;

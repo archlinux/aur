@@ -1,0 +1,19 @@
+#!/bin/sh
+set -u
+
+starter=/usr/share/zest-desktop/zestwm.toml
+case "${XDG_CONFIG_HOME:-}" in
+    /*) folder="$XDG_CONFIG_HOME/zestwm" ;;
+    *) folder="$HOME/.config/zestwm" ;;
+esac
+config="$folder/config.toml"
+
+if [ ! -e "$config" ] && [ ! -L "$config" ]; then
+    draft="$folder/.config.toml.starter.$$"
+    if ! { mkdir -p "$folder" && cp "$starter" "$draft" && mv "$draft" "$config"; }; then
+        rm -f "$draft"
+        echo "zest-session: $config was not written, zestwm starts without settings" >&2
+    fi
+fi
+
+exec systemd-cat --identifier=zestwm zestwm-watch

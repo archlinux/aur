@@ -1,0 +1,37 @@
+terminal = "zestterm"
+
+[keyboard]
+repeated-shortcuts = "XF86AudioRaiseVolume, XF86AudioLowerVolume, XF86MonBrightnessUp, XF86MonBrightnessDown"
+
+[environment]
+QT_QPA_PLATFORMTHEME = "xdgdesktopportal"
+
+[startup]
+clipboard = "wl-paste --watch cliphist store"
+zestshell = "zestshell"
+zestwall = "zestwall"
+
+[commands]
+"Super+Space" = "zestshell launcher"
+"Super+Ctrl+Space" = "zestshell launcher run"
+"Super+V" = "zestshell launcher clipboard"
+"Super+E" = "zestfiles"
+"Super+I" = "zestshell-settings"
+"Super+L" = "zestshell lock"
+"Super+Shift+Escape" = "zestshell power"
+"Super+Ctrl+W" = "zestshell wallpapers"
+"Super+Shift+W" = "zestshell wallpaper random"
+"Print" = "zestshell screenshot"
+"Shift+Print" = "zestshell screenshot monitor"
+"Alt+Print" = "zestshell screenshot window"
+"Super+Print" = "zestshell record toggle"
+"XF86AudioRaiseVolume" = "zestshell volume up"
+"XF86AudioLowerVolume" = "zestshell volume down"
+"XF86AudioMute" = "zestshell volume mute"
+"XF86AudioMicMute" = "zestshell microphone mute"
+"XF86AudioPlay" = "zestshell media play-pause"
+"XF86AudioPause" = "zestshell media play-pause"
+"XF86AudioNext" = "zestshell media next"
+"XF86AudioPrev" = "zestshell media previous"
+"XF86MonBrightnessUp" = "zestshell brightness up"
+"XF86MonBrightnessDown" = "zestshell brightness down"

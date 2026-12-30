@@ -1,0 +1,7 @@
+post_install() {
+  cat <<'TEXT'
+Session on the login screen: Zest
+A user without ~/.config/zestwm/config.toml gets a starter file at the first login. An existing file is not changed.
+zestlogin is not enabled. To use it as the login manager from the next start: sudo systemctl enable --force zestlogin
+TEXT
+}
