@@ -1,0 +1,5 @@
+/linux-mt76-git/
+/src/
+/pkg/
+*.pkg.tar.*
+*.log
