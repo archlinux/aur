@@ -3,12 +3,12 @@
 pkgname=python-pybedtools
 _base=${pkgname#python-}
 pkgver=0.12.1
-pkgrel=1
+pkgrel=3
 pkgdesc="python wrapper for BEDTools bioinformatics suite"
 arch=('x86_64')
 url="https://github.com/daler/pybedtools"
 license=(GPL2)
-depends=('python' 'bedtools' 'python-numpy' 'python-pandas' 'python-pysam' 'python-six' 'glibc' 'gcc-libs' 'zlib' 'python-yaml')
+depends=('python' 'bedtools' 'python-numpy' 'python-pandas' 'python-pysam' 'python-six' 'glibc' 'libgcc' 'libstdc++' 'zlib' 'python-yaml')
 makedepends=('cython' 'python-setuptools' 'python-pytest' 'python-pyaml' 'python-yaml' 'python-numpydoc' 'python-sphinx' 'python-build'
              'python-installer'
              'python-wheel')
