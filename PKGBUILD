@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=ya-histo-git
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="QSO counter and statistics from ADIF files (WSJT-X), by Costantino IC8TEM (precompiled)"
 arch=('x86_64' 'aarch64')
@@ -11,9 +11,9 @@ provides=('ya-histo')
 conflicts=('ya-histo')
 options=('!strip')
 source_x86_64=("https://github.com/ic8tem/YA-HISTO/releases/download/v${pkgver}/ya-histo-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('606222183110e461ab648f7c12b08d83e3faa4fefeb3cd6753f951cd0260c39c')
+sha256sums_x86_64=('2eb8793f3df280d5f72b4c66f6488040fc00226f340776ff8cf91df72ce305d4')
 source_aarch64=("https://github.com/ic8tem/YA-HISTO/releases/download/v${pkgver}/ya-histo-${pkgver}-1-aarch64.pkg.tar.zst")
-sha256sums_aarch64=('d7bf68d61fc0453b36b317129f78a8743b57e8a38372e54af7eaff0cc8ce89b4')
+sha256sums_aarch64=('a9679f517621cd4f899d21368fe5358ef819ad934a856339ab2357196b40e5b9')
 noextract=("ya-histo-${pkgver}-1-x86_64.pkg.tar.zst" "ya-histo-${pkgver}-1-aarch64.pkg.tar.zst")
 
 package() {
