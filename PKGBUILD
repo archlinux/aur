@@ -7,8 +7,8 @@ pkgdesc='Vulnerability scanning Daemon'
 arch=('x86_64')
 url="https://github.com/greenbone/openvas-scanner"
 license=('GPL-2.0-only')
-depends=('capnproto' 'gvm-libs' 'json-glib' 'libbsd' 'libgcrypt' 'net-snmp' 'redis' 'rsync')
-makedepends=('cmake' 'doxygen' 'cargo' 'inetutils' 'graphviz' 'pandoc-cli')
+depends=('capnproto' 'gvm-libs' 'json-glib' 'krb5' 'libbsd' 'libgcrypt' 'net-snmp' 'redis' 'rsync')
+makedepends=('clang' 'cmake' 'doxygen' 'cargo' 'inetutils' 'graphviz' 'pandoc-cli')
 optdepends=('greenbone-feed-sync: scripts for downloading updated feed informations')
 groups=('greenbone-vulnerability-manager')
 install=openvas.install
@@ -27,6 +27,7 @@ validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # GVM Transfer Integri
 prepare() {
   cd "$pkgname-$pkgver"
   sed -i '/-Werror/d' CMakeLists.txt
+  sed -i 's/rustc-link-lib=static=/rustc-link-lib=dylib=/' rust/crates/nasl-c-lib/build_support.rs
 
   cd rust
   export RUSTUP_TOOLCHAIN=stable
@@ -52,10 +53,14 @@ build() {
   make -C build doxygen
   make -C build manual
 
+
   # Build openvasd and scannerctl
   cd ${pkgname}-${pkgver}/rust
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export OPENVAS_KRB5_INCLUDE_DIR=/usr/include
+  export OPENVAS_KRB5_ARCHIVES=/usr/lib/libgssapi_krb5.a:/usr/lib/libkrb5.a:/usr/lib/libk5crypto.a:/usr/lib/libcom_err.a:/usr/lib/libkrb5support.a
+
   cargo build --frozen --release --all-features
 }
 
