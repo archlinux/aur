@@ -1,6 +1,6 @@
 pkgbase = cyllene
 	pkgdesc = Headless C client library and CLI for local Jupyter kernels
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/coxackie/cyllene
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = cyllene
 	optdepends = python-ipykernel: run Python code with the python3 kernel
 	provides = libcyllene.so
 	provides = cyllene-public-api=0.1
-	source = https://github.com/coxackie/cyllene/releases/download/v0.1.0/cyllene-0.1.0.tar.gz
-	sha256sums = 4f54440ca8135659ec1a480392f3fe479fa0e054362381b8943bdb48b899d7f9
+	source = https://github.com/coxackie/cyllene/releases/download/v0.1.1/cyllene-0.1.1.tar.gz
+	sha256sums = 741e67127554007ccf99245c11e8b8d707b906ec150b4a62348840aa3bdb22c9
 
 pkgname = cyllene
