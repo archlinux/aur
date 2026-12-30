@@ -1,13 +1,14 @@
 pkgbase = openstack_cli
 	pkgdesc = CLI for the OpenStack written in Rust
 	pkgver = 0.15.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/gtema/openstack
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cargo
 	makedepends = git
-	depends = gcc-libs
+	depends = libcrypto-awslc
+	depends = libgcc
 	depends = glibc
 	conflicts = osc
 	options = !lto
