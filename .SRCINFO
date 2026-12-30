@@ -1,0 +1,25 @@
+pkgbase = whats4linux-bin
+	pkgdesc = Desktop messaging and calling client built with GTK 4 (prebuilt package)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/lugvitc/whats4linux
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	depends = gtk4>=1:4.22
+	depends = libjpeg-turbo
+	depends = libayatana-appindicator
+	depends = ffmpeg
+	depends = hicolor-icon-theme
+	depends = gst-plugin-gtk4
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = gst-plugins-bad
+	depends = gst-libav
+	provides = whats4linux=0.1.0
+	conflicts = whats4linux
+	options = !strip
+	options = !debug
+	source = whats4linux-0.1.0-x86_64.pkg.tar.zst::https://github.com/lugvitc/whats4linux/releases/download/v0.1.0/Whats4Linux-Arch-x86_64.pkg.tar.zst
+	sha256sums = b16a2f88b3a12beb3f4fa2310fdd85787c6c77f5e784ef3fba412d1807ddcc1a
+
+pkgname = whats4linux-bin
