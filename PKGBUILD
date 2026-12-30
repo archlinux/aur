@@ -2,7 +2,7 @@
 
 _pkgname='dsnote'
 pkgname="${_pkgname}-git"
-pkgver=r1586.acec0c1
+pkgver=r1824.3164175
 pkgrel=1
 pkgdesc="Note taking, reading and translating with offline Speech to Text, Text to Speech and Machine Translation"
 arch=(
@@ -25,6 +25,7 @@ depends=(
   'libxtst'
   'ocl-icd'
   'openblas'
+  'pcre2'
   'python>=3.11'
   'qqc2-breeze-style'
   'qqc2-desktop-style'
@@ -91,6 +92,7 @@ build() {
         -DBUILD_CATCH2=OFF \
         -DBUILD_OPENBLAS=OFF \
         -DBUILD_XZ=OFF \
+        -DBUILD_PCRE2=OFF \
         -DBUILD_PYBIND11=OFF \
         -DBUILD_RUBBERBAND=OFF \
         -DBUILD_FFMPEG=ON \

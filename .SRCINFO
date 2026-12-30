@@ -1,6 +1,6 @@
 pkgbase = dsnote-git
 	pkgdesc = Note taking, reading and translating with offline Speech to Text, Text to Speech and Machine Translation
-	pkgver = r1586.acec0c1
+	pkgver = r1824.3164175
 	pkgrel = 1
 	url = https://github.com/mkiol/dsnote
 	install = dsnote.install
@@ -29,6 +29,7 @@ pkgbase = dsnote-git
 	depends = libxtst
 	depends = ocl-icd
 	depends = openblas
+	depends = pcre2
 	depends = python>=3.11
 	depends = qqc2-breeze-style
 	depends = qqc2-desktop-style
