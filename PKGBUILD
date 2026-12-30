@@ -4,7 +4,7 @@
 # by .github/workflows/aur.yml when a release is published.
 
 pkgname=torcp-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Control panel for the Tor client: bridges, relays, circuits and exit proxies (release binary)'
 arch=('x86_64' 'aarch64')
@@ -33,8 +33,8 @@ conflicts=('torcp')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/torcp-${pkgver}-x86_64-linux.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/torcp-${pkgver}-aarch64-linux.tar.gz")
-sha256sums_x86_64=('4e80d1be5bfcc9cb1c1b9e0210646cdc002c34564a144cd194b0087f9dfc57e5')
-sha256sums_aarch64=('e67819c20d59babf61a53eb4c830ec0c76029677cc829ca034104daa76e49b53')
+sha256sums_x86_64=('c9a1d29accf95f01f2b0e47a1e66c63da69c999dfd269bbe7db965f54a0df922')
+sha256sums_aarch64=('af76358cd68484bb971eeb8ab16056cfeb45bcf754e001dfb95df034a5f69a29')
 
 package() {
   cd "torcp-${pkgver}-${CARCH}-linux"
