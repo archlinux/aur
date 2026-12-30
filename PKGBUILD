@@ -1,8 +1,8 @@
 # Maintainer: jakeb-grant
 pkgname=phylax-git
-pkgver=0.1.6.r1.g35373c7
+pkgver=0.1.6.r2.g1950065
 pkgrel=1
-pkgdesc="A Polkit authentication agent written in GTK4"
+pkgdesc="A Polkit authentication agent written in GTK4 (unmaintained)"
 arch=('x86_64')
 url="https://github.com/jakeb-grant/phylax"
 license=('Apache-2.0')
