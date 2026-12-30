@@ -1,12 +1,13 @@
 pkgbase = gw
 	pkgdesc = Genome browser and variant annotation
 	pkgver = 2.0.1
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/kcleal/gw
 	arch = x86_64
 	license = MIT
 	makedepends = make
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = freetype2
 	depends = fontconfig
 	depends = glfw

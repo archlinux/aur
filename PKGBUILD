@@ -2,12 +2,12 @@
 
 pkgname=gw
 pkgver=2.0.1
-pkgrel=1
+pkgrel=3
 pkgdesc="Genome browser and variant annotation"
 arch=('x86_64')
 url="https://github.com/kcleal/gw"
 license=('MIT')
-depends=('gcc-libs' 'freetype2' 'fontconfig' 'glfw' 'htslib')
+depends=('libgcc' 'libstdc++' 'freetype2' 'fontconfig' 'glfw' 'htslib')
 makedepends=('make')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('0ff4f38a27f57b47615e8ed1aa044d7d62b982e01e5dfa17cf774bb3e9f7ab86')
