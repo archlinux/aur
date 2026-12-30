@@ -33,7 +33,7 @@ makedepends=(git perl meson ninja wayland-protocols vulkan-headers linux-api-hea
 provides=('wayland-compositor')
 install=doors-git.install
 source=("git+https://dawn.wine/CreeperFace/doors.git#branch=master" "doors-portals.conf" "doors-session.target")
-sha512sums=("SKIP" "ac8d23f5ace35b77c55e00e26976e8981f53e31b10ff1df717bc26acba3567e79d4b477bc8b60d0f83e0ca8d18ab4f42840a8e7734f447cdf525460510bc1063" "9bbd5bea647f983884ff92871b17a5cab68e6d46c0d465d859e49be61f6e31c171bb2916665c1b1dcd61988edc76f7b41a051ec35ac3d13aa45c393a0fe746ac")
+sha512sums=("SKIP" "089c4287f3c2b7251440740d17466c72cf490f764ccbaf81c8e579772c2008665f3e9a4e8fafaa1b5fe39ffa1a08dc26671fc637fe49bc1f36629313f7d10ee2" "9bbd5bea647f983884ff92871b17a5cab68e6d46c0d465d859e49be61f6e31c171bb2916665c1b1dcd61988edc76f7b41a051ec35ac3d13aa45c393a0fe746ac")
 
 pkgver() {
   cd "$srcdir/$_pkgname"
