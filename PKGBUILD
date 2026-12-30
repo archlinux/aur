@@ -1,12 +1,12 @@
 pkgname=revbayes-mpi
 _pkgname=revbayes
 pkgver=1.4.2
-pkgrel=1
+pkgrel=3
 pkgdesc="Bayesian Phylogenetic Inference Using Graphical Models and an Interactive Model-Specification Language https://doi.org/10.1093/sysbio/syw021"
 arch=(x86_64)
 url="https://github.com/revbayes/revbayes"
 license=(GPL3)
-depends=('gcc-libs' 'boost-libs' 'openlibm' 'openmpi')
+depends=('libgcc' 'libstdc++' 'boost-libs' 'openlibm' 'openmpi')
 makedepends=('boost' 'meson' 'ninja' 'cmake' 'git')
 conflicts=('lrzsz' 'revbayes-mpi')
 provides=('revbayes')
