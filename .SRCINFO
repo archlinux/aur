@@ -1,6 +1,6 @@
 pkgbase = zwasm-bin
 	pkgdesc = Fast, spec-compliant WebAssembly runtime
-	pkgver = 2.12.2
+	pkgver = 2.13.0
 	pkgrel = 1
 	url = https://github.com/zwasm/zwasm
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = zwasm-bin
 	provides = zwasm
 	conflicts = zwasm
 	options = !debug
-	source = zwasm-bin-2.12.2-LICENSE::https://raw.githubusercontent.com/zwasm/zwasm/v2.12.2/LICENSE
+	source = zwasm-bin-2.13.0-LICENSE::https://raw.githubusercontent.com/zwasm/zwasm/v2.13.0/LICENSE
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = zwasm-bin-2.12.2-x86_64.tar.gz::https://github.com/zwasm/zwasm/releases/download/v2.12.2/zwasm-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 0edbf2b8e1e5214b41bd3a757ec753386f17d33f3fbf596d10dc4ccd333aff17
-	source_aarch64 = zwasm-bin-2.12.2-aarch64.tar.gz::https://github.com/zwasm/zwasm/releases/download/v2.12.2/zwasm-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 1553a7abb8a0096c05f41060c916b5e3f31d79573d33c19a521f4e2ce33af2fe
+	source_x86_64 = zwasm-bin-2.13.0-x86_64.tar.gz::https://github.com/zwasm/zwasm/releases/download/v2.13.0/zwasm-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ad87c6929dd5c7ce197f5d564349693f6fb4b7fdb83147cf7a159a5e6c8ea2c3
+	source_aarch64 = zwasm-bin-2.13.0-aarch64.tar.gz::https://github.com/zwasm/zwasm/releases/download/v2.13.0/zwasm-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 40d98faa4fa93136592d9ac2e37cf3a7f14e0455f2cdb01e713438bf018520e6
 
 pkgname = zwasm-bin
