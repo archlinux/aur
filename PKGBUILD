@@ -2,7 +2,7 @@
 
 _pkgname=ellinify
 pkgname=ellinify-bin
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 pkgdesc='Safely install and restore Greek game localizations (prebuilt)'
 arch=('x86_64')
@@ -14,12 +14,23 @@ conflicts=('ellinify')
 source=("${_pkgname}-${pkgver}.deb::https://github.com/RemiZlatinis/ellinify/releases/download/v${pkgver}/Ellinify_${pkgver}_amd64.deb"
         "ellinify-LICENSE::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v${pkgver}/LICENSE"
         "ellinify-1024.png::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v${pkgver}/assets/brand/icon-1024.png")
-sha256sums=('5abc2b68fe380c55f89e59733d2f94ff755eb29747e6051033c1db7887332ade'
+sha256sums=('0a372d4db9a05d15c10a18ed98578df3725a4d01e2403a12aacacbdf9b3facf3'
             '943a22d07dd6d2f92e2af730c3944ecaba938853fb3a983afd43437a83ed6398'
             '4b08a9b20836b01ae5ab5df88d86506141646193ede004e969da83bfdbbc3da1')
 
 prepare() {
-  bsdtar -xf "${srcdir}/data.tar.gz" -C "${srcdir}/"
+  # makepkg unpacks the .deb into its data.tar.* member; the compression
+  # (gzip/xz/zstd) depends on the bundler, so accept any data.tar.*.
+  local data_tar found=0
+  for data_tar in "${srcdir}"/data.tar.*; do
+    [[ -f $data_tar ]] || continue
+    found=1
+    bsdtar -xf "$data_tar" -C "${srcdir}/" || return 1
+  done
+  (( found )) || {
+    echo "error: no data.tar.* found in ${srcdir}" >&2
+    return 1
+  }
 }
 
 package() {
