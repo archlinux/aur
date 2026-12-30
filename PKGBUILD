@@ -11,7 +11,7 @@ _crc32c_commit=21fc8ef30415a635e7351ffa0e5d5367943d4a94
 
 pkgname=ayugram-desktop
 pkgver=7.2.9
-pkgrel=3
+pkgrel=4
 pkgdesc="Desktop Telegram client with good customization and Ghost mode."
 arch=("x86_64" "aarch64")
 url="https://github.com/AyuGram/AyuGramDesktop"
