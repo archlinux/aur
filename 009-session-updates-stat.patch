@@ -1,16 +1,15 @@
+diff --git a/vibe/acp/session_updates.py b/vibe/acp/session_updates.py
+index 012651f2a..598f184a6 100644
 --- a/vibe/acp/session_updates.py
 +++ b/vibe/acp/session_updates.py
-@@ -691,7 +691,12 @@
- def _resolved_path(value: str) -> str | None:
-     # Tool-call paths come from model output and may be invalid for the OS.
-     try:
--        return str(Path(value).resolve())
-+        p = Path(value)
+@@ -817,6 +817,10 @@ def _resolved_path(value: str, *, base_dir: Path | None = None) -> str | None:
+         candidate = Path(value)
+         if not candidate.is_absolute() and base_dir is not None:
+             candidate = base_dir / candidate
 +        try:
-+            p.stat()
++            candidate.stat()
 +        except (FileNotFoundError, NotADirectoryError):
 +            pass
-+        return str(p.resolve())
+         return str(candidate.resolve())
      except (OSError, ValueError, RuntimeError):
          return None
- 

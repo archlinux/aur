@@ -1,13 +1,15 @@
+diff --git a/vibe/utils/keyring.py b/vibe/utils/keyring.py
+index cfb2461b8..464673d33 100644
 --- a/vibe/utils/keyring.py
 +++ b/vibe/utils/keyring.py
-@@ -298,6 +298,10 @@
+@@ -337,6 +337,10 @@ def classify_keyring_error(exc: BaseException) -> KeyringErrorCategory:
+ 
  
  def _load_keyring_backend() -> KeyringBackend:
-     try:
++    try:
 +        keyring.core._config_path().stat()
 +    except (FileNotFoundError, NotADirectoryError):
 +        pass
-+    try:
+     try:
          return keyring.get_keyring()
      except KeyringError:
-         raise

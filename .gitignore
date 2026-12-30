@@ -13,3 +13,6 @@ mistral-vibe*
 *.tar.zst
 *.tar.bz2
 *.tgz
+
+# Log and temp files
+*.log

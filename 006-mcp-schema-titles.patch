@@ -1,6 +1,8 @@
+diff --git a/tests/app_server/test_local_mcp_tools.py b/tests/app_server/test_local_mcp_tools.py
+index 4ff5cedcc..5979d66a7 100644
 --- a/tests/app_server/test_local_mcp_tools.py
 +++ b/tests/app_server/test_local_mcp_tools.py
-@@ -47,9 +47,8 @@
+@@ -51,9 +51,8 @@ from vibe.core.trusted_folders import trusted_folders_manager
  RICH_SERVER = Path(__file__).parent / "fixtures" / "fake_rich_mcp_server.py"
  CHART_SCHEMA = {
      "type": "object",

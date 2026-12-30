@@ -1,7 +1,7 @@
 pkgbase = mistral-vibe-system
 	pkgdesc = Minimal CLI coding agent by Mistral (system dependencies)
-	pkgver = 3.2.9
-	pkgrel = 8
+	pkgver = 3.2.10
+	pkgrel = 4
 	url = https://github.com/mistralai/mistral-vibe
 	arch = x86_64
 	license = Apache-2.0
@@ -22,7 +22,7 @@ pkgbase = mistral-vibe-system
 	makedepends = python-ziglang
 	makedepends = rust>=1.97
 	depends = python
-	depends = python-agent-client-protocol=1.0.0
+	depends = python-agent-client-protocol=1.1.0
 	depends = python-anyio
 	depends = python-authlib
 	depends = python-brotli
@@ -48,7 +48,7 @@ pkgbase = mistral-vibe-system
 	depends = python-miniaudio
 	depends = python-mistralai
 	depends = python-mistralai-otel-observability
-	depends = python-mistralai-vibe-harness
+	depends = python-mistralai-vibe-harness=0.1.55
 	depends = python-opentelemetry-api
 	depends = python-opentelemetry-exporter-otlp
 	depends = python-opentelemetry-sdk
@@ -72,7 +72,7 @@ pkgbase = mistral-vibe-system
 	optdepends = alsa-lib: voice dictation and read-aloud (ALSA)
 	optdepends = libpulse: voice dictation and read-aloud (PulseAudio)
 	options = !debug
-	source = git+https://github.com/mistralai/mistral-vibe.git#tag=v3.2.9
+	source = git+https://github.com/mistralai/mistral-vibe.git#tag=v3.2.10
 	source = 001-mkdtemp-tmpdir.patch
 	source = 002-ziglang-version.patch
 	source = 003-maturin-version.patch
@@ -84,32 +84,32 @@ pkgbase = mistral-vibe-system
 	source = 009-session-updates-stat.patch
 	source = 010-workspace-assets-stat.patch
 	source = 011-keyring-stat-check.patch
-	source = 012-target-runtime-hook-sort.patch
 	source = 013-session-reply-timing.patch
 	source = 014-sentry-sdk-3-compat.patch
 	source = 015-mcp-oauth-may-refresh.patch
 	source = 016-background-worker-isolated.patch
 	source = 017-acp-smoke-env-override.patch
-	b2sums = 7d6645c722a2f2405317df9eb874136aaef39fd262a3faba1e89abdc6cca47feaf782024f624b2c1918cce576d6f8a39f7d9a8234d599b80b9625d353bd40295
+	source = 018-session-project-match-stat.patch
+	b2sums = 6966498e78de75ea1c850628919d19f55eb7ac724f06f1d72ae4363a7d23ac6ef1515beef82bca0a53eb9cb524c22d9dfb9510c2997ff083c85238f7fd1d5c16
 	b2sums = 1314820b33f2b638a2943225a4f20ee6b2132d2daff11765b4b5c637f3759929f9936db374ff8bc296338662789e965564853b4b4f6d3fbe63511ca4871068d4
 	b2sums = 24d7f40b4ecac4770f28469edf4e686c282814251df12565447056c9a2da99d06616cf678a39747309a1e5c89a3903345a267e3b28abe444c5c74071c558b22f
 	b2sums = 73458293346498cd6ee7e8670e4d9404bfb71e2786d460f6d6f454cb07fe835ea1fee9ef0969512b56780718742a23944260fa659b74ce01d44e295dcf10e61d
-	b2sums = 565575f87773a057b9730c02344e44399f33e4da9a514d5e18927835edbcdac6b24bb22e62ab578b032c421572d9fbba3722a31f453d3fdf2857b8361fd8232b
+	b2sums = 8e2bfc172be765aefed238f3cf00f9369cf4df6855822a8e294ff44ec5dcb7f1f2c3ae2c19389c8ccd5a7d788b36ae1b48167a16ef11e6eb8e49a6674bda2d78
 	b2sums = a0ca92598cd054e0074e1204c78033483e3198e71a271f98609964c076181a9cecf62749ee6c87b4c954c0b9d4b498af64666d35246f3be8f3a6e294569e49b0
-	b2sums = 64a3eabbfdb73ad076279418ddd699b98191c458b527421dacf73fe66f7cb878b1dbaa68cfb900b86c2f33f7ad5c24b513ad28bd61e4a3a5acbce863dbc37f71
+	b2sums = af2b3b93ce41dbd39f5ae2dc6731ce15e6b5229abbe65c3565f9d982d60960e0cd8c2b7936465fcd4036e1f500dd8402ff1605d6a8c30dc25cb7c9ab0569c2bd
 	b2sums = f271f69a47d5f7690b98b81d611763e13fd24098cc10b5541080dfa523e86a9a793468825f7c18daa461f7edc16ab6ab18710a6fdbed5c6831f8f78a6e5c7224
 	b2sums = 9f72dbcec57ae41fdad48ac8ccf2c50518b763af4cb1d91097dbb20c9e22143bd675ade8450a1bf973b8aa476eac1cc2df07507ff350b912b64b0274e65c6bda
-	b2sums = 892d295c3ff1c11ac989a2b67b959b09a206b395aa7030397c0bb7eed248027a1a2aee7616b61aefc27454b2a09c0de786be74b6ed62994350e8bd46bf1f2cc8
+	b2sums = 82fa04831c365e34617fd748dcbcf6581e20da57afe79199ed071786455ef8c5a8720a4004e44ef65d911eafa7041460150eeaaac080f36d26ad2ba511d8ae78
 	b2sums = 1bc2b70530e6fdb518c6a474b0088f68c89e0a81b2ca6cf73b63f9ae23961dc0ce007c259775ade5a37e9d66dc2ed75da2fb2c27538f29b49d331c6e7f972c5d
-	b2sums = ab147cbcd078e8b62c0ae9293fcbc27149212394d3893bd068bc67e12f3353eb8598feea878045bfbc87a318e17e7e535c651ad92741ec6b517c18b217dca399
-	b2sums = 8c1485e8409393afb751d94903e6cc40b7c2ed1b1c1969c458481df226fe483981b32f81bbeedac2999bb803f0c5e2de3213ec279f7b62626bdc6ce75859259c
+	b2sums = 69361678169936935e09f0ecb78126feffbce7069a647bcaea1cfb44a365f7d8a49e1a340d28bf4bab57fdc88f8ca6e7e2d530dbc2474ba4e5e34bbc55f05d3a
 	b2sums = 9b90f819b71bb118d4c7dcba48a90c598ae4895fb408ed423ae5721949f1791fed6f20d33596a9e5bee070f4fca6c2596d4bf4978ab6eed101b48c26bc7b322e
-	b2sums = 66a49a890567def18e9d88e5873a5d3c892861ab24481ebca59ce29a35be43b31bae35ac390ef7ce0d1c0b4173339ca641cdb37680b0e8ba6119887d3d7e9b2a
+	b2sums = 2543213773f1bd4bf317199fe8a13f95e5eb3f4aed1587d0df45233b2e117e1cce7da3cdf6d59df19a8f065b355f09261ff92cb5c04725e61cacd7d09b3310fe
 	b2sums = 505cefa078fb79044bd095ae0d24f2c4553919ae6686a011dd4e20c12dab68b67eb2a469843e27cb37d747557dc54caa00e1ed753fcfc1f70a0a179c418bfe26
 	b2sums = 13dd87bf2942fa4d748b0936b6042aee2c0e0226e0aace5f0e661e8ec3ddc9be3f9150177e2522511a857eda83f67391564de7a23892ddc3c04f20947ff4f656
-	b2sums = 3393f27c0e908fec52d3f584c8afbfc6e6d328d587a27124cbcedac63caa376fa77ba05c8292332ea1a4193f0705885e2444dd4bae9a159aa5a2c23ccebc4b12
+	b2sums = 0b788676c16fd6d306bf756c77b94940ce184351030fb054fa6626316d8f57885e27ea8f50a6c69eb988a56b46f3753c299f79a1bcdd2d25bbee2f53195b857c
+	b2sums = ba0a63622b4d714e86e3a6c580fe4a219bb07dfc01d45780c3daabbf60a428769f9150d2ebb1076cdc1e92843f7d104078077eccfa7f78226a3df99e70175d57
 
 pkgname = mistral-vibe-system
-	provides = mistral-vibe=3.2.9
+	provides = mistral-vibe=3.2.10
 	conflicts = mistral-vibe
 	conflicts = mistral-vibe-bin

@@ -1,6 +1,8 @@
+diff --git a/vibe/observability/sentry.py b/vibe/observability/sentry.py
+index 2f2185e72..a67e09afa 100644
 --- a/vibe/observability/sentry.py
 +++ b/vibe/observability/sentry.py
-@@ -390,8 +390,7 @@
+@@ -430,8 +430,7 @@ def _init(
  
      if _holding and transport is None:
          _close_sentry()
@@ -10,7 +12,7 @@
          return True
  
      # Pass `transport` only when holding: an explicit `None` would replace the
-@@ -409,6 +408,14 @@
+@@ -449,6 +448,14 @@ def _init(
          else _acp_integrations(),
          auto_enabling_integrations=False,
          server_name="vibe-app-server" if cli else "vibe-acp",
@@ -25,7 +27,7 @@
          before_send=_before_send_cli if cli else _before_send,
          **transport_kwargs,
      )
-@@ -434,9 +441,19 @@
+@@ -482,9 +489,19 @@ def _init(
  
  
  def _acp_integrations() -> list[Any]:
@@ -46,7 +48,7 @@
  
  
  def _cli_integrations() -> list[Any]:
-@@ -455,10 +472,9 @@
+@@ -503,10 +520,9 @@ def _close_sentry() -> None:
  
      _started = False
      _holding = False

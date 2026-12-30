@@ -1,6 +1,8 @@
+diff --git a/tests/acp/test_acp_entrypoint_smoke.py b/tests/acp/test_acp_entrypoint_smoke.py
+index 0b91e0f85..98f72ae3e 100644
 --- a/tests/acp/test_acp_entrypoint_smoke.py
 +++ b/tests/acp/test_acp_entrypoint_smoke.py
-@@ -169,6 +169,12 @@
+@@ -161,6 +161,12 @@ def _vibe_acp_executable() -> str:
      # The environment's own entry point rather than `uv run vibe-acp`: no sync
      # can fail behind the refusing proxy, and the process the tests signal is
      # vibe-acp itself, not a uv wrapper that does not forward SIGKILL.

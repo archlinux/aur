@@ -1,0 +1,18 @@
+diff --git a/vibe/app_server/_session_project_match.py b/vibe/app_server/_session_project_match.py
+index 25a18d191..fecbcfcd8 100644
+--- a/vibe/app_server/_session_project_match.py
++++ b/vibe/app_server/_session_project_match.py
+@@ -59,7 +59,12 @@ def _preferred(projects: Sequence[LocalProject]) -> LocalProject:
+ 
+ 
+ def _canonical(path: Path) -> Path:
+-    return path.expanduser().resolve()
++    path = path.expanduser()
++    try:
++        path.stat()
++    except (FileNotFoundError, NotADirectoryError):
++        pass
++    return path.resolve()
+ 
+ 
+ def _canonical_or_none(path: Path) -> Path | None:
