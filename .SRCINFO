@@ -1,6 +1,6 @@
 pkgbase = zerolang-bin
 	pkgdesc = The Programming Language for Agents
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/vercel-labs/zerolang
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = zerolang-bin
 	provides = zerolang
 	conflicts = zerolang
 	options = !debug
-	source = zerolang-bin-0.20.0-LICENSE::https://raw.githubusercontent.com/vercel-labs/zerolang/v0.20.0/LICENSE
+	source = zerolang-bin-0.21.0-LICENSE::https://raw.githubusercontent.com/vercel-labs/zerolang/v0.21.0/LICENSE
 	sha256sums = 6bbf26264f5a7a1cc2c15a85a1c99ce50322c5a270cfaaaba548987f07f1ae04
-	source_x86_64 = zerolang-bin-0.20.0-x86_64::https://github.com/vercel-labs/zerolang/releases/download/v0.20.0/zero-linux-x64
-	sha256sums_x86_64 = 450d9b6507b375f6c9e42a86999f3f8f5e41b4aaacdd6bc1a80cc3936cfaf411
-	source_aarch64 = zerolang-bin-0.20.0-aarch64::https://github.com/vercel-labs/zerolang/releases/download/v0.20.0/zero-linux-arm64
-	sha256sums_aarch64 = 57e363e36c70b34386ca0e723cefeb8b6487c48a24c27e3e061c95040f148eee
+	source_x86_64 = zerolang-bin-0.21.0-x86_64::https://github.com/vercel-labs/zerolang/releases/download/v0.21.0/zero-linux-x64
+	sha256sums_x86_64 = f989d79df1d823530637db9dd826937a0de7966a74ad661dda138ae88aff3729
+	source_aarch64 = zerolang-bin-0.21.0-aarch64::https://github.com/vercel-labs/zerolang/releases/download/v0.21.0/zero-linux-arm64
+	sha256sums_aarch64 = 45d9e0a9e60328d56318aa46d7a2b1710d2575d575387888bfb17a8aef43fa4f
 
 pkgname = zerolang-bin
