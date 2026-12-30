@@ -6,7 +6,7 @@ _appname=${_gitname%-fm}
 pkgname=${_gitname}-bin
 pkgdesc="Material 3 Expressive File Manager built with Qt6 Quick and Rust"
 
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,7 +32,7 @@ optdepends=('7zip: zip/7z/rar/iso and encrypted archives'
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${pkgrel}-${arch[0]}.pkg.tar.zst")
-sha256sums_x86_64=('5351c2f6353009c8eec0a593c12fe9451906e63144a0ae4a25663cfd7b110cf7')
+sha256sums_x86_64=('56fb5bfee575fa61a6499446f9c336e040840098ce0832951b8e1dfe3a056567')
 
 noextract=("${source_x86_64[@]%%::*}")
 
