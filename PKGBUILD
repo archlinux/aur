@@ -1,7 +1,7 @@
 # Maintainer: Nate Sheibley <n.sheibley@gmail.com>
 
 pkgname=riftlauncher-bin
-pkgver=1.7.0_beta.15
+pkgver=1.7.0_beta.17
 pkgrel=1
 pkgdesc="Vintage Story launcher by the Stratum Server Devs"
 arch=('x86_64')
@@ -24,7 +24,7 @@ source=(
 )
 
 sha256sums=(
-    'ea777a4ff68dc764c32321f4fc7d7ab92c3cb391247f4106eacf1fffe035462d'
+    '7494160f2eb34eb8cf5510cbd293a3ad56b20416ea12ea3d2b9d9848bb0e9ebe'
     '5a2ee6564e40040332174f7faf48810a1a0815fceb203d33d140da6497d68115'
 )
 
