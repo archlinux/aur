@@ -1,7 +1,7 @@
 # Maintainer: Jonatan Jonasson <notes@madeingotland.com> https://aur.archlinux.org/account/Notes
 
 pkgname=grayscale-bin
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Native Tailscale app with exit nodes, Mullvad, shared folders, services and notifications'
 arch=('x86_64')
@@ -46,4 +46,4 @@ package() {
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" licenses/*.txt
 }
-sha256sums=('c3c23c80a4755167a7ef0ca4dc5f2509a821136d8f01a97c9f9f73c7d0c591b3')
+sha256sums=('eea0cb4e4f9965e540c3fc29f6201e33384dcba4aa126f63984b1aee4e4ee429')
