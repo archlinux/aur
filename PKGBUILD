@@ -2,7 +2,7 @@
 
 pkgname=purpleflow-bin
 _pkgname=purpleflow
-pkgver=0.18.2
+pkgver=0.18.3
 pkgrel=1
 pkgdesc="Desktop orchestrator that runs Claude Code and Codex through plan, implement, verify and review stages"
 arch=('x86_64')
@@ -32,7 +32,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$_pkgname-$pkgver.deb::$url/releases/download/$pkgver/PurpleFlow-$pkgver-amd64.deb"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/PurpleSchool/$_pkgname/$pkgver/LICENSE")
-sha256sums=('173bb638105fb9f92f0501b3b529bb2cfdd0245bb0c509cf5a260679ebc31603'
+sha256sums=('ec645648b276225d8beafcd895188426170a39fa6c779a3f0e580b482f940333'
             '5c60d39c2712b48e0b5a9679d838a1ca126f0386e3f6390831ffb5d416c2faf8')
 noextract=("$_pkgname-$pkgver.deb")
 
