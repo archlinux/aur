@@ -13,7 +13,7 @@
 
 pkgname=libac4dec
 pkgver=0.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="AC-4 audio decoder in C99 (stereo, 5.1, immersive; used by OnAir via dlopen)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Felbs/ac4-decoder"
@@ -32,12 +32,14 @@ build() {
     # Do NOT pass CFLAGS= as a make command-line argument: that overrides the
     # Makefile's own CFLAGS += (-fPIC, -Iinclude, -Isrc, -ffp-contract=off).
     # Environment CFLAGS from makepkg is picked up by CFLAGS ?= and appended to.
-    make libac4dec.so
+    # Makefile links with $(LDLIBS) only (not $(LDFLAGS)); fold LDFLAGS into LDLIBS
+    # so Arch hardening flags (-z relro -z now -> FULL RELRO) reach the linker.
+    make libac4dec.so LDLIBS="$LDFLAGS -lm"
 }
 
 check() {
     cd "ac4-decoder-$_commit/c"
-    make libac4dec.so tests/unit_test tests/fuzz_test
+    make libac4dec.so tests/unit_test tests/fuzz_test LDLIBS="$LDFLAGS -lm"
     ./tests/unit_test
     ./tests/fuzz_test tests/data/*.syn
     for sym in ac4dec_version ac4dec_open_options ac4dec_close \

@@ -1,7 +1,7 @@
 pkgbase = libac4dec
 	pkgdesc = AC-4 audio decoder in C99 (stereo, 5.1, immersive; used by OnAir via dlopen)
 	pkgver = 0.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Felbs/ac4-decoder
 	arch = x86_64
 	arch = aarch64
