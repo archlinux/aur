@@ -1,0 +1,3 @@
+[plex-auto-languages]
+source = "git"
+git = "https://github.com/JourneyDocker/Plex-Auto-Languages.git"
