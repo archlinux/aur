@@ -1,5 +1,5 @@
 pkgname=iphone-control
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Controls iPhones and iPads over USB or Wi-Fi"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('claude-code: run Claude Code tasks from the web viewer'
 conflicts=('iphone-control-git' 'iphone-control-bin')
 options=('!debug' '!lto')
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a016ff98b1419faee603e5e5237156ea2fdd52b2c67f2bce30de98173bc22e07')
+sha256sums=('158945feba82e9ef34371cb01ddcf59940b2cc0216ce86583819d4b0012c5178')
 
 prepare() {
   cd "iphone-control-${pkgver}"
