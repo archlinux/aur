@@ -1,6 +1,6 @@
 pkgbase = hyscribe-bin
 	pkgdesc = Self-hosted CMS written in Rust, a drop-in replacement for WordPress
-	pkgver = 0.2.11
+	pkgver = 0.2.13
 	pkgrel = 1
 	url = https://github.com/hyscaler/hyscribe
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = hyscribe-bin
 	provides = hyscribe
 	conflicts = hyscribe
 	options = !debug
-	source_x86_64 = hyscribe-bin-0.2.11-x86_64.tar.gz::https://github.com/hyscaler/hyscribe/releases/download/v0.2.11/hyscribe_0.2.11_linux_amd64.tar.gz
-	sha256sums_x86_64 = b7df02d61ce5de0ae94a21c638139b7883d5d8e6d6e22633ebd4a828dbaf0ce2
-	source_aarch64 = hyscribe-bin-0.2.11-aarch64.tar.gz::https://github.com/hyscaler/hyscribe/releases/download/v0.2.11/hyscribe_0.2.11_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6ba1ff1ca57ccfa49520fbaef4e3fd7516d839636768491b2aede0db3d5c2c35
+	source_x86_64 = hyscribe-bin-0.2.13-x86_64.tar.gz::https://github.com/hyscaler/hyscribe/releases/download/v0.2.13/hyscribe_0.2.13_linux_amd64.tar.gz
+	sha256sums_x86_64 = 01b0a7e97f9579e984a0b9de06e187dbdf7759df17cc57c5bbc095cf18de90cd
+	source_aarch64 = hyscribe-bin-0.2.13-aarch64.tar.gz::https://github.com/hyscaler/hyscribe/releases/download/v0.2.13/hyscribe_0.2.13_linux_arm64.tar.gz
+	sha256sums_aarch64 = 43a7e74e897425e5115c3b0efc947209ff7a7604baccf478ffa8782b3a5a38c1
 
 pkgname = hyscribe-bin
