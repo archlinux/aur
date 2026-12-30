@@ -1,0 +1,38 @@
+pkgbase = retoque-app-bin
+	pkgdesc = Desktop app and CLI to install and configure DLSS 5 neural rendering in games via OptiScaler and Proton
+	pkgver = 0.3.7
+	pkgrel = 1
+	url = https://github.com/gabrielmaialva33/retoque
+	arch = x86_64
+	license = GPL-3.0-only
+	license = LicenseRef-Retoque-ThirdParty
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = hicolor-icon-theme
+	depends = dbus
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxi
+	depends = libxrender
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	provides = retoque-app=0.3.7
+	provides = retoque=0.3.7
+	conflicts = retoque-app
+	conflicts = retoque
+	options = !strip
+	options = !debug
+	source = https://github.com/gabrielmaialva33/retoque/releases/download/retoque-v0.3.7/retoque-app-0.3.7-linux-x64.tar.gz
+	source = https://github.com/gabrielmaialva33/retoque/releases/download/retoque-v0.3.7/Retoque-v0.3.7.zip
+	source = retoque.desktop
+	source = retoque.svg
+	sha256sums = 58ab7e372928a588c791ef0dda72b7feb32038313b32188942822e1510f3969e
+	sha256sums = 2ef8ba8cf4a710caf737c332ecd3673fbe05a7bbd6b822d80fa186b8e7cf5145
+	sha256sums = a7b5b35cd1117b97324f77e6cef7ef9af5d9e6a53495d247a6eacd00bdea483d
+	sha256sums = 4c28af22817ba20776c7a151ffc34f7033fa9aa7405ebd857f47d4dff74e77a6
+
+pkgname = retoque-app-bin

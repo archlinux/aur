@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Retoque
+GenericName=Neural rendering for games
+GenericName[pt_BR]=Renderização neural para jogos
+Comment=Install and tune Retoque in your games
+Comment[ru]=Установка и настройка Retoque для игр
+Comment[pt_BR]=Instale e ajuste o Retoque nos seus jogos
+TryExec=/usr/bin/retoque-app
+Exec=/usr/bin/retoque-app
+Icon=retoque
+Terminal=false
+Categories=Game;
+StartupWMClass=retoque
