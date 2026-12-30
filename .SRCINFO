@@ -1,6 +1,6 @@
 pkgbase = devvm-bin
 	pkgdesc = One development VM for every project
-	pkgver = 0.2.1
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/devvmhq/devvm
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = devvm-bin
 	provides = devvm
 	conflicts = devvm
 	options = !debug
-	source_x86_64 = devvm-bin-0.2.1-x86_64.tar.gz::https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-linux-amd64.tar.gz
-	sha256sums_x86_64 = f97497a089ffae9a19a1e8e3a5c25292fa46d45f3cdef14b03638f3cdcb389f2
-	source_aarch64 = devvm-bin-0.2.1-aarch64.tar.gz::https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = add79f76485f990f5a03060dde8c41357aa148a7dd346170555d62da14dc6d88
+	source_x86_64 = devvm-bin-0.2.3-x86_64.tar.gz::https://github.com/devvmhq/devvm/releases/download/v0.2.3/devvm-0.2.3-linux-amd64.tar.gz
+	sha256sums_x86_64 = a080351ac6afe8264b6dc25ae313f8596af9035fbf7847156e7877d91ae9f38d
+	source_aarch64 = devvm-bin-0.2.3-aarch64.tar.gz::https://github.com/devvmhq/devvm/releases/download/v0.2.3/devvm-0.2.3-linux-arm64.tar.gz
+	sha256sums_aarch64 = 52f568e2cc9efac2c7cda207a0c6822e550102a41630ef02b71b1a4d6f7d75db
 
 pkgname = devvm-bin
