@@ -1,7 +1,7 @@
 pkgbase = python-etebase
 	pkgdesc = Etebase Python library
-	pkgver = 0.32.0
-	pkgrel = 2
+	pkgver = 0.33.0
+	pkgrel = 1
 	url = https://github.com/etesync/etebase-py
 	arch = x86_64
 	license = BSD-3-Clause
@@ -15,10 +15,9 @@ pkgbase = python-etebase
 	depends = openssl
 	depends = python
 	depends = python-msgpack
-	depends = libsodium
-	source = python-etebase::git+https://github.com/etesync/etebase-py.git#tag=v0.32.0
-	source = 0001-Link-against-system-openssl-libsodium.patch
-	sha256sums = d8936ee3efdf50ad4700a650d338a251c1c684feb852a8fae849aef1384de243
-	sha256sums = 81925017f161896ee85892fb66c119fcf59200a5aa7fdffef163f1247e60fea8
+	source = python-etebase::git+https://github.com/etesync/etebase-py.git#tag=v0.33.0
+	source = 0001-Link-against-system-openssl.patch
+	sha256sums = 8ec8f280452265712248044af607ca68cbcd2f5aa4c180d67469208b33c05773
+	sha256sums = c4daa999fd9d261f40c45a354ffbb67f8daa4e2cf8203a4b79e1b4187595ccf5
 
 pkgname = python-etebase
