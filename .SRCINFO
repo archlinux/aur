@@ -1,0 +1,20 @@
+pkgbase = qt-calc
+	pkgdesc = A clean, simple calculator with standard, scientific, programmer and graphing modes and unit converters
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/wheat32/qt-calc
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only AND MIT
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = git
+	makedepends = qt6-tools
+	depends = hicolor-icon-theme
+	depends = mpfr
+	depends = qt6-base
+	depends = qt6-svg
+	source = git+https://github.com/wheat32/qt-calc.git#tag=v1.0.0
+	sha256sums = 58ee7c322dc9b8941ccd63bee34bf155966d3b9c70f5adc300c7604b7661d4de
+
+pkgname = qt-calc

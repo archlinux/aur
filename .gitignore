@@ -1,0 +1,7 @@
+# Bare clone of the source repo made by updpkgsums and makepkg
+qt-calc/
+
+# makepkg build output
+src/
+pkg/
+*.pkg.tar.zst
