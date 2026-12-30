@@ -1,0 +1,36 @@
+pkgbase = sorime-bin
+	pkgdesc = Live voice dictation for KDE Plasma on Wayland (prebuilt binary)
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/isac322/sorime
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = breeze-icons
+	depends = gcc-libs
+	depends = glibc
+	depends = kconfig
+	depends = kde-cli-tools
+	depends = kdeclarative
+	depends = kirigami
+	depends = kirigami-addons
+	depends = libnotify
+	depends = libsecret
+	depends = pipewire
+	depends = pipewire-audio
+	depends = qqc2-desktop-style
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = vulkan-icd-loader
+	depends = wl-clipboard
+	optdepends = vulkan-driver: local models on the graphics card and training of wake words
+	provides = sorime=0.5.0
+	conflicts = sorime
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/isac322/sorime/releases/download/v0.5.0/sorime-0.5.0-x86_64-linux.tar.gz
+	sha256sums_x86_64 = d61d25310ae96b77e1b22dc2277a8289d1004c1c5a48d4375e874fc4905700f6
+	source_aarch64 = https://github.com/isac322/sorime/releases/download/v0.5.0/sorime-0.5.0-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 92aba9de96066f91134e38440c38c6a51aa66454769c3d27cb482b63007e9109
+
+pkgname = sorime-bin
