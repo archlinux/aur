@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A shell wrapper with an inline command bar, themes and configurable prompts. Wraps bash, zsh or fish."
 
-pkgver=0.1.66
+pkgver=0.1.67
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tzst::${_ghurl}/releases/downlo
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${pkgrel}-${arch[1]}.pkg.tar.zst")
 sha256sums=('da959e45f0ab5d5da2b694096ad4ad6d8e92758574bdde2992ea9868d7bd3dc3'
             'ece37c4e04218847b234d67ac3b306429420eae8aa56e4d9ac5cf257564f9d66')
-sha256sums_x86_64=('bd1e2cdb04e3701eb48a56032b2f72c8a5af4706aeeed709124057d34ee4cf07')
-sha256sums_aarch64=('9cbbd6d84eb995ecb81e951bb5a3fa67c0903d19909b8a68228b4a0118395cde')
+sha256sums_x86_64=('7651f5d6b358848d46df4e75872b2c9f0cee7a09d88d29e8e1d3ab8a8f9293a6')
+sha256sums_aarch64=('7a5e54fda557b66f775376c65cf44206f13b09f9902fc2d4a445437389b7f857')
 
 
 package() {
