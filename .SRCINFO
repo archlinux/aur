@@ -1,6 +1,6 @@
 pkgbase = omawarden-app-git-bin
 	pkgdesc = Omawarden desktop app for Bitwarden/Vaultwarden (prebuilt development build)
-	pkgver = 0.7.0.dev.20261230.0430
+	pkgver = 0.7.0.dev.20261230.0442
 	pkgrel = 1
 	url = https://github.com/omawarden/omawarden-app
 	install = omawarden-policy.install
@@ -18,8 +18,8 @@ pkgbase = omawarden-app-git-bin
 	conflicts = omawarden-app
 	conflicts = omawarden-app-dev-bin
 	source_x86_64 = omawarden-app-x86_64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.7.0-dev-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 91406ec184b82fce7590b878ee7b581796e9ad20439f92089bde5fedf7f17634
+	sha256sums_x86_64 = db6f422e95a5754a4e28609119635b307910b4d076b53a5955d79507fdaa21cc
 	source_aarch64 = omawarden-app-aarch64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.7.0-dev-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 557fe0c5810c892b15d10a35657c21223db1c72879bcf15f46098ba83a7f7ccf
+	sha256sums_aarch64 = 43feef8e0646b1766b2c0d9c632e832555a5b6dab560809e570e8154a66267b1
 
 pkgname = omawarden-app-git-bin

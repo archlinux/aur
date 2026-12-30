@@ -1,7 +1,7 @@
 # Maintainer: icyleaf <icyleaf.cn at gmail dot com>
 
 pkgname=omawarden-app-git-bin
-pkgver=0.7.0.dev.20261230.0430
+pkgver=0.7.0.dev.20261230.0442
 pkgrel=1
 pkgdesc="Omawarden desktop app for Bitwarden/Vaultwarden (prebuilt development build)"
 arch=('x86_64' 'aarch64')
@@ -18,9 +18,9 @@ provides=('omawarden-app' 'omawarden-app-dev-bin')
 conflicts=('omawarden-app' 'omawarden-app-dev-bin')
 install='omawarden-policy.install'
 source_x86_64=("omawarden-app-x86_64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.7.0-dev-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('91406ec184b82fce7590b878ee7b581796e9ad20439f92089bde5fedf7f17634')
+sha256sums_x86_64=('db6f422e95a5754a4e28609119635b307910b4d076b53a5955d79507fdaa21cc')
 source_aarch64=("omawarden-app-aarch64.tar.gz::https://github.com/omawarden/omawarden-app/releases/download/dev/omawarden-app-0.7.0-dev-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('557fe0c5810c892b15d10a35657c21223db1c72879bcf15f46098ba83a7f7ccf')
+sha256sums_aarch64=('43feef8e0646b1766b2c0d9c632e832555a5b6dab560809e570e8154a66267b1')
 
 package() {
   local appdir
@@ -38,7 +38,12 @@ package() {
   ln -s /usr/lib/omawarden-app/Omawarden "${pkgdir}/usr/bin/Omawarden"
 
   install -Dm644 "${appdir}/com.icyleaf.omawarden.desktop"     "${pkgdir}/usr/share/applications/com.icyleaf.omawarden.desktop"
-  install -Dm644 "${appdir}/com.icyleaf.omawarden.png"     "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/com.icyleaf.omawarden.png"
+  if [ -f "${appdir}/com.icyleaf.omawarden.svg" ]; then
+    install -Dm644 "${appdir}/com.icyleaf.omawarden.svg"       "${pkgdir}/usr/share/icons/hicolor/scalable/apps/com.icyleaf.omawarden.svg"
+  fi
+  if [ -f "${appdir}/com.icyleaf.omawarden.png" ]; then
+    install -Dm644 "${appdir}/com.icyleaf.omawarden.png"       "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/com.icyleaf.omawarden.png"
+  fi
   # The polkit action belongs to the daemon, which is its subject, and
   # omawarden-bin already installs it. Installing it here too makes pacman
   # abort with a conflicting-files error.
