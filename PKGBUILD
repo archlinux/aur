@@ -4,13 +4,13 @@ pkgname=hqplayer-embedded
 _debpkgver=6.3.2-10
 _debpkgverarm=6.3.2-10
 pkgver=6.3.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Signalyst HQPlayer Embedded
  HQPlayer - the high-end upsampling multichannel software HD-audio player"
 arch=('x86_64' 'aarch64')
 url="http://www.signalyst.com/custom.html"
 license=('custom')
-depends=('alsa-lib' 'glibc' 'libusb-compat' 'flac' 'libgcc' 'libstdc++''zip' 'unzip' 'wavpack' 'openmp' 'mpg123' 'lame' 'libmicrohttpd' 'cairo')
+depends=('alsa-lib' 'glibc' 'libusb-compat' 'flac' 'libgcc' 'libstdc++' 'zip' 'unzip' 'wavpack' 'openmp' 'mpg123' 'lame' 'libmicrohttpd' 'cairo')
 optdepends=('hqplayer-client')
 source=('hqplayerd.service')
 source_x86_64=("https://www.signalyst.com/bins/hqplayerd/resolute/hqplayerd_"$_debpkgver"_amd64.deb")
