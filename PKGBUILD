@@ -1,6 +1,6 @@
 # Maintainer: jakeb-grant
 pkgname=pane-fm-git
-pkgver=0.1.9.r4.g2682e31
+pkgver=0.1.10.r0.g2682e31
 pkgrel=1
 pkgdesc="A themeable file manager built with Tauri and Svelte (unmaintained)"
 arch=('x86_64')
