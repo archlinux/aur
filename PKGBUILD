@@ -1,7 +1,7 @@
 # Maintainer: Nebulosa  <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=3x-ui
-pkgver=3.13.0
+pkgver=3.13.5
 pkgrel=1
 pkgdesc="Xray panel supporting multi-protocol multi-user expire day & traffic & IP limit"
 arch=(aarch64 armv7h i686 x86_64)
@@ -28,19 +28,21 @@ optdepends=(
 )
 options=(!debug)
 source=($url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-b2sums=('1e4e008fc5178821f4c1e571038722e6115f9ec38735c4c9756ba74d82268ddf5be46549868463b412c1ffb470cd45e5abe9bfcf748acfc41b4b6608cdbdcd78')
+b2sums=('b4e7f4095d53be376db35357fff6801cfcbb77a9d897a0e2b6246883f9bdf4a0f7f7d58405b89117a3fb5f6bff1cb139f8b590290fb76577f5cc9adc7337fd66')
 
 prepare() {
   cd $pkgname-$pkgver
-  sed -i 's|:=/usr/local|:=/usr/lib|;s|:=/etc|:=/usr/lib|'                                   ${pkgname:1}.sh
-  sed -i 's|&& legacy_version\( 0\)\?|\&\& echo "Please use AUR helper for this function"|g' ${pkgname:1}.sh
-  sed -i 's|&& uninstall\( 0\)\?|\&\& echo "Please use AUR helper for this function"|g'      ${pkgname:1}.sh
-  sed -i 's|&& update_menu|\&\& echo "Please use AUR helper for this function"|'             ${pkgname:1}.sh
-  sed -i 's|&& update 0$|\&\& echo "Please use AUR helper for this function"|'               ${pkgname:1}.sh
-  sed -i 's|&& update$|\&\& echo "Please use AUR helper for this function"|'                 ${pkgname:1}.sh
 
-  sed -i 's|=/usr/local|=/usr/lib|'                                                          ${pkgname:1:4}.service.arch
-  sed -i '/^ReadWritePaths=/s|$| -/usr/lib/x-ui|'                                            ${pkgname:1:4}.service.arch
+  sed -i -E \
+   -e 's#:=/usr/local#:=/usr/lib#' \
+   -e 's#:=/etc#:=/usr/lib#' \
+   -e 's#&& (legacy_version|uninstall|update_menu|update|install_panel|update_dev)( 0)?[[:blank:]]*$#\&\& echo "Please use AUR helper for this function"#' \
+  ${pkgname:1:4}.sh
+
+  sed -i -E \
+   -e 's#=/usr/local#=/usr/lib#' \
+   -e '/^ReadWritePaths=/s#$# -/usr/lib/x-ui#' \
+  ${pkgname:1:4}.service.arch
 
   cd frontend
   HUSKY=0 npm ci --no-fund

@@ -1,6 +1,6 @@
 pkgbase = 3x-ui
 	pkgdesc = Xray panel supporting multi-protocol multi-user expire day & traffic & IP limit
-	pkgver = 3.13.0
+	pkgver = 3.13.5
 	pkgrel = 1
 	url = https://github.com/MHSanaei/3x-ui
 	arch = aarch64
@@ -22,7 +22,7 @@ pkgbase = 3x-ui
 	optdepends = speedtest-cli: Speedtest by Ookla
 	optdepends = ufw: Firewall Management
 	options = !debug
-	source = https://github.com/MHSanaei/3x-ui/archive/v3.13.0/3x-ui-3.13.0.tar.gz
-	b2sums = 1e4e008fc5178821f4c1e571038722e6115f9ec38735c4c9756ba74d82268ddf5be46549868463b412c1ffb470cd45e5abe9bfcf748acfc41b4b6608cdbdcd78
+	source = https://github.com/MHSanaei/3x-ui/archive/v3.13.5/3x-ui-3.13.5.tar.gz
+	b2sums = b4e7f4095d53be376db35357fff6801cfcbb77a9d897a0e2b6246883f9bdf4a0f7f7d58405b89117a3fb5f6bff1cb139f8b590290fb76577f5cc9adc7337fd66
 
 pkgname = 3x-ui
