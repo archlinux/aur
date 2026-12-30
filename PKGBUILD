@@ -5,7 +5,7 @@
 # Contributor: Sir-Photch <sir-photch@posteo.me>
 
 pkgname=litellm
-pkgver=1.115.1
+pkgver=1.116.0
 pkgrel=1
 pkgdesc='Library to easily interface with LLM API providers.'
 arch=('x86_64' 'aarch64')
@@ -160,12 +160,12 @@ optdepends=('python-nemo-switchyard: switchyard'
 provides=("python-${pkgname}")
 options=('!lto' '!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5a0543a2455a6ec3d4a454edc9204ff499ed45795cbd9237e303cb3e6b880726')
+sha256sums=('8ba5f92827e9892875c47e9c7a590a73d6082dc571389aa7b5f656e158034854')
 
 prepare() {
   cd "$pkgname-$pkgver"
-  # Use the maturin version shipped by Arch
-  sed -i '/^requires = /s/"maturin[<>=!~][^"]*"/"maturin"/' pyproject.toml
+  # Accept the maturin version shipped by Arch
+  sed -i '/^requires = /s/"maturin *[<>=!~][^"]*"/"maturin>=1.0,<2.0"/' pyproject.toml
 }
 
 build() {
