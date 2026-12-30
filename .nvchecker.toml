@@ -1,0 +1,5 @@
+[sirial]
+source = "github"
+github = "tiagolr/sirial"
+use_max_tag = true
+prefix = "v"
