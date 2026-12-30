@@ -6,9 +6,9 @@
 # the MOSS WebAssembly cockpit.
 
 pkgname=moss-suite
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
-pkgdesc="Complete MOSS ecosystem meta-package — MahoragaOS node, MOSS language, Moss Roots coordinator, MOSS-AI runtime & CLI, MOSS Workstation, and MOSS Web Cockpit."
+pkgdesc="Complete MOSS ecosystem meta-package — MahoragaOS node, MOSS v0.8 language & verifier, Moss Roots, MOSS-AI runtime & CLI, MOSS Workstation, and Web Cockpit."
 arch=('any')
 url="https://gitlab.com/Bingusfan360"
 license=('AGPL-3.0-or-later')
@@ -29,13 +29,13 @@ optdepends=(
 package() {
   install -d "$pkgdir/usr/share/doc/$pkgname"
   cat > "$pkgdir/usr/share/doc/$pkgname/README" <<'EOF'
-moss-suite installs the complete MOSS desktop and developer stack:
-  - moss             MahoragaOS agentic node backend
-  - moss-language    MOSS compiler, runtime, stdlib, and Living Law verifier (moss-lang)
-  - moss-roots       Multi-agent coordinator, QR pairing, and host standby/wake daemon
-  - moss-ai          Local MOSS-v5 neural engine and MOSS Studio GUI
-  - moss-ai-cli      Terminal TUI control deck and streaming chat client
-  - moss-workstation Native GTK/WebKit2GTK desktop hub and mcp-daemon QUIC/zstd tunnel
-  - moss-app         Browser-native Rust/Leptos WebAssembly protocol cockpit
+moss-suite 1.1.0 installs the complete MOSS desktop and developer stack:
+  - moss             MahoragaOS agentic node backend (v0.7.3+)
+  - moss-language    MOSS v0.8 compiler, native ELF64/WASM emitters, public registry, and Living Law verifier
+  - moss-roots       Multi-agent coordinator, QR pairing, and host standby/wake daemon (v0.2.0+)
+  - moss-ai          Local MOSS-v5 neural engine and MOSS Studio GUI (v0.4.2+)
+  - moss-ai-cli      Terminal TUI control deck and streaming chat client (v1.0.2+)
+  - moss-workstation Native GTK/WebKit2GTK desktop hub and mcp-daemon QUIC/zstd tunnel (v0.3.0+)
+  - moss-app         Browser-native Rust/Leptos WebAssembly protocol cockpit (v0.1.0+)
 EOF
 }

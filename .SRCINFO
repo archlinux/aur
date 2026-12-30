@@ -1,6 +1,6 @@
 pkgbase = moss-suite
-	pkgdesc = Complete MOSS ecosystem meta-package — MahoragaOS node, MOSS language, Moss Roots coordinator, MOSS-AI runtime & CLI, MOSS Workstation, and MOSS Web Cockpit.
-	pkgver = 1.0.0
+	pkgdesc = Complete MOSS ecosystem meta-package — MahoragaOS node, MOSS v0.8 language & verifier, Moss Roots, MOSS-AI runtime & CLI, MOSS Workstation, and Web Cockpit.
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://gitlab.com/Bingusfan360
 	arch = any
