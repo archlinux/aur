@@ -1,127 +1,68 @@
 # Maintainer: ChHsich <hsichingchang@gmail.com>
 pkgname=note-gen
 _pkgname=note-gen
-pkgver=0.37.1
+pkgver=0.43.0
 pkgrel=1
 pkgdesc="A cross-platform Markdown note-taking application with AI integration (X11/Wayland compatible)"
 arch=('x86_64')
 url="https://github.com/codexu/note-gen"
-license=('MIT')
-depends=('gtk3' 'webkit2gtk-4.1' 'libappindicator-gtk3' 'librsvg' 'libvips' 'libxcb' 'libxrandr' 'dbus' 'pipewire' 'wayland' 'libglvnd' 'glib2' 'mesa' 'sqlite')
+license=('GPL-3.0-only')
+depends=('gtk3' 'webkit2gtk-4.1' 'libappindicator-gtk3' 'librsvg' 'libvips' 'libxcb' 'libxrandr' 'dbus' 'pipewire' 'wayland' 'libglvnd' 'glib2' 'mesa' 'sqlite' 'openssl')
 makedepends=('rust' 'nodejs' 'npm' 'pnpm' 'pkgconf' 'clang')
 checkdepends=('patchelf')
 provides=('note-gen')
 conflicts=('note-gen-bin')
 options=('!strip' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/note-gen-v$pkgver.tar.gz")
-sha256sums=('d9f4a80a39b68b7f322186b24b41bd3864672edc21599071b160901b2d609435')
+sha256sums=('6625f2bb7e35d0ae3a969eeab77721f8bb02a9dad7148ca279846c12b58d33dc')
 
 install=$pkgname.install
 
 prepare() {
+    # Prefer Arch's Node and Rust tools over per-user shims.
+    local PATH="/usr/bin:$PATH"
     cd "$pkgname-$pkgname-v$pkgver"
-    # Set up build environment
-    export npm_config_build_from_source=true
-    export CARGO_HOME="$srcdir/.cargo"
+    # pnpm 11+ ignores package.json's pnpm field. Keep upstream's exact
+    # build approvals and overrides, without replacing workspace members.
+    node <<'NODE'
+const fs = require('node:fs');
+const { onlyBuiltDependencies = [], overrides } = require('./package.json').pnpm ?? {};
+const path = 'pnpm-workspace.yaml';
+const workspace = fs.existsSync(path) ? fs.readFileSync(path, 'utf8') : '';
+const settings = {
+  onlyBuiltDependencies,
+  allowBuilds: Object.fromEntries(onlyBuiltDependencies.map(spec => [spec, true])),
+  overrides,
+  // Upstream releases can reference packages published the same day.
+  minimumReleaseAge: 0,
+};
+const additions = Object.entries(settings)
+  .filter(([key, value]) => value !== undefined && !new RegExp('^' + key + ':', 'm').test(workspace))
+  .map(([key, value]) => key + ': ' + JSON.stringify(value));
+if (additions.length) fs.appendFileSync(path, '\n' + additions.join('\n') + '\n');
+NODE
 
-    # Approve dependency build scripts: pnpm 10 blocks them silently,
-    # pnpm 11 (strictDepBuilds) fails the install outright with
-    # ERR_PNPM_IGNORED_BUILDS. Since 0.37.0 upstream ships its own
-    # pnpm-workspace.yaml (monorepo, packages/*) defining the workspace
-    # members that workspace:* deps resolve against — append our
-    # approvals, never overwrite the file.
-    touch pnpm-workspace.yaml
-    grep -q '^onlyBuiltDependencies:' pnpm-workspace.yaml || cat >> pnpm-workspace.yaml <<'EOF'
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - unrs-resolver
-  - "@parcel/watcher"
-EOF
-    grep -q '^allowBuilds:' pnpm-workspace.yaml || cat >> pnpm-workspace.yaml <<'EOF'
-allowBuilds:
-  esbuild: true
-  sharp: true
-  unrs-resolver: true
-  "@parcel/watcher": true
-EOF
+    # GitHub-hosted runners time out on upstream's rsproxy mirror.
+    # Use crates.io there and leave local builds' source settings intact.
+    if [[ ${GITHUB_ACTIONS:-} == true && -f .cargo/config.toml ]]; then
+        sed -i '/^replace-with = "rsproxy"$/d' .cargo/config.toml
+    fi
 
-    # pnpm 11 no longer reads the "pnpm" field from package.json, so
-    # upstream's pnpm.overrides are ignored — which makes a frozen
-    # install fail with ERR_PNPM_LOCKFILE_CONFIG_MISMATCH and a plain
-    # install re-resolve open specifiers (e.g. @tauri-apps/api >=2.0.0
-    # jumps to 2.11.x and the tauri CLI aborts on the crate/npm version
-    # mismatch). Carry the overrides into pnpm-workspace.yaml, where
-    # pnpm 11 does read them, so the lockfile config matches again.
-    grep -q '^overrides:' pnpm-workspace.yaml || node -e '
-const fs = require("fs");
-const overrides = (JSON.parse(fs.readFileSync("package.json", "utf8")).pnpm || {}).overrides;
-if (overrides) {
-  const lines = ["overrides:"];
-  for (const [k, v] of Object.entries(overrides)) lines.push(`  ${JSON.stringify(k)}: ${JSON.stringify(String(v))}`);
-  fs.appendFileSync("pnpm-workspace.yaml", lines.join("\n") + "\n");
-}'
-
-    # Upstream's monorepo releases reference their own npm packages
-    # published hours earlier; pnpm 11's default supply-chain policy
-    # (minimumReleaseAge) rejects anything published within the last
-    # 24h. The lockfile is frozen (integrity-pinned), so relax the age
-    # policy for this build.
-    grep -q '^minimumReleaseAge:' pnpm-workspace.yaml || \
-        echo 'minimumReleaseAge: 0' >> pnpm-workspace.yaml
-
-    # libspa-sys 0.8.0 pins bindgen 0.69, which cannot lay out
-    # spa_pod_builder from pipewire >= 1.6 headers and emits an opaque
-    # type, breaking the libspa 0.8.0 build. Vendor the crate with the
-    # bindgen requirement bumped until upstream moves xcap (=0.6.0)
-    # past pipewire-rs 0.8. If libspa-sys 0.8.0 is gone from the tree,
-    # the patch is skipped (pointing [patch] at nothing breaks cargo).
     cd src-tauri
-    cargo fetch || return 1
-    local crate_src=""
-    local reg
-    for reg in "$CARGO_HOME"/registry/src/*/libspa-sys-0.8.0; do
-        [ -d "$reg" ] && crate_src="$reg" && break
-    done
-    if [ -z "$crate_src" ]; then
-        # cargo fetch downloads .crate archives without necessarily
-        # extracting them to registry/src; extract the archive ourselves
-        local cache
-        for cache in "$CARGO_HOME"/registry/cache/*/libspa-sys-0.8.0.crate; do
-            [ -f "$cache" ] || continue
-            rm -rf vendor && mkdir -p vendor
-            tar xf "$cache" -C vendor
-            mv vendor/libspa-sys-0.8.0 vendor/libspa-sys
-            crate_src="vendor/libspa-sys"
-            break
-        done
-    fi
-    if [ -n "$crate_src" ] && [ "$crate_src" != "vendor/libspa-sys" ]; then
-        rm -rf vendor && mkdir -p vendor
-        cp -r "$crate_src" vendor/libspa-sys
-    fi
-    if [ -n "$crate_src" ]; then
-        rm -f vendor/libspa-sys/.cargo-checksum.json
-        sed -i 's/version = "0.69"/version = "0.72"/' vendor/libspa-sys/Cargo.toml
-        grep -q 'patch.crates-io' Cargo.toml || \
-            printf '\n[patch.crates-io]\nlibspa-sys = { path = "vendor/libspa-sys" }\n' >> Cargo.toml
-    fi
-    cd ..
+    export CARGO_HOME="$srcdir/.cargo"
+    cargo fetch --locked
 }
 
 build() {
+    local PATH="/usr/bin:$PATH"
     cd "$pkgname-$pkgname-v$pkgver"
     export CARGO_HOME="$srcdir/.cargo"
     export npm_config_build_from_source=true
 
-    # Build strictly following upstream tauri-action approach
-    # 1. Install frontend dependencies. --frozen-lockfile installs the
-    # locked tree as-is: plain install re-resolves open specifiers and
-    # the newer @tauri-apps/* packages then fail tauri's npm/crate
-    # version consistency check.
-    pnpm install --frozen-lockfile
+    # Use Arch's Node headers for node-gyp.
+    export npm_config_nodedir=/usr
 
-    # 2. Build Tauri application (tauri will handle beforeBuildCommand automatically)
+    pnpm install --frozen-lockfile
     pnpm tauri build --no-bundle
 }
 
@@ -202,6 +143,8 @@ WRAPPER_EOF
 
     # Install icons - based on actual source code structure
     cd ..
+
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
     # Install existing icon sizes (according to actual source files)
     for size in 32x32 64x64 128x128; do
