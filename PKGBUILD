@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A feature-rich terminal wikipedia client"
 
-pkgver=4.2.0
+pkgver=4.2.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ depends=('glibc' 'libgcc')
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('e3e8ff14d72410abdbeec63ce5dde0a596e7e99284cd53263858a2cbefa785e0')
+sha256sums_x86_64=('89bad0d43ae34fad3186f5d5d82cd4f295037ed6e5527d8af904ec273217be52')
 
 
 build() {
