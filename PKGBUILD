@@ -2,7 +2,7 @@
 
 _pkgname=xermius
 pkgname=${_pkgname}-bin
-pkgver=1.2.4
+pkgver=1.2.5
 pkgrel=1
 pkgdesc="Xermius - Easy SSH Client"
 arch=('x86_64')
@@ -32,7 +32,7 @@ conflicts=("${_pkgname}")
 options=('!strip')
 
 source_x86_64=("${_pkgname}-${pkgver}.deb::https://app.xermius.com/storage/downloads/xermius_${pkgver}_amd64.deb")
-sha512sums_x86_64=('f99186dc96f5fb08e7b0fbd84491587a8232cc66cb2c3b841befb8b2e600b6c0c569c8b9e29196b8992f9e63c03ab0638e1ce678b050a5a07c6b32d52d04dbc3')
+sha512sums_x86_64=('d1b13ac7331975ea3c737d54c84e3d9875849048a4929942cd23a17960796f0fe8365eccf6f63a07b77da6588c733013040a81b1fa53c8202bd1c50d255f273c')
 
 package() {
     cd "${pkgdir}"
