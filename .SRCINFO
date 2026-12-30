@@ -1,6 +1,6 @@
 pkgbase = portr-bin
 	pkgdesc = Expose local http, tcp or websocket connections to the public internet
-	pkgver = 2.1.1
+	pkgver = 2.2.2
 	pkgrel = 1
 	url = https://github.com/amalshaji/portr
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = portr-bin
 	provides = portr
 	conflicts = portr
 	options = !debug
-	source_x86_64 = portr-bin-2.1.1-x86_64.zip::https://github.com/amalshaji/portr/releases/download/v2.1.1/portr_2.1.1_Linux_x86_64.zip
-	sha256sums_x86_64 = e8c8d8796bcfbe8260d412a9d2557d3d87126d428e35a4ff32a3deb58d76baf9
-	source_aarch64 = portr-bin-2.1.1-aarch64.zip::https://github.com/amalshaji/portr/releases/download/v2.1.1/portr_2.1.1_Linux_arm64.zip
-	sha256sums_aarch64 = 2fbef257a37aea7940b8a1f059603e734163b5fc355887c538e8721ccf91b7ec
+	source_x86_64 = portr-bin-2.2.2-x86_64.zip::https://github.com/amalshaji/portr/releases/download/v2.2.2/portr_2.2.2_Linux_x86_64.zip
+	sha256sums_x86_64 = 08d578f260c0bde8964170361fccdaca721f2a74d98017fd0f41119757c45650
+	source_aarch64 = portr-bin-2.2.2-aarch64.zip::https://github.com/amalshaji/portr/releases/download/v2.2.2/portr_2.2.2_Linux_arm64.zip
+	sha256sums_aarch64 = e2f645cfae2176473d4dd24d4f9fd8a184f8114b4d3c1a577eb278b176d40b11
 
 pkgname = portr-bin
