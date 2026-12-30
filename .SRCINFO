@@ -1,18 +1,24 @@
 pkgbase = md4x-git
 	pkgdesc = Fast and small markdown parser and renderer
-	pkgver = v0.0.25.r0.g86c249f
-	pkgrel = 2
+	pkgver = v0.0.30.r0.gadc9733
+	pkgrel = 1
 	url = https://github.com/unjs/md4x
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = zig
 	makedepends = git
 	depends = glibc
 	provides = md4x
 	conflicts = md4x
 	conflicts = md4x-bin
+	noextract = libyaml-893682bb98d5ed663a3e314c46dceaf9b1c8802f.tar.gz
 	source = git+https://github.com/unjs/md4x.git
+	source = libyaml-893682bb98d5ed663a3e314c46dceaf9b1c8802f.tar.gz::https://github.com/yaml/libyaml/archive/893682bb98d5ed663a3e314c46dceaf9b1c8802f.tar.gz
 	sha256sums = SKIP
+	sha256sums = cea3d824d5a68053840fd9fb280f7dd784518a67bf0e3fc55eabb9cf9f25e20d
+	source_x86_64 = https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz
+	sha256sums_x86_64 = 70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00
+	source_aarch64 = https://ziglang.org/download/0.16.0/zig-aarch64-linux-0.16.0.tar.xz
+	sha256sums_aarch64 = ea4b09bfb22ec6f6c6ceac57ab63efb6b46e17ab08d21f69f3a48b38e1534f17
 
 pkgname = md4x-git
