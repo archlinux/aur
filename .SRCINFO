@@ -1,6 +1,6 @@
 pkgbase = anycpc
 	pkgdesc = Amstrad CPC emulator
-	pkgver = 1.0.5
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/freanux/anycpc
 	arch = x86_64
@@ -15,7 +15,8 @@ pkgbase = anycpc
 	depends = qt6-svg
 	depends = sdl2-compat
 	depends = zlib
-	source = anycpc-1.0.5.tar.gz::https://github.com/freanux/anycpc/archive/refs/tags/v1.0.5.tar.gz
-	sha256sums = f0bd0d8649bdb4dc962e6032da43443c6abb4c11e22ca089e3893768aa24aa60
+	options = lto
+	source = anycpc-1.1.0.tar.gz::https://github.com/freanux/anycpc/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = f33b19a2e12017c5136cf8972ae1136f98b1ffb9f110c1ca8da8d75f8a84a447
 
 pkgname = anycpc
