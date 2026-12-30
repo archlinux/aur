@@ -2,7 +2,7 @@
 # Maintainer: Gaurav Gosain <itsgauravgosain@gmail.com>
 
 pkgname='tuios-plot-bin'
-pkgver=0.13.3
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='Draw charts in the terminal from CSV, TSV or JSON'
 url='https://tuios.dev/'
@@ -12,13 +12,13 @@ provides=('tplot')
 conflicts=('tplot')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tplot_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('706889045d5713549c7ee3fc81e4b3eacfcc0b7afbdeb287295d48be0b642920')
+sha256sums_aarch64=('b9b046a1299260160b6a626c41635e9ff77da841afe7d0717ffdce4f35f4d927')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tplot_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('674c4f0a3fd4831d32a7359f2898aaef40f07d5e57f3a4f68b5a32ea91898050')
+sha256sums_x86_64=('fe63b66ef917b182b4a6c670e3b5df09d1bf990b4ab53468e88fa7665d9c6a2c')
 
 package() {
-  install -Dm755 "./tplot" "${pkgdir}/usr/bin/tplot"
+  install -Dm555 "./tplot" "${pkgdir}/usr/bin/tplot"
   install -Dm644 "./LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "./README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
