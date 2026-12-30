@@ -4,8 +4,8 @@
 pkgname=moc-tomaszg
 pkgver=2.6alpha3.r3005.r285.ff91772
 _commit=ff9177249273b233f61dc132abbce83e0388a344
-pkgrel=1
-pkgdesc="An ncurses console audio player designed to be powerful and easy to use - upstream fork with experimental features"
+pkgrel=2
+pkgdesc="An ncurses console audio player designed to be powerful and easy to use - fork with experimental features (e.g. PulseAudio, MPRIS, ratings)"
 arch=('x86_64')
 url="https://gitlab.com/tomaszg/mocp"
 license=('GPL-2.0-or-later AND GPL-3.0-or-later')
