@@ -1,6 +1,6 @@
 pkgbase = serv-cli
-	pkgdesc = A fast, single-binary static file server with a built-in file browser and viewers
-	pkgver = 0.7.0
+	pkgdesc = Self-hosted file server with a web file browser, uploads and WebDAV
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/codemonkey800/serv
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = serv-cli
 	conflicts = serv-cli-bin
 	conflicts = serv-bin
 	options = !lto
-	source = serv-cli-0.7.0.tar.gz::https://github.com/codemonkey800/serv/releases/download/v0.7.0/source.tar.gz
-	sha256sums = a850007e627ef73a7df1328ed085e729b92dee25700ee643bbc28a2b788db9bf
+	source = serv-cli-0.8.0.tar.gz::https://github.com/codemonkey800/serv/releases/download/v0.8.0/source.tar.gz
+	sha256sums = ee954115ca53ab47a93de2a0b89d1eddd8e85fa2cb3ef7e01800cdcc46208eba
 
 pkgname = serv-cli
