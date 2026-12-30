@@ -1,6 +1,6 @@
 pkgbase = fastwc-bin
 	pkgdesc = fastwc, a fast wc rewrite, prebuilt binary
-	pkgver = 47
+	pkgver = 48
 	pkgrel = 1
 	url = https://github.com/CallMeAlphabet/fastwc
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = fastwc-bin
 	depends = gcc-libs
 	provides = fastwc
 	conflicts = fastwc
-	source = fastwc-47::https://github.com/CallMeAlphabet/fastwc/releases/download/latest/fastwc-x86_64-linux-musl
-	source = fastwc-47.sha256::https://github.com/CallMeAlphabet/fastwc/releases/download/latest/fastwc-x86_64-linux-musl.sha256
-	sha256sums = 018f3f9608eb0f5cb2d2229e94053fa0dfc10b3358f4be070684d29864aade98
-	sha256sums = 897e27887d9e8e4f3f7f285475e4d2cd25aec92d336d76e4b516261b5b888f05
+	source = fastwc-48::https://github.com/CallMeAlphabet/fastwc/releases/download/latest/fastwc-x86_64-linux-musl
+	source = fastwc-48.sha256::https://github.com/CallMeAlphabet/fastwc/releases/download/latest/fastwc-x86_64-linux-musl.sha256
+	sha256sums = 84b8d8ce4f79894835a89eb88796cf8406f4972766cf6e050b9740ef9126b705
+	sha256sums = 601c6961a7febad91988dc0056ea25cc9ec451fc29eb0ac41cf6598b4fd6c084
 
 pkgname = fastwc-bin
