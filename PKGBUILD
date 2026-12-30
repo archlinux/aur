@@ -1,7 +1,7 @@
 # nimbra-bin
-# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libEGL/libwayland-client/libwayland-egl and /usr/bin/bwrap + /usr/bin/xdg-dbus-proxy sandbox helpers, from nimbra 0.1.90 deb, resolved against core+extra 2026-12-29; license from payload copyright/metainfo (GPL-3.0-or-later)
+# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libEGL/libwayland-client/libwayland-egl and /usr/bin/bwrap + /usr/bin/xdg-dbus-proxy sandbox helpers, from nimbra 0.1.91 deb, resolved against core+extra 2026-12-30; license from payload copyright/metainfo (GPL-3.0-or-later)
 pkgname=nimbra-bin
-pkgver=0.1.90
+pkgver=0.1.91
 pkgrel=1
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
@@ -59,7 +59,7 @@ options=('!strip' '!debug')
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('bd0f145b8edee0f5b69083759b8be7e355e6a2fda3fa0abc77b47e775be224eb')
+sha256sums=('a33236bc48a69ec05f7dd69f31c287c0f4630b748486f76affaee08a39202b20')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"

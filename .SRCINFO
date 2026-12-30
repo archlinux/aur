@@ -1,6 +1,6 @@
 pkgbase = nimbra-bin
 	pkgdesc = A calm, fast email client
-	pkgver = 0.1.90
+	pkgver = 0.1.91
 	pkgrel = 1
 	url = https://nimbra.me
 	arch = x86_64
@@ -57,7 +57,7 @@ pkgbase = nimbra-bin
 	conflicts = nimbra
 	options = !strip
 	options = !debug
-	source = nimbra_0.1.90_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.90/nimbra_0.1.90_amd64.deb
-	sha256sums = bd0f145b8edee0f5b69083759b8be7e355e6a2fda3fa0abc77b47e775be224eb
+	source = nimbra_0.1.91_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.91/nimbra_0.1.91_amd64.deb
+	sha256sums = a33236bc48a69ec05f7dd69f31c287c0f4630b748486f76affaee08a39202b20
 
 pkgname = nimbra-bin
