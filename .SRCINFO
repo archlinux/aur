@@ -1,0 +1,16 @@
+pkgbase = perl-sql-abstract-xs
+	pkgdesc = Very fast SQL generation
+	pkgver = 1.02
+	pkgrel = 1
+	url = https://metacpan.org/release/SQL-Abstract-XS
+	arch = i686
+	arch = x86_64
+	license = Artistic-2.0
+	license = GPL-1.0-or-later
+	depends = perl>=5.016
+	options = !emptydirs
+	source = http://search.cpan.org/CPAN/authors/id/S/SR/SRI/SQL-Abstract-XS-1.02.tar.gz
+	md5sums = cb09d6b1e6e1cf315eb269a4007f6a94
+	sha512sums = 0861eac6705284f622f1b6b106b0e66843beb9d9f94d809f8f3689831750dcb8e58de68ee38b5cd3300d4dcdecfa55f46ef4dc3d48ac2e3d1e5d821159f6d307
+
+pkgname = perl-sql-abstract-xs
