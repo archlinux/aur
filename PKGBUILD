@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=code-index-mcp-bin
-pkgver=1.29.0
+pkgver=1.29.1
 pkgrel=1
 pkgdesc="Code index MCP server with tree-sitter AST for many languages, including 1C/BSL"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Regsorm/code-index-mcp/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/code-index-linux-x64.tar.gz")
 sha256sums=('7e32822f6b8fc59ca4269cfc3fbb54aa7001da3833c506b695e2bdbfcabafe8b')
-sha256sums_x86_64=('b597a706984bd9764ea015d14461402ff5adc42808e04ee4349825c91d28c5b9')
+sha256sums_x86_64=('ac9e6da586d06842282c51782b04bedaa5ce66e2a2bb311a482ac1c7ad155c5d')
 
 package() {
   install -Dm755 "code-index" "${pkgdir}/usr/bin/code-index"
