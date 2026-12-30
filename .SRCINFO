@@ -1,13 +1,14 @@
 pkgbase = soapnuke
 	pkgdesc = A Tool for integrated Quality Control and Preprocessing on FASTQ or BAM/CRAM files http://dx.doi.org/10.5524/100361
 	pkgver = 2.1.9
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/BGI-flexlab/SOAPnuke
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = make
 	makedepends = bc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	depends = glibc
 	source = https://github.com/BGI-flexlab/SOAPnuke/archive/refs/tags/SOAPnuke2.1.9.tar.gz

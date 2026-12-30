@@ -2,13 +2,13 @@
 pkgname=soapnuke
 pkgver=2.1.9
 _pkgname=SOAPnuke
-pkgrel=1
+pkgrel=3
 pkgdesc="A Tool for integrated Quality Control and Preprocessing on FASTQ or BAM/CRAM files \
 	 http://dx.doi.org/10.5524/100361"
 url="https://github.com/BGI-flexlab/SOAPnuke"
 license=('GPL-3.0-only')
 arch=('x86_64')
-depends=('gcc-libs' 'zlib' 'glibc')
+depends=('libgcc' 'libstdc++' 'zlib' 'glibc')
 makedepends=('make' 'bc')
 source=("${url}/archive/refs/tags/${_pkgname}${pkgver}.tar.gz"
 	"${pkgname}_2.1.9.patch::https://github.com/BGI-flexlab/SOAPnuke/pull/68.patch")
