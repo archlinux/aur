@@ -1,6 +1,6 @@
 pkgbase = scratchbuf
 	pkgdesc = Persistent Emacs *scratch* buffer for Linux (GTK4/libadwaita + Unix CLI) with inline math, optional Emacs injection & zero-server P2P sync
-	pkgver = 1.1.0
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://theesfeld.net
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = scratchbuf
 	optdepends = emacs: opt-in live injection into the Emacs *scratch* buffer
 	provides = scratchbuf
 	conflicts = scratchbuf-git
-	source = scratchbuf-1.1.0.tar.gz::https://github.com/theesfeld/scratchbuf-linux/archive/refs/tags/v1.1.0.tar.gz
+	source = scratchbuf-1.1.1.tar.gz::https://github.com/theesfeld/scratchbuf-linux/archive/refs/tags/v1.1.1.tar.gz
 	source = scratchbuf-core-2.1.0.tar.gz::https://github.com/theesfeld/scratchbuf-ios/archive/refs/tags/v2.1.0.tar.gz
-	sha256sums = 7a13096fe90986c21f6210a82d799b47f291438e5179be0b6a9e21cad8bf37f9
+	sha256sums = 644a72b6a605e9f9c84b5424bc8c82c7ab3260e97f08d7c66d5b97eeec394f5b
 	sha256sums = 5e5d8da6b5bef4eaf0ab21f8a176f46ce0103b91c5ec5c8bb23521c366065af8
 
 pkgname = scratchbuf
