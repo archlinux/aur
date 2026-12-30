@@ -1,0 +1,6 @@
+[pam-fprint-polkit]
+source = "github"
+github = "ihipop/pam-fprint-polkit"
+use_max_release = true
+include_regex = 'v[0-9]+(\.[0-9]+)*'
+prefix = "v"
