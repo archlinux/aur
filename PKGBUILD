@@ -17,7 +17,7 @@
 # is an absolute symlink — safe by design.
 
 pkgname=c0wrk-cuda
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc='Desktop AI coding-agent built with Wails (Go + React) — CUDA flavor, upstream release binaries'
 arch=(x86_64)
@@ -33,10 +33,10 @@ options=(!strip)
 # entry is local. Kept on single lines — bump-release.sh rewrites these arrays
 # wholesale.
 source=("LICENSE::$url/raw/v$pkgver/LICENSE" 'c0wrk.desktop' 'c0wrk.png')
-sha256sums=('26a0f4863f365c987a6762b0a48e987136543118989b2f00f2d57c70a45ffd15' '817980d6896b98a304ade9b151125408e83bdc00c0e7f006eb5f6d7bb486fe62' '7004f261089ce6744435156a4c6952e2d4d87ad6eec1a1a9af347ae6a1f76938')
+sha256sums=('26a0f4863f365c987a6762b0a48e987136543118989b2f00f2d57c70a45ffd15' '817980d6896b98a304ade9b151125408e83bdc00c0e7f006eb5f6d7bb486fe62' '9a360f641a6ae2801d2a3e47a1ff093808c2d3623d67d6b33c4b5b8555c8f34c')
 
 source_x86_64=("c0wrk-desktop-$pkgver-linux-amd64-cuda13.tar.gz::$url/releases/download/v$pkgver/c0wrk-desktop-linux-amd64-cuda13.tar.gz")
-sha256sums_x86_64=('229d8da53a93e2a9a3c09c1b451e588b86ac1601adcdee4e6af4e5d8b5b47fa9')
+sha256sums_x86_64=('2751ca69b7d1651b18e02fe5a361fddb85d14ac370b6c2ca48b17f8074956aa6')
 
 package() {
   cd "$srcdir"
