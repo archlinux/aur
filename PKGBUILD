@@ -5,7 +5,7 @@ _pkgname=tirith
 pkgname=${_pkgname}-bin
 pkgdesc='Terminal security - catches homograph attacks, pipe-to-shell, ANSI injection'
 
-pkgver=0.5.4
+pkgver=0.5.5
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -35,16 +35,16 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"powershell-${pkgver}.hook::${_urlraw}/crates/tirith/assets/shell/lib/powershell-hook.ps1")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}.tar.gz")
-sha256sums=('683332b00b288243a20f4c77b7034ceee891128eaa0267c25db4cf2ef3286500'
+sha256sums=('9d282308d80abc0eec40f479e42a8ddb9accb796620d057fc7f6b33d1dce86ce'
             '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
             '0fee41415c73ff61505504e6e651bf0ccba8165ad7f38763643c278529bb6025'
-            '9b60d0631c93fd0ec45d6adb505b32e98dc2da60716bdd15ac2c9cb9c65782f6'
-            'ec9c3b941482f71c71fcf2418975c2bb4be0c000b1dd4b4a8df280de18257395'
-            '70dc323673c8a62f16baad49403aa2a1dedff2981bdf6dda2a67c657e197a6a4'
+            '12f2ceacc469bb7993f8afedcab5c724bad5d6de13a7811f4ed68246fc738de2'
+            '6f31c79d6c851ecbc05bfbcb542bb40a719942b4902238a1af89ef11815828a6'
+            '90ec90a3a8a4e3651949b08c1082ad427ad6fd1da7591199367c0fb8e36b6916'
             '76b8e3efdd4654bfabd69dd7a911ed244dd0ea2654f121cb2aa77d704eaebde0'
             '79e203468284c10389535218e5b8eaadb3a2b0cb1fa77d699a952d75a013a8eb')
-sha256sums_x86_64=('78356ae13f7d41e41458e6ec4c512f214dd05b39e0e61595d55a868ec4ee8ff8')
-sha256sums_aarch64=('3b43029c3d009213f9f6985b20bcd64344c9a39c982be574e1245a4d5a353329')
+sha256sums_x86_64=('66c9f98c811465d8ff9a9cf589de4bb8a5e796230e66a13756fecb697a428c38')
+sha256sums_aarch64=('e7bfb2312e4b8814b572987d188bfe175e4bd40ea6abd6b7a16e793c9b8ecb7a')
 
 
 package() {
