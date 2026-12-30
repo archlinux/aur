@@ -1,6 +1,6 @@
 pkgbase = rufina
 	pkgdesc = Rufus-style bootable USB creator for Linux ISOs, disk images and Windows 10/11 installers
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/BloodshedRomance/rufina
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = rufina
 	depends = udisks2
 	optdepends = exfatprogs: format sticks as exFAT
 	optdepends = ntfsprogs: format sticks as NTFS
-	source = https://github.com/BloodshedRomance/rufina/releases/download/v0.1.0/rufina-0.1.0.tar.gz
-	sha256sums = 246e66bf1435d6c5b61346aec9db6b410485355d900a548e9737aa3a5b7f8e71
+	source = https://github.com/BloodshedRomance/rufina/releases/download/v0.1.1/rufina-0.1.1.tar.gz
+	sha256sums = 57d464770bd68f873517a1e5939f72d316234cce7e44b80953aded4ffe2526fd
 
 pkgname = rufina

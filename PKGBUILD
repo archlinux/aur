@@ -1,6 +1,6 @@
 # Maintainer: BloodshedRomance
 pkgname=rufina
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Rufus-style bootable USB creator for Linux ISOs, disk images and Windows 10/11 installers"
 arch=(any)
@@ -10,7 +10,7 @@ depends=(dosfstools hicolor-icon-theme pyside6 python python-jeepney udisks2)
 optdepends=('exfatprogs: format sticks as exFAT'
             'ntfsprogs: format sticks as NTFS')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('246e66bf1435d6c5b61346aec9db6b410485355d900a548e9737aa3a5b7f8e71')
+sha256sums=('57d464770bd68f873517a1e5939f72d316234cce7e44b80953aded4ffe2526fd')
 
 package() {
   cd "$pkgname-$pkgver"
