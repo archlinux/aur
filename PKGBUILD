@@ -2,7 +2,7 @@
 pkgname=mootool-next-bin
 _pkgname=MooTool-Next-Electron
 _debname=com.rememberber.mootool.next.electron
-pkgver=1.6.0
+pkgver=1.6.1
 _electronversion=43
 pkgrel=1
 pkgdesc="Handy tool set for developers."
@@ -25,10 +25,10 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('99aaedc3b3e2ee93dd8dc1aade73353505478cd548f2d25779a5cd7291ce3e45'
-			'91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333'
-			'6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
-			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
+sha256sums=('2b34525531ae73f042717a9989cb5b4fbb573b5a872f169bbfb1a54a42effd51'
+            '91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333'
+            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
