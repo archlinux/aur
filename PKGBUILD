@@ -5,7 +5,7 @@
 pkgname=wlpipes
 # Keep in step with .version in build.zig.zon, and tag the release to match.
 pkgver=0.1.5
-pkgrel=1
+pkgrel=2
 pkgdesc="The Windows 95 3D Pipes screensaver, as a native Wayland client"
 arch=('x86_64')
 url="https://github.com/dragonruler1000/wlpipes"
@@ -19,15 +19,18 @@ options=('!debug')
 # Pinned to the release tag rather than a branch, so a given pkgver always
 # builds the same source. SKIP is the norm for a git source: the tag is what
 # fixes the revision, not a checksum over a tarball GitHub regenerates.
-source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('SKIP')
+source=("$pkgname::git+$url.git#tag=v$pkgver"
+        'translate-c-archive.patch')
+sha256sums=('SKIP'
+            '61dc76468321505059da32e126ffe0a132b8e31fdd1e597d7035d72a7db4da43')
 
 prepare() {
 	cd "$srcdir/$pkgname"
 
-	# Zig resolves the zig-wayland dependency over the network. Doing it here
-	# keeps build() offline, which is where makepkg expects the network to be
-	# unavailable.
+	# Fetch the pinned translate-c archive while Codeberg's Git endpoint fails.
+	patch -Np1 -i "$srcdir/translate-c-archive.patch"
+
+	# Fetch Zig dependencies here to keep build() offline.
 	export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache"
 	zig build --fetch
 }
