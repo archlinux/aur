@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=audio-tagger-git
 _pkgname=audio-tagger
-pkgver=0.1.0_r1_gd047e6e
+pkgver=0.1.0_r2_g52109cf
 pkgrel=1
 pkgdesc='Tag editor for audio files in the style of Mp3tag, with a command line tool (git version)'
 arch=('x86_64' 'aarch64')
