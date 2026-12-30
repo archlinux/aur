@@ -1,26 +1,26 @@
 pkgbase = lib32-vmaf
-	pkgdesc = Perceptual video quality assessment algorithm based on multi-method fusion (32 bit)
-	pkgver = 3.0.0
+	pkgdesc = Perceptual video quality assessment algorithm based on multi-method fusion (32-bit)
+	pkgver = 3.2.1
 	pkgrel = 1
 	url = https://github.com/Netflix/vmaf/
 	arch = x86_64
-	license = BSD
+	license = BSD-2-Clause-Patent
+	makedepends = lib32-gcc-libs
+	makedepends = lib32-glibc
 	makedepends = meson
-	makedepends = ninja
 	makedepends = nasm
-	depends = vmaf>=3.0.0
-	depends = lib32-gcc-libs
-	source = https://github.com/Netflix/vmaf/archive/v3.0.0/vmaf-3.0.0.tar.gz
-	sha256sums = 7178c4833639e6b989ecae73131d02f70735fdb3fc2c7d84bc36c9c3461d93b1
+	makedepends = vim
+	source = https://github.com/Netflix/vmaf/archive/v3.2.1/vmaf-3.2.1.tar.gz
+	sha256sums = 5df7386911bc15fd1ca783132528748d219768ae4fc5f8e0b61184f041648092
 
 pkgname = lib32-vmaf
-	pkgdesc = Perceptual video quality assessment algorithm based on multi-method fusion (32 bit)
-	depends = vmaf
 	depends = lib32-gcc-libs
-	depends = lib32-libvmaf
+	depends = lib32-glibc
+	depends = lib32-libvmaf=3.2.1
 
 pkgname = lib32-libvmaf
-	pkgdesc = Perceptual video quality assessment algorithm based on multi-method fusion - library (32 bit)
-	depends = vmaf
+	pkgdesc = Perceptual video quality assessment algorithm based on multi-method fusion - library (32-bit)
 	depends = lib32-gcc-libs
-	provides = lib32-vmaf
+	depends = lib32-glibc
+	depends = vmaf>=3.2.1
+	provides = lib32-vmaf=3.2.1
