@@ -2,7 +2,7 @@
 
 _appname=phonetrack
 pkgname="nextcloud-app-$_appname"
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Phone tracker and location sharer for Nextcloud"
 arch=('any')
@@ -11,7 +11,7 @@ license=('AGPL-3.0-or-later')
 makedepends=('composer' 'npm' 'rsync' 'yq')
 groups=('nextcloud-apps')
 source=("$_appname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha512sums=('7eedccdb413428988e05813542fa633bcb7be9952b16827868ea341cd9e6b346f3faa590845c29c3133befd1e276c3d0a626d4fd7fb45663a9357a4c85f10cdf')
+sha512sums=('372930d4dc556d0d420eab06859d4ff87f319f6b788197590a8256675f9e23ea6ceff94de0061c7f234c605d60c6b50b5384fbb5def0bfae2271a7f828946c64')
 
 prepare() {
     cd "$srcdir/$_appname-$pkgver"
