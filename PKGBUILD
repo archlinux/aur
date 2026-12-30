@@ -8,7 +8,7 @@
 pkgname=neomusic
 # Mirrors neomusic.version in gradle.properties; VersionSyncTest fails if the two disagree.
 # A repackage of the same app version bumps pkgrel, not pkgver.
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Retro CD-player music app with a cyberpunk LCD UI"
 url="https://neomusic.tashila.me"
@@ -23,7 +23,7 @@ options=('!strip')  # the app image is a jlink runtime; re-stripping it can brea
 # Desktop releases are tagged linux-v<ver>: the repo's v* tags belong to the Android app.
 _release="https://github.com/tashilapathum/NeoMusic/releases/download/linux-v$pkgver"
 source=("$_release/$pkgname-$pkgver-linux-$CARCH.tar.gz")
-sha256sums=('1601a659a41913976f224871cc0179370831ef93d88dd3191fc79cd20bb69ae1')
+sha256sums=('84a061288446e81ff9ae13ecdb453882da9cb5e3558b3b79c436cdf2e68556d3')
 
 package() {
   # The tarball is already the installed tree: /opt/neomusic, the /usr/bin/neomusic wrapper, the
