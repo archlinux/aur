@@ -1,6 +1,6 @@
 pkgbase = weq-bin
 	pkgdesc = QQ NT 本地聊天记录解密、导出、查看与年度报告
-	pkgver = 2.8.13
+	pkgver = 2.8.14
 	pkgrel = 1
 	url = https://github.com/DevvveQ/WeQ
 	install = weq-bin.install
@@ -27,15 +27,15 @@ pkgbase = weq-bin
 	options = !debug
 	source_x86_64 = weq.sh
 	source_x86_64 = weq.desktop
-	source_x86_64 = https://github.com/DevvveQ/WeQ/releases/download/v2.8.13/weQ-2.8.13-linux-x64.tar.gz
+	source_x86_64 = https://github.com/DevvveQ/WeQ/releases/download/v2.8.14/weQ-2.8.14-linux-x64.tar.gz
 	sha256sums_x86_64 = a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19
 	sha256sums_x86_64 = e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5
-	sha256sums_x86_64 = 547803ab6d35aaf1e98fca4bf9de2ce75c8c718858c0db15fac97313dd0bfa7d
+	sha256sums_x86_64 = 387c856e8a93795ca181e1bb2025f17ee3d11f49bbb4b9550fce3464ad7246c0
 	source_aarch64 = weq.sh
 	source_aarch64 = weq.desktop
-	source_aarch64 = https://github.com/DevvveQ/WeQ/releases/download/v2.8.13/weQ-2.8.13-linux-arm64.tar.gz
+	source_aarch64 = https://github.com/DevvveQ/WeQ/releases/download/v2.8.14/weQ-2.8.14-linux-arm64.tar.gz
 	sha256sums_aarch64 = a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19
 	sha256sums_aarch64 = e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5
-	sha256sums_aarch64 = 3332c33d18be6a7f1e4437ba60de14ded2ba8a75598c1057330096a293096aed
+	sha256sums_aarch64 = 8e47a0b16845e14c2adcc511ea231721a4879a4bb7e29ff6a3550a1342e65771
 
 pkgname = weq-bin
