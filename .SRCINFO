@@ -1,6 +1,6 @@
 pkgbase = clash-phoenix-bin
 	pkgdesc = Native GPUI desktop interface for Mihomo
-	pkgver = 2.9.0
+	pkgver = 2.9.1
 	pkgrel = 1
 	url = https://github.com/luminebitten/clash-phoenix
 	install = pre-remove.sh
@@ -19,11 +19,11 @@ pkgbase = clash-phoenix-bin
 	depends = vulkan-icd-loader
 	depends = wayland
 	depends = xdg-utils
-	provides = clash-phoenix=2.9.0
+	provides = clash-phoenix=2.9.1
 	conflicts = clash-phoenix
 	options = !strip
 	options = !debug
-	source = https://github.com/luminebitten/clash-phoenix/releases/download/v2.9.0/Clash.Phoenix-2.9.0-archlinux-x86_64.tar.gz
-	sha256sums = 40ad91bc5a4ab0a24fcb1fe66a1d81a7dbf8fe457a66ef24656ea02be4e87e68
+	source = https://github.com/luminebitten/clash-phoenix/releases/download/v2.9.1/Clash.Phoenix-2.9.1-archlinux-x86_64.tar.gz
+	sha256sums = f6231393a460161fd3c653871770294bd2ac28ee96c14369b77563253947d016
 
 pkgname = clash-phoenix-bin

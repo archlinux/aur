@@ -1,7 +1,7 @@
 # Maintainer: Clash Phoenix contributors <noreply@github.com>
 # Template: scripts/release/arch-package.sh fills in pkgver and sha256sums.
 pkgname=clash-phoenix-bin
-pkgver=2.9.0
+pkgver=2.9.1
 pkgrel=1
 pkgdesc='Native GPUI desktop interface for Mihomo'
 arch=('x86_64')
@@ -15,7 +15,7 @@ conflicts=('clash-phoenix')
 options=('!strip' '!debug')
 install=pre-remove.sh
 source=("$url/releases/download/v$pkgver/Clash.Phoenix-$pkgver-archlinux-x86_64.tar.gz")
-sha256sums=('40ad91bc5a4ab0a24fcb1fe66a1d81a7dbf8fe457a66ef24656ea02be4e87e68')
+sha256sums=('f6231393a460161fd3c653871770294bd2ac28ee96c14369b77563253947d016')
 
 package() {
   cd "clash-phoenix-$pkgver-x64"
