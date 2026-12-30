@@ -23,6 +23,6 @@ pkgbase = rustyclam
 	depends = glibc
 	depends = gcc-libs
 	source = rustyclam-0.1.0.tar.gz::https://github.com/ivlev-dev/rustyclam/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = e61c3fbd4865daccddfadd583ff35af4d103cd43c0d36dc655854a62b826223e
+	sha256sums = 01756335f1db9abf7ee096a03150f52976056a277acc204ade275707865fc6b0
 
 pkgname = rustyclam
