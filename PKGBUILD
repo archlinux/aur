@@ -5,7 +5,7 @@ _desc='Simple, performant, and keyboard-centric Markdown browser'
 pkgname="${_name}-git"
 epoch=1
 pkgver=2.0.0.alpha.4.r46.g017bf41
-pkgrel=1
+pkgrel=2
 pkgdesc="${_desc} (development version)"
 arch=('x86_64')
 url="https://github.com/rhysd/Shiba"
@@ -28,8 +28,8 @@ prepare() {
     --pkgname="${_name}" \
     --exec="/usr/bin/shiba" \
     --comment="${_desc}" \
-    -o "$srcdir/${_name}.desktop"
-    ../PKGBUILD
+    -o "$srcdir/${_name}.desktop" \
+    "$srcdir/../PKGBUILD"
 
   cd "$srcdir/${_name}"
   sed -i 's|src/assets/index.html|ui/index.html|g' Makefile

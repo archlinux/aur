@@ -1,7 +1,7 @@
 pkgbase = shiba2-git
 	pkgdesc = Simple, performant, and keyboard-centric Markdown browser (development version)
 	pkgver = 2.0.0.alpha.4.r46.g017bf41
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/rhysd/Shiba
 	arch = x86_64
