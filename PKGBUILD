@@ -1,5 +1,4 @@
-# Maintainer: Lamberson Co <lamberson@lamco.io>
-# Contributor: lamco-office <lamberson@yahoo.com>
+# Maintainer: Lamberson Co <greg@lamco.io>
 
 # Prebuilt-signed channel. This repackages the published -bin release artifact
 # (the Secure Boot-signed .efi + host tooling) rather than building from source,
