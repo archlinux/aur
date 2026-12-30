@@ -1,7 +1,7 @@
 _pkgname=animeko
 pkgname=${_pkgname}-appimage
-pkgver="6.4.1"
-pkgrel=2
+pkgver="6.5.1"
+pkgrel=1
 pkgdesc='集找番、追番、看番的一站式弹幕追番平台'
 arch=('x86_64')
 url='https://github.com/open-ani/animeko'
@@ -13,7 +13,7 @@ options=('!strip')
 
 _appimage="ani-${pkgver//_/-}-linux-${CARCH}.appimage"
 source_x86_64=("${url}/releases/download/v${pkgver//_/-}/${_appimage}")
-sha256sums_x86_64=('fadd9a59c391d51b5be925afd32080316951f0306b724da8c4d2e1e21ad4c647')
+sha256sums_x86_64=('177bf57b2bb84cd8defae7872123acdd1c5437735f45ddf506c0a7ff2c086936')
 noextract=("${_appimage}")
 
 prepare() {
