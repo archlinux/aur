@@ -1,6 +1,6 @@
 # Maintainer: Jonas Leder <info@jonasled.de>
 pkgname=tscircuit
-pkgver=0.0.3395
+pkgver=0.0.3396
 pkgrel=1
 pkgdesc="Create electronic circuits, schematics and PCBs with React and TypeScript (tsci CLI)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('npm')
 options=(!strip !debug)
 source=("https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('f77f7265c5c7de86fd6d38a59fd15b5370e0ba4a88a534623c90c6573d00ef67')
+sha256sums=('fa11e1b733a8184a1bbbf17cc275512aa18ffd85b2232fe31bf5fb7a0a747b44')
 
 package() {
     npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
