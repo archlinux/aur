@@ -1,6 +1,6 @@
 pkgbase = pi-bolt-bin
 	pkgdesc = Pi coding agent compiled ahead of time to native code (prebuilt binary, x86-64 baseline and ARM64)
-	pkgver = 1.7.3
+	pkgver = 1.7.4
 	pkgrel = 1
 	url = https://github.com/opensec-git/Pi-Bolt
 	install = pi-bolt-bin.install
@@ -15,9 +15,9 @@ pkgbase = pi-bolt-bin
 	conflicts = pi-bolt-avx2-bin-release-git
 	options = !strip
 	options = !debug
-	source_x86_64 = pi-bolt-linux-x64-baseline-1.7.3.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.3/pi-bolt-linux-x64-baseline.tar.xz
-	sha256sums_x86_64 = 1c9ecc58193eb4d35e6e5d306298c7b1acf1eda29378a64c02e897f180420f80
-	source_aarch64 = pi-bolt-linux-arm64-1.7.3.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.3/pi-bolt-linux-arm64.tar.xz
-	sha256sums_aarch64 = 3ab284c2efdf9dbe7c908eced111fe3afa00b258c7b5670f8bf2ab0ecff9b5c0
+	source_x86_64 = pi-bolt-linux-x64-baseline-1.7.4.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.4/pi-bolt-linux-x64-baseline.tar.xz
+	sha256sums_x86_64 = 2c86d96d55a307364befe9e44a63b5c603464ada1ad189938c656cf034e7cbdf
+	source_aarch64 = pi-bolt-linux-arm64-1.7.4.tar.xz::https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.4/pi-bolt-linux-arm64.tar.xz
+	sha256sums_aarch64 = ca32729781dda2bedeb5f1de051c26646d65d3422ac5d078341b210173e24d6b
 
 pkgname = pi-bolt-bin
