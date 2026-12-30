@@ -1,7 +1,7 @@
 # Maintainer: SteamedFish <steamedfish@hotmail.com>
 
 pkgname=onair
-pkgver=5.7
+pkgver=5.8
 pkgrel=1
 pkgdesc="SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR"
 arch=('x86_64' 'aarch64')
@@ -53,10 +53,13 @@ optdepends=('codec2: FreeDV and M17 speech (dlopened at run time, searched in /u
             'limesuite: native LimeSDR / Lime radios driver (dlopened at run time)'
             'airspyhf-git: native Airspy HF+ driver (dlopened at run time; AUR only, no stable package)'
             'libperseus-sdr-git: Microtelecom Perseus HF receiver (dlopened at run time; AUR only, no stable package)'
-            'libsecret: store credentials for the plugin store (dlopened at run time)')
+            'libsecret: store credentials for the plugin store (dlopened at run time)'
+            'libac4dec: Dolby AC-4 sound for ATSC 3.0 / some DVB (dlopened at run time from /usr/lib)'
+            'faad2-hdc: HD Radio sound (HDC codec, patched FAAD2; dlopened at run time from /usr/lib)'
+            'onair-codec-tetra: TETRA voice for clear calls (plugin, notice must be accepted in GUI)')
 conflicts=('onair-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('45a75e9182b3b320d2f49140c36e7cbc1562d958af82a9fbba420fc591d82708')
+sha256sums=('6384a8af792e0b83f79d932fd9d8abb3989cfca31aa33ac664ba3fd53f41ecec')
 
 prepare() {
     # 5.1 changed the GitHub archive top-level directory from
