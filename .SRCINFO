@@ -1,6 +1,6 @@
 pkgbase = kei
 	pkgdesc = Fast, parallel photo sync from the cloud to local storage
-	pkgver = 0.31.0
+	pkgver = 0.31.1
 	pkgrel = 1
 	url = https://github.com/rhoopr/kei
 	arch = x86_64
@@ -13,10 +13,10 @@ pkgbase = kei
 	depends = libgcc
 	depends = libstdc++
 	options = !lto
-	source = kei-0.31.0.tar.gz::https://github.com/rhoopr/kei/archive/refs/tags/v0.31.0.tar.gz
-	source = kei-0.31.0-LICENSE::https://github.com/rhoopr/kei/raw/refs/tags/v0.31.0/LICENSE
+	source = kei-0.31.1.tar.gz::https://github.com/rhoopr/kei/archive/refs/tags/v0.31.1.tar.gz
+	source = kei-0.31.1-LICENSE::https://github.com/rhoopr/kei/raw/refs/tags/v0.31.1/LICENSE
 	source = systemd-user-kei.service
-	b2sums = 2184f2b54db67e8f91dd6c53acd17aabd0d03768cd49c82587930beac44aee5c71838f90a72bb3be9d302572d1e5bf69c09664921783bf335d16f5c284115d84
+	b2sums = 6646632879e4a4778d7bce4ac138ca743e26334566c444382d5043c9ccd102312d1a62dbba67e15a11c4c4167d55cfc0f69a5a0b0cc8e481130aea35d60b1fb8
 	b2sums = f6dc0928cf8b2e32a43f51600dfb1bd3ab5d8794b2c259a9171ace0d2d6aad28012a6561193c80a7b58a2f81384c67773d7ded7d60c19a8f14f7f7672f87e373
 	b2sums = 607bf851891046e167b80a44795d2dfa97653609efe5321a74e85a337091ffe8c04de9779c0ab8dccf17393989389828f3376ac6cfbb2f8a6d6a4c3b6debee4b
 
