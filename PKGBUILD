@@ -1,6 +1,6 @@
 # Maintainer: coxackie <22049642+coxackie@users.noreply.github.com>
 pkgname=lysithea
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Wolfram Language kernel for Jupyter'
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('python')
 optdepends=('librsvg: render ListAnimate sequences of supported 2D plots as animated PNG'
             'python-jupyter-client: inspect registered kernels with the Jupyter CLI')
 source=("$url/releases/download/v$pkgver/lysithea-$pkgver.tar.gz")
-sha256sums=('26329ab99c97bf1604b508e82d9e2d9abf95586d0a088c2f5751a27660281f1f')
+sha256sums=('a95562665dbd05a923cd4c36ed386761814087cd1c4435dadfaf24e2bf5705f4')
 
 build() {
     cd "lysithea-$pkgver"
