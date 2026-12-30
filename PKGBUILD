@@ -1,29 +1,54 @@
-# Copyright (C) 2025 Eser KUBALI <lxldev.contact@gmail.com>
+# Copyright © 2025 Eser KUBALI <eserlxl@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of vglog-filter and is licensed under
 # the GNU General Public License v3.0 or later.
 # See the LICENSE file in the project root for details.
+
+# Maintainer: Eser KUBALI <eserlxl@gmail.com>
+
 pkgname=vglog-filter
-pkgver=1.0.0
-pkgrel=2
-pkgdesc="A log filtering tool for Valgrind logs."
-arch=('x86_64')
-url="https://github.com/eserlxl/vglog-filter"
-license=('GPL3')
-validpgpkeys=('F677BC1E3BD7246E')
-depends=()
-makedepends=('cmake' 'make' 'gcc')
-source=("https://github.com/eserlxl/vglog-filter/releases/download/1.0.0/vglog-filter-1.0.0.tar.gz")
+pkgver=11.0.0
+pkgrel=1
+pkgdesc='Filter Valgrind, AddressSanitizer and LeakSanitizer logs, with diffs and reports'
+arch=('x86_64' 'aarch64')
+url='https://github.com/eserlxl/vglog-filter'
+license=('GPL-3.0-or-later')
+validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
+depends=('glibc' 'libstdc++')
+makedepends=('cmake')
+source=("https://github.com/eserlxl/vglog-filter/releases/download/v11.0.0/vglog-filter-11.0.0.tar.gz" "https://github.com/eserlxl/vglog-filter/releases/download/v11.0.0/vglog-filter-11.0.0.tar.gz.sig")
+b2sums=('7aeff08f5e3183361858772f9fc5a7c60693d4c6b0db4b4dc081177456052a5931171937ea573bfd01217a3e993765496fb4c0898fc5dfa740a25670fa7a1dde'
+        'SKIP')
 
 build() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  bash ./build.sh performance warnings
+    cd "$srcdir/$pkgname-$pkgver"
+    cmake -B build -S . -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build
+}
+
+check() {
+    cd "$srcdir/$pkgname-$pkgver"
+    ctest --test-dir build
 }
 
 package() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  install -Dm755 build/vglog-filter "${pkgdir}/usr/bin/vglog-filter"
-  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-} 
-b2sums=('b637c7efe74fa5132184b56d1f4871e11cbe02bb4426055c6c784a53e722ea79f99ad0889e10e0884c3336c9e765bfd63ecc36c7ea4bc83095c4dc03578b5679')
+    [[ -n "${srcdir:-}" ]] || return 1
+    cd "$srcdir/$pkgname-$pkgver" || return 1
+    local project_root src_root
+    IFS= read -r -d '' project_root < <(realpath -ez .) || return 1
+    IFS= read -r -d '' src_root < <(realpath -ez -- "$srcdir") || return 1
+    if [[ "$project_root" != "$src_root" && "$project_root" != "${src_root%/}/"* ]]; then
+        printf 'Source root %s resolves outside srcdir %s\n' "$project_root" "$src_root" >&2
+        return 1
+    fi
+    # Install license file
+    for name in LICENSE LICENSE.txt LICENSE.md LICENCE COPYING COPYING.md; do
+        if [[ -f "$name" ]]; then
+            install -Dm644 "$name" "$pkgdir/usr/share/licenses/$pkgname/LICENSE" || return 1
+            break
+        fi
+    done
+    # Install CMake build artifacts
+    DESTDIR="$pkgdir" cmake --install build
+}
