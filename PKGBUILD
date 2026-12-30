@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=subwave-bin
-pkgver=1.40.0
+pkgver=1.41.0
 pkgrel=1
 pkgdesc="Personal internet radio: Agentic AI DJ"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/permind
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/subwave-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/subwave-linux-arm64")
 sha256sums=('0735adbd0d3294cc8b3f498f345d22a3b605b9a5be6ddf28eebc6d96a62d3406')
-sha256sums_x86_64=('4c97f3a9fef952b2fc9511a24f39bb59976b42e3c41cb367f960f4c25a03fffc')
-sha256sums_aarch64=('bba99e75914edc1f4cff893fb36c9999e02aef12d26066f2511a4a0a447e077e')
+sha256sums_x86_64=('16b512504225bc70e54f75241018493440d492f9eb5dca5b7ef6a3ddd7ded3ab')
+sha256sums_aarch64=('4ea9b5247995e2933f77ad38416b5a0ba55d193f8fb52130d323b4721666f1ce')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/subwave"
