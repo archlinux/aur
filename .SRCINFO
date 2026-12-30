@@ -1,6 +1,6 @@
 pkgbase = ellinify-bin
 	pkgdesc = Safely install and restore Greek game localizations (prebuilt)
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://ellinify.remiservices.uk/
 	arch = x86_64
@@ -17,10 +17,10 @@ pkgbase = ellinify-bin
 	depends = webkit2gtk-4.1
 	provides = ellinify
 	conflicts = ellinify
-	source = ellinify-0.1.5.deb::https://github.com/RemiZlatinis/ellinify/releases/download/v0.1.5/Ellinify_0.1.5_amd64.deb
-	source = ellinify-LICENSE::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v0.1.5/LICENSE
-	source = ellinify-1024.png::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v0.1.5/assets/brand/icon-1024.png
-	sha256sums = 0a372d4db9a05d15c10a18ed98578df3725a4d01e2403a12aacacbdf9b3facf3
+	source = ellinify-0.1.6.deb::https://github.com/RemiZlatinis/ellinify/releases/download/v0.1.6/Ellinify_0.1.6_amd64.deb
+	source = ellinify-LICENSE::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v0.1.6/LICENSE
+	source = ellinify-1024.png::https://raw.githubusercontent.com/RemiZlatinis/ellinify/v0.1.6/assets/brand/icon-1024.png
+	sha256sums = 1b6f8a2020380c44014a806c56dd9a3790b06e2157ea49023a6548839de7a326
 	sha256sums = 943a22d07dd6d2f92e2af730c3944ecaba938853fb3a983afd43437a83ed6398
 	sha256sums = 4b08a9b20836b01ae5ab5df88d86506141646193ede004e969da83bfdbbc3da1
 
