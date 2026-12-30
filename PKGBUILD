@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=arity
-pkgver=1.0.0 # renovate: datasource=github-releases depName=jolars/arity
+pkgver=1.1.0 # renovate: datasource=github-releases depName=jolars/arity
 pkgrel=1
 pkgdesc="Language server, formatter, and linter for R"
 url="https://github.com/jolars/arity"
@@ -33,4 +33,4 @@ package() {
   install -Dm644 "${srcdir}/arity-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('630ff2e501311baf5aa21c36efdbe39297acfc554666bd508d41ba129f44ddf391ec17ae8cc0c2ddeadfb529df5cd89aeaa0f93f17a8ab03d27a7eea41e28f3b')
+sha512sums=('445a5a83ea1cb0d5ddd844b988a507cabaa6da858669786224f823409e984c9eeca44cb13925aa17f1ec576c5a15630913cdc97d26f894db31b51f478fd4fcc5')
