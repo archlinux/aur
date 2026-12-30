@@ -2,11 +2,11 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=lazyframe-git
 pkgver=1.4.1.r0.gdc2e58f
-pkgrel=1
+pkgrel=2
 pkgdesc='terminal video editor for everyday ffmpeg tasks'
 arch=('x86_64' 'aarch64')
 url='https://github.com/programmersd21/lazyframe'
-license=('GPL-3.0')
+license=('MIT')
 depends=('libgcc')
 optdepends=(
 )
