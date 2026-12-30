@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=usb-rea
-pkgver=0.7.30
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='Reverse engineer USB gadgets: capture, diff, infer and generate open drivers'
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=('hwdata: vendor and product names in lookup'
 makedepends=('python-build' 'python-hatchling' 'python-installer')
 checkdepends=('lua' 'python-numpy' 'python-pillow' 'python-pytest' 'wireshark-cli')
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname}/${pkgname//-/_}-${pkgver}.tar.gz")
-sha256sums=('e52f3bbdf856260fb85f73361854a62490d371e5b210682739f600d4d158ca74')
+sha256sums=('3fa38f0f4d08fb1e34e60bc979006125fac28c42311c9b31e268d244545559e3')
 
 build() {
   cd "${pkgname//-/_}-${pkgver}"
