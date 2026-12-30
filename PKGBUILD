@@ -10,7 +10,7 @@
 # back to main.
 
 pkgname=ttymap
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc='The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.'
 arch=('x86_64' 'aarch64')
@@ -24,7 +24,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b16b52d60ae6dcca35721cdc21eadf535b68d84b705e2cf286901d5d0deb2fb3')
+sha256sums=('048b30f3d6d1737b434f4143ee63667651ba686d9c15110fd542325c6db91cee')
 
 prepare() {
   cd "$pkgname-$pkgver"
