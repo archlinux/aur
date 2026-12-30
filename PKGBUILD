@@ -10,7 +10,7 @@ pkgdesc="Extract zip files in parallel"
 url=https://github.com/GoogleChrome/ripunzip
 license=('MIT')
 arch=('x86_64')
-depends=(bzip2 libgcc glibc xz)
+depends=(libgcc glibc)
 makedepends=(git mold rust pkgconf)
 conflicts=(ripunzip)
 provides=(ripunzip)
@@ -21,8 +21,9 @@ prepare(){
   cd ${pkgname%-git}
   sed -i "/^rust-version/d" Cargo.toml
   cargo remove reqwest
-  cargo add reqwest --no-default-features --features blocking,rustls
+  cargo add reqwest --no-default-features --features blocking #,rustls
   cargo add flate2 --no-default-features --features zlib-rs # via zip crate
+  cargo remove zip;cargo add zip@7.0 # drop bzip2
 }
 
 build(){
