@@ -1,7 +1,7 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 pkgname=bowu
-pkgver=0.1.0
-pkgrel=2
+pkgver=0.1.1
+pkgrel=1
 pkgdesc='Fast, Thunar-like file manager that follows your GTK theme'
 arch=('x86_64')
 url='https://github.com/Shorin-Linux/bowu'
@@ -14,7 +14,7 @@ makedepends=('cargo' 'lld')
 optdepends=('vulkan-driver: draw with the GPU'
             'realesrgan-ncnn-vulkan: enlarge pictures')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9a26309a89b7945411273da93af2ebcb41ab18ef22c70ea34cf1cae3d28753a3')
+sha256sums=('07e68a5025b2c86c6eb4fa32bf3b7ab06517c5c04897f6df67badb2b73990a83')
 options=('!debug' '!lto')
 
 prepare() {
@@ -37,6 +37,7 @@ package() {
   install -Dm644 data/bowu.portal -t "$pkgdir/usr/share/xdg-desktop-portal/portals"
   install -Dm644 data/org.freedesktop.impl.portal.desktop.bowu.service -t "$pkgdir/usr/share/dbus-1/services"
   install -Dm644 data/bowu-portal.service -t "$pkgdir/usr/lib/systemd/user"
+  install -Dm644 data/design.conf -t "$pkgdir/usr/share/doc/$pkgname"
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
   local size
   for size in 16 24 32 48 64 128 256 512; do

@@ -1,7 +1,7 @@
 pkgbase = bowu
 	pkgdesc = Fast, Thunar-like file manager that follows your GTK theme
-	pkgver = 0.1.0
-	pkgrel = 2
+	pkgver = 0.1.1
+	pkgrel = 1
 	url = https://github.com/Shorin-Linux/bowu
 	arch = x86_64
 	license = MIT
@@ -45,7 +45,7 @@ pkgbase = bowu
 	optdepends = realesrgan-ncnn-vulkan: enlarge pictures
 	options = !debug
 	options = !lto
-	source = bowu-0.1.0.tar.gz::https://github.com/Shorin-Linux/bowu/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 9a26309a89b7945411273da93af2ebcb41ab18ef22c70ea34cf1cae3d28753a3
+	source = bowu-0.1.1.tar.gz::https://github.com/Shorin-Linux/bowu/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = 07e68a5025b2c86c6eb4fa32bf3b7ab06517c5c04897f6df67badb2b73990a83
 
 pkgname = bowu
