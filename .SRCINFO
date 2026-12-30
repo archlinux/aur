@@ -1,8 +1,9 @@
 pkgbase = sorime-bin
 	pkgdesc = Live voice dictation for KDE Plasma on Wayland (prebuilt binary)
 	pkgver = 0.5.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/isac322/sorime
+	install = sorime-bin.install
 	arch = x86_64
 	arch = aarch64
 	license = MIT

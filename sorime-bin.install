@@ -1,0 +1,22 @@
+post_install() {
+  cat <<'EOF'
+==> sorime-bin installed. Your input method has not been changed yet.
+
+    Open Sorime Settings and press Connect. Sorime then takes the place of
+    your input method in KWin and runs it behind itself, so that typing works
+    as before.
+EOF
+}
+
+post_remove() {
+  cat <<'EOF'
+==> sorime-bin removed. If Sorime was connected to KWin, choose your input
+    method again before you log out:
+      System Settings -> Virtual Keyboard
+    Otherwise KWin looks for a program that is gone, and you type without an
+    input method.
+
+    Your settings, recordings and models were left in place:
+      ~/.config/sorime.toml    ~/.local/share/sorime/
+EOF
+}
