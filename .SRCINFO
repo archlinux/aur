@@ -1,0 +1,18 @@
+pkgbase = qt6-fioqml
+	pkgdesc = Folder listings and file operations for Qt 6 QML, without KDE or Widgets
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/alexindigo/fioqml
+	arch = x86_64
+	license = LGPL-3.0-or-later AND LGPL-2.0-or-later
+	makedepends = cmake
+	makedepends = ninja
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = qt6-base
+	depends = qt6-declarative
+	source = qt6-fioqml-0.1.0.tar.gz::https://github.com/alexindigo/fioqml/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = d7a7111b53c44145b7a8de593e8b246326b50af9dcfa73bccaa9104a7b03a865
+
+pkgname = qt6-fioqml
