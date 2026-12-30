@@ -1,6 +1,6 @@
 pkgbase = njmule-bin
 	pkgdesc = Modern eMule-compatible eD2K/Kad client with desktop and web UI (binary release)
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/njMule/njMule
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = njmule-bin
 	depends = webkit2gtk-4.1
 	provides = njmule
 	conflicts = njmule
-	noextract = njmule_0.9.0_amd64.deb
-	noextract = njmule_0.9.0_arm64.deb
+	noextract = njmule_0.10.0_amd64.deb
+	noextract = njmule_0.10.0_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/njMule/njMule/releases/download/v0.9.0/njmule_0.9.0_amd64.deb
-	sha256sums_x86_64 = 23231324077ab10d28f44b5de87c0394009c0cecbd268964f870bef14815f119
-	source_aarch64 = https://github.com/njMule/njMule/releases/download/v0.9.0/njmule_0.9.0_arm64.deb
-	sha256sums_aarch64 = 3bd7369210023a433be1fb5746029693ae71ec8f47a32a2821b312bbfd9f22b9
+	source_x86_64 = https://github.com/njMule/njMule/releases/download/v0.10.0/njmule_0.10.0_amd64.deb
+	sha256sums_x86_64 = 21f85b48e18472e59c4fed6dfcb5ac000e9eaf79dccef1d1e8968f1b6e6b8711
+	source_aarch64 = https://github.com/njMule/njMule/releases/download/v0.10.0/njmule_0.10.0_arm64.deb
+	sha256sums_aarch64 = 40f9aa6235182dc5d266cc771f2f6c1c48753492320efec07c9f5728552b2b64
 
 pkgname = njmule-bin
