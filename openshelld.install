@@ -11,7 +11,8 @@ EOF
 post_upgrade() {
 	cat <<'EOF'
 
-OpenShell upgraded. Restart any running daemon:
+OpenShell upgraded. Reload the changed unit, then restart any running daemon:
+  systemctl --user daemon-reload
   systemctl --user restart openshelld
 EOF
 }
