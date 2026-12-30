@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=sodam-git
 _pkgname=SodaM
-pkgver=0.4.4.r1.g2798506
+pkgver=0.5.0.r2.g21d9485
 pkgrel=1
 pkgdesc="Native Qishui Music desktop client built with GPUI."
 arch=('any')
