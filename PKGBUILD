@@ -2,7 +2,7 @@
 
 pkgname=powerdeck-bin
 _name=${pkgname%-bin}
-pkgver=0.1.5.0
+pkgver=0.1.6.0
 # Arch replaces C libraries all the time. When one that PowerDeck uses breaks
 # its ABI, rebuild: make aur-bin-publish BIN_PKGREL=<next>
 pkgrel=1
@@ -22,7 +22,7 @@ options=('!debug' '!strip')
 # What the powerdeck package builds, put on the release by `make bin-upload`
 source=("$url/releases/download/v$pkgver/$_name-$pkgver-$pkgrel-linux-x86_64.tar.gz")
 # Filled in by `make aur-bin-prepare`
-sha256sums=('a6d7199e5c8402b497029717961e5d6670ff09a15ab65599625c34aed9fb04e6')
+sha256sums=('7306f8dabbe169fde48ddbbaad5ed1ddad2e2df0ebd2d93eae8ed442113f090e')
 
 package() {
     cp -a "$_name-$pkgver-$pkgrel-linux-x86_64/usr" "$pkgdir/"
