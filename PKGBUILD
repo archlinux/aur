@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=adrs-bin
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc="Architectural Decision Record tool"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/adrs-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/adrs-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('30bba3dbe8bc1c4de712d948f3f0f90cf16ec3506103714c0a53505133ae415c')
-sha256sums_aarch64=('addaaa64b79fae6275920afe2a79795be93ced8fd29975cc4cd10dfa1fd25151')
+sha256sums_x86_64=('f5c474c95ba67af5ff232b69fb3671e3fecdf956f45112b0cb1aef1aae33fb4f')
+sha256sums_aarch64=('3be05efb5208440b62a8d7985c8c345681dd4c76ad1217254ca99e85bd78edd3')
 
 package() {
   local _dir
