@@ -1,6 +1,6 @@
 pkgbase = raxml-ng
 	pkgdesc = A phylogenetic tree inference tool which uses maximum-likelihood (ML) optimality criterion. https://doi.org/10.1093/bioinformatics/btz305
-	pkgver = 2.0.2
+	pkgver = 2.0.4
 	pkgrel = 1
 	url = https://github.com/amkozlov/raxml-ng
 	arch = x86_64
@@ -12,10 +12,11 @@ pkgbase = raxml-ng
 	makedepends = gmp
 	makedepends = gtest
 	makedepends = git
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	provides = raxml-ng
 	conflicts = raxml-ng-mpi
-	source = git+https://github.com/amkozlov/raxml-ng.git#tag=2.0.2
-	sha256sums = 21b8515f8e075ae3d756c92dcf8ef44b1ff061d0d5e78ddc1ad3097cd43f9158
+	source = git+https://github.com/amkozlov/raxml-ng.git#tag=2.0.4
+	sha256sums = 790fe97ff202ddfc02192dfd4b6d4dc0ed37e0398477f4280b03cdf39a2570d6
 
 pkgname = raxml-ng
