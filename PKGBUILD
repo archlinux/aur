@@ -1,6 +1,6 @@
 # Maintainer: Your Name <your.email@example.com>
 pkgname=xjtutoolbox-bin
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="XJTUToolBox - A powerful utility tool (Pre-compiled)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ depends=('glibc')
 source_x86_64=("https://github.com/yan-xiaoo/XJTUToolBox/releases/download/v${pkgver}/XJTUToolbox-linux-x86_64.pkg.tar.zst")
 source_aarch64=("https://github.com/yan-xiaoo/XJTUToolBox/releases/download/v${pkgver}/XJTUToolbox-linux-arm64.pkg.tar.zst")
 
-sha256sums_x86_64=('9a854590a44b5dc4b16e9bc1c28d826cce227995362fb1d2ad9facdda368abab')
-sha256sums_aarch64=('322ad1b277cd3ebf94ee6bd8309db9b7a729b70030f6192c52b2403edc47f7d1')
+sha256sums_x86_64=('7480b7cccd7497285656306858bf96709f94e413f542a04c87df6eab39c5c01a')
+sha256sums_aarch64=('42a4d65a2417bee67fc9827624145d3e9bcaef1c58cf7ffb678d2a51fc388e71')
 
 package() {
     # pacman 包本质上也是 tar 压缩包，bsdtar 会自动将它解压到 srcdir
