@@ -20,7 +20,9 @@ build() {
 
 check() {
   cd "${_realname}-${pkgver}"
-  PYTHONPATH="$PWD/src" pytest
+  # Upstream turns warnings into errors, so unrelated installed pytest plugins
+  # (e.g. pytest-asyncio) would break the run.
+  PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH="$PWD/src" pytest
 }
 
 package() {
