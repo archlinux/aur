@@ -1,7 +1,7 @@
 pkgbase = qslib
 	pkgdesc = Library for communicating with and using the QuantStudio qPCR machine
 	pkgver = 0.15.3
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/cgevans/qslib
 	arch = x86_64
 	license = EUPL-1.2
@@ -14,7 +14,7 @@ pkgbase = qslib
 	makedepends = python-installer
 	makedepends = python-maturin
 	makedepends = python-wheel
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = python
 	depends = python-attrs

@@ -3,13 +3,13 @@
 pkgname=qslib
 _pkgname=qslib
 pkgver=0.15.3
-pkgrel=1
+pkgrel=3
 pkgdesc="Library for communicating with and using the QuantStudio qPCR machine"
 arch=('x86_64')
 url="https://github.com/cgevans/qslib"
 license=('EUPL-1.2')
 depends=(
-    'gcc-libs'
+    'libgcc'
     'glibc'
     'python'
     'python-attrs'
