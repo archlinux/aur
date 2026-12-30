@@ -1,0 +1,30 @@
+post_install() {
+  cat <<'MSG'
+==> mixer-gpd installed. mixer-daemon is a system service, run by the user mixer
+    (created by sysusers.d), so the sound works before anybody logs in. As root:
+      systemctl daemon-reload
+      systemctl enable --now mixer-daemon.socket
+    The users of the group audio may connect to it; add yours with
+      usermod -aG audio USER
+    Applications playing on the default ALSA PCM then get a volume and a mute each,
+    under "Applications" in mixer. mixer-daemon opens the sound card while something
+    plays: no other program may hold it. An existing ALSA override can change default.
+==> To keep the mixer settings across boots without alsactl (as root):
+      systemctl mask alsa-restore.service
+      systemctl enable --now mixer-state.service
+      mixer --store /var/lib/mixer/chtrt5645.state
+MSG
+}
+
+post_upgrade() {
+  systemctl daemon-reload
+}
+
+post_remove() {
+  cat <<'MSG'
+==> As root:
+      systemctl disable --now mixer-daemon.socket
+      systemctl stop mixer-daemon.service
+      systemctl daemon-reload
+MSG
+}
