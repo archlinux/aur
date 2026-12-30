@@ -1,0 +1,18 @@
+pkgbase = loom-theme-git
+	pkgdesc = Themes the whole desktop from one place, in dark and light
+	pkgver = r16.1d3a1d4
+	pkgrel = 1
+	url = https://github.com/dimgerasimou/loom
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = glibc
+	optdepends = hem-look: choose wallpapers and themes in a panel of the hem desktop shell
+	provides = loom-theme
+	conflicts = loom-theme
+	conflicts = loom
+	options = !debug
+	source = loom::git+https://github.com/dimgerasimou/loom.git
+	sha256sums = SKIP
+
+pkgname = loom-theme-git
