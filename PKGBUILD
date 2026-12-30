@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname=python-micropie
-pkgver=0.32
+pkgver=0.33
 pkgrel=1
 pkgdesc='An ultra micro ASGI web framework'
 url="https://patx.github.io/micropie/"
@@ -24,7 +24,7 @@ makedepends=(
 #   'python-pytest'
 # )
 source=("git+https://github.com/patx/micropie.git#tag=v$pkgver")
-sha256sums=('16ddafa15a6a19364212e33a1e6fa4a0181f73d0f7d3dc444b07ce854333cd13')
+sha256sums=('a4e4a6d27b559bde83bdcd7223960c01bdd1439709bed2c28672e87f8107b210')
 
 prepare() {
     cd "micropie"
