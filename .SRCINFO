@@ -1,14 +1,19 @@
 pkgbase = stardust-xr-gravity
-	pkgdesc = Command line spatial offset launcher that ensures Stardust XR connection
-	pkgver = 0.51.1
-	pkgrel = 0
-	url = https://github.com/StardustXR/gravity
+	pkgdesc = Apply an offset to launched apps in Stardust XR
+	pkgver = 0.53.0
+	pkgrel = 1
+	url = https://github.com/StardustXR/gravity/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	source = git+https://github.com/StardustXR/gravity.git#tag=0.51.1
-	sha256sums = SKIP
+	depends = glibc
+	depends = libgcc
+	depends = stardust-xr-server
+	options = !lto
+	options = !debug
+	source = stardust-xr-gravity-0.53.0.tar.gz::https://github.com/StardustXR/gravity/archive/refs/tags/0.53.0.tar.gz
+	sha256sums = ecbe8677cf1bad539105a016ae35b1c13b0116cbf8c716340178745e71848658
 
 pkgname = stardust-xr-gravity
