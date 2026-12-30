@@ -1,6 +1,6 @@
 # Maintainer: Alper Ortac <alportac@gmail.com>
 pkgname=videorc-bin
-pkgver=0.40.4
+pkgver=0.40.5
 pkgrel=1
 pkgdesc='Multistream studio and screen recorder with scenes, camera and simulcast (prebuilt)'
 arch=('x86_64')
@@ -34,8 +34,8 @@ options=('!strip' '!debug')
 source=("videorc-${pkgver}-linux-x64.AppImage::$url/releases/download/v${pkgver}/Videorc-${pkgver}-linux-x64.AppImage"
         "videorc-${pkgver}-THIRD_PARTY_NOTICES.md::https://raw.githubusercontent.com/TheOrcDev/videorc/v${pkgver}/THIRD_PARTY_NOTICES.md")
 noextract=("videorc-${pkgver}-linux-x64.AppImage")
-sha256sums=('fe2c4e602f8d3aa3ffd3bb4ea311816c64114f17ba245cf29afa6c3da9557cf6'
-            '109ad56105adcb8d639c71b7a6fb393f55ee6b0f0487a42ab07637d6aaaea817')
+sha256sums=('d5a404d896a2e19c5266092cbad5d6174611b7f8085e80ec970347a76e6d2af8'
+            '940136bab15b5374e01d522e16f8592bc6d882a41b7ab4415fa22b315f7a2b0f')
 
 prepare() {
   chmod +x "videorc-${pkgver}-linux-x64.AppImage"
