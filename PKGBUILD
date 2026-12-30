@@ -6,13 +6,14 @@
 # pkgver and source checksum are replaced by prepare-aur.sh before publication
 
 pkgname=system-bridge
-pkgver=5.34.1
+pkgver=5.35.0
 epoch=2
 pkgrel=1
 pkgdesc="A bridge for your systems"
-makedepends=('git' 'mise')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.34.1.tar.gz")
-sha256sums=('a3d993c3f05068b048ecb9019e107bfa1769fddca2d0139725f76fc318e21f0b')
+# mise's Node.js build links against libatomic
+makedepends=('git' 'libatomic' 'mise')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.35.0.tar.gz")
+sha256sums=('fb72fa32978d3c24ae08eafae4ae8c0a75627e20922e17449693ed22225c7b69')
 conflicts=('system-bridge-git' 'system-bridge-git-debug')
 
 arch=('x86_64')

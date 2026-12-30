@@ -1,6 +1,6 @@
 pkgbase = system-bridge
 	pkgdesc = A bridge for your systems
-	pkgver = 5.34.1
+	pkgver = 5.35.0
 	pkgrel = 1
 	epoch = 2
 	url = https://github.com/timmo001/system-bridge
@@ -8,6 +8,7 @@ pkgbase = system-bridge
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = git
+	makedepends = libatomic
 	makedepends = mise
 	depends = libx11
 	depends = libxtst
@@ -26,7 +27,7 @@ pkgbase = system-bridge
 	conflicts = system-bridge-git
 	conflicts = system-bridge-git-debug
 	options = !strip
-	source = system-bridge-5.34.1.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.34.1.tar.gz
-	sha256sums = a3d993c3f05068b048ecb9019e107bfa1769fddca2d0139725f76fc318e21f0b
+	source = system-bridge-5.35.0.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.35.0.tar.gz
+	sha256sums = fb72fa32978d3c24ae08eafae4ae8c0a75627e20922e17449693ed22225c7b69
 
 pkgname = system-bridge
