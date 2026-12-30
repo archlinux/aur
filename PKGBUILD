@@ -3,7 +3,7 @@
 pkgname=quark-ide-git
 _pkgname=quark-ide
 _gitname=Quark
-pkgver=0.2.0.r4.g97391fb
+pkgver=0.2.0.r6.g3290ace
 pkgrel=1
 pkgdesc='A batteries-included IDE written in Rust with Tauri, Leptos, and Tailwind CSS'
 arch=('x86_64' 'aarch64')
@@ -41,9 +41,13 @@ optdepends=(
   'gopls: Go language intelligence, linting, and formatting'
   'lldb: Debugging Rust and native programs with lldb-dap'
   'nodejs: Running, testing, and debugging JavaScript and TypeScript'
-  'npm: Fetching the Claude Code and Codex adapters and MCP servers with npx'
+  'npm: Fetching the Claude Code, Codex and Pi adapters and MCP servers with npx'
+  'oh-my-pi-bin: Working with Oh My Pi in the assistant (AUR)'
   'ollama: Running local AI models for the assistant'
   'openai-codex: Working with Codex in the assistant'
+  'opencode: Working with OpenCode in the assistant'
+  'pi-acp: Adapter for Pi, which npx fetches otherwise (AUR)'
+  'pi-coding-agent: Working with Pi in the assistant (AUR)'
   'procps-ng: Ending everything a debugged program started'
   'pyright: Type-aware Python language intelligence (alternative to ty)'
   'python: Running and testing Python projects'
