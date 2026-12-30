@@ -1,7 +1,7 @@
 # Maintainer: chadsr <git at ross dot ch>
 
 pkgname=openshell
-pkgver=0.1.14 # renovate: datasource=github-releases depName=ai-openshell/openshell
+pkgver=0.1.15 # renovate: datasource=github-releases depName=ai-openshell/openshell
 pkgrel=1
 pkgdesc="The safe, private runtime for autonomous AI agents."
 arch=('x86_64' 'aarch64')
@@ -24,7 +24,7 @@ conflicts=("$pkgname-bin" "$pkgname-git")
 options=('!lto')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('c6a12146562868e2770006508b3e0d25ad3a50050ed5daf1a13a921b6bf227ea5c2584413070ceeac8ab39966d59f6243456b26a64e89776ce70d67223e105c4')
+b2sums=('d0833b92644460b86d5c9cc00efadfaee25a9fd7c079076ef962c4c2617f4965189476ea6cc108cf7e3ee3c8a3abe6a3d39c75a737f0b2f3b8afb9750542abac')
 
 prepare() {
 	cd "$pkgname-$pkgver"
