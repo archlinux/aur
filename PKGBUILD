@@ -3,12 +3,12 @@
 pkgname=hqplayer-network-audio-daemon
 _debpkgver=6.2.0-73
 pkgver=6.2.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Signalyst Network Audio Daemon"
 arch=('x86_64' 'aarch64')
 url="http://www.signalyst.com/consumer.html"
 license=('custom')
-depends=('alsa-lib' 'libgcc' 'libstdc++''glibc')
+depends=('alsa-lib' 'libgcc' 'libstdc++' 'glibc')
 source=('networkaudio.service')
 source_aarch64=("https://www.signalyst.com/bins/naa/linux/trixie/networkaudiod_"$_debpkgver"_arm64.deb")
 source_x86_64=("https://www.signalyst.com/bins/naa/linux/trixie/networkaudiod_"$_debpkgver"_amd64.deb")
