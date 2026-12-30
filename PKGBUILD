@@ -7,8 +7,8 @@
 # shellcheck shell=bash
 
 pkgname=sope
-pkgver=5.12.14
-pkgrel=3
+pkgver=5.12.15
+pkgrel=1
 pkgdesc="Application server and libraries of SOGo, the groupware server"
 arch=(x86_64 aarch64)
 url="https://github.com/Alinto/$pkgname"
@@ -31,8 +31,8 @@ depends=(
 )
 makedepends=(gcc-objc gnustep-make)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/SOPE-$pkgver.tar.gz")
-sha512sums=('734603bce3c63eeecf028419925a7e3baeab55392599ad6437dc04b97c2bb34a1ee6e6f44238bf203324d247119b88a194b11c508dd10fb884696eb96566c18f')
-b2sums=('4f209f54a54e8a2fc839e53dfd91586e5e98993c77b3c5cb68236a21ad87bf29d56df5cc9a0d53f83ecf054c3a13b82a2dba9343053329276f5bbed45d9a4b1d')
+sha512sums=('26102d55cf778ac0b70f0472b8d09e7c72343cbafe93481d9c6e90ced43dc789f244ad1558fd97bbf58253aeeebcb92af0a1794c1c1a3353571f7e1c05588656')
+b2sums=('6ea536a218d25ad3e940176631fc09282fd78765a911a268162f6a2d9abdc15960fdb9836121beebc08a7edbc5a575bcf302b816f2161a464388fa75343a0094')
 
 prepare() {
   cd "$pkgname-SOPE-$pkgver" || exit
