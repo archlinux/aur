@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=squeez-bin
-pkgver=1.51.0
+pkgver=1.52.0
 pkgrel=1
 pkgdesc="Hook-based token compressor for AI coding CLIs"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/claudio
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/squeez-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/squeez-linux-aarch64")
 sha256sums=('0ad859ba49ea50268b7cc3f2e9e670fd9b724a6df1b949c263d6f35a173ba087')
-sha256sums_x86_64=('d67e36c9cd01803e845582dab8659eff1b6eb85254e858b631bddb8ee9d30b9a')
-sha256sums_aarch64=('c117b4d8a87f912c4d712266bf048d9af1fe29b8801a9f9a6e166fbe98d0a29d')
+sha256sums_x86_64=('0781a556cd15725733ad6701306934c231c071bc58d266b04c682e277da8fa9f')
+sha256sums_aarch64=('c11a60b7ad18a862f6a735470390972d10e0c68cbb30a88edfc8bdd8ca07e563')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/squeez"
