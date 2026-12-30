@@ -7,13 +7,13 @@
 #   Override source_x86_64 with file:///abs/path/to/<asset> (keeping the sha256) and run makepkg -si.
 
 pkgname=ravel-browser-bin
-_release_ver=0.1.0-nightly.15
-pkgver=0.1.0nightly.15
+_release_ver=0.1.0-nightly.16
+pkgver=0.1.0nightly.16
 pkgrel=1
 pkgdesc="Web browser composed for Linux, built on the independent Ladybird engine (prebuilt)"
 arch=('x86_64')
 url="https://ravelbrowser.com"
-license=('BSD-2-Clause' 'OFL-1.1')
+license=('BSD-2-Clause' 'OFL-1.1' 'ISC' 'MIT' 'GPL-3.0-or-later' 'CC-BY-SA-3.0')
 provides=('ravel-browser')
 # Both Ravel and the unrelated GNOME viewer (AUR ravel-bin / ravel-git, which provide ravel)
 # install /usr/bin/ravel, as did Ravel's own earlier manual/source packages named ravel.
@@ -44,11 +44,11 @@ optdepends=(
   'mpv: "Play in mpv" page action'
 )
 options=('!strip' '!debug')
-_asset="ravel-browser-bin-0.1.0-nightly.15-x86_64.pkg.tar.zst"
+_asset="ravel-browser-bin-0.1.0-nightly.16-x86_64.pkg.tar.zst"
 source_x86_64=("${_asset}::https://github.com/TheAirick/ravel/releases/download/v${_release_ver}/${_asset}")
 noextract=("${_asset}")
 # Updated for each published GitHub Release via scripts/aur-update.sh.
-sha256sums_x86_64=('f20c92b228983fc4919fd8cfb00187c6a8ba75897b6afef111d4c54dbb6c25d5')
+sha256sums_x86_64=('2814a0946558d368cb3faf041af0c19ed8a362e267786a8d9ff6fa7bf1b6b7e5')
 
 package() {
   bsdtar -xf "${srcdir}/${_asset}" -C "${pkgdir}" usr
