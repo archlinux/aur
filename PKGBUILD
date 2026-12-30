@@ -3,7 +3,7 @@
 _pkgauthor=blacknon
 _pkgname=hwatch
 pkgname=${_pkgname}-bin
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc='A modern alternative to the watch command'
 
@@ -21,8 +21,8 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
         "README-${pkgver}.md::${_urlraw}/README.md")
 source_x86_64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}.${arch[0]}-unknown-linux-gnu.tar.gz")
 sha256sums=('83e4dd21429a91fb7cea67a476032a9641425e5355df2e0f589a738b6ec9fd2c'
-            '521ef0f689ad3c8e01a1bab30a63b1e318b5d9e0dadddf0210afede15662a211')
-sha256sums_x86_64=('f601d0e7011257861eb2512f98f1d67612d1fadf86c6e3183d981f1ffb09f6e8')
+            '864127b1d430cae184b1c0823cde8c2966a53cfb1ca65ae50acb4808daafb7de')
+sha256sums_x86_64=('57273befaef4087a8ac4016b11aab54ff54a17a116fed3ac0b529ef590ef6db6')
 
 build() {
   cd "${srcdir}/" || exit
