@@ -1,14 +1,14 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=rizoma
 pkgver=1.4.5
-pkgrel=1
+pkgrel=2
 pkgdesc="File manager for Linux, a Genoma app in Bioma's style"
 arch=('any')
 url="https://github.com/AkusenArcade/Rizoma"
 license=('MIT')
 # genoma reads, copies and draws all of it; the thumbnails other programs make
 # come from theirs.
-depends=('genoma>=0.1.65' 'hicolor-icon-theme' 'shared-mime-info')
+depends=('genoma>=0.1.65' 'genoma<2' 'hicolor-icon-theme' 'shared-mime-info')
 optdepends=('udisks2: drives mounted and ejected'
             'gvfs: folders on other machines over SFTP'
             'gvfs-smb: Windows and NAS shares'

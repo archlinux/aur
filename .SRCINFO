@@ -1,11 +1,12 @@
 pkgbase = rizoma
 	pkgdesc = File manager for Linux, a Genoma app in Bioma's style
 	pkgver = 1.4.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AkusenArcade/Rizoma
 	arch = any
 	license = MIT
 	depends = genoma>=0.1.65
+	depends = genoma<2
 	depends = hicolor-icon-theme
 	depends = shared-mime-info
 	optdepends = udisks2: drives mounted and ejected
