@@ -2,7 +2,7 @@
 # Maintainer: Snowdream Tech <snowdreamtech@qq.com>
 
 pkgname='unirtm-bin'
-pkgver=0.45.0
+pkgver=0.46.0
 pkgrel=1
 pkgdesc='UniRTM (Uni Runtime and Tools Manager) is a cross-platform developer toolchain manager.'
 url='https://github.com/snowdreamtech/UniRTM'
@@ -12,16 +12,16 @@ provides=('unirtm')
 conflicts=('unirtm')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/snowdreamtech/UniRTM/releases/download/v${pkgver}/unirtm_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('f91562e7ae284077ec51c605123f81da7c53a97582433b890cfb7a952b7f42bf')
+sha256sums_aarch64=('bafd20fedd3aa20189f57c85fab76ca91409c7a9ab760296d2518549092aea64')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/snowdreamtech/UniRTM/releases/download/v${pkgver}/unirtm_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('7222b06149b27d22fa762ad3b013a2568346e80c43f7e8aba35703aae8a8d1a0')
+sha256sums_armv7h=('060acdd8342d06cc0da8665ac4ac486a3ecd86199889d4ce231a10608c45983d')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/snowdreamtech/UniRTM/releases/download/v${pkgver}/unirtm_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('5a95783df3c7367b04a6d6308306cfb92006e05a144a5817bb9ccd2e5974b1cd')
+sha256sums_i686=('5d046b87cc4c648f80c69b4b9234ddf8d4ecba660238b1c9b0fea617d08d98b9')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/snowdreamtech/UniRTM/releases/download/v${pkgver}/unirtm_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('4f39ff39c61c87b67582df565bcef466d9caa1489b318b71f2bfc0a7375c0e6a')
+sha256sums_x86_64=('f39fca32ea0b2f67f6bfc70401c1655659b51bc4028db0e1f21b728a160de762')
 
 package() {
   # bin
