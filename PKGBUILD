@@ -7,7 +7,7 @@
 # Contributor: Juergen Hoetzel <juergen@archlinux.org>
 
 pkgname=swi-prolog-devel
-pkgver=11.1.2
+pkgver=11.1.3
 pkgrel=1
 pkgdesc='Prolog environment (development version)'
 arch=('x86_64' 'i686')
@@ -26,7 +26,7 @@ optdepends=('unixodbc:     for using the odbc4pl library'
             'jdk-openjdk:  for using Prolog from Java'
             'java-runtime: for using Prolog from Java')
 source=("https://www.swi-prolog.org/download/devel/src/swipl-$pkgver.tar.gz")
-sha256sums=('8c797f864d00234d02b52f988e2d025cf6cfae105bd123f22401d6d1af459ff1')
+sha256sums=('08a850da41d55079b57a5d312d5f35a51222b3b90a0259d446c254c68f1ea512')
 
 provides=('swi-prolog')
 conflicts=('swi-prolog')
