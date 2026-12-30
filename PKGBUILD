@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=stremio-enhanced-bin
 _pkgname=Stremio.Enhanced
-pkgver=1.3.2
+pkgver=1.4.0
 _electronversion=45
 pkgrel=1
 pkgdesc="An Electron-based Stremio client with plugins and themes support. It runs the Stremio Service automatically and loads the web version of Stremio."
@@ -28,8 +28,8 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/do
 sha256sums=('5a3a8e170b3a5f190f50b65dccdf8629a225fd3826fc010e616eb1ec364e8d46'
 			'6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
 			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('771ffceff510b3cea76ee17bded9d2d7e6b987b4a92e15ada64745b8f21ee960')
-sha256sums_x86_64=('36d1203e78f669549d639cbbcb7db07166344d3fba009cfe00ac84ed40ea0ae9')
+sha256sums_aarch64=('a98971833cc603ed32098b1f2313ea11f585a5d3736c8cdba498e3f8aafe432b')
+sha256sums_x86_64=('a5fe0c9b8811b615c30551a30af256c63eb86f8bed777d0da2d7e40c3dce70a0')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
