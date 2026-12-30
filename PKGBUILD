@@ -1,6 +1,6 @@
 # Maintainer: jakeb-grant
 pkgname=upkeep-git
-pkgver=0.1.7.r2.g5015e45
+pkgver=0.1.8.r0.g5015e45
 pkgrel=1
 pkgdesc="TUI for managing Arch Linux updates, packages, and system maintenance (unmaintained)"
 arch=('x86_64' 'aarch64')
