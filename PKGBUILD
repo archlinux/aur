@@ -1,7 +1,7 @@
 # Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
 
 pkgname=watchman-bin
-pkgver=2026.11.23.00
+pkgver=2026.12.28.00
 pkgrel=1
 pkgdesc="An inotify-based file watching and job triggering command line utility"
 url="https://facebook.github.io/watchman/"
@@ -25,7 +25,7 @@ source=(
   "https://github.com/facebook/watchman/releases/download/v$pkgver/watchman-v$pkgver-linux.zip"
   "watchman-v$pkgver-LICENSE::https://github.com/facebook/watchman/raw/v$pkgver/LICENSE"
 )
-b2sums=('0952dc4bd828655e80e187c88a8b9eec60c607115e8ce6a29521603a2b46bec37ae0f544b25c0b9d93ad5a21ba3013ff59b5a1564a42e6815ec6de2e078c82fe'
+b2sums=('0b0765a17161387495cba14073bfcac5724ba59134e8d41e4dba22e72e14ff33a4cf3710c5916d3ece80631fac4c2c9ec7f11310e2f354ce3b9a040e1a98aa9f'
         'b9c1c046dc0cd3c6bbf977f3e6d3f448a5fa26ac4d27aa3e2bf1c1a2f6bf97484a79f76c19bf5d5b3cf92400f951015a5036dfd8e183a2fdb0634ce992b12469')
 
 prepare() {
