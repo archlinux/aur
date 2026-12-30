@@ -1,6 +1,6 @@
 pkgbase = cinnabar-bin
 	pkgdesc = Unofficial client compatible with Minecraft: Bedrock Edition, written in Rust
-	pkgver = 0.4.4
+	pkgver = 0.4.6
 	pkgrel = 1
 	url = https://github.com/cinnabar-mc/cinnabar
 	arch = x86_64
@@ -25,13 +25,13 @@ pkgbase = cinnabar-bin
 	optdepends = pulseaudio-alsa: sound on PulseAudio
 	optdepends = xdg-utils: open links and accept Discord invites
 	optdepends = zenity: file picker and dialogs without an XDG portal
-	provides = cinnabar=0.4.4
+	provides = cinnabar=0.4.6
 	conflicts = cinnabar
 	options = !debug
 	options = !strip
-	source = cinnabar-0.4.4-x86_64.AppImage::https://github.com/cinnabar-mc/cinnabar/releases/download/v0.4.4/Cinnabar-x86_64.AppImage
+	source = cinnabar-0.4.6-x86_64.AppImage::https://github.com/cinnabar-mc/cinnabar/releases/download/v0.4.6/Cinnabar-x86_64.AppImage
 	source = cinnabar.sh
-	sha256sums = 79fa0e8bdbe14a58f1084eb9a303d0ccda88f7f90071d7a503e6cad6cca879e3
+	sha256sums = ed924810da8a0ba8323a054ccc83650bc96c281493bbad102ec4c5dc76012454
 	sha256sums = 7c5357b45eb23687940ebfdafce0c27b163a4c6a986a03bb757a272c3bd796a3
 
 pkgname = cinnabar-bin
