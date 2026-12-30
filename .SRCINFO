@@ -1,6 +1,6 @@
 pkgbase = iptv-checker-gui
 	pkgdesc = GUI for validating IPTV playlists and inspecting stream health
-	pkgver = 2.3.3
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/kristofferR/IPTVChecker
 	arch = x86_64
@@ -19,11 +19,11 @@ pkgbase = iptv-checker-gui
 	conflicts = iptv-checker
 	options = !strip
 	options = !debug
-	source = LICENSE-2.3.3::https://raw.githubusercontent.com/kristofferR/IPTVChecker/v2.3.3/LICENSE
+	source = LICENSE-2.4.0::https://raw.githubusercontent.com/kristofferR/IPTVChecker/v2.4.0/LICENSE
 	sha256sums = 508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1
-	source_x86_64 = iptv-checker-gui-2.3.3-x86_64.deb::https://github.com/kristofferR/IPTVChecker/releases/download/v2.3.3/IPTV.Checker_2.3.3_lin_x64.deb
-	sha256sums_x86_64 = 65f9eae79508c5224d32e6cde5d250ce137aa72c1b72591b7e03759caadf122a
-	source_aarch64 = iptv-checker-gui-2.3.3-aarch64.deb::https://github.com/kristofferR/IPTVChecker/releases/download/v2.3.3/IPTV.Checker_2.3.3_lin_arm.deb
-	sha256sums_aarch64 = ba54e1f8f36cc21e92cf3ec23a19d5d2dbce6c00885f69f48dbeceeee99fbcd4
+	source_x86_64 = iptv-checker-gui-2.4.0-x86_64.deb::https://github.com/kristofferR/IPTVChecker/releases/download/v2.4.0/IPTV.Checker_2.4.0_lin_x64.deb
+	sha256sums_x86_64 = 20cd91a14842334c8781a0e19c9d6e5c870488c153c2b66dd0c8064d6b5021f2
+	source_aarch64 = iptv-checker-gui-2.4.0-aarch64.deb::https://github.com/kristofferR/IPTVChecker/releases/download/v2.4.0/IPTV.Checker_2.4.0_lin_arm.deb
+	sha256sums_aarch64 = 53f70781bf97fd480c1360d63cee0d0698eca1d9fee4ed98efc28b53949fb266
 
 pkgname = iptv-checker-gui

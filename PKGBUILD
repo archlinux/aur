@@ -4,7 +4,7 @@
 # fills in the version and checksum placeholders and pushes the result (with a
 # regenerated .SRCINFO) to the AUR on every release.
 pkgname=iptv-checker-gui
-pkgver=2.3.3
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="GUI for validating IPTV playlists and inspecting stream health"
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/kristofferR/IPTVCh
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://github.com/kristofferR/IPTVChecker/releases/download/v${pkgver}/IPTV.Checker_${pkgver}_lin_x64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://github.com/kristofferR/IPTVChecker/releases/download/v${pkgver}/IPTV.Checker_${pkgver}_lin_arm.deb")
 sha256sums=('508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1')
-sha256sums_x86_64=('65f9eae79508c5224d32e6cde5d250ce137aa72c1b72591b7e03759caadf122a')
-sha256sums_aarch64=('ba54e1f8f36cc21e92cf3ec23a19d5d2dbce6c00885f69f48dbeceeee99fbcd4')
+sha256sums_x86_64=('20cd91a14842334c8781a0e19c9d6e5c870488c153c2b66dd0c8064d6b5021f2')
+sha256sums_aarch64=('53f70781bf97fd480c1360d63cee0d0698eca1d9fee4ed98efc28b53949fb266')
 
 package() {
     # makepkg already extracted the .deb into srcdir; unpack its payload.
