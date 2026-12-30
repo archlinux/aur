@@ -5,13 +5,13 @@
 # Contributor: hexchain <i@hexchain.org>
 
 pkgname=mercurygram-desktop
-pkgver=7.5.3.3
+pkgver=7.5.4.1
 # tde2e, tg_owt and Rust crate pins from snap/snapcraft.yaml at the v${pkgver} tag.
 _td_commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
 _tg_owt_commit=b0f60203a4348eb4062346a18276170a499f9234
 _tlottie_commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
 _wallet_engine_commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
-_tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
+_tinyasr_commit=bd8e59900de75a18ce1dc0041d6afb703a53c117
 _tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
 _tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
 _tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
@@ -22,7 +22,6 @@ url="https://mercurygram.org/"
 license=('GPL-3.0-or-later WITH OpenSSL-exception')
 depends=(
   'abseil-cpp'
-  'ada'
   'cairo'
   'dav1d'
   'ffmpeg'
@@ -73,7 +72,6 @@ depends=(
 )
 makedepends=(
   'boost'
-  'boost-libs'
   'cargo'
   'cmake'
   'git'
@@ -111,14 +109,14 @@ source=(
   "git+https://github.com/desktop-app/tmath.git#commit=${_tmath_commit}"
   "git+https://github.com/desktop-app/tmarkdown.git#commit=${_tmarkdown_commit}"
 )
-sha512sums=('af2977d688c352b7c9e7bff796795bf22f8a12b5d181d1d4b79a8289fd57a4877dacf8a6c87a048316af578b36fbf6adc063ad7a4d88e632e1f5ceea474ff0bc'
+sha512sums=('929120347d379f5496a0a6f6b33de30cc7d02f5a26ec5bef7be0c9d3c6c4d36774978ea6216a33aeec397e0963866dae59c6f5543ac6f620576b356d308d81d3'
             'd622b8f3580ee49415546d025c4ba45f5b2de50b315fc379dc57c0427c5f815c7cc3820cca937c12182ee461641bb61f87ebc99b6c74a1a666cea9a08f0f41a0'
             'a46bb3e9fac3e07343bc32a4698a6204bf33e29f4f41d36e2fa5603a86a2f137f62fe6aa580c598ede7a13cf2e4d4b883d47ebea076c535a2448f53041078b4e'
             'SKIP'
             'SKIP'
             'a7314f2d08e5a18e83f2d152f7b16f2279e8f43e5825b70f789cd3212d9455067251503dd18c9ae95a6a5ef764467a02aa1b177d196229ed4c9122669c0f95e1'
             '65bcdd86fa48896d4640f813c6e363b96310396ccb14db80539b4eefabe554c732e8771dec25a11b08382a4cd974d04d57e940c887d8e6497c9354edfe2e2f41'
-            '412b129e16e9c3eea91d542fc10f8b448a5a733df8fc82f17a9e502dfdd7bd95c0a12dfa6fb1447aec31ff4b440ff0757bf9f01f0351279b2aeeb5ddf9de2be7'
+            '953299d85152a59e2f95dc86cb37f4140f79baee3ad04ae676ae01fd23ea970c6ae10a0cbb6427748cf47e2ef98a6dfa53f74955118fe17261d1f7903582be73'
             'd1470cce77a8c4d3260e0800b256b9f10a2195fe3804fcc3403e11b3abb6303c5c659104d15cbeebc1f2d91d496732af776f5374ed73b779db06110673f8648e'
             '2517312b5a11bd147b3f17e115cbd28568aed1a1e3575f528f23077b143f94afbabd093828ef9e60c7ad0232ad5961d38eefc32ab62cb81c5980d217194e1b2c'
             '2572fc73e83e1eabc0fa96d3784173898f93ee69fcb0c236e9d154b36b9d76c89eb56e0579e937efac3f60bb162f3ab279eae4e07833b5207b62f8a88a7a8567')
