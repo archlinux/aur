@@ -1,0 +1,7 @@
+["bleed-bin"]
+source = "github"
+github = "R44VC0RP/bleed"
+use_max_tag = true
+prefix = "v"
+from_pattern = "-"
+to_pattern = ""

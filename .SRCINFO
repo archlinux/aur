@@ -1,0 +1,31 @@
+pkgbase = bleed-bin
+	pkgdesc = Design tool for layout, photo editing, live shaders, and code on one canvas
+	pkgver = 0.1.0alpha.7
+	pkgrel = 1
+	url = https://github.com/R44VC0RP/bleed
+	arch = x86_64
+	license = MIT
+	depends = cairo
+	depends = fontconfig
+	depends = freetype2
+	depends = glib2
+	depends = glibc
+	depends = harfbuzz
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
+	depends = libxcb
+	depends = libxkbcommon
+	depends = pango
+	depends = wayland
+	optdepends = vulkan-icd-loader: GPU-accelerated canvas rendering
+	optdepends = vulkan-driver: Vulkan GPU driver for GPU-accelerated rendering
+	optdepends = chromium: headless browser renderer for bleed render --renderer browser
+	provides = bleed=0.1.0alpha.7
+	conflicts = bleed
+	options = !strip
+	options = !debug
+	source_x86_64 = bleed-bin-0.1.0alpha.7.tar.gz::https://github.com/R44VC0RP/bleed/releases/download/v0.1.0-alpha.7/Bleed-linux-x86_64.tar.gz
+	sha256sums_x86_64 = dba844aac28e2240c3ff737190e9edbf941e61a63c703a5e7fef383506fdfef7
+
+pkgname = bleed-bin
