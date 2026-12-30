@@ -5,12 +5,12 @@
 pkgname=ect
 _pkgname=efficient-compression-tool
 pkgver=0.9.5
-pkgrel=4
+pkgrel=5
 pkgdesc='File compressor, supports postcompression of PNG, JPEG, GZIP and ZIP files'
 url="https://github.com/fhanau/$_pkgname"
 arch=('x86_64')
 license=('Apache-2.0')
-depends=('gcc-libs')
+depends=('libstdc++')
 makedepends=('nasm' 'git' 'cmake')
 source=("git+$url.git#tag=v$pkgver"
 	'git+https://github.com/glennrp/libpng.git#commit=f135775ad4e5d4408d2e12ffcc71bb36e6b48551'
