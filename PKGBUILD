@@ -1,6 +1,6 @@
 # Source-built Desktop snapshot; its CLI/service still use the exact source lock.
 pkgname=uniclipboard-git
-pkgver=2.8.0.r2911.gf59daa351
+pkgver=2.9.0.r3415.g89af93c70
 pkgrel=1
 pkgdesc='Cross-device clipboard synchronization'
 arch=('x86_64' 'aarch64')
