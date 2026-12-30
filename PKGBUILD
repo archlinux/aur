@@ -3,7 +3,8 @@
 _name=shiba2
 _desc='Simple, performant, and keyboard-centric Markdown browser'
 pkgname="${_name}-git"
-pkgver=0.1.0.r1339.g017bf41
+epoch=1
+pkgver=2.0.0.alpha.4.r46.g017bf41
 pkgrel=1
 pkgdesc="${_desc} (development version)"
 arch=('x86_64')
@@ -19,7 +20,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "${srcdir}/${_name}"
-  git describe --long 2>/dev/null | sed 's/^v//; s/\([^-]*-g\)/r\1/;s/-/./g'
+  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
