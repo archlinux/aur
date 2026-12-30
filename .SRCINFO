@@ -1,6 +1,6 @@
 pkgbase = boomaga
 	pkgdesc = Virtual printer for viewing a document before printing it out using the physical printer
-	pkgver = 3.9.3
+	pkgver = 3.9.9
 	pkgrel = 1
 	url = https://www.boomaga.org/
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = boomaga
 	depends = poppler
 	depends = qt6-base
 	depends = zlib
-	source = git+https://github.com/Boomaga/boomaga.git#tag=v3.9.3
-	sha256sums = 556c2afd4cc51ad573afd967f8f9d1cccd3e384573077e2b60bf098eb2b44c61
+	source = git+https://github.com/Boomaga/boomaga.git#tag=v3.9.9
+	sha256sums = 87d84b94dc234531f93ea89bc460ef9fc1c631fb8f6a6191862380287283722b
 
 pkgname = boomaga
