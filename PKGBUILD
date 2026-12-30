@@ -1,8 +1,8 @@
 # Maintainer: dvhar <jnk at davosaur dot com>
 
 pkgname=pikeru
-pkgver=1.18
-pkgrel=2
+pkgver=1.19
+pkgrel=1
 pkgdesc="A system file picker with proper thumbnails and search"
 arch=('x86_64')
 url="https://github.com/dvhar/pikeru"
@@ -11,7 +11,7 @@ depends=('xdg-desktop-portal' 'poppler')
 makedepends=('cargo' 'clang' 'scdoc' 'nasm' 'make' 'pkgconf' 'meson' 'ninja')
 optdepends=('epub-thumbnailer-git: epub thumbnail support')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dvhar/$pkgname/archive/refs/tags/$pkgver.tar.gz")
-sha512sums=('dd1b32083d3b6861fbea48dca0b1ec26eb458201f873d6fa6e191ae6ae5664ae0fe84415d93b6db2e2404cc86eb2c716860e8dc39f59090c9f9e41fd9c9c3fc6')
+sha512sums=('caf89977a9bf97746afc5c1243e55824eb5aac92336920cef94d5880e7be77e4a4e87ac720ade62e76fff7652131bffd34f4dfd996e01c7637f668bc389cf163')
 options=(!debug !lto)
 install="${pkgname}.install"
 
