@@ -2,12 +2,12 @@
 
 pkgname=ncfuse
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Nextcloud FUSE client: on-demand download, offline pinning and two-way sync'
 arch=('x86_64' 'aarch64')
 url='https://gitlab.com/NikolasK-source/ncfuse'
 license=('GPL-3.0-only')
-depends=('fuse3' 'gcc-libs' 'glibc' 'systemd')
+depends=('fuse3' 'glibc' 'libgcc' 'systemd')
 makedepends=('cargo' 'git')
 optdepends=(
   'kwallet: keyring for the app password (or another Secret Service provider)'
