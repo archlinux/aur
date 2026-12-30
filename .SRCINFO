@@ -1,6 +1,6 @@
 pkgbase = ruake
 	pkgdesc = Drop-down terminal for GNOME on Wayland
-	pkgver = 0.1.14
+	pkgver = 0.1.15
 	pkgrel = 1
 	url = https://gitlab.com/cardona-oss/ruake
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = ruake
 	depends = gnome-shell
 	options = !lto
 	options = !debug
-	source = ruake-0.1.14.tar.gz::https://gitlab.com/cardona-oss/ruake/-/archive/v0.1.14/ruake-v0.1.14.tar.gz
-	sha256sums = cf1579edc45c263fcaf9538e098218fdd2baaba3fb1f67566deabba110544229
+	source = ruake-0.1.15.tar.gz::https://gitlab.com/cardona-oss/ruake/-/archive/v0.1.15/ruake-v0.1.15.tar.gz
+	sha256sums = 7a7a8166f53728acf44309b940c77c81e20742621f74a02bd33308895561386f
 
 pkgname = ruake

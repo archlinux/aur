@@ -1,6 +1,6 @@
 # Maintainer: Jorge Cardona
 pkgname=ruake
-pkgver=0.1.14
+pkgver=0.1.15
 pkgrel=1
 pkgdesc='Drop-down terminal for GNOME on Wayland'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('gtk4' 'vte4' 'glib2' 'gnome-shell')
 makedepends=('cargo' 'make')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz")
-sha256sums=('cf1579edc45c263fcaf9538e098218fdd2baaba3fb1f67566deabba110544229')
+sha256sums=('7a7a8166f53728acf44309b940c77c81e20742621f74a02bd33308895561386f')
 
 prepare() {
     cd "$pkgname-v$pkgver"
