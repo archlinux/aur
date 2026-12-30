@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Simple (almost drop-in) replacement for zip that produces deterministic files"
 
-pkgver=6.1.0
+pkgver=7.2.1
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -29,11 +29,11 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}")
 source_i686=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}")
 source_aarch64=("${_appname}-${arch[2]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}")
-sha256sums=('f4085174547ed1b32e79d75d31a59ddca863c454b25d5b84ca8029cb24a29be4'
+sha256sums=('8fe3f0a8b7b1445fec154e18bf4b3763a1951a10c89ea31cfe294d4f51616895'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('66bf821679076f47bf087a263b1b99662c0d3f2f6a47c2a8e16c6deb2be71d99')
-sha256sums_i686=('66bf821679076f47bf087a263b1b99662c0d3f2f6a47c2a8e16c6deb2be71d99')
-sha256sums_aarch64=('66bf821679076f47bf087a263b1b99662c0d3f2f6a47c2a8e16c6deb2be71d99')
+sha256sums_x86_64=('62e8c4114ec72b84b541bc1ea9c197aa734dafc5bab9b7f1c87eae9c552df779')
+sha256sums_i686=('62e8c4114ec72b84b541bc1ea9c197aa734dafc5bab9b7f1c87eae9c552df779')
+sha256sums_aarch64=('62e8c4114ec72b84b541bc1ea9c197aa734dafc5bab9b7f1c87eae9c552df779')
 
 
 package() {
