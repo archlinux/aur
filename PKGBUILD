@@ -3,7 +3,7 @@
 pkgname=yewtube-git
 _pkgname=yewtube
 pkgver=2.13.1.r0.g3598958
-pkgrel=2
+pkgrel=3
 pkgdesc="Terminal based YouTube player and downloader. No Youtube API key required."
 url='https://github.com/mps-youtube/yewtube'
 arch=('any')
@@ -20,7 +20,7 @@ depends=(
     python-rfc3986
     python-setuptools
     python-websockets
-    youtube-search-python-git
+    yewtube-search-python-git
     yt-dlp
 )
 makedepends=(
@@ -57,6 +57,7 @@ pkgver() {
 prepare() {
     cd ${_pkgname}
     git clean -dfx
+    sed -i 's/^httpx<0\.28$/httpx/' requirements.txt
 }
 build() {
     cd ${_pkgname}

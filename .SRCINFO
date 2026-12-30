@@ -1,7 +1,7 @@
 pkgbase = yewtube-git
 	pkgdesc = Terminal based YouTube player and downloader. No Youtube API key required.
 	pkgver = 2.13.1.r0.g3598958
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/mps-youtube/yewtube
 	install = yewtube.install
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = yewtube-git
 	depends = python-rfc3986
 	depends = python-setuptools
 	depends = python-websockets
-	depends = youtube-search-python-git
+	depends = yewtube-search-python-git
 	depends = yt-dlp
 	optdepends = mpv: Alternative to mplayer for playback
 	optdepends = mplayer: Alternative to mpv for playback
