@@ -1,0 +1,19 @@
+pkgbase = stardust-xr-palm-launcher
+	pkgdesc = A quick launcher mounted to your palm or controller for Stardust XR
+	pkgver = 0.53.1
+	pkgrel = 1
+	url = https://github.com/StardustXR/palm-launcher/
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = stardust-xr-server
+	options = !lto
+	options = !debug
+	source = stardust-xr-palm-launcher-0.53.1.tar.gz::https://github.com/StardustXR/palm-launcher/archive/refs/tags/0.53.1.tar.gz
+	sha256sums = ee13a7b606881fb25bb92f7d9774348712619d590665e09da9dca1441f12465c
+
+pkgname = stardust-xr-palm-launcher
