@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=rbitcoin-git
-pkgver=r9941.6dff665
+pkgver=r10707.47154a3
 pkgrel=1
 pkgdesc='Bitcoin full node with a relational archive, pure-Rust consensus and Electrum (git version)'
 arch=('x86_64' 'aarch64')
