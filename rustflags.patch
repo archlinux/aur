@@ -1,6 +1,6 @@
 --- a/Makefile
 +++ b/Makefile
-@@ -1459,7 +1459,6 @@
+@@ -369,7 +369,6 @@
  $(RUST_LIB): $(RUST_DEPS)
  	@echo "Building Rust codecs ($(strip $(RUST_FEATURES)))..."
  	cd $(RUST_SRC_DIR) && \
