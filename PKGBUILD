@@ -3,7 +3,7 @@
 pkgbase=estscan
 pkgname=('estscan' 'estscan-doc')
 pkgver=3.0.3
-pkgrel=2
+pkgrel=5
 pkgdesc="ORF-independent detector of coding DNA sequences"
 arch=(x86_64)
 url="https://estscan.sourceforge.net/"
@@ -31,7 +31,7 @@ build() {
 }
 
 package_estscan() {
-depends=('glibc' 'perl' 'gcc-fortran' 'gcc-libs')
+depends=('glibc' 'perl' 'gcc-fortran' 'libgcc' 'libgfortran')
     cd ${pkgbase}-${pkgver}
     for bin in {estscan,evaluate_model,extract_EST,extract_UG_EST,makesmat,maskred,prepare_data,winsegshuffle}
   do

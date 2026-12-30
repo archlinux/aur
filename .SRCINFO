@@ -1,7 +1,7 @@
 pkgbase = estscan
 	pkgdesc = ORF-independent detector of coding DNA sequences
 	pkgver = 3.0.3
-	pkgrel = 2
+	pkgrel = 5
 	url = https://estscan.sourceforge.net/
 	arch = x86_64
 	license = custom
@@ -17,7 +17,8 @@ pkgname = estscan
 	depends = glibc
 	depends = perl
 	depends = gcc-fortran
-	depends = gcc-libs
+	depends = libgcc
+	depends = libgfortran
 
 pkgname = estscan-doc
 	pkgdesc = Documentation for estscan
