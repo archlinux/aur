@@ -1,0 +1,15 @@
+pkgbase = cherry-pack-git
+	pkgdesc = Manage Arch Linux packages like cherry-pick
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/JohnChiao75/cherry-pack
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = pacman
+	depends = python
+	optdepends = yay: AUR package support
+	source = cherry-pack-git::git+https://github.com/JohnChiao75/cherry-pack.git#branch=main
+	sha256sums = SKIP
+
+pkgname = cherry-pack-git
