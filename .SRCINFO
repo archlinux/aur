@@ -1,16 +1,16 @@
 pkgbase = peaproxy-bin
 	pkgdesc = Localhost multi-provider AI gateway with API keys, local runtimes, and optional subscription OAuth
-	pkgver = 3.4.0
+	pkgver = 3.4.1
 	pkgrel = 1
 	url = https://github.com/ks1686/peaproxy
 	license = MIT
 	conflicts = peaproxy
 	provides = peaproxy
 	arch = aarch64
-	source_aarch64 = peaproxy-bin_3.4.0_aarch64.tar.gz::https://github.com/ks1686/peaproxy/releases/download/v3.4.0/peaproxy_3.4.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 31ef8c4b746b48fcf43b261a34d93f84ba938ddc3462c1e1f44282772d5eb377
+	source_aarch64 = peaproxy-bin_3.4.1_aarch64.tar.gz::https://github.com/ks1686/peaproxy/releases/download/v3.4.1/peaproxy_3.4.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = f9d01aca187b40e8cc0646a4fac5d8a25528cf713d9c039f4b5e822e9555120f
 	arch = x86_64
-	source_x86_64 = peaproxy-bin_3.4.0_x86_64.tar.gz::https://github.com/ks1686/peaproxy/releases/download/v3.4.0/peaproxy_3.4.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 560481de81eb90b8ba85fcbe605ea47bc8e45771365c11be5335c99f517885f2
+	source_x86_64 = peaproxy-bin_3.4.1_x86_64.tar.gz::https://github.com/ks1686/peaproxy/releases/download/v3.4.1/peaproxy_3.4.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 5bd133f98a8a4f623276bf8291692f8ffa003c49dbd09e59cf16f1f5100b3263
 	
 pkgname = peaproxy-bin
