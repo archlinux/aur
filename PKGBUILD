@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=schemahero
-pkgver=0.26.5
+pkgver=0.26.6
 pkgrel=1
 pkgdesc='Declarative database schema management as code (CNCF)'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('glibc')
 makedepends=('go')
 conflicts=('schemahero-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('7a5d2fe3736842823e440477795f38b55d4bae049b808c746efe60d5c22bcd0a')
+sha256sums=('2edc4a32263c380d1336f69d1d97adb1191626492312593131de8147aabc4c43')
 
 build() {
     cd "${pkgname}-${pkgver}"
