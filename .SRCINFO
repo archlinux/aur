@@ -1,6 +1,6 @@
 pkgbase = schemahero-bin
 	pkgdesc = Declarative database schema management as code (CNCF)
-	pkgver = 0.26.4
+	pkgver = 0.26.5
 	pkgrel = 1
 	url = https://github.com/schemahero/schemahero
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = schemahero-bin
 	license = Apache-2.0
 	provides = schemahero
 	conflicts = schemahero
-	source_x86_64 = schemahero-0.26.4-amd64.tar.gz::https://github.com/schemahero/schemahero/releases/download/v0.26.4/schemahero_linux_amd64.tar.gz
-	sha256sums_x86_64 = 54053e432bdb12b32b6a016ab62612504304b14c41cacb63b1ba1b29b81960a3
-	source_aarch64 = schemahero-0.26.4-arm64.tar.gz::https://github.com/schemahero/schemahero/releases/download/v0.26.4/schemahero_linux_arm64.tar.gz
-	sha256sums_aarch64 = 617ebded6f1cb1f075a08ea63cbaf75535786bbd3caf5c6ecd7d14b5c4d08117
+	source_x86_64 = schemahero-0.26.5-amd64.tar.gz::https://github.com/schemahero/schemahero/releases/download/v0.26.5/schemahero_linux_amd64.tar.gz
+	sha256sums_x86_64 = 872dd7306530260ab710c62c6ff13ca22b6463f6ded81cc62b089031deaca1a3
+	source_aarch64 = schemahero-0.26.5-arm64.tar.gz::https://github.com/schemahero/schemahero/releases/download/v0.26.5/schemahero_linux_arm64.tar.gz
+	sha256sums_aarch64 = 78649947279f74a088a16bed8c45a24406315e5e83a642a16726754d30d4d352
 
 pkgname = schemahero-bin
