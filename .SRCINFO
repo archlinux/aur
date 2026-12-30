@@ -1,7 +1,7 @@
 pkgbase = fnt
 	pkgdesc = The missing font manager for Linux
-	pkgver = 1.9.2
-	pkgrel = 2
+	pkgver = 2.0
+	pkgrel = 1
 	url = https://github.com/alexmyczko/fnt
 	arch = any
 	license = MIT
@@ -12,7 +12,7 @@ pkgbase = fnt
 	optdepends = timg: alternative font preview backend
 	optdepends = lolcat: colored output
 	options = !debug
-	source = fnt-1.9.2.tar.gz::https://github.com/alexmyczko/fnt/archive/refs/tags/1.9.2.tar.gz
-	sha256sums = a3c4c17bb891d773dbf6cccb9479d8d436bb83d4c3d57d7e333a8db8cb9f11b4
+	source = fnt-2.0.tar.gz::https://github.com/alexmyczko/fnt/archive/refs/tags/2.0.tar.gz
+	sha256sums = 8ae88d99ae33ca3bb5066bcc6787b6305e40a136b7816c6797d1749b0369befc
 
 pkgname = fnt

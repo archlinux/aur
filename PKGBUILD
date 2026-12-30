@@ -1,8 +1,8 @@
 # Maintainer: Umar Alfarouk <medrivia@gmail.com>
 
 pkgname=fnt
-pkgver=1.9.2
-pkgrel=2
+pkgver=2.0
+pkgrel=1
 pkgdesc='The missing font manager for Linux'
 arch=('any')
 url='https://github.com/alexmyczko/fnt'
@@ -12,7 +12,7 @@ optdepends=('chafa: preview fonts in the terminal'
             'timg: alternative font preview backend'
             'lolcat: colored output')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('a3c4c17bb891d773dbf6cccb9479d8d436bb83d4c3d57d7e333a8db8cb9f11b4')
+sha256sums=('8ae88d99ae33ca3bb5066bcc6787b6305e40a136b7816c6797d1749b0369befc')
 options=('!debug')
 
 prepare() {
