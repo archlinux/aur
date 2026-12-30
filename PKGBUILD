@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=etchdns-bin
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="DNS proxy with WebAssembly plugins"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/etchdns-${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('dc547512179a3a6cc7073d8af3f745481d70f750e21f92bd356a157928c68156')
+sha256sums_x86_64=('51f207e3032c485b6d97ea80cfdd7fb402624886a1d4148b426cd45a40c420dc')
 
 package() {
   install -Dm755 "etchdns-${pkgver}-linux-x86_64/etchdns" "${pkgdir}/usr/bin/etchdns"
