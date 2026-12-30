@@ -1,6 +1,6 @@
 pkgbase = yakuda-connect-bin
 	pkgdesc = Manage WiVRn, VR games and controller bindings on Linux (Rust, ready-made program)
-	pkgver = 2.0.2
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://github.com/yakuda-stack/yakuda-connect
 	arch = x86_64
@@ -35,12 +35,12 @@ pkgbase = yakuda-connect-bin
 	optdepends = fuse3: AppImage tools
 	optdepends = yay: install tools from the AUR
 	optdepends = paru: install tools from the AUR
-	provides = yakuda-connect=2.0.2
+	provides = yakuda-connect=2.0.3
 	conflicts = yakuda-connect
 	conflicts = yakuda-connect-git
 	options = !strip
 	options = !debug
-	source = https://github.com/yakuda-stack/yakuda-connect/releases/download/v2.0.2/yakuda-connect-2.0.2-x86_64.AppImage
-	sha256sums = f3ae996fabff9786b803ddc83a984c4d4a79a02efd734a7de232b385e533131b
+	source = https://github.com/yakuda-stack/yakuda-connect/releases/download/v2.0.3/yakuda-connect-2.0.3-x86_64.AppImage
+	sha256sums = e08035fc5f18efa4c020b15181f60748d72fde5cb128188297fe9d071797b825
 
 pkgname = yakuda-connect-bin

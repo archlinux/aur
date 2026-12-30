@@ -1,6 +1,6 @@
 # Maintainer: steven (yakuda) <yakuda@outlook.de>
 pkgname=yakuda-connect-bin
-pkgver=2.0.2
+pkgver=2.0.3
 pkgrel=1
 pkgdesc="Manage WiVRn, VR games and controller bindings on Linux (Rust, ready-made program)"
 arch=('x86_64')
@@ -29,7 +29,7 @@ provides=("yakuda-connect=$pkgver")
 conflicts=('yakuda-connect' 'yakuda-connect-git')
 _image="yakuda-connect-${pkgver/_/-}-x86_64.AppImage"
 source=("$url/releases/download/v${pkgver/_/-}/$_image")
-sha256sums=('f3ae996fabff9786b803ddc83a984c4d4a79a02efd734a7de232b385e533131b')
+sha256sums=('e08035fc5f18efa4c020b15181f60748d72fde5cb128188297fe9d071797b825')
 
 prepare() {
     chmod +x "$_image"
