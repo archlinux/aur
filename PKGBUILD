@@ -6,7 +6,7 @@
 
 pkgname=moosic-bin
 _pkgname=moosic
-pkgver=0.1.14
+pkgver=0.1.15
 pkgrel=1
 pkgdesc="Lightweight cross-platform retro-style audio player with Subsonic support"
 arch=('x86_64' 'aarch64')
@@ -41,8 +41,8 @@ source=(
 )
 
 # Replace SKIP values when bumping pkgver — see README.md in this directory.
-sha256sums_x86_64=('33f99a5d979fb867fe0834719d03b67af1a39be30a90192f407396c757fee9d5')
-sha256sums_aarch64=('32e8fd864bc3b658d92e6d9a2a3a4cff99f18e3f9fe8c61e5eb8ee43bf58e1b0')
+sha256sums_x86_64=('d18820b0548c7403e9d2dcbce682f6b9d75f437b9278d0c81a4cbb1a7611fc40')
+sha256sums_aarch64=('131b46d85f6286f0638aed025439f5ea9a15d4b971df0a8987c6333d1ec91a9e')
 sha256sums=(
   'fe0f7721359cbf6c022a7be3350620df6ac9d8b85b7db2464b4260558d701ef8' # moosic.desktop
   '2397b6ad52802060ad69280ceb44ce4ebb190f53a64d87403c98ab9645b68d8d' # icon.png
