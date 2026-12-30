@@ -1,6 +1,6 @@
 pkgbase = lixun-bin
 	pkgdesc = Spotlight-like launcher for Linux (core: daemon, gui, cli, preview)
-	pkgver = 0.7.10
+	pkgver = 0.7.13
 	pkgrel = 1
 	url = https://lixun.app
 	arch = x86_64
@@ -24,14 +24,14 @@ pkgbase = lixun-bin
 	optdepends = gst-plugins-ugly: extra audio/video codecs
 	optdepends = gst-libav: ffmpeg-backed codec coverage
 	optdepends = xdg-terminal-exec: terminal-launching shell hits
-	provides = lixun=0.7.10
+	provides = lixun=0.7.13
 	conflicts = lixun
 	conflicts = lupa
 	conflicts = lupa-bin
-	noextract = lixun-0.7.10-1-x86_64.pkg.tar.zst
+	noextract = lixun-0.7.13-1-x86_64.pkg.tar.zst
 	options = !debug
 	options = !strip
-	source = https://github.com/dengkeping/lixun/releases/download/v0.7.10/lixun-0.7.10-1-x86_64.pkg.tar.zst
-	sha256sums = 202f640f15d09d80339f5763ef5ac5916d34ac68be7dde88ea01bfc9cda43498
+	source = https://github.com/dengkeping/lixun/releases/download/v0.7.13/lixun-0.7.13-1-x86_64.pkg.tar.zst
+	sha256sums = 3298460f553bcf157624865939705863f6a93522f8bbdd9f748180db9ba228e5
 
 pkgname = lixun-bin

@@ -1,7 +1,7 @@
 # Maintainer: Denis Kopin <deng@lixun.app>
 pkgname=lixun-bin
 _pkgname=lixun
-pkgver=0.7.10
+pkgver=0.7.13
 pkgrel=1
 pkgdesc="Spotlight-like launcher for Linux (core: daemon, gui, cli, preview)"
 arch=('x86_64')
@@ -36,7 +36,7 @@ conflicts=("$_pkgname" 'lupa' 'lupa-bin')
 _archive="${_pkgname}-$pkgver-1-x86_64.pkg.tar.zst"
 source=("https://github.com/dengkeping/lixun/releases/download/v$pkgver/$_archive")
 noextract=("$_archive")
-sha256sums=('202f640f15d09d80339f5763ef5ac5916d34ac68be7dde88ea01bfc9cda43498')
+sha256sums=('3298460f553bcf157624865939705863f6a93522f8bbdd9f748180db9ba228e5')
 
 package() {
   bsdtar -xf "$srcdir/$_archive" -C "$pkgdir" usr
