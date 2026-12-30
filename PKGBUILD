@@ -1,7 +1,7 @@
 # Contributor: David Vachulka <archdvx@dxsolutions.org>
 
 pkgname=dxde
-pkgver=1.40.14
+pkgver=1.50.0
 pkgrel=1
 pkgdesc="Program pro vedeni danove evidence (for czech tax records)"
 arch=('i686' 'x86_64')
@@ -11,7 +11,7 @@ depends=('wxwidgets-gtk3' 'openssl' 'fontconfig' 'curl')
 makedepends=('cmake')
 install=${pkgname}.install
 source=(https://files.dxsolutions.org/$pkgname-$pkgver.tar.gz)
-md5sums=('e5680d9ea5583e3f832a9438e9e2d7b5')
+md5sums=('42529da86959a0c20bb75ff5654fdcef')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
