@@ -2,7 +2,7 @@
 # Maintainer: Gaurav Gosain <itsgauravgosain@gmail.com>
 
 pkgname='tuios-sketch-bin'
-pkgver=0.13.3
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='Draw Mermaid diagrams in the terminal, or as SVG or PNG'
 url='https://tuios.dev/'
@@ -12,13 +12,13 @@ provides=('sketch')
 conflicts=('sketch')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/sketch_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('d2c20ed7f5d6ccad112a1d8bddfefa0bb2d118006d661b818f7a8a1308ffeb98')
+sha256sums_aarch64=('ad3c391c38daf5f7279ac256fa167b26b4f5afbfa2ef7e1559e246a4f5db02a7')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/sketch_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('aa942a40b870c890f37c70a3c691fa8587274a754af4013a890b0427deef825a')
+sha256sums_x86_64=('280ea5f2bb7e986fb48e3eda998c1866deb21f2462805d00f7dead224c75f74c')
 
 package() {
-  install -Dm755 "./sketch" "${pkgdir}/usr/bin/sketch"
+  install -Dm555 "./sketch" "${pkgdir}/usr/bin/sketch"
   install -Dm644 "./LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "./NOTICE" "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
   install -Dm644 "./README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
