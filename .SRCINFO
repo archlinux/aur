@@ -1,0 +1,20 @@
+pkgbase = phantimer-bin
+	pkgdesc = A ghost timer window spawner for Hyprland (prebuilt binary)
+	pkgver = 0.1.5
+	pkgrel = 1
+	url = https://github.com/aman-sanin/phantimer
+	arch = x86_64
+	license = MIT
+	depends = hyprland
+	optdepends = foot: The default terminal emulator used
+	provides = phantimer
+	conflicts = phantimer
+	noextract = phantimer-0.1.5
+	options = !debug
+	options = !strip
+	source = phantimer-0.1.5::https://github.com/aman-sanin/phantimer/releases/download/v0.1.5/phantimer
+	source = phantimer-0.1.5-LICENSE::https://raw.githubusercontent.com/aman-sanin/phantimer/v0.1.5/LICENSE
+	sha256sums = dcb1d06a1b3e8c30cf986001b292def745c4dbd2d5dc706c74dd22fde738fb62
+	sha256sums = 9a84e2331a2a8784d1ce3c16de401ea5d17a3ec1ad5ef31f0f3ef560022bb9f3
+
+pkgname = phantimer-bin
