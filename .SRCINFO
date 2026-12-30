@@ -1,6 +1,6 @@
 pkgbase = dsh-bin
 	pkgdesc = DeepSeek-Harness: an open-source agent harness developed by DeepSeek AI
-	pkgver = 0.4.0_rc.1
+	pkgver = 0.4.0_rc.2
 	pkgrel = 1
 	url = https://github.com/deepseek-ai/deepseek-harness
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = dsh-bin
 	conflicts = deepseek-harness-bin
 	conflicts = deepseek-harness-git
 	options = !strip
-	source = dsh-0.4.0_rc.1.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.0-rc.1.tgz
-	sha256sums = eaf28241648509bf3ad284941bfa80487603cc80f654664f317a8c3d11ead6ce
+	source = dsh-0.4.0_rc.2.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.0-rc.2.tgz
+	sha256sums = 133eac8e5a8d5b85da6c9d8f1c1197d0d6390f3837a6c80b3d9fc2ed28e66c07
 
 pkgname = dsh-bin
