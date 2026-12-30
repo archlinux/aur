@@ -2,7 +2,7 @@
 
 pkgname=mprisence-desktop-bin
 _pkgname=${pkgname%-bin}
-pkgver=v1.12.0
+pkgver=v1.12.1
 pkgrel=1
 pkgdesc="Desktop window and system tray for mprisence"
 arch=("x86_64")
@@ -11,12 +11,12 @@ license=("MIT")
 depends=("mprisence>=1.12.0" "dbus" "libgcc" "hicolor-icon-theme" "fontconfig" "libglvnd"
          "wayland" "libxkbcommon" "libxkbcommon-x11" "libx11" "libxcb" "libxcursor"
          "libxi" "xdg-utils")
-provides=("mprisence-desktop")
+provides=("mprisence-desktop=${pkgver#v}")
 conflicts=("mprisence-desktop")
 options=('!debug')
 _filename="$_pkgname-$pkgver-$CARCH-unknown-linux-gnu.tar.gz"
 source=("$url/releases/download/$pkgver/$_filename")
-sha256sums=('2e66a1851ac335734adb06f6b08cf54ed409cf0f35ff69cdfcd45d9b74fc6e13')
+sha256sums=('07d3a9ad670a4347ac5b5de1f5a047a6732816c75151fbeb94520ba1a8be6033')
 
 package() {
     cd "$srcdir"
