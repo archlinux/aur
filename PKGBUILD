@@ -1,5 +1,5 @@
 pkgname=bonsai
-pkgver=2.3.1
+pkgver=2.3.2
 pkgrel=1
 pkgdesc="Terminal-based disk usage analyzer, TUI remake of GNOME Baobab"
 arch=('x86_64')
@@ -8,7 +8,7 @@ license=('AGPL-3.0-or-later')
 depends=('glibc' 'gcc-libs')
 makedepends=('cmake' 'gcc' 'git' 'xxd')
 source=("git+$url.git#tag=v$pkgver")
-md5sums=('b3bd0cea058338bf26ae6316fc9369e5')
+md5sums=('98abe252a079636c4dbac0b71088654e')
 
 build() {
         cd "$pkgname"
