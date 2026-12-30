@@ -1,6 +1,6 @@
 pkgbase = dtctl-bin
 	pkgdesc = Manage Dynatrace platform resources from the command line
-	pkgver = 0.50.0
+	pkgver = 0.51.0
 	pkgrel = 1
 	url = https://github.com/Dynatrace/dtctl
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = dtctl-bin
 	provides = dtctl
 	conflicts = dtctl
 	options = !debug
-	source_x86_64 = dtctl-bin-0.50.0-x86_64.tar.gz::https://github.com/Dynatrace/dtctl/releases/download/v0.50.0/dtctl_0.50.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 9f96179432f9c95ce5abda76b2109250760d2b6e2a9775ddcfc42604a377f20d
-	source_aarch64 = dtctl-bin-0.50.0-aarch64.tar.gz::https://github.com/Dynatrace/dtctl/releases/download/v0.50.0/dtctl_0.50.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 69187574aa2f9d2b03ceb7a9d3359be976146dd8c609e554b0d751b699e9c478
+	source_x86_64 = dtctl-bin-0.51.0-x86_64.tar.gz::https://github.com/Dynatrace/dtctl/releases/download/v0.51.0/dtctl_0.51.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 6eda9ae70b1990731efdc20e210b3c916b4bece9a6c55c8083623a096b720841
+	source_aarch64 = dtctl-bin-0.51.0-aarch64.tar.gz::https://github.com/Dynatrace/dtctl/releases/download/v0.51.0/dtctl_0.51.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d6776b54e28e3c0c4df3cfd6a824e273d5496d4fa542c49ac1057eb50932dc45
 
 pkgname = dtctl-bin
