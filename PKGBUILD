@@ -2,13 +2,12 @@
 
 pkgname=openshell-vm-kernel
 pkgver=6.18.71 # renovate: datasource=custom.openshellKernel depName=ai-openshell/packages
-pkgrel=1
+pkgrel=2
 pkgdesc="Shared OpenShell guest kernel for desktop and Kubernetes microVMs"
 arch=('x86_64' 'aarch64')
 url='https://github.com/ai-openshell/sandbox-kernels'
 license=('Apache-2.0' 'GPL-2.0-only')
 makedepends=('bc' 'libelf' 'pahole' 'perl' 'python' 'zlib')
-# TODO: move to release tags when available
 _kernels_rev=293706456f0462592cb152e9f628d9a70e2cbbbf # renovate: currentValue=1798464409
 source=(
 	"sandbox-kernels-$_kernels_rev.tar.gz::$url/archive/$_kernels_rev.tar.gz"
@@ -59,6 +58,10 @@ build() {
 			return 1
 		}
 	_make oldconfig </dev/null
+	[[ $CARCH == aarch64 ]] || grep -q '^CONFIG_KERNEL_GZIP=y' kernel-build/.config || {
+		echo "CONFIG_KERNEL_GZIP is not set (the VM driver requires a gzip payload)" >&2
+		return 1
+	}
 	# upstream's targets; "all" also builds dtbs on aarch64 and skips scripts_gdb
 	local _image=bzImage
 	[[ $CARCH == aarch64 ]] && _image=Image

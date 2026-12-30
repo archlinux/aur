@@ -1,7 +1,7 @@
 pkgbase = openshell-vm-kernel
 	pkgdesc = Shared OpenShell guest kernel for desktop and Kubernetes microVMs
 	pkgver = 6.18.71
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ai-openshell/sandbox-kernels
 	arch = x86_64
 	arch = aarch64
