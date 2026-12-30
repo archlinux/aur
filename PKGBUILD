@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=3d-new-era-ai-bin
-pkgver=3.13.3
+pkgver=3.14.0
 pkgrel=1
 pkgdesc="Home design and floor plan editor with a built-in MCP server for AI agents"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/newera-linux-x64.tar.gz")
-sha256sums_x86_64=('1cedc03a2772bd29b3e0e81007ac48062d300844d08cc03b3f3ff6713e4a334b')
+sha256sums_x86_64=('b7fdd14dd2576011789e30d350c59b57225adf1b304faf1a2219886ab83c0008')
 
 package() {
   install -Dm755 "newera/newera" "${pkgdir}/usr/bin/newera"
