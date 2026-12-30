@@ -1,16 +1,16 @@
 # Maintainer: bipin kumar <kbipinkumar@pm.me>
 pkgname=alevin-fry
-pkgver=0.21.0
-pkgrel=1
+pkgver=0.21.1
+pkgrel=3
 pkgdesc='A suite of tools for the rapid, accurate and memory-frugal processing single-cell and single-nucleus sequencing data'
 arch=(x86_64)
-depends=('gcc-libs' 'glibc' 'bzip2')
+depends=('libgcc' 'glibc' 'bzip2')
 makedepends=('git' 'rust' 'cmake')
 url='https://alevin-fry.readthedocs.io/en/latest/'
 license=('BSD-3-Clause')
 options=(!lto)
 source=(${pkgname}-${pkgver}.tar.gz::https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v${pkgver}.tar.gz)
-sha256sums=('7f1f4a6c9b4d8093c2bc6f7c499a75ef67916f4601b76d140cc5eed79830db69')
+sha256sums=('3d525126322837d8e26ff377521e4eccc146fb441e9e847f516caddbf47a138f')
 
 prepare() {
     cd ${pkgname}-${pkgver}
