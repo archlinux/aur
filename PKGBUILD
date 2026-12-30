@@ -4,7 +4,7 @@
 
 pkgname=concat-bin
 pkgver=0.2.15
-pkgrel=1
+pkgrel=2
 pkgdesc="Free and open-source CapCut replacement, a video editor with a Rust engine (upstream binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jub0t/Concat"
@@ -23,7 +23,7 @@ license=('AGPL-3.0-or-later' 'GPL-3.0-or-later')
 # without a toolkit.
 depends=('alsa-lib' 'fontconfig' 'freetype2' 'libglvnd' 'libxkbcommon'
          'libxkbcommon-x11' 'libx11' 'libxcursor' 'libxi' 'libxrender'
-         'wayland' 'dbus' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+         'wayland' 'dbus' 'glibc' 'libgcc' 'libstdc++' 'hicolor-icon-theme')
 provides=('concat')
 conflicts=('concat')
 # !strip: upstream's binary is already stripped, and the FFmpeg and ONNX
