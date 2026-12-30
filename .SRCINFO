@@ -1,6 +1,6 @@
 pkgbase = blood-lang
 	pkgdesc = Stupidly fast language for building anything
-	pkgver = 0.0.26
+	pkgver = 0.0.27
 	pkgrel = 1
 	url = https://github.com/anomalyco/blood
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = blood-lang
 	conflicts = blood-bin
 	options = !strip
 	options = !debug
-	source = https://github.com/anomalyco/blood/archive/refs/tags/v0.0.26.tar.gz
-	source = https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz
-	sha256sums = 9f8c3d6cc20dab58c10172449c97c37328db9f6a08522da2ee43ab48b96d862b
-	sha256sums = 0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84
+	source = https://github.com/anomalyco/blood/archive/refs/tags/v0.0.27.tar.gz
+	source = https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz
+	sha256sums = 015059a654854868d4cd66f79d1fc7edcede6a4fd2ff69f0289f77eb409e55d4
+	sha256sums = 48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6
 
 pkgname = blood-lang
