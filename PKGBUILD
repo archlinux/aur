@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=loki-vl-proxy-bin
-pkgver=2.500.0
+pkgver=2.504.0
 pkgrel=1
 pkgdesc="Loki-compatible API proxy for VictoriaLogs"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/reliabl
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/loki-vl-proxy-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/loki-vl-proxy-linux-arm64")
 sha256sums=('3d5c69d1a5e5ac0a98438bf911525865b6b750e83d5af2e45503e392dad8cdc5')
-sha256sums_x86_64=('92e326dd1a3048cee5a5f7a98781d01e9f3fd0f905ee44d170e33c457081d355')
-sha256sums_aarch64=('42564e8c37e0fa80a6170a19044f95ad3a276a726aa4d683e90305b0d2d353a4')
+sha256sums_x86_64=('c1c78e379f1803a3c745507065ddf2b0dc5ab5f394798597165255943e3cd3e4')
+sha256sums_aarch64=('62cdaab6f252af27e27339a1b10ee3842bdb0cad7964befcf6cd90bcfebee2e6')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/loki-vl-proxy"
