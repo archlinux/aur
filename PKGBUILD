@@ -2,7 +2,7 @@
 
 pkgname=python-p115servedb
 _name=${pkgname#python-}
-pkgver=0.0.7.2
+pkgver=0.0.7.15
 pkgrel=1
 epoch=
 pkgdesc="115 网盘基于 p115updatedb 导出数据库的挂载服务"
@@ -46,7 +46,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('2f796d0a4c1a000630e17959a593fa7d1ba450b122211716555211c0ba01a452')
+sha256sums=('067818fc26c62b0eb80c5d84bfd07621edaca5d41416ad7d5727ba0c705ef53e')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
