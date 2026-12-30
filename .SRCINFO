@@ -1,6 +1,6 @@
 pkgbase = oplus-connect-private-bin
 	pkgdesc = Linux client for OPPO and OnePlus device connectivity（自用维护，CI 自编译重打包版）
-	pkgver = 1.1.0.r69.g650f3d6
+	pkgver = 1.1.0.r74.g82691d5
 	pkgrel = 1
 	url = https://github.com/YuKongA/oplus-connect
 	arch = x86_64
@@ -26,10 +26,10 @@ pkgbase = oplus-connect-private-bin
 	optdepends = gst-plugins-ugly: software H.264 encoder for tablet screen sharing
 	optdepends = libva-driver: GPU-specific VA-API driver
 	optdepends = networkmanager: determine the current Wi-Fi network
-	provides = oplus-connect=1.1.0.r69.g650f3d6
+	provides = oplus-connect=1.1.0.r74.g82691d5
 	conflicts = oplus-connect
 	conflicts = oplus-connect-git
-	source = oplus-connect-private-bin-1.1.0.r69.g650f3d6.pkg.tar.zst::https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/oplus-connect-latest/oplus-connect-1.1.0.r69.g650f3d6-1-x86_64.pkg.tar.zst
-	sha256sums = 33bf7cdd6deddbb6341e7fe6ecff6e99f548855136791615e0eec3b85020276f
+	source = oplus-connect-private-bin-1.1.0.r74.g82691d5.pkg.tar.zst::https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/oplus-connect-latest/oplus-connect-1.1.0.r74.g82691d5-1-x86_64.pkg.tar.zst
+	sha256sums = 7169fee974d400745be44e01ab9b913b65b7d50985e292abbb375cbb88db8e8d
 
 pkgname = oplus-connect-private-bin
