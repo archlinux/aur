@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=octomon-bin
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 pkgdesc="Terminal dashboard for network latency, bandwidth and per-process usage"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/octomon-x86_64-unknown-linux-musl.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/octomon-aarch64-unknown-linux-musl.tar.xz")
-sha256sums_x86_64=('58a3aaa49e236c15bd62dc6e484195e74326787c2015a5100f197278d67dc64c')
-sha256sums_aarch64=('b4cb921bd3779b32edd1d96eb856ba48325e066ab84978f56c05c2ec334e8482')
+sha256sums_x86_64=('ef6c873a213ac8978cf73b504f121500992c72e8c6d240bfb6468ce374959c8d')
+sha256sums_aarch64=('7b589b4387a30329d664ef2fb1a926c599ce90d272020c60216c2085a847d787')
 
 package() {
   local _dir

@@ -1,6 +1,6 @@
 pkgbase = octomon-bin
 	pkgdesc = Terminal dashboard for network latency, bandwidth and per-process usage
-	pkgver = 0.12.1
+	pkgver = 0.12.2
 	pkgrel = 1
 	url = https://github.com/securitypedant/octomon
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = octomon-bin
 	provides = octomon
 	conflicts = octomon
 	options = !debug
-	source_x86_64 = octomon-bin-0.12.1-x86_64.tar.xz::https://github.com/securitypedant/octomon/releases/download/v0.12.1/octomon-x86_64-unknown-linux-musl.tar.xz
-	sha256sums_x86_64 = 58a3aaa49e236c15bd62dc6e484195e74326787c2015a5100f197278d67dc64c
-	source_aarch64 = octomon-bin-0.12.1-aarch64.tar.xz::https://github.com/securitypedant/octomon/releases/download/v0.12.1/octomon-aarch64-unknown-linux-musl.tar.xz
-	sha256sums_aarch64 = b4cb921bd3779b32edd1d96eb856ba48325e066ab84978f56c05c2ec334e8482
+	source_x86_64 = octomon-bin-0.12.2-x86_64.tar.xz::https://github.com/securitypedant/octomon/releases/download/v0.12.2/octomon-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = ef6c873a213ac8978cf73b504f121500992c72e8c6d240bfb6468ce374959c8d
+	source_aarch64 = octomon-bin-0.12.2-aarch64.tar.xz::https://github.com/securitypedant/octomon/releases/download/v0.12.2/octomon-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = 7b589b4387a30329d664ef2fb1a926c599ce90d272020c60216c2085a847d787
 
 pkgname = octomon-bin
