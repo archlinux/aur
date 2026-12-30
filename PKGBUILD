@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=pngtools
-pkgver=1.3
+pkgver=1.4
 pkgrel=1
 pkgdesc="Tools to inspect, describe and copy PNG images"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('GPL-2.0-only')
 depends=('glibc' 'libpng')
 makedepends=('docbook-xsl' 'libxslt')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('fd3bbc6afb0ca4588b5a26279692d918273b986df46467e13ff6ec9d952746b9')
+sha256sums=('4fdba9b7007a5d5abcef9f260dea65638dcf667b9fbc9b80ee32416314e3cbb9')
 
 prepare() {
   cd "${pkgname}-${pkgver}"

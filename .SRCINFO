@@ -1,6 +1,6 @@
 pkgbase = pngtools
 	pkgdesc = Tools to inspect, describe and copy PNG images
-	pkgver = 1.3
+	pkgver = 1.4
 	pkgrel = 1
 	url = https://github.com/mikalstill/pngtools
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = pngtools
 	makedepends = libxslt
 	depends = glibc
 	depends = libpng
-	source = pngtools-1.3.tar.gz::https://github.com/mikalstill/pngtools/archive/refs/tags/v1.3.tar.gz
-	sha256sums = fd3bbc6afb0ca4588b5a26279692d918273b986df46467e13ff6ec9d952746b9
+	source = pngtools-1.4.tar.gz::https://github.com/mikalstill/pngtools/archive/refs/tags/v1.4.tar.gz
+	sha256sums = 4fdba9b7007a5d5abcef9f260dea65638dcf667b9fbc9b80ee32416314e3cbb9
 
 pkgname = pngtools
