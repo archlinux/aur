@@ -1,6 +1,6 @@
 pkgbase = darkly
 	pkgdesc = Fork of Lightly (A modern style for Qt applications)
-	pkgver = 0.6.3
+	pkgver = 0.6.4
 	pkgrel = 1
 	url = https://github.com/Bali10050/darkly
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = darkly
 	depends = libplasma
 	depends = frameworkintegration
 	options = !emptydirs
-	source = https://github.com/Bali10050/darkly/archive/refs/tags/v0.6.3.tar.gz
-	sha256sums = e4242eed5ec08e982a96b08ae309d992236398ed23142420b23d984483556e8c
+	source = https://github.com/Bali10050/darkly/archive/refs/tags/v0.6.4.tar.gz
+	sha256sums = 09a25e95869b97403a3dd786907759b79091cf1f3a034579016cb6fc1cbbe0ed
 
 pkgname = darkly
