@@ -1,0 +1,26 @@
+pkgbase = powerprofile-git
+	pkgdesc = Power profiles for MSI laptops from one config file
+	pkgver = r17.7191bd8
+	pkgrel = 1
+	url = https://github.com/dimgerasimou/powerprofile
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = glibc
+	depends = libx11
+	depends = libxrandr
+	depends = systemd
+	optdepends = iw: Wi-Fi power saving
+	optdepends = jq: refresh rate of the panel on Wayland
+	optdepends = msi-ec-dkms-git: performance profile, fans and charge limit
+	optdepends = networkmanager: keep Wi-Fi power saving after a reconnect
+	optdepends = nvidia-utils: clocks of an NVIDIA graphics card
+	optdepends = wlr-randr: refresh rate of the panel on Wayland
+	provides = powerprofile
+	conflicts = powerprofile
+	options = !debug
+	backup = etc/powerprofile.conf
+	source = powerprofile::git+https://github.com/dimgerasimou/powerprofile.git
+	sha256sums = SKIP
+
+pkgname = powerprofile-git
