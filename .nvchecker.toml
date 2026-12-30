@@ -1,0 +1,7 @@
+["stable-diffusion.cpp-cuda-bin"]
+source = "github"
+github = "leejet/stable-diffusion.cpp"
+use_latest_release = true
+prefix = "master-"
+from_pattern = "-"
+to_pattern = "."
