@@ -1,6 +1,6 @@
 pkgbase = k-shrink
 	pkgdesc = Wayland clipboard daemon that automatically compresses copied images
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/GKaszewski/k-shrink
 	arch = x86_64
@@ -9,7 +9,8 @@ pkgbase = k-shrink
 	makedepends = rust
 	makedepends = cargo
 	depends = wayland
-	source = k-shrink-1.1.0.tar.gz::https://github.com/GKaszewski/k-shrink/archive/v1.1.0.tar.gz
-	sha256sums = f91561845c588da5503ba38705a3f1640f4b34cc0c140a3d42224865119c1afa
+	options = !lto
+	source = k-shrink-1.2.0.tar.gz::https://github.com/GKaszewski/k-shrink/archive/v1.2.0.tar.gz
+	sha256sums = 49398ade26e002712563d36f06d0f1ff561ea98a19ee5b13f1db39745c32f11b
 
 pkgname = k-shrink
