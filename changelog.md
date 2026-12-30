@@ -1,3 +1,8 @@
+2026.12.30, v10.3.1
+
+fix:
+- 525e0f6 gritty: static: path traversal
+
 2026.12.13, v10.3.0
 
 fix:
