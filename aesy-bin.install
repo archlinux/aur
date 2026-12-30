@@ -1,0 +1,11 @@
+post_install() {
+    echo ':: Start the service with: systemctl --user enable --now aesy'
+}
+
+# En cada sesión abierta: lo corta y deshace el `enable`.
+pre_remove() {
+    [ -d /run/systemd/system ] || return 0
+    systemctl list-units 'user@*' --plain --no-legend | sed -n 's/^user@\([0-9]*\)\.service.*/\1/p' | while read -r quien; do
+        systemctl --user -M "$quien@" disable --now aesy.service || :
+    done
+}

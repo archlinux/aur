@@ -1,0 +1,34 @@
+pkgbase = aesy-bin
+	pkgdesc = Your phone and your PC, connected: notifications, files, clipboard, music and a touchpad over your own network
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Alejopek/Aesy
+	install = aesy-bin.install
+	arch = x86_64
+	license = GPL-3.0-or-later AND OFL-1.1 AND (MIT OR Apache-2.0)
+	depends = glibc
+	depends = libgcc
+	depends = openssl
+	depends = wayland
+	depends = libxkbcommon
+	depends = libxcb
+	depends = harfbuzz
+	depends = fontconfig
+	depends = freetype2
+	depends = hicolor-icon-theme
+	optdepends = vulkan-driver: hardware rendering
+	optdepends = xdg-desktop-portal: choose files and open links
+	optdepends = xdg-user-dirs: find the Downloads folder in any language
+	optdepends = scrcpy: see the phone screen and cameras
+	optdepends = android-tools: see the phone screen and cameras
+	optdepends = curl: check for updates
+	optdepends = noto-fonts-emoji: emoji in notifications
+	optdepends = tailscale: reach the phone away from home
+	provides = aesy=0.1.0
+	conflicts = aesy
+	options = !strip
+	options = !debug
+	source = https://github.com/Alejopek/Aesy/releases/download/v0.1.0/aesy-0.1.0-linux-x86_64.tar.gz
+	sha256sums = 1d86010c188b871764d673169deec2719dbc8b62346d87dcd40f70e532ebdab8
+
+pkgname = aesy-bin
