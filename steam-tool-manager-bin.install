@@ -1,0 +1,30 @@
+post_install() {
+    cat <<'EOF'
+==> Steam Tool Manager (stm) has been installed.
+==> To deploy AceSLS SLSsteam hooks and launchers for your user, run (without sudo):
+      stm system install
+      stm system doctor
+
+==> Built-in self-update is disabled by default (STM_NO_SELF_UPDATE=1) so pacman
+    manages the stm binary cleanly. Run 'stm system update' after package upgrades
+    to refresh user-side SLSsteam components.
+EOF
+}
+
+post_upgrade() {
+    cat <<'EOF'
+==> Steam Tool Manager (stm) has been upgraded.
+==> To refresh user-side SLSsteam components and wrappers, run (without sudo):
+      stm system update
+      stm system doctor
+EOF
+}
+
+post_remove() {
+    cat <<'EOF'
+==> Note: pacman does not remove per-user Steam hooks, launchers, or configs in $HOME.
+==> If you did not run 'stm system purge' before removing this package, you can
+    restore stock Steam and clean up user files with the upstream nuke script:
+      https://gitlab.com/stmproject/stm/-/raw/master/nuke.sh
+EOF
+}
