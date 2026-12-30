@@ -1,6 +1,6 @@
 pkgbase = slk
 	pkgdesc = A blazingly fast Slack TUI
-	pkgver = 0.69.1
+	pkgver = 0.70.1
 	pkgrel = 1
 	url = https://github.com/gammons/slk
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = slk
 	makedepends = go
 	makedepends = xorg-server
 	depends = glibc
-	source = slk-0.69.1.tar.gz::https://github.com/gammons/slk/archive/v0.69.1.tar.gz
-	sha256sums = a34dd2256ba9e5f8110a4bd8595d63e1374073bfc782b7572e10375b395a3c22
+	source = slk-0.70.1.tar.gz::https://github.com/gammons/slk/archive/v0.70.1.tar.gz
+	sha256sums = cba3af821d83d57747f417ca79aded31aaa183b1c9cd4721df3953a60cdeb0ad
 
 pkgname = slk

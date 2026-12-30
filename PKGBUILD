@@ -2,7 +2,7 @@
 # Contributor: Frederik Schwan <freswa at archlinux dot org>
 
 pkgname=slk
-pkgver=0.69.1
+pkgver=0.70.1
 pkgrel=1
 pkgdesc='A blazingly fast Slack TUI'
 arch=(x86_64 aarch64)
@@ -11,7 +11,7 @@ license=(MIT)
 depends=(glibc)
 makedepends=(git go xorg-server)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('a34dd2256ba9e5f8110a4bd8595d63e1374073bfc782b7572e10375b395a3c22')
+sha256sums=('cba3af821d83d57747f417ca79aded31aaa183b1c9cd4721df3953a60cdeb0ad')
 
 prepare(){
     export GOPATH="${srcdir}"
