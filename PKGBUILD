@@ -1,32 +1,35 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty
 pkgver=0.0.14
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, feature-rich, cross-platform terminal emulator written in V (source build)"
 arch=('x86_64' 'aarch64')
 url="https://witty-terminal.github.io/"
 license=('MIT')
 depends=(
+  'fontconfig'
   'freetype2'
-  'gcc-libs'
   'glib2'
   'glibc'
+  'harfbuzz'
+  'hicolor-icon-theme'
+  'libgcc'
   'libglvnd'
+  'libpng'
+  'libstdc++'
   'libx11'
   'libxcursor'
   'libxi'
   'libxrandr'
+  'oniguruma'
+  'zlib'
 )
-# Build against unpatched upstream V (distro vlang package).
+# Build against unpatched upstream V (vlang is currently in AUR, not Arch [extra]).
 makedepends=(
   'clang'
-  'fontconfig'
   'gettext'
-  'git'
-  'harfbuzz'
   'make'
   'ncurses'
-  'oniguruma'
   'pkgconf'
   'vlang'
   'wayland'
@@ -35,10 +38,10 @@ makedepends=(
 optdepends=(
   'bash-completion: Bash completion support'
   'fish: Fish shell integration and completions'
+  'nautilus-python: Nautilus file manager extension'
   'wayland: Wayland session support'
   'zsh: Zsh shell integration and completions'
 )
-provides=('witty')
 conflicts=('witty-bin')
 _uicommit=ff934e46656379ee41b37729865597fbbf00c8fe
 source=("witty-${pkgver}.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/${pkgver}.tar.gz"
@@ -62,11 +65,15 @@ build() {
   export VEXE="$(command -v v)"
   export VFLAGS='-cc clang'
   export WITTY_BACKEND=c
+  export WITTY_SHADERS_SOURCE=1
+  export WITTY_HARFBUZZ_SOURCE=1
 
   "${VEXE}" -b c -path "${PWD}|@vlib|@vmodules" run tools/build install \
+    --system \
     -Dversion-string="${pkgver}" \
     -Doptimize=ReleaseFast \
     -Dstrip=true \
+    -Demit-docs=false \
     --prefix "${srcdir}/stage/usr"
 }
 
