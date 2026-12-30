@@ -1,7 +1,7 @@
 # Maintainer: Dimitris Gerasimou <gerasimou.dev at posteo dot net>
 pkgname=hem-git
 _pkgname=hem
-pkgver=r30.f7267f4
+pkgver=r31.e35ed33
 pkgrel=1
 pkgdesc="Desktop shell for Hyprland: bar, panels, notifications, launcher, popup, power menu and password prompt"
 arch=(x86_64)
@@ -28,6 +28,7 @@ optdepends=(
 	'libqalculate: calculator in the launcher'
 	'networkmanager: network and Wi-Fi'
 	'noto-fonts-emoji: emoji in the launcher'
+	'ollama: the assistant, with a model such as qwen3.5:4b'
 	'pacman-contrib: updates from the repositories'
 	'fakeroot: needed by checkupdates from pacman-contrib'
 	'paru: updates from the AUR, and installing them'
@@ -37,6 +38,7 @@ optdepends=(
 	'tesseract: copy text from the screen, with the tesseract-data of your languages'
 	'ttf-nerd-fonts-symbols: Nerd Font icons'
 	'upower: battery and charger'
+	'w3m: let the assistant read pages on the web'
 	'wl-clipboard: copy screenshots, and from the launcher and notifications'
 	'xdg-utils: open links in notifications'
 )
