@@ -47,5 +47,5 @@ package() {
     install -d "$pkgdir/usr/bin"
     ln -s "/usr/share/$pkgname/setup_dxvk_sarek.sh" "$pkgdir/usr/bin/setup_dxvk_sarek"
 
-    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/dxvk-sarek/"
+    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
