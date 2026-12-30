@@ -1,6 +1,6 @@
 # Maintainer: Your Name <your_email@example.com>
 pkgname=phantimer
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 pkgdesc="A ghost timer window spawner for Hyprland"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('gcc-libs' 'hyprland') # Hyprland is a runtime dependency
 optdepends=('foot: The default terminal emulator used')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0c9b2a5ce1c7b38879d4499539c6a1a4f903a1a6c29bf2da8af6472d9e45a0e3')
+sha256sums=('7a04730a69dfa4620c462a0f055f76e705c99604c2d5db553f382f9241f6bf76')
 
 prepare() {
   cd "$pkgname-$pkgver"
