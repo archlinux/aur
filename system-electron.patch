@@ -1,0 +1,75 @@
+diff --git a/apps/desktop/src/boot.ts b/apps/desktop/src/boot.ts
+index f2524f24..e6b1b69a 100644
+--- a/apps/desktop/src/boot.ts
++++ b/apps/desktop/src/boot.ts
+@@ -1,2 +1,16 @@
++// Distribution packages run app.asar on a shared Electron, whose resources directory and packaged
++// state describe that Electron. Point both at this app before anything reads them.
++if (process.env.T3CODE_DESKTOP_LAUNCHER_PATH) {
++  const { app } = require("electron");
++  Object.defineProperty(app, "isPackaged", { configurable: true, enumerable: true, value: true });
++  Object.defineProperty(process, "resourcesPath", {
++    configurable: true,
++    enumerable: true,
++    value: require("node:path").dirname(app.getAppPath()),
++  });
++  // The electron launcher exports these, and terminals and agents would inherit them.
++  delete process.env.ELECTRON_FORCE_IS_PACKAGED;
++  delete process.env.ELECTRON_IS_DEV;
++}
+ require("./compileCache.cjs");
+ require("./main.cjs");
+diff --git a/scripts/build-desktop-artifact.ts b/scripts/build-desktop-artifact.ts
+index 877ff7f5..d364eeef 100644
+--- a/scripts/build-desktop-artifact.ts
++++ b/scripts/build-desktop-artifact.ts
+@@ -3005,6 +3005,18 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
+       ...(platform === "win" && wslRuntimeBundled ? WSL_RUNTIME_EXTRA_RESOURCES : []),
+     ],
+   };
++  // Distribution packages run on a shared Electron: pack against it instead of downloading one.
++  const systemElectronDist = process.env.T3CODE_DESKTOP_ELECTRON_DIST?.trim();
++  if (systemElectronDist) {
++    const fs = yield* FileSystem.FileSystem;
++    const path = yield* Path.Path;
++    buildConfig.electronDist = systemElectronDist;
++    buildConfig.electronVersion = (yield* fs.readFileString(
++      path.join(systemElectronDist, "version"),
++    )).trim();
++    // Every native module uses Node-API, so none needs Electron's headers.
++    buildConfig.npmRebuild = false;
++  }
+   const updateChannel = resolveDesktopUpdateChannel(version);
+   // Missing publish config infers a GitHub feed from tokens; staging has no repository, so manifest generation would crash.
+   buildConfig.publish = null;
+@@ -4299,8 +4311,16 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
+     yield* fs.copy(path.join(repoRoot, "patches"), path.join(stageAppDir, "patches"));
+   }
+ 
++  // Seed the lockfile so the staged install keeps the versions upstream locked.
++  yield* fs.copyFile(
++    path.join(repoRoot, "pnpm-lock.yaml"),
++    path.join(stageAppDir, "pnpm-lock.yaml"),
++  );
+   yield* Effect.log("[desktop-artifact] Installing staged production dependencies...");
+-  const installCommand = yield* resolveSpawnCommand("vp", [...STAGE_INSTALL_ARGS]);
++  const installCommand = yield* resolveSpawnCommand("pnpm", [
++    ...STAGE_INSTALL_ARGS,
++    "--no-frozen-lockfile",
++  ]);
+   yield* runCommand(
+     ChildProcess.make(installCommand.command, installCommand.args, {
+       cwd: stageAppDir,
+diff --git a/scripts/linux-after-pack.ts b/scripts/linux-after-pack.ts
+index 9c406818..697814ec 100644
+--- a/scripts/linux-after-pack.ts
++++ b/scripts/linux-after-pack.ts
+@@ -22,6 +22,8 @@ interface AfterPackContext {
+ export default async function afterPack(context: AfterPackContext): Promise<void> {
+   await prepareServerCompileCache(context);
+   await removeSharedWriteAccess(context.appOutDir);
++  // The glibc ceiling keeps AppImages portable; a distribution package targets its own glibc.
++  if (process.env.T3CODE_DESKTOP_ELECTRON_DIST) return;
+   const { minimum } = await scanGlibcNeeds(context.appOutDir);
+   for (const target of context.targets) {
+     if (target.name !== "deb") continue;
