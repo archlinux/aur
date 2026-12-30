@@ -1,6 +1,6 @@
 pkgbase = devknx-bin
 	pkgdesc = KNX monitor with CLI, TUI, GUI, REST and MCP
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/metaneutrons/devknx
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = devknx-bin
 	conflicts = devknx
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/metaneutrons/devknx/releases/download/v0.5.0/devknx-v0.5.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 42cce19d66e1c9d3157fe522eb252f4cdc16a8e8c34dc437f85e3f628378e2c4
-	source_aarch64 = https://github.com/metaneutrons/devknx/releases/download/v0.5.0/devknx-v0.5.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = ff042960ce2d1be24953f6c5c35f1e4ec2f0976b71556b24df7a23b1ae8cdff6
+	source_x86_64 = https://github.com/metaneutrons/devknx/releases/download/v0.6.0/devknx-v0.6.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2f99da9c868fbf4a9dad70d6ef48aac7e57e6a7d56703a3aa7eee8e5953dfdd2
+	source_aarch64 = https://github.com/metaneutrons/devknx/releases/download/v0.6.0/devknx-v0.6.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ebcb9198af75638227c69d2097cd97e63c183e808867c30437fb1d79903ade3e
 
 pkgname = devknx-bin
