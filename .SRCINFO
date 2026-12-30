@@ -1,0 +1,18 @@
+pkgbase = shade-git
+	pkgdesc = Brightness of laptop panels, external monitors and keyboard backlights
+	pkgver = r7.2ff9669
+	pkgrel = 1
+	url = https://github.com/dimgerasimou/shade
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = glibc
+	depends = systemd-libs
+	optdepends = ddcutil: udev rule that gives access to external monitors
+	provides = shade
+	conflicts = shade
+	options = !debug
+	source = shade::git+https://github.com/dimgerasimou/shade.git
+	sha256sums = SKIP
+
+pkgname = shade-git
