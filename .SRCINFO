@@ -1,6 +1,6 @@
 pkgbase = ghalbol-bin
 	pkgdesc = GhalBol messenger with encrypted voice, video and text
-	pkgver = 1.2.2
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://ghalbol.com
 	arch = x86_64
@@ -24,10 +24,10 @@ pkgbase = ghalbol-bin
 	depends = hicolor-icon-theme
 	provides = ghalbol
 	conflicts = ghalbol
-	noextract = ghalbol-1.2.2.pkg.tar.zst
+	noextract = ghalbol-1.3.0.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = ghalbol-1.2.2.pkg.tar.zst::https://github.com/gotigin/ghalbol/releases/download/v1.2.2/ghalbol-linux-x64.pkg.tar.zst
-	sha256sums = 2500e5f21c4a6a429bc62fd6801fe94cf3fa1859ac4897e21c546959ffb2198d
+	source = ghalbol-1.3.0.pkg.tar.zst::https://github.com/gotigin/ghalbol/releases/download/v1.3.0/ghalbol-linux-x64.pkg.tar.zst
+	sha256sums = 2259e5921dbde527cd99f2361c11f96b0d83dcd7bd57d06923d8bd889488397e
 
 pkgname = ghalbol-bin
