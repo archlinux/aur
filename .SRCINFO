@@ -1,6 +1,6 @@
 pkgbase = pane-fm-git
 	pkgdesc = A themeable file manager built with Tauri and Svelte (unmaintained)
-	pkgver = 0.1.10.r1.g0960257
+	pkgver = 0.1.11.r0.g0960257
 	pkgrel = 1
 	url = https://github.com/jakeb-grant/pane-fm
 	arch = x86_64
