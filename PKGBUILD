@@ -1,10 +1,10 @@
 # Maintainer: nagar
 
 pkgname=rusty-teams-bin
-pkgver=0.12.0
-pkgrel=2
+pkgver=0.13.0
+pkgrel=1
 pkgdesc="A fast, native Microsoft Teams chat client written in Rust with GPUI (pre-built binary)"
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url="https://github.com/danieldaeschle/rusty-teams"
 license=('MIT')
 depends=(
@@ -28,8 +28,6 @@ depends=(
 optdepends=(
     'vulkan-driver: GPU rendering (falls back to OpenGL without it)'
     'pipewire: Wayland screen sharing and audio'
-    'libva: hardware video decoding'
-    'ffmpeg: hardware video decoding (with libva)'
     'mpv: in-app video playback'
     'xdg-utils: opening downloaded files'
     'xdg-desktop-portal: Wayland screen sharing and file dialogs'
@@ -42,12 +40,18 @@ optdepends=(
     'libxfixes: X11 cursor and region capture'
     'libxrandr: X11 multi-monitor support'
 )
+optdepends_x86_64=(
+    'libva: hardware video decoding'
+    'ffmpeg: hardware video decoding (with libva)'
+)
 provides=("rusty-teams=${pkgver}")
 conflicts=('rusty-teams' 'rusty-teams-git' 'teams')
 options=('!strip' '!debug')
 
 source_x86_64=("rusty-teams-${pkgver}-linux-x86_64.pkg.tar.zst::${url}/releases/download/v${pkgver}/rusty-teams-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('8fb5592138d64ba328b971eed6fb30ee7d78120c935f34ba93891d3ba13b092d')
+source_aarch64=("rusty-teams-${pkgver}-linux-aarch64.pkg.tar.zst::${url}/releases/download/v${pkgver}/rusty-teams-${pkgver}-linux-aarch64.pkg.tar.zst")
+sha256sums_x86_64=('414d7eada65b0ff4f4ec693bd6478ec8161ae43ccf1340ed339b10411d5bac3e')
+sha256sums_aarch64=('494a6db28b24217645283c0a052234c3e4bfa6f81dbc34bb0686b20b07a4fd83')
 
 package() {
     cp -a --no-preserve=ownership "${srcdir}/usr" "${pkgdir}/"

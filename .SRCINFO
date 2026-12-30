@@ -1,9 +1,10 @@
 pkgbase = rusty-teams-bin
 	pkgdesc = A fast, native Microsoft Teams chat client written in Rust with GPUI (pre-built binary)
-	pkgver = 0.12.0
-	pkgrel = 2
+	pkgver = 0.13.0
+	pkgrel = 1
 	url = https://github.com/danieldaeschle/rusty-teams
 	arch = x86_64
+	arch = aarch64
 	license = MIT
 	depends = glibc
 	depends = libgcc
@@ -23,8 +24,6 @@ pkgbase = rusty-teams-bin
 	depends = hicolor-icon-theme
 	optdepends = vulkan-driver: GPU rendering (falls back to OpenGL without it)
 	optdepends = pipewire: Wayland screen sharing and audio
-	optdepends = libva: hardware video decoding
-	optdepends = ffmpeg: hardware video decoding (with libva)
 	optdepends = mpv: in-app video playback
 	optdepends = xdg-utils: opening downloaded files
 	optdepends = xdg-desktop-portal: Wayland screen sharing and file dialogs
@@ -36,13 +35,17 @@ pkgbase = rusty-teams-bin
 	optdepends = libxext: X11 extensions
 	optdepends = libxfixes: X11 cursor and region capture
 	optdepends = libxrandr: X11 multi-monitor support
-	provides = rusty-teams=0.12.0
+	provides = rusty-teams=0.13.0
 	conflicts = rusty-teams
 	conflicts = rusty-teams-git
 	conflicts = teams
 	options = !strip
 	options = !debug
-	source_x86_64 = rusty-teams-0.12.0-linux-x86_64.pkg.tar.zst::https://github.com/danieldaeschle/rusty-teams/releases/download/v0.12.0/rusty-teams-0.12.0-linux-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 8fb5592138d64ba328b971eed6fb30ee7d78120c935f34ba93891d3ba13b092d
+	source_x86_64 = rusty-teams-0.13.0-linux-x86_64.pkg.tar.zst::https://github.com/danieldaeschle/rusty-teams/releases/download/v0.13.0/rusty-teams-0.13.0-linux-x86_64.pkg.tar.zst
+	optdepends_x86_64 = libva: hardware video decoding
+	optdepends_x86_64 = ffmpeg: hardware video decoding (with libva)
+	sha256sums_x86_64 = 414d7eada65b0ff4f4ec693bd6478ec8161ae43ccf1340ed339b10411d5bac3e
+	source_aarch64 = rusty-teams-0.13.0-linux-aarch64.pkg.tar.zst::https://github.com/danieldaeschle/rusty-teams/releases/download/v0.13.0/rusty-teams-0.13.0-linux-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = 494a6db28b24217645283c0a052234c3e4bfa6f81dbc34bb0686b20b07a4fd83
 
 pkgname = rusty-teams-bin
