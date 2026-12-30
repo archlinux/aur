@@ -4,7 +4,7 @@ pkgname=('mmseqs2-sse4' 'mmseqs2-avx2')
 _pkgbase=${pkgbase//mm/MM}
 pkgver=20.ae60e
 _pkgver=20-ae60e
-pkgrel=1
+pkgrel=3
 pkgdesc="ultra fast and sensitive search and clustering suite. https://doi.org/10.1038/nbt.3988"
 arch=('x86_64')
 url="https://github.com/soedinglab/mmseqs2"
@@ -86,7 +86,7 @@ check() {
     }
 
 package_mmseqs2-sse4() {
-  depends=('gcc-libs' 'glibc' 'zlib' 'zstd' 'openmp' 'bzip2' 'bash')
+  depends=('libatomic' 'libgcc' 'libgomp' 'libstdc++' 'glibc' 'zlib' 'zstd' 'openmp' 'bzip2' 'bash')
   optdepends=('r: For running bundled rscript file')
   provides=('mmseqs2')
   conflicts=('mmseqs2-avx2')
@@ -101,7 +101,7 @@ package_mmseqs2-sse4() {
 }
 
 package_mmseqs2-avx2() {
-  depends=('gcc-libs' 'glibc' 'zlib' 'zstd' 'openmp' 'bzip2' 'bash')
+  depends=('libatomic' 'libgcc' 'libgomp' 'libstdc++' 'glibc' 'zlib' 'zstd' 'openmp' 'bzip2' 'bash')
   optdepends=('r: For running bundled rscript file')
   provides=('mmseqs2')
   conflicts=('mmseqs2-sse4')
