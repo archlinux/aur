@@ -1,0 +1,15 @@
+--- a/tests/acp/test_acp_entrypoint_smoke.py
++++ b/tests/acp/test_acp_entrypoint_smoke.py
+@@ -169,6 +169,12 @@
+     # The environment's own entry point rather than `uv run vibe-acp`: no sync
+     # can fail behind the refusing proxy, and the process the tests signal is
+     # vibe-acp itself, not a uv wrapper that does not forward SIGKILL.
++    # VIBE_ACP_EXECUTABLE overrides the resolved path. The AUR PKGBUILD sets it
++    # in check() where the package is not installed system-wide and no
++    # entry-point script exists at sysconfig's scripts directory.
++    override = os.environ.get("VIBE_ACP_EXECUTABLE")
++    if override:
++        return override
+     name = "vibe-acp.exe" if os.name == "nt" else "vibe-acp"
+     return str(Path(sysconfig.get_path("scripts")) / name)
+ 

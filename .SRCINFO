@@ -1,7 +1,7 @@
 pkgbase = mistral-vibe-system
 	pkgdesc = Minimal CLI coding agent by Mistral (system dependencies)
 	pkgver = 3.2.9
-	pkgrel = 5
+	pkgrel = 8
 	url = https://github.com/mistralai/mistral-vibe
 	arch = x86_64
 	license = Apache-2.0
@@ -89,6 +89,7 @@ pkgbase = mistral-vibe-system
 	source = 014-sentry-sdk-3-compat.patch
 	source = 015-mcp-oauth-may-refresh.patch
 	source = 016-background-worker-isolated.patch
+	source = 017-acp-smoke-env-override.patch
 	b2sums = 7d6645c722a2f2405317df9eb874136aaef39fd262a3faba1e89abdc6cca47feaf782024f624b2c1918cce576d6f8a39f7d9a8234d599b80b9625d353bd40295
 	b2sums = 1314820b33f2b638a2943225a4f20ee6b2132d2daff11765b4b5c637f3759929f9936db374ff8bc296338662789e965564853b4b4f6d3fbe63511ca4871068d4
 	b2sums = 24d7f40b4ecac4770f28469edf4e686c282814251df12565447056c9a2da99d06616cf678a39747309a1e5c89a3903345a267e3b28abe444c5c74071c558b22f
@@ -106,6 +107,7 @@ pkgbase = mistral-vibe-system
 	b2sums = 66a49a890567def18e9d88e5873a5d3c892861ab24481ebca59ce29a35be43b31bae35ac390ef7ce0d1c0b4173339ca641cdb37680b0e8ba6119887d3d7e9b2a
 	b2sums = 505cefa078fb79044bd095ae0d24f2c4553919ae6686a011dd4e20c12dab68b67eb2a469843e27cb37d747557dc54caa00e1ed753fcfc1f70a0a179c418bfe26
 	b2sums = 13dd87bf2942fa4d748b0936b6042aee2c0e0226e0aace5f0e661e8ec3ddc9be3f9150177e2522511a857eda83f67391564de7a23892ddc3c04f20947ff4f656
+	b2sums = 3393f27c0e908fec52d3f584c8afbfc6e6d328d587a27124cbcedac63caa376fa77ba05c8292332ea1a4193f0705885e2444dd4bae9a159aa5a2c23ccebc4b12
 
 pkgname = mistral-vibe-system
 	provides = mistral-vibe=3.2.9
