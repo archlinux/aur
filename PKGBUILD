@@ -3,7 +3,7 @@
 
 _pkgname=pikaur
 pkgname="${_pkgname}"
-pkgver=1.34
+pkgver=1.35
 pkgrel=1
 pkgdesc="AUR helper which asks all questions before installing/building. Inspired by pacaur, yaourt and yay."
 arch=('any')
@@ -12,7 +12,7 @@ license=('GPL-3.0-or-later')
 source=(
 	"$pkgname-$pkgver.tar.gz"::${url}/archive/"$pkgver".tar.gz
 )
-b2sums=('97c77a8bc36080cdbd4678f9a504afad6f6639f6996c05fc62d08b13c6f5100ef760fbb4c1b61ad3bdd1a7237f91228d3e975c4ca17fcf28386f5dd35d4cc17c')
+b2sums=('8081ace6fe474dab85ae6d68cf2eb085154147e0636c934486d0af5a66c0481bc05f61a627b6e14a334ee9afcd9d65b18675069bdc9ddcde60c85b633b91cd88')
 depends=(
 	'pyalpm'
 	'git'
@@ -54,6 +54,12 @@ package() {
 	done
 	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	install -Dm644 pikaur.1 "${pkgdir}/usr/share/man/man1/${_pkgname}.1"
-	cp -r ./packaging/usr "${pkgdir}"
-	cp -r ./dist/usr "${pkgdir}"
+	cp -R ./packaging/usr "${pkgdir}"
+	cp -R ./dist/usr "${pkgdir}"
+}
+
+check() {
+	cd "${srcdir}/${pkgname}-${pkgver}" || exit 2
+	PYTHONPATH="${pkgdir}/usr/lib/python$(python3 -c 'import sys ; print(f"{sys.version_info.major}.{sys.version_info.minor}")')/site-packages/:${PYTHONPATH}" \
+		make unit
 }
