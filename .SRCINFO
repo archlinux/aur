@@ -1,7 +1,7 @@
 pkgbase = gopass-secret-service
 	pkgdesc = D-Bus Secret Service provider using GoPass as backend
 	pkgver = 0.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/nikicat/gopass-secret-service
 	arch = x86_64
 	arch = aarch64

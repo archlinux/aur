@@ -1,7 +1,7 @@
 # Maintainer: Nikolay Bryskin <nbryskin@gmail.com>
 pkgname=gopass-secret-service
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="D-Bus Secret Service provider using GoPass as backend"
 arch=('x86_64' 'aarch64')
 url="https://github.com/nikicat/gopass-secret-service"
@@ -24,8 +24,8 @@ build() {
     export CGO_CFLAGS="${CFLAGS}"
     export CGO_CXXFLAGS="${CXXFLAGS}"
     export CGO_LDFLAGS="${LDFLAGS}"
-    export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
-    go build -o gopass-secret ./cmd/gopass-secret
+    export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+    go build -ldflags="-linkmode=external -X main.Version=v${pkgver}" -o gopass-secret ./cmd/gopass-secret
 }
 
 package() {
