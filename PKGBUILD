@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=nexus-virt
-pkgver=0.145.0
+pkgver=0.145.1
 pkgrel=1
 pkgdesc='VM lifecycle daemon for containerd and Kata Containers, and a cluster job scheduler'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ source_aarch64=("https://github.com/prometheus/node_exporter/releases/download/v
               "https://github.com/Work-Fort/Anvil/releases/download/v${_anvil_kernel_ver}/Image-${_anvil_kernel_ver}-aarch64.xz")
 noextract=("vmlinux-${_anvil_kernel_ver}-x86_64.xz"
            "Image-${_anvil_kernel_ver}-aarch64.xz")
-sha256sums=('9562ab52460fddb2d2501e65058830601dd107131c59dc1f8e9c04da0a721cdc')
+sha256sums=('715765a977d4ce9a597e6a41393d4b87ee81d15d34233a86fee6da2ecfe748cc')
 sha256sums_x86_64=('c46e5b6f53948477ff3a19d97c58307394a29fe64a01905646f026ddc32cb65b'
                    '6f12bb335921fdc1334c288e52ad7cbf60c10ceabc6a0d0c8ad10f55d66eadef')
 sha256sums_aarch64=('de69ec8341c8068b7c8e4cfe3eb85065d24d984a3b33007f575d307d13eb89a6'
@@ -56,6 +56,7 @@ build() {
     go build -trimpath -ldflags "-s -w" -o nexus-secrets ./cmd/nexus-secrets/
     go build -trimpath -ldflags "-s -w" -o nexus-btrfs ./cmd/nexus-btrfs/
     go build -trimpath -ldflags "-s -w" -o nexus-dns ./cmd/nexus-dns/
+    go build -trimpath -ldflags "-s -w" -o nexus-vmm-kill ./cmd/nexus-vmm-kill/
     go build -trimpath -ldflags "-s -w" -o nexus-nft ./cmd/nexus-nft/
     go build -trimpath -ldflags "-s -w" -o nexus-vm-logger ./cmd/nexus-vm-logger/
 }
@@ -69,6 +70,7 @@ package() {
     install -Dm750 nexus-secrets "${pkgdir}/usr/bin/nexus-secrets"
     install -Dm750 nexus-btrfs "${pkgdir}/usr/bin/nexus-btrfs"
     install -Dm750 nexus-dns "${pkgdir}/usr/bin/nexus-dns"
+    install -Dm750 nexus-vmm-kill "${pkgdir}/usr/bin/nexus-vmm-kill"
     install -Dm750 nexus-nft "${pkgdir}/usr/bin/nexus-nft"
     # run by the Kata shim, so it needs neither capabilities nor the nexus group
     install -Dm755 nexus-vm-logger "${pkgdir}/usr/bin/nexus-vm-logger"
