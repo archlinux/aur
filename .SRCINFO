@@ -1,6 +1,6 @@
 pkgbase = moss-roots
 	pkgdesc = Open-source, ToS-safe, stdlib-only multi-agent coordinator and remote wake daemon for the MOSS ecosystem.
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://gitlab.com/Bingusfan360/moss-roots
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = moss-roots
 	optdepends = moss: MahoragaOS node daemon
 	optdepends = moss-language: MOSS compiler for moss_check tool
 	optdepends = moss-ai: local moss-v5-server AI backend
-	source = https://gitlab.com/Bingusfan360/moss-roots/-/archive/v0.1.0/moss-roots-v0.1.0.tar.gz
-	sha256sums = 627af5c956c03e4368739e0da7875e39dec335a60c710509da180fa8c2a46e69
+	source = https://gitlab.com/Bingusfan360/moss-roots/-/archive/v0.2.0/moss-roots-v0.2.0.tar.gz
+	sha256sums = 10247eb284c29bf954e003d3bafb455838c4cdfaf4b3b5d915e87290b66cb765
 
 pkgname = moss-roots

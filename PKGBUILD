@@ -5,7 +5,7 @@
 # daemon for the MOSS ecosystem.
 
 pkgname=moss-roots
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Open-source, ToS-safe, stdlib-only multi-agent coordinator and remote wake daemon for the MOSS ecosystem."
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("$url/-/archive/v${pkgver}/moss-roots-v${pkgver}.tar.gz")
-sha256sums=('627af5c956c03e4368739e0da7875e39dec335a60c710509da180fa8c2a46e69')
+sha256sums=('10247eb284c29bf954e003d3bafb455838c4cdfaf4b3b5d915e87290b66cb765')
 
 build() {
   cd "moss-roots-v${pkgver}"

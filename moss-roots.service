@@ -1,0 +1,16 @@
+[Unit]
+Description=Moss Roots lightweight multi-agent coordinator and remote wake daemon
+Documentation=https://gitlab.com/Bingusfan360/moss-roots
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/moss-roots serve --host 0.0.0.0 --port 8770
+WorkingDirectory=%h
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target
