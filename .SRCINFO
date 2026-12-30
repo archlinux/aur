@@ -1,6 +1,6 @@
 pkgbase = dgop-bin
 	pkgdesc = System monitoring CLI + REST API
-	pkgver = 2.2.1
+	pkgver = 2.2.2
 	pkgrel = 1
 	url = https://github.com/AvengeMedia/dgop
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = dgop-bin
 	license = MIT
 	provides = dgop
 	conflicts = dgop
-	source = LICENSE-2.2.1::https://raw.githubusercontent.com/AvengeMedia/dgop/v2.2.1/LICENSE
-	source = README-2.2.1.md::https://raw.githubusercontent.com/AvengeMedia/dgop/v2.2.1/README.md
+	source = LICENSE-2.2.2::https://raw.githubusercontent.com/AvengeMedia/dgop/v2.2.2/LICENSE
+	source = README-2.2.2.md::https://raw.githubusercontent.com/AvengeMedia/dgop/v2.2.2/README.md
 	sha256sums = 4cee96286c5b7da9763a4694868bb1853b33bb1558821e0c609ad2eabd426bfa
 	sha256sums = fbaffcf1801c48808a02f4c00bf300cf27e021348c08153bba8e86cad7b44df5
-	source_x86_64 = dgop-x86_64-2.2.1.gz::https://github.com/AvengeMedia/dgop/releases/download/v2.2.1/dgop-linux-amd64.gz
-	sha256sums_x86_64 = 708ab849b04a6fec77fcd0e765d55ebadf12ab8a59f6e328e8e6634aba31d97e
-	source_aarch64 = dgop-aarch64-2.2.1.gz::https://github.com/AvengeMedia/dgop/releases/download/v2.2.1/dgop-linux-arm64.gz
-	sha256sums_aarch64 = 1145babe1c77d0d919148709ea6d841c1dc6169b7f6395d047d4bd74752e0c9e
+	source_x86_64 = dgop-x86_64-2.2.2.gz::https://github.com/AvengeMedia/dgop/releases/download/v2.2.2/dgop-linux-amd64.gz
+	sha256sums_x86_64 = 40c845e7b97a002acfee115757df0c4d68f3636e8046dfd877548216c398cc05
+	source_aarch64 = dgop-aarch64-2.2.2.gz::https://github.com/AvengeMedia/dgop/releases/download/v2.2.2/dgop-linux-arm64.gz
+	sha256sums_aarch64 = 76245bca2392e592b03c5c51dee6786ea689ae5e18377b9bad5922989fc6981b
 
 pkgname = dgop-bin
