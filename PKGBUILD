@@ -3,8 +3,8 @@
 pkgname=python-musicdl-git
 _name=${pkgname%-git}
 _name=${_name#python-}
-pkgver=r1204.e204b2e
-pkgrel=2
+pkgver=r1205.00aa00a
+pkgrel=1
 pkgdesc="A lightweight music downloader written in pure python"
 provides=(${pkgname%-git})
 conflicts=(${pkgname%-git})
