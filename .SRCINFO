@@ -1,6 +1,6 @@
 pkgbase = hc-tui-bin
 	pkgdesc = Terminal UI for herdr-core (hc): sidebar with live agent status, tabs, splits, local or over SSH (unofficial)
-	pkgver = 0.1.66
+	pkgver = 0.1.67
 	pkgrel = 1
 	url = https://github.com/followcat/hc-tui
 	arch = x86_64
@@ -8,18 +8,18 @@ pkgbase = hc-tui-bin
 	license = Apache-2.0
 	optdepends = herdr-core: local/remote terminal runtime backend (hc)
 	optdepends = openssh: attach to remote herdr-core sessions over SSH
-	provides = hc-tui=0.1.66
+	provides = hc-tui=0.1.67
 	conflicts = hc-tui
 	conflicts = hc-tui-git
 	options = !strip
 	options = !debug
-	source = LICENSE-0.1.66::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.66/LICENSE
-	source = NOTICE-0.1.66::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.66/NOTICE
+	source = LICENSE-0.1.67::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.67/LICENSE
+	source = NOTICE-0.1.67::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.67/NOTICE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 	sha256sums = 4badbab5f95176783601d5f44a05b9a2c36e9cefd6d3b252c9591d38b0b230cb
-	source_x86_64 = hc-tui-0.1.66-x86_64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.66/hc-tui-0.1.66-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 0dd8da5c44681b8a5ce34618c58a000081a3178a8b229f0037ce88fe0505491d
-	source_aarch64 = hc-tui-0.1.66-aarch64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.66/hc-tui-0.1.66-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 81a745c60aa2e3bc7ee659491cb77209771da108410c3cc21dd7d128ad4bc497
+	source_x86_64 = hc-tui-0.1.67-x86_64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.67/hc-tui-0.1.67-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 68028800f7de2d4b5d4d81507cdc9a37f13b4fd93d8decd50e7eb5e91660d39a
+	source_aarch64 = hc-tui-0.1.67-aarch64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.67/hc-tui-0.1.67-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 96704b7132272694f2e7f87419e6579f4f70e1c5e669a188ffa661a2217e7ea6
 
 pkgname = hc-tui-bin
