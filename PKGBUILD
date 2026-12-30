@@ -14,7 +14,7 @@
 
 pkgname=ivar-bin
 _pkgname=ivar
-pkgver=0.27.0
+pkgver=0.27.1
 pkgrel=1
 pkgdesc="Multi-repo worktrees for coding agents: one feature across repos, on one branch, one PR per repo (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -41,9 +41,9 @@ source=(
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30' '1e7b87100a718e00eddad62c6b0f28b1d6c7fe59421b62f7e504e956981947ec')
 
 source_x86_64=("$_pkgname-$pkgver-x86_64::$url/releases/download/v$pkgver/$_pkgname-linux-x86_64")
-sha256sums_x86_64=('ba76ecba72d72da0a0374fbefa00f3b143195f42a4e876996f35a401c22e6daf')
+sha256sums_x86_64=('a437aac79c4be4c8d986270201c4ba643d33fcf357fbb9fa00b6f9503a9561be')
 source_aarch64=("$_pkgname-$pkgver-aarch64::$url/releases/download/v$pkgver/$_pkgname-linux-aarch64")
-sha256sums_aarch64=('f4148ff8ad52dbd4d83b2587b0d4efafc5569a96efcb1337a15f3b224ddc68e3')
+sha256sums_aarch64=('0fd989f1e6ee70160c098e6e7ade071749e72481ca5ded798352efe1c769caa8')
 
 package() {
     install -Dm0755 "$srcdir/$_pkgname-$pkgver-$CARCH" "$pkgdir/usr/bin/$_pkgname"
