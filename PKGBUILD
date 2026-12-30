@@ -1,7 +1,7 @@
 # Maintainer: Fabio Gomes da Silva <fabiogsilva@disroot.org>
 
 pkgname=henwatch-ps5
-pkgver=0.8.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Avisa quando os projetos de homebrew do PS5 mudam no GitHub'
 arch=('x86_64')

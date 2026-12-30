@@ -1,6 +1,6 @@
 pkgbase = henwatch-ps5
 	pkgdesc = Avisa quando os projetos de homebrew do PS5 mudam no GitHub
-	pkgver = 0.8.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/fabiogomes95/henwatch-ps5
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = henwatch-ps5
 	depends = qt6-declarative
 	depends = qt6-svg
 	options = !lto
-	source = git+https://github.com/fabiogomes95/henwatch-ps5.git#tag=v0.8.0
+	source = git+https://github.com/fabiogomes95/henwatch-ps5.git#tag=v0.10.0
 	sha256sums = SKIP
 
 pkgname = henwatch-ps5
