@@ -1,21 +1,35 @@
 # Maintainer: Matthias Braun <me@matthiasbraun.eu>
 pkgname=aug-bin
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="PDF and image editor: edit PDF text in its original font, move and remove elements, add text, shapes and notes, rearrange pages; annotate, crop and rotate images"
 arch=(x86_64)
 url="https://gitlab.com/bullbytes/aug"
 license=(AGPL-3.0-or-later)
-# Linked: dbus (desktop portal: system theme, file dialogs), dav1d (AVIF images).
-# Loaded at run time: wayland, libxkbcommon, libglvnd (EGL/OpenGL).
-# Run for downloading missing fonts: curl.
-depends=(dbus dav1d wayland libxkbcommon libglvnd gcc-libs glibc curl)
+depends=(
+    # Linked: Aug doesn't start without these.
+    dbus         # libdbus-1: the desktop portal (light/dark preference, file dialogs)
+    dav1d        # libdav1d: decodes AVIF images
+    libgcc       # libgcc_s: stack unwinding, so that Aug can catch panics (e.g. when rendering a broken page)
+    glibc        # libc, libm
+    # Loaded at run time, for the window.
+    wayland      # libwayland-client, libwayland-egl: the window in Wayland sessions
+    libxkbcommon # Keyboard layouts
+    libglvnd     # libEGL, libGL: drawing the user interface with OpenGL
+    # Run as a program.
+    curl         # Downloads fonts that a PDF lacks characters of
+)
+# Loaded at run time when an image needs them: libheif, libjxl, libwebp, libraw.
 optdepends=(
     'xdg-desktop-portal-gtk: Open/Save dialogs (or another portal backend with a file chooser, e.g. -kde, -gnome)'
     'libx11: run in X11 sessions'
     'libxcursor: run in X11 sessions'
     'libxi: run in X11 sessions'
     'libxrandr: run in X11 sessions'
+    'libheif: open HEIC/HEIF images; save AVIF and HEIC'
+    'libjxl: open JPEG XL images'
+    'libwebp: save WebP images'
+    'libraw: decode camera raw files (else their embedded preview shows)'
 )
 provides=(aug)
 conflicts=(aug)
@@ -37,11 +51,11 @@ source=(
     "aug-${pkgver}.desktop::https://gitlab.com/bullbytes/aug/-/raw/v${pkgver}/data/aug.desktop"
     "aug-${pkgver}.config::https://gitlab.com/bullbytes/aug/-/raw/v${pkgver}/data/config"
 )
-b2sums=('189ebe440ce2a4bb5f21327638470ed05260188cae114f608624a5fb8728287d28bb17a8a0c9f95d09799808d8ac77d2223794652008dbe2a04efb2a7657b03b'
+b2sums=('546431c7b1bbfb31af4fca2cd89aef72e90dd5813f6d7d3a9f4a5d04bf3d8577ba43e40ff60d008e55de2df2bfe0014fabb07a4eb9542ee7d75de4bf3450784c'
         'b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec'
-        'a15cd5866ed3e3bf9583df7cd1462ee4ed7c4599c139dd904e64c82cd745b615a567dc394d956144aeb5505c8d7bf997d98735726ce6318873ee355754ce76f1'
-        '4741bf5b5942ac4c18a1b344eb8f7beeffaf02f551d14d36420dddd1b5d53ec5cbe3ce3b52a56df87a42a7fad3e9f9556c646726ace203511cbc6682f6fe55da'
-        '28f7af466b27b6fb7a26cdeab61ca1a24bef38b2284c4565ff2de7b76232aa470c74b44ab73e30710e9328fc9a6665d6b7f63823dae202b2208c9054f680016a')
+        '51ecfc68a71c949b3b1986700f6811c585ac59d39bb852fed55e02f2cd108ca45f80c1e2882d47c8270f8f56c38100882055c6252f05b62bce8ea70da006c2e0'
+        'fbd1ad28b211f1d47a037bb8c811ab64f865dfb4bbbfcad62ce57f12be9e194c8f90814981c545d54597d50189d7b19237cd3431f44be5bc1f2f6fe6081f0aca'
+        '06adc3df3927470fa853384c84da912ba328dd21e85ac288ca8e44a48c500a1bd70704e99a8a5b9f60e08a0b321a15b98ef9e69a98196380d368ceda28a4e2b9')
 
 package() {
     install -Dm755 "aug-${pkgver}-x86_64"   "$pkgdir/usr/bin/aug"
