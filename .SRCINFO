@@ -1,0 +1,18 @@
+pkgbase = red-editor-git
+	pkgdesc = Vimlike Modal Text Editor in Rust
+	pkgver = 0.18.0.r17.g69f0af6
+	pkgrel = 1
+	url = https://github.com/codersauce/red
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = libgcc
+	provides = red-editor
+	conflicts = red-editor
+	options = !lto
+	source = red-editor-git::git+https://github.com/codersauce/red
+	sha256sums = SKIP
+
+pkgname = red-editor-git
