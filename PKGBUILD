@@ -4,7 +4,7 @@ _appauthor="crftwr"
 _appname="puikit"
 
 pkgname="python-${_appname}"
-pkgver=1.64.1
+pkgver=1.64.2
 pkgrel=1
 pkgdesc="Capability-based Python UI framework with TUI and GUI backends"
 
@@ -23,7 +23,7 @@ depends=('python' 'python-pillow' 'python-pygments' 'python-numpy')
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${_pypi_version}.tar.gz")
-sha256sums=('4205b6f404ae95a4968c580760437a9df1418384d384ce366b87871516d79f93')
+sha256sums=('033a9678d39426718b5bfc7fc9c7dba761d2124534c4cd07b058e6305e6696fa')
 
 build() {
     cd "${srcdir}/${_pypi_package//-/_}-${_pypi_version}/"
