@@ -1,6 +1,6 @@
 pkgname=discord-phoenix
 pkgver=2.0.102043
-pkgrel=1
+pkgrel=2
 pkgdesc="Discord Phoenix (development channel) desktop client with the account access gate patched"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Vendicated/DiscordPhoenixPatcher"
@@ -45,18 +45,8 @@ prepare() {
 
 package() {
   install -dm755 "$pkgdir/opt/discord-phoenix"
-  cp -a "$srcdir/app"/{bin,lib} "$pkgdir/opt/discord-phoenix/"
-
-  # 2.0.101081+ ships bin/discord-phoenix plus a launcher and packaging metadata, 2.0.2 does not
-  if [[ -f $srcdir/app/DiscordDevelopment ]]; then
-    cp -a "$srcdir/app/DiscordDevelopment" "$srcdir/app/discord-packaging.json" \
-      "$pkgdir/opt/discord-phoenix/"
-    # the launcher only execs bin/discord-phoenix relative to its own dir, and it
-    # breaks when reached via a symlink in /usr/bin, so point at the binary
-    local exe=bin/discord-phoenix
-  else
-    local exe=bin/DiscordDevelopment
-  fi
+  cp -a "$srcdir/app"/{bin,lib,DiscordDevelopment,discord-packaging.json} \
+    "$pkgdir/opt/discord-phoenix/"
 
   # 2.0.101081+ no longer ships a desktop entry or icons
   install -dm755 "$pkgdir/usr/share"
@@ -65,6 +55,16 @@ package() {
   install -Dm644 "$srcdir/discord-phoenix.desktop" \
     "$pkgdir/usr/share/applications/discord-phoenix.desktop"
 
+  # the launcher resolves bin/ relative to $0, which breaks through a /usr/bin symlink
+  local exe
+  if [[ -x $pkgdir/opt/discord-phoenix/bin/discord-phoenix ]]; then
+    exe=bin/discord-phoenix
+  elif [[ -x $pkgdir/opt/discord-phoenix/bin/DiscordDevelopment ]]; then
+    exe=bin/DiscordDevelopment
+  else
+    error "Discord Phoenix executable not found"
+    return 1
+  fi
   install -dm755 "$pkgdir/usr/bin"
   ln -s "/opt/discord-phoenix/$exe" "$pkgdir/usr/bin/discord-phoenix"
 }
