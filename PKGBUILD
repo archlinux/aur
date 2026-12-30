@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 
 pkgname=hifox-cli
-pkgver=0.5.50
+pkgver=0.5.58
 pkgrel=1
 pkgdesc='HiFox CLI: terminal client for the HiFox human and AI agent collaboration platform'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!strip')
 _base_url="https://file-assets.hifox.com/download"
 source_x86_64=("hifox-cli_linux_amd64-${pkgver}.tar.gz::${_base_url}/${pkgver}/linux/HiFox-cli_linux_amd64.tar.gz")
 source_aarch64=("hifox-cli_linux_arm64-${pkgver}.tar.gz::${_base_url}/${pkgver}/linux/HiFox-cli_linux_arm64.tar.gz")
-sha256sums_x86_64=('6d7a5bbc46590bc4e32d297313a1a8365c20e59e01b708bc2dcfdbcf72f6c420')
-sha256sums_aarch64=('3ccb4fa5253a95f63553748244f4e96fdb7c9442d48583bdddcd3a9dd1632c52')
+sha256sums_x86_64=('38b6be340aa29d939f8e9f9521cd32f082aa9951142e38ca5932e88d011edc14')
+sha256sums_aarch64=('1086a9342417e37be18a2b1c55063c1bd7d386d8b23048d5c7f6672b86b0e514')
 
 package() {
   install -Dm755 "${srcdir}/hifox" "${pkgdir}/usr/bin/hifox"
