@@ -1,7 +1,7 @@
 # Maintainer: Rinne <aur@rinne.in>
 pkgname=your-szu-life-bin
 pkgver=0.19.1
-pkgrel=6
+pkgrel=7
 pkgdesc="泥深 - 你的SZU助手"
 arch=('x86_64')
 url='https://github.com/rinnein/your-szu-life'
@@ -13,7 +13,7 @@ options=('!strip' '!debug')
 
 _debname="your-szu-life_linux_x64_0.19.1-release.deb"
 source_x86_64=("${_debname}::https://cnb.cool/rinnein/szu/your-szu-life/-/releases/download/canary/your-szu-life_linux_x64_0.19.1-release.deb")
-sha256sums_x86_64=('1f4faaf11bf5871abe547a1f68406382e58cbace6015caa9cd843f87052aa74a')
+sha256sums_x86_64=('f8908d2e7ca61cc962f42e79f53e4d75b2376d7aff2124b36b703a98b0e0dba3')
 
 package() {
   cd "${srcdir}"
