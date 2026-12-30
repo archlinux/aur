@@ -1,0 +1,19 @@
+pkgbase = gpuprofile-git
+	pkgdesc = Chooses which GPU of a laptop drives the display session
+	pkgver = r8.9a27664
+	pkgrel = 1
+	url = https://github.com/dimgerasimou/gpuprofile
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = glibc
+	depends = systemd
+	optdepends = sudo: switch once without a password, see /usr/share/doc/gpuprofile
+	provides = gpuprofile
+	conflicts = gpuprofile
+	options = !debug
+	backup = etc/gpuprofile.conf
+	source = gpuprofile::git+https://github.com/dimgerasimou/gpuprofile.git
+	sha256sums = SKIP
+
+pkgname = gpuprofile-git
