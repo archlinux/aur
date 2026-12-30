@@ -1,7 +1,7 @@
 pkgbase = metrolist-anticensor-bin
 	pkgdesc = YouTube Music desktop client with local recording replacements and SoundCloud fallback
 	pkgver = 14.2.1
-	pkgrel = 20
+	pkgrel = 21
 	url = https://github.com/relaxxx89/Metrolist-Anticensor
 	arch = x86_64
 	license = GPL-3.0-only
@@ -22,10 +22,10 @@ pkgbase = metrolist-anticensor-bin
 	conflicts = metrolist-bin
 	conflicts = metrolist-git
 	conflicts = metrolist-desktop-bin
-	noextract = metrolist-anticensor-bin-14.2.1-20.AppImage
+	noextract = metrolist-anticensor-bin-14.2.1-21.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = metrolist-anticensor-bin-14.2.1-20.AppImage::https://github.com/relaxxx89/Metrolist-Anticensor/releases/download/aur/Metrolist-Anticensor-linux-x64-14.2.1-20.AppImage
-	sha256sums_x86_64 = a575b8c5ee9d26f01889a793d1f4ed13b6d7c00af357af6c17c6ff2671d3f74d
+	source_x86_64 = metrolist-anticensor-bin-14.2.1-21.AppImage::https://github.com/relaxxx89/Metrolist-Anticensor/releases/download/aur/Metrolist-Anticensor-linux-x64-14.2.1-21.AppImage
+	sha256sums_x86_64 = 57c50b54ebec7119496559fbdf86aea0d225e0d28fc6850d896f10a0a0f0f221
 
 pkgname = metrolist-anticensor-bin
