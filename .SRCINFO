@@ -1,7 +1,7 @@
 pkgbase = chopper
 	pkgdesc = Rust implementation of NanoFilt+NanoLyse intended for long read sequencing
 	pkgver = 0.15.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/wdecoster/chopper
 	arch = x86_64
 	license = MIT
@@ -13,7 +13,7 @@ pkgbase = chopper
 	b2sums = be615dc1ad63071cb7748b01b7ba7309380042ecbcc9be98126659cc8973f63d937b5a76b9d092d4ed0ccc61712b396cd9bbc1998ee6840984a6d0c0f3d31f3c
 
 pkgname = chopper
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = zlib
 	depends = xz

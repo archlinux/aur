@@ -2,7 +2,7 @@
 pkgbase=chopper
 pkgname=('chopper' 'chopper-docs')
 pkgver=0.15.0
-pkgrel=1
+pkgrel=3
 pkgdesc='Rust implementation of NanoFilt+NanoLyse intended for long read sequencing'
 arch=(x86_64)
 makedepends=('git' 'rust' 'cmake')
@@ -33,7 +33,7 @@ check() {
 }
 
 package_chopper() {
-    depends=('gcc-libs' 'glibc' 'zlib' 'xz')
+    depends=('libgcc' 'glibc' 'zlib' 'xz')
     optdepends=('chopper-docs: HTML documentation')
     
     cd ${pkgbase}-${pkgver}
