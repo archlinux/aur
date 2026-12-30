@@ -1,16 +1,16 @@
 pkgbase = tuios-tml-bin
 	pkgdesc = Show TML documents in the terminal
-	pkgver = 0.13.3
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://tuios.dev/
 	license = MIT
 	conflicts = tml
 	provides = tml
 	arch = aarch64
-	source_aarch64 = tuios-tml-bin_0.13.3_aarch64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v0.13.3/tml_0.13.3_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 90fc460659f1e182bf930aaa20a079763207c3ff8fa6adf253def6d0f064e02f
+	source_aarch64 = tuios-tml-bin_0.14.0_aarch64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v0.14.0/tml_0.14.0_Linux_arm64.tar.gz
+	sha256sums_aarch64 = d9c09130142da77eb3359eb72d8ae6f560d343c269893f474dcba666260900f1
 	arch = x86_64
-	source_x86_64 = tuios-tml-bin_0.13.3_x86_64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v0.13.3/tml_0.13.3_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 86e008b7c8f784e870f689fc4593c35798efd0d7ec842646514d09249c4e7a16
+	source_x86_64 = tuios-tml-bin_0.14.0_x86_64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v0.14.0/tml_0.14.0_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = f53453cb4d6a1f36d5d65fd3fb1e6c32bea0edd2deeea4ea9de1013db5f13ab8
 	
 pkgname = tuios-tml-bin

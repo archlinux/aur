@@ -2,7 +2,7 @@
 # Maintainer: Gaurav Gosain <itsgauravgosain@gmail.com>
 
 pkgname='tuios-tml-bin'
-pkgver=0.13.3
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='Show TML documents in the terminal'
 url='https://tuios.dev/'
@@ -12,13 +12,13 @@ provides=('tml')
 conflicts=('tml')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tml_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('90fc460659f1e182bf930aaa20a079763207c3ff8fa6adf253def6d0f064e02f')
+sha256sums_aarch64=('d9c09130142da77eb3359eb72d8ae6f560d343c269893f474dcba666260900f1')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Gaurav-Gosain/tuios/releases/download/v${pkgver}/tml_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('86e008b7c8f784e870f689fc4593c35798efd0d7ec842646514d09249c4e7a16')
+sha256sums_x86_64=('f53453cb4d6a1f36d5d65fd3fb1e6c32bea0edd2deeea4ea9de1013db5f13ab8')
 
 package() {
-  install -Dm755 "./tml" "${pkgdir}/usr/bin/tml"
+  install -Dm555 "./tml" "${pkgdir}/usr/bin/tml"
   install -Dm644 "./LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "./README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
