@@ -6,7 +6,7 @@ _appname=mg
 pkgname=${_gitname}
 pkgdesc="Mango (mg) — a fast, LSP-powered terminal code editor"
 
-pkgver=0.13.3
+pkgver=0.14.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ makedepends=('go')
 options=('!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('e396c90ffd6f3cde726c3b71cb7e4d8bcc417d18f3b708eaf95aeb7717bc850f')
+sha256sums=('a6cd2b0831cadf277bc2d6826e7c518c9163712cd2611b9c21ac2d266969e893')
 
 
 prepare() {
