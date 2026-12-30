@@ -5,7 +5,7 @@
 # packaging/PKGBUILD is a separate binary-only variant used by CI
 # to build the release .pkg.tar.zst.
 pkgname=stashee
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc="Glass-styled tiling terminal workspace over tmux"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=('pipewire: microphone capture for voice input')
 # selects lld (the default on some Arch derivatives such as Omarchy).
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('d367626c43c7598e7027366ecb9c7dcc99b4eb5d97b56ccbda3e15bf38e51962')
+sha256sums=('d900c70b6cffb2723b15fdbb7fb31030bd9331b82315a1b97f5944ac1e90ef6d')
 
 prepare() {
   cd "stashee-terminal-$pkgver"
