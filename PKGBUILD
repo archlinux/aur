@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=schemahero-bin
-pkgver=0.26.5
+pkgver=0.26.6
 pkgrel=1
 pkgdesc='Declarative database schema management as code (CNCF)'
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ provides=('schemahero')
 conflicts=('schemahero')
 source_x86_64=("schemahero-${pkgver}-amd64.tar.gz::${url}/releases/download/v${pkgver}/schemahero_linux_amd64.tar.gz")
 source_aarch64=("schemahero-${pkgver}-arm64.tar.gz::${url}/releases/download/v${pkgver}/schemahero_linux_arm64.tar.gz")
-sha256sums_x86_64=('872dd7306530260ab710c62c6ff13ca22b6463f6ded81cc62b089031deaca1a3')
-sha256sums_aarch64=('78649947279f74a088a16bed8c45a24406315e5e83a642a16726754d30d4d352')
+sha256sums_x86_64=('1f43dccdfa6cf93415cadf42ae51e7db36dd23cb8f1032825f0b0b61b3286244')
+sha256sums_aarch64=('5a363c1ef20dd8673e4b8cc5ca2d71dee6b0daa00d52aeb2f7c036e65f3d7971')
 
 package() {
     install -Dm755 schemahero -t "${pkgdir}/usr/bin/"
