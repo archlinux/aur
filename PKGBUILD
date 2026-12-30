@@ -1,9 +1,9 @@
 _fwver=580.178.04 # Check README.md for compatible version
-_commit=84225abe7d4097cf51fb43c7fbe33441f9d38603
+_commit=9d0dd32c1a08968b77a6ede0cebad6ed4d700868
 
 pkgbase=nvdriver
 pkgname=(nvdriver-dkms nvdriver-utils)
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="A clean-room, open-source #![no_std] Rust Linux kernel driver for NVIDIA GPUs."
 arch=(x86_64 aarch64)
@@ -15,13 +15,11 @@ options=('!strip')
 source=("git+https://github.com/nvdriver/nvdriver.git#commit=${_commit}"
         "https://download.nvidia.com/XFree86/Linux-x86_64/${_fwver}/NVIDIA-Linux-x86_64-${_fwver}.run"
         0001-add-uvm-and-modeset-bridge.diff
-        0002-no-check-or-build-rust.diff
-        0003-fix-build-on-7.4.diff)
-sha256sums=('60a2a548293834f6250d34af369580659fa432cd09cf11550c95fdcd7efb17e3'
+        0002-no-check-or-build-rust.diff)
+sha256sums=('cf2982124c326ca5913b89b3a673c0acf1c7e73e917a2c9e4e75ebc5faa7ea06'
             '5975a86ee45bffcb626f51ae33d1169b108186a2ea47ad651e72f13fa4b6d6f9'
             '635bb641b16f28f0d6808a25db6215c81ff76548e92c2ff8c686276451156970'
-            '0c3326ebbd44e34a38f2adf411a4cd6d20bad46252335ce79ec246b8894cc8db'
-            'd3db3addc29913a99133be07bfc75ef438288cc12613c14a48bbac3fc85d4e8f')
+            '68d79435757a4c3c798ec687b27d95b90b9e83537e72b519d17b170959854e55')
 
 
 prepare() {
@@ -29,7 +27,6 @@ prepare() {
     cd "${pkgbase}"
     patch -Np1 -i ../0001-add-uvm-and-modeset-bridge.diff
     patch -Np1 -i ../0002-no-check-or-build-rust.diff
-    patch -Np1 -i ../0003-fix-build-on-7.4.diff
     export RUSTUP_TOOLCHAIN=stable
     export RUSTUP_HOME="${srcdir}/rustup"
     rustup toolchain install
@@ -127,7 +124,7 @@ EOF
     install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/system/nvdriver-devnodes.service" << EOF
 [Unit]
 Description=Bind-mount nvidia_rs character devices onto /dev/nvidia*
-After=systemd-modules-load.service systemd-udev-trigger.service modprobe@nvidia_rs.service
+After=systemd-modules-load.service systemd-udev-trigger.service modprobe@nvidia_rs.service dev-nvidia\x2drs\x2drmapi\x2dctl.service
 Before=docker.service containerd.service nvidia-cdi-refresh.service nvidia-persistenced.service
 
 [Service]
@@ -150,6 +147,7 @@ After=systemd-modules-load.service systemd-udev-trigger.service nvdriver-devnode
 Type=simple
 Nice=19
 IOSchedulingClass=idle
+EnvironmentFile=-/etc/default/nvdriver-tune
 ExecStart=/usr/bin/nvdriver-tune watch
 Restart=on-failure
 RestartSec=5
