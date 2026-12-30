@@ -1,7 +1,7 @@
 # Maintainer: Chris <goabonga@pm.me>
 
 pkgname=bluetooth-gpd
-pkgver=0.1.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Linux Bluetooth manager with a daemon, a terminal interface, SBC audio and an ALSA plugin'
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=('!debug')
 backup=('etc/alsa/conf.d/99-bluetooth.conf')
 install=bluetooth-gpd.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1d91fbb7e122c4c874200d6868747424d910b48b6dd5dc66c87c2b0ff08f01bc')
+sha256sums=('d5db2baff51e5c7aaa561e5bced2fa8d8c1210a51b55411e483c3affce07cb74')
 
 build() {
   cd "$pkgname-$pkgver"
