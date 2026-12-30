@@ -1,14 +1,14 @@
 pkgbase = parsimonator
 	pkgdesc = A fast open-source parsimony program
 	pkgver = 1.0.2
-	pkgrel = 2
+	pkgrel = 5
 	url = https://github.com/stamatak/Parsimonator-1.0.2
 	arch = x86_64
 	license = unknow
 	makedepends = make
 	makedepends = gcc
 	makedepends = git
-	depends = gcc-libs
+	depends = glibc
 	source = git+https://github.com/stamatak/Parsimonator-1.0.2.git
 	md5sums = SKIP
 

@@ -1,10 +1,10 @@
 pkgname=parsimonator
 pkgver=1.0.2
-pkgrel=2
+pkgrel=5
 pkgdesc="A fast open-source parsimony program"
 arch=('x86_64')
 url="https://github.com/stamatak/Parsimonator-1.0.2"
-depends=('gcc-libs')
+depends=('glibc')
 makedepends=('make' 'gcc' 'git')
 license=('unknow')
 source=("git+$url.git")
