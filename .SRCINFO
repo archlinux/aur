@@ -1,6 +1,6 @@
 pkgbase = hyprwhspr
 	pkgdesc = System-wide speech-to-text for Linux desktops
-	pkgver = 1.63.1
+	pkgver = 1.64.0
 	pkgrel = 1
 	url = https://github.com/goodroot/hyprwhspr
 	install = hyprwhspr.install
@@ -31,7 +31,7 @@ pkgbase = hyprwhspr
 	optdepends = cmake: accelerated pywhispercpp source builds
 	optdepends = git: accelerated pywhispercpp source builds
 	optdepends = base-devel: accelerated pywhispercpp source builds
-	source = hyprwhspr-1.63.1.tar.gz::https://github.com/goodroot/hyprwhspr/archive/refs/tags/v1.63.1.tar.gz
-	sha256sums = 6707734fcc4a32962261e4af76bf6ddb9d5a3d510adf59ee35fb3573aef9adfc
+	source = hyprwhspr-1.64.0.tar.gz::https://github.com/goodroot/hyprwhspr/archive/refs/tags/v1.64.0.tar.gz
+	sha256sums = 1326d11ca3c2049ee0a55096b7454851078a8d6c6af2b519b3ba37c9d11ba62b
 
 pkgname = hyprwhspr
