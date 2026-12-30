@@ -2,12 +2,12 @@
 
 pkgname=ncfuse-status
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc='State window of the ncfuse tray applet'
 arch=('x86_64' 'aarch64')
 url='https://gitlab.com/NikolasK-source/ncfuse'
 license=('GPL-3.0-only')
-depends=('ncfuse' 'qt6-base' 'qt6-declarative' 'layer-shell-qt' 'gcc-libs' 'glibc')
+depends=('ncfuse' 'qt6-base' 'qt6-declarative' 'layer-shell-qt' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'git')
 optdepends=('qqc2-desktop-style: Plasma look')
 source=("git+https://gitlab.com/NikolasK-source/ncfuse.git#tag=v${pkgver}")
