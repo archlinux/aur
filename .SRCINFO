@@ -1,6 +1,6 @@
 pkgbase = onyx-desktop
 	pkgdesc = Onyx AI desktop client - native wrapper for the Onyx knowledge assistant
-	pkgver = 6.0.2
+	pkgver = 6.0.4
 	pkgrel = 1
 	url = https://www.onyx.app
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = onyx-desktop
 	depends = webkit2gtk-4.1
 	optdepends = libappindicator-gtk3: legacy GTK3 tray icon support
 	options = !strip
-	source = https://github.com/onyx-dot-app/onyx/releases/download/v6.0.2/Onyx_amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/onyx-dot-app/onyx/v6.0.2/LICENSE
-	sha256sums = 1437c0c3139b1764d5a3faa751e9a3a4941e7de2a7b4bf08d43ecb4a60fcf1bc
+	source = https://github.com/onyx-dot-app/onyx/releases/download/v6.0.4/Onyx_amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/onyx-dot-app/onyx/v6.0.4/LICENSE
+	sha256sums = e9e2a8a8403b643e5523f52e944da0ab2cc62d39f3159bde9faf97d4befc989f
 	sha256sums = d4847240794058c7ac3cfdf8e5d528fe8b0edf15b32a96612ecb9b3e182092b7
 
 pkgname = onyx-desktop
