@@ -1,0 +1,4 @@
+[dxvk-sarek-bin]
+source = "git"
+git = "https://github.com/pythonlover02/dxvk-sarek.git"
+prefix = "v"

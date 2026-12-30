@@ -1,0 +1,21 @@
+pkgbase = dxvk-sarek-bin
+	pkgdesc = Vulkan 1.1/1.2 based implementation of Direct3D 3/5/6/7/8/9/10/11 for Linux / Wine
+	pkgver = 1.15.0
+	pkgrel = 1
+	url = https://github.com/pythonlover02/dxvk-sarek
+	arch = x86_64
+	license = Zlib
+	provides = dxvk-sarek
+	conflicts = dxvk-sarek
+	source = https://github.com/pythonlover02/dxvk-sarek/releases/download/v1.15.0/dxvk-sarek-1.15.0.tar.gz
+	source = setup_dxvk_sarek.sh
+	sha256sums = fba453585fdd1bc14ad0670278857b87b1ab2a694f29ef17e08a9f9a4cc159cc
+	sha256sums = 33a0cd8d4881bba0f56fa6836d59be17f2099c2daec07053c4f49c000fbb19ab
+
+pkgname = dxvk-sarek-bin
+	depends = bash
+	depends = vulkan-driver
+	depends = vulkan-icd-loader
+	depends = which
+	depends = wine>=7.1
+	optdepends = lib32-vulkan-icd-loader: 32-bit Windows application support
