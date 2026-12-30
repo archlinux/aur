@@ -1,6 +1,6 @@
 pkgbase = schemahero
 	pkgdesc = Declarative database schema management as code (CNCF)
-	pkgver = 0.26.4
+	pkgver = 0.26.5
 	pkgrel = 1
 	url = https://github.com/schemahero/schemahero
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = schemahero
 	makedepends = go
 	depends = glibc
 	conflicts = schemahero-bin
-	source = schemahero-0.26.4.tar.gz::https://github.com/schemahero/schemahero/archive/v0.26.4.tar.gz
-	sha256sums = 797ecd82141608a6e2d318684ca498e526a3f50604f5becc63e6d8d26f4619a9
+	source = schemahero-0.26.5.tar.gz::https://github.com/schemahero/schemahero/archive/v0.26.5.tar.gz
+	sha256sums = 7a5d2fe3736842823e440477795f38b55d4bae049b808c746efe60d5c22bcd0a
 
 pkgname = schemahero
