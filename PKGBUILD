@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=zero
-pkgver=0.15.1
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='Fast, multi-provider terminal coding agent'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('agent-browser: browser control'
             'poppler: PDF text and rendering of image-only PDFs'
             'tuistory: terminal control')
 source=("zero-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b5d373c11a7f6a122b8a975218e8b28bf81a11e8d273be6897b749bbd6f0f0c0')
+sha256sums=('4aeabad163ef708f2adca0e14615ed4d3cb5d25e123da94372d7d62b668ef6c8')
 
 _go_env() {
   export HOME="${srcdir}/home"
