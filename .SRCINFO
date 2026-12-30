@@ -1,6 +1,6 @@
 pkgbase = kestrel-nvr-bin
 	pkgdesc = Your cameras, recordings and events in one place, with a server for every device (prebuilt)
-	pkgver = 0.7.81
+	pkgver = 0.7.82
 	pkgrel = 1
 	url = https://github.com/timmo001/kestrel
 	install = kestrel-nvr.install
@@ -22,9 +22,9 @@ pkgbase = kestrel-nvr-bin
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
-	source_x86_64 = kestrel-nvr-0.7.81-linux-x86_64.tar.gz::https://github.com/timmo001/kestrel/releases/download/0.7.81/kestrel-nvr-0.7.81-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 29a4c0eb98c80c973086de2ba88640990aefeca04392e8b788145cb02e134525
-	source_aarch64 = kestrel-nvr-0.7.81-linux-aarch64.tar.gz::https://github.com/timmo001/kestrel/releases/download/0.7.81/kestrel-nvr-0.7.81-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 9109c5276929c2258b31d5704a098d4fc09d744623cdab8c7185d170abfea10a
+	source_x86_64 = kestrel-nvr-0.7.82-linux-x86_64.tar.gz::https://github.com/timmo001/kestrel/releases/download/0.7.82/kestrel-nvr-0.7.82-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1d47c5f22cd5871e69a9e1abc40192668d8ff3304858f805b7938bc96b8d25b3
+	source_aarch64 = kestrel-nvr-0.7.82-linux-aarch64.tar.gz::https://github.com/timmo001/kestrel/releases/download/0.7.82/kestrel-nvr-0.7.82-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 463d3376dbd07d95d010910bd4aa8937f61759e70c44e728810275677f161a30
 
 pkgname = kestrel-nvr-bin
