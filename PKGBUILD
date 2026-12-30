@@ -4,7 +4,7 @@
 # .github/workflows/aur.yml when a release is published.
 
 pkgname=torcp
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Control panel for the Tor client: bridges, relays, circuits and exit proxies'
 arch=('x86_64' 'aarch64')
@@ -31,7 +31,7 @@ optdepends=(
 )
 options=('!lto' '!debug')  # the cargo profile has its own LTO; ring does not link with makepkg's
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a30ce6f47b2d5b44412ff9a8a1ac8f69750c7d333b8000c03362a5d1ad447045')
+sha256sums=('040a780213c2b161c72df4e7b080244e6d50dd06ca3f85a9027430d42147b0e3')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
