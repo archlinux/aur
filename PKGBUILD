@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey@gmail.com>
 
 pkgname=toggl-cli
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='Unofficial CLI for Toggl Track written in Rust, using the v9 API.'
 arch=(i686 x86_64)
@@ -9,10 +9,11 @@ url=https://github.com/watercooler-labs/toggl-cli
 license=(MIT)
 depends=(openssl)
 makedepends=(cargo)
+checkdepends=(git)
 options=('!lto')
 conflicts=("${pkgname}-bin")
 source=($pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz)
-sha512sums=('77f071b35d8fa74960267681361eb13c5a7cde5996140cafaa56913d8294fae1098fb53732f43d4475576024c352a4e64f7db88f824534572b14c89369ad0a6c')
+sha512sums=('74c3364771481999779fa71854174ac1cbee15bb21b0d0883da9dcf4bccfad8e7e76bebb4dae9f446e992bd249ac3fad59bd2bfcc0f0b3314a85ecec69d6d8ef')
 
 prepare() {
   cd $pkgname-$pkgver
