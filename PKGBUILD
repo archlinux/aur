@@ -3,7 +3,7 @@
 pkgname=easyshot-bin
 _pkgname=easyshot
 _repo=mah3uz/easyshot
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Screenshot, annotation and screen-recording app for Linux/Wayland (prebuilt)'
 install=easyshot.install
@@ -30,11 +30,12 @@ provides=('easyshot')
 conflicts=('easyshot')
 options=('!strip' '!debug')
 source=("https://github.com/$_repo/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('7dfe82c338be0253fff9df645ce3fabce401d3e87365767197b660ea4584685c')
+sha256sums=('288a915a22c9024a4fc27ac74a718749ee5f9bb864a7c4e99503014be9be4776')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 easyshot -t "$pkgdir/usr/bin"
+  cp -P --no-preserve=ownership estudio "$pkgdir/usr/bin/"
   install -d "$pkgdir/usr/share/icons"
   cp -r --no-preserve=ownership icons/hicolor "$pkgdir/usr/share/icons/"
   install -Dm644 applications/*.desktop -t "$pkgdir/usr/share/applications"
@@ -42,8 +43,10 @@ package() {
   install -Dm644 dbus/*.service -t "$pkgdir/usr/share/dbus-1/services"
   install -Dm644 metainfo/*.metainfo.xml -t "$pkgdir/usr/share/metainfo"
   install -Dm644 completions/easyshot.bash "$pkgdir/usr/share/bash-completion/completions/easyshot"
+  install -Dm644 completions/easyshot.bash "$pkgdir/usr/share/bash-completion/completions/estudio"
   install -Dm644 completions/easyshot.zsh "$pkgdir/usr/share/zsh/site-functions/_easyshot"
   install -Dm644 completions/easyshot.fish -t "$pkgdir/usr/share/fish/vendor_completions.d"
+  install -Dm644 completions/easyshot.fish "$pkgdir/usr/share/fish/vendor_completions.d/estudio.fish"
   install -Dm644 MANUAL.md CHANGELOG.md -t "$pkgdir/usr/share/doc/$_pkgname"
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
   cp -r --no-preserve=ownership LICENSES "$pkgdir/usr/share/licenses/$pkgname/"
