@@ -1,0 +1,11 @@
+post_install() {
+  echo ""
+  echo "  Daizy Browser installed. Run:  daizy-browser"
+  echo ""
+  echo "  The package installs CEF's chrome-sandbox as setuid root (4755) for Chromium sandboxing."
+  echo ""
+}
+
+post_upgrade() {
+  echo "  Daizy Browser updated to $1."
+}
