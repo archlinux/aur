@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gopy-bin
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc="gopy generates a CPython extension module from a go package"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/gopy_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/gopy_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('4be64edbb79815b081a4ee9676aa15f695387a8b3d2537931b1ee05da3a5a2d9')
-sha256sums_aarch64=('83e063a729bab4a0e711da36c4aa5b60da98c500a266d180433b4bc523a587ac')
+sha256sums_x86_64=('7912c01a119bd52349aec86de2c799c8d021f5d5785cd2471951105372e9d46c')
+sha256sums_aarch64=('a8de7d364b4a66ef87be82d1ad05fd473f6d4cc1fbd7faf5d4c41401dadfa51d')
 
 package() {
   install -Dm755 "gopy" "${pkgdir}/usr/bin/gopy"
