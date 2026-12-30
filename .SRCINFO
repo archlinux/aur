@@ -1,6 +1,6 @@
 pkgbase = serv-cli-bin
 	pkgdesc = Self-hosted file server with a web file browser, uploads and WebDAV (prebuilt)
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/codemonkey800/serv
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = serv-cli-bin
 	conflicts = serv-cli
 	conflicts = serv-bin
 	options = !debug
-	source = serv-cli-0.8.0-serv@.service::https://raw.githubusercontent.com/codemonkey800/serv/v0.8.0/packaging/systemd/serv@.service
+	source = serv-cli-0.8.1-serv@.service::https://raw.githubusercontent.com/codemonkey800/serv/v0.8.1/packaging/systemd/serv@.service
 	sha256sums = 1248f63ff3aa409362a86fc89df06470cb50d71b8857c56c1b2162c35a26cb66
-	source_x86_64 = serv-cli-0.8.0-x86_64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.8.0/serv-cli-x86_64-unknown-linux-musl.tar.xz
-	sha256sums_x86_64 = 23b3b7a7e7b54c21ae98dd9b5b995d1655f824aa56b0db5fd518ce9a38a57144
-	source_aarch64 = serv-cli-0.8.0-aarch64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.8.0/serv-cli-aarch64-unknown-linux-musl.tar.xz
-	sha256sums_aarch64 = e65759a96645eb94a3c0d9cd31082e1c6a51f6b2671e7b84a2714320b614b955
+	source_x86_64 = serv-cli-0.8.1-x86_64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.8.1/serv-cli-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = fb1e666e5b2558c1f7a62547e69958d7245d250963f4cf363a0a570e38e0cd6b
+	source_aarch64 = serv-cli-0.8.1-aarch64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.8.1/serv-cli-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = 26e919b365759e92b57986a638e9abdf79bf127b9eb463ac663be94391b4e313
 
 pkgname = serv-cli-bin
