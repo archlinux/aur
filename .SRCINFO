@@ -1,6 +1,6 @@
 pkgbase = cpa-usage-keeper-bin
 	pkgdesc = Standalone CLIProxyAPI usage persistence and dashboard service
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/Willxup/cpa-usage-keeper
 	install = cpa-usage-keeper-bin.install
@@ -16,9 +16,9 @@ pkgbase = cpa-usage-keeper-bin
 	source = cpa-usage-keeper.service
 	sha256sums = 484bf3aeb083742ecd5116d29d5c7aa73290da64c386ac46a530c7033ad68ac8
 	sha256sums = 181e37963e289946319ec014253d5cb9a4d6c540d0b0c2d8215e4695811e06c0
-	source_x86_64 = cpa-usage-keeper-bin-2.3.0-x86_64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.3.0/cpa-usage-keeper_v2.3.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 6c918b1f6d12f7ccd01717c45d934090e52f3d6e7ce117c9047a108af6a3ed10
-	source_aarch64 = cpa-usage-keeper-bin-2.3.0-aarch64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.3.0/cpa-usage-keeper_v2.3.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 725e18d9a56cc7fbb4b90cc5c4d8d082a8d8c796c728a4d76d0cca7f4d4bf46d
+	source_x86_64 = cpa-usage-keeper-bin-2.3.1-x86_64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.3.1/cpa-usage-keeper_v2.3.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 1035e0869c387f4757cbbb6b65c058c072e9ba400973ad8d9ac8da760eb493c0
+	source_aarch64 = cpa-usage-keeper-bin-2.3.1-aarch64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.3.1/cpa-usage-keeper_v2.3.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1baa30a97d8db7a7655bb85f4d294373417e4ea79ed2b0aa811755d436b47071
 
 pkgname = cpa-usage-keeper-bin
