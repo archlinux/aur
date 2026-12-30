@@ -1,13 +1,13 @@
 # Maintainer: Pater Kleomenis <paterkleomenis@protonmail.com>
 pkgname=connected-desktop-bin
 _pkgname=connected-desktop
-pkgver=3.6.3
+pkgver=3.6.0
 pkgrel=1
 pkgdesc="High-speed, offline, cross-platform ecosystem bridging devices (Binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/paterkleomenis/connected"
 license=('MIT' 'Apache-2.0')
-depends=('libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libxcb' 'fontconfig' 'freetype2' 'libglvnd' 'vulkan-icd-loader' 'dbus')
+depends=('libxkbcommon' 'wayland' 'libx11' 'libxcb' 'fontconfig' 'freetype2' 'libglvnd' 'vulkan-icd-loader' 'openssl' 'dbus')
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-git")
 
@@ -22,8 +22,8 @@ sha256sums=('baf3b2e0d55d9fcb23630a7a6c0eff68eb9b708f8f0ce8e698dcf8ea611666ad'
             '1779fd850557e2b6a16736057486d348682f2068e0f1b9882eaa2b68cf6a173d'
             'fdc5b45803bf8f5d4435509da25399414072b3d95badd6b09b2e84c2f1f198d5'
             '6bbe4ace8a1818f89b96dfdda9f9d4b9a178bc047c3dc2511a3d93d51f86d7ae')
-sha256sums_x86_64=('4594c51047d5e708bf8f977769f8e775dae2ea6d6ac6b0c783dd8b664d77fef2')
-sha256sums_aarch64=('588a3b3b639b0d037898d6393bb69d51b25f1ae8fdf0ff3d76be56e932a886fc')
+sha256sums_x86_64=('f2ea51e0c07c9efeaa4bdffe3379b15405bb62e60ac08a2246d9c898821320db')
+sha256sums_aarch64=('42808a08b06fba5c226e1cabb3b8fc3d03ce43052b958676a13ed1abe2261275')
 
 
 package() {
