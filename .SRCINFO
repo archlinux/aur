@@ -1,7 +1,7 @@
 pkgbase = wdm-plasma-greeter
 	pkgdesc = Qt6/QML greeter for wdm, with themes written in QML
 	pkgver = 0.10.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/quinnjr/wdm
 	arch = x86_64
 	arch = aarch64
@@ -18,6 +18,7 @@ pkgbase = wdm-plasma-greeter
 	depends = qt6-declarative
 	depends = layer-shell-qt
 	depends = wayland
+	depends = qqc2-desktop-style
 	provides = wdm-greeter-implementation
 	backup = etc/wdm/plasma-greeter.ini
 	source = wdm-0.10.3.tar.gz::https://github.com/quinnjr/wdm/archive/refs/tags/v0.10.3.tar.gz

@@ -19,7 +19,7 @@ backup=('etc/wdm/plasma-greeter.ini')
 # and share one checksum. v0.8.0 was the first release containing
 # greeters/plasma, so nothing earlier than that is installable here.
 pkgver=0.10.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Qt6/QML greeter for wdm, with themes written in QML'
 arch=('x86_64' 'aarch64')
 url='https://github.com/quinnjr/wdm'
@@ -31,8 +31,11 @@ license=('MIT')
 # advertises no xdg_toplevel at all, so a window that is not a layer surface is
 # closed the moment it is created. wayland is named explicitly because the
 # executable links libwayland-client directly: it speaks wdm_greeter_v1 on the
-# same connection Qt renders on, rather than through Qt.
-depends=('qt6-base' 'qt6-declarative' 'layer-shell-qt' 'wayland')
+# same connection Qt renders on, rather than through Qt. qqc2-desktop-style is the
+# style that the greeter asks for by default: Qt does not fall back to another when
+# it is missing, and there is no login screen.
+depends=('qt6-base' 'qt6-declarative' 'layer-shell-qt' 'wayland'
+         'qqc2-desktop-style')
 # cmake and ninja rather than cmake alone: ninja is the generator CI configures
 # with, so the build that is checked on every push and the build that produces
 # this package are the same one. wayland is here for wayland-scanner as well as
