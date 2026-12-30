@@ -19,19 +19,19 @@ backup=('etc/default/hyprswitch')
 
 prepare() {
 	export RUSTUP_TOOLCHAIN=stable
-	cd "${pkgname}-${_pkgver}"
+	cd "${pkgname}"
 	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	cd "${pkgname}-${_pkgver}"
+	cd "${pkgname}"
 	cargo build --frozen --release
 }
 
 package() {
-	cd "${pkgname}-${_pkgver}"
+	cd "${pkgname}"
 	install -Dm0755 -t "$pkgdir/usr/bin/" "./target/release/${pkgname}"
 
 	# systemd integration
