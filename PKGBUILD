@@ -9,7 +9,7 @@ _pkgbase=${_basename}-${_pkgname}
 _debname=${_basename}-${_pkgname}2
 pkgname=${_pkgbase}-bin
 pkgver=${_version}
-pkgrel=1
+pkgrel=2
 pkgdesc="Jitsi Meet Videobridge binary"
 arch=('any')
 url="https://jitsi.org/jitsi-meet/"
@@ -40,7 +40,7 @@ install=jitsi.install
 build() {
         rm -rf ${_pkgbase}
         mkdir ${_pkgbase}
-        tar xJf data.tar.xz -C ${_pkgbase}
+        tar xf data.tar.zst -C ${_pkgbase}
 }
 
 package() {
