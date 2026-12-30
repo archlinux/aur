@@ -1,14 +1,14 @@
 pkgbase = hqplayer-network-audio-daemon
 	pkgdesc = Signalyst Network Audio Daemon
 	pkgver = 6.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = http://www.signalyst.com/consumer.html
 	arch = x86_64
 	arch = aarch64
 	license = custom
 	depends = alsa-lib
-	depends = gcc-libs
-	depends = glibc
+	depends = libgcc
+	depends = libstdc++glibc
 	source = networkaudio.service
 	sha256sums = 75d45b226dcbb78dfb61e941ee5ef2a8f0d88efbf414d2618b42520fe3cb129e
 	source_x86_64 = https://www.signalyst.com/bins/naa/linux/trixie/networkaudiod_6.2.0-73_amd64.deb
