@@ -1,9 +1,9 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=deepskystacker-git
 _pkgname=deepskystacker
 _repo=DSSP
-pkgver=6.3.1_r0_gd0054d3
+pkgver=6.3.1_r1_g6453d37
 pkgrel=1
 pkgdesc='Register and stack deep sky astrophotography images (git version)'
 arch=('x86_64')
