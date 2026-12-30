@@ -6,12 +6,12 @@
 pkgbase=jamulus
 pkgname=(jamulus jamulus-headless)
 pkgver=3.12.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Internet jam session software"
 arch=(aarch64 x86_64)
 url='https://jamulus.io/'
-license=(GPL-2.0-only BSD-3-Clause custom:STK)
-depends=(gcc-libs qt6-base)
+license=(AGPL-3.0-or-later GPL-2.0-only BSD-3-Clause LicenseRef-MIT-STK)
+depends=(glibc libgcc libstdc++ qt6-base)
 provides=(jamulus-server)
 conflicts=(jamulus-git)
 makedepends=(jack qt6-multimedia qt6-tools)
