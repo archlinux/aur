@@ -1,14 +1,14 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=fitocromo
 pkgver=1.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Image and video viewer for Linux, a Genoma app in Bioma's style"
 arch=('any')
 url="https://github.com/AkusenArcade/Fitocromo"
 license=('MIT')
 # genoma decodes the pictures (libheif, JPEG XL), plays the videos
 # (GStreamer) and draws the window.
-depends=('genoma>=0.1.65' 'hicolor-icon-theme' 'xdg-utils')
+depends=('genoma>=0.1.65' 'genoma<2' 'hicolor-icon-theme' 'xdg-utils')
 optdepends=('gst-libav: videos in H.264, H.265 and most other codecs'
             'gst-plugin-va: videos decoded on the GPU'
             'gst-plugins-bad: AV1 and other video codecs')
