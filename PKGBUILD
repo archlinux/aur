@@ -1,5 +1,5 @@
 pkgname=mailbench-bin
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='A keyboard-first desktop mail client for builders'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ options=('!debug')
 _asset=mailbench-v$pkgver
 source_x86_64=("$_asset-x86_64-unknown-linux-gnu.tar.gz::https://github.com/v0l/mailbench/releases/download/v$pkgver/$_asset-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_asset-aarch64-unknown-linux-gnu.tar.gz::https://github.com/v0l/mailbench/releases/download/v$pkgver/$_asset-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('d320c374f8478cc5548068ed840dab4a15d84c405c0ac913106ba25362c863df')
-sha256sums_aarch64=('b5ecc17f56c66a3dd2a80ff961afb0b730ff698ff2407aaf0a3fb8f59ff075d4')
+sha256sums_x86_64=('77cc8cba80967dcd1d8362f53461e89a765a06f50a25d83c612be99c52c762ba')
+sha256sums_aarch64=('6fa71fc90240fe3e0614fcc6b9f76037ad7bef955345202ab4477ea9c87360ee')
 
 package() {
     cd "$srcdir/$_asset-$CARCH-unknown-linux-gnu"

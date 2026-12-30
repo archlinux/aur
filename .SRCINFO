@@ -1,6 +1,6 @@
 pkgbase = mailbench-bin
 	pkgdesc = A keyboard-first desktop mail client for builders
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/v0l/mailbench
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = mailbench-bin
 	provides = mailbench
 	conflicts = mailbench
 	options = !debug
-	source_x86_64 = mailbench-v0.2.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/v0l/mailbench/releases/download/v0.2.1/mailbench-v0.2.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d320c374f8478cc5548068ed840dab4a15d84c405c0ac913106ba25362c863df
-	source_aarch64 = mailbench-v0.2.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/v0l/mailbench/releases/download/v0.2.1/mailbench-v0.2.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = b5ecc17f56c66a3dd2a80ff961afb0b730ff698ff2407aaf0a3fb8f59ff075d4
+	source_x86_64 = mailbench-v0.3.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/v0l/mailbench/releases/download/v0.3.0/mailbench-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 77cc8cba80967dcd1d8362f53461e89a765a06f50a25d83c612be99c52c762ba
+	source_aarch64 = mailbench-v0.3.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/v0l/mailbench/releases/download/v0.3.0/mailbench-v0.3.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 6fa71fc90240fe3e0614fcc6b9f76037ad7bef955345202ab4477ea9c87360ee
 
 pkgname = mailbench-bin
