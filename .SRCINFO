@@ -1,6 +1,6 @@
 pkgbase = python-flake8-bugbear
 	pkgdesc = Plugin for Flake8 finding likely bugs and design problems in your program
-	pkgver = 26.12.28
+	pkgver = 26.12.30
 	pkgrel = 1
 	url = https://github.com/PyCQA/flake8-bugbear
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-flake8-bugbear
 	makedepends = python-wheel
 	depends = flake8
 	depends = python-attrs
-	source = https://github.com/PyCQA/flake8-bugbear/archive/refs/tags/26.12.28.tar.gz
-	sha256sums = a68bce2f660f58a63e79505d1bda4bf9482e9c3c8ac29aaa1c06b542c7afbdd1
+	source = https://github.com/PyCQA/flake8-bugbear/archive/refs/tags/26.12.30.tar.gz
+	sha256sums = 4a76ac1de8b459887e90b1d7fd53e8b6c0c1f041501ed1cddacae15901b0750a
 
 pkgname = python-flake8-bugbear
