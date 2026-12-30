@@ -1,6 +1,6 @@
 pkgbase = remoteman-host-bin
 	pkgdesc = Share the desktop of this computer with your remoteman devices, on GNOME, KDE Plasma and Hyprland (upstream AppImage)
-	pkgver = 0.1.41
+	pkgver = 0.1.42
 	pkgrel = 1
 	url = https://github.com/ruxnlabs/remoteman
 	arch = x86_64
@@ -34,10 +34,10 @@ pkgbase = remoteman-host-bin
 	optdepends = xdg-desktop-portal-kde: sharing on KDE Plasma
 	provides = remoteman-host
 	conflicts = remoteman-host
-	noextract = remoteman-host-bin-0.1.41.AppImage
+	noextract = remoteman-host-bin-0.1.42.AppImage
 	options = !strip
 	options = !debug
-	source = remoteman-host-bin-0.1.41.AppImage::https://files.ruxn.com/p/remoteman/remoteman-host-0.1.41-x86_64.AppImage
-	sha256sums = 0be626b27783d89819df2aeae2030d98aaac52193c3ddc8bd7d1bbd6a70c3fd5
+	source = remoteman-host-bin-0.1.42.AppImage::https://files.ruxn.com/p/remoteman/remoteman-host-0.1.42-x86_64.AppImage
+	sha256sums = 051563ceab733f91dd7a911ae6f9f7b43302db181bc131126d7b68606fc8cc44
 
 pkgname = remoteman-host-bin

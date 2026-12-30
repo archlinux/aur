@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=remoteman-host-bin
-pkgver=0.1.41
+pkgver=0.1.42
 pkgrel=1
 pkgdesc="Share the desktop of this computer with your remoteman devices, on GNOME, KDE Plasma and Hyprland (upstream AppImage)"
 arch=('x86_64')
@@ -25,7 +25,7 @@ conflicts=('remoteman-host')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::https://files.ruxn.com/p/remoteman/remoteman-host-${pkgver}-x86_64.AppImage")
 noextract=("${pkgname}-${pkgver}.AppImage")
-sha256sums=('0be626b27783d89819df2aeae2030d98aaac52193c3ddc8bd7d1bbd6a70c3fd5')
+sha256sums=('051563ceab733f91dd7a911ae6f9f7b43302db181bc131126d7b68606fc8cc44')
 
 prepare() {
   chmod +x "$srcdir/${pkgname}-${pkgver}.AppImage"
