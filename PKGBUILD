@@ -4,15 +4,16 @@
 # pacman delivers updates (the same choice upstream makes for its Flatpak build).
 
 pkgname=myxterm
-pkgver=0.1.5
-pkgrel=2
+pkgver=1.0.1
+pkgrel=1
 pkgdesc="Open-source SSH client and connection manager (MobaXterm alternative)"
 arch=('x86_64')
 url="https://myxterm.org"
 license=('Apache-2.0')
 depends=('glibc' 'libgcc' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'wayland' 'fontconfig' 'hicolor-icon-theme')
 makedepends=('git' 'cargo' 'pkgconf')
-optdepends=('openssh: ssh-agent and ~/.ssh/config support')
+optdepends=('openssh: ssh-agent and ~/.ssh/config support'
+            'alsa-lib: RDP audio playback')
 options=('!lto' '!debug')
 source=("$pkgname::git+https://github.com/adramelech/MyXterm.git#tag=v$pkgver")
 sha256sums=('SKIP')

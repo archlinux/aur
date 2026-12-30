@@ -1,7 +1,7 @@
 pkgbase = myxterm
 	pkgdesc = Open-source SSH client and connection manager (MobaXterm alternative)
-	pkgver = 0.1.5
-	pkgrel = 2
+	pkgver = 1.0.1
+	pkgrel = 1
 	url = https://myxterm.org
 	arch = x86_64
 	license = Apache-2.0
@@ -17,9 +17,10 @@ pkgbase = myxterm
 	depends = fontconfig
 	depends = hicolor-icon-theme
 	optdepends = openssh: ssh-agent and ~/.ssh/config support
+	optdepends = alsa-lib: RDP audio playback
 	options = !lto
 	options = !debug
-	source = myxterm::git+https://github.com/adramelech/MyXterm.git#tag=v0.1.5
+	source = myxterm::git+https://github.com/adramelech/MyXterm.git#tag=v1.0.1
 	sha256sums = SKIP
 
 pkgname = myxterm
