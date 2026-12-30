@@ -1,6 +1,6 @@
 # Maintainer: Nikolay Bryskin <nbryskin@gmail.com>
 pkgname=gopass-secret-service
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="D-Bus Secret Service provider using GoPass as backend"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ provides=('secret-service' 'org.freedesktop.secrets')
 conflicts=('gnome-keyring')
 backup=('etc/gopass-secret-service/config.yaml')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/nikicat/${pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('06f77154795508298bbfa18b9cb27d459f78fb6cc3ab92062e3dc28586e65201')
+sha256sums=('f46dba040a67d12ceba0896c510db99272a6728839844ee2b67dd3e58fecde07')
 
 build() {
     cd "${pkgname}-${pkgver}"
