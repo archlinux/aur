@@ -1,8 +1,10 @@
 pkgname=atomsk-shell
-pkgver=0.7.3
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='Hyprland and Quickshell desktop environment with dynamic theming'
-arch=('any')
+arch=('x86_64' 'aarch64')
+# The binary is stripped at link time, so a debug package would be empty.
+options=('!debug')
 url='https://github.com/kristyancarvalho/atomsk'
 license=('MIT')
 depends=(
@@ -70,8 +72,14 @@ optdepends=(
 backup=('etc/pam.d/atomsk-lock')
 conflicts=('hyprism-shell' 'hyprism-shell-git')
 replaces=('hyprism-shell')
+makedepends=('go')
 source=("atomsk-shell-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4ce3ce5c2a615d485ae17961ed324f74e18d6071bb339a68eaee9071951db758')
+sha256sums=('c8abab279064d1cc326b3d02f207097cbf2d852bfdf12988dd69269163d396cb')
+
+build() {
+  cd "atomsk-${pkgver}"
+  make build GOFLAGS='-buildmode=pie -trimpath -mod=readonly -modcacherw'
+}
 
 package() {
   cd "atomsk-${pkgver}"
