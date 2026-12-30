@@ -3,13 +3,14 @@
 pkgname=mprisence-bin
 _pkgname=${pkgname%-bin}
 pkgver=v1.12.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Discord Rich Presence for MPRIS media players"
 arch=("x86_64")
 url="https://github.com/lazykern/mprisence"
 license=("MIT")
 depends=("dbus" "libgcc" "libstdc++" "ca-certificates")
-provides=("mprisence")
+provides=("mprisence=${pkgver#v}")
+conflicts=("mprisence")
 install=mprisence-bin.install
 _filename="$_pkgname-$pkgver-$CARCH-unknown-linux-gnu.tar.gz"
 source=("$url/releases/download/$pkgver/$_filename"
