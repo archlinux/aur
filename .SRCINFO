@@ -1,6 +1,6 @@
 pkgbase = appium
 	pkgdesc = Cross-platform automation framework for all kinds of apps
-	pkgver = 4.1.0
+	pkgver = 4.2.0
 	pkgrel = 1
 	url = https://appium.io
 	arch = x86_64
@@ -15,8 +15,8 @@ pkgbase = appium
 	optdepends = nodejs-appium-uiautomator2-driver: UiAutomator2 integration for Appium
 	optdepends = nodejs-appium-windows-driver: Appium bridge to WinAppDriver
 	optdepends = nodejs-appium-xcuitest-driver: Appium driver for iOS using XCUITest for backend
-	noextract = appium-4.1.0.tgz
-	source = appium-4.1.0.tgz::https://registry.npmjs.org/appium/-/appium-4.1.0.tgz
-	sha256sums = 98119ec34582ecc17fd3f139f643f392b2401300949fbc4e6d8baca0b6096aa4
+	noextract = appium-4.2.0.tgz
+	source = appium-4.2.0.tgz::https://registry.npmjs.org/appium/-/appium-4.2.0.tgz
+	sha256sums = 71e4bebf8deda290e3a70a5cda6f37dd7d157b86fc26548ff36fe82d44468122
 
 pkgname = appium
