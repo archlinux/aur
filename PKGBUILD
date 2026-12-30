@@ -5,7 +5,7 @@ _pkgname=lazymake
 pkgname=${_pkgname}-bin
 pkgdesc="Modern TUI for Makefiles with interactive target selection, dependency visualization, and command safety analysis"
 
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -22,8 +22,8 @@ conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_Linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_Linux_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('b87a26e6643a1a99e6c51ef933181c216c4d14e2b6a2aa323f460c5a72251835')
-sha256sums_aarch64=('32682b2e9b271231c344bbca24189b096efc2af434d04d6962c43fc83b267f6d')
+sha256sums_x86_64=('22033a4251b2d948b016dd995df0efd780eac64818f3c10b6e50357268c6efc1')
+sha256sums_aarch64=('9be6ecc01e7a0d884d54a19ac1aa641b862fb3d05a227cec8641e1df8deb089c')
 
 
 package() {
