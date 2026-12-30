@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=mp4ff-git
-pkgver=r1401.5d6ee75
+pkgver=r1411.6f60f3a
 pkgrel=1
 pkgdesc='Tools for parsing and manipulating MP4/ISOBMFF files (git version)'
 arch=('x86_64' 'aarch64')
