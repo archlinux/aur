@@ -1,6 +1,6 @@
 pkgbase = shorin-niri-git
 	pkgdesc = Shorin Niri Desktop Environment
-	pkgver = r319.c4b963c
+	pkgver = r323.7858d99
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/shorin-niri
 	arch = any
@@ -8,8 +8,7 @@ pkgbase = shorin-niri-git
 	makedepends = git
 	depends = bash
 	depends = curl
-	depends = niri-shorin-fork-git
-	depends = nirius
+	depends = niri-shorin-fork-git>=26.04.r663
 	depends = mako
 	depends = polkit-gnome
 	depends = xwayland-satellite

@@ -1,6 +1,6 @@
 # Maintainer: shorin <2433516202@qq.com>
 pkgname=shorin-niri-git
-pkgver=r319.c4b963c
+pkgver=r323.7858d99
 pkgrel=1
 pkgdesc="Shorin Niri Desktop Environment"
 arch=('any')
@@ -10,7 +10,7 @@ license=('GPL')
 # 核心依赖：桌面能够成功运行的底线包，以及脚本执行必须的工具
 depends=(
     'bash' 'curl'
-    'niri-shorin-fork-git' 'nirius' 'mako' 'polkit-gnome' 'xwayland-satellite' 'swayidle'
+    'niri-shorin-fork-git>=26.04.r663' 'mako' 'polkit-gnome' 'xwayland-satellite' 'swayidle'
     'fuzzel' 'libnotify' 'brightnessctl' 'cava' 'cliphist' 'wl-clipboard' 
     'grim' 'slurp' 'hyprlock' 'swayosd' 'awww' 'waybar' 'matugen' 'cliphist-tui-git' 'adw-gtk-theme'
     'thunar-smart-actions-git>=r14'
