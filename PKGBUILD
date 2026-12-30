@@ -4,7 +4,7 @@ _commit=9d0dd32c1a08968b77a6ede0cebad6ed4d700868
 pkgbase=nvdriver
 pkgname=(nvdriver-dkms nvdriver-utils)
 pkgver=0.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A clean-room, open-source #![no_std] Rust Linux kernel driver for NVIDIA GPUs."
 arch=(x86_64 aarch64)
 url=https://github.com/nvdriver/nvdriver
@@ -124,7 +124,7 @@ EOF
     install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/system/nvdriver-devnodes.service" << EOF
 [Unit]
 Description=Bind-mount nvidia_rs character devices onto /dev/nvidia*
-After=systemd-modules-load.service systemd-udev-trigger.service modprobe@nvidia_rs.service dev-nvidia\x2drs\x2drmapi\x2dctl.service
+After=systemd-modules-load.service systemd-udev-trigger.service modprobe@nvidia_rs.service dev-nvidia\x2drs\x2drmapi\x2dctl.device
 Before=docker.service containerd.service nvidia-cdi-refresh.service nvidia-persistenced.service
 
 [Service]
