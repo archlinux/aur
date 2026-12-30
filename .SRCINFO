@@ -1,18 +1,18 @@
 pkgbase = aliyun-cli-bin
 	pkgdesc = A cross-platform command-line tool for managing Alibaba Cloud resources through OpenAPI.
-	pkgver = 3.7.5
+	pkgver = 3.7.7
 	pkgrel = 1
 	url = https://help.aliyun.com/zh/cli/
 	arch = aarch64
 	arch = x86_64
 	license = Apache-2.0
 	depends = glibc>=2.38
-	provides = aliyun-cli=3.7.5
+	provides = aliyun-cli=3.7.7
 	conflicts = aliyun
 	conflicts = aliyun-cli
-	source_aarch64 = aliyun-cli-3.7.5-aarch64.tgz::https://github.com/aliyun/aliyun-cli/releases/download/v3.7.5/aliyun-cli-linux-3.7.5-arm64.tgz
-	sha256sums_aarch64 = 9158f28e03b2b8f75f34d19bbe4adc05f1c329ab12c89ce364bcbe05da8ed5e1
-	source_x86_64 = aliyun-cli-3.7.5-x86_64.tgz::https://github.com/aliyun/aliyun-cli/releases/download/v3.7.5/aliyun-cli-linux-3.7.5-amd64.tgz
-	sha256sums_x86_64 = 6204421ab16df68992191d0bfa979d9f454daaf0379ce114a8974f67bfabc8ee
+	source_aarch64 = aliyun-cli-3.7.7-aarch64.tgz::https://github.com/aliyun/aliyun-cli/releases/download/v3.7.7/aliyun-cli-linux-3.7.7-arm64.tgz
+	sha256sums_aarch64 = 4ca99a475e561cd5d19f85e5db9fe251860f6db7bcfe21f494043fbcb6041f56
+	source_x86_64 = aliyun-cli-3.7.7-x86_64.tgz::https://github.com/aliyun/aliyun-cli/releases/download/v3.7.7/aliyun-cli-linux-3.7.7-amd64.tgz
+	sha256sums_x86_64 = 9eccdb6756e624484e61c719c0e01ae40f1386a193ddd1d91a6da82fb7a09ca2
 
 pkgname = aliyun-cli-bin

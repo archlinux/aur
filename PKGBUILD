@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 # Maintainer: Trevor Facer <trevordf@protonmail.com>
 pkgname=aliyun-cli-bin
-pkgver=3.7.5
+pkgver=3.7.7
 pkgrel=1
 pkgdesc=' A cross-platform command-line tool for managing Alibaba Cloud resources through OpenAPI.'
 url="https://help.aliyun.com/zh/cli/"
@@ -21,8 +21,8 @@ depends=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tgz::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-linux-${pkgver}-arm64.tgz")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tgz::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-linux-${pkgver}-amd64.tgz")
-sha256sums_aarch64=('9158f28e03b2b8f75f34d19bbe4adc05f1c329ab12c89ce364bcbe05da8ed5e1')
-sha256sums_x86_64=('6204421ab16df68992191d0bfa979d9f454daaf0379ce114a8974f67bfabc8ee')
+sha256sums_aarch64=('4ca99a475e561cd5d19f85e5db9fe251860f6db7bcfe21f494043fbcb6041f56')
+sha256sums_x86_64=('9eccdb6756e624484e61c719c0e01ae40f1386a193ddd1d91a6da82fb7a09ca2')
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-cli-bin}" -t "${pkgdir}/usr/bin"
 }
