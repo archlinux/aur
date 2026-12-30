@@ -1,0 +1,109 @@
+_info() {
+    cat << 'EOF'
+============================================================
+opengnb 快速配置与密钥管理 / Quick Setup & Key Management
+============================================================
+
+[1] 快速配置 / Quick configuration
+  默认实例为 default，对应 /etc/opengnb/default/
+  （opengnb@.service 中设置了 DefaultInstance=default）。
+  从示例目录复制配置文件（scripts/ 为虚拟网卡 up/down 脚本，可选）：
+    sudo install -dm0755 /etc/opengnb/default
+    sudo cp /usr/share/opengnb-git/node_config_example/{node.conf,address.conf,route.conf} /etc/opengnb/default/
+    sudo cp -r /usr/share/opengnb-git/node_config_example/scripts /etc/opengnb/default/   # 可选 / optional
+
+  编辑配置（以下以 nodeid=1001、虚拟 IP=10.1.0.1 为例，请替换为本机实际值）：
+    node.conf:
+      nodeid 1001
+      listen 9001
+      passcode <同一网络所有节点一致的口令>        # 可选 / optional
+    address.conf:
+      i|0|<index 节点 IP 或域名>|9001                # index 服务器地址，可写多行
+    route.conf:
+      1001|10.1.0.1|255.255.255.0                  # 本节点虚拟 IP
+      1002|10.1.0.2|255.255.255.0                  # 对端节点虚拟 IP
+
+  注意 / Note: 即使使用 passcode，gnb -c 仍必须存在 security/<nodeid>.private，
+  否则无法启动；Safe Mode 依赖 ed25519 密钥对完成身份验证。
+
+[2] 首次生成密钥 / Generate the node keypair (first time)
+    sudo mkdir -p /etc/opengnb/default/security /etc/opengnb/default/ed25519
+    sudo gnb_crypto -c -p /etc/opengnb/default/security/1001.private -k /etc/opengnb/default/security/1001.public
+    sudo chmod 700 /etc/opengnb/default/security
+    sudo chmod 600 /etc/opengnb/default/security/1001.private
+  security/ 存放本节点 <nodeid>.private 与 <nodeid>.public（1001 替换为本机 nodeid）；
+  ed25519/ 存放对端节点的 <peer_nodeid>.public。
+  私钥不得提交到版本库或对外泄露 / Never commit or disclose the private key.
+
+[3] 导入对端公钥 / Import peer public keys
+  把对端发来的 <peer_nodeid>.public 放到本机 ed25519/ 目录，例如：
+    sudo cp /path/to/1002.public /etc/opengnb/default/ed25519/1002.public
+  并在 route.conf 追加该对端的虚拟 IP 路由（<peer_nodeid>|<tun_ipv4>|<netmask>）：
+    echo '1002|10.1.0.2|255.255.255.0' | sudo tee -a /etc/opengnb/default/route.conf
+  每个节点都需要导入其他所有对端的公钥并配置对应路由。
+
+[4] 密钥更新/轮换 / Key rotation
+  先备份旧私钥，再重新生成新密钥对：
+    sudo cp /etc/opengnb/default/security/1001.private /etc/opengnb/default/security/1001.private.bak
+    sudo gnb_crypto -c -p /etc/opengnb/default/security/1001.private -k /etc/opengnb/default/security/1001.public
+    sudo chmod 600 /etc/opengnb/default/security/1001.private
+  将新的 1001.public 分发给所有对端，替换各对端 ed25519/1001.public；
+  所有节点同步新公钥后再重启服务：
+    sudo systemctl restart opengnb@default.service
+  私钥及备份文件不得提交到版本库或对外泄露，确认正常后请妥善清理备份。
+
+[5] 启动与自启 / Enable and start
+    sudo systemctl enable --now opengnb@default.service
+    systemctl status opengnb@default.service
+  实例名规则：仅允许 [a-zA-Z0-9_]；opengnb@<instance>.service 对应 /etc/opengnb/<instance>/。
+  使用其他实例时，将 /etc/opengnb/default 复制为 /etc/opengnb/<instance> 并修改配置，
+  再启用 opengnb@<instance>.service。
+
+  更多说明 / Docs: /usr/share/doc/opengnb-git/docs/
+============================================================
+EOF
+}
+
+_upgrade_info() {
+    cat << 'EOF'
+============================================================
+opengnb 升级提示 / Upgrade Notes
+============================================================
+
+[1] 重启运行中的实例 / Restart running instances
+  升级后仍在运行的 opengnb 需重启才能加载新版本：
+    systemctl list-units --type=service 'opengnb@*.service'
+    sudo systemctl restart opengnb@default.service
+  实例名按实际替换（仅允许 [a-zA-Z0-9_]，对应 /etc/opengnb/<instance>/；
+  opengnb@.service 中 DefaultInstance=default）。
+  Running instances must be restarted to load the new version; replace
+  default with your actual instance name ([a-zA-Z0-9_] only).
+
+[2] 配置与密钥 / Configuration and keys
+  /etc/opengnb/ 为用户配置与密钥目录，升级不会覆盖。
+  建议定期备份 /etc/opengnb/<instance>/security/<nodeid>.private（chmod 600）；
+  即使使用 passcode，gnb -c 仍必须存在 security/<nodeid>.private。
+  私钥不得提交到版本库或泄露 / Never commit or disclose the private key.
+
+[3] 启动失败排查 / Troubleshooting
+    journalctl -u opengnb@default.service -xe
+    gnb -c /etc/opengnb/default --set-tun=off
+  前者查看日志，后者在不启用 TUN 的情况下校验配置（实例名按实际替换）。
+  Check logs with journalctl, validate config without TUN with gnb.
+
+[4] 密钥导入/轮换与快速配置 / Key import, rotation & quick setup
+  需要完整步骤时请参考本 install 脚本 post_install 部分的说明
+  （如 /var/lib/pacman/local/opengnb-git-*/install），此处不再重复。
+  See the post_install section of this install script for full instructions.
+
+============================================================
+EOF
+}
+
+post_install() {
+    _info
+}
+
+post_upgrade() {
+    _upgrade_info
+}

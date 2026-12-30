@@ -2,7 +2,7 @@
 
 pkgname=opengnb
 pkgver=1.6.9
-pkgrel=1
+pkgrel=3
 pkgdesc="GNB is open source de-centralized VPN to achieve layer3 network via p2p with the ultimate capability of NAT Traversal."
 arch=($CARCH)
 url="https://github.com/opengnb/opengnb"
@@ -22,10 +22,14 @@ makedepends=(
     # zlib
 )
 backup=()
-options=('!makeflags' '!debug')
-install=
-source=("${pkgname}::git+${url}.git#tag=${pkgver}")
-sha256sums=('def31290558ccb5effb08241548f0f7544439fd827afb353f3a945f1c438c5d4')
+options=('!makeflags' '!debug' 'emptydirs')
+install=${pkgname%-git}.install
+source=(
+    "${pkgname}::git+${url}.git#tag=${pkgver}"
+    ${pkgname%-git}.install
+)
+sha256sums=('def31290558ccb5effb08241548f0f7544439fd827afb353f3a945f1c438c5d4'
+            'f6b68038d619ec96f224e7250fa5624be28a1d4285c2ba6305066bca5f45631e')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
@@ -48,6 +52,7 @@ package() {
     cd "${srcdir}/${pkgname}"
     make -f Makefile.linux install
 
+    install -dm0755 "${pkgdir}/etc/opengnb"
     install -Dm0755 bin/* -t "${pkgdir}/usr/bin/"
     install -Dm0644 scripts/${pkgname}@.service -t "${pkgdir}/usr/lib/systemd/system/"
     install -Dm0644 examples/node_config_example/*.conf -t "${pkgdir}/usr/share/${pkgname}/node_config_example/"
