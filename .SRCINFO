@@ -1,7 +1,7 @@
 pkgbase = nextkde
 	pkgdesc = Quickshell desktop shell for KDE Plasma 6 Wayland (top bar, dock, launcher, notifications, settings)
 	pkgver = 0.2.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/NextKde/NextKde
 	install = nextkde.install
 	arch = x86_64
@@ -63,7 +63,9 @@ pkgbase = nextkde
 	optdepends = bluez: Bluetooth integration
 	source = NextKDE-0.2.0-source.tar.gz::https://github.com/NextKde/NextKde/releases/download/v0.2.0/NextKDE-v0.2.0-source.tar.gz
 	source = kos-shell-init
+	source = gtk-env-guard.patch
 	sha256sums = d51a63d23ef1210905de87be7d2c40097b8537c8f9d80573d6ccdc95b97c3cbf
 	sha256sums = 15861ac0a53b3871a72634b850e1f5ff3bb891431964fe71862e7d67e653f265
+	sha256sums = 698d0e1c61a9505a9025dc11f98fe0a4e31d2e395ede77afb33a66e32e715566
 
 pkgname = nextkde

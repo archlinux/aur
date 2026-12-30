@@ -23,11 +23,23 @@ NextKDE package files are removed. Per-user state is not touched by
 pacman; to clean up completely, each user who enabled it should run:
 
   systemctl --user disable kos-shell-init kos-platform kos-data kos-shell
-  rm -rf ~/.config/quickshell/kos ~/.local/share/kos
+  rm -rf ~/.config/quickshell/kos ~/.config/kos ~/.local/share/kos \
+         ~/.local/share/wallpapers/KOS-Backdrop-* ~/.cache/kos* \
+         ~/.config/plasma-workspace/env/kos-gtk-window-controls.sh
 
-then log out and back in. If the KOS window decoration or KWin
-effects were selected in System Settings, switch back there too;
-stale entries in kwinrc are ignored by KWin but not removed.
+then log out and back in. The env script above is what put the GTK
+observer into LD_PRELOAD; deleting it stops the ld.so preload errors.
+Also check, if you used the GTK window-button integration:
+~/.config/gtk-3.0/{gtk.css,settings.ini} and
+~/.config/gtk-4.0/{gtk.css,settings.ini} may still contain NextKde
+blocks / a gtk-modules entry, Firefox profiles may contain a
+NextKde block in chrome/userChrome.css, and
+"gsettings reset org.gnome.desktop.wm.preferences button-layout"
+restores the GNOME button layout. If the KOS window decoration or
+KWin effects were selected in System Settings, switch back there
+too, and pick a wallpaper again if Plasma still points at the
+removed KOS-Backdrop placeholder; stale kwinrc entries are ignored
+by KWin but not removed.
 EOF
 }
 

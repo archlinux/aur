@@ -7,7 +7,7 @@
 
 pkgname=nextkde
 pkgver=0.2.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Quickshell desktop shell for KDE Plasma 6 Wayland (top bar, dock, launcher, notifications, settings)"
 arch=('x86_64')
 url="https://github.com/NextKde/NextKde"
@@ -44,14 +44,19 @@ install=nextkde.install
 source=(
   "NextKDE-$pkgver-source.tar.gz::https://github.com/NextKde/NextKde/releases/download/v$pkgver/NextKDE-v$pkgver-source.tar.gz"
   'kos-shell-init'
+  'gtk-env-guard.patch'
 )
 sha256sums=(
   'd51a63d23ef1210905de87be7d2c40097b8537c8f9d80573d6ccdc95b97c3cbf'
   '15861ac0a53b3871a72634b850e1f5ff3bb891431964fe71862e7d67e653f265'
+  '698d0e1c61a9505a9025dc11f98fe0a4e31d2e395ede77afb33a66e32e715566'
 )
 
 prepare() {
   cd "NextKDE-v$pkgver"
+  # Guard the generated GTK env script against a deleted .so after
+  # uninstall (otherwise LD_PRELOAD errors on every process start).
+  patch -Np1 -i "$srcdir/gtk-env-guard.patch"
   # Fetch Go modules here so build() runs offline.
   export GOMODCACHE="$srcdir/gomodcache"
   (cd services/data-service && go mod download)

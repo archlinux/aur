@@ -1,0 +1,23 @@
+# Guard the generated plasma-workspace env script with a file-existence
+# test so uninstalling the package does not leave LD_PRELOAD/GTK_MODULES
+# pointing at a deleted .so (ld.so error on every process start).
+--- a/tools/integration/gtk-window-buttons.py	2026-12-30 15:34:27.190915772 +0800
++++ b/tools/integration/gtk-window-buttons.py	2026-12-30 15:34:27.234740013 +0800
+@@ -184,7 +184,7 @@
+             quoted = shlex.quote(str(gtk3_module))
+             script += ['case ":${GTK_MODULES:-}:" in\n'
+                        '  *:' + quoted + ':*) ;;\n'
+-                       '  *) export GTK_MODULES="${GTK_MODULES:+${GTK_MODULES}:}"' + quoted + ' ;;\n'
++                       '  *) [ -f ' + quoted + ' ] && export GTK_MODULES="${GTK_MODULES:+${GTK_MODULES}:}"' + quoted + ' ;;\n'
+                        'esac']
+         if gtk4_observer:
+             # GTK 4 has no GTK_MODULES equivalent. The observer is a plain
+@@ -192,7 +192,7 @@
+             quoted = shlex.quote(str(gtk4_observer))
+             script += ['case ":${LD_PRELOAD:-}:" in\n'
+                        '  *:' + quoted + ':*) ;;\n'
+-                       '  *) export LD_PRELOAD="${LD_PRELOAD:+${LD_PRELOAD}:}"' + quoted + ' ;;\n'
++                       '  *) [ -f ' + quoted + ' ] && export LD_PRELOAD="${LD_PRELOAD:+${LD_PRELOAD}:}"' + quoted + ' ;;\n'
+                        'esac']
+         script.append(ENV_END)
+         clean = strip_env(original)
