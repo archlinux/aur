@@ -1,0 +1,48 @@
+pkgbase = hem-plugins-git
+	pkgdesc = Plugins for the hem desktop shell
+	pkgver = r1.9cc6f71
+	pkgrel = 1
+	url = https://github.com/dimgerasimou/hem-plugins
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	source = hem-plugins::git+https://github.com/dimgerasimou/hem-plugins.git
+	sha256sums = SKIP
+
+pkgname = hem-assistant-git
+	pkgdesc = Assistant for the hem desktop shell, with a model that runs on this computer
+	depends = hem
+	depends = curl
+	depends = ollama
+	optdepends = hex-bin: speak instead of typing
+	optdepends = w3m: let it read pages on the web
+	optdepends = wl-clipboard: copy answers
+	optdepends = xdg-utils: open links
+
+pkgname = hem-look-git
+	pkgdesc = Wallpapers and themes of loom for the hem desktop shell
+	depends = hem
+	optdepends = loom: what it shows and changes
+
+pkgname = hem-msiecctl-git
+	pkgdesc = Charge limit of MSI laptops for the hem desktop shell
+	depends = hem
+	optdepends = msiecctl: what sets it
+
+pkgname = hem-powerprofile-git
+	pkgdesc = Power profiles of powerprofile for the hem desktop shell
+	depends = hem
+	optdepends = powerprofile: what sets them
+
+pkgname = hem-shade-git
+	pkgdesc = Brightness of monitors and the keyboard through shade, for the hem desktop shell
+	depends = hem
+	optdepends = shade: what changes it
+
+pkgname = hem-updates-git
+	pkgdesc = Updates of Arch Linux for the hem desktop shell
+	depends = hem
+	depends = fakeroot
+	depends = pacman-contrib
+	optdepends = kitty: default terminal for installing them
+	optdepends = paru: updates from the AUR, and installing them
