@@ -3,7 +3,7 @@
 pkgname=python-urllib3-future-request
 _name=${pkgname#python-}
 _name=${_name//-/_}
-pkgver=0.0.2
+pkgver=0.0.2.1
 pkgrel=1
 epoch=
 pkgdesc="urllib3.future request extension."
@@ -34,7 +34,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('4a235dab9e53c3dbd7acc52b22ae5b57dceba4948171ba5e01ead52b5bf93245')
+sha256sums=('06a64e27efeda207c11be6d510dc3554d039fa5ed5686f8133569b907ac657a7')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
