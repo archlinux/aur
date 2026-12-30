@@ -3,7 +3,7 @@
 
 _name=varname
 pkgname=python-varname
-pkgver=1.1.0
+pkgver=1.1.3
 pkgrel=1
 pkgdesc="A Python library to retrieve variable names from functions or classes"
 arch=('any')
@@ -15,7 +15,7 @@ checkdepends=('python-pytest' 'python-pytest-cov' 'python-pure-eval' 'python-ast
 makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel' 'python-poetry')
 
 source=("$pkgname-$pkgver.tar.gz"::${url}/archive/refs/tags/${pkgver}.tar.gz)
-b2sums=('adf2d193d302b1f1df51420cd54796656615c28d2d41f868ac685de69b4a863491ef9937c0038044b30556e1013bf2789e73e7dee8e51b063fc9e5896e6d8a45')
+b2sums=('514bb81cebf10db4c4cd81c1bab56fe6d622810fc79b21f0d9c070e770b8ac6e1f5aa134c6e58a58c86b891bbfdaa1e0b1fcffc8dba9359e62a8adf2776eb8bf')
 
 build() {
   cd "${pkgname}-${pkgver}"
@@ -25,7 +25,10 @@ build() {
 
 check() {
   cd "${pkgname}-${pkgver}"
-  pytest
+
+  python -m venv --system-site-packages test-env
+  test-env/bin/python -m installer dist/*.whl
+  test-env/bin/python -P -m pytest
 }
 
 package() {

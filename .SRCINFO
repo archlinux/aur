@@ -1,6 +1,6 @@
 pkgbase = python-varname
 	pkgdesc = A Python library to retrieve variable names from functions or classes
-	pkgver = 1.1.0
+	pkgver = 1.1.3
 	pkgrel = 1
 	url = https://github.com/pwwang/python-varname
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = python-varname
 	depends = python-typing_extensions
 	optdepends = python-pure-eval
 	optdepends = python-asttokens
-	source = python-varname-1.1.0.tar.gz::https://github.com/pwwang/python-varname/archive/refs/tags/1.1.0.tar.gz
-	b2sums = adf2d193d302b1f1df51420cd54796656615c28d2d41f868ac685de69b4a863491ef9937c0038044b30556e1013bf2789e73e7dee8e51b063fc9e5896e6d8a45
+	source = python-varname-1.1.3.tar.gz::https://github.com/pwwang/python-varname/archive/refs/tags/1.1.3.tar.gz
+	b2sums = 514bb81cebf10db4c4cd81c1bab56fe6d622810fc79b21f0d9c070e770b8ac6e1f5aa134c6e58a58c86b891bbfdaa1e0b1fcffc8dba9359e62a8adf2776eb8bf
 
 pkgname = python-varname
