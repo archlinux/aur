@@ -1,6 +1,6 @@
 # Maintainer: Ivan Malison <IvanMalison@gmail.com>
 pkgname=freefall-bin
-pkgver=0.24.2
+pkgver=0.25.0
 pkgrel=1
 pkgdesc='Native Linux WebRTC client and click-through ink overlay for OpenAI Skydive'
 arch=('x86_64')
@@ -27,11 +27,11 @@ optdepends=(
   'espeak-ng: optional local speech readback (--speak-labels)'
 )
 options=('!debug')
-source=("${url}/releases/download/v0.24.2/freefall-v0.24.2-linux-${CARCH}.tar.gz")
-sha256sums=('16f7ae9c50c529f555f2b878dabd3dd7d673e1074922468363bd9fc6f3352c3d')
+source=("${url}/releases/download/v0.25.0/freefall-v0.25.0-linux-${CARCH}.tar.gz")
+sha256sums=('ff05a3c566c304d2aadef47fb16a334e243448c6b5d0c4fc68d10e980d808125')
 
 package() {
-  cd "${srcdir}/freefall-v0.24.2-linux-${CARCH}"
+  cd "${srcdir}/freefall-v0.25.0-linux-${CARCH}"
   install -Dm755 freefall "${pkgdir}/usr/bin/freefall"
   install -Dm755 freefall-rtc "${pkgdir}/usr/bin/freefall-rtc"
   install -Dm755 freefall-wayland "${pkgdir}/usr/bin/freefall-wayland"
