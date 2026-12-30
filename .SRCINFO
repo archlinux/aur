@@ -1,0 +1,27 @@
+pkgbase = dxvk-sarek
+	pkgdesc = Vulkan 1.1/1.2 based implementation of Direct3D 3/5/6/7/8/9/10/11 for Linux / Wine
+	pkgver = 1.15.0
+	pkgrel = 1
+	url = https://github.com/pythonlover02/dxvk-sarek
+	arch = x86_64
+	license = Zlib
+	makedepends = git
+	makedepends = glslang
+	makedepends = meson
+	makedepends = mingw-w64-gcc
+	source = git+https://github.com/pythonlover02/dxvk-sarek.git#tag=v1.15.0
+	source = git+https://github.com/KhronosGroup/Vulkan-Headers.git
+	source = git+https://github.com/KhronosGroup/SPIRV-Headers.git
+	source = setup_dxvk_sarek.sh
+	sha256sums = d8f19d576dbbaefec82e2a412fa60e1a60adff3f9482e6320b8f83b48acb73ce
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = 04a247b043d2360d2e234e75881f878219acb2f9525a3f7e69d3f2ff9dd047db
+
+pkgname = dxvk-sarek
+	depends = bash
+	depends = vulkan-driver
+	depends = vulkan-icd-loader
+	depends = which
+	depends = wine>=7.1
+	optdepends = lib32-vulkan-icd-loader: 32-bit Windows application support
