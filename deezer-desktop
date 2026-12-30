@@ -1,2 +1,3 @@
 #!/bin/sh
+export CHROME_DESKTOP=deezer-desktop.desktop
 exec electron44 /usr/share/deezer/app.asar "$@"

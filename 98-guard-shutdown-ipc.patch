@@ -1,0 +1,13 @@
+--- a/build/main.js
++++ b/build/main.js
+@@ -3643,7 +3643,9 @@
+         external_electron_namespaceObject.app.on("before-quit", () => {
+           (external_electron_log_default().debug("App on before quit"),
+             this.powerSave.stop(),
+-            this.ipc.send("history-closing-app"),
++            this.window &&
++              !this.window.isDestroyed() &&
++              this.ipc.send("history-closing-app"),
+             this.cookie.flushStore(),
+             external_electron_namespaceObject.session.defaultSession.flushStorageData());
+         }),

@@ -3,16 +3,16 @@
 
 pkgname="deezer"
 pkgver=8.0.10
-pkgrel=2
+pkgrel=3
 
 # Keep this in sync with the formatter version used by aunetx/deezer-linux.
 # The upstream patches are easier to apply when the extracted Deezer JS/HTML
 # has been formatted with the same Prettier version.
-_prettier_ver=3.5.3
+_prettier_ver=3.10.2
 _mpris_ver=2.2.4
 
 # Commit hash for aunetx/deezer-linux patches.
-_patch_commit=fcf1972d0c2195a78d92306b5a2ddadd1965e714
+_patch_commit=22b2b8e1c041ff8d74d76288c8a708c7b73fa136
 
 pkgdesc="A proprietary music streaming service"
 arch=('any')
@@ -36,21 +36,26 @@ source=(
     "mpris-package.json"
     "mpris-package-lock.json"
 
-    # Upstream and local patches
+    # Upstream patches, pinned to one upstream commit
     "01-start-in-tray-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/01-start-in-tray.patch"
-    "02-start-without-tray.patch"
+    "02-start-without-tray-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/02-start-without-tray.patch"
     "03-disable-auto-updater-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/03-disable-auto-updater.patch"
-    "04-remove-os-information.patch"
-    "05-mpris.patch"
-    "06-control-log-level.patch"
-    "07-improve-responsiveness.patch"
-    "08-hide-offline-banner.patch"
-    "09-disable-animations.patch"
-    "10-disable-notifications.patch"
-    "12-adjust-volume-on-wheel.patch"
-    "13-disable-hardware-acceleration.patch"
-    "15-sync-theme.patch"
-    "16-custom-theme.patch"
+    "04-remove-os-information-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/04-remove-os-information.patch"
+    "05-mpris-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/05-provide-metadata-mpris.patch"
+    "06-control-log-level-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/06-control-log-level.patch"
+    "07-improve-responsiveness-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/07-improve-responsiveness.patch"
+    "08-hide-offline-banner-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/08-hide-offline-banner.patch"
+    "09-disable-animations-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/09-disable-animations.patch"
+    "10-disable-notifications-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/10-disable-notifications.patch"
+    "12-adjust-volume-on-wheel-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/12-adjust-volume-on-wheel.patch"
+    "13-disable-hardware-acceleration-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/13-disable-hardware-acceleration.patch"
+    "15-sync-theme-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/15-sync-theme.patch"
+    "16-custom-theme-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/16-custom-theme.patch"
+    "18-offline-downloads-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/18-offline-downloads.patch"
+    "19-reload-page-${_patch_commit}.patch::https://raw.githubusercontent.com/aunetx/deezer-linux/${_patch_commit}/patches/19-reload-page.patch"
+
+    # Local fixes for this package
+    "98-guard-shutdown-ipc.patch"
     "99-systray-icon.patch"
 
     # CSS themes and a template
@@ -73,27 +78,30 @@ noextract=(
 
 sha256sums=('21215c49c3b7a3720fc8dad523cb6a384f2432fa5436e4399db8478e774dd96b'
             'c33b398d8ae279a620cf2914c806f7ee00c47519e4f404874cfd90a68fc8d80f'
-            'addc90b0950c9432fe4fd9e99540cedd778de531413403668cd583a91a19d5c6'
+            '478c42f8be70b6d88af16ea4e2cc9efaa7a4b9724093eafe7930b0557206f2b8'
             '951c80c9dc4848b31a5fcc9655b005f3a218b1ff735396168c13922ac658c83b'
             'fe9bab50ef433516105ed2f2c349736c0be87c2f75f8d18bf1f011b2115019c1'
-            '14841de7b71a93123d22997db22d088debb13976778d869e3622199108e85b4b'
+            '1b5f00bec9340b1f41217c4a094f418c6a1401f1549b640f15404fab6a1953bb'
             '282cccb47d5b1926074e6484ea4bc5aeaa9f5cbd28db9cbf21fc7aa7b227facd'
             '094fd95f317e0bdc55eb2bfa8749d62b283a6090ef4cc8d6dcfaf68354e97339'
             '7b11dd0d4c1994fb503cb1224e4b8bc8f8002f99c523deba6b2db845b73170ef'
-            '655681a094721af8fba69b729b8276ee345e5aac99239726c3e53039b0811cef'
-            'db502aaa9d9ae84bd38cdba4d96d267d97e1e0e6ef8e2249c1f62652ae6e1e3f'
-            'f07df06e56552116ad15bb8ee1c01dede0947dcfeb763a0ddeb8d87732c37f40'
-            '9f846bbf9c5281175150f3b7ecbcc2a027c6f4dbb4abed307c6fc39d6b19e170'
-            '033387bc28413ed7d8addbaf9432f36fe14572c58983a271be31190bab4a214a'
-            '7019b9bdf6311506092e53a5ca3f9c8a057e7b1a7cb3ec7013da73e25d48a141'
-            '83177123ca4157887ac74d88853b2d1e5fe05c0556fdea5e30ec919ab3653db6'
-            '379155a0bcb373c05797d204bffb5f8d87b65e918c5dc843b7472885b701731a'
-            '310b90a12b444289957ad660e2847a5d5f41c30a4ae1a71c74553613aa4df4b3'
-            '6b60356ddc47f6df04d5e449dd72a143a837ca64816d7bcd34c509bf746db0d2'
-            '87e37bf204507e1cca42be071140ecc0365c156f81e306b7a9eae796f1ab4693'
-            '6f73e43b0b26ccceb6ef6a9d0d7a625448898e22bea72ce43d5cf23bc766f547'
-            '830c594ebac21b7fd6a27eed925b60254c3644a341a63a1f6bb908d40f1e648e'
-            '3aad118f82350f009601137c7639e1ee5474b7acd83dfb8f1d5593e24b3275ea'
+            '9e5a0b5725e31c1da7decb9c7b9f3c2768a8e03022e779e48cdd952be3e63f18'
+            '5e742c15ade3c738e080d5ec6ececa37b4b76fb51723f6ff0dc79d37f2dc9c10'
+            '9c48a0646ce33a7c3828a67f3b95d2aa44428d34b9fde3b35b53f488c08b4d63'
+            '474e740b2720241a5f60d5faf8691a0b8c56345146746039c9eb3889c69df6c8'
+            'e4a50e97e7bbf55526ae25f047a000b784d64a1833abd165127d6ff23816dd60'
+            'c05eecb97a0ba28870820b54a5ccbc7fdc2274df14e08b3336fd659e038bcdfb'
+            '9cd5cd8b7e6343d433025db6ca5cbe20209fa55e1da72d1a2fbe5e8ce93d3d28'
+            '85fa8463274691b90bf9bed184333d346b30cc01a48ad214ad0d9c20f75fcd85'
+            '2407a11e2c482a86fad7fb43faf1323ed61a1607fc35e064fb4bb576e1906bbc'
+            '38a5057840f8ce84e4028f5bd195decc612ca5f150022ebd74aeeb91ee4e3705'
+            '202f832242813724971c08024b46facfdd62360ca3262c8e2ffbee0fd38ff2ff'
+            '5c1ebb5e7762cccdcaf91e9167090beda440f73519d6158fa17c50f53804f9b2'
+            'b53ba9eceef0bf4a1b52bb37e36685d428c254b54a5dd406bbe2874e190a3045'
+            '84c295c35ebe0c16f4ef47e7a829efc2fe8d5ab292d3e29aa736021cd6007105'
+            '8364063fd316f1786870e60b39aa7901b6dfe7b4b8bce4e433c12c857a797fa1'
+            'f8e964e2d2de28b53ac4ed1685cbc70967d31358c75416de713210ff1d56c4df'
+            'add972689234024c3fd54a9822e61edb05a1fb2fd67f29cb80aff9e9f571a153'
             'f7ce4845f52f07aea1f64057283ac4d1bc668bf22b4f6ea31f85f10625289e8e'
             '4de4113297ee8cf246db38a02fd0ded3cb7fb013843941dccf941412a6ca5b83'
             'bb83db631c8e7b8d26cb1b50c636dec07c8954e03bf360c5dd890efc53028682'
