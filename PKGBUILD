@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=statlite-bin
-pkgver=0.11.2
+pkgver=0.11.3
 pkgrel=1
 pkgdesc="Lightweight self-hosted application monitoring for small servers"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/statlite_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/statlite_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('e83522fb296eb1b538694063d789c3fb2eb1ba8e0afa9883b7aad628f659351a')
-sha256sums_aarch64=('a0b15885b8c5a34164435aa01548e717718642c95a9db631b5052553d5a86094')
+sha256sums_x86_64=('0e6a4242ba63c568afc22f36fb98f250950de435fe36b14d435be3e64ce39534')
+sha256sums_aarch64=('f91496058047a01b739789c83314afd63fe4a21ff69f903cbf6c3386341d993b')
 
 package() {
   install -Dm755 "statlite" "${pkgdir}/usr/bin/statlite"
