@@ -1,7 +1,7 @@
 # Maintainer: umceko <umutcevdetkocak@gmail.com>
 
 pkgname=akort-design
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Pure-Rust headless UI design engine, .fig codec, linter, and MCP server"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('rust>=1:1.100.1')
 checkdepends=('noto-fonts-emoji')
 optdepends=('vulkan-icd-loader: GPU-accelerated Vulkan rendering backend')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('126e50c0a49dc1216db2914a5b8a0ec9e7b9747bd819107cd504cecbc6adeaa5')
+sha256sums=('8f359414eb762272eff9d6f71003e18e72bd3bbb9fda3c7b0a87be56d595b408')
 
 prepare() {
   cd "$pkgname-$pkgver"
