@@ -1,0 +1,33 @@
+post_install() {
+  cat <<'MSG'
+==> Greywatch does not record until you start its service:
+      sudo systemctl enable --now greywatchd.service
+==> The first start creates a local certificate authority and adds it to the
+    system trust store, the Firefox policy and each user's NSS database.
+==> To run "greywatchctl status" without root, join the greywatch group and
+    log in again:
+      sudo gpasswd -a <user> greywatch
+MSG
+}
+
+post_upgrade() {
+  if systemctl is-active --quiet greywatchd.service; then
+    systemctl set-property --runtime greywatchd.service Markers=needs-restart
+  fi
+  echo '==> Quit and reopen the Greywatch app if it is running.'
+}
+
+pre_remove() {
+  if [ -d /run/systemd/system ]; then
+    systemctl disable --now greywatchd.service
+  fi
+  /usr/bin/greywatchd --uninstall ||
+    echo '==> Trust cleanup is incomplete. Look for greywatch-mitm-ca.crt in /etc/ca-certificates/trust-source/anchors.'
+}
+
+post_remove() {
+  cat <<'MSG'
+==> The recorded data, the CA key and the settings are kept. To delete them:
+      sudo rm -rf /var/lib/greywatch /etc/greywatch
+MSG
+}
