@@ -1,19 +1,17 @@
 pkgbase = libation
 	pkgdesc = A free, open-source application for downloading and managing your Audible audiobooks
-	pkgver = 14.3.7
+	pkgver = 14.6.0
 	pkgrel = 1
 	url = https://getlibation.com
 	arch = x86_64
 	license = GPL-3.0-only
-	makedepends = dotnet-sdk-10.0
+	makedepends = dotnet-sdk-11.0
 	depends = bash
-	depends = dotnet-runtime-10.0
+	depends = dotnet-runtime-11.0
 	depends = fontconfig
 	depends = glibc
 	depends = hicolor-icon-theme
-	depends = libgcc
-	depends = libstdc++
-	source = libation-14.3.7.tar.gz::https://github.com/LibationOrg/Libation/archive/v14.3.7.tar.gz
-	sha256sums = 53b3d3d03134a7174cfeb25d2266298944fed28aed79ddf4a9dcee251c25497a
+	source = libation-14.6.0.tar.gz::https://github.com/LibationOrg/Libation/archive/v14.6.0.tar.gz
+	sha256sums = 247bc59faf60fe26ce134001374520f432ed05c7d3ead37bdbf2288392d4a4f2
 
 pkgname = libation

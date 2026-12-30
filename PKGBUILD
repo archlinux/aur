@@ -3,22 +3,16 @@
 # Contributor: Malte Jürgens <maltejur@dismail.de>
 
 pkgname=libation
-pkgver=14.3.7
+pkgver=14.6.0
 pkgrel=1
 pkgdesc="A free, open-source application for downloading and managing your Audible audiobooks"
 arch=('x86_64')
 url="https://getlibation.com"
 license=('GPL-3.0-only')
-depends=('bash' 'dotnet-runtime-10.0' 'fontconfig' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libstdc++')
-makedepends=('dotnet-sdk-10.0')
+depends=('bash' 'dotnet-runtime-11.0' 'fontconfig' 'glibc' 'hicolor-icon-theme')
+makedepends=('dotnet-sdk-11.0')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/LibationOrg/Libation/archive/v${pkgver}.tar.gz")
-sha256sums=('53b3d3d03134a7174cfeb25d2266298944fed28aed79ddf4a9dcee251c25497a')
-
-prepare() {
-    cd "${pkgname^}-${pkgver}"
-    SDK_VERSION=$(dotnet --list-sdks | awk 'END{print $1}')
-    sed -i "s/\"version\": \".*\"/\"version\": \"${SDK_VERSION}\"/" global.json
-}
+sha256sums=('247bc59faf60fe26ce134001374520f432ed05c7d3ead37bdbf2288392d4a4f2')
 
 build() {
     cd "${pkgname^}-${pkgver}"
