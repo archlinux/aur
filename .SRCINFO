@@ -1,0 +1,17 @@
+pkgbase = gadak
+	pkgdesc = Local SQLite mirror of Jira and Confluence with web UI, CLI and MCP server
+	pkgver = 0.26.0
+	pkgrel = 1
+	url = https://github.com/midagedev/gadak
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = go
+	makedepends = nodejs
+	makedepends = npm
+	depends = glibc
+	optdepends = gadak-desktop: native desktop window
+	source = gadak-0.26.0.tar.gz::https://github.com/midagedev/gadak/archive/refs/tags/v0.26.0.tar.gz
+	b2sums = 4adda22e239fa933c14eb81227f3b49f2ee8680b2428ed0c522256f5bb9b73e4a4ff3704130ef0b4969ad8a633f2d74a140b4a0d8e2d1e1820dcafb3adda8cf2
+
+pkgname = gadak
