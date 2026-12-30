@@ -1,6 +1,6 @@
 pkgbase = arego
 	pkgdesc = Design with HTML and CSS on a native canvas
-	pkgver = 1.1.8
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://arego.design
 	arch = x86_64
@@ -27,9 +27,9 @@ pkgbase = arego
 	optdepends = org.freedesktop.secrets: keep your session in a keyring and remember your Figma token (gnome-keyring, kwallet, keepassxc)
 	options = !strip
 	options = !debug
-	source_x86_64 = Arego-1.1.8-linux-x86_64.tar.gz::https://releases.arego.design/v1.1.8/Arego-1.1.8-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 9cd664ff2af15608a54cef6790e7b0fdd02a83b97fc4ad82dbd222bc7f35ed29
-	source_aarch64 = Arego-1.1.8-linux-arm64.tar.gz::https://releases.arego.design/v1.1.8/Arego-1.1.8-linux-arm64.tar.gz
-	sha256sums_aarch64 = 187866dea1b9080c4cd5717fe3acbbdee34eff49a3ac60b994e2a6034c17f58d
+	source_x86_64 = Arego-1.2.0-linux-x86_64.tar.gz::https://releases.arego.design/v1.2.0/Arego-1.2.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ec7fae238d75d17d1dca12212e0b18ce03dbb150ca0baa862041741772a3d31a
+	source_aarch64 = Arego-1.2.0-linux-arm64.tar.gz::https://releases.arego.design/v1.2.0/Arego-1.2.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 7df4a5143ac0eeaa46847fb43e347b9f17f2dad55af932613177b1d2cd278e0b
 
 pkgname = arego
