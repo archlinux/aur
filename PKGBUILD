@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=sigma-file-manager
-_tagname=2.3.0
+_tagname=2.4.0
 pkgver="${_tagname//-/_}"
 pkgrel=1
 pkgdesc="\"Sigma File Manager\" is a free, open-source, quickly evolving, modern file manager (explorer / finder) app for Windows and Linux."
@@ -28,7 +28,7 @@ backup=()
 options=('!strip' '!debug')
 install=
 source=("${pkgname}::git+${url}.git#tag=v${_tagname}")
-sha256sums=('41cdb8b36e4637783d570f263887fbb041946bceabc967a0dbb3ae285c5890d8')
+sha256sums=('e56654d1d218683638ef212b4fff0a7ac73b4688dfbfa3d9d9db8feaeb69a8ce')
 noextract=("${pkgname}-${_tagname}.tar.gz")
 
 prepare() {
