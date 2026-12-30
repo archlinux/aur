@@ -1,0 +1,44 @@
+[Desktop Entry]
+Version=1.1.0
+Type=Application
+Name=FLAC Studio
+GenericName=Lossless Audio Converter
+Comment=Convert, verify, edit tags and play lossless audio files
+
+Name[hu]=FLAC Studio
+GenericName[hu]=Veszteségmentes hangkonvertáló
+Comment[hu]=Hangfájlok veszteségmentes konvertálása, ellenőrzése, címkézése és lejátszása
+
+Name[de]=FLAC Studio
+GenericName[de]=Verlustfreier Audiokonverter
+Comment[de]=Verlustfreie Audiodateien konvertieren, überprüfen, Tags bearbeiten und wiedergeben
+
+Name[fr]=FLAC Studio
+GenericName[fr]=Convertisseur audio sans perte
+Comment[fr]=Convertir, vérifier, modifier les tags et lire des fichiers audio sans perte
+
+Name[es]=FLAC Studio
+GenericName[es]=Conversor de audio sin pérdida
+Comment[es]=Convertir, verificar, editar etiquetas y reproducir archivos de audio sin pérdida
+
+Name[ja]=FLAC Studio
+GenericName[ja]=可逆音声コンバーター
+Comment[ja]=可逆音声ファイルの変換、検証、タグ編集、再生
+
+Name[zh_TW]=FLAC Studio
+GenericName[zh_TW]=無損音訊轉換工具
+Comment[zh_TW]=轉換、驗證、編輯標籤及播放無損音訊檔案
+
+Exec=FLACStudio
+TryExec=FLACStudio
+Icon=studio
+Terminal=false
+StartupNotify=true
+Categories=AudioVideo;Audio;AudioVideoEditing;
+Keywords=FLAC;audio;lossless;converter;verification;metadata;tags;player;
+Keywords[hu]=FLAC;hang;veszteségmentes;konvertáló;ellenőrzés;metaadatok;címkék;lejátszó;
+Keywords[de]=FLAC;Audio;verlustfrei;Konverter;Prüfung;Metadaten;Tags;Player;
+Keywords[fr]=FLAC;audio;sans perte;conversion;vérification;métadonnées;tags;lecteur;
+Keywords[es]=FLAC;audio;sin pérdida;conversión;verificación;metadatos;etiquetas;reproductor;
+Keywords[ja]=FLAC;音声;可逆;変換;検証;メタデータ;タグ;プレーヤー;
+Keywords[zh_TW]=FLAC;音訊;無損;轉換;驗證;中繼資料;標籤;播放器;

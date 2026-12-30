@@ -1,0 +1,25 @@
+pkgbase = flac-studio-git
+	pkgdesc = Lossless audio converter with PCM verification, FLAC and tag editing and playback
+	pkgver = 1.1.0.r0.g7672c3f
+	pkgrel = 1
+	url = https://github.com/Kaido-MSVC/FLAC-Studio
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = git
+	makedepends = vulkan-headers
+	makedepends = svgo
+	makedepends = oxipng
+	depends = qt6-base
+	depends = qt6-multimedia
+	depends = libglvnd
+	depends = flac
+	provides = flac-studio
+	source = git+https://github.com/Kaido-MSVC/FLAC-Studio.git
+	source = win-to-linux.patch
+	source = flac-studio.desktop
+	sha256sums = SKIP
+	sha256sums = 25f02dea79e5269eb7ad951fb51405785047d989301a54eeab417d55dd5627fa
+	sha256sums = ac9cd6ecb62a1a9b1c475e49c66801ce4533cd58f2bc3a21828ac4a74e2d246e
+
+pkgname = flac-studio-git

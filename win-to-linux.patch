@@ -1,0 +1,752 @@
+--- a/cmake/Flac.cmake
++++ b/cmake/Flac.cmake
+@@ -1,5 +1,7 @@
+ include(FetchContent)
+-include("${CMAKE_CURRENT_LIST_DIR}/win32-flac/EnableThreads.cmake")
++if(WIN32)
++    include("${CMAKE_CURRENT_LIST_DIR}/win32-flac/EnableThreads.cmake")
++endif()
+ set(STUDIO_FLAC_COMMIT "1507800de4b70e21be71f38caa0d9079d0bc6e45")
+ set(STUDIO_FLAC_SOURCE "" CACHE PATH "Optional clean checkout of the pinned Xiph FLAC source")
+ 
+@@ -35,14 +37,17 @@
+         message(FATAL_ERROR "FLAC must be a clean checkout of ${STUDIO_FLAC_COMMIT}.")
+     endif()
+     add_subdirectory("${source}" "${binary}" EXCLUDE_FROM_ALL)
+-    studio_enable_flac_threads("${source}" "${binary}")
+-    target_compile_options(FLAC PRIVATE /utf-8)
++    if(WIN32)
++        studio_enable_flac_threads("${source}" "${binary}")
++        target_compile_options(FLAC PRIVATE /utf-8)
++    endif()
+     get_target_property(flac_type FLAC TYPE)
+     if(NOT flac_type STREQUAL "STATIC_LIBRARY")
+         message(FATAL_ERROR "FLAC must be linked statically.")
+     endif()
+     if(STUDIO_ASAN)
+-        target_compile_options(FLAC PRIVATE /fsanitize=address /Z7)
++        target_compile_options(FLAC PRIVATE -fsanitize=address -fno-omit-frame-pointer)
++        target_link_options(FLAC PRIVATE -fsanitize=address)
+     endif()
+     configure_file("${source}/COPYING.Xiph" "${CMAKE_BINARY_DIR}/licenses/libFLAC.txt" COPYONLY)
+ endfunction()
+--- a/src/cli/main.cpp
++++ b/src/cli/main.cpp
+@@ -9,7 +9,18 @@
+ #include <QJsonArray>
+ #include <algorithm>
+ #include <cstdio>
++#ifdef Q_OS_WIN
+ #include <windows.h>
++#endif
++#ifdef Q_OS_WIN
++#include <qt_windows.h>
++#else
++#include <unistd.h>
++#include <csignal>
++#include <cerrno>
++#include <system_error>
++#include <thread>
++#endif
+ 
+ using namespace Qt::StringLiterals;
+ using namespace studio;
+@@ -24,33 +35,81 @@
+ 
+ std::stop_source stop;
+ 
++#ifdef Q_OS_WIN
+ BOOL WINAPI controlHandler(DWORD event)
+ {
+-    if (event != CTRL_C_EVENT && event != CTRL_BREAK_EVENT) {
++    if (event != CTRL_C_EVENT && event != CTRL_BREAK_EVENT)
+         return FALSE;
+-    }
++
+     stop.request_stop();
+     return TRUE;
+ }
++#endif
++
++#ifndef Q_OS_WIN
++class SignalWaiter {
++    sigset_t signalSet{};
++    sigset_t previousMask{};
++    std::jthread thread;
++
++public:
++    SignalWaiter()
++    {
++        sigemptyset(&signalSet);
++        sigaddset(&signalSet, SIGINT);
++        sigaddset(&signalSet, SIGTERM);
++
++        const int error = pthread_sigmask(SIG_BLOCK, &signalSet, &previousMask);
++        if (error != 0)
++            throw std::system_error(error, std::generic_category());
++
++        thread = std::jthread([this](std::stop_token token) {
++            while (!token.stop_requested()) {
++                timespec timeout{0, 100'000'000};
++                const int signal = sigtimedwait(&signalSet, nullptr, &timeout);
++
++                if (signal == SIGINT || signal == SIGTERM) {
++                    stop.request_stop();
++                    break;
++                }
++
++                if (signal < 0 && errno != EAGAIN && errno != EINTR)
++                    break;
++            }
++        });
++    }
++
++    ~SignalWaiter()
++    {
++        thread.request_stop();
++        thread.join();
++        pthread_sigmask(SIG_SETMASK, &previousMask, nullptr);
++    }
++};
++#endif
+ 
+ void print(const QString& text, bool error = false)
+ {
++    #ifdef Q_OS_WIN
+     const auto output = GetStdHandle(error ? STD_ERROR_HANDLE : STD_OUTPUT_HANDLE);
+     DWORD mode{};
++
+     if (GetConsoleMode(output, &mode)) {
+         for (qsizetype offset = 0; offset < text.size();) {
+             auto length = std::min<qsizetype>(8192, text.size() - offset);
+-            if (offset + length < text.size() && text.at(offset + length - 1).isHighSurrogate()) {
++            if (offset + length < text.size() && text.at(offset + length - 1).isHighSurrogate())
+                 --length;
+-            }
++
+             DWORD written{};
+-            if (!WriteConsoleW(output, text.utf16() + offset, DWORD(length), &written, nullptr) || !written) {
++            if (!WriteConsoleW(output, text.utf16() + offset, DWORD(length), &written, nullptr) || !written)
+                 break;
+-            }
++
+             offset += written;
+         }
+         return;
+     }
++    #endif
++
+     const auto bytes = text.toUtf8();
+     std::fwrite(bytes.constData(), 1, std::size_t(bytes.size()), error ? stderr : stdout);
+ }
+@@ -340,17 +399,24 @@
+     if (command == u"convert" && args.size() == 3) {
+         const auto format = parser.isSet(u"format"_s) ? std::optional{outputFormat()} : std::nullopt;
+         auto conversionControl = control;
++        #ifdef Q_OS_WIN
+         DWORD consoleMode{};
+-        if (!structured && GetConsoleMode(GetStdHandle(STD_ERROR_HANDLE), &consoleMode)) {
++        const bool interactive = GetConsoleMode(
++            GetStdHandle(STD_ERROR_HANDLE), &consoleMode);
++        #else
++        const bool interactive = isatty(STDERR_FILENO);
++        #endif
++
++        if (!structured && interactive) {
+             conversionControl.progress = [lastPhase = Phase::committing, lastStep = -1](Progress progress) mutable {
+                 if (!progress.total || progress.phase == Phase::committing) {
+                     return;
+                 }
+                 const auto step = int(10.0 * (double(std::min(progress.completed, progress.total)) /
+-                                              double(progress.total)));
++                double(progress.total)));
+                 if (progress.phase != lastPhase || step != lastStep) {
+                     const auto message = progress.phase == Phase::converting
+-                        ? StudioCli::tr("Converting %1%") : StudioCli::tr("Verifying %1%");
++                    ? StudioCli::tr("Converting %1%") : StudioCli::tr("Verifying %1%");
+                     print(message.arg(step * 10) + u'\n', true);
+                     lastPhase = progress.phase;
+                     lastStep = step;
+@@ -562,7 +628,11 @@
+             .arg(QCoreApplication::applicationVersion(), codecVersion(), QString::fromLatin1(qVersion())));
+         return 0;
+     }
++    #ifdef Q_OS_WIN
+     SetConsoleCtrlHandler(controlHandler, TRUE);
++    #else
++    SignalWaiter signalWaiter;
++    #endif
+     int code = 0;
+     Text error;
+     try {
+@@ -580,7 +650,9 @@
+         error = cliText(QT_TRANSLATE_NOOP("StudioCli", "Task failed: %1")).arg(QString::fromUtf8(e.what()));
+         code = 4;
+     }
++    #ifdef Q_OS_WIN
+     SetConsoleCtrlHandler(controlHandler, FALSE);
++    #endif
+     if (!error.isEmpty()) {
+         if (parser.isSet(u"json"_s)) {
+             json({{u"error"_s, error.legacy()}, {u"exit_code"_s, code}});
+--- a/src/core/container_tags.cpp
++++ b/src/core/container_tags.cpp
+@@ -3,7 +3,15 @@
+ #include <QHash>
+ #include <QSet>
+ #include <QtEndian>
++#ifdef Q_OS_WIN
+ #include <qt_windows.h>
++#else
++#include <iconv.h>
++#include <cerrno>
++#include <limits>
++#include <vector>
++#include <string>
++#endif
+ #include <algorithm>
+ 
+ using namespace Qt::StringLiterals;
+@@ -66,20 +74,85 @@
+     if (codePage < 37 || codePage == 42 || codePage == 65000 || bytes.empty()) {
+         return std::nullopt;
+     }
++
++    #ifdef Q_OS_WIN
+     const auto size = int(bytes.size());
+-    const auto count = MultiByteToWideChar(codePage, MB_ERR_INVALID_CHARS, bytes.data(), size, nullptr, 0);
++    const auto count = MultiByteToWideChar(
++        codePage, MB_ERR_INVALID_CHARS, bytes.data(), size, nullptr, 0);
++
+     if (count <= 0) {
+         return std::nullopt;
+     }
++
+     std::wstring buffer(count, L'\0');
+-    if (MultiByteToWideChar(codePage, MB_ERR_INVALID_CHARS, bytes.data(), size, buffer.data(), count) != count) {
++
++    if (MultiByteToWideChar(
++        codePage, MB_ERR_INVALID_CHARS, bytes.data(), size,
++                            buffer.data(), count) != count) {
+         return std::nullopt;
+-    }
++                            }
++
+     auto result = QString::fromWCharArray(buffer.data(), count);
+-    if (!result.isValidUtf16() || result.contains(QChar::Null)) {
++
++    #else
++    std::string encoding;
++
++    switch (codePage) {
++        case 20127: encoding = "ASCII"; break;
++        case 54936: encoding = "GB18030"; break;
++        case 65001: encoding = "UTF-8"; break;
++        default: encoding = "CP" + std::to_string(codePage); break;
++    }
++
++    iconv_t converter = iconv_open("UTF-16LE", encoding.c_str());
++
++    if (converter == reinterpret_cast<iconv_t>(-1)) {
++        return std::nullopt;
++    }
++
++    struct IconvGuard {
++        iconv_t handle;
++        ~IconvGuard() { iconv_close(handle); }
++    } guard{converter};
++
++    const auto inputSize = static_cast<std::size_t>(bytes.size());
++
++    if (inputSize > std::numeric_limits<std::size_t>::max() / 2) {
+         return std::nullopt;
+     }
+-    return result;
++
++    std::vector<char16_t> buffer(inputSize * 2);
++
++    char* input = const_cast<char*>(bytes.data());
++    auto inputLeft = inputSize;
++    char* output = reinterpret_cast<char*>(buffer.data());
++    auto outputLeft = buffer.size() * sizeof(char16_t);
++
++    if (iconv(converter, &input, &inputLeft, &output, &outputLeft)
++        == static_cast<std::size_t>(-1) || inputLeft != 0) {
++        return std::nullopt;
++        }
++
++        if (iconv(converter, nullptr, nullptr, &output, &outputLeft)
++            == static_cast<std::size_t>(-1)) {
++            return std::nullopt;
++            }
++
++            const auto outputBytes = buffer.size() * sizeof(char16_t) - outputLeft;
++
++        if (outputBytes % sizeof(char16_t) != 0) {
++            return std::nullopt;
++        }
++
++        auto result = QString::fromUtf16(
++            buffer.data(), static_cast<qsizetype>(outputBytes / sizeof(char16_t)));
++        #endif
++
++        if (!result.isValidUtf16() || result.contains(QChar::Null)) {
++            return std::nullopt;
++        }
++
++        return result;
+ }
+ 
+ // 模擬 ANSI 標籤工具把 Unicode 寫進 RIFF INFO／AIFF 文字時的降級：拆出重音後只留 ASCII，
+--- a/src/core/language.cpp
++++ b/src/core/language.cpp
+@@ -1,7 +1,10 @@
+ #include "language.hpp"
+ #include <QCoreApplication>
++#ifdef Q_OS_WIN
+ #include <windows.h>
++#endif
+ #include <vector>
++#include <QLocale>
+ 
+ using namespace Qt::StringLiterals;
+ 
+@@ -49,17 +52,34 @@
+ 
+ Language systemUiLanguage()
+ {
++    #ifdef Q_OS_WIN
+     ULONG count = 0;
+-    ULONG length = 0;
+-    if (!GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &count, nullptr, &length) || !count || !length) {
++    ULONG long length = 0;
++
++    if (!GetUserPreferredUILanguages(
++        MUI_LANGUAGE_NAME, &count, nullptr, &length) ||
++        !count || !length) {
+         return Language::english;
+-    }
+-    std::vector<wchar_t> names(length);
+-    if (!GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &count, names.data(), &length) || !count) {
++        }
++
++        std::vector<wchar_t> names(length);
++
++    if (!GetUserPreferredUILanguages(
++        MUI_LANGUAGE_NAME, &count, names.data(), &length) ||
++        !count) {
++        return Language::english;
++        }
++
++        return languageForUiTag(QString::fromWCharArray(names.data()));
++    #else
++    const QStringList languages = QLocale::system().uiLanguages();
++
++    if (languages.isEmpty()) {
+         return Language::english;
+     }
+-    // 第一項是顯示語言。Windows 的後續項目是備援語言。
+-    return languageForUiTag(QString::fromWCharArray(names.data()));
++
++    return languageForUiTag(languages.constFirst());
++    #endif
+ }
+ 
+ QLocale uiLocale(Language selected)
+--- a/src/core/io.hpp
++++ b/src/core/io.hpp
+@@ -39,12 +39,18 @@
+ class AtomicOutput {
+     DirectoryPathLock parents_;
+     QString destination_;
++    QString temporary_;
++    bool committed_{};
+ 
+ public:
+     explicit AtomicOutput(const QString& path);
++    ~AtomicOutput();
++
++    AtomicOutput(const AtomicOutput&) = delete;
++    AtomicOutput& operator=(const AtomicOutput&) = delete;
++
+     void commit(const Control& control = {});
+     QFile file;
+-
+ };
+ QByteArray readExact(QFile& file, qint64 length);
+ void seek(QFile& file, qint64 offset);
+--- a/src/gui/information.cpp
++++ b/src/gui/information.cpp
+@@ -75,9 +75,7 @@
+ 
+     const auto commit = QStringLiteral(STUDIO_GIT_COMMIT);
+     static_assert(sizeof(void*) == 8);
+-#if !defined(_M_X64)
+-#error FLAC Studio requires Windows x64.
+-#endif
++
+     const QStringList components{
+         u"Qt %1"_s.arg(QString::fromLatin1(qVersion())),
+         u"libFLAC %1"_s.arg(studio::codecVersion()),
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,16 +1,14 @@
+ cmake_minimum_required(VERSION 3.28)
+-project(FLACStudio VERSION 1.1.0 LANGUAGES C CXX RC)
++project(FLACStudio VERSION 1.1.0 LANGUAGES C CXX)
++
+ 
+-if(NOT WIN32 OR NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+-    message(FATAL_ERROR "FLAC Studio requires an x64 MSVC environment.")
+-endif()
+ 
+ set(CMAKE_CXX_STANDARD 23)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ set(CMAKE_CXX_EXTENSIONS OFF)
+ set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+-set(CMAKE_VS_GLOBALS "VcpkgEnabled=false")
++
+ option(STUDIO_ANALYZE "Run MSVC code analysis on FLAC Studio sources" OFF)
+ option(STUDIO_ASAN "Build with MSVC AddressSanitizer" OFF)
+ option(STUDIO_METADATA_ORACLES "Test cross-format metadata with Mutagen and SoundFile" OFF)
+@@ -25,19 +23,45 @@
+ endif()
+ include(cmake/Flac.cmake)
+ include(cmake/TagLib.cmake)
+-include(cmake/WindowsResources.cmake)
++if(WIN32)
++    include(cmake/WindowsResources.cmake)
++endif()
+ include(cmake/StudioInformation.cmake)
+ 
+ function(studio_target target)
+-    target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/W4;/utf-8;/permissive-;/Zc:__cplusplus>)
+-    target_compile_definitions(${target} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN
+-        STUDIO_VERSION="${PROJECT_VERSION}")
++    target_compile_definitions(${target} PRIVATE
++        STUDIO_VERSION="${PROJECT_VERSION}"
++    )
++
++    if(WIN32)
++        target_compile_definitions(${target} PRIVATE
++            NOMINMAX
++            WIN32_LEAN_AND_MEAN
++        )
++    endif()
++
++    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
++        target_compile_options(${target} PRIVATE
++            $<$<COMPILE_LANGUAGE:CXX>:-Wall;-Wextra;-Wpedantic>
++        )
++    endif()
++
+     if(STUDIO_ANALYZE)
+-        target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/analyze>)
++        if(MSVC)
++            target_compile_options(${target} PRIVATE /analyze)
++        elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++            target_compile_options(${target} PRIVATE -fanalyzer)
++        else()
++            message(FATAL_ERROR "STUDIO_ANALYZE is not configured for this compiler")
++        endif()
+     endif()
++
+     if(STUDIO_ASAN)
+-        target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/fsanitize=address;/Z7>)
+-        target_link_options(${target} PRIVATE /INCREMENTAL:NO /DEBUG)
++        target_compile_options(${target} PRIVATE
++            -fsanitize=address
++            -fno-omit-frame-pointer
++        )
++        target_link_options(${target} PRIVATE -fsanitize=address)
+     endif()
+ endfunction()
+ 
+@@ -50,10 +74,29 @@
+         ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
+ endif()
+ 
+-add_library(studio_core STATIC src/core/audio.cpp src/core/wav.cpp src/core/aiff.cpp src/core/flac.cpp src/core/options.cpp src/core/metadata.cpp src/core/batch.cpp src/core/report.cpp src/core/benchmark.cpp src/core/windows_file.cpp src/core/language.cpp src/core/text.cpp)
+-target_sources(studio_core PRIVATE src/core/container_tags.cpp src/core/id3.cpp src/core/flac_edit.cpp src/core/playback.cpp)
++add_library(studio_core STATIC src/core/audio.cpp src/core/wav.cpp src/core/aiff.cpp src/core/flac.cpp src/core/options.cpp src/core/metadata.cpp src/core/batch.cpp src/core/report.cpp src/core/benchmark.cpp src/core/language.cpp src/core/text.cpp)
++target_sources(studio_core PRIVATE
++    src/core/container_tags.cpp
++    src/core/id3.cpp
++    src/core/flac_edit.cpp
++    src/core/playback.cpp
++)
++
++if(UNIX)
++    target_sources(studio_core PRIVATE src/core/posix_file.cpp)
++endif()
++
+ target_include_directories(studio_core PUBLIC src/core)
+-target_link_libraries(studio_core PUBLIC Qt6::Core Qt6::Gui PRIVATE FLAC::FLAC tag ntdll)
++
++target_link_libraries(studio_core
++    PUBLIC Qt6::Core Qt6::Gui
++    PRIVATE FLAC::FLAC tag
++)
++
++if(WIN32)
++    target_sources(studio_core PRIVATE src/core/windows_file.cpp)
++    target_link_libraries(studio_core PRIVATE ntdll)
++endif()
+ studio_target(studio_core)
+ if(STUDIO_TAK)
+     if(NOT IS_ABSOLUTE "${STUDIO_TAK_SDK}" OR
+@@ -86,40 +129,27 @@
+ add_executable(flac-studio-cli src/cli/main.cpp)
+ target_link_libraries(flac-studio-cli PRIVATE studio_core)
+ studio_target(flac-studio-cli)
+-studio_windows_resources(flac-studio-cli "FLAC Studio Command-Line Tool")
++if(WIN32)
++    studio_windows_resources(flac-studio-cli "FLAC Studio Command-Line Tool")
++endif()
+ set(studio_window_sources
+     src/gui/studio_window.cpp src/gui/pages.cpp src/gui/benchmark_page.cpp
+     src/gui/information.cpp src/gui/flac_editor.cpp src/gui/playback_page.cpp src/gui/playback_output.cpp)
+-qt_add_executable(FLACStudio WIN32 src/gui/main.cpp ${studio_window_sources})
++if(WIN32)
++    qt_add_executable(FLACStudio WIN32 src/gui/main.cpp ${studio_window_sources})
++else()
++    qt_add_executable(FLACStudio src/gui/main.cpp ${studio_window_sources})
++endif()
+ target_link_libraries(FLACStudio PRIVATE studio_core Qt6::Widgets Qt6::Multimedia)
+ studio_target(FLACStudio)
+-studio_windows_resources(FLACStudio "FLAC Studio")
++if(WIN32)
++    studio_windows_resources(FLACStudio "FLAC Studio")
++endif()
+ studio_information(FLACStudio)
+ set_target_properties(FLACStudio PROPERTIES AUTORCC ON AUTOMOC ON)
+ target_sources(FLACStudio PRIVATE assets/studio.qrc)
+ 
+ # 本機建置與發布套件使用相同的靜態匯入搜尋規則，不從工作目錄或 PATH 找 DLL。
+-file(GENERATE OUTPUT "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/qt.conf" CONTENT "[Paths]\nPrefix = .\nPlugins = .\n")
+-add_custom_target(studio_qt_runtime
+-    COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/imageformats"
+-        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/platforms" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/styles"
+-    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+-        $<TARGET_FILE:Qt6::Core> $<TARGET_FILE:Qt6::Gui> $<TARGET_FILE:Qt6::Widgets>
+-        $<TARGET_FILE:Qt6::Multimedia> $<TARGET_FILE:Qt6::Network>
+-        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
+-    COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_FILE:Qt6::QJpegPlugin>
+-        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/imageformats"
+-    COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_FILE:Qt6::QWindowsIntegrationPlugin>
+-        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/platforms"
+-    COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_FILE:Qt6::QModernWindowsStylePlugin>
+-        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/styles"
+-    VERBATIM)
+-foreach(app IN ITEMS FLACStudio flac-studio-cli)
+-    add_dependencies(${app} studio_qt_runtime)
+-    if(NOT STUDIO_ASAN)
+-        target_link_options(${app} PRIVATE $<$<CONFIG:Release>:/DEPENDENTLOADFLAG:0xA00>)
+-    endif()
+-endforeach()
+ 
+ if(BUILD_TESTING AND Python3_Interpreter_FOUND)
+     add_test(NAME cli_workflows COMMAND "${Python3_EXECUTABLE}"
+@@ -151,7 +181,6 @@
+ set(studio_translation_targets FLACStudio flac-studio-cli)
+ if(BUILD_TESTING)
+     add_executable(studio_gui_test tests/gui.cpp ${studio_window_sources} assets/studio.qrc)
+-    add_dependencies(studio_gui_test studio_qt_runtime)
+     target_include_directories(studio_gui_test PRIVATE src/gui)
+     target_link_libraries(studio_gui_test PRIVATE studio_core Qt6::Widgets Qt6::Multimedia)
+     studio_target(studio_gui_test)
+--- a/dev/null
++++ b/src/core/posix_file.cpp
+@@ -0,0 +1,190 @@
++#include "io.hpp"
++
++#include <QDir>
++#include <QFileInfo>
++#include <QByteArray>
++
++#include <cerrno>
++#include <cstring>
++#include <stdexcept>
++#include <system_error>
++
++#include <dirent.h>
++#include <fcntl.h>
++#include <sys/file.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++namespace studio::detail {
++
++    struct DirectoryPathLock::Handles {
++        int fd{-1};
++
++        ~Handles()
++        {
++            if (fd >= 0)
++                ::close(fd);
++        }
++    };
++
++    void* DirectoryPathLock::handle() const
++    {
++        return handles_.get();
++    }
++
++    DirectoryPathLock::DirectoryPathLock(const QString& path, bool create, bool list)
++    : handles_(std::make_unique<Handles>())
++    {
++        const QByteArray native = QFile::encodeName(path);
++
++        if (create && !QDir().mkpath(path))
++            throw std::system_error(errno, std::generic_category(), "Cannot create directory");
++
++        handles_->fd = ::open(native.constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++
++        if (handles_->fd < 0)
++            throw std::system_error(errno, std::generic_category(), "Cannot open directory");
++
++        if (::flock(handles_->fd, list ? LOCK_SH : LOCK_EX) < 0)
++            throw std::system_error(errno, std::generic_category(), "Cannot lock directory");
++    }
++
++    DirectoryPathLock::~DirectoryPathLock() = default;
++
++    void DirectoryPathLock::visitEntries(
++        const std::function<void(QString, bool, bool)>& visitor) const
++        {
++            const auto* handles = static_cast<const Handles*>(handle());
++            const int copy = ::dup(handles->fd);
++
++            if (copy < 0)
++                throw std::system_error(errno, std::generic_category(), "Cannot duplicate directory handle");
++
++            DIR* directory = ::fdopendir(copy);
++
++            if (!directory) {
++                const int error = errno;
++                ::close(copy);
++                throw std::system_error(error, std::generic_category(), "Cannot enumerate directory");
++            }
++
++            try {
++                errno = 0;
++
++                while (dirent* entry = ::readdir(directory)) {
++                    const QByteArray name(entry->d_name);
++
++                    if (name == "." || name == "..")
++                        continue;
++
++                    struct stat info {};
++
++                    if (::fstatat(handles->fd, name.constData(), &info, AT_SYMLINK_NOFOLLOW) < 0) {
++                        if (errno == ENOENT)
++                            continue;
++
++                        throw std::system_error(errno, std::generic_category(), "Cannot inspect directory entry");
++                    }
++
++                    const bool symlink = S_ISLNK(info.st_mode);
++                    const bool isDirectory = S_ISDIR(info.st_mode);
++
++                    visitor(QFile::decodeName(name), isDirectory, symlink);
++                    errno = 0;
++                }
++
++                if (errno)
++                    throw std::system_error(errno, std::generic_category(), "Cannot read directory");
++
++                ::closedir(directory);
++            } catch (...) {
++                ::closedir(directory);
++                throw;
++            }
++        }
++
++        void openSource(QFile& file, const QString& path)
++        {
++            const QByteArray native = QFile::encodeName(path);
++
++            const int fd = ::open(native.constData(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
++
++            if (fd < 0)
++                throw std::system_error(errno, std::generic_category(), "Cannot open source file");
++
++            if (::flock(fd, LOCK_SH) < 0) {
++                const int error = errno;
++                ::close(fd);
++                throw std::system_error(error, std::generic_category(), "Cannot lock source file");
++            }
++
++            if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {
++                const int error = errno;
++                ::close(fd);
++                throw std::system_error(error, std::generic_category(), "Cannot attach source file");
++            }
++        }
++
++        AtomicOutput::AtomicOutput(const QString& path)
++        : parents_(QFileInfo(path).absolutePath(), true),
++        destination_(QFileInfo(path).fileName())
++        {
++            QByteArray pattern = QFile::encodeName(
++                QDir(QFileInfo(path).absolutePath()).filePath("." + destination_ + ".XXXXXX"));
++
++            pattern.append('\0');
++
++            const int fd = ::mkstemp(pattern.data());
++
++            if (fd < 0)
++                throw std::system_error(errno, std::generic_category(), "Cannot create temporary output");
++
++            temporary_ = QFile::decodeName(pattern.constData());
++
++            if (!file.open(fd, QIODevice::ReadWrite, QFileDevice::AutoCloseHandle)) {
++                const int error = errno;
++                ::close(fd);
++                ::unlink(pattern.constData());
++                throw std::system_error(error, std::generic_category(), "Cannot open temporary output");
++            }
++        }
++
++        AtomicOutput::~AtomicOutput()
++        {
++            file.close();
++
++            if (!committed_ && !temporary_.isEmpty())
++                QFile::remove(temporary_);
++        }
++
++        void AtomicOutput::commit(const Control& control)
++        {
++            control.check();
++
++            if (!file.flush())
++                throw std::runtime_error("Cannot flush temporary output");
++
++            const int fd = file.handle();
++
++            if (fd < 0 || ::fsync(fd) < 0)
++                throw std::system_error(errno, std::generic_category(), "Cannot synchronize temporary output");
++
++            file.close();
++
++            const QByteArray source = QFile::encodeName(temporary_);
++            const QByteArray target = QFile::encodeName(
++                QDir(QFileInfo(temporary_).absolutePath()).filePath(destination_));
++
++            if (::link(source.constData(), target.constData()) < 0)
++                throw std::system_error(errno, std::generic_category(), "Cannot publish output");
++
++            if (::unlink(source.constData()) < 0) {
++                const int error = errno;
++                ::unlink(target.constData());
++                throw std::system_error(error, std::generic_category(), "Cannot remove temporary output");
++            }
++
++            committed_ = true;
++        }
++
++} // namespace studio::detail
+
