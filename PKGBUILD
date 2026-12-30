@@ -1,6 +1,6 @@
 # Maintainer: D7OM <hello@d7om.dev>
 pkgname=stashd
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Fast native clipboard manager with a popup at the cursor (formerly clipse-gui)"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ conflicts=('clipse-gui')
 replaces=('clipse-gui')
 install=stashd.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8c93b30ad0753eeb5159c32f47ea5d8692c84f24c1641d856cf855c1153c7930')
+sha256sums=('dcf9fc47d59aae6a5a86fa06b39d0d290053caaebe0935662fd547ead1836b02')
 
 prepare() {
   cd "$pkgname-$pkgver"
