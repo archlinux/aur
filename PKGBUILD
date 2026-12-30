@@ -2,7 +2,7 @@
 # Maintainer: bethropolis <bethropolis at gmail dot com>
 
 pkgname='kcd-bin'
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='Lightweight, headless implementation of the KDE Connect protocol (v8) written in Go
 '
@@ -16,13 +16,13 @@ depends=('glibc')
 optdepends=('libnotify: for desktop notifications' 'wl-clipboard: for Wayland clipboard sync' 'xclip: for X11 clipboard sync' 'sshfs: for SFTP mounting support' 'ydotool: for Wayland mousepad support' 'xdotool: for X11 mousepad support' 'wtype: for Wayland keyboard emulation' 'python-nautilus: for Nautilus file manager integration')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/bethropolis/kcd/releases/download/v${pkgver}/kcd_${pkgver}_linux_aarch64.tar.gz")
-sha256sums_aarch64=('0352f21d6133c7cbb68707bd9a30fb090caa095331689657a246283431a0646e')
+sha256sums_aarch64=('0ce18347dec9acc148965ae557f5e43938c30954d8a26712c865dec043393b90')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/bethropolis/kcd/releases/download/v${pkgver}/kcd_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('a3edb157dfc1d43d964eb113d7612960210cbb6a4518ae9d21443f8f861c40ae')
+sha256sums_armv7h=('ce65dbb558de54445e681323b38de89415aa42ea8a0a7c4440213b0989c71801')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/bethropolis/kcd/releases/download/v${pkgver}/kcd_${pkgver}_linux_x86_64.tar.gz")
-sha256sums_x86_64=('65abc235072111697482bb55b56b5df117e9c1ab0deb0191a2814143b638cc47')
+sha256sums_x86_64=('604f3fd295a80adecba0a7af51ed60ab6baa9985297d4838b53cf969d7e193c2')
 
 package() {
   install -Dm755 "./kcd" "${pkgdir}/usr/bin/kcd"
