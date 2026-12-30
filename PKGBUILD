@@ -3,7 +3,7 @@
 _pkgname=Equibop
 pkgname=equibop-bin
 _appname=equibop-desktop
-pkgver=3.3.8
+pkgver=3.3.9
 pkgrel=1
 pkgdesc="A custom Discord desktop app with Equicord pre-installed (binary release)"
 arch=(
@@ -32,8 +32,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tar.gz::${url}/releases/downl
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}.tar.gz")
 sha256sums=('2b191fca6474ba8150c3f3627c83578129c6e5328effa8eb74d8f70f64f8f5ea'
             '280156676d268d80f65ea3e592bacdd0df5bd78e69872211c624fa07ea062cb8')
-sha256sums_aarch64=('a175e726f8a255ee14c49b9be3eca27c9d7b06588ce0e418fda4aa08d6ce5b2b')
-sha256sums_x86_64=('71b3e13f57305dec4bf00a5466b2410a6921fa56fd9fde4f4375211179fff059')
+sha256sums_aarch64=('767d25c77ff75ae76a984fb49aadb91e462a334cacb413aae778184cc48b62cf')
+sha256sums_x86_64=('8f45967afc500136b3938eefb1589d76c9a7e9c7a2376982902aa60bf041c721')
 package() {
     install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
 
