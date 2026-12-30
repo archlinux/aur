@@ -1,6 +1,6 @@
 # Maintainer: Nasir A <evilleader91@gmail.com>
 pkgname=steam-library-mover
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Move installed Steam games between Steam libraries safely"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('cmake' 'ninja')
 optdepends=('steam: native Steam client'
             'flatpak: Flatpak Steam client')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ec4a4bbbe5b7e362b416cbe8a1ded6e793c48f81fd8797b3ed6eb7d3b5f71cd6')
+sha256sums=('4ccecca42012119c65a3a303797b2bea5767278852ea25af946290c20404dd1a')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build \
