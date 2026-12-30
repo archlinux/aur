@@ -1,8 +1,8 @@
 # Maintainer: Trumpetrespas <email [at] trumpetrespas [dot] com>
 _pkgname=todo-or-not
 pkgname=python-todo-or-not
-pkgver=0.14.7
-pkgrel=3
+pkgver=0.15.0
+pkgrel=1
 epoch=
 pkgdesc="A simple tool that checks your project for TODOs and FIXMEs"
 arch=(any)
@@ -20,16 +20,13 @@ backup=()
 options=()
 install=
 changelog=
-source=("https://github.com/Start-Out/todo-or-not/archive/refs/tags/v${pkgver}.tar.gz"
-	"0001-Fixed-cli-issue.patch")
+source=("https://github.com/Start-Out/todo-or-not/archive/refs/tags/v${pkgver}.tar.gz")
 noextract=()
-sha256sums=('61e4030c547f28c5561084e8933e5b7e002109a0a1f06c92d004b3da84da3cdd'
-            'e520f43da5236233062e8b79e219ebd2dc18cf2fc9999a11d1bd481d53209894')
+sha256sums=('542a7095e15405e58e7757d6b7f3967409bab1a03059d2a2febf2bc906ff7ad3')
 validpgpkeys=()
 
 prepare() {
 	cd "$_pkgname-$pkgver"
-	patch -Np1 -i ../0001-Fixed-cli-issue.patch
 }
 
 build() {

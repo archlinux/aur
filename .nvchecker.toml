@@ -1,0 +1,4 @@
+[python-todo-or-not]
+source = "git"
+git = "https://github.com/Start-Out/todo-or-not.git"
+prefix = "v"
