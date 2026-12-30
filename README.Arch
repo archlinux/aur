@@ -1,0 +1,35 @@
+NiriFX Lite for Arch Linux
+==========================
+
+niri-fx-lite contains the NiriFX Studio, CLI, preset library and optional shell
+pickers for your normal Niri session. It builds in moments because it does not
+contain or compile a compositor.
+
+Open, close and resize effects work with normal Niri. Move, swap and drag effects
+need the NiriFX session, which is in the full niri-fx package (or niri-fx-git for
+development versions).
+
+Open NiriFX Studio from the application launcher, or run:
+
+    /usr/bin/niri-fx studio --active
+
+Install Chromium for an app-style window. Otherwise Studio opens the default
+browser. Choose a preset for each action, review the proposed changes, then Apply.
+Installing the package does not change your settings or enable effects.
+
+Switching packages
+------------------
+
+niri-fx-lite and niri-fx cannot be installed together. Install the one you want
+and accept your package manager's request to replace the other. Profiles, settings
+and Restore history are in your home directory and stay in place.
+
+After switching to niri-fx, open Studio and choose "Review setup" to prepare the
+NiriFX session. Switching back to niri-fx-lite removes the "NiriFX (package)"
+login entry. Log in to normal Niri first. Your saved session files are kept.
+
+System Python minor updates can require rebuilding this AUR package.
+
+Portable examples: /usr/share/doc/niri-fx/examples/
+Guide: https://github.com/jturbide/niri-fx/blob/main/docs/arch-linux.md
+Source and issues: https://github.com/jturbide/niri-fx

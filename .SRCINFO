@@ -1,0 +1,33 @@
+pkgbase = niri-fx-lite
+	pkgdesc = NiriFX window effects and Studio for normal Niri: open, close and resize
+	pkgver = 0.23.0
+	pkgrel = 1
+	url = https://github.com/jturbide/niri-fx
+	arch = any
+	license = MIT AND GPL-3.0-or-later AND 0BSD
+	checkdepends = desktop-file-utils
+	checkdepends = python-pillow
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools>=77
+	makedepends = python-wheel
+	depends = niri
+	depends = python
+	depends = hicolor-icon-theme
+	optdepends = chromium: open Studio in an app window
+	optdepends = quickshell: optional QML preset picker
+	optdepends = gjs: optional GTK preset picker
+	optdepends = gtk4: optional GTK preset picker
+	optdepends = libadwaita: optional GTK preset picker
+	conflicts = niri-fx
+	source = niri-fx::git+https://github.com/jturbide/niri-fx.git#tag=v0.23.0
+	source = niri-fx-studio.desktop
+	source = README.Arch
+	source = LICENSE
+	sha256sums = SKIP
+	sha256sums = 7a3f838400c76a9b4e50749c77b8e8b285d34a19c8f716a5f916af04a12ebb34
+	sha256sums = b5e2b6640674378861a54e023eccfcd72f9a2cddb67faead478cd60cbef552a6
+	sha256sums = 336feffd8a99323d56058efe2b2deb3480dcf935dbb6813324c95a7e61bbbca3
+
+pkgname = niri-fx-lite
