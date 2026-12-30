@@ -9,14 +9,14 @@
 pkgname=lib32-fluidsynth
 _name=${pkgname#lib32-}
 pkgver=2.6.4
-pkgrel=1
+pkgrel=2
 pkgdesc="A real-time software synthesizer based on the SoundFont 2 specifications (32-bit)"
 arch=(x86_64)
 url="https://www.fluidsynth.org/"
 _url="https://github.com/fluidsynth/fluidsynth"
 license=(LGPL-2.1-or-later)
 depends=(
-  fluidsynth=$pkgver
+  "fluidsynth>=$pkgver"
   lib32-gcc-libs
   lib32-glibc
   lib32-sdl3

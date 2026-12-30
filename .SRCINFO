@@ -1,7 +1,7 @@
 pkgbase = lib32-fluidsynth
 	pkgdesc = A real-time software synthesizer based on the SoundFont 2 specifications (32-bit)
 	pkgver = 2.6.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.fluidsynth.org/
 	arch = x86_64
 	license = LGPL-2.1-or-later
@@ -16,7 +16,7 @@ pkgbase = lib32-fluidsynth
 	makedepends = lib32-portaudio
 	makedepends = lib32-readline
 	makedepends = lib32-systemd
-	depends = fluidsynth=2.6.4
+	depends = fluidsynth>=2.6.4
 	depends = lib32-gcc-libs
 	depends = lib32-glibc
 	depends = lib32-sdl3
@@ -26,7 +26,7 @@ pkgbase = lib32-fluidsynth
 	b2sums = 4ee1ce1da43d8a63c10e0d64654e6a10b2686c8aec531a4c7eb0b5d905fb3c75fa287b619499ffc1d39405e896976d9305fe689c013de868ad7c04443194c188
 
 pkgname = lib32-fluidsynth
-	depends = fluidsynth=2.6.4
+	depends = fluidsynth>=2.6.4
 	depends = lib32-gcc-libs
 	depends = lib32-glibc
 	depends = lib32-sdl3
