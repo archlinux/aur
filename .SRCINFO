@@ -1,6 +1,6 @@
 pkgbase = lib32-shaderc
-	pkgdesc = Collection of tools, libraries and tests for shader compilation (32bit)
-	pkgver = 2026.2
+	pkgdesc = Collection of tools, libraries and tests for shader compilation (32-bit)
+	pkgver = 2026.5
 	pkgrel = 1
 	url = https://github.com/google/shaderc
 	arch = x86_64
@@ -9,15 +9,14 @@ pkgbase = lib32-shaderc
 	makedepends = ninja
 	makedepends = python
 	makedepends = spirv-headers
-	depends = shaderc>=2026.2
-	depends = lib32-glibc
+	depends = shaderc>=2026.5
 	depends = lib32-gcc-libs
+	depends = lib32-glibc
 	depends = lib32-glslang
 	depends = lib32-spirv-tools
 	provides = libshaderc_shared.so
-	conflicts = lib32-shaderc-git
-	source = shaderc-2026.2.tar.gz::https://github.com/google/shaderc/archive/v2026.2/shaderc-2026.2.tar.gz
-	sha512sums = 733f85a83db4b71814c7f251c44e6010b485ed03d7e2389db5c14f8426942bebf6c95a35e5eaef80e51c29f8efa28cc0577226344630a427553200c6a87349ec
-	b2sums = 7110c9153fd109e4c9e30fb2ae2a34afda7af7e439bf4c209063d59248fce0eb78b2a71d8335e97bbe30365bc199b1bb0d1d24c317fee2e225911cc05b94a3df
+	source = https://github.com/google/shaderc/archive/v2026.5/shaderc-2026.5.tar.gz
+	sha512sums = e6b25ec313ab05a349a6f300d1b49300f791d046eba80ec5b94898f3a99d7426d6e239769bf91e00af9f40e93bef7c5654d1014799c2bffc03de099f24a00da2
+	b2sums = 791bf6bbe90d4421b190a377ab9cd96efafe38a7cc2dd688d0b613dfb6a63b1cec992d4dfd438c1bb2a2980c4e03e96fe198d1cbe1d3ca628b3ae468edfbfc42
 
 pkgname = lib32-shaderc
