@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=term-llm-bin
-pkgver=0.9.169
+pkgver=0.9.171
 pkgrel=1
 pkgdesc="Multipurpose LLM tool for the terminal"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/term-llm_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/term-llm_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('3338b5ed64a78e442db2bd6e4de016bfc39313d352cc579230dfde73efd9fa1c')
-sha256sums_aarch64=('2544c43fd2a89a9dad86d7983165bf6c5fbffde72866f8f5e6ae88e38651bbb6')
+sha256sums_x86_64=('c437674d2452ae3509c67fbaf525f8be9dc83fb42daf7db84a3f64a3dd651e61')
+sha256sums_aarch64=('89158184fce1c631a5a18be83224faea86e51b0e5505a549e95b24e9c89fd25c')
 
 package() {
   install -Dm755 "term-llm" "${pkgdir}/usr/bin/term-llm"
