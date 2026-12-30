@@ -20,6 +20,4 @@ build() {
 package() {
   cd "$srcdir/aspell6-ml-${pkgver//_/-}"
   make DESTDIR="$pkgdir" install
-
-  install -D -m644 Copyright "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
