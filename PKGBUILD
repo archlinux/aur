@@ -1,5 +1,5 @@
 pkgname=liber-bin
-pkgver=1.0.26
+pkgver=1.0.27
 pkgrel=1
 pkgdesc="Fast, local-first native Rust email client"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=(
 provides=('liber')
 conflicts=('liber')
 source=("https://github.com/nickheyer/liber-releases/releases/download/v${pkgver}/liber-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('c568d3a569f73db7086f31fec802d5c836ee6b120f655eaed1a6a6364a464a7c')
+sha256sums=('a3403cb9119900a0c0e3705a421ec038158a38b67114492371bebf2b2d7e3bb9')
 
 package() {
   install -Dm755 "${srcdir}/liber" "${pkgdir}/usr/bin/liber"
