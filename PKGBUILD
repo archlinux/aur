@@ -1,6 +1,6 @@
 # Maintainer: motorrin
 pkgname=arch-smart-update
-pkgver=3.32.0
+pkgver=3.33.0
 pkgrel=1
 pkgdesc="Intelligent update advisor and wrapper for Arch Linux and derivatives"
 arch=('any')
@@ -35,7 +35,7 @@ optdepends=(
     'psmisc: for alternative pacman lock detection using fuser'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('57865d2be4be1231ab1662d04774c0b44712bfc40513f1a085f236aa46519cf1')
+sha256sums=('5e2c515d2e6c756d91cd7beb3a72c05fed2752924e32b3d15215ef92440835dd')
 
 package() {
     cd "${pkgname}-${pkgver}"
