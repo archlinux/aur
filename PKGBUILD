@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="A shell wrapper with an inline command bar, themes and configurable prompts. Wraps bash, zsh or fish."
 
-pkgver=0.1.66
+pkgver=0.1.67
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ provides=("${_appname}")
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${_gitversion}.tar.gz")
-sha256sums=('6a1e25d94fb27eda27f09923783919f84c4df3dd7dfb70ba7a3ea0b8a42f78cc')
+sha256sums=('5dea26a6a610662606b535bf7458938177dfc172f55dd3afe88b4f4f79818bfb')
 
 
 prepare() {

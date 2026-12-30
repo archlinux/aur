@@ -1,6 +1,6 @@
 pkgbase = brash
 	pkgdesc = A shell wrapper with an inline command bar, themes and configurable prompts. Wraps bash, zsh or fish.
-	pkgver = 0.1.66
+	pkgver = 0.1.67
 	pkgrel = 1
 	url = https://github.com/qtx-es/brash
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = brash
 	provides = brash
 	options = !lto
 	options = !strip
-	source = brash-0.1.66.tgz::https://github.com/qtx-es/brash/archive/v0.1.66.tar.gz
-	sha256sums = 6a1e25d94fb27eda27f09923783919f84c4df3dd7dfb70ba7a3ea0b8a42f78cc
+	source = brash-0.1.67.tgz::https://github.com/qtx-es/brash/archive/v0.1.67.tar.gz
+	sha256sums = 5dea26a6a610662606b535bf7458938177dfc172f55dd3afe88b4f4f79818bfb
 
 pkgname = brash
