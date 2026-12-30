@@ -1,14 +1,19 @@
 pkgbase = stardust-xr-comet
-	pkgdesc = Virtual annotation pen for Stardust XR
-	pkgver = 0.51.1
-	pkgrel = 0
-	url = https://github.com/StardustXR/comet
+	pkgdesc = Annotation pen for Stardust XR
+	pkgver = 0.53.0
+	pkgrel = 1
+	url = https://github.com/StardustXR/comet/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	source = git+https://github.com/StardustXR/comet.git#tag=0.51.1
-	sha256sums = SKIP
+	depends = glibc
+	depends = libgcc
+	depends = stardust-xr-server
+	options = !lto
+	options = !debug
+	source = stardust-xr-comet-0.53.0.tar.gz::https://github.com/StardustXR/comet/archive/refs/tags/0.53.0.tar.gz
+	sha256sums = 2673ca147f59707e61e4be4a579f602a947a92b20af5d82557f9bde2ca7da134
 
 pkgname = stardust-xr-comet
