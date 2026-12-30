@@ -1,13 +1,13 @@
 # Maintainer: Eugene Gershnik <gershnik@hotmail.com>
 pkgname='wsdd-native'
-pkgver='1.28'
+pkgver='2.0'
 pkgrel=1
 pkgdesc='WS-Discovery Host Daemon. Makes your machine visible in the Network view of Windows Explorer'
 arch=('x86_64' 'aarch64')
 url='https://github.com/gershnik/wsdd-native'
 license=('BSD-3-Clause')
 depends=('glibc' 'libstdc++' 'libgcc')
-makedepends=('cmake>=3.25' 'make' 'gcc>=11.3' 'git' 'libsystemd')
+makedepends=('cmake>=3.25' 'make' 'gcc>=11.3' 'git')
 backup=('etc/wsddn.conf')
 source=("$pkgname-$pkgver.tar.bz2::https://github.com/gershnik/wsdd-native/releases/download/v$pkgver/wsddn-src-prefetch-$pkgver.tar.bz2")
 
@@ -33,4 +33,4 @@ package() {
 
 }
 
-sha256sums=('c8731f31c122e33e56532514515be17b8b0a2501642d76116bc832e8dd279b3d')
+sha256sums=('260f28875b6c19554676d0cc055c3ba662dd849dd60742f19f2953ba35438a19')
