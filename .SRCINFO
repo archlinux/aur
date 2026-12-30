@@ -1,6 +1,6 @@
 pkgbase = senden-bin
 	pkgdesc = Desktop client for Senden, the chat platform
-	pkgver = 0.1.175
+	pkgver = 0.1.176
 	pkgrel = 1
 	url = https://senden.chat
 	arch = x86_64
@@ -38,15 +38,15 @@ pkgbase = senden-bin
 	optdepends = libpipewire: screen share audio capture
 	optdepends = libpulse: screen share audio capture
 	optdepends = libappindicator-gtk3: tray icon
-	provides = senden=0.1.175
+	provides = senden=0.1.176
 	conflicts = senden
-	noextract = senden-0.1.175-x86_64.zip
-	noextract = senden-0.1.175-aarch64.zip
+	noextract = senden-0.1.176-x86_64.zip
+	noextract = senden-0.1.176-aarch64.zip
 	options = !strip
 	options = !debug
-	source_x86_64 = senden-0.1.175-x86_64.zip::https://senden-releases.objects.eplg.cloud/desktop/senden-electron-0.1.175.zip
-	sha256sums_x86_64 = 8fe27300278c3af61c1309899bdd4498fb148c2955f81881fcaec1c5e22035e1
-	source_aarch64 = senden-0.1.175-aarch64.zip::https://senden-releases.objects.eplg.cloud/desktop/senden-electron-0.1.175-arm64.zip
-	sha256sums_aarch64 = 925546af2d8bad1328cd53738dcb9ab5f0d41a832094e8659f728d6bfe7eac08
+	source_x86_64 = senden-0.1.176-x86_64.zip::https://senden-releases.objects.eplg.cloud/desktop/senden-electron-0.1.176.zip
+	sha256sums_x86_64 = 46e5b0c53e0abceeca3bf28e65d4421432046104c4bf1aecab89ef22b4405df4
+	source_aarch64 = senden-0.1.176-aarch64.zip::https://senden-releases.objects.eplg.cloud/desktop/senden-electron-0.1.176-arm64.zip
+	sha256sums_aarch64 = a4f1b665f49d64e762b78c1ecbefcb93daf5bcf794acd0060b14a758faadf701
 
 pkgname = senden-bin
