@@ -1,0 +1,18 @@
+pkgbase = moss-suite
+	pkgdesc = Complete MOSS ecosystem meta-package — MahoragaOS node, MOSS language, Moss Roots coordinator, MOSS-AI runtime & CLI, MOSS Workstation, and MOSS Web Cockpit.
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://gitlab.com/Bingusfan360
+	arch = any
+	license = AGPL-3.0-or-later
+	depends = moss
+	depends = moss-language
+	depends = moss-roots
+	depends = moss-ai
+	depends = moss-ai-cli
+	depends = moss-workstation
+	depends = moss-app
+	optdepends = moss-term: native GPU/SDL terminal written in pure MOSS
+	optdepends = moth-terminal: lightweight native terminal emulator from Made With MOSS
+
+pkgname = moss-suite
