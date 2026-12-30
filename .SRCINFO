@@ -1,6 +1,6 @@
 pkgbase = omnimail-bin
 	pkgdesc = Local-first multi-account desktop email workspace
-	pkgver = 0.0.3
+	pkgver = 0.0.4
 	pkgrel = 1
 	url = https://github.com/mibgb65-cloud/OmniMail-APP
 	arch = x86_64
@@ -18,10 +18,10 @@ pkgbase = omnimail-bin
 	optdepends = kwallet: alternative Secret Service backend
 	provides = omnimail
 	conflicts = omnimail
-	noextract = OmniMail-linux-amd64-v0.0.3.deb
+	noextract = OmniMail-linux-amd64-v0.0.4.deb
 	options = !strip
 	options = !debug
-	source = OmniMail-linux-amd64-v0.0.3.deb::https://github.com/mibgb65-cloud/OmniMail-APP/releases/download/v0.0.3/OmniMail-linux-amd64-v0.0.3.deb
-	sha256sums = a0cd7738e5f95226c91c8a938559f4d765c72e5b77347737cb0d39badcbf4687
+	source = OmniMail-linux-amd64-v0.0.4.deb::https://github.com/mibgb65-cloud/OmniMail-APP/releases/download/v0.0.4/OmniMail-linux-amd64-v0.0.4.deb
+	sha256sums = 61d1762fe1889390b8bab9790b04485dddb7b61d133d5bb752a861057d45abc5
 
 pkgname = omnimail-bin

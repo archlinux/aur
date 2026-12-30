@@ -31,7 +31,7 @@
 #   The built-in updater downloads the upstream .deb and expects APT to install it, so update omnimail-bin through the AUR instead.
 #   Tray support uses StatusNotifierItem over D-Bus; stock GNOME needs the AppIndicator and KStatusNotifierItem Support extension.
 pkgname='omnimail-bin'
-pkgver='0.0.3'
+pkgver='0.0.4'
 pkgrel=1
 pkgdesc='Local-first multi-account desktop email workspace'
 arch=('x86_64')
@@ -45,9 +45,9 @@ conflicts=('omnimail')
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('OmniMail-linux-amd64-v0.0.3.deb::https://github.com/mibgb65-cloud/OmniMail-APP/releases/download/v0.0.3/OmniMail-linux-amd64-v0.0.3.deb')
-sha256sums=('a0cd7738e5f95226c91c8a938559f4d765c72e5b77347737cb0d39badcbf4687')
-noextract=('OmniMail-linux-amd64-v0.0.3.deb')
+source=('OmniMail-linux-amd64-v0.0.4.deb::https://github.com/mibgb65-cloud/OmniMail-APP/releases/download/v0.0.4/OmniMail-linux-amd64-v0.0.4.deb')
+sha256sums=('61d1762fe1889390b8bab9790b04485dddb7b61d133d5bb752a861057d45abc5')
+noextract=('OmniMail-linux-amd64-v0.0.4.deb')
 
 prepare() {
 cd "$srcdir"
