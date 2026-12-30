@@ -1,14 +1,15 @@
 pkgbase = amrfinderplus
 	pkgdesc = Identify Antimicrobial resistance genes in assembled bacterial nucleotide and protein sequence. https://doi.org/10.1038/s41598-021-91456-0
 	pkgver = 4.2.22
-	pkgrel = 1
+	pkgrel = 3
 	url = https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/
 	arch = x86_64
 	arch = i686
 	license = NCBI-PD
 	makedepends = git
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = curl
 	depends = blast+
 	depends = hmmer

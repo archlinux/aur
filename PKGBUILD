@@ -3,7 +3,7 @@
 
 pkgname=amrfinderplus
 pkgver=4.2.22
-pkgrel=1
+pkgrel=3
 _tag=amrfinder_v${pkgver}
 pkgdesc="Identify Antimicrobial resistance genes in assembled bacterial nucleotide and protein sequence. https://doi.org/10.1038/s41598-021-91456-0"
 arch=('x86_64' 'i686')
@@ -12,7 +12,8 @@ url="https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/"
 license=('NCBI-PD')
 depends=(
         'glibc'
-        'gcc-libs'
+        'libgcc'
+        'libstdc++'
         'curl'
         'blast+'
         'hmmer'
