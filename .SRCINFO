@@ -1,0 +1,21 @@
+pkgbase = python-mistralai-otel-observability
+	pkgdesc = OTLP-first Mistral AI observability SDK
+	pkgver = 0.6.1
+	pkgrel = 1
+	url = https://pypi.org/project/mistralai-otel-observability/
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	makedepends = python-uv-dynamic-versioning
+	depends = python
+	depends = python-opentelemetry-api
+	depends = python-opentelemetry-sdk
+	depends = python-opentelemetry-exporter-otlp-proto-http
+	optdepends = python-opentelemetry-exporter-otlp-proto-grpc: OTLP/gRPC exporter support
+	optdepends = python-mistralai: Mistral SDK response adapters
+	source = https://files.pythonhosted.org/packages/7c/e8/69ba3274a38cfb43b4c521d7fed8d4126f5aa347d046c111653841511de3/mistralai_otel_observability-0.6.1.tar.gz
+	b2sums = 9c8517a485dfa3ba3a82eac7a97bb5841b354e223d363521576c7903a48c1e9e69526dcb4cdbe3043b99a1473023442695f69a1a144c1725952de99e7853c251
+
+pkgname = python-mistralai-otel-observability
