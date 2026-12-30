@@ -1,6 +1,6 @@
 pkgbase = iso-commander-bin
 	pkgdesc = The Fastest ISO Manager on the Planet, written in C++
-	pkgver = 8.0.145
+	pkgver = 8.0.147
 	pkgrel = 1
 	url = https://github.com/siyia2/iso-commander
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = iso-commander-bin
 	provides = iso-commander
 	conflicts = iso-commander
 	options = !debug
-	source = isocmd::https://github.com/siyia2/iso-commander/releases/download/v8.0.145/isocmd
-	source = isocmd.1::https://raw.githubusercontent.com/siyia2/iso-commander/refs/tags/v8.0.145/man/isocmd.1
-	source = isocmd.conf.5::https://raw.githubusercontent.com/siyia2/iso-commander/refs/tags/v8.0.145/man/isocmd.conf.5
-	md5sums = 3688badbf51da4a2e264053686dd77f2
-	md5sums = 0fc68c8f75c52c9ecc6b0f1489fca5f2
-	md5sums = 302f2839e1dc80988a6bdbeb26dabd6f
+	source = isocmd::https://github.com/siyia2/iso-commander/releases/download/v8.0.147/isocmd
+	source = isocmd.1::https://raw.githubusercontent.com/siyia2/iso-commander/refs/tags/v8.0.147/man/isocmd.1
+	source = isocmd.conf.5::https://raw.githubusercontent.com/siyia2/iso-commander/refs/tags/v8.0.147/man/isocmd.conf.5
+	md5sums = 00bdcaf4455e2f8ed5815492954f5cb3
+	md5sums = ea3964909bd986ca8900e79ac71cc450
+	md5sums = 9c67367f7ecdf9f63b7e99862ed00b00
 
 pkgname = iso-commander-bin
