@@ -2,7 +2,7 @@
 pkgname=bili-music
 _pkgname='Bili Music'
 _zhsname='午夜黑胶'
-pkgver=2.1.0
+pkgver=2.1.1
 _nodeversion=22
 pkgrel=1
 pkgdesc="A no login, no disk B station music player. Use Bilibili as your music library, listen to music without login, do not have to download.一个免登录、不落盘的 B 站音乐播放器。把哔哩哔哩当作你的曲库，听歌不必登录，不必下载。"
@@ -32,7 +32,7 @@ options=(
 	'!lto'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a3b887720808b1330ebaae24e630df00963b0e1036f74b8446e313dcaf0481f7')
+sha256sums=('06f47425ade63d44b32f1efdada39ab7949d3deebe08b99c4d6d652d6bb28e9b')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }
