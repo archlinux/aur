@@ -2,8 +2,8 @@
 # Contributor: Eric Bélanger <eric@archlinux.org>
 
 pkgname=moc-tomaszg
-pkgver=2.6alpha3.r283.g3dadefe
-_commit=3dadefece49692300dafb339f0246f23a4e4b9e0
+pkgver=2.6alpha3.r3005.r285.ff91772
+_commit=ff9177249273b233f61dc132abbce83e0388a344
 pkgrel=1
 pkgdesc="An ncurses console audio player designed to be powerful and easy to use - upstream fork with experimental features"
 arch=('x86_64')
@@ -31,14 +31,11 @@ optdepends=('faad2: for using the aac plugin'
             'pulse-native-provider: for local PulseAudio playback')
 provides=('moc')
 conflicts=('moc')
-source=("git+https://gitlab.com/tomaszg/mocp.git#commit=${_commit}"
-        fix-aac-year.patch)
-sha256sums=('0981fd8fe31ecd8092f930e4b29d44439771bbe0416f9b0f9756dda63af3c3b2'
-            '803098cb92a32d89d5cad3c4a236df7cd2a14142b2fbb7304335b4252448fd40')
+source=("git+https://gitlab.com/tomaszg/mocp.git#commit=${_commit}")
+sha256sums=('d324b043cd1aa5fa5202876b98f250f14f780ceca9a166495b7d71b57b951bfa')
 
 prepare() {
   cd mocp
-  patch -p1 -i ../fix-aac-year.patch
   cp /usr/share/gettext/config.rpath .
   autoreconf -fi
 }

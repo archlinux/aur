@@ -1,6 +1,6 @@
 pkgbase = moc-tomaszg
 	pkgdesc = An ncurses console audio player designed to be powerful and easy to use - upstream fork with experimental features
-	pkgver = 2.6alpha3.r283.g3dadefe
+	pkgver = 2.6alpha3.r3005.r285.ff91772
 	pkgrel = 1
 	url = https://gitlab.com/tomaszg/mocp
 	arch = x86_64
@@ -49,9 +49,7 @@ pkgbase = moc-tomaszg
 	optdepends = pulse-native-provider: for local PulseAudio playback
 	provides = moc
 	conflicts = moc
-	source = git+https://gitlab.com/tomaszg/mocp.git#commit=3dadefece49692300dafb339f0246f23a4e4b9e0
-	source = fix-aac-year.patch
-	sha256sums = 0981fd8fe31ecd8092f930e4b29d44439771bbe0416f9b0f9756dda63af3c3b2
-	sha256sums = 803098cb92a32d89d5cad3c4a236df7cd2a14142b2fbb7304335b4252448fd40
+	source = git+https://gitlab.com/tomaszg/mocp.git#commit=ff9177249273b233f61dc132abbce83e0388a344
+	sha256sums = d324b043cd1aa5fa5202876b98f250f14f780ceca9a166495b7d71b57b951bfa
 
 pkgname = moc-tomaszg
