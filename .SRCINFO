@@ -1,6 +1,6 @@
 pkgbase = aven-bin
 	pkgdesc = A local-first task manager for power users and agents, with a keyboard-driven TUI
-	pkgver = 0.1.60
+	pkgver = 0.1.61
 	pkgrel = 1
 	url = https://github.com/raine/aven
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = aven-bin
 	provides = aven
 	conflicts = aven
 	options = !debug
-	source = aven-bin-0.1.60-LICENSE::https://raw.githubusercontent.com/raine/aven/v0.1.60/LICENSE
+	source = aven-bin-0.1.61-LICENSE::https://raw.githubusercontent.com/raine/aven/v0.1.61/LICENSE
 	sha256sums = dfc0be306ac621b63914bf0f4854538a2e0a8d09ad24f20e7edd9a80ece241b2
-	source_x86_64 = aven-bin-0.1.60-x86_64.tar.gz::https://github.com/raine/aven/releases/download/v0.1.60/aven-linux-amd64.tar.gz
-	sha256sums_x86_64 = 5cd05ada99b0492c6bb8e162123204eeb481fcbbe3724e7d424e5d01e0ecd362
-	source_aarch64 = aven-bin-0.1.60-aarch64.tar.gz::https://github.com/raine/aven/releases/download/v0.1.60/aven-linux-arm64.tar.gz
-	sha256sums_aarch64 = b6cc8d65113d0d061b6dbafb68fc71aee14c1b54d8f67a4889390f7a06b102e8
+	source_x86_64 = aven-bin-0.1.61-x86_64.tar.gz::https://github.com/raine/aven/releases/download/v0.1.61/aven-linux-amd64.tar.gz
+	sha256sums_x86_64 = a92b6cbb18b7347b4db2329137cc33e401a7258fe1303a7281672a1053a0a9fb
+	source_aarch64 = aven-bin-0.1.61-aarch64.tar.gz::https://github.com/raine/aven/releases/download/v0.1.61/aven-linux-arm64.tar.gz
+	sha256sums_aarch64 = 9d91a9518247142544405c1cd6931b2dbf29748754c121ec7bcc572636a03398
 
 pkgname = aven-bin
