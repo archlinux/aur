@@ -1,13 +1,13 @@
 pkgbase = md4x
 	pkgdesc = Fast and small markdown parser and renderer
 	pkgver = 0.0.25
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/unjs/md4x
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = zig
 	depends = glibc
+	depends = libyaml
 	provides = md4x
 	conflicts = md4x
 	conflicts = md4x-git
