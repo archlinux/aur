@@ -1,7 +1,7 @@
 # Maintainer: knoelli
 
 pkgname=adguard-cli-nightly-bin
-pkgver=1.5.3
+pkgver=1.5.4
 _pkgstatus='nightly.1'
 pkgrel=1
 pkgdesc='Tool to protect against ads, trackers and malicious websites'
@@ -20,7 +20,7 @@ _full_name="${_file}-${pkgver}-${_pkgstatus}-linux-${arch}"
 source=(
 	"https://github.com/AdguardTeam/AdGuardCLI/releases/download/v${pkgver}-${_pkgstatus}/${_full_name}.tar.gz"
 )
-sha256sums=('cd47c6a7e920d54d904e711ad88b25d9ee0622d2d18d671bf28d85dff4b3f14c')
+sha256sums=('6b80ced2d4812a6d7464ff84bc5ea563953ce505ab9ab2c8cf74aa5cd42bacfa')
 
 package() {
     cd "${srcdir}/${_full_name}"
