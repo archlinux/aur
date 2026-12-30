@@ -1,5 +1,5 @@
 pkgname=verdictan-bin
-pkgver=0.6.97
+pkgver=0.6.98
 pkgrel=1
 pkgdesc='Self-hosted AI gateway and CLI for policy enforcement and provider routing'
 arch=('x86_64')
@@ -9,8 +9,8 @@ license=('LicenseRef-Proprietary')
 depends=('glibc' 'gcc-libs')
 provides=("verdictan=$pkgver")
 conflicts=('verdictan')
-source=("verdictan-$pkgver-x86_64.tar.gz::https://github.com/verdictan/packages/releases/download/v0.6.97/verdictan-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('0627e1b5c596b83fb1e7ad06dea0a763f9c492a05ad4514b3b00accb81d06c36')
+source=("verdictan-$pkgver-x86_64.tar.gz::https://github.com/verdictan/packages/releases/download/v0.6.98/verdictan-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums=('a6e7c000c66719412620a45b0efb4e8959a85cf55d8e9e6387da2662994aa20a')
 
 package() {
   cd "$srcdir/verdictan-x86_64-unknown-linux-gnu"
