@@ -3,10 +3,10 @@
 _basename="openrct2"
 _pkgname="${_basename}-appimage"
 _namespace="io.openrct2.${_basename}"
-_version="v0.5.8-104-g2a8856a249"
+_version="v0.5.8-107-g2a772351f4"
 pkgname=${_basename}-appimage
 pkgdesc="Develop appimages for OpenRCT2"
-pkgver=0.5.8.104
+pkgver=0.5.8.107
 pkgrel=1
 provides=("${pkgname}")
 conflicts=("${pkgname}")
@@ -15,7 +15,7 @@ arch=("x86_64")
 license=("GPL3")
 _appimage="${_basename}-${pkgver}.AppImage"
 source=("${_appimage}"::"https://github.com/OpenRCT2/OpenRCT2-binaries/releases/download/${_version}/OpenRCT2-${_version}-linux-x86_64.AppImage")
-sha256sums=('866aa74610a433fa54d1080d3fd95cfec1056fa23f0a5ed791d9433a7cfaebe1')
+sha256sums=('88dc7ec3bd71f99a502217abcebc4493ccd13830cf137ce5e6195a4808a6d2b7')
 options=(!strip)
 
 prepare() {
