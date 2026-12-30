@@ -4,7 +4,7 @@
 
 _name=dblab
 pkgname=${_name}-bin
-pkgver=0.55.3
+pkgver=0.56.0
 pkgrel=1
 pkgdesc="Interactive client for PostgreSQL, MySQL, SQLite3, Oracle and SQL Server"
 provides=("${_name}")
@@ -14,8 +14,8 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/danvergara/dblab"
 source_x86_64=("${_name}_${pkgver}_${arch[0]}.tgz::${url}/releases/download/v${pkgver}/${_name}_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${_name}_${pkgver}_${arch[1]}.tgz::${url}/releases/download/v${pkgver}/${_name}_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('c5e4659e103b8a159fedd03e36bfb61f03195af5608f85e4b37b6f2188d6fdea')
-sha256sums_aarch64=('d9f12eb4dee8ea8b20f78d39b45e65b42b8962a906c958beb9dda2402878ac5d')
+sha256sums_x86_64=('abdb1844669771da6fa62b54e242d6041b679f398c2a40bad68bb4a421756010')
+sha256sums_aarch64=('5f1eb9c5ca3d036880a84cc12b785050cb92ccd136e52e508a8655a1ab2c4b7c')
 
 package() {
     install -Dm 0755 ${_name} ${pkgdir}/usr/bin/${_name}
