@@ -1,0 +1,13 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 3f07337..97e927d 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -427,7 +427,7 @@ install(FILES
+ 
+ set(PC_LIBS_PRIVATE ${CMAKE_CXX_IMPLICIT_LINK_LIBRARIES})
+ if (M_LIBRARY)
+-	list(APPEND PC_LIBS_PRIVATE ${M_LIBRARY})
++	list(APPEND PC_LIBS_PRIVATE m)
+ endif ()
+ if (BLOCKS_RUNTIME_LIBRARY)
+ 	list(APPEND PC_LIBS_PRIVATE ${BLOCKS_RUNTIME_LIBRARY})
