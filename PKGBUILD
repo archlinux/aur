@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="CLI for generating shareable URLs to files in hosted git repositories"
 
-pkgver=0.3.13
+pkgver=0.3.14
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -33,7 +33,7 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 sha256sums=('c139983ba9f5eca5b32fb3ec82c47c8e975217d12c91374fe39bb45152fd7050'
             '2e3c1c45ed89c6fda62e5aaf3c384e0f81914fc36f544c3d0b464f4780056258'
             '4585d5ebf5a02fa94dc591f0e9f2d2506dd115018cb83791352baa7b714f041b')
-sha256sums_x86_64=('5760e4373db7b1196d64040537ccc3daa999b8117a5c3c176fbb0adf049c7baf')
+sha256sums_x86_64=('0a071f8dfc15805447badab812bb06846865da46acf0505845dec6130c3a3561')
 
 
 package() {
