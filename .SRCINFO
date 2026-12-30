@@ -1,14 +1,19 @@
 pkgbase = stardust-xr-atmosphere
 	pkgdesc = 3D environment/homespace client for Stardust XR
-	pkgver = 0.51.1
-	pkgrel = 0
-	url = https://github.com/StardustXR/atmosphere
+	pkgver = 0.53.0
+	pkgrel = 1
+	url = https://github.com/StardustXR/atmosphere/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
-	source = git+https://github.com/StardustXR/atmosphere.git#tag=0.51.1
-	sha256sums = SKIP
+	depends = glibc
+	depends = libgcc
+	depends = stardust-xr-server
+	options = !lto
+	options = !debug
+	source = stardust-xr-atmosphere-0.53.0.tar.gz::https://github.com/StardustXR/atmosphere/archive/refs/tags/0.53.0.tar.gz
+	sha256sums = 413853dafb8c0684563e92b09f61db33f6b1460b16ad9a128c551048fd388ebd
 
 pkgname = stardust-xr-atmosphere
