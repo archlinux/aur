@@ -1,0 +1,21 @@
+pkgbase = skwd-drawing-model-light
+	pkgdesc = Lighter drawing models for Skwd Deck that run on the processor
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/liixini/skwd-drawing-model-light
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	makedepends = jq
+	depends = gcc-libs
+	depends = glibc
+	depends = skwd-deck>=1.0.0_beta.27
+	depends = skwd-lens-model>=1.0.0
+	depends = skwd-lens-model<1.1.0
+	depends = vulkan-icd-loader
+	options = !strip
+	options = !debug
+	source = skwd-drawing-model-light-1.0.1.tar.xz::https://github.com/liixini/skwd-wall/releases/download/v1.0.1/skwd-drawing-model-light-1.0.1.tar.xz
+	sha256sums = a01b70806623d1295a72ea8e3a9a04e80a2030703a929caa15d8370c4c265944
+
+pkgname = skwd-drawing-model-light
