@@ -1,6 +1,6 @@
 # Maintainer: Clemens Brunner <clemens dot brunner at gmail dot com>
 pkgname=python-biosig
-pkgver=3.9.7
+pkgver=4.0.6
 pkgrel=1
 pkgdesc="Python module for reading and writing routines for different biosignal data formats"
 arch=('i686' 'x86_64')
@@ -17,9 +17,9 @@ backup=()
 options=()
 install=
 changelog=
-source=(https://sourceforge.net/projects/biosig/files/BioSig%20for%20C_C%2B%2B/src/biosig-$pkgver.src.tar.xz)
+source=(https://sourceforge.net/projects/biosig/files/BioSig%20for%20C_C%2B%2B/src/biosig-4.0.6.src.tar.xz)
 noextract=()
-sha1sums=('1daf1c66ba8df1c21a50520f070cd1911a55d675')
+sha256sums=('4988d7804cc90c783335e5d70bdde3a5e2c9497f09e3b134a530b4ddcc7d337c')
 
 build() {
   cd "$srcdir/biosig-$pkgver"
