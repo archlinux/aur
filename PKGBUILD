@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=cc-multitool-git
 _pkgname=cc-multitool
-pkgver=0.2.0_r1_g08eee36
+pkgver=0.2.0_r2_gcc89cbd
 pkgrel=1
 pkgdesc='Installer for a way to use Claude Code: preferences, hooks, skills and settings from a menu (git version)'
 arch=('x86_64' 'aarch64')
