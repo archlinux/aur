@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ecubus-pro-bin
-_tagname=0.8.70
+_tagname=0.8.71
 pkgver=${_tagname//-/_}
 pkgrel=1
 pkgdesc="A powerful automotive ECU development tool Easy of use, Cross platform, Multi dongle, Powerful script ability, CLI support"
@@ -85,7 +85,7 @@ options=(!debug !strip)
 install=
 _pkgname=EcuBus-Pro
 source=("${_pkgname}_${pkgver}_amd64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('7c07e60e821222351e89a1ed1d24278d5b2a74fa761a7147314adf3b946f1385')
+sha256sums=('bcecb4eea73949c0e6730dfe5797851b74ab98bb18bf1089a38040bf0ee52484')
 noextract=("${_pkgname}_${pkgver}_amd64.deb")
 
 package() {

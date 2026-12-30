@@ -1,6 +1,6 @@
 pkgbase = ecubus-pro-bin
 	pkgdesc = A powerful automotive ECU development tool Easy of use, Cross platform, Multi dongle, Powerful script ability, CLI support
-	pkgver = 0.8.70
+	pkgver = 0.8.71
 	pkgrel = 1
 	url = https://github.com/ecubus/EcuBus-Pro
 	arch = x86_64
@@ -70,10 +70,10 @@ pkgbase = ecubus-pro-bin
 	depends = python-udsoncan
 	provides = ecubus-pro
 	conflicts = ecubus-pro
-	noextract = EcuBus-Pro_0.8.70_amd64.deb
+	noextract = EcuBus-Pro_0.8.71_amd64.deb
 	options = !debug
 	options = !strip
-	source = EcuBus-Pro_0.8.70_amd64.deb::https://github.com/ecubus/EcuBus-Pro/releases/download/v0.8.70/EcuBus-Pro_0.8.70_amd64.deb
-	sha256sums = 7c07e60e821222351e89a1ed1d24278d5b2a74fa761a7147314adf3b946f1385
+	source = EcuBus-Pro_0.8.71_amd64.deb::https://github.com/ecubus/EcuBus-Pro/releases/download/v0.8.71/EcuBus-Pro_0.8.71_amd64.deb
+	sha256sums = bcecb4eea73949c0e6730dfe5797851b74ab98bb18bf1089a38040bf0ee52484
 
 pkgname = ecubus-pro-bin
