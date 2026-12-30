@@ -5,7 +5,7 @@
 # this file and on ../vgshell/PKGBUILD. makepkg rewrites pkgver from pkgver().
 
 pkgname=vgshell-git
-pkgver=0.1.4.r1213.gde75147
+pkgver=0.1.4.r1264.g19132fe
 pkgrel=1
 pkgdesc='Desktop shell for Hyprland, built on Quickshell (development version)'
 arch=('any')
@@ -122,6 +122,9 @@ optdepends=(
   'inotify-tools: notices when a copy starts in the Local Sync plugin'
   'rsync: runs the sync jobs that copy with rsync in the Local Sync plugin'
   'unison: runs the two-way sync jobs that use Unison in the Local Sync plugin'
+  'avahi: finds TVs on the network for Screen mirroring'
+  'cast-helper: shares your screen with Google Cast TVs'
+  'doubletake: shares your screen with AirPlay TVs'
 )
 makedepends=('git' 'qt6-shadertools')
 install=vgshell-git.install
