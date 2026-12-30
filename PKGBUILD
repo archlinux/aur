@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=hihat
-pkgver=2.9.4
+pkgver=2.10.2
 _electronversion=42
 _nodeversion=24
 pkgrel=1
@@ -23,7 +23,7 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('0a6b6a43e57ee6fd1515e44cb5082dc6366d4c0ba21b750bdfdf2265c0f81b6c'
+sha256sums=('453867d210c0681bc4ec9ef34aee4e3f2fdaa38dbdd9c8572b2449c5175b5567'
             '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
             '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 _get_project_dir() {
