@@ -12,6 +12,6 @@ pkgbase = marktext-rs-bin
 	options = !strip
 	options = !debug
 	source_x86_64 = marktext-rs-0.3.5-x86_64.tar.gz::https://github.com/zsh-ncursed/marktext-rs/releases/download/v0.3.5/marktext-rs-0.3.5-x86_64.tar.gz
-	sha256sums_x86_64 = b911815e87ca66725c3cf8780c76ac48fee977bc1f9e661e9137ed4f8df91857
+	sha256sums_x86_64 = bda1323ff50363f3b3f7d88d0590fa25dfed351b06ade9a366c38235e64d0d2c
 
 pkgname = marktext-rs-bin
