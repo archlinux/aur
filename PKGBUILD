@@ -1,6 +1,6 @@
 # Maintainer: Joop Kiefte <ikojba at gmail dot com>
 pkgname=accolade
-pkgver=0.43.1
+pkgver=0.43.2
 pkgrel=1
 pkgdesc="Screenplay editor for Fountain, with PDF/HTML/FDX export"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'hicolor-icon-theme' 'libgl' 'libx11' 'libxcursor' 'libxrandr' 
 makedepends=('go' 'pkgconf' 'mesa')
 conflicts=('accolade-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9fad192ee730262d66a6b191ab3ffbdbee0fb930f56c3c9e889428276bae4ba6')
+sha256sums=('f2a1d967bdae7dc6490777993fe905c853e2b9429bed94b21290720e035d9482')
 
 prepare() {
   cd "$pkgname-$pkgver"
