@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=vglog-filter
-pkgver=11.0.0
+pkgver=11.0.1
 pkgrel=1
 pkgdesc='Filter Valgrind, AddressSanitizer and LeakSanitizer logs, with diffs and reports'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,9 @@ license=('GPL-3.0-or-later')
 validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
 depends=('glibc' 'libstdc++')
 makedepends=('cmake')
-source=("https://github.com/eserlxl/vglog-filter/releases/download/v11.0.0/vglog-filter-11.0.0.tar.gz" "https://github.com/eserlxl/vglog-filter/releases/download/v11.0.0/vglog-filter-11.0.0.tar.gz.sig")
-b2sums=('7aeff08f5e3183361858772f9fc5a7c60693d4c6b0db4b4dc081177456052a5931171937ea573bfd01217a3e993765496fb4c0898fc5dfa740a25670fa7a1dde'
+optdepends=('gzip: read and write .gz files' 'zstd: read and write .zst files')
+source=("https://github.com/eserlxl/vglog-filter/releases/download/v11.0.1/vglog-filter-11.0.1.tar.gz" "https://github.com/eserlxl/vglog-filter/releases/download/v11.0.1/vglog-filter-11.0.1.tar.gz.sig")
+b2sums=('694e74cf1ac22c36be0fcd54ef26f7760c8486469db486f925ed9dd6abeebe745707b44331f0d8141fff5bf4ca215092c041a0911df744eaf52bae8fd4e5e838'
         'SKIP')
 
 build() {

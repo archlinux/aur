@@ -1,6 +1,6 @@
 pkgbase = vglog-filter
 	pkgdesc = Filter Valgrind, AddressSanitizer and LeakSanitizer logs, with diffs and reports
-	pkgver = 11.0.0
+	pkgver = 11.0.1
 	pkgrel = 1
 	url = https://github.com/eserlxl/vglog-filter
 	arch = x86_64
@@ -9,10 +9,12 @@ pkgbase = vglog-filter
 	makedepends = cmake
 	depends = glibc
 	depends = libstdc++
-	source = https://github.com/eserlxl/vglog-filter/releases/download/v11.0.0/vglog-filter-11.0.0.tar.gz
-	source = https://github.com/eserlxl/vglog-filter/releases/download/v11.0.0/vglog-filter-11.0.0.tar.gz.sig
+	optdepends = gzip: read and write .gz files
+	optdepends = zstd: read and write .zst files
+	source = https://github.com/eserlxl/vglog-filter/releases/download/v11.0.1/vglog-filter-11.0.1.tar.gz
+	source = https://github.com/eserlxl/vglog-filter/releases/download/v11.0.1/vglog-filter-11.0.1.tar.gz.sig
 	validpgpkeys = 2B0541BF62E91D538C55739DF677BC1E3BD7246E
-	b2sums = 7aeff08f5e3183361858772f9fc5a7c60693d4c6b0db4b4dc081177456052a5931171937ea573bfd01217a3e993765496fb4c0898fc5dfa740a25670fa7a1dde
+	b2sums = 694e74cf1ac22c36be0fcd54ef26f7760c8486469db486f925ed9dd6abeebe745707b44331f0d8141fff5bf4ca215092c041a0911df744eaf52bae8fd4e5e838
 	b2sums = SKIP
 
 pkgname = vglog-filter
