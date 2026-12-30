@@ -1,9 +1,9 @@
 # Maintainer: Wabuo <6383080+Wabuo@users.noreply.github.com>
-# Contributor: Samuel Bachmann <samuel.bachmann@gmail.com>
+# Contributor: Samuel Bachmann <samuel.bachmann@gmail.com> (upstream developer)
 pkgname=dropshade-bin
 _name=dropshade
-pkgver=0.18.2 # x-release-please-version
-pkgrel=1
+pkgver=0.18.2
+pkgrel=2
 pkgdesc="A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering."
 arch=('x86_64' 'aarch64')
 url="https://github.com/samuelba/dropshade"
