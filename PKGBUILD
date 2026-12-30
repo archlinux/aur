@@ -2,7 +2,7 @@
 
 pkgbase=immich-public-proxy
 pkgname=(immich-public-proxy immich-public-proxy-upload)
-pkgver=4.2.0
+pkgver=4.3.2
 pkgrel=1
 pkgdesc='Share Immich photos and albums publicly without exposing your Immich instance'
 arch=('any')
@@ -15,7 +15,7 @@ source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'immich-public-proxy-upload.service'
         'immich-public-proxy.env'
         'immich-public-proxy-upload.env')
-sha256sums=('766aa9fbb2ecf1712aedf44e13fdc63cf40f1bc94e985c3c46fa8e9b5a2a7a3f'
+sha256sums=('392a971ba5a96217dedfadc2f311e5979dafe608f87973dc66cbd995cbb067d1'
             '6734e1ae8f507fc9c0bba211d057fa130d7b22102a03ac2b7b1b4350fc4ef629'
             'e530739d37990ec767dd8bbbebb5040bbc95ff22e08cad6c5acf48078e6d63bd'
             'e27b4e6b775d425d9ce86a2d1564119ac26b96dd3bc9f65db70de9b4ea2dca24'
