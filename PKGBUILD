@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=uu-remote-bin
-pkgver=0.2.90
+pkgver=0.2.97
 pkgrel=1
 pkgdesc="非官方 UU 远程 Linux 被控端，纯 Rust 实现，可用官方客户端远程控制 Linux 桌面"
 arch=('x86_64')
@@ -29,7 +29,7 @@ source_x86_64=("uu-remote-linux-v${pkgver}-x86_64-linux.tar.gz::https://github.c
 sha256sums=('910d0627d7b1b7edc2408d9def0dacecf92db01e43c094f10f250a22e7efbdc6'
             'ee8a778fe9367f1dffe2482940b70ec627e414dcaa409731560cd37481ed4feb'
             '822b332b88276aba6b91997a17c543e2d77656cbbfbda65dab0b1f827efe8b03')
-sha256sums_x86_64=('13e42839a6ec78afce2b99ac31d25374f1ea4f30e0a19576c335b1f6cfb6e737')
+sha256sums_x86_64=('3560ded9ef5890f6ebdef2f15c24ac245706235e3bbe479ea7a177e7e307c132')
 
 package() {
     local _dir="uu-remote-linux-v${pkgver}-x86_64-linux"
