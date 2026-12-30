@@ -3,12 +3,12 @@
 pkgname=aevol
 pkgver=9.4.0
 _tag=${pkgver}
-pkgrel=1
+pkgrel=3
 pkgdesc="an open-source digital genetics platform that captures the evolutionary process"
 arch=('x86_64')
 url="https://www.aevol.fr/"
 license=('GPL-3.0-only')
-depends=('boost-libs' 'glibc' 'gcc-libs' 'zlib' 'openmp' 'libx11')
+depends=('boost-libs' 'glibc' 'libgcc' 'libstdc++' 'zlib' 'openmp' 'libx11')
 makedepends=('boost' 'cmake' 'git' 'python' 'clang')
 
 source=("$pkgname-$pkgver::git+https://gitlab.inria.fr/aevol/aevol.git#tag=${_tag}"
