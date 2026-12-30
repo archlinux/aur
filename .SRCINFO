@@ -1,12 +1,13 @@
 pkgbase = ps3netsrv
 	pkgdesc = PS3 Net Server (mod by aldostools)
 	pkgver = 20261110
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/aldostools/ps3netsrv
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = meson
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = mbedtls3
 	backup = etc/conf.d/ps3netsrv
 	source = https://github.com/aldostools/ps3netsrv/archive/20261110/ps3netsrv-20261110.tar.gz
