@@ -5,7 +5,7 @@ _pkgauthor=cooklang
 _pkgname=cookcli
 _appname=cook
 pkgname=${_pkgname}-bin
-pkgver=0.44.0
+pkgver=0.45.0
 pkgrel=1
 pkgdesc="Command line program which provides a suite of tools to create shopping lists and maintain recipes."
 
@@ -27,12 +27,12 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/v
 source_i686=("${_appname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/v${pkgver}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
 source_aarch64=("${_appname}-${arch[2]}-${pkgver}.tgz::${url}/releases/download/v${pkgver}/${_appname}-${pkgver}-${_barch[2]}.tar.gz")
 sha256sums=('af27681b98fd4549e7966762a119a1bd90c5ea547b42964da2407d7678dc6ddf'
-            'f2180f152aac082d564b5df811d59719e1c384ae76a6a3025c5dae430ccc6269'
-            'ab4bb21128d3c3a5d0fe9699efb27166f4d686682b8036dff30a5d70f74a718c'
+            'a54e61c34ea65eda6d9532872c2338db095317fc452b19c42515f9cc2d906cc8'
+            '0916174873caade574860c8fd5f63d0d40ea2c48b7b7557e5d4927790707b525'
             '4f6e8d546735542d5ca9fe8d9120146e31e7b2d558ffd9f5a22af08c9183e0a8')
-sha256sums_x86_64=('7178e8125a087349e523d8f146c37b7749a21199c90d9891c565275f97081cbf')
-sha256sums_i686=('56f300e64a671650fb6251c5575d40a622d10f4bcd1baa8273493ddfcd87e646')
-sha256sums_aarch64=('a025169958c7a0c71d75c638901c7134f1b2c3993c372167287151d58109705a')
+sha256sums_x86_64=('cd4939d633c363737217dd3a1e3b91fe79cc175a7f53765c65c2a1144f4c0bef')
+sha256sums_i686=('691ec9896a125ab8704f6b23ac43a65bfc1da5c5c90385515e34e03b10a6ec2c')
+sha256sums_aarch64=('f8cd875609ca17855782b83ce4faa2f3179c1bd9a62bd57ae742537246aa5c43')
 
 package() {
 	cd "${srcdir}/" || exit
