@@ -1,0 +1,18 @@
+pkgbase = faad2-hdc
+	pkgdesc = FAAD2 with the HDC patch (libfaad_hdc.so) for HD Radio sound in OnAir
+	pkgver = 2.11.2
+	pkgrel = 1
+	url = https://github.com/theori-io/nrsc5
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later
+	makedepends = cmake
+	depends = glibc
+	options = !lto
+	options = !debug
+	source = faad2-2.11.2.tar.gz::https://github.com/knik0/faad2/archive/refs/tags/2.11.2.tar.gz
+	source = nrsc5-5c0de4d593defb94d03896fa4798b8ab20bf448b.tar.gz::https://github.com/theori-io/nrsc5/archive/5c0de4d593defb94d03896fa4798b8ab20bf448b.tar.gz
+	sha256sums = 3fcbd305e4abd34768c62050e18ca0986f7d9c5eca343fb98275418013065c0e
+	sha256sums = 4ab4c5c5baf34977a377eaa806cf02b9f50a65a5a28682406ca462f8a62b2d95
+
+pkgname = faad2-hdc
