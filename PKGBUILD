@@ -1,4 +1,5 @@
-# Maintainer: Alexandre Demers <alexandre.f.demers@gmail.com>
+# Maintainer: Gijs Vermeulen <gijsvrm at gmail dot com>
+# Contributor: Alexandre Demers <alexandre.f.demers@gmail.com>
 # Contributor: Maxime Gauduin <alucryd@archlinux.org>
 # Contributor: Gustavo Alvarez <sl1pkn07@gmail.com>
 
@@ -10,7 +11,7 @@ pkgdesc='MP4 muxer and other tools'
 arch=('x86_64')
 url='https://github.com/l-smash/l-smash'
 license=('custom')
-depends=( 'lib32-glibc' 'l-smash')
+depends=('lib32-gcc-libs' 'lib32-glibc' 'l-smash') # timelineeditor uses libgcc_s
 provides=('liblsmash.so')
 source=("l-smash-${pkgver}.tar.gz::https://github.com/l-smash/l-smash/archive/v${pkgver}.tar.gz")
 sha256sums=('e6f7c31de684f4b89ee27e5cd6262bf96f2a5b117ba938d2d606cf6220f05935')

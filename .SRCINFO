@@ -5,6 +5,7 @@ pkgbase = lib32-l-smash
 	url = https://github.com/l-smash/l-smash
 	arch = x86_64
 	license = custom
+	depends = lib32-gcc-libs
 	depends = lib32-glibc
 	depends = l-smash
 	provides = liblsmash.so
@@ -12,4 +13,3 @@ pkgbase = lib32-l-smash
 	sha256sums = e6f7c31de684f4b89ee27e5cd6262bf96f2a5b117ba938d2d606cf6220f05935
 
 pkgname = lib32-l-smash
-
