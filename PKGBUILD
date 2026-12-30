@@ -3,7 +3,7 @@
 
 pkgname=stringtie
 pkgver=3.0.3
-pkgrel=1
+pkgrel=3
 pkgdesc="A fast and highly efficient assembler of RNA-Seq\
  alignments into potential transcripts"
 
@@ -12,10 +12,10 @@ arch=('x86_64')
 
 license=('MIT')
 makedepends=('gcc' 'make' 'git')
-depends=('gcc-libs' 'zlib')
+depends=('libgcc' 'libstdc++' 'zlib')
 
 source=("http://ccb.jhu.edu/software/$pkgname/dl/$pkgname-$pkgver.tar.gz")
-sha256sums=('ccb653eca9df3982b2f62b5f2de5ad36aeb0cf8de42cbc5c400e1cbbf94c5427')
+sha256sums=('c33cf39a1a36e8e0a808b419a67d57f1744fd8141b30a85162c4d19dd9d36d42')
 
 build() {
   cd $pkgname-$pkgver/
