@@ -6,9 +6,8 @@
 # Contributor: Brad Fanella <bradfanellaat archlinux dot us>
 
 pkgname=eric
-_name=eric_ide
-pkgver=26.12
-_pkgver="$(sed 's/\([0-9]\+\)\.\([0-9]\)\b/\1.0\2/g' <<<"${pkgver}")"
+_name="${pkgname}_ide"
+pkgver=27.1
 pkgrel=1
 pkgdesc="A full-featured Python editor and IDE"
 arch=('any')
@@ -40,7 +39,7 @@ depends=('python'
          'qt6-websockets')
 makedepends=('mercurial' 'python-build' 'python-installer' 'python-setuptools')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('540fa3efe2dadd2d1372a1f3289354da7c68fee1eccb33d600234a13bc3d600b')
+sha256sums=('08e8dc0a303eb52eb23feca71c3fc382107341a29a03e3b7c423b2ea380bf7ab')
 
 build() {
     cd "${_name}-${pkgver}"

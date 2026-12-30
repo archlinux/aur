@@ -1,6 +1,6 @@
 pkgbase = eric
 	pkgdesc = A full-featured Python editor and IDE
-	pkgver = 26.12
+	pkgver = 27.1
 	pkgrel = 1
 	url = https://eric-ide.python-projects.org/
 	arch = any
@@ -33,7 +33,7 @@ pkgbase = eric
 	depends = qt6-serialport
 	depends = qt6-tools
 	depends = qt6-websockets
-	source = https://files.pythonhosted.org/packages/source/e/eric_ide/eric_ide-26.12.tar.gz
-	sha256sums = 540fa3efe2dadd2d1372a1f3289354da7c68fee1eccb33d600234a13bc3d600b
+	source = https://files.pythonhosted.org/packages/source/e/eric_ide/eric_ide-27.1.tar.gz
+	sha256sums = 08e8dc0a303eb52eb23feca71c3fc382107341a29a03e3b7c423b2ea380bf7ab
 
 pkgname = eric
