@@ -3,8 +3,8 @@
 pkgname=quark-ide-git
 _pkgname=quark-ide
 _gitname=Quark
-pkgver=r37.ff32c1d
-pkgrel=2
+pkgver=0.2.0.r4.g97391fb
+pkgrel=1
 pkgdesc='A batteries-included IDE written in Rust with Tauri, Leptos, and Tailwind CSS'
 arch=('x86_64' 'aarch64')
 url='https://github.com/JamesClarke7283/Quark'
@@ -32,6 +32,8 @@ makedepends=(
 )
 optdepends=(
   'bun: Running, testing, and debugging JavaScript and TypeScript'
+  'claude-code: Working with Claude Code in the assistant (AUR)'
+  'codelldb: Debugging Rust and native programs with CodeLLDB (AUR)'
   'delve: Debugging Go programs'
   'gdb: Debugging Rust and native programs'
   'git: Source control network operations, commits, and stashes'
@@ -39,9 +41,19 @@ optdepends=(
   'gopls: Go language intelligence, linting, and formatting'
   'lldb: Debugging Rust and native programs with lldb-dap'
   'nodejs: Running, testing, and debugging JavaScript and TypeScript'
+  'npm: Fetching the Claude Code and Codex adapters and MCP servers with npx'
   'ollama: Running local AI models for the assistant'
+  'openai-codex: Working with Codex in the assistant'
+  'procps-ng: Ending everything a debugged program started'
+  'pyright: Type-aware Python language intelligence (alternative to ty)'
   'python: Running and testing Python projects'
+  'python-debugpy: Debugging programs that run on the system Python'
+  'rust: Building, running, testing, and linting Rust projects'
   'rust-analyzer: Rust language intelligence'
+  'rustup: Alternative to rust and rust-analyzer, with a choice of toolchains'
+  'ty: Type-aware Python language intelligence'
+  'typescript-language-server: Type-aware JavaScript and TypeScript language intelligence'
+  'uv: Managing Python environments and running MCP servers with uvx'
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
