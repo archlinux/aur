@@ -27,8 +27,8 @@ if [ "$ACTIVE" = "1" ] && [ "$DISPLAY_PRIMARY" = "1" ] && [ -n "$CARDS" ]; then
     printf 'KWIN_DRM_DEVICES=%s\n' "$CARDS"
     printf 'KWIN_DISABLE_UDMABUF_IMPORT=1\n'
     printf 'XWAYLAND_NO_GLAMOR=1\n'
-    printf 'ELECTRON_EXTRA_ARGS=--disable-features=WaylandSyncobj\n'
-    printf 'CHROMIUM_FLAGS=--disable-features=WaylandSyncobj\n'
+    printf 'ELECTRON_EXTRA_ARGS=--disable-features=WaylandSyncobj,AcceleratedVideoDecodeLinuxZeroCopyGL\n'
+    printf 'CHROMIUM_FLAGS=--disable-features=WaylandSyncobj,AcceleratedVideoDecodeLinuxZeroCopyGL\n'
 elif [ "$ACTIVE" = "0" ] && [ "$MODULE_LOADED" = "1" ]; then
     # Fallback forced while mtgpu kernel module remains bound to card0:
     # force software QPainter compositing in KWin so desktop stays usable without mtgpu EGL.

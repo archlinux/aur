@@ -55,13 +55,16 @@ cmd_doctor() {
     local f
     for f in \
         /usr/lib/mthreads/egl/libEGL_mtgpu_guard.so \
+        /usr/lib/mthreads/egl/libEGL_s30_wayland.so.0 \
         /usr/lib/mthreads/egl/libEGL_mtt_mesa_guard.so \
+        /usr/lib/libmtgpu_wsi_dmabuf.so \
         /usr/lib/mthreads/egl/libVK_MT_guard.so \
         /usr/lib/mthreads/egl/libmtgpu_pipewire_guard.so \
         /usr/lib/dri/mtgpu_drv_video.so \
         /usr/share/glvnd/egl_vendor.d/00_mtgpu.json \
-        /usr/share/glvnd/egl_vendor.d/50_mtt_mesa.json \
-        /usr/share/vulkan/icd.d/musaicdconf.json; do
+        /usr/share/glvnd/egl_vendor.d/40_mtt_mesa.json \
+        /usr/share/vulkan/icd.d/musaicdconf.json \
+        /etc/musa.ini; do
         if [ -e "$f" ]; then
             echo "  [OK] $f"
         else

@@ -3,7 +3,7 @@
 
 pkgname=mtgpu-s30-userland
 pkgver=3.1.0
-pkgrel=9
+pkgrel=11
 pkgdesc='Moore Threads MTT S30 userland graphics and compute drivers (OpenGL, Vulkan, VA-API, MUSA)'
 arch=('x86_64')
 install='mtgpu-s30-userland.install'
@@ -11,6 +11,7 @@ url='https://github.com/QuietCompass/mtt-s30-arch'
 license=('LicenseRef-MooreThreads' 'MIT' 'LGPL-2.1-or-later')
 depends=(
     'libdrm'
+    'mesa'
     'libglvnd'
     'vulkan-icd-loader'
     'wayland'
@@ -19,6 +20,9 @@ depends=(
     'libxcb'
 )
 makedepends=(
+    'patchelf'
+    'wayland-protocols'
+    'python'
     'cmake'
     'extra-cmake-modules'
     'libksysguard'
@@ -32,6 +36,7 @@ optdepends=(
 )
 provides=('vulkan-driver')
 conflicts=('mtgpu-userland')
+backup=('etc/musa.ini')
 options=('!strip' '!debug')
 source=(
     "musa_3.1.0-pc_x86.deb::https://github.com/QuietCompass/mtt-s30-arch/releases/download/v3.1.0/musa_3.1.0-pc_x86.deb"
@@ -39,10 +44,11 @@ source=(
     "libEGL_mesa.so.0::https://github.com/QuietCompass/mtt-s30-arch/releases/download/v3.1.0/libEGL_mesa.so.0"
     "libglapi.so.0::https://github.com/QuietCompass/mtt-s30-arch/releases/download/v3.1.0/libglapi.so.0"
     '00_mtgpu.json'
-    '50_mtt_mesa.json'
+    '40_mtt_mesa.json'
     'musaicdconf.json'
     '70-mtgpu.rules'
     'chromium-flags.conf'
+    'musa.ini'
     'ksystemstats-plugin.tar.gz'
     'mtgpu-guards.tar.gz'
     'mtgpu-env-probe'
@@ -61,15 +67,16 @@ sha256sums=('04c286ba452fe0cfbea2c47465f0c48b0659c09b896f05f363feba680dd8efda'
             'a675353f7c0b64ab31b26ad206113015329a1d81ebdc41909e17490bea44871c'
             '7a352303892a9f4489dfc283aebda7d4d69ef94740591e3c233cd9ac4ef4eeef'
             '0435a924991e6e0a4e75f4fd9534195c5927026766bad3863de515bffdc05be8'
-            '434c9f3309436f92abd3a8b02a4a128e13883ca8b12d146931db5925a91bb6d9'
+            'b051fa82c4973bb93d3737cdf62caf1fe57f9b40109e1929e7768f6c9d90c745'
+            '524b4efb5fe5c03beba705ee4fd7e3b413df1ad743542b19778da835ade98845'
             '11716f9be8035f185aa4a5ac8fac71bc3bc3fb6e2e13ab0986ec37a4a9c712cb'
-            '2e1eedbf67845806223c21c897e9a038da51ddc0c84235e469d505659df4e72b'
+            '0d0424942c942685ae9a68d924cd86418f1be9f71dee0221b2fac581f2766195'
             'd75046f39628fbbe72df4763ef3b9f5a3bcba479a1e08c74561b7bf8d560611c'
-            '8872d65ea147f6d9b684f3e814344460d832a6078c3424ad840c7a916b19ac41'
+            'b64d29979725c17fc3b61324a94d390528876668432aa33a88c5e8dbcb042cc4'
             'c25240c1a7946880d049f54eaf885182b5530281fec51b9f95eebdf802ded19a'
             'add2149912e2c83bdb1671ba1eca9260988eb8c2ecbb8c77ed9a511758e865dd'
             'd716390014d923fb9a292dce9596d8b43967712f216b348001930832d140e935'
-            'c54da8b39787eeaa5a381b35386df47fe2a56b992ac2fcca84ba70069ec9202b')
+            'c0d8fae5f2c85f0c94fbd2cbf927fd1598922831de8d5416b4a2bc56d4401451')
 
 prepare() {
     rm -rf "$srcdir/deb-data"
@@ -80,6 +87,12 @@ prepare() {
     # Repair WaylandSwapChain destructor double-free in-place
     python3 "$srcdir/repair-mtgpu-dri.py" \
         "$srcdir/deb-data/usr/lib/x86_64-linux-gnu/dri/mtgpu_dri.so"
+    # Repair Wayland Vulkan WSI device discovery on compositors without wl_drm
+    python3 "$srcdir/mtgpu-guards/wsi/repair-mtgpu-wsi.py" \
+        "$srcdir/deb-data/usr/lib/x86_64-linux-gnu/libmusa_mesa_wsi.so.0.0.0"
+    # Build private Wayland EGL bridge bound to libglapi_musa.so.0
+    bash "$srcdir/mtgpu-guards/repair-egl-bridge.sh" \
+        "$srcdir/libEGL_mesa.so.0" "$srcdir/libEGL_s30_wayland.so.0"
 }
 
 build() {
@@ -91,6 +104,13 @@ build() {
     make -C "$srcdir/mtgpu-guards"
 }
 
+check() {
+    make -C "$srcdir/mtgpu-guards" check-kwin check-wait
+    make -C "$srcdir/mtgpu-guards/wsi" check
+    test "$(patchelf --print-soname "$srcdir/libEGL_s30_wayland.so.0")" = libEGL_s30_wayland.so.0
+    patchelf --print-needed "$srcdir/libEGL_s30_wayland.so.0" | grep -Fx libglapi_musa.so.0
+}
+
 package() {
     local deb="$srcdir/deb-data"
 
@@ -98,6 +118,7 @@ package() {
     install -d "$pkgdir/usr/lib"
     find "$deb/usr/lib/x86_64-linux-gnu" -maxdepth 1 \( -type f -o -type l \) -name "*.so*" \
         -exec cp -P -t "$pkgdir/usr/lib" {} +
+    install -m755 "$srcdir/mtgpu-guards/wsi/libmtgpu_wsi_dmabuf.so" "$pkgdir/usr/lib/"
 
     # MUSA runtime libraries
     find "$deb/usr/local/musa/lib" -maxdepth 1 \( -type f -o -type l \) -name "*.so*" \
@@ -116,6 +137,7 @@ package() {
 
     # 4. Mesa EGL compatibility bridge & hardware-gated runtime guards
     install -d "$pkgdir/usr/lib/mthreads/egl"
+    install -m755 "$srcdir/libEGL_s30_wayland.so.0" "$pkgdir/usr/lib/mthreads/egl/"
     install -m755 "$srcdir/libEGL_mesa.so.0" "$pkgdir/usr/lib/mthreads/egl/"
     install -m755 "$srcdir/libglapi.so.0" "$pkgdir/usr/lib/mthreads/egl/"
     ln -s libEGL_mesa.so.0 "$pkgdir/usr/lib/mthreads/egl/libEGL_mesa.so"
@@ -127,7 +149,7 @@ package() {
     # 5. Guarded GLVND and Vulkan ICD registrations
     install -d "$pkgdir/usr/share/glvnd/egl_vendor.d"
     install -m644 "$srcdir/00_mtgpu.json" "$pkgdir/usr/share/glvnd/egl_vendor.d/"
-    install -m644 "$srcdir/50_mtt_mesa.json" "$pkgdir/usr/share/glvnd/egl_vendor.d/"
+    install -m644 "$srcdir/40_mtt_mesa.json" "$pkgdir/usr/share/glvnd/egl_vendor.d/"
 
     install -d "$pkgdir/usr/share/vulkan/icd.d"
     install -m644 "$srcdir/musaicdconf.json" "$pkgdir/usr/share/vulkan/icd.d/"
@@ -155,6 +177,7 @@ package() {
     install -d "$pkgdir/etc"
     install -m644 "$srcdir/chromium-flags.conf" "$pkgdir/etc/chromium-flags.conf"
     install -m644 "$srcdir/chromium-flags.conf" "$pkgdir/etc/chrome-flags.conf"
+    install -m644 "$srcdir/musa.ini" "$pkgdir/etc/musa.ini"
 
     install -d "$pkgdir/etc/modprobe.d"
     install -m644 "$deb/etc/modprobe.d/mtgpu.conf" "$pkgdir/etc/modprobe.d/"

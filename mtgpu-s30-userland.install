@@ -12,10 +12,18 @@ post_install() {
 ::  - Dynamic environment & systemd generators automatically activate MTT S30
 ::    hints when mtgpu is ready, and silently fall back to simpledrm/Mesa if absent
 ::  - GLVND EGL & Vulkan ICD runtime guards prevent display-server crashes when
-::    kernel updates or modprobe blacklists disable mtgpu
+::    kernel updates or modprobe blacklists disable mtgpu, and route default
+::    Wayland EGL/Vulkan clients to MTT S30 via 40_mtt_mesa.json and WSI helper
+::  - /etc/musa.ini disables closed-source background async-free races
+::    (EnableDeferredShaderRecompile=0, AsyncGhostFreeing=0, AsyncTQMFreeing=0)
+::    to prevent 3D PDS MMU pagefaults and firmware resets under browsers
 ::  - Device access rules are placed in /usr/lib/udev/rules.d/70-mtgpu.rules
 ::  - Hardware monitoring for KDE System Monitor is installed to:
 ::      /usr/lib/mtgpu/plugins/ksystemstats/ksystemstats_plugin_gpu.so
+::  - Browser flags template installed to /etc/chrome-flags.conf and
+::    /etc/chromium-flags.conf (for Arch google-chrome-stable / Edge wrappers,
+::    copy or merge into ~/.config/chrome-flags.conf or
+::    ~/.config/microsoft-edge-stable-flags.conf for VA-API VPP hardware video)
 ::  - Diagnostic & fallback control utility:
 ::      mtgpu-ctl status   (or mtgpu-ctl doctor)
 ::  - To verify GPU status and temperature, run:
