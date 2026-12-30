@@ -1,6 +1,6 @@
 pkgbase = anvil-manager
 	pkgdesc = A self-hosted pacman GUI
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/Hamza-b93/anvil
 	arch = any
@@ -18,11 +18,12 @@ pkgbase = anvil-manager
 	optdepends = yay: AUR search/install/remove support
 	optdepends = rate-mirrors: refreshing the Arch and Chaotic-AUR mirror lists
 	optdepends = flatpak: Flatpak application support
+	optdepends = snapd: Snap package support
 	optdepends = nix: Nix package manager support
 	optdepends = homebrew: Homebrew package manager support
 	provides = anvil
 	conflicts = anvil
-	source = anvil-manager-0.8.1.tar.gz::https://github.com/Hamza-b93/anvil/archive/refs/tags/v0.8.1.tar.gz
-	sha256sums = e1170783a2ef590ab521d79d768731fc535d581773fcd4c5e2bfca2686358e7f
+	source = anvil-manager-0.8.2.tar.gz::https://github.com/Hamza-b93/anvil/archive/refs/tags/v0.8.2.tar.gz
+	sha256sums = 657e57f276e80c1eb9f3d5fd2f90a690ae84e774b24b70360c5664c8969cee9b
 
 pkgname = anvil-manager
