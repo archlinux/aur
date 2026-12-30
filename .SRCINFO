@@ -1,6 +1,6 @@
 pkgbase = droot-bin
 	pkgdesc = Simple chroot-based application container engine
-	pkgver = 0.7.7
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/yuuki/droot
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = droot-bin
 	provides = droot
 	conflicts = droot
 	options = !debug
-	source_x86_64 = droot-bin-0.7.7-x86_64.tar.gz::https://github.com/yuuki/droot/releases/download/v0.7.7/droot_linux_amd64.tar.gz
-	sha256sums_x86_64 = 6490a2f9f74468463a41fbc045a4828ccb40841dc22f8df95c995084a8dbcacd
+	source_x86_64 = droot-bin-0.8.0-x86_64.tar.gz::https://github.com/yuuki/droot/releases/download/v0.8.0/droot_linux_amd64.tar.gz
+	sha256sums_x86_64 = f01f7d8d2fb500a59b0ba0103d5fe20f688b04974138a3d5580a6c1e64bd59ca
 
 pkgname = droot-bin
