@@ -2,7 +2,7 @@
 
 pkgname=framework-control-beta
 pkgver=0.5.6
-pkgrel=14
+pkgrel=15
 pkgdesc="Lightweight control surface for Framework laptops (Fan, Battery, Power, LEDs) - beta/pre-release"
 arch=('x86_64')
 url="https://github.com/ozturkkl/framework-control"
@@ -17,7 +17,7 @@ provides=('framework-control')
 install=framework-control-beta.install
 _pkgname=framework-control
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/ozturkkl/framework-control/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('3c4db191c204db2f8815b4cc1276f688cc6fb5e62198feaeadb18a85f630dfa8')
+sha256sums=('e26ebf3e47af6b2b7b4c4f116ef21749e3cb642453d02f7612d8e839fce4bc6a')
 
 _port=30912
 
