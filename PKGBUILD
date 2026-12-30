@@ -1,6 +1,6 @@
 # Maintainer: metaneutrons <aur@metaneutrons.github.io>
 pkgname=pfs3
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc="PFS3 (Amiga Professional File System III) tools"
 arch=('x86_64' 'aarch64')
@@ -11,9 +11,9 @@ makedepends=('cargo' 'pkgconf')
 # Measured from the real tar listing rather than assumed from the tag
 # or from $pkgver. A prerelease tag makes the two differ: the archive
 # root carries the full tag while pkgver carries the release core.
-_srcdir='pfs3-0.1.6'
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/metaneutrons/pfs3/archive/refs/tags/v0.1.6.tar.gz")
-sha256sums=('28513a597a9bfb2b134419f13b14db1e3a50f69fb05f1604442a29d4c7e91737')
+_srcdir='pfs3-0.1.7'
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/metaneutrons/pfs3/archive/refs/tags/v0.1.7.tar.gz")
+sha256sums=('369b2d35725e836ff5f6cd58e92c042ef9caa393a402de2a44be35408e5978d9')
 
 prepare() {
   cd "$_srcdir"
