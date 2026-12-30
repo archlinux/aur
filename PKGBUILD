@@ -5,7 +5,7 @@
 _pkgname='caelestia-shell'
 pkgname="$_pkgname-git"
 pkgver=2.6.0.r279.g17cc95d
-pkgrel=2
+pkgrel=3
 pkgdesc='The desktop shell for the Caelestia dotfiles'
 arch=('x86_64' 'aarch64')
 url='https://github.com/caelestia-dots/shell'
@@ -44,7 +44,6 @@ depends=(
     'qt6-m3shapes-git' # We use -git explicitly because midnight-shell provides the normal package
 
     # Extra functionality
-    'swappy'
     'fish'
     'bash'
 )

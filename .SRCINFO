@@ -1,7 +1,7 @@
 pkgbase = caelestia-shell-git
 	pkgdesc = The desktop shell for the Caelestia dotfiles
 	pkgver = 2.6.0.r279.g17cc95d
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/caelestia-dots/shell
 	arch = x86_64
 	arch = aarch64
@@ -33,7 +33,6 @@ pkgbase = caelestia-shell-git
 	depends = qt6-imageformats
 	depends = qt6-multimedia
 	depends = qt6-m3shapes-git
-	depends = swappy
 	depends = fish
 	depends = bash
 	optdepends = asdbctl: controlling the brightness of Apple Studio Displays
