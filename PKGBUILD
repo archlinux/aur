@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=clawhip-bin
-pkgver=0.6.18
+pkgver=0.6.20
 pkgrel=1
 pkgdesc="Event-to-channel notification router for AI agents"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/clawhip-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/clawhip-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('df5e567ecbeec9aa00917fdb83b98cf71c9bfd0e11e3d74ab839e0464b3d6b5d')
-sha256sums_aarch64=('6f9193864527ecf20d5ed1c6055b4240cf8bc32852e898cecd4eb14dd5f6d541')
+sha256sums_x86_64=('b6fb7c9c79475bbf0b08a6b6c0eeb248d3eb00c05119546d4eea3e535cb79130')
+sha256sums_aarch64=('f919f5b8793046e764916875809654e66f887a6debb33d35d245f9ab134d2ccc')
 
 package() {
   local _dir
