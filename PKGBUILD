@@ -2,7 +2,7 @@
 # Contributor: zxp19821005 <zxp19821005 at 163 dot com> (launcher script approach)
 pkgname=zcode-bin
 _pkgname=ZCode
-pkgver=4.2.1
+pkgver=4.2.4
 _electronversion=44
 pkgrel=1
 pkgdesc="ZCode - AI-powered code editor by ZAI"
@@ -35,7 +35,7 @@ source=(
 )
 # First entry: upstream .deb, pinned by zcode-update-checker.sh on each update.
 # LICENSE and zcode.sh are local repo files tracked by git, kept as SKIP.
-sha256sums=('0459ab8d321affa6df302b283997637c097a343a17ff8de9bdd8d0081e5fb087'
+sha256sums=('8011443a4128d26c1624fe89f30705853114da752d60c1dc36c7b07cdd086599'
             'SKIP'
             'SKIP')
 
