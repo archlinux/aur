@@ -1,17 +1,17 @@
 # Maintainer: Pablo Romano <promano7@hotmail.com>
 
 pkgname=mingw-w64-fpc
-pkgver=3.2.2
-pkgrel=2
+pkgver=3.2.4
+pkgrel=1
 pkgdesc='Free Pascal cross-compilers and RTL for the win32 (i386) and win64 (x86_64) targets'
 arch=('x86_64')
 url='https://www.freepascal.org/'
-license=('GPL-2.0-only' 'LicenseRef-modifiedLGPL')
+license=('GPL-2.0-or-later' 'LGPL-2.1-or-later' 'LicenseRef-FPC-COPYING')
 depends=('mingw-w64-binutils')
-optdepends=('fpc: fpc(1) driver, enables "fpc -Twin32" / "fpc -Twin64"'
+optdepends=('fpc: native compiler and fpc(1) driver'
             'mingw-w64-crt: linking against the mingw-w64 C runtime'
             'mingw-w64-headers: Win32 API headers for C interfacing')
-# FPC cannot be bootstrapped from C:; a previous Pascal compiler is required.
+# FPC cannot be bootstrapped from C; a previous Pascal compiler is required.
 # Instead of depending on 'fpc', the official bootstrap binary is downloaded,
 # which is used to build a TEMPORARY bootstrap compiler inside $srcdir (it is
 # never installed). That bootstrap compiler is then used to build the cross
@@ -24,14 +24,14 @@ install="$pkgname.install"
 _srcname="fpcbuild-$pkgver"
 _startver=3.2.2   # Version of the downloaded bootstrap compiler
 
-source=("https://downloads.sourceforge.net/project/freepascal/Source/$pkgver/$_srcname.tar.gz"
-        "https://downloads.sourceforge.net/project/freepascal/Linux/$_startver/fpc-$_startver.x86_64-linux.tar"
+source=("https://downloads.freepascal.org/fpc/dist/$pkgver/source/$_srcname.source.tar.gz"
+        "https://downloads.freepascal.org/fpc/dist/$_startver/x86_64-linux/fpc-$_startver.x86_64-linux.tar"
         'fpc-mingw-w64.cfg')
 noextract=("fpc-$_startver.x86_64-linux.tar")
 
-sha256sums=('85ef993043bb83f999e2212f1bca766eb71f6f973d362e2290475dbaaf50161f'
+sha256sums=('b592e059c29587ea0bbdc70370779a34859892f413dcb03ee75ba7ab8ed30ba6'
             '5adac308a5534b6a76446d8311fc340747cbb7edeaacfe6b651493ff3fe31e83'
-            '74d39279b6daef217f4bad9598090ce57ef92078cf612826161b6661f67421f0')
+            '67fa51d5e1aa2d4a01047d34db7e2c04340b5c871579aa83e2323320e7855125')
 
 prepare() {
   # Extraction of the bootstrap compiler: the official .tar archive contains
@@ -78,7 +78,7 @@ build() {
   _startpp="$(find "$srcdir/startcomp" -type f -name ppcx64 -print -quit)"
 
   # -------------------------------------------------------------------
-  # 1) Temporary bootstrap: native 3.2.2 compiler built from these same
+  # 1) Temporary bootstrap: native $pkgver compiler built from these same
   #    sources. It exists only in $srcdir and is not packaged.
   # -------------------------------------------------------------------
   make -C "$_fpcsrc" compiler_cycle PP="$_startpp"
@@ -108,9 +108,9 @@ begin
 end.
 EOF
 
-  "$srcdir/stage/ppcross386" -Twin32 -Pi386 \
+  "$srcdir/stage/ppcross386" -n -Twin32 -Pi386 -XPi686-w64-mingw32- \
       -Fu"$_fpcsrc/rtl/units/i386-win32" -FEcheck32 hello.pas
-  "$srcdir/stage/ppcrossx64" -Twin64 -Px86_64 \
+  "$srcdir/stage/ppcrossx64" -n -Twin64 -Px86_64 -XPx86_64-w64-mingw32- \
       -Fu"$_fpcsrc/rtl/units/x86_64-win64" -FEcheck64 hello.pas
 
   file check32/hello.exe | grep -q 'PE32 '
@@ -120,7 +120,6 @@ EOF
 package() {
   local _fpcsrc="$srcdir/$_srcname/fpcsrc"
   local _fpclib="usr/lib/fpc/$pkgver"
-  local _lic
 
   # --- cross compilers-------- -----------------------------------------
   install -Dm755 "$srcdir/stage/ppcross386" "$pkgdir/$_fpclib/ppcross386"
@@ -133,18 +132,15 @@ package() {
   # --- RTL (and only RTL) ----------------------------------------------
   install -d "$pkgdir/$_fpclib/units/i386-win32" \
              "$pkgdir/$_fpclib/units/x86_64-win64"
-  cp -a "$_fpcsrc/rtl/units/i386-win32"   "$pkgdir/$_fpclib/units/i386-win32/rtl"
-  cp -a "$_fpcsrc/rtl/units/x86_64-win64" "$pkgdir/$_fpclib/units/x86_64-win64/rtl"
+  cp -a --no-preserve=ownership "$_fpcsrc/rtl/units/i386-win32"   "$pkgdir/$_fpclib/units/i386-win32/rtl"
+  cp -a --no-preserve=ownership "$_fpcsrc/rtl/units/x86_64-win64" "$pkgdir/$_fpclib/units/x86_64-win64/rtl"
 
   # --- configuration ---------------------------------------------------
   install -Dm644 "$srcdir/fpc-mingw-w64.cfg" "$pkgdir/etc/fpc-mingw-w64.cfg"
 
   # --- licenses --------------------------------------------------------
-  for _lic in "$_fpcsrc/COPYING.v2" "$_fpcsrc/rtl/COPYING.FPC"; do
-    if [[ -f $_lic ]]; then
-      install -Dm644 "$_lic" "$pkgdir/usr/share/licenses/$pkgname/${_lic##*/}"
-    fi
-  done
+  install -Dm644 "$_fpcsrc/rtl/COPYING.FPC" \
+    "$pkgdir/usr/share/licenses/$pkgname/COPYING.FPC"
   
-  printf '\n==> %s\n\n' 'To use the cross compilers standalone, add "#INCLUDE /etc/fpc-mingw-w64.cfg" to /etc/fpc.cfg or ~/.fpc.cfg'
+  printf '\n==> %s\n\n' 'To use the cross compilers, add "#INCLUDE /etc/fpc-mingw-w64.cfg" to /etc/fpc.cfg or ~/.fpc.cfg'
 }
