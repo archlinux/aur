@@ -1,25 +1,23 @@
 pkgbase = stardust-xr-server
 	pkgdesc = Usable Linux display server that reinvents human-computer interaction for all kinds of XR
-	pkgver = 0.51.1
-	pkgrel = 0
-	url = https://github.com/StardustXR/server
+	pkgver = 0.53.1
+	pkgrel = 1
+	url = https://github.com/StardustXR/server/
 	arch = x86_64
 	arch = aarch64
 	license = GPL-2.0-only
-	makedepends = git
 	makedepends = cargo
-	makedepends = cmake
-	makedepends = pkg-config
+	makedepends = git
+	depends = glibc
+	depends = libgcc
 	depends = vulkan-icd-loader
-	depends = mesa
-	depends = libx11
-	depends = fontconfig
-	depends = libxkbcommon
-	provides = stardust-server
+	depends = vulkan-driver
+	depends = wayland
+	depends = alsa-lib
+	depends = openxr
 	options = !lto
 	options = !debug
-	options = !strip
-	source = git+https://github.com/StardustXR/server.git#tag=0.51.1
-	sha256sums = SKIP
+	source = stardust-xr-server-0.53.1.tar.gz::https://github.com/StardustXR/server/archive/refs/tags/0.53.1.tar.gz
+	sha256sums = 3144348c29309aed610d4664688b7af30b58f242694382f49bc30a0176e067b3
 
 pkgname = stardust-xr-server
