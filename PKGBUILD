@@ -22,9 +22,9 @@ options=('!debug')
 # (artifacts are kept forever, expire_in: never). On update, read the new id from:
 #   curl -sI "${url}/-/jobs/artifacts/v${pkgver}/raw/build/porta?job=build" | grep -i location
 _job=19146454990
-source=("${pkgname}-${pkgver}::${url}/-/jobs/${_job}/artifacts/raw/build/porta")
+source=("${pkgname}-${pkgver}-${_job}::${url}/-/jobs/${_job}/artifacts/raw/build/porta")
 sha256sums=('5d32ef69b1302b3a188f2537274ecb95c170419436c40e7af515ddc46f7c175f')
 
 package() {
-  install -Dm755 "${pkgname}-${pkgver}" "${pkgdir}/usr/bin/porta"
+  install -Dm755 "${pkgname}-${pkgver}-${_job}" "${pkgdir}/usr/bin/porta"
 }
