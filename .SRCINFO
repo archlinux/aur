@@ -1,0 +1,26 @@
+pkgbase = python-agent-client-protocol10
+	pkgdesc = Python SDK for ACP clients and agents
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/agentclientprotocol/python-sdk
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-dotenv
+	checkdepends = python-h2
+	checkdepends = python-httpx2
+	checkdepends = python-pytest
+	checkdepends = python-pytest-asyncio
+	checkdepends = python-starlette
+	checkdepends = python-websockets
+	checkdepends = uvicorn
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-pdm-backend
+	depends = python
+	depends = python-pydantic
+	provides = python-agent-client-protocol=1.0.0
+	conflicts = python-agent-client-protocol
+	source = python-agent-client-protocol10-1.0.0.tar.gz::https://github.com/agentclientprotocol/python-sdk/archive/refs/tags/1.0.0.tar.gz
+	b2sums = c2e5a4af06af2b8c407e0d72d3ce1935de07adfbeaeed20268227ec22fcdd3c57688142edd8033c41defc1d65fc89ba229e2ed9643d239a8d996cb01c8e51fb8
+
+pkgname = python-agent-client-protocol10
