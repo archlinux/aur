@@ -1,6 +1,6 @@
 pkgbase = iocaste
 	pkgdesc = Native GTK4 notebook editor for local Jupyter kernels
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/coxackie/iocaste
 	arch = x86_64
@@ -18,17 +18,19 @@ pkgbase = iocaste
 	depends = graphene
 	depends = gtk4>=1:4.16
 	depends = gtksourceview5
+	depends = gumbo-parser>=0.14.1
 	depends = hicolor-icon-theme
 	depends = lasem>=0.6
 	depends = libadwaita>=1:1.8
 	depends = libepoxy
 	depends = libgcc
 	depends = md4c
+	depends = nettle>=3.10
 	depends = pango
 	depends = yyjson>=0.13.0
 	optdepends = python-ipykernel: run Python notebooks with a local kernel
 	optdepends = python-ipywidgets: produce interactive controls from Python notebooks
-	source = https://github.com/coxackie/iocaste/releases/download/v0.1.0/iocaste-0.1.0.tar.gz
-	sha256sums = a3a17870e488fdabf98d56ba708ff38ca13f17e14b24a05e64f7319109ceabb7
+	source = https://github.com/coxackie/iocaste/releases/download/v0.1.1/iocaste-0.1.1.tar.gz
+	sha256sums = c1bb97be65ce9becd73be7e784a58fedfc8c96f46b66569b8a3f0630706d79da
 
 pkgname = iocaste
