@@ -4,7 +4,7 @@
 #   ssh://aur@aur.archlinux.org/emudos-bin.git
 #   makepkg --printsrcinfo > .SRCINFO
 pkgname=emudos-bin
-pkgver=0.5.6
+pkgver=0.5.7
 pkgrel=1
 pkgdesc="A beautiful frontend for your classic DOS games (DOSBox Pure libretro)"
 arch=('x86_64')
@@ -24,12 +24,13 @@ optdepends=('vlc: video snap previews on game cards'
             'libisoburn: build ISO disc images from a folder (xorriso)')
 options=('!strip')   # self-contained .NET bundle — stripping breaks it
 # The icon ships loose in the tarball as a bundled asset only via the build; pull it
-# from the repo at the tag instead, same as LICENSE.
+# from the repo at the tag instead, same as LICENSE. Every file name carries the version, so
+# makepkg never reuses a file it downloaded for an earlier one.
 source=("$url/releases/download/v$pkgver/EmuDOS-$pkgver-linux-x64.tar.gz"
-        "$url/raw/v$pkgver/LICENSE"
-        "emudos-linux.png::$url/raw/v$pkgver/src/EmuDOS/Assets/emudos-linux.png"
-        "io.github.codingncaffeine.EmuDOS.metainfo.xml::$url/raw/v$pkgver/packaging/io.github.codingncaffeine.EmuDOS.metainfo.xml")
-sha256sums=('81e55f425b4775c76262a9d846551a45f154d1d55c9af6149c0de03134a202cf'
+        "LICENSE-$pkgver::$url/raw/v$pkgver/LICENSE"
+        "emudos-linux-$pkgver.png::$url/raw/v$pkgver/src/EmuDOS/Assets/emudos-linux.png"
+        "io.github.codingncaffeine.EmuDOS-$pkgver.metainfo.xml::$url/raw/v$pkgver/packaging/io.github.codingncaffeine.EmuDOS.metainfo.xml")
+sha256sums=('851e857c4cdee15583cc12b3c2fa91375c376a797ed4f3face2711c2de2d0053'
             'SKIP'
             'SKIP'
             'SKIP')
@@ -82,9 +83,9 @@ exec /usr/lib/emudos/EmuDOS "$@"
 EOF
     chmod 755 "$pkgdir/usr/bin/emudos"
 
-    install -Dm644 "$srcdir/emudos-linux.png" \
+    install -Dm644 "$srcdir/emudos-linux-$pkgver.png" \
         "$pkgdir/usr/share/icons/hicolor/512x512/apps/emudos.png"
-    install -Dm644 "$srcdir/io.github.codingncaffeine.EmuDOS.metainfo.xml" \
+    install -Dm644 "$srcdir/io.github.codingncaffeine.EmuDOS-$pkgver.metainfo.xml" \
         "$pkgdir/usr/share/metainfo/io.github.codingncaffeine.EmuDOS.metainfo.xml"
 
     cat > "$pkgdir/usr/share/applications/io.github.codingncaffeine.EmuDOS.desktop" <<'EOF'
@@ -98,5 +99,5 @@ Type=Application
 Categories=Game;Emulator;
 EOF
 
-    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
