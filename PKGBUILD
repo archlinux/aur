@@ -2,7 +2,7 @@
 
 pkgname=vinylfox-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 _tag="v${pkgver}"
 _srcdir="${_pkgname}-${pkgver}"
@@ -23,8 +23,8 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}" "${_pkgname}-git")
 source=("${_pkgname}-${pkgver}-src.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.zip::${url}/releases/download/${_tag}/${_pkgname}-${_tag}-x86_64-unknown-linux-gnu.tar.gz")
-sha512sums=('33eb80265ab11887f6471b45976122c163c5ac9fd083aa28b3249cf96675520abb78ca05e12215f47312e898be50a1c82c825d242d340f8cb378aa2451393e81')
-sha512sums_x86_64=('4ef05c084a250845d7988be46cf02402d441db4f791c6902ee197f3ad01d34c8e77c4906a051ee007ca7eb7b0304c7512280c93dd8fb3ef79a8d0fa7832b9231')
+sha512sums=('05d566260bcc601f065bfe23b66baf33a2cfc1343c8137be51aa91620b72e11b07f89284c48a0c955a5e828d5793147cf67acdf3fea765796a7fdc8231e571a7')
+sha512sums_x86_64=('0d014f87d46867168c4a33acbde408966f68c8154685f2f58d68643f55cd1032d113328d640619c54413cd8a3beed3b085045a130f6146b86bd8295cbfd0cfe1')
 
 check() {
 	! LC_ALL=C ldd -r "${_arcdir}/${_pkgname}" | grep -E "not found|undefined symbol"
