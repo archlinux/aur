@@ -1,6 +1,6 @@
 # Maintainer: Omni <team@omni.dev>
 pkgname=omnidotdev-kiln
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Zero-config source-to-image container builder"
 arch=('x86_64')
@@ -20,4 +20,4 @@ package() {
   install -Dm755 "target/release/kiln" "$pkgdir/usr/bin/kiln"
   install -Dm644 "LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-sha256sums=('ad26ef1ebb9063a011a814e8cea611050fde56bfd3aa2c0022c4a90f04cb180b')
+sha256sums=('0dd18d52967b52ff4f2f4222e7958499741f052407301d347f398d165692bd53')

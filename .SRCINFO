@@ -1,12 +1,12 @@
 pkgbase = omnidotdev-kiln
 	pkgdesc = Zero-config source-to-image container builder
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://kiln.omni.dev
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cargo
-	source = https://github.com/omnidotdev/kiln/archive/v0.2.1.tar.gz
-	sha256sums = ad26ef1ebb9063a011a814e8cea611050fde56bfd3aa2c0022c4a90f04cb180b
+	source = https://github.com/omnidotdev/kiln/archive/v0.2.2.tar.gz
+	sha256sums = 0dd18d52967b52ff4f2f4222e7958499741f052407301d347f398d165692bd53
 
 pkgname = omnidotdev-kiln
