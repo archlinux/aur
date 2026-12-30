@@ -1,7 +1,7 @@
 pkgbase = proton-drive-for-linux-bin
 	pkgdesc = Unofficial Proton Drive client: FUSE files-on-demand mount, CLI, GTK4 app, tray (binaries)
 	pkgver = 4.5.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://proton-drive.narl.io
 	install = proton-drive.install
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = proton-drive-for-linux-bin
 	depends = libadwaita
 	depends = webkitgtk-6.0
 	depends = dbus
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = hicolor-icon-theme
 	optdepends = perl-image-exiftool: thumbnails for camera RAW files
