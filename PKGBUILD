@@ -1,7 +1,7 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=aerial-lock
-pkgver=0.5.4
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Wayland video session lock with idle integration and automatic content service'
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('aerial-lock-git')
 backup=('etc/pam.d/aerial-lock')
 install=aerial-lock.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9690382baeeda10130f2d446dc25bb665780b3459073643d98955f1ffc3c9793')
+sha256sums=('a5af01c7233867c7748089f80006c9e0dcd0dd4da00280e7169e6dc3972d6843')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
