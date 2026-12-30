@@ -1,12 +1,12 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=stroma
-_tag=v0.1.0-beta.31
-pkgver=0.1.0beta31
+_tag=v0.1.0-beta.32
+pkgver=0.1.0beta32
 pkgrel=1
 # The Genoma tag Stroma is built against: its renderer is compiled in, from
 # the checkout beside Stroma's (Cargo.toml's `../Genoma` paths).
-_genoma=v0.1.61
+_genoma=v0.1.62
 pkgdesc="A Wayland compositor for gaming, streaming and content creation, the Bioma suite's (beta)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/AkusenArcade/Stroma"
@@ -43,11 +43,13 @@ optdepends=(
 makedepends=('cargo' 'clang' 'git')
 # libspa builds a small C shim that makepkg's LTO turns into bitcode, which
 # Rust's linker cannot resolve (undefined spa_format_parse_libspa_rs).
-options=('!lto')
+# The function names stay in (package() takes out the rest): a crash report
+# without them says nothing.
+options=('!lto' '!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz"
         "genoma-${_genoma#v}.tar.gz::https://github.com/AkusenArcade/Genoma/archive/refs/tags/$_genoma.tar.gz")
-sha256sums=('93da18d287c61c0e9405ca1e6f4f1c316cee4d7251ff8d2bb84096f994b7558d'
-            'aba1d8c4301bdde2b76bfd63f89df38327e68047a6c12a0375cb93b2f9e14852')
+sha256sums=('7136cfe5ad2ea0c4708a982ee4ad3f0d956a7cde892b246fdd3acb2a588e462a'
+            '3c042e8d5317fef9cda828fae57538297b796376c61d36dfe0c09a951d7ec17e')
 
 prepare() {
     # Stroma/ and Genoma/ side by side, as the paths in Cargo.toml expect.
@@ -69,6 +71,7 @@ build() {
 package() {
     cd "$srcdir/Stroma"
     install -Dm755 target/release/stroma "$pkgdir/usr/bin/stroma"
+    strip --strip-debug "$pkgdir/usr/bin/stroma"
     install -Dm755 scripts/stroma-session "$pkgdir/usr/bin/stroma-session"
     install -Dm644 dist/stroma.desktop "$pkgdir/usr/share/wayland-sessions/stroma.desktop"
     install -Dm644 dist/stroma.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/stroma.portal"
