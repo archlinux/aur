@@ -3,6 +3,12 @@ post_install() {
     echo ""
     echo "  localectl set-x11-keymap --no-convert abnt2ext"
     echo ""
+    echo "To activate it on the virtual consoles, run (as root):"
+    echo ""
+    echo "  localectl set-keymap --no-convert abnt2ext"
+    echo ""
+    echo "Use abnt2ext-ctrl instead to make Caps Lock act as Control there."
+    echo ""
 }
 
 post_upgrade() {

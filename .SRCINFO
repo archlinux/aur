@@ -1,17 +1,19 @@
 pkgbase = abnt2-ext
 	pkgdesc = ABNT2 extended keyboard
-	pkgver = 3.0.1
+	pkgver = 3.2.0
 	pkgrel = 1
-	url = https://github.com/kugland/abnt2-ext-arch
+	url = https://github.com/kugland/abnt2ext
 	install = abnt2-ext.install
 	arch = any
-	license = GPL
+	license = GPL-2.0-or-later
+	depends = kbd
 	depends = xkeyboard-config
+	depends = python
 	depends = python-lxml
-	source = abnt2ext
+	source = abnt2ext-3.2.0.tar.gz::https://github.com/kugland/abnt2ext/archive/refs/tags/v3.2.0.tar.gz
 	source = patch_evdev.py
 	source = abnt2-patch-evdev.hook
-	sha256sums = 1cb4058afc71968999b188ddd99813a9faaa0baf38cacd7e81f5e048186dfb67
+	sha256sums = 8ab894f6f17cf9e15ff17d44d1fe191ea0cb371a9e1d5098f4652ad1d10cbac3
 	sha256sums = 74194d63c9bde72e8cd9a4c05d2711cda99a2208bc0ce43b0d6973aaae5edee3
 	sha256sums = cc2b039de1cf0f6e179a3fdb9c6c9959626e9378343388aadf63e05a3f2fc93a
 
