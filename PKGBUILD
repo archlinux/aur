@@ -2,7 +2,7 @@
 
 _pkgname=saklasak
 pkgname=${_pkgname}-bin
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc='Clipboard history manager for X11 and Wayland (prebuilt binary)'
 arch=('x86_64' 'aarch64')
