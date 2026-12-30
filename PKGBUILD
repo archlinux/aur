@@ -1,7 +1,7 @@
 # Maintainer: Niyoko Yuliawan (niyoko on the AUR)
 
 pkgname=aeri-bin
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 # Upstream returned to its 0.x version series after v2.0.2.
 epoch=1
@@ -22,7 +22,7 @@ options=('!strip' '!debug')
 _archive="aeri-$pkgver-1-${arch[0]}.pkg.tar.zst"
 source=("$url/releases/download/v$pkgver/$_archive")
 noextract=("$_archive")
-sha256sums=('dae561c2beaad4db333fed7fd6ac9f0831bdac9608c9e8d75ae2e0392a7b8070')
+sha256sums=('296a6c2e2a6492234edb3ca2bca94b18555badb48fbcd1e35e3f4475bd0f2263')
 
 package() {
   # Copy the payload without the upstream pacman metadata.

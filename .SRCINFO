@@ -1,6 +1,6 @@
 pkgbase = aeri-bin
 	pkgdesc = Aeri, a native YouTube Music client
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/grapedjuice/aeri
@@ -22,17 +22,17 @@ pkgbase = aeri-bin
 	depends = libxkbcommon-x11
 	depends = webkit2gtk-4.1
 	optdepends = libpulse: song recognition via parec
-	provides = ytm-rs=1:0.5.1
-	provides = aeri=1:0.5.1
-	provides = ytm-rs-bin=1:0.5.1
+	provides = ytm-rs=1:0.5.2
+	provides = aeri=1:0.5.2
+	provides = ytm-rs-bin=1:0.5.2
 	conflicts = aeri
 	conflicts = ytm-rs
 	conflicts = ytm-rs-bin
 	replaces = ytm-rs-bin
-	noextract = aeri-0.5.1-1-x86_64.pkg.tar.zst
+	noextract = aeri-0.5.2-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/grapedjuice/aeri/releases/download/v0.5.1/aeri-0.5.1-1-x86_64.pkg.tar.zst
-	sha256sums = dae561c2beaad4db333fed7fd6ac9f0831bdac9608c9e8d75ae2e0392a7b8070
+	source = https://github.com/grapedjuice/aeri/releases/download/v0.5.2/aeri-0.5.2-1-x86_64.pkg.tar.zst
+	sha256sums = 296a6c2e2a6492234edb3ca2bca94b18555badb48fbcd1e35e3f4475bd0f2263
 
 pkgname = aeri-bin
