@@ -5,8 +5,8 @@
 # project running.
 # Donate (hosted, one-tap): https://www.buymeacoffee.com/bingusfan360
 pkgname=moss
-pkgver=0.7.2
-pkgrel=2
+pkgver=0.7.3
+pkgrel=1
 pkgdesc="An agentic backend that *will* be the best. Free and open source, funded by donations: https://www.buymeacoffee.com/bingusfan360"
 # The accelerator library (native/) contains x86-64 assembly, so the package is
 # architecture-specific even though the Python payload is pure.
@@ -23,15 +23,15 @@ optdepends=('moss-language: run .moss programs with `moss run`')
 # by the old orphan; it ships the same files, so replace it too.
 replaces=('mahoragaos' 'moss-os')
 conflicts=('mahoragaos' 'moss-os')
-source=("$url/-/archive/v0.7.2/MahoragaOS-v0.7.2.tar.gz"
+source=("$url/-/archive/v${pkgver}/MahoragaOS-v${pkgver}.tar.gz"
         "moss.svg"
         "moss.fish")
-sha256sums=('2f54b2399d41857a566aa1f785a121a8a12c8624b3f5ff64112a19cc66a75a5c'
+sha256sums=('2fb2e9e89a33c7c1c8d3c507e9f80fa14adb43e0d85fe166ee92cfafaf491831'
             'SKIP'
             'SKIP')
 
 build() {
-  cd MahoragaOS-v0.7.2
+  cd "MahoragaOS-v${pkgver}"
   /usr/bin/python -m build --wheel
   # Native metrics/framing accelerator (BIN-1954). The loader looks for the
   # package-local libmoss_native.so before falling back to pure Python.
@@ -41,7 +41,7 @@ build() {
 }
 
 package() {
-  cd MahoragaOS-v0.7.2
+  cd "MahoragaOS-v${pkgver}"
   /usr/bin/python -m installer --destdir="$pkgdir" dist/*.whl
 
   # Bash CLI port (BIN-1954). The Python bridge finds it via
@@ -55,7 +55,7 @@ package() {
     \( -name '*.pyc' -o -name '*.pyo' \) -delete
   ln -s python3/dist-packages/cli-shell "$pkgdir/usr/lib/cli-shell"
 
-  # The v0.7.2 port only knows the source-tree version file and falls back to
+  # The shell port only knows the source-tree version file and falls back to
   # 0.7.0 when installed. Pin the packaged version explicitly.
   local cli_shell="$pkgdir/usr/lib/python3/dist-packages/cli-shell/moss"
   sed -i "s|^VERSION=\"\${VERSION:-0.7.0}\"$|VERSION=\"\${VERSION:-${pkgver}}\"|" \

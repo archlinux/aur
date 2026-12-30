@@ -43,9 +43,17 @@ complete -c moss -n '__fish_seen_subcommand_from status' -l json -d "JSON output
 
 # events
 complete -c moss -n '__fish_seen_subcommand_from events' -l json -d "JSON output"
+complete -c moss -n '__fish_seen_subcommand_from events' -l limit -r -d "How many events (max 1000)"
+complete -c moss -n '__fish_seen_subcommand_from events' -l type -r -d "Event type filter"
+complete -c moss -n '__fish_seen_subcommand_from events' -l since -r -d "Only newer than (30m, 2h, 7d, ISO-8601)"
+complete -c moss -n '__fish_seen_subcommand_from events' -l search -r -d "Match source or payload text"
 
 # memory
 complete -c moss -n '__fish_seen_subcommand_from memory' -l json -d "JSON output"
+complete -c moss -n '__fish_seen_subcommand_from memory' -l limit -r -d "How many memories (max 1000)"
+complete -c moss -n '__fish_seen_subcommand_from memory' -l type -r -d "Memory type filter" -a "working episodic semantic procedural project tool conversation relationship failure success"
+complete -c moss -n '__fish_seen_subcommand_from memory' -l since -r -d "Only newer than (30m, 2h, 7d, ISO-8601)"
+complete -c moss -n '__fish_seen_subcommand_from memory' -l search -r -d "Match content or source text"
 
 # goals subcommands
 complete -c moss -n '__fish_seen_subcommand_from goals' -f -a "create list complete"
@@ -84,14 +92,20 @@ complete -c moss -n '__fish_seen_subcommand_from chat approve' -l id -r -d "Conv
 complete -c moss -n '__fish_seen_subcommand_from chat correct' -l id -r -d "Conversation ID"
 
 # learn subcommands
-complete -c moss -n '__fish_seen_subcommand_from learn' -f -a "status collect teach backup crystallize gauntlet export-pairs model grow sleep"
+complete -c moss -n '__fish_seen_subcommand_from learn' -f -a "status collect teach facts backup crystallize gauntlet export-pairs model grow sleep"
 complete -c moss -n '__fish_seen_subcommand_from learn collect' -l prompt -r -d "Prompt"
 complete -c moss -n '__fish_seen_subcommand_from learn collect' -l response -r -d "Response"
 complete -c moss -n '__fish_seen_subcommand_from learn collect' -l type -d "Interaction type" -a "chat task code reasoning planning tool_use"
 complete -c moss -n '__fish_seen_subcommand_from learn collect' -l outcome -d "Outcome" -a "success partial failure user_corrected user_approved"
 complete -c moss -n '__fish_seen_subcommand_from learn collect' -l reward -d "Reward -1.0 to 1.0" -r
 complete -c moss -n '__fish_seen_subcommand_from learn collect' -l quality -d "Quality 0.0 to 1.0" -r
-complete -c moss -n '__fish_seen_subcommand_from learn teach' -l fact -r -d "Fact to imprint"
+complete -c moss -n '__fish_seen_subcommand_from learn teach' -l q -r -d "Question/trigger"
+complete -c moss -n '__fish_seen_subcommand_from learn teach' -l a -r -d "Exact answer"
+complete -c moss -n '__fish_seen_subcommand_from learn teach' -l evidence -r -d "Corroboration count (default 3)"
+complete -c moss -n '__fish_seen_subcommand_from learn facts' -l search -r -d "Match question or answer text"
+complete -c moss -n '__fish_seen_subcommand_from learn facts' -l limit -r -d "How many facts (default 50)"
+complete -c moss -n '__fish_seen_subcommand_from learn facts' -l trust -r -d "Trust tier" -a "approved observed"
+
 complete -c moss -n '__fish_seen_subcommand_from learn model' -f -a "list deploy rollback eval"
 
 # node subcommands

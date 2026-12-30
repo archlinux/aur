@@ -1,7 +1,7 @@
 pkgbase = moss
 	pkgdesc = An agentic backend that *will* be the best. Free and open source, funded by donations: https://www.buymeacoffee.com/bingusfan360
-	pkgver = 0.7.2
-	pkgrel = 2
+	pkgver = 0.7.3
+	pkgrel = 1
 	url = https://gitlab.com/Bingusfan360/MahoragaOS
 	arch = x86_64
 	license = AGPL-3.0-or-later
@@ -20,10 +20,10 @@ pkgbase = moss
 	conflicts = moss-os
 	replaces = mahoragaos
 	replaces = moss-os
-	source = https://gitlab.com/Bingusfan360/MahoragaOS/-/archive/v0.7.2/MahoragaOS-v0.7.2.tar.gz
+	source = https://gitlab.com/Bingusfan360/MahoragaOS/-/archive/v0.7.3/MahoragaOS-v0.7.3.tar.gz
 	source = moss.svg
 	source = moss.fish
-	sha256sums = 2f54b2399d41857a566aa1f785a121a8a12c8624b3f5ff64112a19cc66a75a5c
+	sha256sums = 2fb2e9e89a33c7c1c8d3c507e9f80fa14adb43e0d85fe166ee92cfafaf491831
 	sha256sums = SKIP
 	sha256sums = SKIP
 
