@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=c2patool-git
-pkgver=r564.bdb4903
+pkgver=r569.4b72d74
 pkgrel=1
 pkgdesc='Tool for displaying and creating C2PA manifests (git version)'
 arch=('x86_64' 'aarch64')

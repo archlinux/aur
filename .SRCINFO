@@ -1,6 +1,6 @@
 pkgbase = c2patool-git
 	pkgdesc = Tool for displaying and creating C2PA manifests (git version)
-	pkgver = r564.bdb4903
+	pkgver = r569.4b72d74
 	pkgrel = 1
 	url = https://github.com/contentauth/c2patool
 	arch = x86_64
