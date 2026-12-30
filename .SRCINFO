@@ -1,0 +1,45 @@
+pkgbase = tinydroid-git
+	pkgdesc = Run Android 11 apps in one process, without a virtual machine (git version)
+	pkgver = 0.11.5.r74.g3cd0615
+	pkgrel = 1
+	url = https://github.com/zhinea/tinydroid
+	arch = x86_64
+	license = PolyForm-Noncommercial-1.0.0
+	license = Apache-2.0
+	license = GPL-2.0-only WITH Classpath-exception-2.0
+	makedepends = cargo
+	makedepends = git
+	makedepends = jdk17-openjdk
+	makedepends = python
+	makedepends = zip
+	depends = bash
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	optdepends = alsa-lib: sound
+	optdepends = android-tools: install and debug apps with adb (--adb)
+	optdepends = chromium: web pages inside apps (WebView)
+	optdepends = kdialog: file dialogs on KDE Plasma
+	optdepends = libglvnd: draw OpenGL ES with the graphics card
+	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
+	optdepends = noto-fonts-emoji: emoji
+	optdepends = xorg-xwayland: the window on a Wayland desktop
+	optdepends = zenity: file dialogs
+	provides = tinydroid=0.11.5
+	conflicts = tinydroid
+	conflicts = tinydroid-bin
+	noextract = r8-8.13.25.jar
+	noextract = aapt2-8.13.2-14304508-linux.jar
+	options = !strip
+	options = !debug
+	options = !lto
+	source = tinydroid::git+https://github.com/zhinea/tinydroid.git#branch=main
+	source = https://github.com/zhinea/tinydroid/releases/download/v0.11.5/tinydroid-v0.11.5-linux-x86_64.tar.xz
+	source = https://dl.google.com/dl/android/maven2/com/android/tools/r8/8.13.25/r8-8.13.25.jar
+	source = https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/8.13.2-14304508/aapt2-8.13.2-14304508-linux.jar
+	sha256sums = SKIP
+	sha256sums = ea4dda0ab312f455ba64d6c276074c3736fa8a7643086c8d2b88c5ec30207730
+	sha256sums = 0d4f2f68c4fcbc9434eff122f41feb6fb1d98efd2faa530cec1abacab1cea03d
+	sha256sums = 839609d6d776d6dd60a02aa577d97193ce3e650cf1deaabf062321e23bbd6bf6
+
+pkgname = tinydroid-git
