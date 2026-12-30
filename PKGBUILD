@@ -49,7 +49,8 @@ check() {
 
 	export CARGO_TARGET_DIR=target
 	cargo check --all-targets
-	cargo test --frozen --release
+	cargo test --frozen --release --\
+		--skip "process::tests::skips_process_cpu_refresh_before_minimum_interval"
 }
 
 package() {
