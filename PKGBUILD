@@ -4,12 +4,12 @@
 
 pkgname=diamond
 pkgver=2.2.9
-pkgrel=1
+pkgrel=3
 pkgdesc="High performance sequence aligner for protein and translated DNA searches with big sequence data. https://doi.org/10.1038/s41592-021-01101-x"
 arch=('x86_64')
 url="https://github.com/bbuchfink/diamond"
 license=('GPL-3.0-only')
-depends=('gcc-libs' 'zlib' 'zstd' 'glibc' 'sqlite')
+depends=('libgcc' 'libstdc++' 'zlib' 'zstd' 'glibc' 'sqlite')
 makedepends=('cmake' 'mold')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/bbuchfink/diamond/archive/v$pkgver.tar.gz"
         "fix_crash.patch")
