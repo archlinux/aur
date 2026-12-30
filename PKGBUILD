@@ -1,6 +1,6 @@
 # Maintainer: Víctor Pont <victor at pont dot cat>
 pkgname=flacora-bin
-pkgver=1.0.9
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Download tracks in true FLAC from Tidal, Qobuz, Amazon Music & Deezer — no account required"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('flacora' 'spotiflac-bin')
 replaces=('spotiflac-bin')
 options=('!strip')
 source=("$pkgname-$pkgver.AppImage::$url/releases/download/v$pkgver/Flacora-$pkgver-linux-x64.AppImage")
-sha256sums=('121ee4bf51455652abe53ec968de0af8ba6db86a8432ec091c58ad8596ca4b10')
+sha256sums=('b5d05e665bf5fe9bf96865261cff7c59909f1f3337473dba3e0570009ec803da')
 
 prepare() {
     chmod +x "$pkgname-$pkgver.AppImage"
