@@ -1,6 +1,6 @@
 # Maintainer: Samueru-sama xdglawyer@outlook.com
 pkgname=vulkan-vrooom
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Vulkan Rust Out-of-Order Machine - Vulkan 1.4 ICD with Cranelift JIT (Software Rasterizer)"
 arch=('x86_64' 'aarch64')
