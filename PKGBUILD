@@ -1,5 +1,5 @@
 pkgname=v2ray-rs
-pkgver=0.23.1
+pkgver=0.24.0
 pkgrel=1
 pkgdesc="Linux desktop GUI for v2ray/xray/sing-box proxy management"
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=(
 )
 install=v2ray-rs.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('c1cf730b753a183b876936e6cda5b5a53f97bf706e7207ff75039f89ca0866f9')
+sha256sums=('597d1806310651f2cc04afb2c7aa0a128ec4ee42e71391e93f5a0da1b2cb0903')
 
 prepare() {
     cd "$pkgname-$pkgver"
@@ -29,19 +29,26 @@ build() {
     cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
     export CARGO_TARGET_DIR=target
-    cargo build --frozen --release -p v2ray-rs-ui -p v2ray-rs-netctl -p v2ray-rs-run -p v2ray-rs-antidpi
+    cargo build --frozen --release -p v2ray-rs-ui -p v2ray-rs-daemon -p v2ray-rs-cli -p v2ray-rs-netctl -p v2ray-rs-run -p v2ray-rs-antidpi
 }
 
 package() {
     cd "$pkgname-$pkgver"
     install -Dm755 "target/release/v2ray-rs-ui" "$pkgdir/usr/bin/v2ray-rs"
+    install -Dm755 "target/release/v2ray-rsd" "$pkgdir/usr/bin/v2ray-rsd"
+    install -Dm755 "target/release/v2ray-rsctl" "$pkgdir/usr/bin/v2ray-rsctl"
+    # Service files ship disabled by default; the install hook prints the opt-in steps.
+    install -Dm644 "pkg/services/systemd/v2ray-rsd.service" "$pkgdir/usr/lib/systemd/system/v2ray-rsd.service"
+    install -Dm644 "pkg/services/systemd/v2ray-rsd.user.service" "$pkgdir/usr/lib/systemd/user/v2ray-rsd.service"
+    install -Dm644 "pkg/services/sysusers/v2ray-rs.conf" "$pkgdir/usr/lib/sysusers.d/v2ray-rs.conf"
+    install -Dm644 "pkg/services/tmpfiles/v2ray-rs.conf" "$pkgdir/usr/lib/tmpfiles.d/v2ray-rs.conf"
     # Privileged helpers. The install hook creates the `v2ray-rs` group,
     # restricts these to it (netctl 0750 + cap_net_admin, antidpi 0750 +
     # cap_net_admin,cap_net_raw, run 4750 setuid), and creates the bypass user.
     # Modes here are the pre-hook defaults.
     install -Dm755 "target/release/v2ray-rs-netctl" "$pkgdir/usr/bin/v2ray-rs-netctl"
     # Archives never carry the setuid bit: the install hook applies root:v2ray-rs
-    # and 4750 after systemd-sysusers has created the group and bypass user.
+    # and 4750 after groupadd and useradd have created the group and bypass user.
     install -Dm755 "target/release/v2ray-rs-run" "$pkgdir/usr/bin/v2ray-rs-run"
     # Anti-DPI engine (NFQUEUE desync strategies): the hook applies the
     # cap_net_admin,cap_net_raw file capabilities.
