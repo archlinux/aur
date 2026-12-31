@@ -1,6 +1,6 @@
 pkgbase = usb-rea
 	pkgdesc = Reverse engineer USB gadgets: capture, diff, infer and generate open drivers
-	pkgver = 0.10.0
+	pkgver = 0.10.2
 	pkgrel = 1
 	url = https://github.com/emirmrkaljevic/usb-rea
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = usb-rea
 	depends = python-pyusb
 	optdepends = hwdata: vendor and product names in lookup
 	optdepends = wireshark-cli: live capture with usbmon
-	source = https://files.pythonhosted.org/packages/source/u/usb-rea/usb_rea-0.10.0.tar.gz
-	sha256sums = 55c66bdc5e7bad6bf54a0ca3facaf6e12132fa931d4e7254091e02ac090b25b0
+	source = https://files.pythonhosted.org/packages/source/u/usb-rea/usb_rea-0.10.2.tar.gz
+	sha256sums = 69ce419c6bf818c6c183ef741571ee20c831318bd1306578fc8bdf0230a8dcc7
 
 pkgname = usb-rea
