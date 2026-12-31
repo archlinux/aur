@@ -6,7 +6,7 @@
 # pins each release.
 
 pkgname=uuyc-bin
-pkgver=4.50.0.7156
+pkgver=4.53.0.8311
 pkgrel=1
 pkgdesc='网易UU远程官方 Linux 客户端 (NetEase UU Remote)'
 arch=('x86_64')
@@ -66,7 +66,7 @@ options=('!debug')
 
 source=("${pkgname}-${pkgver}.deb::https://api.nrd.nie.163.com/api/v1/release/dl/8?channel=gwqd"
         'uuyc.tmpfiles')
-sha256sums=('bab02c29816cbf4daa36177542849a657551e2084d668daf473216f4e68b9171'
+sha256sums=('1a12441fc115fd023840990afc94afdc2feeb28a211a4f9d624685f4cb4b215c'
             'adfd1827cd771b0153d973870c38b1a17dad59362c7eeb7fc19d6b43f4c43449')
 
 package() {
