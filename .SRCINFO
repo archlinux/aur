@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-rm
 	pkgdesc = Romansh language pack for Firefox Nightly
-	pkgver = 164.0a1.20261230.204114
+	pkgver = 164.0a1.20261231.094419
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-rm
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-rm-164.0a1.20261230.204114.xpi
-	source = firefox-nightly-i18n-rm-164.0a1.20261230.204114.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.rm.langpack.xpi
-	sha256sums = 96e87da9d6d6ff406cbd8027db5542adadf293259715439908f037d74e4065b2
+	noextract = firefox-nightly-i18n-rm-164.0a1.20261231.094419.xpi
+	source = firefox-nightly-i18n-rm-164.0a1.20261231.094419.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.rm.langpack.xpi
+	sha256sums = 1c1462e60722fdab1df79fd4b4eb6db33cf6d945f3d6eabd19f658949a9eb5cb
 
 pkgname = firefox-nightly-i18n-rm
