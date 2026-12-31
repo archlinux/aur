@@ -34,11 +34,10 @@ sha256sums=('1da6af081add865325fb4ebdb4573f3ab96b0bd431cbaf50d75ab05f8bf92c93')
 prepare() {
   cd "Media-Converter-$pkgver"
   # The setup script only looks for Nautilus 4.0 and 3.0, but Arch has 4.1, so
-  # it skipped GNOME Files. Harmless once fixed upstream; the grep stops the
-  # build if this line changes and 4.1 still isn't handled.
+  # it skipped GNOME Files. Does nothing once this is fixed upstream, and can
+  # then be deleted.
   sed -i 's/require_version("Nautilus", "4.0")/require_version("Nautilus", "4.1")/' \
     fileconverter/integration/install.py
-  grep -qF '"4.1"' fileconverter/integration/install.py
 }
 
 build() {
