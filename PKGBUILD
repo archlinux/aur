@@ -1,7 +1,7 @@
 # Maintainer: Clem Lorteau <ltui@lorteau.fr>
 
 pkgname=ltui
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="A terminal user interface client for Lemmy"
 arch=('any')
@@ -26,7 +26,7 @@ checkdepends=(
   'python-pytest-asyncio'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('23a7b59550a16fa33c2d60573a72a67853909e452326b7e74e79fdb96f9214ae')
+sha256sums=('4069d15318f26e89cb761eb454c1d5b890441ee1ed59195fe65466d2b9c1a667')
 
 build() {
   cd "$pkgname-$pkgver"

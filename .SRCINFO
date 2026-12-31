@@ -1,6 +1,6 @@
 pkgbase = ltui
 	pkgdesc = A terminal user interface client for Lemmy
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/clorteau/ltui
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = ltui
 	depends = python-rich
 	depends = python-textual
 	depends = python-textual-image
-	source = ltui-1.0.0.tar.gz::https://github.com/clorteau/ltui/releases/download/1.0.0/ltui-1.0.0.tar.gz
-	sha256sums = 23a7b59550a16fa33c2d60573a72a67853909e452326b7e74e79fdb96f9214ae
+	source = ltui-1.0.1.tar.gz::https://github.com/clorteau/ltui/releases/download/1.0.1/ltui-1.0.1.tar.gz
+	sha256sums = 4069d15318f26e89cb761eb454c1d5b890441ee1ed59195fe65466d2b9c1a667
 
 pkgname = ltui
