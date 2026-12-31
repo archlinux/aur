@@ -1,6 +1,6 @@
 pkgbase = anser-client-bin
 	pkgdesc = Native desktop client for Anser (雁字): the inbox, the sender and the delivery log of a self-hosted notification service
-	pkgver = 0.20.3
+	pkgver = 0.22.2
 	pkgrel = 1
 	url = https://github.com/ca-x/anser
 	arch = x86_64
@@ -21,13 +21,13 @@ pkgbase = anser-client-bin
 	depends = pango
 	depends = systemd-libs
 	depends = webkitgtk-6.0
-	provides = anser-client=0.20.3
+	provides = anser-client=0.22.2
 	conflicts = anser-client
 	options = !strip
 	options = !debug
-	source = LICENSE-0.20.3::https://github.com/ca-x/anser/raw/refs/tags/v0.20.3/LICENSE
+	source = LICENSE-0.22.2::https://github.com/ca-x/anser/raw/refs/tags/v0.22.2/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = anser-client-0.20.3-linux-x86_64.tar.gz::https://github.com/ca-x/anser/releases/download/v0.20.3/anser-client-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 69c8d43f674b8e57b9d1a922fac0c2123d91a7154314fb97e1922858d21d2be2
+	source_x86_64 = anser-client-0.22.2-linux-x86_64.tar.gz::https://github.com/ca-x/anser/releases/download/v0.22.2/anser-client-linux-x86_64.tar.gz
+	sha256sums_x86_64 = fc724be7ce7cbdfadfe460792563f4b2979f908ab5cd468e4f7c5db9ddd7cb6d
 
 pkgname = anser-client-bin
