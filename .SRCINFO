@@ -1,6 +1,6 @@
 pkgbase = windfall
 	pkgdesc = Weather overlay for Hyprland, Xfce, Plasma and other desktops, and Windows, with a GTK4 controller
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/tak0dan/windfall
 	install = windfall.install
@@ -18,7 +18,7 @@ pkgbase = windfall
 	optdepends = ttf-press-start-2p: authentic pixel font for the controller in pixel mode
 	options = !lto
 	options = !debug
-	source = windfall-0.8.1.tar.gz::https://github.com/tak0dan/windfall/archive/refs/tags/v0.8.1.tar.gz
-	sha256sums = 3a753374aa395c53f6cd57af9cddb56f6dc954772f5b93f8806a1febe7a2ee55
+	source = windfall-0.8.2.tar.gz::https://github.com/tak0dan/windfall/archive/refs/tags/v0.8.2.tar.gz
+	sha256sums = 3d7c32424a92afddcd1a3c6fe99dfbe7ea9fd896783f21f82658019735fee17a
 
 pkgname = windfall

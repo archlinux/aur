@@ -1,6 +1,6 @@
 # Maintainer: tak0dan <200241398+tak0dan@users.noreply.github.com>
 pkgname=windfall
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Weather overlay for Hyprland, Xfce, Plasma and other desktops, and Windows, with a GTK4 controller"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('ttf-jetbrains-mono: pixel-theme font fallback'
 options=('!lto' '!debug')
 install=windfall.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3a753374aa395c53f6cd57af9cddb56f6dc954772f5b93f8806a1febe7a2ee55')
+sha256sums=('3d7c32424a92afddcd1a3c6fe99dfbe7ea9fd896783f21f82658019735fee17a')
 
 prepare() {
   cd "$pkgname-$pkgver"
