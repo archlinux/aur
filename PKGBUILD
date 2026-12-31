@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="🔮 Track all your AI coding agents (Claude Code, Codex, Cursor, ...) in tmux and jump to the one that needs you"
 
-pkgver=1.4.8
+pkgver=1.5.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,9 +28,9 @@ options=(!strip)
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
-sha256sums=('09c15562456f66b085536046d12ee9a78cb48e8a037ca2bc067a19d0e8b3b4c1'
+sha256sums=('8147c7b4275d9616e1b49ad7ed9e6de1fb8e1c933c18fdfc9c2924a543bea8f8'
             '1ab02a35c31af7c45c695a5f0d24581f0c6a21102ab311d9f037e84ad3566569')
-sha256sums_x86_64=('fe8c36a94e3476ab2b1c1852e57b86f240eccedb874fb57556bfe70d7e775b68')
+sha256sums_x86_64=('966fb525e808b972beffd33df296491158bdb2ecd5df64b6514af02c2932045a')
 
 
 package() {
