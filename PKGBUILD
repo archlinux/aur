@@ -2,7 +2,7 @@
 # Maintainer: Martins Mozeiko <martins.mozeiko@gmail.com>
 
 pkgname=kometa
-pkgver=2.5.5
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='A powerful tool designed to give you complete control over your Plex media libraries.'
 url='https://kometa.wiki'
@@ -33,6 +33,8 @@ depends=(
   'python-serializd'
   'python-pylast'
   'python-ytmusicapi'
+  'python-fonttools'
+  'python-uharfbuzz'
 )
 
 makedepends=('python-setuptools')
@@ -46,7 +48,7 @@ source=(
   'kometa.tmpfiles'
 )
         
-sha256sums=('541f09ce2dd19d624bd79e8d6239b6e8c0f5663988b273881175964999a5bbca'
+sha256sums=('00d53ce5173829b140f1f3a786af7831c14f73c2f17282b5c0ed0cbb317c6dc9'
             '5cc9f70c2a594e27f23eca4af7d23eedfa58cc44a9849d0cee91fe887aafb24e'
             'aff68f18a53e34c9778da238a2143e30dacb72d9009a219f3e5eb45cf1735e20'
             '1d81571ea9be45f2d53aa21c920b93b6fdb1c9b17c6f9490ca94b1676ae27e13')
