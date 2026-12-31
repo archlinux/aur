@@ -1,6 +1,6 @@
 pkgbase = matus-shell-git
 	pkgdesc = Material 3 Expressive Quickshell desktop shell for Hyprland (git)
-	pkgver = r114.01cac70
+	pkgver = r158.94e73e2
 	pkgrel = 1
 	url = https://github.com/shreudi/matus-shell
 	install = matus-shell.install
@@ -75,6 +75,8 @@ pkgbase = matus-shell-git
 	optdepends = lazygit: Git TUI alias (lg) in Fish
 	optdepends = figlet: ASCII welcome banner in Fish
 	optdepends = skwd-deck-steamworks-bin: Wallpaper Engine support for skwd-walld
+	optdepends = tesseract: Area picker text capture (OCR)
+	optdepends = tesseract-data-eng: English language data for text capture (OCR)
 	provides = matus-shell
 	conflicts = matus-shell
 	source = matus-shell-git::git+https://github.com/shreudi/matus-shell.git
