@@ -1,7 +1,7 @@
 pkgbase = corplink-rs-git
 	pkgdesc = Corplink client written in Rust
 	pkgver = 5.7.r0.gb8c18bd
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/PinkD/corplink-rs
 	arch = i686
 	arch = x86_64
@@ -10,6 +10,8 @@ pkgbase = corplink-rs-git
 	makedepends = go
 	makedepends = clang
 	makedepends = git
+	depends = glibc
+	depends = libgcc
 	depends = openssl
 	conflicts = corplink-rs
 	backup = etc/corplink/config.json
