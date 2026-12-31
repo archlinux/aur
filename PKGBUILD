@@ -1,6 +1,6 @@
 # Maintainer: ALIBI Ghazi <123127137+GhaziAlibi@users.noreply.github.com>
 pkgname=deskstream
-pkgver=0.1.28
+pkgver=0.1.29
 pkgrel=1
 pkgdesc='Share your screen to a browser at a high frame rate, through your own server'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('xdg-desktop-portal: capture the screen on Wayland, with the backend
 # The C parts do not link with makepkg's LTO, and the program has no symbols for a debug package.
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1def4f2a01ff5a4333d467b1e1c51ec0d4b3f794d2186214f7b55e6e4d00e8f2')
+sha256sums=('204f930288a3699c56cb3707d8084dc21e47514cc605d47b03e6d1986e8c2495')
 
 prepare() {
   cd "Deskstream-$pkgver"
@@ -44,4 +44,5 @@ package() {
   install -Dm644 deploy/deskstream.svg -t "$pkgdir/usr/share/icons/hicolor/scalable/apps/"
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -Dm644 docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/docs/"
 }
