@@ -1,6 +1,6 @@
 pkgbase = vgshell-git
 	pkgdesc = Desktop shell for Hyprland, built on Quickshell (development version)
-	pkgver = 0.1.4.r1299.g7c23ad0
+	pkgver = 0.1.4.r1305.g8e0a36f
 	pkgrel = 1
 	url = https://github.com/vanillagreencom/vgshell
 	install = vgshell-git.install
@@ -83,7 +83,7 @@ pkgbase = vgshell-git
 	optdepends = btop: all processes and system readings from the System monitor panel
 	optdepends = claude-code: sign in to Claude Code and use its account as the Jarvis AI model
 	optdepends = openai-codex: sign in to Codex and use its account as the Jarvis AI model
-	optdepends = voxtype-bin: Voice dictation engine
+	optdepends = voxtype-bin>=2.0.0: Voice dictation and Jarvis local voice
 	optdepends = tmux: several Jarvis coding tasks at once
 	optdepends = ydotool: Jarvis pointer fallback with an already running input service
 	optdepends = bluez-utils: bluetoothctl, the Bluetooth pairing agent that answers pairing prompts

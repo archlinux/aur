@@ -5,7 +5,7 @@
 # this file and on ../vgshell/PKGBUILD. makepkg rewrites pkgver from pkgver().
 
 pkgname=vgshell-git
-pkgver=0.1.4.r1299.g7c23ad0
+pkgver=0.1.4.r1305.g8e0a36f
 pkgrel=1
 pkgdesc='Desktop shell for Hyprland, built on Quickshell (development version)'
 arch=('any')
@@ -89,7 +89,7 @@ optdepends=(
   'btop: all processes and system readings from the System monitor panel'
   'claude-code: sign in to Claude Code and use its account as the Jarvis AI model'
   'openai-codex: sign in to Codex and use its account as the Jarvis AI model'
-  'voxtype-bin: Voice dictation engine'
+  'voxtype-bin>=2.0.0: Voice dictation and Jarvis local voice'
   'tmux: several Jarvis coding tasks at once'
   'ydotool: Jarvis pointer fallback with an already running input service'
   'bluez-utils: bluetoothctl, the Bluetooth pairing agent that answers pairing prompts'
