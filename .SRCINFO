@@ -1,6 +1,6 @@
 pkgbase = python-galois
 	pkgdesc = A performant NumPy extension for Galois fields and their applications
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/mhostetter/galois
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = python-galois
 	depends = python-numpy
 	depends = python-numba
 	depends = python-typing_extensions
-	source = galois::git+https://github.com/mhostetter/galois#tag=v0.5.1
-	b2sums = ea5a500225b25a9b1784e5a97cfc151511ff8b20ec21f83733c2761843b159ff818c7c1cc4d7b56b71b4ce5e9cefeaf51de318774d3fb010b11fc82dd3e56940
+	source = galois::git+https://github.com/mhostetter/galois#tag=v0.5.2
+	b2sums = f5e71dff2ada759aaa8cd21348efa9b451e53f7118653514070a017e1c77cbb5bd4a611ac8fb057c8f3d6bc022b46ec3b31da9178f45812932ed5d276f1251ac
 
 pkgname = python-galois
