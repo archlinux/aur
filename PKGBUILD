@@ -1,7 +1,7 @@
 # Maintainer: ungareable  <github.com.impurity223@passmail.com>
 pkgname=vortex-linux-bin
 pkgver=2.12.0
-pkgrel=2
+pkgrel=4
 pkgdesc="Unofficial build of Vortex Mod Manager by Arkazzae with essential tweaks for Bethesda games"
 arch=('x86_64')
 url="https://github.com/Arkazzae/VortexLinux"
@@ -43,10 +43,10 @@ conflicts=('vortex-linux' 'vortex-linux-appimage')
 install=vortex-linux-bin.install
 options=('!strip' '!debug')
 
-_pkgfile="vortex-linux-${pkgver}-x86_64.pkg.tar.zst"
-source=("${_pkgfile}::${url}/releases/download/v${pkgver}-${pkgrel}/${_pkgfile}")
+_pkgfile="vortex-linux-2.12.0-x86_64.pkg.tar.zst"
+source=("${_pkgfile}::https://github.com/Arkazzae/VortexLinux/releases/download/v2.12.0-4/vortex-linux-2.12.0-x86_64.pkg.tar.zst")
 noextract=("${_pkgfile}")
-sha256sums=('205a1636d060ea0ece497e9cd935ca949b2abd8d88ef5cc7bd38234c78267d4b')
+sha256sums=('7f467a722928d95c8a3df5b056ab74cd4421390f2fa548d72ee99fb92bde14ce')
 
 package() {
     bsdtar -xf "${srcdir}/${_pkgfile}" -C "${pkgdir}" \

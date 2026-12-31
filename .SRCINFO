@@ -1,7 +1,7 @@
 pkgbase = vortex-linux-bin
 	pkgdesc = Unofficial build of Vortex Mod Manager by Arkazzae with essential tweaks for Bethesda games
 	pkgver = 2.12.0
-	pkgrel = 2
+	pkgrel = 4
 	url = https://github.com/Arkazzae/VortexLinux
 	install = vortex-linux-bin.install
 	arch = x86_64
@@ -40,7 +40,7 @@ pkgbase = vortex-linux-bin
 	noextract = vortex-linux-2.12.0-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = vortex-linux-2.12.0-x86_64.pkg.tar.zst::https://github.com/Arkazzae/VortexLinux/releases/download/v2.12.0-2/vortex-linux-2.12.0-x86_64.pkg.tar.zst
-	sha256sums = 205a1636d060ea0ece497e9cd935ca949b2abd8d88ef5cc7bd38234c78267d4b
+	source = vortex-linux-2.12.0-x86_64.pkg.tar.zst::https://github.com/Arkazzae/VortexLinux/releases/download/v2.12.0-4/vortex-linux-2.12.0-x86_64.pkg.tar.zst
+	sha256sums = 7f467a722928d95c8a3df5b056ab74cd4421390f2fa548d72ee99fb92bde14ce
 
 pkgname = vortex-linux-bin
