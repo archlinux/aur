@@ -2,8 +2,8 @@
 #
 pkgname=python-mistralai-vibe-harness
 _pkgname=mistralai_vibe_harness
-pkgver=0.1.55
-pkgrel=2
+pkgver=0.1.56
+pkgrel=1
 pkgdesc="Mistral Vibe Harness runtime & bindings"
 arch=('x86_64' 'aarch64')
 url="https://pypi.org/project/mistralai-vibe-harness/"
@@ -28,9 +28,9 @@ makedepends=(
 options+=(!debug)
 
 source=(
-    "https://files.pythonhosted.org/packages/a9/5e/e8bdf94e1bf80749b8a53d4f01e01001d726b7c0caeced382aea5ba0ed87/${_pkgname}-${pkgver}.tar.gz"
+    "https://files.pythonhosted.org/packages/1b/0b/52cee98db58e4eab909c3fece9624feb263498ccbf0f46e8054b06b9d9aa/${_pkgname}-${pkgver}.tar.gz"
 )
-b2sums=('bb94d4c7b9ec4dd6b4d21765f8eeaa93261646a0b4e8c05d1c5c600a682de57c05d4d72c7cdcf3e9a53c9376efbc0287b923b2a7da3982a1509268dfe9c465f3')
+b2sums=('dd8340c902b64d3b929c75249372f3849ab41d4f0fa3f57e8647350b755da5bf174144132ae98b46fa98122f1a33234a7b258ce3c4ba34ef640247aea50dca69')
 
 build() {
     cd "$srcdir/${_pkgname}-${pkgver}"
