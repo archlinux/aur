@@ -1,6 +1,6 @@
 pkgbase = strand-bin
 	pkgdesc = A toolkit for Wayland shells: bars, launchers, lock screens and panels in one small typed language
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://strand.jacobgrant.dev
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = strand-bin
 	conflicts = strand
 	options = !debug
 	backup = etc/pam.d/strand
-	source = https://github.com/jakeb-grant/strand/releases/download/v0.2.1/strand-0.2.1-x86_64-linux.tar.gz
+	source = https://github.com/jakeb-grant/strand/releases/download/v0.2.2/strand-0.2.2-x86_64-linux.tar.gz
 	source = strand.pam
-	sha256sums = 3b486de43847d2eed66c4aa7b27ac01ac5348805163831866de128ad8d02d840
+	sha256sums = ae8f5b53f65875b1fd1167442c2b311850658d7e8cdbb8ef2e3f67788692097b
 	sha256sums = c6eb27264202e5c7d2e0d0d15f5e6a4e2e0b0c6ac27d97cfffd7600b61198238
 
 pkgname = strand-bin
