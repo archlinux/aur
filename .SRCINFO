@@ -1,6 +1,6 @@
 pkgbase = chilpa-bin
 	pkgdesc = Native music player with local libraries and extensible sources
-	pkgver = 0.1.6
+	pkgver = 0.1.7
 	pkgrel = 1
 	url = https://chilpa.app
 	arch = x86_64
@@ -25,13 +25,14 @@ pkgbase = chilpa-bin
 	depends = qt6-svg
 	depends = qt6-wayland
 	depends = sqlite
+	optdepends = libva: video covers in the immersive view
 	provides = chilpa
 	conflicts = chilpa
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/vicrodh/chilpa/releases/download/v0.1.6/chilpa-0.1.6-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 1d0851361481cd303d7959ecb184d26c9d6fe21f3f406e9ddf0684f782bb8665
-	source_aarch64 = https://github.com/vicrodh/chilpa/releases/download/v0.1.6/chilpa-0.1.6-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 0accbc0e413f577071297a0635529ea30e27759f6e1acc698c1fb91b4ab80b60
+	source_x86_64 = https://github.com/vicrodh/chilpa/releases/download/v0.1.7/chilpa-0.1.7-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 064d563b176f27f3380f7c261004191208ee68e33fe3300153add3365ee04fcc
+	source_aarch64 = https://github.com/vicrodh/chilpa/releases/download/v0.1.7/chilpa-0.1.7-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 971a80c56521511e2ca0f734c4f127ed05ee3d22c8bebfd6f6bd4306e79ad3d6
 
 pkgname = chilpa-bin
