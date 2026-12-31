@@ -5,7 +5,7 @@ post_install() {
   echo "Certificates will be generated on first start and stored in:"
   echo "  ~/.config/http-remote-pc-control/certs"
   echo
-  echo "Documentation: https://github.com/akoidan/http-remote-pc-control"
+  echo "Documentation: https://github.com/akoidan/http-remote-pc-control-nodejs"
 }
 
 post_upgrade() {
