@@ -1,6 +1,6 @@
 pkgbase = kymo
 	pkgdesc = Viewer for large EEG and MEG recordings
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/cbrnr/kymo
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = kymo
 	depends = xdg-desktop-portal
 	optdepends = vulkan-driver: GPU rendering (mesa or the vendor driver provide one)
 	options = !lto
-	source = kymo-0.7.0.tar.gz::https://github.com/cbrnr/kymo/archive/refs/tags/v0.7.0.tar.gz
-	sha256sums = 9dee525688d8c6ad0c25395d9123fee4ca014397647e67d4031ee5747f96bee4
+	source = kymo-0.8.0.tar.gz::https://github.com/cbrnr/kymo/archive/refs/tags/v0.8.0.tar.gz
+	sha256sums = a2466b6c2b5e7193f2ade51828c19dd7aae48d3ffd74b65d9856093c2b40aa85
 
 pkgname = kymo
