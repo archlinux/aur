@@ -1,6 +1,6 @@
 # Maintainer: Alejopek <134131436+Alejopek@users.noreply.github.com>
 pkgname=aesy-bin
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Your phone and your PC, connected: notifications, files, clipboard, music and a touchpad over your own network"
 arch=('x86_64')
@@ -20,7 +20,7 @@ conflicts=('aesy')
 options=('!strip' '!debug')
 install=aesy-bin.install
 source=("$url/releases/download/v$pkgver/aesy-$pkgver-linux-$CARCH.tar.gz")
-sha256sums=('3d025189c04ca0f5fcb1203103b46ebb5ed0f8107fe287a6f727a71804070446')
+sha256sums=('5920a60f95f318e65b558862b2d1377e65e1d4e45b80439a2895c485677d89e9')
 
 package() {
     cp -a --no-preserve=ownership "aesy-$pkgver-linux-$CARCH/usr" "$pkgdir/"
