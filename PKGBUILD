@@ -1,87 +1,119 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=pharmaspot-git
 _pkgname=PharmaSpot
-pkgver=1.4.4.r32.g50cc67c
-_electronversion=22
-_nodeversion=20
+pkgver=1.6.0.r21.g8d07440
+_nodeversion=24
 pkgrel=1
-pkgdesc="A cross-platform Point of Sale system designed for pharmacies and built to streamline operations and enhance customer service.(Use system-wide electron)"
-arch=('any')
-url="https://www.patternsdigital.com/pharmaspot"
+pkgdesc="Free, open-source point of sale for pharmacies. Works without internet: selling, batches, expiry dates, stock and reports."
+arch=('x86_64')
+url="https://drknsubuga.github.io/PharmaSpot"
 _ghurl="https://github.com/drkNsubuga/PharmaSpot"
-license=('MIT')
+license=('AGPL-3.0-only')
 provides=("${pkgname%-git}=${pkgver%.r*}")
 conflicts=("${pkgname%-git}")
 depends=(
-    "electron${_electronversion}"
+	'gtk3'
+	'gdk-pixbuf2'
+	'webkit2gtk-4.1'
 )
 makedepends=(
-    'npm'
-    'nvm'
-    'git'
-    'curl'
+	'rust'
+	'npm'
+	'nvm'
+	'git'
+	'gendesk'
 )
-source=(
-    "${pkgname//-/.}::git+${_ghurl}.git"
-    'electron-builder.yml'
-    "${pkgname%-git}.sh"
-)
-sha256sums=('SKIP'
-            '1f681c5d259e6ea0bbed6f6bfb6262e2375b2bd46a20d1448f3438453cf803ab'
-            '291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980')
+source=("${pkgname%-git}.git::git+${_ghurl}.git")
+sha256sums=('SKIP')
+_get_project_dir() {
+	printf '%s\n' "${srcdir}/${pkgname%-git}.git"
+}
 pkgver() {
-    cd "${srcdir}/${pkgname//-/.}"
-    set -o pipefail
-    git describe --long --tags --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/v//g' ||
-    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+	cd "$(_get_project_dir)" || return 1
+	set -o pipefail
+	git describe --long --tags --abbrev=7 2>/dev/null |
+		sed 's/^[vV]\([0-9]\)/\1/;s/\([^-]*-g\)/r\1/;s/-/./g' ||
+		printf 'r%s.%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 _ensure_local_nvm() {
-    local NVM_DIR="${srcdir}/.nvm"
-    source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
-    nvm install "${_nodeversion}"
-    nvm use "${_nodeversion}"
+	local NVM_DIR="${srcdir}/.nvm"
+	source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
+	nvm install "${_nodeversion}"
+	nvm use "${_nodeversion}"
+}
+_get_app_dir() {
+	printf '%s\n' "$(_get_project_dir)/target/release"
+}
+_set_build_cache() {
+	export HOME="${srcdir}/.home"
+	export XDG_CACHE_HOME="${HOME}/.cache"
+	export XDG_CONFIG_HOME="${HOME}/.config"
+	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_npm_build_env() {
+	_set_build_cache
+	export npm_config_cache="${HOME}/.npm_cache"
+	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
+	export COREPACK_HOME="${HOME}/.corepack"
+	export npm_config_audit=false
+	local _nodever; _nodever=$(node -v | sed 's/^v//')
+	export npm_config_nodedir="${srcdir}/.nvm/versions/node/v${_nodever}"
+	export npm_config_registry="${NPM_CONFIG_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
+	mkdir -p "${npm_config_cache}" "${COREPACK_HOME}"
+}
+_set_rust_build_env() {
+	_set_build_cache
+	export RUSTUP_HOME="${HOME}/.rustup"
+	export CARGO_HOME="${HOME}/.cargo"
+	export CARGO_NET_GIT_FETCH_WITH_CLI=true
+	export CARGO_NET_RETRY=5
+	export CARGO_HTTP_MULTIPLEXING=false
+	export CARGO_INCREMENTAL=0
+	export CARGO_TERM_COLOR=never
+	export CARGO_PROFILE_RELEASE_STRIP=symbols
+	mkdir -p "${RUSTUP_HOME}" "${CARGO_HOME}"
+}
+makedepends+=('imagemagick')
+_generate_icons() {
+	_src="$(_get_project_dir)/apps/client/src-tauri/icons/icon.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	[[ "${_src}" == *.svg ]] && install -Dm644 "${_src}" "${_dir}/scalable/apps/${pkgname%-bin}.svg"
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-git}.png"
+	done
 }
 prepare() {
-    sed -i -e "
-        s/@electronversion@/${_electronversion}/g
-        s/@appname@/${pkgname%-git}/g
-        s/@runname@/app.asar/g
-        s/@cfgdirname@/${_pkgname}/g
-        s/@options@//g
-    " "${srcdir}/${pkgname%-git}.sh"
-    _ensure_local_nvm
-    gendesk -q -f -n --pkgname="${pkgname%-git}" --pkgdesc="${pkgdesc}" --categories="Utility" --name="${_pkgname}" --exec="${pkgname%-git} %U"
-    cd "${srcdir}/${pkgname//-/.}"
-    export ELECTRON_SKIP_BINARY_DOWNLOAD=1
-    export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/v//g')"
-    HOME="${srcdir}/.electron-gyp"
-    {
-        echo -e '\n'
-        #echo 'build_from_source=true'
-        echo "cache=${srcdir}/.npm_cache"
-        echo "maxsockets=10"
-    } >> .npmrc
-    if [[ "$(curl -s ipinfo.io/country)" == *"CN"* ]]; then
-        {
-            echo 'registry=https://registry.npmmirror.com'
-            echo 'electron_mirror=https://registry.npmmirror.com/-/binary/electron/'
-            echo 'electron_builder_binaries_mirror=https://registry.npmmirror.com/-/binary/electron-builder-binaries/'
-        } >> .npmrc
-        find ./ -type f -name "package-lock.json" -exec sed -i "s/registry.npmjs.org/registry.npmmirror.com/g" {} +
-    fi
-    sed -i "84s/\"electron\": \"[^\"]*\"/\"electron\": \"${SYSTEM_ELECTRON_VERSION}\"/" package.json
-    NODE_ENV=development    npm install --legacy-peer-deps
+	cd "$(_get_project_dir)/apps/client"
+	gendesk -q -f -n \
+		--pkgname="${pkgname%-git}" \
+		--pkgdesc="${pkgdesc}" \
+		--categories="Utility" \
+		--name="${_pkgname}" \
+		--exec="${pkgname%-git}"
+	_ensure_local_nvm
+	_set_npm_build_env
+	_set_rust_build_env
+	rustup toolchain install stable --profile minimal --component clippy,rustfmt
+	rustup default stable
+	npm ci
 }
 build() {
-    cd "${srcdir}/${pkgname//-/.}"
-    local electronDist="/usr/lib/electron${_electronversion}"
-    NODE_ENV=production     npm exec -c "electron-builder --linux dir -c.electronDist=${electronDist} --config ${srcdir}/electron-builder.yml"
+	cd "$(_get_project_dir)/apps/client"
+	_ensure_local_nvm
+	_set_npm_build_env
+	_set_rust_build_env
+	npm run tauri build -- --no-bundle
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
-    install -Dm644 "${srcdir}/${pkgname//-/.}/dist/linux-"*/resources/app.asar -t "${pkgdir}/usr/lib/${pkgname%-git}"
-    cp -Pr --no-preserve=ownership "${srcdir}/${pkgname//-/.}/dist/linux-"*/resources/app.asar.unpacked "${pkgdir}/usr/lib/${pkgname%-git}"
-    install -Dm644 "${srcdir}/${pkgname//-/.}/assets/images/favicon.png" "${pkgdir}/usr/share/pixmaps/${pkgname%-git}.png"
-    install -Dm644 "${srcdir}/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
-    install -Dm644 "${srcdir}/${pkgname//-/.}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+	install -Dm755 "$(_get_app_dir)/${pkgname%-git}2" "${pkgdir}/usr/bin/${pkgname%-git}"
+	_generate_icons
+	install -Dm644 "$(_get_project_dir)/apps/client/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
+	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
