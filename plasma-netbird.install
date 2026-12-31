@@ -1,0 +1,7 @@
+post_install() {
+  echo 'Run "systemctl reload NetworkManager" once, then add a NetBird connection in the network settings.'
+}
+
+post_remove() {
+  echo 'Device keys of your NetBird connections are still in /var/lib/plasma-netbird.'
+}

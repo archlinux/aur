@@ -1,0 +1,31 @@
+pkgbase = plasma-netbird
+	pkgdesc = NetBird connections in NetworkManager and the Plasma network applet, without the NetBird daemon
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/originalsouth/plasma-netbird
+	install = plasma-netbird.install
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = go
+	depends = dbus
+	depends = glibc
+	depends = kcoreaddons
+	depends = ki18n
+	depends = kwidgetsaddons
+	depends = libgcc
+	depends = libstdc++
+	depends = networkmanager
+	depends = networkmanager-qt
+	depends = plasma-nm=6.8.4
+	depends = prison
+	depends = qt6-base
+	depends = sh
+	depends = systemd
+	optdepends = xdg-utils: open the login page from the command line
+	options = !debug
+	source = plasma-netbird-0.1.0.tar.gz::https://github.com/originalsouth/plasma-netbird/archive/v0.1.0.tar.gz
+	sha256sums = 04c7fe5e18fa3b5056584f629437d4d1adf66b8d09a16040b119e3a2573e8f50
+
+pkgname = plasma-netbird
