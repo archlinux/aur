@@ -4,17 +4,19 @@
 
 pkgname=readarr-nightly-bin
 pkgver=0.4.19.2811
-pkgrel=1
+pkgrel=2
 pkgdesc='Ebook and audiobook collection manager for newsgroup and torrent users (nightly builds)'
 arch=(x86_64 aarch64 armv7h)
 url='https://readarr.com'
 license=('GPL-3.0-or-later')
 groups=(servarr-nightly-bin)
 depends=(
-  gcc-libs
-  glibc
+  glibc         # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, librt.so.1
+  libgcc        # libgcc_s.so.1
+  libstdc++     # libstdc++.so.6
+  lttng-ust2.12 # liblttng-ust.so.0
+  zlib          # libz.so.1
   sqlite
-  zlib
 )
 optdepends=(
   'postgresql: postgresql database'
