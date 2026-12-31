@@ -1,22 +1,22 @@
 pkgbase = hyprmasq-bin
 	pkgdesc = Computer use for Hyprland: an MCP server and tools for per-window screenshots and input, prebuilt
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/nyrda/hyprmasq
 	arch = x86_64
 	license = MIT
 	depends = ffmpeg
 	depends = glibc
-	depends = hyprmasq-plugin>=0.5.1
+	depends = hyprmasq-plugin>=0.6.0
 	depends = jq
 	depends = libei
 	depends = libxkbcommon
 	depends = sh
-	provides = hyprmasq=0.5.1
+	provides = hyprmasq=0.6.0
 	conflicts = hyprmasq
 	options = !debug
 	options = !strip
-	source = hyprmasq-0.5.1-x86_64.tar.gz::https://github.com/nyrda/hyprmasq/releases/download/v0.5.1/hyprmasq-0.5.1-x86_64.tar.gz
-	sha256sums = 812d49f5bd8addf7e07c7d4c785322cc397fc1fc7d0188ed2290bfff280be7d0
+	source = hyprmasq-0.6.0-x86_64.tar.gz::https://github.com/nyrda/hyprmasq/releases/download/v0.6.0/hyprmasq-0.6.0-x86_64.tar.gz
+	sha256sums = 0e004ae7ab8d4904bfa877a4dfe02de77c1830313dc55f9d2028c15881f6d0b7
 
 pkgname = hyprmasq-bin

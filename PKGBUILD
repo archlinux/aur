@@ -9,7 +9,7 @@
 # to its archive of the tools, and pkgrel.
 
 pkgname=hyprmasq-bin
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Computer use for Hyprland: an MCP server and tools for per-window screenshots and input, prebuilt'
 arch=(x86_64)
@@ -22,7 +22,7 @@ provides=("hyprmasq=$pkgver")
 conflicts=(hyprmasq)
 options=(!debug !strip)
 source=("hyprmasq-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/hyprmasq-$pkgver-x86_64.tar.gz")
-sha256sums=('812d49f5bd8addf7e07c7d4c785322cc397fc1fc7d0188ed2290bfff280be7d0')
+sha256sums=('0e004ae7ab8d4904bfa877a4dfe02de77c1830313dc55f9d2028c15881f6d0b7')
 
 package() {
   cd "hyprmasq-$pkgver-x86_64"
