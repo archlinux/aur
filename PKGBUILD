@@ -1,7 +1,7 @@
 # Maintainer: Qirui Wang <wqr.prg@gmail.com>
 
 pkgname=rumur
-pkgver=2026.09.13
+pkgver=2026.12.21
 pkgrel=1
 pkgdesc="Yet another Murphi model checker"
 arch=('x86_64')
@@ -16,7 +16,7 @@ checkdepends=('python-pytest' 'valgrind' 'z3')
 optdepends=('z3: Preferred SMT solver'
             'cvc4: Alternative SMT solver')
 source=("https://github.com/Smattr/$pkgname/archive/v$pkgver.tar.gz")
-sha256sums=('f5cd322cae6af1473ce31ece08ff15e028f37f25da15973d88b87a3c77b995cd')
+sha256sums=('f2e1c3f703fc9fb759e71d189415a3d863e5389ff622e70c5f3676faa0ea11b6')
 
 prepare() {
   rm -rf build/CMakeCache.txt

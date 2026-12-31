@@ -1,6 +1,6 @@
 pkgbase = rumur
 	pkgdesc = Yet another Murphi model checker
-	pkgver = 2026.09.13
+	pkgver = 2026.12.21
 	pkgrel = 1
 	url = https://github.com/Smattr/rumur
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = rumur
 	depends = python
 	optdepends = z3: Preferred SMT solver
 	optdepends = cvc4: Alternative SMT solver
-	source = https://github.com/Smattr/rumur/archive/v2026.09.13.tar.gz
-	sha256sums = f5cd322cae6af1473ce31ece08ff15e028f37f25da15973d88b87a3c77b995cd
+	source = https://github.com/Smattr/rumur/archive/v2026.12.21.tar.gz
+	sha256sums = f2e1c3f703fc9fb759e71d189415a3d863e5389ff622e70c5f3676faa0ea11b6
 
 pkgname = rumur
