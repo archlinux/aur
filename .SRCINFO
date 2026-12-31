@@ -1,6 +1,6 @@
 pkgbase = archcanary
 	pkgdesc = Layered security detection stack for Arch Linux — malicious AUR packages, systemd/eBPF persistence, npm/bun cache poisoning, kernel module tampering
-	pkgver = 0.1.49
+	pkgver = 0.1.50
 	pkgrel = 1
 	url = https://github.com/musqz/archcanary
 	install = archcanary.install
@@ -20,7 +20,7 @@ pkgbase = archcanary
 	backup = etc/archcanary/bpftool_allowlist.conf
 	backup = etc/archcanary/autostart_allowlist.conf
 	backup = etc/archcanary/package_allowlist.conf
-	source = archcanary-0.1.49.tar.gz::https://github.com/musqz/archcanary/archive/v0.1.49.tar.gz
-	sha256sums = 68d99b472e2ad211c095ad30352be29b71f4e33aae8ffb65cd350e83e161c1d1
+	source = archcanary-0.1.50.tar.gz::https://github.com/musqz/archcanary/archive/v0.1.50.tar.gz
+	sha256sums = d01fbc49b0e77174d4829c3a8a9fcf9a82b9ec21c2ccd233ec1dc972fceed561
 
 pkgname = archcanary

@@ -1,6 +1,6 @@
 # Maintainer: musqz <gummy-fang-deputy@duck.com>
 pkgname=archcanary
-pkgver=0.1.49
+pkgver=0.1.50
 pkgrel=1
 pkgdesc="Layered security detection stack for Arch Linux — malicious AUR packages, systemd/eBPF persistence, npm/bun cache poisoning, kernel module tampering"
 arch=('any')
@@ -23,7 +23,7 @@ backup=('etc/archcanary/dkms_allowlist.conf'
         'etc/archcanary/package_allowlist.conf')
 install=archcanary.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('68d99b472e2ad211c095ad30352be29b71f4e33aae8ffb65cd350e83e161c1d1')
+sha256sums=('d01fbc49b0e77174d4829c3a8a9fcf9a82b9ec21c2ccd233ec1dc972fceed561')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
