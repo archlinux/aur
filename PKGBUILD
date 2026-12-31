@@ -2,15 +2,16 @@
 _pkgsrc=caqtdm
 pkgname='caqtdm'
 pkgver=4.5.0
-pkgrel=5
+pkgrel=6
 pkgdesc='caQtDM is a popular Epics framework for developing panels'
 arch=('x86_64')
 url='https://caqtdm.github.io/'
 license=('GPL-3.0-or-later')
 depends=(
     'epics-base'
-    'gcc-libs'
     'glibc'
+    'libgcc'
+    'libstdc++'
     'python'
     'qt6-base'
     'qt6-tools'
