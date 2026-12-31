@@ -1,6 +1,6 @@
 pkgbase = amp-desktop-bin
 	pkgdesc = Amp, the agent for companies of the future, as a desktop app
-	pkgver = 0.1.29977801
+	pkgver = 0.1.29977921
 	pkgrel = 1
 	url = https://ampcode.com
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = amp-desktop-bin
 	optdepends = bluez: passkeys on your phone
 	provides = amp-desktop
 	conflicts = amp-desktop
-	noextract = amp-desktop-0.1.29977801-x86_64.deb
-	noextract = amp-desktop-0.1.29977801-aarch64.deb
+	noextract = amp-desktop-0.1.29977921-x86_64.deb
+	noextract = amp-desktop-0.1.29977921-aarch64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = amp-desktop-0.1.29977801-x86_64.deb::https://static.ampcode.com/linux/0.1.29977801/amp-desktop-0.1.29977801-amd64.deb
-	sha256sums_x86_64 = 81ea5907846f30c9c47f22270637c5b7cb5d6fd29ece2dcc89144bb6b1172ff8
-	source_aarch64 = amp-desktop-0.1.29977801-aarch64.deb::https://static.ampcode.com/linux/0.1.29977801/amp-desktop-0.1.29977801-arm64.deb
-	sha256sums_aarch64 = 52b7bab06d3b1fe2f93872ba764c1ad02e5df4e1b262cc131872f99891560ffb
+	source_x86_64 = amp-desktop-0.1.29977921-x86_64.deb::https://static.ampcode.com/linux/0.1.29977921/amp-desktop-0.1.29977921-amd64.deb
+	sha256sums_x86_64 = f778dcb2045710fb61a91d7b12c4e38d1fa626832e5e352b2a658ddf1f9b0d48
+	source_aarch64 = amp-desktop-0.1.29977921-aarch64.deb::https://static.ampcode.com/linux/0.1.29977921/amp-desktop-0.1.29977921-arm64.deb
+	sha256sums_aarch64 = e2271a24d5764c9541c4fdb69431ccd07ea3d3ce6486f700fe3287cf21d2d8f3
 
 pkgname = amp-desktop-bin
