@@ -1,8 +1,8 @@
 # Maintainer: rintim <rintim@foxmail.com>
 
 pkgname=sdkman-bin
-pkgver=5.23.2
-_nativepkgver=0.7.35
+pkgver=5.24.1
+_nativepkgver=0.8.1
 pkgrel=1
 pkgdesc="The Software Development Kit Manager Command Line Interface"
 arch=('x86_64' 'aarch64')
@@ -66,7 +66,7 @@ package() {
     install -Dm755 "${srcdir}/$_zipnativedir/libexec"/* -t "$pkgdir/$_sdkmandir/libexec"
 }
 
-sha256sums_x86_64=('d5ab363da944ad803b42470f73dd1b7beabad7d7b18f9eb2252ed485aabefbb5'
-                   'd5130a98a6bfbda78dbfe50515996c40f53fce99c5d62748a80ca901d81163b3')
-sha256sums_aarch64=('d5ab363da944ad803b42470f73dd1b7beabad7d7b18f9eb2252ed485aabefbb5'
-                    '5f8645c47e06ddf34f8925fe799f1d87c382689893dca839145051a30c462fa5')
+sha256sums_x86_64=('4f81e288a7fa11708546253a8f551a4612b4444816360e7494831b7d370ac18c'
+                   '1dd6bd1f38291d8f6b6316e1902482069903c644f88a98cc390f16a5d3476423')
+sha256sums_aarch64=('4f81e288a7fa11708546253a8f551a4612b4444816360e7494831b7d370ac18c'
+                    'd4cd5fbcf8b0f08e1cf241c41856ea4ea14248e64e002c0d830d74438fecc7e4')
