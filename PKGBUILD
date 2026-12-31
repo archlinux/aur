@@ -1,6 +1,6 @@
 # Maintainer: mk_root
 pkgname=pingboard
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Host monitor (ping, HTTP/HTTPS, TCP port, DNS) with console and graphical interfaces"
 arch=('any')
@@ -16,7 +16,7 @@ optdepends=('python-pystray: icon in the system tray'
             'libpulse: sounds of notifications'
             'alsa-utils: sounds of notifications')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('781d24dd8d1646907a804edb5bf8ad852514aadd22bb4f42f1e5aa597937aa9e')
+sha256sums=('5661b832f60699c462f86f978777cfd6d0fb3113740311c748f233550d06e308')
 
 build() {
   cd "$pkgname-$pkgver"

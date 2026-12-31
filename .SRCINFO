@@ -1,6 +1,6 @@
 pkgbase = pingboard
 	pkgdesc = Host monitor (ping, HTTP/HTTPS, TCP port, DNS) with console and graphical interfaces
-	pkgver = 1.3.0
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/make-root/pingboard
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = pingboard
 	optdepends = pipewire-audio: sounds of notifications
 	optdepends = libpulse: sounds of notifications
 	optdepends = alsa-utils: sounds of notifications
-	source = https://github.com/make-root/pingboard/releases/download/v1.3.0/pingboard-1.3.0.tar.gz
-	sha256sums = 781d24dd8d1646907a804edb5bf8ad852514aadd22bb4f42f1e5aa597937aa9e
+	source = https://github.com/make-root/pingboard/releases/download/v1.4.0/pingboard-1.4.0.tar.gz
+	sha256sums = 5661b832f60699c462f86f978777cfd6d0fb3113740311c748f233550d06e308
 
 pkgname = pingboard
