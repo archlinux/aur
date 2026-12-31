@@ -8,8 +8,8 @@ PartOf=graphical-session.target
 Type=simple
 ExecStart=/usr/bin/hotkey-hub \
   --cert-dir=%h/.config/hotkey-hub/certs \
-  --variables-file=%h/.config/hotkey-hub/variables.jsonc \
-  --config-file=%h/.config/hotkey-hub/config.jsonc \
+  --variables-file=%h/.config/hotkey-hub/variables.json \
+  --config-file=%h/.config/hotkey-hub/config.lua \
   --api-server
 Restart=on-failure
 RestartSec=2
