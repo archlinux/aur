@@ -1,6 +1,6 @@
 pkgname=polaris-gamestream-bin
-pkgver=1.5.0.1
-pkgrel=2
+pkgver=1.5.0.2
+pkgrel=1
 pkgdesc="Linux-first game streaming host"
 arch=('x86_64')
 url="https://github.com/papi-ux/polaris"
@@ -27,7 +27,7 @@ source=(
 )
 noextract=("Polaris-arch-x86_64-${pkgver}.pkg.tar.zst")
 sha256sums=(
-  'f6b0338506fefcdc0d5f679a2be73511c432cc63f134a3873d253144f16f918d'
+  '2fc21bec0b2f3d9271447af5ee514f7367e78ecdfc491f12a0625bf93f737c2b'
   '5624a06e2507d06915a3df15a0fe2a1a1c3d46f9d21e4919d681a0060256b99b'
   '27fae7f9855014de720cdf1ccb6da3ba1d65d3f394c4ad455f2745fa27fa119a'
   'f635c147fa32badf28e9d8b1eb12cdff87b0fecdb06a50e8f621e255e058cffa'
