@@ -1,6 +1,6 @@
 pkgbase = xfce4-riftnetwork-plugin
 	pkgdesc = KDE-style Wi-Fi and Bluetooth panel plugin for Xfce (X11 + Wayland)
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/Anand-Rift/xfce4-riftnetwork-plugin
 	install = xfce4-riftnetwork-plugin.install
@@ -22,7 +22,7 @@ pkgbase = xfce4-riftnetwork-plugin
 	conflicts = xfce4-riftnetwork-plugin-git
 	replaces = xfce4-riftcombined-plugin
 	replaces = xfce4-riftcombined-plugin-debug
-	source = xfce4-riftnetwork-plugin-0.5.1.tar.gz::https://github.com/Anand-Rift/xfce4-riftnetwork-plugin/archive/refs/tags/v0.5.1.tar.gz
-	sha256sums = 95c9fae97f06ab90a6e9de309f809cb8d174df59be87680fb0d752b722c57a84
+	source = xfce4-riftnetwork-plugin-0.5.2.tar.gz::https://github.com/Anand-Rift/xfce4-riftnetwork-plugin/archive/refs/tags/v0.5.2.tar.gz
+	sha256sums = 09aa8b590133debad8f43d7744a9245c159775055b7a8f9b89ae738ca95edf59
 
 pkgname = xfce4-riftnetwork-plugin
