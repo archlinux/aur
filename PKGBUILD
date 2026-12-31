@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=nextpnr-generic-nightly
-pkgver=20261230_nextpnr_0.11.1_257_gad890a9a
+pkgver=20261231_nextpnr_0.11.1_263_gf6fc8a4a
 pkgrel=1
 epoch=1
 pkgdesc="nextpnr portable FPGA place and route tool - generic"
@@ -25,7 +25,7 @@ conflicts=(
 replaces=()
 provides=("nextpnr-generic=$(cut -d _ -f 3 <<< "${pkgver}")")
 source=(
-	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=ad890a9a"
+	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=f6fc8a4a"
 )
 sha256sums=(
 	"SKIP"
