@@ -4,7 +4,7 @@
 
 pkgname=nextcloud-native
 pkgver=0.1.0alpha.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Adaptive native client for Nextcloud files, media and apps"
 arch=('x86_64')
 url="https://nati.ve"
@@ -12,8 +12,8 @@ license=('AGPL-3.0-or-later')
 # createDistributable produces a jpackage application image with its own jlink
 # runtime, so the shared libraries that runtime needs are the only depends.
 depends=('alsa-lib' 'brotli' 'bzip2' 'expat' 'fontconfig' 'freetype2'
-         'gcc-libs' 'glibc' 'hicolor-icon-theme' 'libbsd' 'libglvnd' 'libmd'
-         'libpng' 'libsecret' 'libx11' 'libxau' 'libxcb' 'libxdmcp' 'libxext'
+         'glibc' 'hicolor-icon-theme' 'libbsd' 'libgcc' 'libglvnd' 'libmd'
+         'libpng' 'libsecret' 'libstdc++' 'libx11' 'libxau' 'libxcb' 'libxdmcp' 'libxext'
          'libxi' 'libxrender' 'libxtst' 'xdg-utils' 'zlib')
 # The Android SDK, Rust and Node.js that CONTRIBUTING.md lists are needed for
 # the mobile target, the Windows shell helper and the website. The Linux
