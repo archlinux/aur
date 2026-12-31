@@ -3,13 +3,13 @@
 pkgname=eccodes
 pkgver=2.50.0
 _attnum=45757960
-pkgrel=1
+pkgrel=2
 pkgdesc="ECMWF decoding library for GRIB, BUFR and GTS"
 arch=("i686" "x86_64")
 url="https://confluence.ecmwf.int/display/ECC/ecCodes+Home"
 license=("Apache-2.0")
 depends=("glibc" "libaec" "libgcc" "libgfortran" "libpng" "libstdc++" "openjpeg2" "netcdf")
-makedepends=("gcc-fortran" "cmake")
+makedepends=("gcc-fortran" "cmake" "libquadmath")
 optdepends=("bash" "ksh")
 conflicts=("grib_api" "libbufr-ecmwf")
 source=(
