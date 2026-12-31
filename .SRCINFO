@@ -1,6 +1,6 @@
 pkgbase = linux-trackpad-driver-app
 	pkgdesc = Trackpad Studio, an optional settings app for linux-trackpad-driver
-	pkgver = 0.1.11
+	pkgver = 0.1.12
 	pkgrel = 1
 	url = https://github.com/aaronroquefonseca/linux-trackpad-driver
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = linux-trackpad-driver-app
 	depends = libgcc
 	depends = linux-trackpad-driver>=0.1.7
 	depends = pango
-	source = linux-trackpad-driver-0.1.11.tar.gz::https://github.com/aaronroquefonseca/linux-trackpad-driver/archive/refs/tags/v0.1.11.tar.gz
-	sha256sums = e9a8a7f999a2988bfbd52b991c5420f80a71dfbbaffe182c4807f555985fa087
+	source = linux-trackpad-driver-0.1.12.tar.gz::https://github.com/aaronroquefonseca/linux-trackpad-driver/archive/refs/tags/v0.1.12.tar.gz
+	sha256sums = bb7ed185e9a72a09ff077d9f54a864659f5d5873faa43c2cca889c0db704bb3f
 
 pkgname = linux-trackpad-driver-app
