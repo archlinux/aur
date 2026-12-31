@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+
+flags_file="${XDG_CONFIG_HOME:-$HOME/.config}/edex-ui-flags.conf"
+flags=()
+if [[ -r "$flags_file" ]]; then
+  while IFS= read -r line; do
+    line="${line%%#*}"
+    [[ -n "${line//[[:space:]]/}" ]] || continue
+    read -r -a line_flags <<< "$line"
+    flags+=("${line_flags[@]}")
+  done < "$flags_file"
+fi
+
+# Note: src/_boot.js already configures native Wayland/IME switches on Linux.
+exec /usr/lib/edex-ui-revive/edex-ui "${flags[@]}" "$@"
