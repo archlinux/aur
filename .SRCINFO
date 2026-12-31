@@ -1,6 +1,6 @@
 pkgbase = open-audioctl-driver-technics
 	pkgdesc = Technics audio devices (RFCOMM/BLE, PEQ, SDM FOTA) driver for open-audioctl
-	pkgver = 1.0.0
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/open-audioctl/driver-technics
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = open-audioctl-driver-technics
 	depends = open-audioctl
 	depends = bluez-utils
 	depends = openssl
-	source = open-audioctl-driver-technics-1.0.0.tar.gz::https://github.com/open-audioctl/driver-technics/releases/download/v1.0.0/open-audioctl-driver-technics-1.0.0.tar.gz
-	sha256sums = 6c101457a4ce5bd595c5419171274a09df1644442da3a5ad08f24b2b7799da04
+	source = open-audioctl-driver-technics-1.1.2.tar.gz::https://github.com/open-audioctl/driver-technics/releases/download/v1.1.2/open-audioctl-driver-technics-1.1.2.tar.gz
+	sha256sums = 6378ba8c71af9d1e55edcde5ca7560939e6e92c53d978f105cbadb1bc6e9916a
 
 pkgname = open-audioctl-driver-technics
