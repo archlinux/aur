@@ -1,0 +1,26 @@
+pkgbase = wyrmclock
+	pkgdesc = Simple timer with global shortcuts and racetime.gg race support
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/janb209/wyrmclock
+	arch = x86_64
+	license = GPL-3.0-only AND Zlib AND OFL-1.1 AND CC0-1.0
+	makedepends = cmake
+	makedepends = nlohmann-json
+	depends = curl
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
+	depends = libx11
+	depends = libxi
+	depends = sdl2-compat
+	depends = systemd-libs
+	optdepends = kdialog: ask for the race
+	optdepends = zenity: ask for the race
+	optdepends = xdg-desktop-portal: global shortcuts on Wayland, needs a backend with GlobalShortcuts support
+	optdepends = python-fonttools: create digits from a font with font_to_svg.py
+	source = wyrmclock-1.0.0.tar.gz::https://github.com/janb209/wyrmclock/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = e527feed4d642380ab8b6dc5b7593b5f7ba53d78dee3f8a4e5587e78062c5787
+
+pkgname = wyrmclock
