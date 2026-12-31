@@ -2,7 +2,7 @@
 
 pkgname=docker-native-manager-bin
 pkgver=1.19.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Native Docker Desktop alternative for Linux"
 arch=('x86_64')
 url="https://github.com/pedrofariasx/dockernativemanager"
@@ -20,7 +20,7 @@ source=(
     "LICENSE::https://raw.githubusercontent.com/pedrofariasx/dockernativemanager/main/LICENSE"
 )
 
-sha256sums=('1716fac2b8e64642780b723d9972dfc0da9c83d38bde8752ef626d6da1850321'
+sha256sums=('24092b00416016b9a6b1a074f516017af02bf0f6db6f9762efa0fbae6ba9c730'
             '0d93996f2338981b6a5e11eadf77c832f482c9523447d9e7952080e18db94cea')
 
 check() {
