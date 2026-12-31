@@ -4,14 +4,14 @@
 
 pkgname=chiaki-ng-bin
 pkgver=1.10.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Free and Open Source PlayStation Remote Play client (upstream AppImage)"
 arch=('x86_64')
 url="https://chiaki-ng.github.io/chiaki-ng/"
 license=('LicenseRef-AGPL-3.0-only-OpenSSL')
 # the AppImage bundles Qt6, ffmpeg, SDL and the rest of the stack; these are
 # what is left over
-depends=('glibc' 'gcc-libs' 'zlib' 'bzip2' 'brotli' 'expat' 'libgpg-error'
+depends=('glibc' 'libgcc' 'libstdc++' 'zlib' 'bzip2' 'brotli' 'expat' 'libgpg-error'
          'e2fsprogs' 'fontconfig' 'freetype2' 'alsa-lib' 'libx11' 'libxcb'
          'libdrm' 'libva' 'libglvnd' 'mesa' 'vulkan-icd-loader' 'wayland'
          'hicolor-icon-theme')

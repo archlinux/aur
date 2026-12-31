@@ -1,12 +1,13 @@
 pkgbase = chiaki-ng-bin
 	pkgdesc = Free and Open Source PlayStation Remote Play client (upstream AppImage)
 	pkgver = 1.10.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://chiaki-ng.github.io/chiaki-ng/
 	arch = x86_64
 	license = LicenseRef-AGPL-3.0-only-OpenSSL
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
 	depends = bzip2
 	depends = brotli
