@@ -8,7 +8,7 @@
 
 pkgname=rn-launcher
 _pkgname=rn
-pkgver=0.9.9
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="A small launcher for sway and other wlroots compositors"
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ makedepends=('cargo')
 optdepends=(
   'xdg-utils: open files and links'
   'curl: weather and favicons'
-  'libnotify: notifications when a script fails'
+  'libnotify: reminders, and notifications when a script fails'
   'foot: default terminal for files and folders'
 )
 # makepkg's -flto would compile the bundled SQLite to GCC bytecode, which the
@@ -29,7 +29,7 @@ optdepends=(
 options=('!lto' '!debug')
 conflicts=('rn' 'rn-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('28f5cda6467f5426ad8bd4dd3b854f46a6bcc6fc5d5e6bac2d081f10cec7e0bf')
+sha256sums=('19e41560bc9b04a8ece3a00d6963e02edec27fc451692214849c91d6bf6ab141')
 
 prepare() {
   cd "$_pkgname-$pkgver"
