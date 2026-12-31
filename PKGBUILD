@@ -2,7 +2,7 @@
 
 pkgname=g0v0-robin
 _pkgname=${pkgname%-bin}
-pkgver=2026.1224.1
+pkgver=2026.1231.0
 _pkgtag=v${pkgver}-g0v0
 pkgrel=1
 pkgdesc="g0v0! -- free and open rhythm experience! (Robin pre-release channel)"
@@ -27,7 +27,7 @@ source=(
   "g0v0-uri-handler.desktop"
   "g0v0"
 )
-sha256sums=('b9a8cea12c816695ef52e289febba2653feea1a6bd3f0d60a9829aef215add35'
+sha256sums=('f97cfc2d658358780df53f2b8b94eddbbfffff8c55f1f9114e2693e92083a547'
             'c93f6981c6c528e717d5215eeed775cf4926fe61476d95163b3ecd5770f40dda'
             '96276add86bd921e64255ce7e5487599dbe13e6e48e96a6af1a58cc99c187648'
             '26ecc3e357b03798cd8cc4ada4348d9e8eef1f3c725f8176e3b9533185c0bd0a'
