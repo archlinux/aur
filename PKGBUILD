@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=effectcraft-nightly-bin
-pkgver=0.27.0.nightly.20261230.52659333997.1.g41cdc40341d1
+pkgver=0.27.0.nightly.20261231.52883071336.1.gc2edff5987e9
 pkgrel=1
 pkgdesc="EffectCraft motion graphics editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/effectcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/effectcraft/releases/download/v0.27.0-nightly.20261230.52659333997.1.g41cdc40341d1/effectcraft-0.27.0-nightly.20261230.52659333997.1.g41cdc40341d1-linux-x86_64-nightly.tar.gz")
-sha256sums=('a976358fee7cc307503d3cdaafdf5a148eeab79c0679fff58795cb5ee2fd0830')
+source=("https://github.com/storytold/effectcraft/releases/download/v0.27.0-nightly.20261231.52883071336.1.gc2edff5987e9/effectcraft-0.27.0-nightly.20261231.52883071336.1.gc2edff5987e9-linux-x86_64-nightly.tar.gz")
+sha256sums=('b2363a0be5c557d2f191dc233a7467f61c9ef429686378e1848f9ac7153b6868')
 
 package() {
     install -Dm755 "effectcraft" "$pkgdir/usr/bin/effectcraft-nightly"
