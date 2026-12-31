@@ -2,7 +2,7 @@
 
 # pkgver and sha256sums are filled in by .github/workflows/aur.yml for each release.
 pkgname=movo
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc='Wayland client for HDRezka'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=(
 # ring compiles C code in; the Rust linker cannot read the objects makepkg's LTO makes of it.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('2eb0943c512e59029e04c15f9faed639b28c2508374838d5904c845738af153a')
+sha256sums=('b088b2482458ef86135ef39ee60a560546a10d53d5137ab280c379c1b16000fc')
 
 _app_id=io.github.sachesi.Movo
 
