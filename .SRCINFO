@@ -1,7 +1,7 @@
 pkgbase = linux-mt76-git
 	pkgdesc = Linux mt76 wireless development
 	pkgver = 7.4rc5.r1511473.238127baf887
-	pkgrel = 1
+	pkgrel = 5
 	url = https://github.com/nbd168/wireless
 	arch = x86_64
 	license = GPL-2.0-only
@@ -29,8 +29,10 @@ pkgbase = linux-mt76-git
 	options = !strip
 	source = linux-mt76-git::git+https://github.com/nbd168/wireless#branch=mt76
 	source = config.x86_64
+	source = mt7925-mfp-in-use.patch
 	sha256sums = SKIP
 	sha256sums = e8f340e4d83dd3cac6ac516a6d43919d325ec15895c8e63bb27e1db156eb0731
+	sha256sums = 78e2203c88d826460f61e93e69b921375f0edd8dc80fe87d5d90cb92692a805c
 
 pkgname = linux-mt76-git
 	pkgdesc = The Linux mt76 wireless development kernel and modules

@@ -7,7 +7,7 @@
 
 pkgbase=linux-mt76-git
 pkgver=7.4rc5.r1511473.238127baf887
-pkgrel=1
+pkgrel=5
 pkgdesc="Linux mt76 wireless development"
 arch=(x86_64)
 url="https://github.com/nbd168/wireless"
@@ -42,9 +42,15 @@ _srcname=linux-mt76-git
 source=(
   "$_srcname::git+https://github.com/nbd168/wireless#branch=mt76"
   config.x86_64         # the main kernel config file
+  # Not yet merged upstream; remove once it is in the mt76 branch.
+  # Fixes slow MT7925 throughput with firmware 20261126 on networks without
+  # management frame protection.
+  # https://lore.kernel.org/linux-wireless/20261230221158.76251-1-lucid_duck@justthetip.ca/
+  mt7925-mfp-in-use.patch
 )
 sha256sums=('SKIP'
-            'e8f340e4d83dd3cac6ac516a6d43919d325ec15895c8e63bb27e1db156eb0731')
+            'e8f340e4d83dd3cac6ac516a6d43919d325ec15895c8e63bb27e1db156eb0731'
+            '78e2203c88d826460f61e93e69b921375f0edd8dc80fe87d5d90cb92692a805c')
 
 export KBUILD_BUILD_HOST=archlinux
 export KBUILD_BUILD_USER=$pkgbase
