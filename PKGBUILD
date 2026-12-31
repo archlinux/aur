@@ -1,8 +1,8 @@
 # Maintainer: Leonid Lednev <leonidledn at gmail dot com>
 _name=bloodhound
 pkgname="python-$_name-ce"
-pkgver=1.9.1
-_commit=50fa194029837de4dc7d8297c01464f56a1bf31c
+pkgver=1.10.0
+_commit=cd21b8228c8cf881017a28b9ef2e567958d735a6
 pkgrel=1
 pkgdesc="Python based ingestor for BloodHound"
 arch=('any')
@@ -25,7 +25,7 @@ makedepends=(
   'git'
 )
 source=("$_name::git+$url?signed#commit=$_commit")
-b2sums=('199cd9a3830bbc73f7f75733b51e40f5f9607f75c22f3855f85c592a1148a5af786b5552645b60e6919d2678e6549e4b63511fae45b14668847541ed5528f43f')
+b2sums=('7abdcc24d40eb8c820ba83e433304b0ff7cb871707d6af46199ab0cdde2b95bbf022802f43a11f5a008350faf2394e206bcdcef5d652bb7634f52f6409a2a8bd')
 validpgpkeys=('6D29A790AA820F7A51602DDC79653F553AEA621E') # Dirk-jan Mollema <dirkjan@outsidersecurity.nl>
 
 prepare() {
