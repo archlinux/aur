@@ -1,7 +1,7 @@
 # Maintainer: Atmosphera App <atmosphera-app@proton.me>
 
 pkgname=atmosphera
-pkgver=0.15.8
+pkgver=0.15.9
 pkgrel=1
 _gitname="$pkgname-$pkgver"
 pkgdesc="Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell"
@@ -38,6 +38,7 @@ optdepends=(
   'qt6-mangowcqml: mangowc IPC integration (workspaces, windows, session config)'
   'keyd: hardware-level keyboard remapping (bindings environments)'
   'xremap-niri-bin: session-level app-scoped keymaps (macos bindings)'
+  'wtype: clipboard auto-paste, and close-tab and special characters in the macos bindings'
   'qt6-5compat: required by some registry plugins (e.g. cookie-clock)'
   'qt6-websockets: required by some registry plugins (e.g. hassio)'
   'xdg-desktop-portal-gnome: screencast / screen-sharing support (niri cannot use -wlr)'
@@ -52,7 +53,7 @@ provides=('atmosphera' 'xdg-desktop-portal-impl')
 conflicts=('atmosphera-git')
 install=atmosphera.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('32c194a7f804f756216c62f81489272a947829165b12b851dc013d7e272824e8')
+sha256sums=('42b442d5b4f434078669c8f47b631a81c15726263fe61b47069596ec1404e2fe')
 
 package() {
   cd "$srcdir/$_gitname"

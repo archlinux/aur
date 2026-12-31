@@ -1,6 +1,6 @@
 pkgbase = atmosphera
 	pkgdesc = Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell
-	pkgver = 0.15.8
+	pkgver = 0.15.9
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/atmosphera
 	install = atmosphera.install
@@ -32,6 +32,7 @@ pkgbase = atmosphera
 	optdepends = qt6-mangowcqml: mangowc IPC integration (workspaces, windows, session config)
 	optdepends = keyd: hardware-level keyboard remapping (bindings environments)
 	optdepends = xremap-niri-bin: session-level app-scoped keymaps (macos bindings)
+	optdepends = wtype: clipboard auto-paste, and close-tab and special characters in the macos bindings
 	optdepends = qt6-5compat: required by some registry plugins (e.g. cookie-clock)
 	optdepends = qt6-websockets: required by some registry plugins (e.g. hassio)
 	optdepends = xdg-desktop-portal-gnome: screencast / screen-sharing support (niri cannot use -wlr)
@@ -44,7 +45,7 @@ pkgbase = atmosphera
 	provides = atmosphera
 	provides = xdg-desktop-portal-impl
 	conflicts = atmosphera-git
-	source = atmosphera-0.15.8.tar.gz::https://github.com/atmosphera-dev/atmosphera/archive/refs/tags/v0.15.8.tar.gz
-	sha256sums = 32c194a7f804f756216c62f81489272a947829165b12b851dc013d7e272824e8
+	source = atmosphera-0.15.9.tar.gz::https://github.com/atmosphera-dev/atmosphera/archive/refs/tags/v0.15.9.tar.gz
+	sha256sums = 42b442d5b4f434078669c8f47b631a81c15726263fe61b47069596ec1404e2fe
 
 pkgname = atmosphera
