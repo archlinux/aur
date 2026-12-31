@@ -3,7 +3,7 @@
 # sha256sums, and attaches the result to each release.
 
 pkgname=ferrune-bin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Native Matrix chat client built with Rune (prebuilt)"
 arch=('x86_64')
@@ -46,7 +46,7 @@ provides=("ferrune=${pkgver}")
 conflicts=(ferrune)
 options=(!strip !debug)
 source=("${url}/releases/download/v${pkgver}/ferrune-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums=(6c7dbc7ebdfadb84dfc5afb4b00a4f6514b9d8b0d843516f1830f7bd1df8161f)
+sha256sums=(1dfde62cdf2e404b09845da8aa118a6862c42e4a5bcae7465af3a29ead5e6ca1)
 
 package() {
   cp -a "${srcdir}/usr" "${pkgdir}/"
