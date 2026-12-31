@@ -1,6 +1,6 @@
 pkgbase = voltius
 	pkgdesc = Local-first SSH/SFTP/Serial client with E2EE sync, plugins, and no account required
-	pkgver = 0.100.0
+	pkgver = 0.101.0
 	pkgrel = 1
 	url = https://github.com/VoltiusApp/voltius
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = voltius
 	depends = libsecret
 	depends = hicolor-icon-theme
 	options = !lto
-	source = voltius-0.100.0.tar.gz::https://github.com/VoltiusApp/voltius/archive/refs/tags/v0.100.0.tar.gz
+	source = voltius-0.101.0.tar.gz::https://github.com/VoltiusApp/voltius/archive/refs/tags/v0.101.0.tar.gz
 	source = voltius.desktop
-	sha256sums = d8c305ee87bf1a741ca3cf028227f68e2644ac9a6694a712b04c0ebf64574ddf
+	sha256sums = b15af5c2dff8e1b7f1db6e35bab20a58bf2bef62b2bdeb1c5952b088e82f4883
 	sha256sums = 101c1683674e94e286f06627f76d0422e506afd2579620d202710bd304693f44
 
 pkgname = voltius
