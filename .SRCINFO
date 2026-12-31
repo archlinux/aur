@@ -1,0 +1,19 @@
+pkgbase = jb-nightly-bin
+	pkgdesc = 极简后台任务登记簿：启动、停止、查看长驻后台命令 — nightly build
+	pkgver = 0.4.0+nightly+20261231+0+g7fbea709
+	pkgrel = 1
+	url = https://github.com/someoneonsmile/jb
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = jb
+	conflicts = jb
+	conflicts = jb-bin
+	options = !strip
+	options = !debug
+	source_x86_64 = jb-0.4.0+nightly+20261231+0+g7fbea709-x86_64-linux-gnu.tar.gz::https://github.com/someoneonsmile/jb/releases/download/nightly/jb-x86_64-linux-gnu.tar.gz
+	sha256sums_x86_64 = SKIP
+	source_aarch64 = jb-0.4.0+nightly+20261231+0+g7fbea709-aarch64-linux-gnu.tar.gz::https://github.com/someoneonsmile/jb/releases/download/nightly/jb-aarch64-linux-gnu.tar.gz
+	sha256sums_aarch64 = SKIP
+
+pkgname = jb-nightly-bin
