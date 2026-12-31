@@ -2,7 +2,7 @@
 
 pkgname="python-petl"
 _name="petl"
-pkgver=1.8.2
+pkgver=1.8.3
 pkgrel=1
 pkgdesc="Python Extract Transform and Load Tables of Data"
 arch=(any)
@@ -30,7 +30,7 @@ optdepends=("python-fastavro: avro files"
             "python-lxml: XPath")
 makedepends=("python-build" "python-installer" "python-setuptools" "python-setuptools-scm" "python-wheel")
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz")
-b2sums=('1e280f4b37f2a2e758a44241b682dfc2a3e9dfa46c563fd29d5ccc0954ce7ebded0f975e7b05b16e13833a4c32fe2d71c1e4c2fd83c9c6b0dc147ad71b73cfe9')
+b2sums=('d53e9e1d3ef929751d7ca6825fce871725df183e4feda6adbc34e62f8e02e7a9339338088f53b9e9b05e97b041d85a5fa30478d49a7b9a5095b33393a7e4a3a9')
 options=("!strip")
 
 build(){
