@@ -1,6 +1,6 @@
 pkgbase = atf15xx-fitter
 	pkgdesc = Open-source place-and-route fitter for Microchip/Atmel ATF15xx CPLDs
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/close2/atf15xx-fitter
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = atf15xx-fitter
 	depends = glibc
 	optdepends = yosys: Verilog synthesis front-end
 	optdepends = openocd: JTAG SVF programming
-	source = atf15xx-fitter-1.0.1.tar.gz::https://github.com/close2/atf15xx-fitter/archive/refs/tags/v1.0.1.tar.gz
-	sha256sums = 8d1cbcf35a123d51a3238caa8be17312fbf0971fc9ce36d4a5bc5a342f4193d8
+	source = atf15xx-fitter-1.0.2.tar.gz::https://github.com/close2/atf15xx-fitter/archive/refs/tags/v1.0.2.tar.gz
+	sha256sums = 915bfd5d0c5bd635bf205ae983d94bd9034498341f75c68a60475db90367783e
 
 pkgname = atf15xx-fitter
