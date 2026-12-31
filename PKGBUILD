@@ -11,16 +11,18 @@
 pkgname="lldb22-bin"
 pkgver=22.1.8
 _pkgrel_arch=1
-pkgrel=1
+pkgrel=2
 pkgdesc="Next generation, high-performance debugger (LLVM 22, prebuilt Arch package)"
 arch=("x86_64")
 license=("Apache-2.0 WITH LLVM-exception")
 url='https://lldb.llvm.org/'
 depends=(
   clang22
-  gcc-libs
+  curl
   glibc
   libedit
+  libgcc
+  libstdc++
   libxml2
   llvm22-libs
   ncurses
