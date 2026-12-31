@@ -1,13 +1,13 @@
 pkgbase = pi-ext-pretty-bash
 	pkgdesc = Syntax-colored Bash commands and rich result displays for the Pi coding agent
-	pkgver = 1.0.24
+	pkgver = 1.0.25
 	pkgrel = 1
 	url = https://github.com/giladbarnea/pi-pretty-bash
 	install = pi-ext-pretty-bash.install
 	arch = any
 	license = MIT
 	makedepends = npm
-	source = pi-pretty-bash-1.0.24.tgz::https://registry.npmjs.org/@giladbarnea/pi-pretty-bash/-/pi-pretty-bash-1.0.24.tgz
-	sha256sums = 0ffc7dfdfeb540a44ef78bafdef25816a97a933ef028017800e604eb3c96d0c1
+	source = pi-pretty-bash-1.0.25.tgz::https://registry.npmjs.org/@giladbarnea/pi-pretty-bash/-/pi-pretty-bash-1.0.25.tgz
+	sha256sums = fc7a4c88e0efa8c4f87adfd7bc1944665446bf9131184e5d12b23363ba7246b0
 
 pkgname = pi-ext-pretty-bash
