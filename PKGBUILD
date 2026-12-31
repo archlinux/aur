@@ -1,8 +1,8 @@
 pkgname=zestquill
-pkgver=0.1.0
-_tag=v0.1.0
+pkgver=0.2.0
+_tag=v0.2.0
 pkgrel=1
-pkgdesc="Book editor with chapters, characters and world notes"
+pkgdesc="Book editor with role play, chapters, characters and world notes"
 arch=('x86_64')
 url="https://github.com/lemonxah/zestquill"
 license=('MIT' 'OFL-1.1' 'ISC')
@@ -21,12 +21,13 @@ depends=(
   'wayland'
 )
 optdepends=(
+  'ollama: AI model for role play and co-writer'
   'xdg-desktop-portal: file dialogs'
   'xdg-utils: open links'
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('03ac1eb28014c2586965ebe0484129958eb577c22172f31576905d02b4dad333')
+sha256sums=('1fcd17c1b7164fcee0b873a348d60e2a4d5507d0c43a9066718d801e3bda0389')
 
 prepare() {
   cd "$pkgname-${_tag#v}"

@@ -1,6 +1,6 @@
 pkgbase = zestquill
-	pkgdesc = Book editor with chapters, characters and world notes
-	pkgver = 0.1.0
+	pkgdesc = Book editor with role play, chapters, characters and world notes
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestquill
 	arch = x86_64
@@ -19,11 +19,12 @@ pkgbase = zestquill
 	depends = util-linux
 	depends = vulkan-icd-loader
 	depends = wayland
+	optdepends = ollama: AI model for role play and co-writer
 	optdepends = xdg-desktop-portal: file dialogs
 	optdepends = xdg-utils: open links
 	options = !lto
 	options = !debug
-	source = zestquill-0.1.0.tar.gz::https://github.com/lemonxah/zestquill/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 03ac1eb28014c2586965ebe0484129958eb577c22172f31576905d02b4dad333
+	source = zestquill-0.2.0.tar.gz::https://github.com/lemonxah/zestquill/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 1fcd17c1b7164fcee0b873a348d60e2a4d5507d0c43a9066718d801e3bda0389
 
 pkgname = zestquill
