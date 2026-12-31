@@ -1,5 +1,5 @@
 pkgname=nexus-player-git
-pkgver=1.0.0.r0.g
+pkgver=1.0.3.r0.g
 pkgrel=1
 pkgdesc='Native Emby and Jellyfin desktop player with libmpv (development branch)'
 arch=('x86_64')
@@ -12,11 +12,11 @@ provides=('nexus-player')
 conflicts=('nexus-player' 'nexus-bin')
 # GCC LTO objects cannot be linked into the Rust QuickJS proc macro by lld.
 options=('!strip' '!lto' '!debug')
-_nshver=0.11.1
+_nshver=0.12.0
 source=("git+$url.git#branch=main"
         "nsh-${_nshver}-linux-x86_64.tar.gz::https://github.com/longbridge/nsh/releases/download/v${_nshver}/nsh-linux-x86_64.tar.gz")
 sha256sums=('SKIP'
-            '2458511b198e31e2c561a5ca4ac34bc84d0f4bcf3359eff6980d3c23385087b5')
+            '51bfac1ad4a0cda659142aa786fb90de2f141ef26c8c93571348c13a9a693cb0')
 
 pkgver() {
     cd "$srcdir/nexus"
