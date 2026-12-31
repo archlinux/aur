@@ -78,10 +78,10 @@ prepare() {
 		s/@appname@/${pkgname%-bin}/g
 	" "${srcdir}/${pkgname%-bin}.sh"
 	bsdtar -xf "${srcdir}/control."*
-	_app_dir="$(_get_app_dir)"
-	_check_electron_version
 	sed -nE 's/^Version:[[:space:]]*([0-9]+:)?([0-9]+(\.[0-9]+)*).*/\2/p' "${srcdir}/control" | head -n1 > "${srcdir}/.pkgver"
 	bsdtar -xf "${srcdir}/data."*
+	_app_dir="$(_get_app_dir)"
+	_check_electron_version
 	sed -i "s/^Exec=.*/Exec=${pkgname%-bin} %U/g" "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop"
 	_delete_other_arch_files
 }
