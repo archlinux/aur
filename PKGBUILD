@@ -2,7 +2,7 @@
 
 pkgname=graphify
 _name=graphifyy
-pkgver=0.9.138
+pkgver=0.9.139
 pkgrel=1
 pkgdesc="AI coding assistant skill - turn any folder of code, docs, papers, images, or videos into a queryable knowledge graph"
 arch=('any')
@@ -83,7 +83,7 @@ provides=("${_name}")
 conflicts=("${_name}")
 
 source=("https://files.pythonhosted.org/packages/source/${_name:0:1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('333264daaa726ad95a01fd806bf48b0ab29f255d4674e9b5f51f159e786b36f5')
+sha256sums=('d70b735cb2033aef428848e989122ebec6accea01fb6d2d4c3a2e58424e0d6d6')
 
 build() {
     cd "${_name}-${pkgver}"
