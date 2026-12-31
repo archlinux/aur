@@ -3,7 +3,7 @@
 
 pkgname=rusty-teams-git
 _pkgname=rusty-teams
-pkgver=0.11.0.r76.g549f933
+pkgver=0.13.0.r107.gb0d6f3b
 pkgrel=1
 pkgdesc='A fast, native Microsoft Teams client written in Rust (git version)'
 arch=('x86_64')
@@ -33,12 +33,13 @@ makedepends=(
   'fontconfig'
   'freetype2'
   'git'
+  'libpipewire'
   'libva'
   'mold'
   'pkgconf'
 )
 optdepends=(
-  'libpipewire: Wayland screen sharing in calls'
+  'libpipewire: PipeWire cameras and Wayland screen sharing in calls'
   'libva: VA-API hardware-accelerated video encoding in calls'
   'libxcomposite: X11 screen capture in calls'
   'libxdamage: X11 screen capture in calls'
