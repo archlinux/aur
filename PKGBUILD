@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="python-memor"
-pkgver=1.4
+pkgver=1.5
 pkgrel=1
 pkgdesc="Reproducible Structured Memory for LLMs"
 
@@ -17,7 +17,7 @@ optdepends=()
 makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('5b2971947fb3a7687334af971a21ac3e08f83ed7dd31abbe2b5f468853a670ad')
+sha256sums=('6256cdfbbd0e909c96712423dda8824c2ee84a018a21bfd659cddbe639182fbc')
 
 
 build() {
