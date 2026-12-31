@@ -2,7 +2,7 @@
 
 pkgbase=meshctl
 pkgname=(meshctl meshctld meshctl-fake-meshtastic meshctl-fake-meshcore)
-pkgver=0.25.0
+pkgver=0.26.1
 pkgrel=1
 pkgdesc='A lean control panel for your mesh radios'
 arch=('aarch64' 'x86_64')
@@ -14,7 +14,7 @@ options=(!lto !debug)
 source=("git+https://github.com/ogarcia/meshctl.git#tag=${pkgver}"
         'meshctld-system.service'
         'meshctld-user.service')
-b2sums=('6d8f8587bb3c8107cdec42df300e6607d2b44ca2665f4751c1e553f6b902d9501e7767fa52fbacc9ecfac81f9c19f9919bea98ff3785cc9b35364a3e0009b0ca'
+b2sums=('faa57ca3a334947a27dd1e6f0bb547908cd5e73db9a45bb89ac4f575e518eb040e05eb781498dd574ed6a8d6c1a18798787c3e5dfc3d9939f292fa078c9a1601'
         '1daa7b67fa3eaf27c361ca0930627cd08a26211872310672977c4749fdad36035c75bd2d0ac31babe37ed50a5f223054121158b03336d58f930d53f08a1da467'
         '787786f5c377b8291eec8172dc64fe9ab542eda6dced233a0a37cbd6afa5f516d455e1503cd59c44208be04194eb314c0ef9528e3b191a9be62f296fcaa31595')
 
