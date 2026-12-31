@@ -15,8 +15,8 @@ pkgbase = omawarden-bin
 	source = omawarden-policy.install
 	sha256sums = SKIP
 	source_x86_64 = omawarden-bin-0.22.0-x86_64.tar.gz::https://github.com/omawarden/omawarden/releases/download/omawarden-0.22.0/omawarden-0.22.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 93dcbaffcfa3a27c5101bab65c157e3f0180c2a8b6533427b000a6c1e054ae40
+	sha256sums_x86_64 = 5c80b3dcf9e9b9dc693b594f6fd79686adb2e5c5d4a062ff0c75be3b5933bc82
 	source_aarch64 = omawarden-bin-0.22.0-aarch64.tar.gz::https://github.com/omawarden/omawarden/releases/download/omawarden-0.22.0/omawarden-0.22.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 5f091eb35167b1ee52e2051bbb720a89e8c07f4559ed5a667b56e729bc3ebbeb
+	sha256sums_aarch64 = 4a996461c981147970202968b3fb9ab7742d05615dbc40bcfdcbd5daa68f9e16
 
 pkgname = omawarden-bin
