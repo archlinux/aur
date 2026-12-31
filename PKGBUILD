@@ -1,6 +1,7 @@
 # Maintainer: Your Name <you@example.org>
 pkgname=openrb-338-bin
-pkgver=2026.1204.1105
+pkgver=2026.1230
+_upstreamver="${pkgver}.1552"
 pkgrel=1
 pkgdesc='ReBirth RB-338 reimplementation with standalone app, CLI and VST3 plugin'
 arch=('x86_64')
@@ -13,9 +14,9 @@ optdepends=('vulkan-driver: Vulkan rendering in the standalone app'
 provides=('openrb-338')
 conflicts=('openrb-338')
 options=('!strip' '!debug')
-_archive="OpenRB-338-${pkgver}-${CARCH}-unknown-linux-gnu"
-source=("${url}/releases/download/v${pkgver}/${_archive}.tar.gz")
-sha256sums=('ff6b1433758d4c05e974b00940112a65eee6f5b3b130e1b83c91d2089c5aa0cd')
+_archive="OpenRB-338-${_upstreamver}-${CARCH}-unknown-linux-gnu"
+source=("${url}/releases/download/v${_upstreamver}/${_archive}.tar.gz")
+sha256sums=('976558353cb644ca65aea92321228f5361fe998976aebd95a8a1ae6a7f931c69')
 
 package() {
     cd "${srcdir}/${_archive}"
