@@ -1,6 +1,6 @@
 # Maintainer: Roland Rodriguez <roland@govcraft.ai>
 pkgname=acton-ai-bin
-pkgver=0.44.1
+pkgver=0.44.2
 pkgrel=1
 pkgdesc="Actor-based AI framework with a scriptable CLI and persistent sessions"
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=('acton-ai')
 conflicts=('acton-ai')
 
 source=("${url}/releases/download/v${pkgver}/acton-ai-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('4ccd32213f93b0147936c47036d2be93b687f6de7a92ea6595f9c947b6acef01')
+sha256sums=('1693607cc10cf7a7adbc575f25d72119662ee59379eea6dafcb47cdea83e7bf4')
 
 package() {
     install -Dm755 "acton-ai-${pkgver}-x86_64-unknown-linux-gnu/acton-ai" "${pkgdir}/usr/bin/acton-ai"
