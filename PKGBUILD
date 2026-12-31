@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=anser-client-bin
-pkgver=0.16.5
+pkgver=0.16.6
 pkgrel=1
 pkgdesc="Native desktop client for Anser (雁字): the inbox, the sender and the delivery log of a self-hosted notification service"
 arch=('x86_64')
@@ -22,7 +22,7 @@ _tarball="anser-client-${pkgver}-linux-x86_64.tar.gz"
 source=("LICENSE-${pkgver}::https://github.com/ca-x/anser/raw/refs/tags/v${pkgver}/LICENSE")
 source_x86_64=("${_tarball}::https://github.com/ca-x/anser/releases/download/v${pkgver}/anser-client-linux-x86_64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('74758b114bff1f2b24c8304921f0b62df505d0aad07f1210b9c94c8fb48aef9c')
+sha256sums_x86_64=('21f0218f0b994a1748d0b570bc973d959cc8d194e742cfbb8ab0eef65fb60643')
 
 package() {
     # The program looks for its data next to itself, so the whole directory of
