@@ -11,14 +11,14 @@ source=("${url}/releases/download/v${pkgver}/fonts.zip")
 sha256sums=('4ec852d163fc10903851e3b157d4db11ae7a92881093d4918debd20b58133492')
 
 package() {
-    install -Dm644 'fonts/variable/Baskervville[wght].ttf' \
+    install -Dm644 "${srcdir}/fonts/variable/Baskervville[wght].ttf" \
         "${pkgdir}/usr/share/fonts/TTF/Baskervville.ttf"
 
-    install -Dm644 'fonts/variable/Baskervville-Italic[wght].ttf' \
+    install -Dm644 "${srcdir}/fonts/variable/Baskervville-Italic[wght].ttf" \
         "${pkgdir}/usr/share/fonts/TTF/Baskervville-Italic.ttf"
 
-    install -Dm644 'fonts/variable/BaskervvilleSC[wght].ttf' \
+    install -Dm644 "${srcdir}/fonts/variable/BaskervvilleSC[wght].ttf" \
         "${pkgdir}/usr/share/fonts/TTF/Baskervville-SC.ttf"
 
-    install -Dm644 'OFL.txt' -t "${pkgdir}/licenses/$pkgname/"
+    install -Dm644 "${srcdir}/OFL.txt" -t "${pkgdir}/usr/share/licenses/$pkgname/"
 }
