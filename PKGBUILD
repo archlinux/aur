@@ -2,7 +2,7 @@
 
 pkgname=alma-desktop
 _appname=alma
-pkgver=0.4.3200
+pkgver=0.4.3222
 pkgrel=1
 pkgdesc='Desktop AI agent harness and GUI client for herdr, repackaged from the official Linux release'
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ makedepends=('libarchive')
 provides=("alma-desktop-bin=${pkgver}")
 conflicts=('alma-desktop-bin' 'alma-appimage')
 options=('!strip' '!debug' '!lto')
-# upstream sha512 x86_64=Pdz1AMU9dnCYH6jgo/w7BfUfrcR22c1OCZReO96Yku+ekDzT5hpZBDLvpnsgpessSxnosfI9jQ0J+Sv/EUayXQ==
-# upstream sha512 aarch64=eWGRt1DOJ28HHMpbGc2yPO5AZKtX1DjiW3bJNI0rsHUsnRYG7CMnxZcr7AwwBtJkvkFF/imJUJmNgcdCUoeetw==
+# upstream sha512 x86_64=/cOhnaK5VvkaHxZKTD0LFslZStaiZ9QhkyBC+N9h1W4x9uLmQUzqR1ZWWrWz6yKU5S2kEpgmymiIwlwh+umThw==
+# upstream sha512 aarch64=1w/wnF5ghINjuKFz81Kid6oWNkqtExcAQNVvi6Dtu/IDUJsN3Mir1jXZ/xQrya3Wa51RVWGXmbU/7WbjNlCJnQ==
 source_x86_64=(
   "${_appname}-${pkgver}-linux-amd64.deb::https://github.com/yetone/alma-releases/releases/download/v${pkgver}/${_appname}-${pkgver}-linux-amd64.deb"
 )
@@ -38,8 +38,8 @@ noextract=(
   "${_appname}-${pkgver}-linux-amd64.deb"
   "${_appname}-${pkgver}-linux-arm64.deb"
 )
-sha256sums_x86_64=('07e342cf8718888e62f7f7264b41b57281a842f215cac9e88a010870a5b52ad9')
-sha256sums_aarch64=('e3d5a1be2558aea283c7866c96e1301ab17104b21dad3bca492d0ca9fe59502a')
+sha256sums_x86_64=('d01357ead43e3f444ad2ac84118cc0005e9be3760b2bcac0f300a2023fbd64c1')
+sha256sums_aarch64=('da2ecc9b528a838c495750fd14b5ff7e54194874b29d623c51a0af8cbbcdfb19')
 
 package() {
   local deb_arch extract_dir
