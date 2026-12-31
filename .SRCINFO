@@ -1,6 +1,6 @@
 pkgbase = pixelterm-c
 	pkgdesc = A high-performance terminal image/video/book browser written in C, based on the Chafa library
-	pkgver = 1.9.8
+	pkgver = 1.9.9
 	pkgrel = 1
 	url = https://github.com/zouyonghe/PixelTerm-C
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = pixelterm-c
 	provides = pixelterm-c
 	options = !debug
 	options = !strip
-	source = pixelterm-c-1.9.8.tar.gz::https://github.com/zouyonghe/PixelTerm-C/archive/refs/tags/v1.9.8.tar.gz
-	sha256sums = b0ff6871930e7684ccaa14f0a6731faef53186613d1b02021afa1bb140ad2a50
+	source = pixelterm-c-1.9.9.tar.gz::https://github.com/zouyonghe/PixelTerm-C/archive/refs/tags/v1.9.9.tar.gz
+	sha256sums = 265c77cdfdd06608abe379e1d981dde188c3bb6f65faf04ce9908997546f75bd
 
 pkgname = pixelterm-c
