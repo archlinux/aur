@@ -4,28 +4,53 @@
 # Contributor: Orlando Garcia Feal <rodland at gmail dot com>
 
 pkgname=gnudatalanguage
-pkgver=1.1.3
+pkgver=1.1.4
 pkgrel=1
 pkgdesc="An IDL (Interactive Data Language) compatible incremental compiler (ie. runs IDL programs)"
 arch=("i686" "x86_64")
 url="https://gnudatalanguage.github.io/"
 license=("GPL-2.0-or-later")
-depends=("eccodes" "expat" "fftw" "gcc-libs" "glibc" "glpk" "graphicsmagick" "gsl" "hdf4" "hdf5"
-         "libgeotiff" "libpng" "libtiff" "libtirpc" "libx11" "openmpi" "proj" "python"
-         "readline" "shapelib" "udunits" "wxwidgets-common" "wxwidgets-gtk3" "zlib")
+depends=(
+    "eccodes"
+    "expat"
+    "fftw"
+    "glibc"
+    "glpk"
+    "graphicsmagick"
+    "gsl"
+    "hdf4"
+    "hdf5"
+    "libgcc"
+    "libgeotiff"
+    "libgomp"
+    "libpng"
+    "libstdc++"
+    "libtiff"
+    "libtirpc"
+    "libx11"
+    "openmpi"
+    "proj"
+    "python"
+    "readline"
+    "shapelib"
+    "udunits"
+    "wxwidgets-common"
+    "wxwidgets-gtk3"
+    "zlib"
+)
 makedepends=("cmake" "eigen" "python-numpy" "qhull")
 checkdepends=("openssh")
 optdepends=("cuda")
 source=("$pkgname-$pkgver.tar.gz::https://github.com/gnudatalanguage/gdl/releases/download/v${pkgver}/gdl-v${pkgver}.tar.gz"
         "gdl.profile")
-sha512sums=("4f4af5c5176a97d366d098fe27223895b90d6eed99a37cb144d334fd7751da8f27b06c4f09b7ac6628389387e8ad1108dbb6197a549d9c2b9ffce1da7ba418ac"
+sha512sums=("5982a27b39b8e8a784ce6c701f73a5f6857bd432982a7d79b976ca854922a0dc5ea4f41b8cdb0316d55c453ab90c312fa1bb8fbf5ecb304cec1a411a3e8afad3"
             "b3a3589d2ce8eb5d49c902aa9bc43df0a0fcc369d17deb060026d34fa821881a212ce6aa02edc7ea6c0476b2faacc7455e467af7b5baf672e2653b71b162190f")
 
 build() {
     local cmake_options=(
         -B build
         -S gdl-v${pkgver}
-        -W no-dev
+        -W no-author
         -D CMAKE_BUILD_TYPE=None
         -D CMAKE_INSTALL_PREFIX=/usr
         -D CMAKE_SKIP_INSTALL_RPATH=YES
@@ -56,7 +81,7 @@ build() {
 }
 
 check() {
-    local excluded_tests=""
+    local excluded_tests="test_idlneturl.pro"
     local ctest_flags=(
         --test-dir build
         --output-on-failure

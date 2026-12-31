@@ -10,7 +10,6 @@ variables:
 
 stages:
   - containerize
-  - extract
   - build
   - test
   - deploy
@@ -27,6 +26,9 @@ build-gnudatalanguage:
     when: always
   extends: .arch-buildx
   needs: ["container-build-and-test"]
+  variables:
+    # needed to run tests
+    SHELL: /bin/bash
   
 test-gnudatalanguage:
   extends: .arch-test
