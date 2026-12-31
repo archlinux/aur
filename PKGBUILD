@@ -1,9 +1,9 @@
 # Maintainer: Alex Potapenko <opotapenko@gmail.com>
 
 pkgname=strata-engine-bin
-pkgver=0.2.47
+pkgver=0.2.48
 pkgrel=1
-_control=0.1.99     # the Terminal (strata-control) of release 0.2.47, from install-manifest.txt
+_control=0.1.100     # the Terminal (strata-control) of release 0.2.48, from install-manifest.txt
 pkgdesc='Run large MoE models (Qwen3.8-Flash-Next, Qwen4-35B-A3B, Hy4-Flash, ...) on consumer NVIDIA GPUs plus system RAM, with a local OpenAI/Anthropic-compatible API (official CUDA 13 binaries)'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
@@ -25,18 +25,18 @@ conflicts=('strata-engine' 'strata-engine-git')
 # engines' manifests are signed): makepkg must not strip, nor add debug info, or Strata refuses them.
 options=('!strip' '!debug')
 
-# Release assets. The update feed of 0.2.47 (strata-feed.json) still points at the engine builds of earlier
+# Release assets. The update feed of 0.2.48 (strata-feed.json) still points at the engine builds of earlier
 # releases where nothing newer was built, so the URLs below name several tags. Hashes are the feed's.
 _dl="$url/releases/download"
 _terminal="strata-control-$_control-linux-x86_64.tar.gz"
 # name in the feed : shape (or "engine" for the main engine) : version : release tag : file
 _engines=(
   "engine:0.1.97:v0.2.45:strata-engine-0.1.97-linux-x86_64-cuda-cuda13.tar.gz"
-  "q4_lite:0.1.99:v0.2.47:strata-q4-lite-0.1.99-linux-x86_64-cuda-cuda13.tar.gz"
-  "hy4:0.1.99:v0.2.47:strata-hy4-0.1.99-linux-x86_64-cuda-cuda13.tar.gz"
+  "q4_lite:0.1.100:v0.2.48:strata-q4-lite-0.1.100-linux-x86_64-cuda-cuda13.tar.gz"
+  "hy4:0.1.100:v0.2.48:strata-hy4-0.1.100-linux-x86_64-cuda-cuda13.tar.gz"
   "inkling2:0.1.99:v0.2.47:strata-inkling-0.1.99-linux-x86_64-cuda-cuda13.tar.gz"
   "ling32:0.1.99:v0.2.47:strata-ling32-0.1.99-linux-x86_64-cuda-cuda13.tar.gz"
-  "nemochonk:0.1.99:v0.2.47:strata-nemochonk-0.1.99-linux-x86_64-cuda-cuda13.tar.gz"
+  "nemochonk:0.1.100:v0.2.48:strata-nemochonk-0.1.100-linux-x86_64-cuda-cuda13.tar.gz"
   "glimmer:0.1.99:v0.2.47:strata-glimmer-0.1.99-linux-x86_64-cuda-cuda13.tar.gz"
   "dsv41:0.1.99:v0.2.47:strata-dsv41-0.1.99-linux-x86_64-cuda-cuda13.tar.gz"
 )
@@ -50,13 +50,13 @@ source+=("LICENSE-$pkgver::https://raw.githubusercontent.com/Niko1221/Strata/v$p
 # The tarballs have no top folder (each holds its own BUILD.json, engine-component.json and libraries):
 # package() unpacks each one into its own folder.
 noextract=("${source[@]##*/}")
-sha256sums=('504921c9c8ca5d14fdffc2a4e6e9547a57ae09312ceca32c1c6e05c40e5c2fd5'
+sha256sums=('6c1d3e57704e67c0ee0646996bb883c764f1bdb54a37b459924371fb970a90f8'
             '691f44f108405abf2a4bfeec713cb62475ba2f7abbc8d8a4c4ddabcacb98bdc7'
-            'b7141c8439532224cd0f1c1dbe1dd41a70b18a5da0decda66354841aa716f656'
-            'b2cb5a167f8465a22eb70b49d595828ad1b9d8b240d31817282c061cd7ebed8d'
+            'ae8024377b385de0308891b8dd99cb6ee920e7b3ed073f52de86cdcf63a2dcea'
+            '039a7ea355716a3e3f9ce9c2bbc43f29e397fadd824cf678553dd6fd2165f25c'
             'a5f36799db6dcda98c62075b237f58f30806cada177cf6105fb910be97147b4d'
             '787e11a27cebd9de250cc52313da00e4ad05e4a7e6a74a8fc7f098d2fae1fb34'
-            '1f803d7db458cf28c5a812305ad8b76c20f5fe88fbbe25b36e9776a463ef6306'
+            '5e0cdca4a8f0915e9b5fd99bbb5449464168f3b8bb6057bfe9ca2317fc2c38a0'
             '671e882d9bdb4c1fe18d4043de507378d04e7d75b4972a9284f2d5fdf3690d10'
             '372a81ff5d70dd5441332de5b1b5fa837db8d62072d5f73e478f0de49671fa16'
             '949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0')
