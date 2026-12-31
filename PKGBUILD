@@ -3,18 +3,33 @@
 pkgname=illarion-bin
 _pkgname="${pkgname%-bin}"
 pkgver=1.0.0.48
-pkgrel=1
+pkgrel=2
 pkgdesc='The Illarion Launcher that is used to download the actual game and start it'
 arch=(x86_64)
 url='https://illarion.org'
 license=('GPL-3.0-or-later')
 depends=(
   bash
-  freetype2
-  gcc-libs
-  glib2
-  glibc
   java-runtime
+  alsa-lib     # libasound.so.2
+  at-spi2-core # libatk-1.0.so.0
+  cairo        # libcairo-gobject.so.2, libcairo.so.2
+  ffmpeg4.4    # libavcodec.so.58, libavformat.so.58
+  fontconfig   # libfontconfig.so.1
+  freetype2    # libfreetype.so.6
+  gdk-pixbuf2  # libgdk_pixbuf-2.0.so.0
+  glib2        # libgio-2.0.so.0, libglib-2.0.so.0, libgmodule-2.0.so.0, libgobject-2.0.so.0, libgthread-2.0.so.0
+  glibc        # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, librt.so.1, libthread_db.so.1
+  gtk3         # libgdk-3.so.0, libgtk-3.so.0
+  libgcc       # libgcc_s.so.1
+  libglvnd     # libGL.so.1
+  libx11       # libX11.so.6
+  libxext      # libXext.so.6
+  libxi        # libXi.so.6
+  libxrender   # libXrender.so.1
+  libxtst      # libXtst.so.6
+  libxxf86vm   # libXxf86vm.so.1
+  pango        # libpango-1.0.so.0, libpangocairo-1.0.so.0, libpangoft2-1.0.so.0
 )
 provides=("${_pkgname}")
 options=(!strip)
