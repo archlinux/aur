@@ -4,15 +4,15 @@
 pkgname=python-selenium-bin
 _pkgname=selenium
 pkgver=4.55.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Python language bindings for Selenium WebDriver (build from wheel)"
 arch=(x86_64)
 url="https://github.com/SeleniumHQ/selenium"
 license=(Apache-2.0)
 depends=(
-  bzip2
-  gcc-libs
-  glibc
+  bzip2  # libbz2.so.1.0
+  glibc  # libc.so.6, libm.so.6
+  libgcc # libgcc_s.so.1
   python
   python-certifi
   python-trio
