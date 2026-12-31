@@ -35,7 +35,7 @@
 #   The package ships the xdg-desktop-portal FileChooser backend org.freedesktop.impl.portal.desktop.maia; it is only used after it is enabled in Options > System or with maia --set-picker.
 #   Maia draws with Vulkan when a driver is installed and falls back to its own renderer otherwise; integrations such as git, archives, office previews and media conversion come from optdepends.
 pkgname='maia-bin'
-pkgver='0.8.4'
+pkgver='0.8.6'
 pkgrel=1
 pkgdesc='Fast, keyboard-first file manager with split panels, tabs, previews and git support'
 arch=('x86_64')
@@ -49,9 +49,9 @@ conflicts=('maia')
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('maia-0.8.4-1-x86_64.pkg.tar.zst::https://github.com/yappologistic/Maia/releases/download/v0.8.4/maia-0.8.4-1-x86_64.pkg.tar.zst')
-sha256sums=('d092c933c78190233c0882ee92f969fa60fb2778c2a4feb703c2a54208e96b0a')
-noextract=('maia-0.8.4-1-x86_64.pkg.tar.zst')
+source=('maia-0.8.6-1-x86_64.pkg.tar.zst::https://github.com/yappologistic/Maia/releases/download/v0.8.6/maia-0.8.6-1-x86_64.pkg.tar.zst')
+sha256sums=('9bd244cdf62f5031a6a7ac21471522c114b2bdfaf59221d71175089c6044a828')
+noextract=('maia-0.8.6-1-x86_64.pkg.tar.zst')
 
 prepare() {
 # The upstream release is already an Arch package.
