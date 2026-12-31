@@ -1,13 +1,13 @@
 # Maintainer: Andres <andresdortiz@gmail.com>
 pkgname=mpf-cli
-pkgver=3.10.0
-pkgrel=2
+pkgver=4.0.0
+pkgrel=1
 pkgdesc='Command-line frontend for Redumper, Aaru, and DiscImageCreator'
 arch=('x86_64' 'aarch64')
 url='https://github.com/SabreTools/MPF'
 license=('MIT')
-depends=('dotnet-runtime-10.0')
-makedepends=('dotnet-sdk-10.0')
+depends=('dotnet-runtime-11.0')
+makedepends=('dotnet-sdk-11.0')
 optdepends=(
   'redumper: default dumping backend'
   'aaru: Aaru dumping backend'
@@ -16,7 +16,7 @@ optdepends=(
 conflicts=('mpf-cli-bin' 'mpf-cli-git')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/SabreTools/MPF/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('1a61ab41656d5c2237554af3b7393ee33ad3b9be9d5da3024dd20819b1336634')
+sha256sums=('0a4b57409ffee8900a080723ecd8d0460a04a0e94528066bfb74472a71ee3184')
 
 build() {
   cd "MPF-$pkgver"
@@ -32,7 +32,7 @@ build() {
   esac
 
   dotnet publish MPF.CLI/MPF.CLI.csproj \
-    --framework net10.0 \
+    --framework net11.0 \
     --runtime "$rid" \
     --configuration Release \
     --self-contained false \
@@ -53,7 +53,7 @@ if [ ! -s "$config" ]; then
   mkdir -p "$(dirname "$config")"
   cat > "$config" << 'ENDCFG'
 {
-  "Version": 2,
+  "Version": 3,
   "FirstRun": false,
   "Dumping": {
     "RedumperPath": "redumper",
