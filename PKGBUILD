@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=sengi-bin
 _pkgname=Sengi
-pkgver=1.9.0
+pkgver=1.10.0
 _electronversion=45
 pkgrel=1
 pkgdesc="Mastodon & Pleroma Multi-account Desktop Client."
@@ -19,9 +19,9 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('0a88a943dd4cb490cd60dffd26f308cbdcafb80fc6f4c104ef36e4a6bd553377'
-            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
-            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
+sha256sums=('4a6eb026a577181719a7cb135a622c6c64720b40fb5a1cbe4dae897170851129'
+			'6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
