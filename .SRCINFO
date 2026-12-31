@@ -1,6 +1,6 @@
 pkgbase = ringo-mcp-bin
 	pkgdesc = MCP server over stdio exposing ringo SIP agents for LLM-driven telephony
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/davidborzek/ringo
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = ringo-mcp-bin
 	depends = spandsp
 	provides = ringo-mcp
 	conflicts = ringo-mcp
-	source_x86_64 = ringo-mcp-0.1.0-x86_64.tar.gz::https://github.com/davidborzek/ringo/releases/download/ringo-mcp-v0.1.0/ringo-mcp-0.1.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ce885bf74b4e8d064cf9b2a3ad3d8320194c732f444843acee1d6254f5b7f51c
-	source_aarch64 = ringo-mcp-0.1.0-aarch64.tar.gz::https://github.com/davidborzek/ringo/releases/download/ringo-mcp-v0.1.0/ringo-mcp-0.1.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 6d07a1c5efa16e16c4f8cab8aae91cb34d00072cdcc8bedf98119e71093e8473
+	source_x86_64 = ringo-mcp-0.2.0-x86_64.tar.gz::https://github.com/davidborzek/ringo/releases/download/ringo-mcp-v0.2.0/ringo-mcp-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = b80dc1432635f2626b15a5dd8bb68d4ee0ce280481ddd00ded48c127835c1750
+	source_aarch64 = ringo-mcp-0.2.0-aarch64.tar.gz::https://github.com/davidborzek/ringo/releases/download/ringo-mcp-v0.2.0/ringo-mcp-0.2.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 0570183f01d654891fabfd7443e7cd6e743eaab68048d09db2285393ecde9303
 
 pkgname = ringo-mcp-bin
