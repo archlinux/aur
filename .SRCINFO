@@ -1,7 +1,7 @@
 pkgbase = bowu
 	pkgdesc = Fast, Thunar-like file manager that follows your GTK theme
 	pkgver = 0.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Shorin-Linux/bowu
 	arch = x86_64
 	license = MIT

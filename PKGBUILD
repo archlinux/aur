@@ -1,7 +1,7 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 pkgname=bowu
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast, Thunar-like file manager that follows your GTK theme'
 arch=('x86_64')
 url='https://github.com/Shorin-Linux/bowu'
@@ -19,6 +19,8 @@ options=('!debug' '!lto')
 
 prepare() {
   cd "$pkgname-$pkgver"
+  # Rust 1.100 can't work out this type by itself. Not needed after 0.1.1.
+  sed -i '306s/mono| Style/mono: bool| Style/' crates/app/src/preview.rs
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
