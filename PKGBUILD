@@ -1,6 +1,6 @@
 # Maintainer: mc_klatz
 pkgname=sone-bin
-pkgver=0.23.0
+pkgver=0.25.1
 pkgrel=1
 pkgdesc="Native Linux TIDAL client — lossless streaming with bit-perfect ALSA output up to 24-bit/192kHz"
 arch=('x86_64')
@@ -25,7 +25,7 @@ optdepends=(
     'alsa-plugins: exclusive ALSA output (bit-perfect mode)'
 )
 source=("$pkgname-$pkgver.pkg.tar.zst::https://github.com/lullabyX/sone/releases/download/v${pkgver}/sone-x86_64.pkg.tar.zst")
-sha256sums=('2c92d69c577b638e217abc2ecc77b24b46e74b6cc853a249fcee27e5f6342128')
+sha256sums=('711445ee7f1288e2c4108f599a1cd8fa3276fa58a1991f805dc5aba0ed6107dc')
 
 package() {
     cd "$srcdir"
