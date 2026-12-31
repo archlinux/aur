@@ -1,7 +1,7 @@
 # Maintainer: Xavier Francisco <echo moc.liamg@ocsicnarf.n.reivax | rev>
 
 pkgname=kasetto
-pkgver=3.13.3
+pkgver=3.18.0
 pkgrel=1
 pkgdesc="A declarative AI agent environment manager, written in Rust"
 arch=('x86_64')
@@ -10,16 +10,16 @@ license=('MIT' 'Apache-2.0')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/pivoshenko/$pkgname/archive/v$pkgver.tar.gz")
-sha256sums=('e437f36e7a5bee3bdf066dd1ce32ce785554f729a622d363d14ea7782de18ea9')
+sha256sums=('ba88e057d7a98d3184e2cfc1f0290f98e442d325bcec5065b19e6368397fb00d')
 
 prepare() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname-$pkgver/cli"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname-$pkgver/cli"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   # ring's C/asm objects produce undefined symbols when CFLAGS has -flto=auto
@@ -30,18 +30,18 @@ build() {
 }
 
 check() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname-$pkgver/cli"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo test
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname-$pkgver/cli"
   install -Dm755 target/release/kasetto "$pkgdir/usr/bin/kasetto"
   install -Dm755 target/release/kst "$pkgdir/usr/bin/kst"
-  install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
-  install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
+  install -Dm644 ../LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
+  install -Dm644 ../LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
 
   cd "$pkgdir"
   ./usr/bin/kasetto completions bash | install -Dm644 /dev/stdin usr/share/bash-completion/completions/kasetto
