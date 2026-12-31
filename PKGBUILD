@@ -26,16 +26,27 @@ makedepends=(
     'python-hatch-js'
     'python-versioningit'
 )
-source=("${pkgname}::git+${url}.git#tag=${_plugin}/v${pkgver}")
-sha256sums=('SKIP')
+source=(
+    "${pkgname}::git+${url}.git#tag=${_plugin}/v${pkgver}"
+    "ruff-fallback.patch"
+)
+sha256sums=(
+    'SKIP'
+    '0c93de6cb0047985f59d2e1cf04a65f1d762c968f0b35bec571bce63d37a4ad2'
+)
+
+prepare() {
+    cd "${pkgname}" || exit
+    patch -Np1 -i "${srcdir}/ruff-fallback.patch"
+}
 
 build() {
-    cd "${pkgname}/src/plugins/${_plugin}" || exit
+    cd "${pkgname}/src/workspaces/${_plugin}" || exit
     python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "${pkgname}/src/plugins/${_plugin}" || exit
+    cd "${pkgname}/src/workspaces/${_plugin}" || exit
     python -m installer --destdir="$pkgdir" dist/*.whl
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

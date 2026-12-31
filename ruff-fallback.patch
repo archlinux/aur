@@ -1,0 +1,33 @@
+From: TheFeelTrain <the@feeltra.in>
+Subject: [PATCH] Fall back to the ruff executable and keep the tag version
+
+Arch's official ruff package installs the binary without the PyPI Python
+module. Catch the import failure and use shutil.which, like the existing
+FileNotFoundError fallback below. The second hunk keeps versioningit from
+bumping a patched tag checkout to the next version with a dirty suffix.
+
+--- a/src/workspaces/editor/src/python/vsview_editor/utils.py
++++ b/src/workspaces/editor/src/python/vsview_editor/utils.py
+@@ -25,10 +25,13 @@ def find_executable(name: str) -> str | None:
+     return shutil.which(name, path=str(Path(sys.executable).parent)) or shutil.which(name)
+ 
+ 
+ def find_ruff() -> str | None:
+-    from ruff import find_ruff_bin
++    try:
++        from ruff import find_ruff_bin
++    except ImportError:
++        return shutil.which("ruff")
+ 
+     try:
+         return find_ruff_bin()
+     except FileNotFoundError:
+         return shutil.which("ruff")
+--- a/src/workspaces/editor/pyproject.toml
++++ b/src/workspaces/editor/pyproject.toml
+@@ -73,7 +73,7 @@
+ [tool.versioningit.format]
+ distance = "{next_version}.dev{distance}+{vcs}{rev}"
+-dirty = "{next_version}+dirty"
++dirty = "{version}"
+ distance-dirty = "{next_version}.dev{distance}+{vcs}{rev}.dirty"
