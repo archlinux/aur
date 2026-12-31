@@ -1,6 +1,6 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=re-amped2
-pkgver=0.6.4
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Installer for RE-Amped2, a native PC port of Amped 2'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
 options=('!debug')
 _archive="RE-Amped2-v${pkgver}-Linux-x64"
 source=("${url}/releases/download/v${pkgver}/${_archive}.tar.gz")
-sha256sums=('13385c8dee8421abfd213dd6577250c9a2763902a4a09fff383992ff0e277b24')
+sha256sums=('6af244006db31442af34289a23b4f75ff56023238cab0a2aebd9e0c914bc3029')
 
 package() {
   # The Linux-x64 archive has no top-level directory.
