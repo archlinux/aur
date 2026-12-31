@@ -2,7 +2,7 @@
 
 _pkgname=wetype-linux
 pkgname=wetype-linux-ibus-git
-pkgver=r7.g7e878a4
+pkgver=0.1.0.r0.g7e878a4
 pkgrel=1
 pkgdesc='Linux IBus frontend and Wine compatibility layer for Tencent WeType'
 arch=('x86_64')

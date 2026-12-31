@@ -1,6 +1,6 @@
 pkgbase = wetype-linux-ibus-git
 	pkgdesc = Linux IBus frontend and Wine compatibility layer for Tencent WeType
-	pkgver = r7.g7e878a4
+	pkgver = 0.1.0.r0.g7e878a4
 	pkgrel = 1
 	url = https://github.com/Aliorpse/wetype-linux
 	install = wetype-linux-ibus-git.install
