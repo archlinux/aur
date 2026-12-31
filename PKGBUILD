@@ -1,9 +1,9 @@
 # Maintainer: Damian Höster <damian.hoester@posteo.de>
 
 pkgname=rawtoaces
-pkgver=2.2.0
+pkgver=2.3.0
 _dataver=1.1.0
-pkgrel=2
+pkgrel=1
 pkgdesc='RAW to ACES utility for converting digital camera RAW files to ACES container files'
 arch=(x86_64)
 url=https://github.com/AcademySoftwareFoundation/rawtoaces
@@ -32,12 +32,12 @@ optdepends=(
 )
 
 source=(
-  $pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz
+  $url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz
   rawtoaces-data-$_dataver.tar.gz::$url-data/archive/refs/tags/v$_dataver.tar.gz
 )
 
 sha256sums=(
-  'dd4b53d83aaceb4a4ff97914b5bf1b820c929bd1a480d62c263d1849a8aa56dd'
+  'b25a29d3cdced0f0ecbf5970b601035d81a3fe19cee89c1adec50bc00d0bcba2'
   'd84051305009e5a154062f837f62d432bc69f7ad9e220f3a57a056ddc9b8911f'
 )
 
@@ -50,7 +50,7 @@ prepare() {
   # Set the system data directory in search paths.
   local _search='"/usr/local/share/rawtoaces/data" + separator + legacy_path'
   local _replace='"/usr/share/rawtoaces/data"'
-  sed -i "s|$_search|$_replace|" $pkgname-$pkgver/src/rawtoaces_util/image_converter.cpp
+  sed -i "s|$_search|$_replace|" $pkgname-$pkgver/src/cpp/rawtoaces_util/image_converter.cpp
 }
 
 build() {
