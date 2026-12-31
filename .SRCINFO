@@ -1,6 +1,6 @@
 pkgbase = python-jsonargparse
 	pkgdesc = Parsing library for CLI options, configs, and environment variables
-	pkgver = 4.55.0
+	pkgver = 5.0.0
 	pkgrel = 1
 	url = https://github.com/omni-us/jsonargparse
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = python-jsonargparse
 	optdepends = python-omegaconf
 	optdepends = python-ruyaml
 	optdepends = python-toml
-	source = https://files.pythonhosted.org/packages/source/j/jsonargparse/jsonargparse-4.55.0.tar.gz
-	b2sums = c15196e84afa751f6b5006f8ec259f7482fd2085f9b4dc01041506b92ae5f4d3dd3521f1c5236730fa694621c13eb4a76bca6c48efc47492e2c24d30b58c092d
+	source = https://files.pythonhosted.org/packages/source/j/jsonargparse/jsonargparse-5.0.0.tar.gz
+	b2sums = aad5ffad951f31d07c96104e643d3bd7d538c3f6ccca104b46c1ffa9c70fb8daf43f66628d20ed4748bdbfff64f38dc47fdc5de60c55dc533333b62a3ee2c76a
 
 pkgname = python-jsonargparse
