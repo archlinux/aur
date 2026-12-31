@@ -1,5 +1,5 @@
 pkgname=patchy-image-editor
-pkgver=1.63
+pkgver=1.64
 pkgrel=1
 pkgdesc="Open-source image editor focused on PSD compatibility"
 arch=('x86_64')
@@ -37,7 +37,7 @@ optdepends=(
 conflicts=('patchy-image-editor-git' 'patchy-image-editor-bin')
 options=('!debug')
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('dec26c63e288824b2676af3fd760edcd7ff635c33a05397467af7214367c4768')
+sha256sums=('4f12b230465f864bb9d742d43e3d7dd6696da18fa3e24d58b7ef42b52e120e6f')
 
 prepare() {
   cd "Patchy-${pkgver}"
@@ -49,7 +49,8 @@ prepare() {
 }
 
 build() {
-  cmake -S "Patchy-${pkgver}" -B build -G Ninja \
+  cd "Patchy-${pkgver}"
+  cmake -S . -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_SKIP_INSTALL_RPATH=ON \
@@ -60,7 +61,7 @@ build() {
 }
 
 package() {
-  DESTDIR="${pkgdir}" cmake --install build
+  DESTDIR="${pkgdir}" cmake --install "Patchy-${pkgver}/build"
 
   # The GEGL filters load libgegl from /usr/lib/patchy/gegl/lib and take the
   # module, extension and catalog folders beside it. Use the Arch packages.
