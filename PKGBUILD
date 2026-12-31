@@ -2,7 +2,7 @@
 
 pkgname=oceanus-bin
 _pkgname=${pkgname%-bin}
-pkgver="1.6.0"
+pkgver="1.6.2"
 pkgrel=1
 pkgdesc="一个 Flutter 网易云音乐客户端"
 arch=('x86_64')
@@ -57,7 +57,7 @@ source=(
     # upstream .deb; we ship it ourselves to satisfy /usr/share/licenses).
     'GPL-3.0-or-later.txt::https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-3.0-or-later.txt'
 )
-sha512sums=('03c02465bdc1d18076b228abc41d0a7d8fb2487d9bdf7da7e792102d91b0b0d349d31d9baea45d9e8e80ce24ba23c5d893f0b9d3b99fa9dde8f54f0f2bce728c'
+sha512sums=('c35907fa361c27e6279264a0c0a6c7b69ec15eaa340f5ba143539c8594055838fbf8c7fe179179032ad7308d3979ba7c76ea45302b1f6da77988caffd43e0bd6'
             '165f8007d3397e1fd4c30a42039122c3ed8f9f5d45274d682f4707fadb093ab7a8f9336724db6eb7653acb9cee42d39fd98fb72811afce635af03a9f2ef66181')
 
 # ---------------------------------------------------------------------------
