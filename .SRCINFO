@@ -1,6 +1,6 @@
 pkgbase = remotrix-git
 	pkgdesc = A Rust-native desktop download manager inspired by Motrix, built with the iced GUI framework.
-	pkgver = 0.6.0.beta.4.r0.g97823a1
+	pkgver = 0.6.0.r0.g2cfbac1
 	pkgrel = 1
 	url = https://github.com/lazy1104/Remotrix
 	arch = x86_64
@@ -8,6 +8,7 @@ pkgbase = remotrix-git
 	makedepends = git
 	makedepends = rustup
 	makedepends = gendesk
+	makedepends = imagemagick
 	depends = glibc
 	depends = gtk3
 	provides = remotrix
