@@ -4,7 +4,7 @@ pkgname=hqplayer-embedded
 _debpkgver=6.3.2-10
 _debpkgverarm=6.3.2-10
 pkgver=6.3.2
-pkgrel=3
+pkgrel=4
 pkgdesc="Signalyst HQPlayer Embedded
  HQPlayer - the high-end upsampling multichannel software HD-audio player"
 arch=('x86_64' 'aarch64')
