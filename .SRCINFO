@@ -1,6 +1,6 @@
 pkgbase = slimit-gpu
 	pkgdesc = GUI NVidia and AMD GPU overclock, power limit and fan manager
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 2
 	url = https://github.com/ssprea/slimit
 	install = slimit.install
@@ -12,7 +12,7 @@ pkgbase = slimit-gpu
 	makedepends = dotnet-targeting-pack-10.0
 	makedepends = aspnet-targeting-pack-10.0
 	options = !strip
-	source = slimit-2.0.0::git+https://github.com/ssprea/slimit.git#tag=2.0.0
+	source = slimit-2.0.1::git+https://github.com/ssprea/slimit.git#tag=2.0.1
 	sha256sums = SKIP
 
 pkgname = slimit-gpu

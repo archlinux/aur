@@ -2,7 +2,7 @@
 # Maintainer: ssprea <ssprea@proton.me>
 _pkgname=slimit
 pkgname=${_pkgname}-gpu
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=2
 epoch=
 pkgdesc="GUI NVidia and AMD GPU overclock, power limit and fan manager"
