@@ -4,21 +4,54 @@
 
 pkgname=picom-git
 _gitname=picom
-pkgver=2530_11.513.g7094d7a9_2024.07.31
+pkgver=2862_12.204.g244c7957_2026.10.27
 pkgrel=1
 pkgdesc="X compositor (fork of compton) (git-version)"
 arch=(i686 x86_64)
 url="https://github.com/yshui/${_gitname}"
 license=('MIT' 'MPL-2.0')
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libconfig' 'libdbus' 'libepoxy' 'libev' 'libx11'
-         'libxcb' 'pcre2' 'pixman' 'xcb-util' 'xcb-util-image' 'xcb-util-renderutil')
-makedepends=('asciidoctor' 'cmake' 'git' 'libglvnd' 'mesa' 'meson' 'uthash' 'xorgproto')
-optdepends=('dbus:          To control picom via D-Bus'
-            'python:        For picom-convgen.py'
-            'xorg-xwininfo: For picom-trans'
-            'xorg-xprop:    For picom-trans')
-provides=('compton' 'compton-git' 'picom')
-conflicts=('compton' 'compton-git' 'picom')
+depends=(
+  'glibc'
+  'hicolor-icon-theme'
+  'libconfig'
+  'libdbus'
+  'libepoxy'
+  'libev'
+  'libgcc'
+  'libx11'
+  'libxcb'
+  'pcre2'
+  'pixman'
+  'xcb-util'
+  'xcb-util-image'
+  'xcb-util-renderutil'
+)
+makedepends=(
+  'asciidoctor'
+  'cmake'
+  'git'
+  'libglvnd'
+  'mesa'
+  'meson'
+  'uthash'
+  'xorgproto'
+)
+optdepends=(
+  'dbus:          To control picom via D-Bus'
+  'python:        For picom-convgen.py'
+  'xorg-xwininfo: For picom-trans'
+  'xorg-xprop:    For picom-trans'
+)
+provides=(
+  'compton'
+  'compton-git'
+  'picom'
+)
+conflicts=(
+  'compton'
+  'compton-git'
+  'picom'
+)
 replaces=('compton-git')
 source=(git+"https://github.com/yshui/${_gitname}.git#branch=next")
 md5sums=("SKIP")
