@@ -1,13 +1,13 @@
 pkgbase = php-phalcon-git
 	pkgdesc = Web framework delivered as a C-extension for PHP (development version)
 	pkgver = 5.25.0.r0.g0a8cf14
-	pkgrel = 1
+	pkgrel = 2
 	url = https://phalcon.io
 	arch = x86_64
 	license = BSD-3-Clause
 	makedepends = git
 	depends = php>=8.5
-	depends = php<8.6
+	depends = php<8.7
 	provides = php-phalcon=5.25.0.r0.g0a8cf14
 	conflicts = php-phalcon
 	backup = etc/php/conf.d/phalcon.ini

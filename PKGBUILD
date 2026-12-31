@@ -4,12 +4,12 @@
 pkgname=php-phalcon-git
 _pkgname=cphalcon
 pkgver=5.25.0.r0.g0a8cf14
-pkgrel=1
+pkgrel=2
 pkgdesc="Web framework delivered as a C-extension for PHP (development version)"
 url="https://phalcon.io"
 arch=('x86_64')
 license=('BSD-3-Clause')
-depends=('php>=8.5' 'php<8.6')
+depends=('php>=8.5' 'php<8.7')
 makedepends=('git')
 provides=("php-phalcon=$pkgver")
 conflicts=('php-phalcon')
