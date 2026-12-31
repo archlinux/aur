@@ -3,9 +3,10 @@
 # Contributor: Michał Wojdyła < micwoj9292 at gmail dot com >
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 # Contributor: Dario Pellegrini <pellegrini.dario at gmail dd0f5c4e.diffot com>
+
 _projectname='imapclient'
 pkgname="python-$_projectname"
-pkgver=4.3.0
+pkgver=5.0.0
 pkgrel=1
 pkgdesc='Easy-to-use, Pythonic and complete IMAP client library'
 arch=('any')
@@ -15,7 +16,7 @@ depends=('python>=3.8.0')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('python-pytest')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-b2sums=('d038a56e37680c1df949ba4ce6212e6155f678e690047a73874cd3cf69850f00019b52e86d88085f5d26f1fc2e36cc0dfb405c6b97553918cf908d122cb99638')
+b2sums=('3500fa6f91491ad6d81791da3b26eb19410fa27b67b417fdc9d8acc5c3c2afa102d9ae90da352d9b4af449c12dbf499332fb06c15f935f8ca6fe52a283d8c545')
 
 _sourcedirectory="$_projectname-$pkgver"
 
@@ -26,9 +27,7 @@ build() {
 
 check() {
 	cd "$srcdir/$_sourcedirectory/"
-	# This test patches sys.version_info to (3, 8, 0), which also fools
-	# pytest's own unittest subTest handling into its Python <3.11 code path
-	pytest --deselect 'tests/test_imapclient.py::TestCreateIMAP4::test_python_38_rejects_connect_timeout'
+	pytest
 }
 
 package() {

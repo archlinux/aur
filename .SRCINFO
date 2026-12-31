@@ -1,6 +1,6 @@
 pkgbase = python-imapclient
 	pkgdesc = Easy-to-use, Pythonic and complete IMAP client library
-	pkgver = 4.3.0
+	pkgver = 5.0.0
 	pkgrel = 1
 	url = https://github.com/mjs/imapclient
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-imapclient
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python>=3.8.0
-	source = python-imapclient-4.3.0.tar.gz::https://github.com/mjs/imapclient/archive/4.3.0.tar.gz
-	b2sums = d038a56e37680c1df949ba4ce6212e6155f678e690047a73874cd3cf69850f00019b52e86d88085f5d26f1fc2e36cc0dfb405c6b97553918cf908d122cb99638
+	source = python-imapclient-5.0.0.tar.gz::https://github.com/mjs/imapclient/archive/5.0.0.tar.gz
+	b2sums = 3500fa6f91491ad6d81791da3b26eb19410fa27b67b417fdc9d8acc5c3c2afa102d9ae90da352d9b4af449c12dbf499332fb06c15f935f8ca6fe52a283d8c545
 
 pkgname = python-imapclient

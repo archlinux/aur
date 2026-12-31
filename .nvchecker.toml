@@ -1,3 +1,4 @@
 [python-imapclient]
 source = "git"
 git = "https://github.com/mjs/imapclient.git"
+include_regex = '[0-9.]+'
