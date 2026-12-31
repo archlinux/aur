@@ -1,0 +1,4 @@
+[tmuxinator]
+source = "git"
+git = "https://github.com/aziz/tmuxinator.git"
+prefix = "v"
