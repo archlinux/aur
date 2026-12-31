@@ -1,7 +1,7 @@
 # Maintainer: Robin Trioux <robin@trioux.eu>
 
 pkgname=mistral-vibe-bin
-pkgver=3.2.9
+pkgver=3.2.10
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral (binary release)'
 arch=('x86_64' 'aarch64')
@@ -60,7 +60,7 @@ makedepends=("python-installer")
 # (python-markdownify) at runtime.
 # Upstream 3.2.4+ imports mistralai.vibe.harness._project_instructions at
 # app-server startup (vibe/app_server/_agents_md_hooks.py), a module shipped
-# by the separate PyPI wheel mistralai-vibe-harness (pin: ==0.1.53). It is
+# by the separate PyPI wheel mistralai-vibe-harness (pin: ==0.1.55). It is
 # absent from the official repos, so the wheel is bundled as a second source
 # and installed next to the main one; without it the app server dies at
 # startup ("App server closed unexpectedly"). That wheel needs structlog
@@ -75,15 +75,15 @@ makedepends=("python-installer")
 # works. No official-repo or AUR package provides it yet, so it is left out
 # of depends; packaging it (python-mistralai-otel-observability, pure Python)
 # would let that feature work too.
-_harnessver=0.1.53
-source_x86_64=("https://files.pythonhosted.org/packages/70/46/b1b18c3f4247fb9713a902a4ab73f5f8c6e59aaa01cba62b6749f4009dba/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
-               "https://files.pythonhosted.org/packages/2b/9c/96a9f6b088b1a47d01c8b97be1e0ac72a0916a1bb54296efec4a1c3ac436/mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_x86_64.whl")
-source_aarch64=("https://files.pythonhosted.org/packages/83/77/5dffa76b44e28e2ccd9ba6ffc08963a42c375e16a41b8c6ca43a7564b52d/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
-                "https://files.pythonhosted.org/packages/18/d1/4d475b8f96b5c6187cc3cf8ccde3e0d422197aca1afd1c2708f1648e032a/mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_aarch64.whl")
-sha256sums_x86_64=('6876c601f4f997c98c4b375f17f27a80d98724181251e1e17df1fe6a67d0268e'
-                   '5bfd711719961e55152e87e7843cdd34ea8fa482896974c1b12502d2c6ad741e')
-sha256sums_aarch64=('a097487aa76ac2f94a0f6afe1517b6ed4692105e2c04ca24727f25a028582f7b'
-                    '974e03731ca698c2924bba93a531c576ff7b785c316d8d9e00e7700c03ffa362')
+_harnessver=0.1.55
+source_x86_64=("https://files.pythonhosted.org/packages/e5/b0/85e05099401bae86499ab9f06108e42e18ebe0407123cb5f5441d124f8da/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
+               "https://files.pythonhosted.org/packages/78/34/5bf2a58a25d80d7e6dfe5035f05e499e4a9aa4a75c40c76f9d380b4829cd/mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_x86_64.whl")
+source_aarch64=("https://files.pythonhosted.org/packages/ce/62/51d07c217488e77473e11927a6ec7c4808672691acae8fe182fd35da2fa6/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
+                "https://files.pythonhosted.org/packages/d2/61/2ca6e0fc495c407ad428b01b8a4fdb1a9925fbe94ab8c9ec86e4c568aab3/mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_aarch64.whl")
+sha256sums_x86_64=('30c9ea9c600416f43e32bde3c4dcec0373405dac40baec6263d8c0d4197c5e90'
+                   '01e26b01cb56dabacf5b4d0c1723dec9b2b445bc3b32332aa8efdd5b3d6969cb')
+sha256sums_aarch64=('7239f23b90fac4e57aa306eda3aa289a8ba5be61d0a44b67cea31d75b3df1412'
+                    '98186a296619ed7cd286e68ea9de9f10ae117ef8bbd1f494b592acef592106be')
 noextract=("mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
            "mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
            "mistralai_vibe_harness-${_harnessver}-cp312-abi3-manylinux_2_28_x86_64.whl"
