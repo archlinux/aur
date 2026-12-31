@@ -1,6 +1,6 @@
 pkgbase = ednovas-cloud
 	pkgdesc = EdNovas Cloud Proxy Client. Official desktop client for EdNovas Cloud services.
-	pkgver = 1.1.104
+	pkgver = 1.1.105
 	pkgrel = 1
 	url = https://ednovas.org
 	arch = x86_64
@@ -39,9 +39,9 @@ pkgbase = ednovas-cloud
 	optdepends = libappindicator
 	options = !strip
 	options = !debug
-	source_x86_64 = https://storage.ednovas.org/desktop/1.1.104/EdNovas-Cloud-1.1.104-Linux-amd64.deb
-	sha512sums_x86_64 = 989e6f85ff1a9461d88ee7a2b347be30f0fac5956702458ca455e48614a271da089aa5f4d665d8584518113984437a8d7183e41ce7b55a14eac730a85b89cee3
-	source_aarch64 = https://storage.ednovas.org/desktop/1.1.104/EdNovas-Cloud-1.1.104-Linux-arm64.deb
-	sha512sums_aarch64 = 6de06bf6fa7b51d0dcc73cb5e7607abdb53358ec748d1c4bad9d99a60627f27ec3093f8de137efdc88416635e549369f21c84e14952dc342fd67db3cd619c1c7
+	source_x86_64 = https://storage.ednovas.org/desktop/1.1.105/EdNovas-Cloud-1.1.105-Linux-amd64.deb
+	sha512sums_x86_64 = 34a8b2a0e6a0048bc9ade8160070e9da25a90b43b87f77080bfe28c869535f57ec9d406db2f76c27c721685fb19da594b737d33cfb1f210f3743a2985232c9aa
+	source_aarch64 = https://storage.ednovas.org/desktop/1.1.105/EdNovas-Cloud-1.1.105-Linux-arm64.deb
+	sha512sums_aarch64 = c0e95700392843e06cea3e1809c65519bcf146771540d8d5f03d76aa631c6885ef4735140febe73f92b87cd315fb937952ea887b07b1f269ed5bbcd3edb81f53
 
 pkgname = ednovas-cloud
