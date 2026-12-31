@@ -1,7 +1,7 @@
 pkgbase = 3x-ui-xray-core
 	pkgdesc = Xray, Penetrates Everything. Also the best v2ray-core (for *x-ui)
-	pkgver = 26.12.22
-	pkgrel = 2
+	pkgver = 26.12.31
+	pkgrel = 1
 	url = https://github.com/XTLS/Xray-core
 	install = 3x-ui-xray-core.install
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = 3x-ui-xray-core
 	provides = x-ui-xray-core
 	conflicts = x-ui-xray-core
 	options = !debug
-	source = https://github.com/XTLS/Xray-core/archive/v26.12.22/3x-ui-xray-core-26.12.22.tar.gz
-	b2sums = eeaa2aec3bc937ef8277b46ba0c776fe37a414b70aad0827221f3a7bd1b621d79048b5f60bd05f3dbfc67819f113fc5a97bd09d79cfb1fa2bfde2d72a76a1396
+	source = https://github.com/XTLS/Xray-core/archive/v26.12.31/3x-ui-xray-core-26.12.31.tar.gz
+	b2sums = 78f161085d98e73233038cfaf2a537b8c2a6f7edd8abbdfd024b7af41c913381c7621c8ea470c119472f348be9f631c1086178f7f6f6d1caa7631f27ff0ac945
 
 pkgname = 3x-ui-xray-core

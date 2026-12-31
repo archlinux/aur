@@ -1,10 +1,16 @@
 post_install() {
   echo ":: Downloading latest geo files..."
-  local file
-  for file in /usr/lib/x-ui/bin/geo{ip,site}.dat; do
-    curl -fsSLR -z "$file" -o "$file" \
-      "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/${file##*/}"
-  done
+  local dir=/usr/lib/x-ui/bin 
+  local url=https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download 
+  local tmp
+  tmp=$(mktemp -d "$dir/.geo.XXXXXX") || exit 1
+  trap 'rm -rf -- "$tmp"' EXIT
+  cd "$tmp" || exit 1
+  curl -fsSL --fail-early -O "$url/geoip.dat.sha256sum" -O "$url/geosite.dat.sha256sum" || exit 1
+  (cd "$dir" && sha256sum -c --status "$tmp/geoip.dat.sha256sum" "$tmp/geosite.dat.sha256sum") && exit 0
+  curl -fsSL --fail-early -O "$url/geoip.dat" -O "$url/geosite.dat" || exit 1
+  sha256sum -c --strict geo{ip,site}.dat.sha256sum || exit 1
+  chmod 644 geo{ip,site}.dat && mv -f geo{ip,site}.dat "$dir/"
 }
 
 post_upgrade() {
