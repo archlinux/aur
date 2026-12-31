@@ -1,15 +1,21 @@
 pkgbase = terramate-bin
 	pkgdesc = Terramate is a tool for managing multiple Terraform stacks that comes with support for change detection and code generation.
 	pkgver = 0.17.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/terramate-io/terramate
+	arch = aarch64
+	arch = i686
 	arch = x86_64
 	license = MPL-2
 	provides = terramate
 	conflicts = terramate
-	source = https://github.com/terramate-io/terramate/releases/download/v0.17.4/terramate_0.17.4_linux_x86_64.tar.gz
 	source = https://github.com/terramate-io/terramate/archive/refs/tags/v0.17.4.tar.gz
-	sha256sums = 4bd2bcaebf2e6366fa68cb8f89108ed6d2d67ce2b6ff944236cc94e67e12f2a2
 	sha256sums = 3f95c5d24efd57c6af8935ecf22461b17f1a8c9867bfc1269cd8849e19910cfc
+	source_aarch64 = https://github.com/terramate-io/terramate/releases/download/v0.17.4/terramate_0.17.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = a63930f2691dc3ef970fe97bc5f79ddfcb62daa38c68ca4f6bb994364a30e046
+	source_i686 = https://github.com/terramate-io/terramate/releases/download/v0.17.4/terramate_0.17.4_linux_i386.tar.gz
+	sha256sums_i686 = 863e39032ba5b0458c07d3d88be121277b6802b8e09f262247194c07a49b6701
+	source_x86_64 = https://github.com/terramate-io/terramate/releases/download/v0.17.4/terramate_0.17.4_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 4bd2bcaebf2e6366fa68cb8f89108ed6d2d67ce2b6ff944236cc94e67e12f2a2
 
 pkgname = terramate-bin
