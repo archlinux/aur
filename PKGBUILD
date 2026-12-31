@@ -1,25 +1,23 @@
-pkgbase='python-recoverpy'
-pkgname=('python-recoverpy')
-_module='recoverpy'
-_src_folder='recoverpy-2.1.5'
-pkgver='2.1.5'
+# Maintainer: PabloLec <pablolec@pm.me>
+# Template: render.sh fills in the version and the checksum of a release.
+pkgname=python-recoverpy
+pkgver=3.0.0
 pkgrel=1
-pkgdesc="A TUI to recover overwritten or deleted data."
-url="https://github.com/PabloLec/recoverpy"
-depends=('python')
-makedepends=('python-build' 'python-installer' 'python-wheel')
-license=(GNU GPLv3)
+pkgdesc="Search disks, partitions and disk images for lost or deleted data"
 arch=('any')
-source=("https://files.pythonhosted.org/packages/88/67/7ef7dc81c4be47620adc83b232b7a0ffd992ec312e087bc1f633a0961b1a/recoverpy-2.1.5.tar.gz")
-sha256sums=('9a2a831e9945585a54ce968d877dc81983d8228cc2b5c2fbacfff5480d09a393')
+url="https://github.com/PabloLec/RecoverPy"
+license=('GPL-3.0-only')
+depends=('python>=3.11' 'python-textual>=8.2.8')
+makedepends=('python-build' 'python-installer' 'python-hatchling')
+source=("https://files.pythonhosted.org/packages/source/r/recoverpy/recoverpy-$pkgver.tar.gz")
+sha256sums=('39b909c7da4894c770bf4112560309db9f28177b65146412d9de1860b73bd926')
 
 build() {
-    cd "${srcdir}/${_src_folder}"
+    cd "recoverpy-$pkgver"
     python -m build --wheel --no-isolation
 }
 
 package() {
-    depends+=()
-    cd "${srcdir}/${_src_folder}"
-    python -m installer --destdir="${pkgdir}" dist/*.whl
+    cd "recoverpy-$pkgver"
+    python -m installer --destdir="$pkgdir" dist/*.whl
 }

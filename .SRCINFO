@@ -1,17 +1,16 @@
 pkgbase = python-recoverpy
-	pkgdesc = A TUI to recover overwritten or deleted data.
-	pkgver = 2.1.5
+	pkgdesc = Search disks, partitions and disk images for lost or deleted data
+	pkgver = 3.0.0
 	pkgrel = 1
-	url = https://github.com/PabloLec/recoverpy
+	url = https://github.com/PabloLec/RecoverPy
 	arch = any
-	license = GNU
-	license = GPLv3
+	license = GPL-3.0-only
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-wheel
-	depends = python
-	source = https://files.pythonhosted.org/packages/88/67/7ef7dc81c4be47620adc83b232b7a0ffd992ec312e087bc1f633a0961b1a/recoverpy-2.1.5.tar.gz
-	sha256sums = 9a2a831e9945585a54ce968d877dc81983d8228cc2b5c2fbacfff5480d09a393
+	makedepends = python-hatchling
+	depends = python>=3.11
+	depends = python-textual>=8.2.8
+	source = https://files.pythonhosted.org/packages/source/r/recoverpy/recoverpy-3.0.0.tar.gz
+	sha256sums = 39b909c7da4894c770bf4112560309db9f28177b65146412d9de1860b73bd926
 
 pkgname = python-recoverpy
-	depends = python
