@@ -2,7 +2,7 @@
 # Builds skyline from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-skyline
 _app=skyline
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="A status bar for Hyprland: workspaces, tray, network, sound, battery and the next calendar event"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'wayland' 'fontconfig')
 optdepends=('hyprland: workspaces and window title' 'wireplumber: volume' 'networkmanager: network name' 'notification-daemon: do not disturb, with Tidings or dunst' 'brightnessctl: backlight scroll' 'pacman-contrib: update count' 'soroi-dayglass: next calendar event')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('2fc8e0a0f494c2a49e8668c6cbc5ebadd3af56ca184214c4ccfb55c6d8e688bc')
+sha256sums=('13ac5f2188eb81a8bc2278d27fe44332279765c181722233993b724938e756bd')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
