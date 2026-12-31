@@ -10,7 +10,7 @@
 
 _pkgname="beekeeper-studio"
 pkgname="$_pkgname-bin"
-pkgver=6.3.5
+pkgver=6.3.7
 pkgrel=1
 pkgdesc="Modern and easy to use SQL client for MySQL, Postgres, SQLite, SQL Server, and more"
 arch=('x86_64' 'aarch64')
@@ -34,8 +34,8 @@ noextract=(
     "${_pkgname}-${pkgver}-aarch64.tar.xz"
 )
 sha256sums=('9e83b98f1773a830db2b30043051d4e179fea73cdb0168feb7b2965ee6075ebf')
-sha256sums_x86_64=('e2528d4890beb724390884f4d9c7ae8d131dc928d95933e389371db609f9ffc6')
-sha256sums_aarch64=('2f240db49a68a281e5bfa82d8fcc7cf594cf1b43ef9b0f06307ffeaab58cf678')
+sha256sums_x86_64=('2b8c46463783f0f0123fc0f31cc9cfb156e3c6104b62fd835942fcf006705e20')
+sha256sums_aarch64=('3c30c560d51ca9de89c30029409b8339a8af1f251db8245bd3365f238d2b0c55')
 options=(!strip)
 
 package() {
