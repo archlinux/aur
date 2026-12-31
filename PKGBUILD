@@ -1,15 +1,15 @@
 # Maintainer: Hoream <hoream@qq.com>
 _pkgname="pacfiles"
 pkgname="${_pkgname}-git"
-pkgver=0.2.7.r0.g40989df
-pkgrel=1
+pkgver=0.3.3.r0.ge8938df
+pkgrel=2
 pkgdesc="A pacman -F alternative that runs blazingly fast"
 url="https://github.com/lilydjwg/pacfiles"
 license=("GPL-2.0-only")
 arch=('x86_64' 'aarch64')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('libarchive' 'glibc' 'gcc-libs' 'plocate' 'pacman')
+depends=('libarchive' 'glibc' 'libgcc' 'plocate' 'pacman')
 makedepends=("cargo" "git")
 source=(${_pkgname}::git+${url})
 sha256sums=('SKIP')
