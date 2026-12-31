@@ -4,7 +4,7 @@
 
 pkgname=face-unlock
 pkgver=3.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Face ID for Linux: the lock screen, sudo and admin prompts by face, on Plasma, GNOME, Hyprland and Niri"
 arch=('x86_64' 'aarch64')
 url="https://github.com/LoonixTools/face-unlock"
@@ -12,7 +12,7 @@ license=('GPL-3.0-or-later' 'MIT' 'Apache-2.0')
 # Rust since 3.0.0. The window is drawn with Rune, which opens its libraries
 # by name: fontconfig, the Vulkan loader, wayland and libxkbcommon.
 # vulkan-driver: the loader alone draws nothing.
-depends=('gcc-libs' 'glibc' 'pam' 'polkit' 'systemd'
+depends=('libgcc' 'glibc' 'pam' 'polkit' 'systemd'
          'fontconfig' 'hicolor-icon-theme' 'libxkbcommon' 'vulkan-driver' 'vulkan-icd-loader'
          'wayland')
 makedepends=('cargo' 'scdoc')
