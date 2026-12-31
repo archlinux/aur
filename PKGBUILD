@@ -4,12 +4,13 @@
 
 pkgname=snapx-bin
 pkgver=0.4.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Screenshot tool that handles images, text, and video - ShareX fork, Avalonia UI (upstream binary)"
 arch=('x86_64')
 url="https://github.com/SnapXL/SnapX"
 license=('GPL-3.0-or-later')
-depends=('glibc' 'gcc-libs' 'hicolor-icon-theme')
+# The bundle has its own gcc libraries, but many of its files do not look there.
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libgomp' 'libstdc++')
 provides=('snapx-ui')
 conflicts=('snapx-ui')
 options=('!strip' '!debug')

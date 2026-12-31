@@ -1,13 +1,15 @@
 pkgbase = snapx-bin
 	pkgdesc = Screenshot tool that handles images, text, and video - ShareX fork, Avalonia UI (upstream binary)
 	pkgver = 0.4.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/SnapXL/SnapX
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = glibc
-	depends = gcc-libs
 	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libgomp
+	depends = libstdc++
 	provides = snapx-ui
 	conflicts = snapx-ui
 	noextract = snapx-bin-0.4.0.tar.zst
