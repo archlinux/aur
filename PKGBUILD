@@ -1,6 +1,6 @@
 
 pkgname=hyprlayer-desktop-rc-bin
-pkgver=0.11.0rc2.2
+pkgver=0.11.0rc2.3
 pkgrel=1
 pkgdesc="Hyprlayer desktop app, release candidates and stable releases"
 arch=('x86_64')
@@ -14,10 +14,10 @@ optdepends=('claude-code: run Claude Code agent sessions in-app'
 provides=('hyprlayer-desktop' 'hyprlayer-desktop-bin')
 conflicts=('hyprlayer-desktop' 'hyprlayer-desktop-bin')
 options=('!strip' '!debug' '!emptydirs')
-_version=0.11.0-rc.2.2
-_deb=hyprlayer-desktop_0.11.0-rc.2.2_amd64.deb
+_version=0.11.0-rc.2.3
+_deb=hyprlayer-desktop_0.11.0-rc.2.3_amd64.deb
 source=("${_deb}::https://github.com/BrightBlock/hyprlayer-app/releases/download/v${_version}/${_deb}")
-sha256sums=('9a516044d8cb4d2af51f0f57b203a53180e7758c7e81277fc64a26a92a5751d6')
+sha256sums=('dfa919ab838ad96a12ce1391533f1ffd1abd56708d469db557e570cdec51f450')
 noextract=("${_deb}")
 
 package() {
