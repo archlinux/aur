@@ -5,16 +5,17 @@
 pkgname=readarr-develop
 _pkgname=Readarr
 pkgver=0.4.18.2805
-pkgrel=2
+pkgrel=3
 pkgdesc='Ebook and audiobook collection manager for newsgroup and torrent users (develop branch)'
 arch=(x86_64 aarch64 armv7h)
 url='https://readarr.com'
 license=('GPL-3.0-or-later')
 groups=(servarr-develop)
 depends=(
+  glibc     # libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
   aspnet-runtime-6.0
-  gcc-libs
-  glibc
   sqlite
 )
 makedepends=(dotnet-sdk-6.0 yarn)
