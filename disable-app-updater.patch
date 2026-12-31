@@ -1,6 +1,6 @@
 --- a/app/desktop/src-tauri/src/updater.rs
 +++ b/app/desktop/src-tauri/src/updater.rs
-@@ -231,6 +231,11 @@
+@@ -460,6 +460,11 @@
  }
  
  fn updater_for(app: &AppHandle) -> Result<tauri_plugin_updater::Updater, String> {
@@ -9,6 +9,6 @@
 +    if true {
 +        return Err("This copy of Strata is installed by pacman. Update it through the AUR package strata-app.".into());
 +    }
-     match endpoint_override() {
-         Some(url) => {
-             let url: tauri::Url = url.parse().map_err(|e| format!("bad update endpoint: {e}"))?;
+     let override_url = endpoint_override();
+     let target = override_url.as_deref().unwrap_or("https://github.com");
+     let target_is_loopback = target

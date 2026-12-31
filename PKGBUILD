@@ -4,7 +4,7 @@ pkgname=strata-app
 _pkgname=strata
 _binaryname=strata-desktop
 pkgdesc="Strata Desktop - Local inference engine and GUI for frontier AI models"
-pkgver=0.2.44
+pkgver=0.2.47
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/Niko1221/Strata"
@@ -41,7 +41,7 @@ conflicts=("${pkgname}-bin")
 # recorded digests.
 #
 # DeepSeek Harness commit staged into the app, from
-# app/host/server/agent/README.md and preset.mjs
+# app/desktop/harness-pin.json (stage-harness.mjs applies Strata's patches)
 _harness_commit=571902028a75c64c1d767f4ae5fd099485f0ddf0
 # standalone CPython, from PBS_RELEASE / PYTHON_VERSION / PYTHON_PINS in
 # tools/packaging/package_terminal.py
@@ -58,7 +58,7 @@ _node_version=24.12.0
 _node_sha256=6159227e0af7d7c3c6bb2fa900452b04a6cb8841a702a79acc613209d70b04d0
 # makepkg's checksums (a git archive of the ref) of the two git sources, which
 # have no upstream digest; they make a moved tag fail the build
-_src_sha256=b6bca08648d7e0d77e5fff7b7fb69a33e16b1babd9662601985d3e3277f8cdc7
+_src_sha256=541a826e4c44b264727c4352f95b0d1e5e077e8d257d080cb91c2e367b614caa
 _harness_sha256=0828e92122ddbae364d23b85b76ca24dd83de726734d43845a4c1b2c42f399c2
 
 _pbs_file="cpython-${_python_version}_${_pbs_release}-x86_64-unknown-linux-gnu-install_only.tar.gz"
@@ -80,7 +80,7 @@ sha256sums=("${_src_sha256}"
             "${_pbs_sha256}"
             "${_node_sha256}"
             'bccf986eb5de114e7ae8faa9917116d932b87be578cd5e165888d393c27eee1b'
-            'eb5385cff5d9c9582b473ee7d81caaa8aea14e099f7e551b3a1ce3186d8e9136')
+            '678e5933f3814466d71bdcdc74038fd541ffcf1564f425e2a3f08ef3fb17f8d7')
 
 _env() {
     export PATH="${srcdir}/${_node_dir}/bin:${PATH}"

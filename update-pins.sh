@@ -2,8 +2,7 @@
 # Write the upstream pins for the pkgver in PKGBUILD into PKGBUILD, read from
 # Strata's source at the release tag:
 #
-#   _harness_commit                  app/host/server/agent/README.md, which must
-#                                    agree with app/host/server/agent/preset.mjs
+#   _harness_commit                  app/desktop/harness-pin.json
 #   _pbs_release, _python_version,   tools/packaging/package_terminal.py
 #   _pbs_sha256                      (PBS_RELEASE, PYTHON_VERSION, PYTHON_PINS)
 #   _node_version, _node_sha256      app/desktop/scripts/fetch-node.sh
@@ -13,11 +12,11 @@
 #   _src_sha256, _harness_sha256     makepkg -g (a git archive of the pinned
 #                                    tag and commit; clones them if needed)
 #
-# Needs curl and makepkg.
+# Needs curl, jq and makepkg.
 set -euo pipefail
 
 cd "$(dirname "$0")"
-for cmd in curl makepkg; do
+for cmd in curl jq makepkg; do
     command -v "$cmd" >/dev/null || { echo "update-pins: $cmd is required" >&2; exit 1; }
 done
 
@@ -29,26 +28,19 @@ echo "==> Reading the pins of Strata ${tag}"
 
 upstream() { curl -fsSL "https://raw.githubusercontent.com/${repo}/${tag}/$1"; }
 
-# the harness pin is only written down in prose, in two places: require both,
-# and require them to agree, so a stale one stops the update instead of being used
-readme_pin=$(upstream app/host/server/agent/README.md | sed -n 's/.*pinned component.*commit `\([0-9a-f]\{7,40\}\)`.*/\1/p' | head -n1)
-preset_pin=$(upstream app/host/server/agent/preset.mjs | sed -n 's/.*preset (pinned \([0-9a-f]\{7,40\}\).*/\1/p' | head -n1)
-if [ -z "$readme_pin" ] || [ -z "$preset_pin" ]; then
-    echo "update-pins: harness pin not found (README.md: '${readme_pin}', preset.mjs: '${preset_pin}')" >&2
+# the harness pin: upstream's stage-harness.mjs refuses to stage any other
+# commit. Strata's own patches on top of it ("Strata Harness") are in that
+# file too, and stage-harness.mjs applies them itself during build()
+harness_pin=$(upstream app/desktop/harness-pin.json)
+harness_component=$(jq -r '.component // empty' <<<"$harness_pin")
+harness_commit=$(jq -r '.commit // empty' <<<"$harness_pin")
+# the PKGBUILD's harness source is deepseek-harness: a different component
+# needs a PKGBUILD change, so stop instead of building the wrong source
+if [ "$harness_component" != deepseek-harness ]; then
+    echo "update-pins: harness-pin.json names component '${harness_component}', not deepseek-harness" >&2
     exit 1
 fi
-case "$readme_pin" in "$preset_pin"*) ;; *)
-    case "$preset_pin" in "$readme_pin"*) ;; *)
-        echo "update-pins: harness pins disagree (README.md ${readme_pin}, preset.mjs ${preset_pin})" >&2
-        exit 1 ;;
-    esac ;;
-esac
-# this media type makes the API answer with the bare full SHA
-# GITHUB_TOKEN, when set (CI), lifts the unauthenticated 60 requests/hour
-# limit that shared runner IPs run into (a 403); it is sent to the API only
-harness_commit=$(curl -fsSL -H 'Accept: application/vnd.github.sha' \
-    ${GITHUB_TOKEN:+-H "Authorization: Bearer ${GITHUB_TOKEN}"} \
-    "https://api.github.com/repos/deepseek-ai/deepseek-harness/commits/${readme_pin}")
+[[ $harness_commit =~ ^[0-9a-f]{40}$ ]] || { echo "update-pins: harness-pin.json commit '${harness_commit}' is not a full commit ID" >&2; exit 1; }
 
 package_terminal=$(upstream tools/packaging/package_terminal.py)
 pbs_release=$(sed -n 's/^PBS_RELEASE = "\([0-9]*\)"$/\1/p' <<<"$package_terminal")
