@@ -25,7 +25,7 @@ checkdepends=(
     'desktop-file-utils'
 )
 source=(
-    "${url}/archive/refs/tags/v${pkgver}.tar.gz"
+    "$pkgname-$pkgver::${url}/archive/refs/tags/v${pkgver}.tar.gz"
     "noita_proxy.desktop"
 )
 sha256sums=('cf49762fdf63b590bd4fd22ce92bc3f68cf2a185b7920e2436b92a8480a629b1'
@@ -77,6 +77,6 @@ package() {
     install -Dm 644 noita_proxy/assets/icon.png \
         -T "$pkgdir/usr/share/icons/noita_proxy.png"
 
-    printf '#!/usr/bin/env sh\nexec /usr/lib/noita_proxy/noita_proxy "$@"' | \
+    printf '#!/usr/bin/env sh\nexec /usr/lib/noita_proxy/noita_proxy "$@"\n' | \
         install -Dm 755 /dev/stdin "$pkgdir/usr/bin/noita_proxy"
 }
