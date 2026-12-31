@@ -167,18 +167,17 @@ done
 prepare() {
   cd "${pkgname}"
 
-  local _commit _name _path _repo _submodule _url
-  local -a _submodule_paths=()
+  local _commit _path _repo _submodule
 
-  git submodule init
-
+  # Check out the same commits declared in source=() and verified by makepkg.
   for _submodule in "${_submodules[@]}"; do
-    IFS='|' read -r _name _path _repo _url _commit <<< "${_submodule}"
-    git config "submodule.${_name}.url" "${srcdir}/${_repo}"
-    _submodule_paths+=("${_path}")
+    IFS='|' read -r _ _path _repo _ _commit <<< "${_submodule}"
+    if [[ ! -e "${_path}/.git" ]]; then
+      git init --quiet "${_path}"
+    fi
+    git -C "${_path}" fetch --quiet --no-tags --no-recurse-submodules "${srcdir}/${_repo}" "${_commit}"
+    git -C "${_path}" checkout --quiet --detach --force --no-recurse-submodules "${_commit}"
   done
-
-  git -c protocol.file.allow=always submodule update --init --force "${_submodule_paths[@]}"
 
   sed -i \
     '/^# Remove all symbols with GNU strip/,/^\tstrip bin\/opengrep$(EXE)$/d' \
