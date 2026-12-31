@@ -1,6 +1,6 @@
 pkgbase = scriber-bin
 	pkgdesc = Query, search, and analyze coding agent sessions across 21 harnesses (prebuilt binary)
-	pkgver = 0.22.0
+	pkgver = 0.22.1
 	pkgrel = 1
 	url = https://github.com/utensils/scriber
 	arch = x86_64
@@ -9,17 +9,17 @@ pkgbase = scriber-bin
 	optdepends = bash-completion: Bash tab completion
 	optdepends = zsh-completions: Zsh tab completion (also auto-found via /usr/share/zsh/site-functions)
 	optdepends = fish: Fish tab completion
-	provides = scriber=0.22.0
-	provides = claudex=0.22.0
+	provides = scriber=0.22.1
+	provides = claudex=0.22.1
 	conflicts = scriber
 	conflicts = scriber-git
 	conflicts = claudex
 	conflicts = claudex-bin
 	conflicts = claudex-git
 	options = !strip
-	source_x86_64 = https://github.com/utensils/scriber/releases/download/v0.22.0/scriber-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d437a501201c88e04a87724073deb7c64bf8c293e5ecdca365f6cb5696bb5e6f
-	source_aarch64 = https://github.com/utensils/scriber/releases/download/v0.22.0/scriber-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 7dfe5e6c2cb438fcbd312bbc44d2bb96eb1a9a7df3c55e37921f1b5234a35597
+	source_x86_64 = https://github.com/utensils/scriber/releases/download/v0.22.1/scriber-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8f3dbd31b461122b77d513c6758869d33e56d7bb9be74eea2e85e17124f20c16
+	source_aarch64 = https://github.com/utensils/scriber/releases/download/v0.22.1/scriber-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 9ef2b1776a6b0d72e00b23b0d22b453aa8a2b7092ba0680509b56f4150daa6c2
 
 pkgname = scriber-bin
