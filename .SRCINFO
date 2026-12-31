@@ -1,6 +1,6 @@
 pkgbase = broadcast-linux-bin
 	pkgdesc = NVIDIA Broadcast effects as a virtual mic and camera under Wine
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/kengzzzz/broadcast-linux
 	install = broadcast-linux.install
@@ -31,11 +31,11 @@ pkgbase = broadcast-linux-bin
 	optdepends = libxi: the settings window on X11
 	optdepends = libxrender: the settings window on X11
 	optdepends = libxkbcommon-x11: the settings window on X11
-	provides = broadcast-linux=0.5.0
+	provides = broadcast-linux=0.5.1
 	conflicts = broadcast-linux
 	options = !strip
 	options = !debug
-	source = https://github.com/kengzzzz/broadcast-linux/releases/download/v0.5.0/broadcast-linux-0.5.0-x86_64.tar.gz
-	sha256sums = e2c7bf89b7293b7121b0e63920662838b1e85d237683bdd5299ba88e80a63dac
+	source = https://github.com/kengzzzz/broadcast-linux/releases/download/v0.5.1/broadcast-linux-0.5.1-x86_64.tar.gz
+	sha256sums = 935681b704371b5f62824919f0549428bb09a1e45f9c51476bc78a3dc5e5779e
 
 pkgname = broadcast-linux-bin

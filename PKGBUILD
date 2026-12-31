@@ -1,7 +1,7 @@
 # Maintainer: kengzzzz
 
 pkgname=broadcast-linux-bin
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="NVIDIA Broadcast effects as a virtual mic and camera under Wine"
 arch=(x86_64)
@@ -23,7 +23,7 @@ options=(!strip !debug)
 install=broadcast-linux.install
 source=("$url/releases/download/v$pkgver/broadcast-linux-$pkgver-$CARCH.tar.gz")
 # Run updpkgsums after the GitHub release is published, before pushing to AUR.
-sha256sums=('e2c7bf89b7293b7121b0e63920662838b1e85d237683bdd5299ba88e80a63dac')
+sha256sums=('935681b704371b5f62824919f0549428bb09a1e45f9c51476bc78a3dc5e5779e')
 
 package() {
     cd "broadcast-linux-$pkgver-$CARCH"

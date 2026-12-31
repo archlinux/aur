@@ -1,26 +1,16 @@
 post_install() {
     cat <<'MSG'
-==> broadcast-linux: open "broadcast-linux" from your app menu (or run broadcast-linux-gui)
-    to download NVIDIA's files, accept their licence, start the service and choose effects.
-    In a terminal instead, as your normal user:
-      broadcast-linux setup
-      systemctl --user enable --now broadcast-linux
-==> For the camera, prepare v4l2loopback before starting the service.
-    If your kernel lacks the module, install v4l2loopback-dkms and matching kernel headers.
-      sudo modprobe v4l2loopback
-      sudo usermod -aG video "$USER"    # then log in again
+==> broadcast-linux: open "broadcast-linux" from your app menu. On its Settings page, click
+    "Download and install" to get NVIDIA's files, then "Start" to run the service.
+==> For the camera, install v4l2loopback-dkms and your kernel's headers if your kernel
+    lacks the v4l2loopback module. The Video page shows what else is missing.
 ==> In your app, select 'NVIDIA Broadcast Mic' and 'Broadcast Camera'.
-    Defaults: mic noise removal on; camera effects off.
-    Settings live in ~/.config/broadcast-linux/config.toml (all options:
-    /usr/share/doc/broadcast-linux/config.toml); the settings window edits it for you.
-    Check the setup: broadcast-linux doctor
-    Logs: journalctl --user -u broadcast-linux -b
+    Defaults: mic noise removal on, camera effects off.
 MSG
 }
 
 post_upgrade() {
-    echo "==> broadcast-linux: run 'systemctl --user restart broadcast-linux' to use the new version"
-    echo "    If the settings window then says NVIDIA's files have an update, click \"Download and"
-    echo "    install\" there, or run 'broadcast-linux setup'. Your effects keep working on the older"
-    echo "    files until then."
+    echo "==> broadcast-linux: open \"broadcast-linux\" and click \"Restart the service\" to use the new"
+    echo "    version. If its Settings page offers an update of NVIDIA's files or DXVK, you can"
+    echo "    install it there. Your effects keep working on the older files until then."
 }
