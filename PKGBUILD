@@ -2,7 +2,7 @@
 # Contributor: Filipe Nascimento <flipee at tuta dot io>
 
 pkgname=vfox
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="A cross-platform and extendable version manager with support for Java, Node.js, Flutter, .Net & more."
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -11,7 +11,7 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/version-fox/vfox/archive/v$pkgver.tar.gz")
-sha256sums=('0ebd9ebd3e2c49f286cde749664b67665849360e193b2f78633223ffe57e5f54')
+sha256sums=('c4fff681a533705b3bbf7f3a4423b57db66c8efdf5f7ff6f2567186fb99dbae5')
 
 build() {
     cd $pkgname-$pkgver
