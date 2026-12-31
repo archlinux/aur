@@ -1,7 +1,7 @@
 # Maintainer: TomRhodan <tomrhodan at gmail dot com>
 pkgname=penguin-citizen-bin
 _pkgname=penguin-citizen
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 # Upstream tags are vX.Y.Z or vX.Y.Z-N (e.g. v0.5.4-0). _releasetag holds N, empty for a plain vX.Y.Z tag.
 # Independent of pkgrel.
@@ -31,7 +31,7 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!emptydirs')
 source=("$_pkgname-$pkgver${_releasetag:+-$_releasetag}.deb::$url/releases/download/v${pkgver}${_releasetag:+-$_releasetag}/Penguin.Citizen_${pkgver}_amd64.deb")
-sha256sums=('7f8bc94fead2348b3da76c38e20a471b20a155fb84045a3a0a4b08fa83ec93dc')
+sha256sums=('268c5949a6b05890849879a874d86dc679699447e83dc74dd3afd2693e200bed')
 
 package() {
     cd "$srcdir"
