@@ -9,7 +9,7 @@ pkgdesc="Low level CD dumper utility"
 provides=('redumper')
 
 # The previous maintainer set pkgver against what Media Preservation Frontend had bundled. However, the lead maintainer (superg) has recommended to simply use the latest. There's also no conflicts with redump or no-intro project submissions by using the latest version.
-pkgver=b793
+pkgver=b794
 pkgrel=1
 license=('GPL3')
 
@@ -28,7 +28,7 @@ source=("https://github.com/superg/redumper/releases/download/$pkgver/redumper-$
 'https://raw.githubusercontent.com/superg/redumper/main/README.md'
 'https://raw.githubusercontent.com/superg/redumper/main/LICENSE')
 
-sha256sums=('0557530580dd6c757dc5cb7e6baee1751f98c50470341e04507eb22c06bcb6bb'
+sha256sums=('4cf17ad8ef06c5c747b430c746e69960e188013300c1d403ee425bef998e2c1a'
 'SKIP'
 'SKIP')
 
