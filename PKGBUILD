@@ -1,8 +1,8 @@
 # Maintainer: Avenge Media <avengemediallc at gmail dot com>
 # Contributor: Marlon Kranz <dev@marlonkranz.com>
 pkgname=dux-music-bin
-pkgver=0.1.1
-pkgrel=2
+pkgver=0.2.0
+pkgrel=1
 pkgdesc="Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell (prebuilt)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/duxlabs-dev/dux-music"
@@ -27,8 +27,8 @@ options=('!strip' '!debug')
 _release="$url/releases/download/v$pkgver"
 source_x86_64=("$_release/dmusic-$pkgver-x86_64.tar.gz")
 source_aarch64=("$_release/dmusic-$pkgver-aarch64.tar.gz")
-sha256sums_x86_64=('dec93048cc8babb693671d1c37c3add6e02c0043c76f56667c8ac81c212598d0')
-sha256sums_aarch64=('6fc657216e384783ce62a6b57efef50c110792c3f4e4a9ecdd0cf46572348fbc')
+sha256sums_x86_64=('35c8bea6bb2b40b062f9cee348e6e5cd2768143aefc54f0620592f3dfe766e1b')
+sha256sums_aarch64=('2520b000a56538e8e0d16702f5c24f23888f979d89458d4fcb0b37ed2d45254f')
 
 package() {
   cp -r --no-preserve=ownership "$srcdir/usr" "$pkgdir/"

@@ -1,7 +1,7 @@
 pkgbase = dux-music-bin
 	pkgdesc = Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell (prebuilt)
-	pkgver = 0.1.1
-	pkgrel = 2
+	pkgver = 0.2.0
+	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-music
 	arch = x86_64
 	arch = aarch64
@@ -27,16 +27,16 @@ pkgbase = dux-music-bin
 	optdepends = qt6-imageformats: WebP covers and artist pictures
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean titles
 	optdepends = xdg-utils: opening folders
-	provides = dux-music=0.1.1
+	provides = dux-music=0.2.0
 	conflicts = dux-music
 	conflicts = dux-player
 	conflicts = dmusic
 	conflicts = dux-music-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/duxlabs-dev/dux-music/releases/download/v0.1.1/dmusic-0.1.1-x86_64.tar.gz
-	sha256sums_x86_64 = dec93048cc8babb693671d1c37c3add6e02c0043c76f56667c8ac81c212598d0
-	source_aarch64 = https://github.com/duxlabs-dev/dux-music/releases/download/v0.1.1/dmusic-0.1.1-aarch64.tar.gz
-	sha256sums_aarch64 = 6fc657216e384783ce62a6b57efef50c110792c3f4e4a9ecdd0cf46572348fbc
+	source_x86_64 = https://github.com/duxlabs-dev/dux-music/releases/download/v0.2.0/dmusic-0.2.0-x86_64.tar.gz
+	sha256sums_x86_64 = 35c8bea6bb2b40b062f9cee348e6e5cd2768143aefc54f0620592f3dfe766e1b
+	source_aarch64 = https://github.com/duxlabs-dev/dux-music/releases/download/v0.2.0/dmusic-0.2.0-aarch64.tar.gz
+	sha256sums_aarch64 = 2520b000a56538e8e0d16702f5c24f23888f979d89458d4fcb0b37ed2d45254f
 
 pkgname = dux-music-bin
