@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A cross-platform TUI mail client built with SharpConsoleUI"
 
-pkgver=0.0.11
+pkgver=0.0.12
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,8 +31,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('bdebde85bdf05c95fddbcfdd0fa1646432470a09b97e267334104ba832878cf7'
             'c5d50f2ab68a8939a4c0986e3ab5f9fe21f5f8b525f013f72680a2198b14ee73')
-sha256sums_x86_64=('07fefb802e779b139fc85f8cde8c202e863b92ccb50fbefe315b2f622847b3d9')
-sha256sums_aarch64=('29311c64cc869fdc77710fa5a6d8ef5e3def1fdcc4c8fa5b938d776eaa88a209')
+sha256sums_x86_64=('aea9ead1616d611d94231ef4a5289fbfd0cdf5aaba11c680fa78e91ff108c1e2')
+sha256sums_aarch64=('cb4978bf99143341f72b61ac574239d8866d0e0dd2f9e7ffbeab32b81d410b4f')
 
 
 package() {
