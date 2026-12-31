@@ -1,6 +1,6 @@
 pkgbase = dalfox
 	pkgdesc = Powerful open-source XSS scanner and utility focused on automation
-	pkgver = 3.4.0
+	pkgver = 3.4.1
 	pkgrel = 1
 	url = https://github.com/hahwul/dalfox
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = dalfox
 	makedepends = cargo
 	depends = gcc-libs
 	options = !lto
-	source = dalfox-3.4.0.tar.gz::https://github.com/hahwul/dalfox/archive/refs/tags/v3.4.0.tar.gz
-	sha256sums = 52403695812c933e4f266e18fe41a76ff587ad8d432a5d893abbd8d8242d8fcd
+	source = dalfox-3.4.1.tar.gz::https://github.com/hahwul/dalfox/archive/refs/tags/v3.4.1.tar.gz
+	sha256sums = 435e734e40ddff5d853b8633eb07d8ebc30eabb7d577e3501cb63eb510f9b28d
 
 pkgname = dalfox

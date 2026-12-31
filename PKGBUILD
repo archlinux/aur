@@ -1,6 +1,6 @@
 # Maintainer: HAHWUL <hahwul@gmail.com>
 pkgname=dalfox
-_upstreamver=3.4.0
+_upstreamver=3.4.1
 # Arch disallows hyphens in pkgver. An alphabetic suffix without a separator
 # also keeps prereleases older than the corresponding stable release.
 pkgver="${_upstreamver/-/pre}"
@@ -16,7 +16,7 @@ makedepends=('cargo')
 # that fail to link with lld (undefined `ring_core_*` symbols). See #1061.
 options=(!lto)
 source=("$pkgname-$_upstreamver.tar.gz::$url/archive/refs/tags/v$_upstreamver.tar.gz")
-sha256sums=('52403695812c933e4f266e18fe41a76ff587ad8d432a5d893abbd8d8242d8fcd')
+sha256sums=('435e734e40ddff5d853b8633eb07d8ebc30eabb7d577e3501cb63eb510f9b28d')
 
 prepare() {
     cd "$srcdir/$pkgname-$_upstreamver"
