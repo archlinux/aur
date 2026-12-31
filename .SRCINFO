@@ -1,6 +1,6 @@
 pkgbase = opengrep-bin
 	pkgdesc = Lightweight static analysis for many languages. Fork of semgrep (binary release)
-	pkgver = 2.2.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/opengrep/opengrep
 	arch = x86_64
@@ -8,15 +8,15 @@ pkgbase = opengrep-bin
 	license = LGPL-2.1-only
 	depends = git
 	depends = ca-certificates
-	provides = opengrep=2.2.0
+	provides = opengrep=2.3.0
 	conflicts = opengrep
 	options = !strip
 	options = !debug
-	source = opengrep-bin-2.2.0.tar.gz::https://github.com/opengrep/opengrep/archive/refs/tags/v2.2.0.tar.gz
-	sha256sums = 4a4eee642d947521883507b5ff1a9fc9ca2fe59f0b1626566f47a8d151740faa
-	source_x86_64 = opengrep_linux_x86_v2.2.0::https://github.com/opengrep/opengrep/releases/download/v2.2.0/opengrep_linux_x86
-	sha256sums_x86_64 = c5c4eaa125fb86348107e90faedee4fb8dfcd69b02eede3d035a7dd798e73a74
-	source_aarch64 = opengrep_linux_aarch64_v2.2.0::https://github.com/opengrep/opengrep/releases/download/v2.2.0/opengrep_linux_aarch64
-	sha256sums_aarch64 = 135a399a546e555f386dec49fd66ccd4a569245d0e304b0109974c98d97470ca
+	source = opengrep-2.3.0.LICENSE::https://raw.githubusercontent.com/opengrep/opengrep/e18bd8098bd95d27f9718058b62a4a7d0403a9d7/LICENSE
+	sha256sums = 20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331
+	source_x86_64 = opengrep_linux_x86_v2.3.0::https://github.com/opengrep/opengrep/releases/download/v2.3.0/opengrep_linux_x86
+	sha256sums_x86_64 = d4bbf1f13eb9d56aca7b4d61a1976fa81008bfe948745852c9d42f93053e9f07
+	source_aarch64 = opengrep_linux_aarch64_v2.3.0::https://github.com/opengrep/opengrep/releases/download/v2.3.0/opengrep_linux_aarch64
+	sha256sums_aarch64 = 421c14870117f5d49d39ff9b0b1104a66b43ab377b7f6e314ad39271fd1d48cd
 
 pkgname = opengrep-bin
