@@ -1,6 +1,6 @@
 # Maintainer: Boris Brock <gabrielborisbrock@gmail.com>
 pkgname=rawpower-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Fast RAW photo editor that develops photos on the graphics card (prebuilt)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('rawpower')
 conflicts=('rawpower')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/RawPower-$pkgver-linux-x64.tar.gz")
-sha256sums=('73a7eb1b8bbd59eb83f10c8aa3c4ad341b6880a7e422dbdf19fd9de94fc92234')
+sha256sums=('cbeba4bf6617a3ff50c3c94c26bb87dcc472bec737e921c7716ee8f06d71dc7e')
 
 package() {
   cd "RawPower-$pkgver-linux-x64"
