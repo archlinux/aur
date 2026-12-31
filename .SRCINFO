@@ -1,0 +1,16 @@
+pkgbase = opencode-add-provider
+	pkgdesc = Interactive helper that adds OpenAI-compatible providers to the OpenCode config
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/TheWeirdDev/opencode-add-provider
+	arch = any
+	license = GPL-3.0-only
+	license = MIT
+	depends = nodejs>=22
+	noextract = jsonc-parser-3.3.1.tgz
+	source = opencode-add-provider-0.1.0.tar.gz::https://github.com/TheWeirdDev/opencode-add-provider/archive/refs/tags/v0.1.0.tar.gz
+	source = https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-3.3.1.tgz
+	sha512sums = 9097426dffdc7689754a1ed433cbb1a474cbf438acdbd867d63b648d8d17397238a594de6857457455f2f3f9f638a06504f94fd7ea8ae41fe4fc22ac466daf69
+	sha512sums = 1d4807eb92b27a3ad414fbc714f6ea398d2bb058a9dc1a39c1be2782f762d44a426165100c2e55f98ee6670b3e0cb92be0cfffcd02686a7bb548ffbcec3bf5a1
+
+pkgname = opencode-add-provider
