@@ -2,14 +2,15 @@
 
 pkgname=stump
 pkgver=0.1.16
-pkgrel=1
+pkgrel=2
 pkgdesc='A free and open source comics, manga and digital book server with OPDS support'
 arch=(x86_64)
 url='https://github.com/stumpapp/stump'
 license=('MIT')
 depends=(
-  gcc-libs
-  glibc
+  glibc     # ld-linux-x86-64.so.2, libc.so.6, libm.so.6
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
   openssl
 )
 makedepends=(
