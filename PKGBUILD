@@ -8,9 +8,9 @@
 pkgname=muxo
 pkgver=1.2.0
 # Upstream build number, part of the release filename (not the version).
-# Upstream builds differ per arch: x64=5534, arm64=5531.
-_build=5534
-pkgrel=1
+# Upstream builds differ per arch: x64=5554, arm64=5551.
+_build=5554
+pkgrel=2
 pkgdesc="Media player for your own media servers"
 arch=(x86_64 aarch64)
 url="https://www.muxoapp.com"
@@ -58,9 +58,9 @@ depends=(
 # the bundled class files). No mpv/ffmpeg dependency either: both are bundled.
 
 source_x86_64=("https://www.muxoapp.com/downloads/linux/Muxo-$pkgver-$_build-linux-x64.deb")
-source_aarch64=("https://www.muxoapp.com/downloads/linux/Muxo-$pkgver-5531-linux-arm64.deb")
-sha256sums_x86_64=('d6c7a7d5c62054d5fabdbcf34d8dac035f1794497e891eb323313a6fa15b3116')
-sha256sums_aarch64=('1bac4736217e5ad2f328b4454ee320d1752a5f0bf9fea6c9841cd3767efacfe7')
+source_aarch64=("https://www.muxoapp.com/downloads/linux/Muxo-$pkgver-5551-linux-arm64.deb")
+sha256sums_x86_64=('979128f40d12eb60f569cd6f7a09859aa0784ab69c65b8932b7345e212aab1b8')
+sha256sums_aarch64=('bad30ee7fc03afaa8e590a7840c527a4b342dc51331df9f537dcd2b3ee69b9d2')
 
 # Do not strip: the bundled JRE and skiko/JCEF natives are prebuilt binaries.
 options=(!strip)
