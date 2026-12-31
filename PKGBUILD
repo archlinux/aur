@@ -21,6 +21,9 @@
 #
 #   Do not forget to uncomment the desired locales in /etc/locale.gen or lc-gen
 #   will compile all supported locales. See locale.gen(5), locale-gen(8).
+#
+#   To use the glibc drop-in file instead of the default in /etc/locale.gen, set
+#   LOCALEGEN_CONFIG in /etc/environment.
 
 pkgname=locale-gen
 pkgver=3.10
