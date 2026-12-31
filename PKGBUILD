@@ -1,7 +1,7 @@
 # Maintainer: Jeremy Asuncion <2176050+codemonkey800@users.noreply.github.com>
 pkgname=serv-cli-bin
-_ver='0.8.1'
-pkgver='0.8.1'
+_ver='0.9.0'
+pkgver='0.9.0'
 pkgrel=1
 pkgdesc='Self-hosted file server with a web file browser, uploads and WebDAV (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -14,11 +14,11 @@ conflicts=('serv-cli' 'serv-bin')
 # The binary is statically linked against musl, so there is no `depends`.
 # The unit is not in the dist archive, so it is fetched from the repo at the release tag.
 source=("serv-cli-$_ver-serv@.service::https://raw.githubusercontent.com/codemonkey800/serv/v$_ver/packaging/systemd/serv@.service")
-source_x86_64=("serv-cli-$_ver-x86_64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.8.1/serv-cli-x86_64-unknown-linux-musl.tar.xz")
-source_aarch64=("serv-cli-$_ver-aarch64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.8.1/serv-cli-aarch64-unknown-linux-musl.tar.xz")
+source_x86_64=("serv-cli-$_ver-x86_64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.9.0/serv-cli-x86_64-unknown-linux-musl.tar.xz")
+source_aarch64=("serv-cli-$_ver-aarch64.tar.xz::https://github.com/codemonkey800/serv/releases/download/v0.9.0/serv-cli-aarch64-unknown-linux-musl.tar.xz")
 sha256sums=('1248f63ff3aa409362a86fc89df06470cb50d71b8857c56c1b2162c35a26cb66')
-sha256sums_x86_64=('fb1e666e5b2558c1f7a62547e69958d7245d250963f4cf363a0a570e38e0cd6b')
-sha256sums_aarch64=('26e919b365759e92b57986a638e9abdf79bf127b9eb463ac663be94391b4e313')
+sha256sums_x86_64=('0ab916736d8ba4d02754120d01f37cbfee217d7a8464b5582a8941976f6a5f75')
+sha256sums_aarch64=('98864c44a4cc36c833a28642ba1717eb7d38e44d0ca1c26196f0a7e9837da265')
 
 build() {
   cd "$srcdir/serv-cli-$CARCH-unknown-linux-musl"
