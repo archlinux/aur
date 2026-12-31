@@ -2,12 +2,12 @@
 
 pkgname=dwarftherapist
 pkgver=42.1.21
-pkgrel=1
+pkgrel=2
 pkgdesc="Dwarf management tool for Dwarf Fortress"
 url="https://github.com/Dwarf-Therapist/Dwarf-Therapist"
 arch=('x86_64' 'i686')
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libcap' 'qt5-base' 'qt5-declarative')
+depends=('glibc' 'hicolor-icon-theme' 'libcap' 'libstdc++' 'libgcc' 'qt5-base' 'qt5-declarative')
 makedepends=('cmake')
 install="dwarftherapist.install"
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
