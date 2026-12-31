@@ -1,6 +1,6 @@
 pkgbase = iventoy-bin
 	pkgdesc = An enhanced version of the PXE server
-	pkgver = 1.0.53
+	pkgver = 1.0.54
 	pkgrel = 1
 	url = https://www.iventoy.com
 	install = iventoy.install
@@ -13,11 +13,11 @@ pkgbase = iventoy-bin
 	source = iventoy.service
 	source = iventoy.tmpfiles
 	sha256sums = ef27beecddc5a9650194e8b033ae0b3172f29a9bf352cfff079a61ece86a3263
-	sha256sums = 7d0c73aa37f35ec8b8ab2b32ba415b3efed0e1f1a677f64f64349f102d173562
-	sha256sums = 4f2180dc7afdeebf062bc6cbf8186c652394196cd264608a314a196c4ece809c
-	source_x86_64 = iventoy-1.0.53-x86_64.tar.gz::https://github.com/ventoy/PXE/releases/download/v1.0.53/iventoy-1.0.53-linux-x86_64-free.tar.gz
-	sha256sums_x86_64 = e1b7c8d71116ced2ece32769d08e2c11174ca266056c99e5c274622bf4f47f68
-	source_aarch64 = iventoy-1.0.53-aarch64.tar.gz::https://github.com/ventoy/PXE/releases/download/v1.0.53/iventoy-1.0.53-linux-arm64-trial.tar.gz
-	sha256sums_aarch64 = 27d3818607a50630e65f0287124213f68c82af97606d86a9ebaf295dbe5e9750
+	sha256sums = d36e8a308b8e79e285763e4236b08411e6ff0d2b7528d21b9812320955b77369
+	sha256sums = 474053ddd285d639763b54c8872053c26666f1ba16ebf90769e5902c5af08d46
+	source_x86_64 = iventoy-1.0.54-x86_64.tar.gz::https://github.com/ventoy/PXE/releases/download/v1.0.54/iventoy-1.0.54-linux-x86_64-free.tar.gz
+	sha256sums_x86_64 = c67b5f5d1be9dccd88e84288073180dcb7999583b79eeff1e820532f0239e4f0
+	source_aarch64 = iventoy-1.0.54-aarch64.tar.gz::https://github.com/ventoy/PXE/releases/download/v1.0.54/iventoy-1.0.54-linux-arm64-trial.tar.gz
+	sha256sums_aarch64 = 6aad40664b662846db191ac50ae0331c2ecb9e0c3819a4907b56fbf9d3a4e98b
 
 pkgname = iventoy-bin
