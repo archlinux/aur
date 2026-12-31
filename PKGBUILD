@@ -4,15 +4,17 @@
 
 pkgname=jackett-bin
 pkgver=0.25.360
-pkgrel=1
+pkgrel=2
 pkgdesc='Use many torrent trackers with software that supports torznab/potato feeds.'
 arch=(x86_64 aarch64 armv7h)
 license=('GPL-2.0-or-later')
 url='https://github.com/Jackett/Jackett'
 depends=(
+  glibc         # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, librt.so.1
+  libgcc        # libgcc_s.so.1
+  libstdc++     # libstdc++.so.6
+  lttng-ust2.12 # liblttng-ust.so.0
   bash
-  gcc-libs
-  glibc
   zlib
 )
 optdepends=(
