@@ -14,8 +14,9 @@ license=('custom')
 depends=(
   'alsa-lib'
   'freetype2'
-  'gcc-libs'
   'glibc'
+  'libgcc'
+  'libstdc++'
   'libx11'
   'libxext'
   'libxi'
