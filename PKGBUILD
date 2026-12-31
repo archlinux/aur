@@ -1,5 +1,5 @@
 pkgname=tymaat
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Develops software with an AI agent from a human-written, sectioned specification"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ depends=('glibc')
 makedepends=('rust')
 
 source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/x71c9/$pkgname/tar.gz/refs/tags/v$pkgver")
-sha256sums=("2caa81b0e1c8d37fc6e0f788cf761bd0209e2ea6a52494d843df294194ca02e0")
+sha256sums=("1cb9d06cc67a4774175d4f3e3552d989bc09f7a3ccabbd46ea03c20a2c1afc4c")
 
 prepare() {
   cd "$pkgname-$pkgver"
