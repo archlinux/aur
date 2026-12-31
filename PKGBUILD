@@ -1,7 +1,7 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 _pkgname=strumpack
 pkgname="${_pkgname}-git"
-pkgver=8.1.0.r44.ge6f6835
+pkgver=8.1.0.r48.g7b3fdd8
 pkgrel=1
 pkgdesc="Library providing linear algebra routines and linear system solvers for spare and for dense rank-structured linear systems."
 arch=('x86_64')
@@ -35,10 +35,8 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source=(
     "${_pkgname}::git+${url}"
-    "0001-link-butterflypack.patch"
 )
-b2sums=('SKIP'
-        '8e61e6f70ff9e7d63c6ab95464130aa33ebd79fbb92185fc5d6a94eb974a62ebcf8926e471eb1db6f5267d5f0d2d357073e43cedfa4ef75c414c70bd147fb0ae')
+b2sums=('SKIP')
 options=()
 
 pkgver() {
@@ -48,13 +46,6 @@ pkgver() {
         git describe --long --abbrev=7 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' ||
         printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
     )
-}
-
-prepare() {
-    cd "${_pkgname}"
-
-    # For ButterFlyPack, we have one "super" library rather than individual targets
-    patch -Np1 < ../"0001-link-butterflypack.patch"
 }
 
 build() {

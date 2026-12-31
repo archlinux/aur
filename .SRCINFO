@@ -1,6 +1,6 @@
 pkgbase = strumpack-git
 	pkgdesc = Library providing linear algebra routines and linear system solvers for spare and for dense rank-structured linear systems.
-	pkgver = 8.1.0.r44.ge6f6835
+	pkgver = 8.1.0.r48.g7b3fdd8
 	pkgrel = 1
 	url = https://github.com/pghysels/STRUMPACK
 	arch = x86_64
@@ -25,8 +25,6 @@ pkgbase = strumpack-git
 	provides = strumpack
 	conflicts = strumpack
 	source = strumpack::git+https://github.com/pghysels/STRUMPACK
-	source = 0001-link-butterflypack.patch
 	b2sums = SKIP
-	b2sums = 8e61e6f70ff9e7d63c6ab95464130aa33ebd79fbb92185fc5d6a94eb974a62ebcf8926e471eb1db6f5267d5f0d2d357073e43cedfa4ef75c414c70bd147fb0ae
 
 pkgname = strumpack-git
