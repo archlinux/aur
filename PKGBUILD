@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-secrets binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-secrets-bin
 _app=soroi-secrets
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Secrets: end-to-end encrypted password manager with fill on request and secret:// for commands (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-secrets')
 conflicts=('soroi-secrets')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('7e703f3822da9696a3864cc231796ffd6491dd19e0a5cf4ce6fa0fd817a8b90f')
+sha256sums_x86_64=('2626337a2dd0f00e4459dbdffd87f96694f60645650d2dccf3e451d39f42f1da')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
