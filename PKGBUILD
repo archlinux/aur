@@ -2,12 +2,12 @@
 pkgname=pinball-unofficial
 _realname=pinball
 pkgver=0.3.4
-pkgrel=1
+pkgrel=2
 pkgdesc="The Emilia Pinball Project unofficial version with 2 new tables"
 arch=('i686' 'x86_64')
 url="https://github.com/sergiomb2/pinball"
 license=('GPL2')
-depends=('sdl_mixer' 'sdl_image' 'mesa' 'gcc-libs')
+depends=('sdl_mixer' 'sdl_image' 'mesa' 'libgcc' 'libstdc++')
 provides=('pinball=0.3.1')
 conflicts=('pinball')
 options=('!makeflags' 'libtool')
@@ -16,10 +16,10 @@ sha512sums=('a0f3d0fe765c51715db25a1d874a4d55f4213cdad780730f1b870bd840749cba146
 
 build() {
   cd "${srcdir}/${_realname}-${pkgver}"
-  autoreconf -i
+  autoreconf -fiv
   ./bootstrap
   ./configure --prefix=/usr
-  make
+  make ACLOCAL=aclocal AUTOMAKE=automake AUTOCONF=autoconf AUTOHEADER=autoheader
 }
 
 package() {
@@ -29,3 +29,4 @@ package() {
   install -d ${pkgdir}/usr/share/applications
   install -m644 -t ${pkgdir}/usr/share/applications/ ${_realname}.desktop
 }
+
