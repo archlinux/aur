@@ -1,6 +1,6 @@
 pkgbase = mbelib-neo-git
 	pkgdesc = IMBE, AMBE and AMBE+2 vocoder library with TETRA ACELP decoding. Supports P25 Phase 1/2, DMR, NXDN, D-STAR, YSF, dPMR, X2-TDMA, ProVoice and TETRA.
-	pkgver = 2.6.16.r11.gf1f058f
+	pkgver = 2.6.16.r13.g80f2fb0
 	pkgrel = 1
 	url = https://github.com/arancormonk/mbelib-neo
 	arch = x86_64
@@ -9,12 +9,12 @@ pkgbase = mbelib-neo-git
 	makedepends = cmake
 	makedepends = git
 	depends = glibc
-	provides = mbelib-neo=2.6.16.r11.gf1f058f
+	provides = mbelib-neo=2.6.16.r13.g80f2fb0
 	conflicts = mbelib-neo
 	options = staticlibs
 	source = mbelib-neo-git::git+https://github.com/arancormonk/mbelib-neo.git#branch=main
-	source = pffft-neo-e8596da7ce2b28b325b3224bf95bcf88427aefbb.tar.gz::https://codeload.github.com/arancormonk/pffft-neo/tar.gz/e8596da7ce2b28b325b3224bf95bcf88427aefbb
+	source = pffft-neo-65827a8c325ab69c5b81d35a2442861b9b7a189c.tar.gz::https://codeload.github.com/arancormonk/pffft-neo/tar.gz/65827a8c325ab69c5b81d35a2442861b9b7a189c
 	sha256sums = SKIP
-	sha256sums = db95437f1deb7022cc5c551a35743e94635c6bf9e1124c6ab710a7ba727a7c09
+	sha256sums = d2542bbbf766bf1e0a3bfc985368ca6c93cd3064d33077b87e48ea0879713c31
 
 pkgname = mbelib-neo-git
