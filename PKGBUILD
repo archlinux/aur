@@ -337,8 +337,9 @@ _nuget_feeds() {
 
   if [[ ! -d "$srcdir/nuget-local" ]]; then
     mkdir -p "$srcdir/nuget-local"
-    # Only its .NET's: those of other .NET versions share the folder
-    for _artifacts in /usr/share/dotnet/source-built-artifacts/Private.SourceBuilt.Artifacts."$_dotnetsdkver".*.tar.gz; do
+    # Only its .NET's: .NET 11 has a folder of its own (source-built-artifacts-11.0), earlier ones share
+    # source-built-artifacts
+    for _artifacts in /usr/share/dotnet/source-built-artifacts*/Private.SourceBuilt.Artifacts."$_dotnetsdkver".*.tar.gz; do
       [[ -f "$_artifacts" ]] || continue
       bsdtar -xf "$_artifacts" -C "$srcdir/nuget-local" '*.nupkg'
     done
