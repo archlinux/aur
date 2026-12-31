@@ -1,6 +1,6 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 pkgname=speshell-bin
-pkgver=r146.g6422906
+pkgver=r147.g742d4ed
 pkgrel=1
 pkgdesc="A desktop shell for Wayland: a bar, a dashboard, a launcher and animated themes"
 url="https://github.com/vcoscrato/speshell"
@@ -24,10 +24,19 @@ depends=(
   'diffutils'
   'fontconfig'
   'gcc-libs'
+  'glib2'
   'glibc'
+  'gst-plugin-va'
+  'gst-plugins-bad-libs'
+  'gst-plugins-base'
+  'gst-plugins-base-libs'
+  'gst-plugins-good'
+  'gst-plugins-ugly'
+  'gstreamer'
   'jq'
   'libglvnd'
   'libxkbcommon'
+  'mesa'
   'networkmanager'
   'openssl'
   'pam'
@@ -53,13 +62,12 @@ optdepends=(
   'matugen: theming other apps from the Speshell palette'
   'openconnect: OpenConnect VPN logins'
   'libsecret: remembering VPN passwords in the keyring'
-  'gpu-screen-recorder: record and clip tools'
   'tesseract: copy text tool (with a tesseract-data package per language)'
   'wtype: pasting copies and dictations into apps, outside Hyprland'
 )
 options=('!strip' '!debug')
-source=('https://github.com/vcoscrato/speshell/releases/download/r146.g6422906/speshell-r146.g6422906-x86_64.tar.zst')
-sha256sums=('2961c0835f2503e3cf1041bdc4d04ab6465d4552afcd008fd6cb8f839259cc49')
+source=('https://github.com/vcoscrato/speshell/releases/download/r147.g742d4ed/speshell-r147.g742d4ed-x86_64.tar.zst')
+sha256sums=('fa59c82af9f31013a441802a2c49912c33196487f9d45fee0818db877ecf6dee')
 
 package() {
   cp -a usr "$pkgdir/"
