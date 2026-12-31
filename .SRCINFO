@@ -1,0 +1,19 @@
+pkgbase = helion-docs-bin
+	pkgdesc = Native word processor built with Rust, GTK 4 and libadwaita (official AppImage)
+	pkgver = 1.0.0rc38
+	pkgrel = 1
+	url = https://github.com/exo273/helion-suite
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	provides = helion-docs=1.0.0rc38
+	conflicts = helion-docs
+	conflicts = helion-docs-git
+	options = !strip
+	options = !debug
+	source_x86_64 = Helion-Docs-1.0.0-rc.38-x86_64.AppImage::https://github.com/exo273/helion-suite/releases/download/v1.0.0-rc.38/Helion-Docs-1.0.0-rc.38-x86_64.AppImage
+	sha256sums_x86_64 = 4ce85b9750133e88bf3a84775d761c44329e241a60b658b64cdf40677acb939b
+	source_aarch64 = Helion-Docs-1.0.0-rc.38-aarch64.AppImage::https://github.com/exo273/helion-suite/releases/download/v1.0.0-rc.38/Helion-Docs-1.0.0-rc.38-aarch64.AppImage
+	sha256sums_aarch64 = 6898abede9bba2a8833cd7f99e289c0f85ecf4f661bc8115889656784d2a7f95
+
+pkgname = helion-docs-bin
