@@ -1,0 +1,17 @@
+pkgbase = omnidotdev-synapse-gateway-bin
+	pkgdesc = AI model router and gateway (pre-built)
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://synapse.omni.dev
+	arch = x86_64
+	license = Apache-2.0
+	depends = gcc-libs
+	depends = glibc
+	provides = omnidotdev-synapse-gateway
+	conflicts = omnidotdev-synapse-gateway
+	source = omnidotdev-synapse-gateway-bin-0.2.1.tar.gz::https://github.com/omnidotdev/synapse/releases/download/v0.2.1/synapse-x86_64-unknown-linux-gnu.tar.gz
+	source = omnidotdev-synapse-gateway-bin-0.2.1-LICENSE::https://raw.githubusercontent.com/omnidotdev/synapse/v0.2.1/LICENSE.md
+	sha256sums = 776b91143b2d4ef6b8b9acd58467254caa6ecfbc717fb75db0208643723b2060
+	sha256sums = 64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92
+
+pkgname = omnidotdev-synapse-gateway-bin
