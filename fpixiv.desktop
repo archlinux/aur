@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=fpixiv
+Comment=Fast, lightweight desktop Pixiv artwork viewer
+Exec=fpixiv %U
+Icon=fpixiv
+Terminal=false
+Type=Application
+Categories=Graphics;Network;
+StartupWMClass=fpixiv
+MimeType=x-scheme-handler/pixiv;
