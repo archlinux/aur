@@ -1,6 +1,6 @@
 pkgbase = foundation-bin
 	pkgdesc = Compiled programming language with declarative services, routes and contracts (prebuilt SDK)
-	pkgver = 1.7.8
+	pkgver = 1.7.11
 	pkgrel = 1
 	url = https://github.com/mirkobrombin/foundation-lang
 	arch = x86_64
@@ -16,12 +16,12 @@ pkgbase = foundation-bin
 	optdepends = npm: Vite tooling
 	optdepends = sdl3: SDL3 provider for foundation.ui.sdl
 	optdepends = openssl: OpenSSL provider for TLS and QUIC
-	provides = foundation=1.7.8
+	provides = foundation=1.7.11
 	conflicts = foundation
 	options = !debug
-	source_x86_64 = https://github.com/mirkobrombin/foundation-lang/releases/download/v1.7.8/foundation-1.7.8-linux-x86_64.tar.gz
-	sha256sums_x86_64 = cb19882bd2e6487aaab2a492aa27e7dbb60dc8423256ef17329424381a9f1e02
-	source_aarch64 = https://github.com/mirkobrombin/foundation-lang/releases/download/v1.7.8/foundation-1.7.8-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 55c7ea8b31b22be695b303ef1ec818a7ef5e4a3aafaa3759095f2a0cddfbdf36
+	source_x86_64 = https://github.com/mirkobrombin/foundation-lang/releases/download/v1.7.11/foundation-1.7.11-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 15a999e8b3a93fa42e597ca3309c0fc6430ac25569dfabf1a16bf79747e029ac
+	source_aarch64 = https://github.com/mirkobrombin/foundation-lang/releases/download/v1.7.11/foundation-1.7.11-linux-aarch64.tar.gz
+	sha256sums_aarch64 = f0fcb263ac2c6ffbb049c42e4428a60342931014455215270e4932e33bf42b38
 
 pkgname = foundation-bin
