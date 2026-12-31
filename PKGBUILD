@@ -2,7 +2,7 @@
 
 _pkgname=dmrun-client
 pkgname="${_pkgname}-bin"
-pkgver=0.1.70
+pkgver=0.1.74
 pkgrel=1
 pkgdesc='Modern, fast, cross-platform desktop client for Space Station 13 / DreamMaker / BYOND.'
 arch=(x86_64)
@@ -19,15 +19,16 @@ depends=(
   'libgcc'
   'libsoup3'
   'webkit2gtk-4.1'
+  'zlib'
 )
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source=(
-  "${_pkgname}-${pkgver}-linux-x86_64.tar.gz::https://dmrun.spacestation14cn.com/releases/v${pkgver}/dmrun-client-linux-x86_64.tar.gz"
+  "${_pkgname}-${pkgver}-linux-x86_64.tar.gz::https://dmrun.org/releases/v${pkgver}/dmrun-client-linux-x86_64.tar.gz"
   "${pkgname}-LICENSE::https://raw.githubusercontent.com/sernseek/dmrun/refs/tags/v${pkgver}/LICENSE"
 )
-b2sums=('b6592181535272a9f094087c0a7bb047a0c7546e52300a3243f4a782354f9da4cef08cdc90b7ed4b8b737702a7f42644c75cfb2234e4cdeb16f4dbd57d3f59eb'
+b2sums=('2aa0843a6a232b36d617a30d9da6c4013c4fcfeb74cd84e9e6e72992f2c7622529aca080fc1ea2d06b0a6e682d63067523a9712ab23154ae540444e617dd9960'
         '1333f3eae7948e6c8d919b28302d7de814a70f640bafaa9210f54c7ed29abbcc57a4b6b3689ae3202d7095bc873c9c3ed8c19b5be7a7e6efd911b108765d2248')
 
 package() {
