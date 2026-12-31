@@ -3,7 +3,7 @@
 _pkgname='noita_proxy'
 pkgname="${_pkgname}-bin"
 pkgver=1.6.8
-pkgrel=2
+pkgrel=3
 pkgdesc='Noita Entangled Worlds mod'
 url='https://github.com/IntQuant/noita_entangled_worlds'
 _rawurl='https://raw.githubusercontent.com/IntQuant/noita_entangled_worlds'
