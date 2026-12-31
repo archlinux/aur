@@ -1,8 +1,9 @@
 pkgbase = fileconverter-git
 	pkgdesc = Right-click file conversion for your Linux file manager (ffmpeg / ImageMagick / LibreOffice) — git build
 	pkgver = 1.4.1.r40.g98f37af
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AlexDevFlow/Media-Converter
+	install = fileconverter.install
 	arch = any
 	license = GPL-3.0-or-later
 	makedepends = git
