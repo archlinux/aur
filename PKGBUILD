@@ -2,7 +2,7 @@
 # Builds rove from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-rove
 _app=rove
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 _cef=158.0.7-1
 pkgdesc="Chromium browser that blocks ads and cookie banners, and that AI apps can use over MCP"
@@ -16,7 +16,7 @@ makedepends=('cargo')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz"
   "$url/releases/download/rove-cef-$_cef/rove-cef-$_cef-x86_64.tar.xz")
-sha256sums=('39fe248edb2ece68d04f6f4e33e12e4867d5d4b9f26e5a7ca69bf98df952c445'
+sha256sums=('740c33eba6e3f027665ae889dcff247bc5841894fcdddc4aca8ff4ee48648919'
             '6378c4cb778a9af46384bfb98e373c8e3147c4e1789c5ad4d731750fcb917d00')
 
 prepare() {
