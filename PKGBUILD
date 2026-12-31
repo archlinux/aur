@@ -1,6 +1,6 @@
 # Maintainer: qxb3 <qxbthree@gmail.com>
 pkgname=tarpi
-pkgver=0.25.8
+pkgver=0.27.0
 pkgrel=1
 pkgdesc="Roleplay from the command line."
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -8,9 +8,9 @@ url="https://github.com/qxb3/tarpi"
 license=('MIT')
 depends=('glibc' 'gcc-libs')
 makedepends=('cargo')
-conflicts=('tarpi-tract' 'tarpi-onnx' 'tarpi-tract-onnx' 'tarpi-bin' 'tarpi-bin-tract' 'tarpi-bin-onnx' 'tarpi-bin-tract-onnx')
+conflicts=('tarpi-bin')
 source=("tarpi-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('60bd1cd0a4962848997d2deec80d759c2202f3bf567c04017e20b9f0b7673048')
+sha256sums=('32077524a5bfd93724889bec217682e943a39a8a064c4342f5bdbc1f2c3b386a')
 
 build() {
   cd "tarpi-$pkgver"
