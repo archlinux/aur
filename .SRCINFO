@@ -1,19 +1,19 @@
 pkgbase = chat-overlay-bin
 	pkgdesc = A modern, transparent chat overlay application for Bilibili live streaming,connects to the LAPLACE Event Bridge to display real-time chat messages, interactions, and viewer engagement metrics.
-	pkgver = 1.2.6
+	pkgver = 1.2.7
 	pkgrel = 1
 	url = https://chat.laplace.live/
 	arch = x86_64
 	license = MIT
 	depends = electron45
-	provides = chat-overlay=1.2.6
+	provides = chat-overlay=1.2.7
 	conflicts = chat-overlay
 	options = !emptydirs
-	source = chat-overlay-1.2.6.deb::https://github.com/laplace-live/chat-overlay/releases/download/v1.2.6/chat-overlay_1.2.6_amd64.deb
+	source = chat-overlay-1.2.7.deb::https://github.com/laplace-live/chat-overlay/releases/download/v1.2.7/chat-overlay_1.2.7_amd64.deb
 	source = chat-overlay.js
 	source = chat-overlay.sh
-	sha256sums = 2d087ba50990e5534006a3c1329cac07ab358cf4262dfd84ed7cf6b2b53c6321
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = c204192fc7531053721880d382f6060d4449e976f39941b1dce4bf97f51456ff
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = chat-overlay-bin
