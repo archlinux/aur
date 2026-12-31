@@ -1,6 +1,6 @@
 pkgbase = orbis-reframe
 	pkgdesc = Native Linux editor for 360° footage
-	pkgver = 0.15.0
+	pkgver = 0.16.1
 	pkgrel = 1
 	url = https://github.com/Schabo/orbis-reframe
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = orbis-reframe
 	optdepends = vulkan-intel: Intel Vulkan
 	optdepends = libva-mesa-driver: AMD/Mesa VA-API export
 	optdepends = intel-media-driver: Intel VA-API export
-	source = https://github.com/Schabo/orbis-reframe/releases/download/v0.15.0/orbis-reframe-0.15.0-source.tar.xz
-	sha256sums = 6d67ed0944589dabdf0b1648930b52126bd28d6a57f912647fe616b293621451
+	source = https://github.com/Schabo/orbis-reframe/releases/download/v0.16.1/orbis-reframe-0.16.1-source.tar.xz
+	sha256sums = 9d2306080bbd1cb48d5fd57c3adcec1d892c6938b96fec4d18e130ca95d9d7d4
 
 pkgname = orbis-reframe
