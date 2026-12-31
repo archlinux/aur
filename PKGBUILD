@@ -2,7 +2,7 @@
 # Builds bough from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-bough
 _app=bough
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="A git graph: branches, commits with their diffs, staging and the everyday git actions, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'git' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' '
 optdepends=('zenity: pick a folder with a dialog')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('bdf8103e0ddda67c8894484d52910f4b523b3bb074e4fc7f4945b0216a077d34')
+sha256sums=('b86ea3bc63f365da575b4fc30d7adb85bbb3d243d27ed23ce9a99a0015e3c2d7')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
