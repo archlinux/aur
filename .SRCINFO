@@ -1,6 +1,6 @@
 pkgbase = alchemist
 	pkgdesc = An extensible simulator for pervasive computing
-	pkgver = 51.0.3
+	pkgver = 51.1.0
 	pkgrel = 1
 	url = https://alchemistsimulator.github.io
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = alchemist
 	depends = libxi
 	depends = libxrender
 	depends = libxtst
-	source = https://github.com/AlchemistSimulator/Alchemist/releases/download/51.0.3/alchemist-51.0.3-1.x86_64.rpm
-	md5sums = 8447d93975d2e32220a66698b4fac96c
+	source = https://github.com/AlchemistSimulator/Alchemist/releases/download/51.1.0/alchemist-51.1.0-1.x86_64.rpm
+	md5sums = 37b89e604c03571cf23fb530ab05b693
 
 pkgname = alchemist
