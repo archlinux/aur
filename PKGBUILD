@@ -1,16 +1,16 @@
 # Maintainer: Hoream <hoream@qq.com>
 _pkgname="totalmapper"
 pkgname="${_pkgname}-git"
-pkgver=1.4.8.r3.g59dafb8
+pkgver=1.12.0.r4.g7dc2a7c
 pkgrel=2
 pkgdesc="A simple utility for remapping keys using the Linux event handling system."
 arch=(x86_64 aarch64)
 url="https://github.com/ellbur/totalmapper"
 license=('GPL3')
-depends=()
+depends=('glibc' 'libgcc')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-bin")
-makedepends=('cargo' 'git' 'glibc' 'gcc-libs')
+makedepends=('cargo' 'git')
 source=("${_pkgname}::git+${url}")
 sha512sums=('SKIP')
 
