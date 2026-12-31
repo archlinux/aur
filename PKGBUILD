@@ -2,7 +2,7 @@
 
 pkgname=lobo-bin
 _pkgname=lobo
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=1
 pkgdesc='A web server written in wolf: nginx-compatible configuration, prefork workers (release archive)'
 # x86_64 ONLY, and that is a named refusal rather than an omission.
@@ -44,7 +44,7 @@ options=('!strip' '!debug')
 # The archive is built FROM THE PIN by lobo's own release workflow, not
 # from whatever wolf the runner had, so `lobo -v` inside it is honest.
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/lobo-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('bf26a099bf66521604e6f3027b84189b16719d17a08c379761a6ba3d78ef8a78')
+sha256sums_x86_64=('ebb72b8ad53597f1891ce72333e9b50ac7fba8648eaa560d7190e2ad2253f15c')
 
 package() {
     cd "lobo-$pkgver-x86_64-unknown-linux-gnu"

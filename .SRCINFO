@@ -1,6 +1,6 @@
 pkgbase = lobo-bin
 	pkgdesc = A web server written in wolf: nginx-compatible configuration, prefork workers (release archive)
-	pkgver = 0.1.9
+	pkgver = 0.1.10
 	pkgrel = 1
 	url = https://github.com/wolffe-lang/lobo
 	install = lobo-bin.install
@@ -10,11 +10,11 @@ pkgbase = lobo-bin
 	depends = glibc>=2.34
 	optdepends = curl: to fetch a page from the server you just started
 	optdepends = nginx: lobo is tested against it; lobo carries out part of its settings and names the others
-	provides = lobo=0.1.9
+	provides = lobo=0.1.10
 	conflicts = lobo
 	options = !strip
 	options = !debug
-	source_x86_64 = lobo-0.1.9-x86_64.tar.gz::https://github.com/wolffe-lang/lobo/releases/download/v0.1.9/lobo-0.1.9-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = bf26a099bf66521604e6f3027b84189b16719d17a08c379761a6ba3d78ef8a78
+	source_x86_64 = lobo-0.1.10-x86_64.tar.gz::https://github.com/wolffe-lang/lobo/releases/download/v0.1.10/lobo-0.1.10-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ebb72b8ad53597f1891ce72333e9b50ac7fba8648eaa560d7190e2ad2253f15c
 
 pkgname = lobo-bin
