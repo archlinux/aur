@@ -4,14 +4,14 @@
 
 pkgname=waypointer-bin
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A tiny hand on a stick that points at things on your screen (upstream binary)"
 arch=('x86_64')
 url="https://github.com/Felitendo/waypointer"
 license=('MIT')
 # What the binary links, plus what it opens at run time: fontconfig, wayland
 # and the Vulkan loader. vulkan-driver: the loader alone draws nothing.
-depends=('alsa-lib' 'fontconfig' 'gcc-libs' 'glibc' 'hicolor-icon-theme' 'libxkbcommon'
+depends=('alsa-lib' 'fontconfig' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libxkbcommon'
          'vulkan-driver' 'vulkan-icd-loader' 'wayland')
 optdepends=('kwin: shortcuts, Alt and Shift, and panels that stay usable on KDE Plasma'
             'xdg-desktop-portal: picking the picture for your own hand')
