@@ -4,16 +4,15 @@
 pkgname=recyclarr
 _pkgname=Recyclarr
 pkgver=9.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Automatically synchronize recommended settings from the TRaSH guides to your Sonarr/Radarr instances.'
 arch=(x86_64 aarch64 armv7h)
 url='https://recyclarr.dev'
 license=('MIT')
 depends=(
   aspnet-runtime-11.0
-  gcc-libs
   git
-  glibc
+  glibc # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0
   sqlite
 )
 makedepends=(

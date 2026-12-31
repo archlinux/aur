@@ -1,7 +1,7 @@
 pkgbase = recyclarr
 	pkgdesc = Automatically synchronize recommended settings from the TRaSH guides to your Sonarr/Radarr instances.
 	pkgver = 9.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://recyclarr.dev
 	arch = x86_64
 	arch = aarch64
@@ -11,7 +11,6 @@ pkgbase = recyclarr
 	makedepends = aspnet-targeting-pack-11.0
 	makedepends = dotnet-sdk-11.0
 	depends = aspnet-runtime-11.0
-	depends = gcc-libs
 	depends = git
 	depends = glibc
 	depends = sqlite
