@@ -4,16 +4,17 @@
 _name=pvxs
 pkgname=epics-pvxs
 pkgver=1.5.4
-pkgrel=1
+pkgrel=2
 pkgdesc='EPICS PVA protocol client/server library and utilities'
 arch=('x86_64')
 url='https://epics-base.github.io/pvxs/'
 license=('BSD-3-Clause')
 depends=(
     'epics-base'
-    'gcc-libs'
     'glibc'
     'libevent'
+    'libgcc'
+    'libstdc++'
 )
 source=("${_name}-${pkgver}.tar.gz::https://github.com/epics-base/pvxs/archive/refs/tags/${pkgver}.tar.gz")
 sha256sums=('11bf09452cba3a694c7baa1942ad2ffce29253cfc5e0335e0e460fa52c66a6d7')
