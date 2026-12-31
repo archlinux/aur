@@ -1,6 +1,6 @@
 pkgbase = bigpdfview
 	pkgdesc = Leitor de PDF rápido para Linux, focado em imprimir com as configurações desejadas (GTK4/libadwaita/Poppler) — binário pronto, sem compilar
-	pkgver = 1.2.48
+	pkgver = 1.2.49
 	pkgrel = 1
 	url = https://github.com/eltonfabricio10/bigpdfview
 	arch = x86_64
@@ -23,6 +23,6 @@ pkgbase = bigpdfview
 	options = !strip
 	options = !debug
 	source = bigpdfview-1.1.0.tar.gz::https://github.com/eltonfabricio10/bigpdfview/releases/download/v1.1.0/bigpdfview-1.1.0-linux-x86_64.tar.gz
-	sha256sums = 04cd51c2d02e7ec8f889fbf0eac5995bf579bc1da3d6c06f26ff62333d9c4247
+	sha256sums = 178f70826a29c434730c9d60d67c769e367b2cb0f628b3220b16b52e65526500
 
 pkgname = bigpdfview
