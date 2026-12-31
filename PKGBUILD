@@ -1,7 +1,7 @@
 # Maintainer: secureNqwer <securenqwerty@users.noreply.github.com>
 pkgname=datasynk
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Serverless P2P file manager and network shares built in pure Rust (iroh + iced)'
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')
 url='https://github.com/securenqwerty/datasynk'
@@ -9,6 +9,7 @@ license=('MIT' 'Apache-2.0')
 depends=('gcc-libs' 'glibc' 'libxkbcommon' 'wayland' 'libx11' 'libxcb' 'vulkan-icd-loader')
 makedepends=('cargo' 'pkgconf')
 optdepends=('xdg-desktop-portal: native folder and file dialogs')
+options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/securenqwerty/datasynk/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('1e9625892be50c84b5db65ceddb9c74f4ef7c862669a7dbe7a8a8a584839f01f')
 
