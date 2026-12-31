@@ -2,7 +2,7 @@
 # Feedback is appreciated
 
 pkgname=xmage
-pkgver=1.4.63V2
+pkgver=1.4.64V1
 pkgrel=0
 
 pkgdesc="Java-based program for playing Magic:The Gathering, including client and server"
@@ -12,12 +12,12 @@ url="http://xmage.today"
 license=('MIT')
 
 source=(
-	"http://beta.xmage.today/files/mage-full_1.4.63-dev_2026-11-17_18-06.zip"
+	"http://beta.xmage.today/files/mage-full_1.4.64-dev_2026-12-27_18-17.zip"
 	'https://raw.githubusercontent.com/magefree/mage/master/LICENSE.txt'
 	'https://raw.githubusercontent.com/magefree/Launcher/master/src/main/resources/icon-mage.png'
 	'https://raw.githubusercontent.com/magefree/Launcher/refs/heads/master/src/deb/xmage.desktop')
 
-sha256sums=("b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191" 
+sha256sums=("6f1f25887399d59e7a6cfa6959590b0d8008c7765ae99ece827f318f9a68e8b4" 
 	"SKIP"
 	"SKIP"
 	"SKIP")
