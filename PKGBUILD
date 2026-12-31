@@ -2,7 +2,7 @@
 
 pkgname=lobo-bin
 _pkgname=lobo
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc='A web server written in wolf: nginx-compatible configuration, prefork workers (release archive)'
 # x86_64 ONLY, and that is a named refusal rather than an omission.
@@ -22,7 +22,7 @@ license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'glibc>=2.34')
 optdepends=(
     'curl: to fetch a page from the server you just started'
-    'nginx: lobo is differentially tested against it; the configs are interchangeable'
+    'nginx: lobo is tested against it; lobo carries out part of its settings and names the others'
 )
 provides=("lobo=$pkgver")
 # `lobo` and `lobo-bin` were both free in the AUR and in the official
@@ -44,7 +44,7 @@ options=('!strip' '!debug')
 # The archive is built FROM THE PIN by lobo's own release workflow, not
 # from whatever wolf the runner had, so `lobo -v` inside it is honest.
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/lobo-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('f5729f1398e7d1474ffef0cbf1547896f2968d8e72c88dce9701a5ec3c24a2ff')
+sha256sums_x86_64=('bf26a099bf66521604e6f3027b84189b16719d17a08c379761a6ba3d78ef8a78')
 
 package() {
     cd "lobo-$pkgver-x86_64-unknown-linux-gnu"

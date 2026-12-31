@@ -5,7 +5,7 @@ post_install() {
 
     lobo -v
 
-    A release build prints "lobo/0.1.8 (built with wolf <v>, pin <sha>)".
+    A release build prints "lobo/0.1.9 (built with wolf <v>, pin <sha>)".
     A "+dev" suffix means the binary was not built at its release tag.
     Like nginx, lobo writes -v to STDERR -- redirect if you pipe it.
 
@@ -88,6 +88,19 @@ EOF
     the server now: 0.1.8 fixes faults that let a client's request end a
     worker of an earlier release, and a reload leaves the old binary running.
     See /usr/share/doc/lobo-bin/CHANGELOG.md, "Upgrading from 0.1.7".
+
+EOF
+    fi
+    if [ "$(vercmp "$1" 0.1.9)" -ge 0 ] && [ "$(vercmp "$2" 0.1.9)" -lt 0 ]; then
+        cat <<'EOF'
+==> From 0.1.9, lobo does not start with a setting that decides what a
+    client may get and that lobo does not carry out: `return`, `if`,
+    `rewrite`, `fastcgi_pass`, most forms of `try_files`, a location with a
+    regular expression or inside another one. Earlier releases ignored them
+    without a word, so scripts and hidden files under `root` could be served.
+    Run `lobo -t -c conf/lobo.conf` before you restart, and do not only
+    delete the line it names. A reload leaves the old binary running.
+    See /usr/share/doc/lobo-bin/CHANGELOG.md, "Upgrading from 0.1.8".
 
 EOF
     fi
