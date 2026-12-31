@@ -4,7 +4,7 @@
 pkgname=python-videotimestamps
 _origpkgname=videotimestamps
 pkgver=1.3.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Get video timestamps."
 arch=("x86_64")
 url='https://github.com/moi15moi/VideoTimestamps/'
@@ -18,6 +18,7 @@ depends=(
   "vapoursynth-plugin-bestsource"
 )
 makedepends=(
+  "git"
   "meson"
   "meson-python"
   "python-build"
