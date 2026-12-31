@@ -1,6 +1,6 @@
 pkgbase = r-future.callr
 	pkgdesc = Implementation of the Future API on top of the callr package
-	pkgver = 0.8.2
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=future.callr
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = r-future.callr
 	optdepends = r-listenv
 	optdepends = r-markdown
 	optdepends = r-r.rsp
-	source = https://cran.r-project.org/src/contrib/future.callr_0.8.2.tar.gz
-	b2sums = 29d0f095658ea7481b4a4aab543b64a7e00b0120df42b6242c8ac7eb37701b6fea600e88e4cefbfe962e0b7189266fc747dc587d7618aa5332c71b6948941da1
+	source = https://cran.r-project.org/src/contrib/future.callr_1.0.0.tar.gz
+	b2sums = d83641f2b524dabdc2cd37e324f230614ac570d6e80a1b67dcf98da7168b44b35f5c41a628badc06ff85cbf210b0a68f4bd504e01a21d8fde200d6b5ad30db5d
 
 pkgname = r-future.callr

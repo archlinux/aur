@@ -1,7 +1,7 @@
 # Maintainer: Adam Schadler <ajschadler@gmail.com>
 
 _cranname=future.callr
-_cranver=0.8.2
+_cranver=1.0.2
 pkgname=r-${_cranname,,}
 pkgver=${_cranver//[:-]/.}
 pkgrel=1
@@ -10,21 +10,18 @@ arch=('any')
 url="https://cran.r-project.org/package=${_cranname}"
 license=('LGPL-2.1-or-later')
 depends=(
-    'r'
-    'r-future>=1.33.0'
+    'r>=3.4.0'
+    'r-future>=1.80.0'
     'r-callr>=2.0.3'
 )
 makedepends=()
 optdepends=(
-    'r-globals'
     'r-future.apply'
     'r-listenv'
-    'r-markdown'
-    'r-r.rsp'
 )
 checkdepends=(${optdepends[@]})
 source=("https://cran.r-project.org/src/contrib/${_cranname}_${_cranver}.tar.gz")
-b2sums=('29d0f095658ea7481b4a4aab543b64a7e00b0120df42b6242c8ac7eb37701b6fea600e88e4cefbfe962e0b7189266fc747dc587d7618aa5332c71b6948941da1')
+b2sums=('d4d656c661fb913016b45440b7189ea4b900d8b7fdda40c9bafc321ccec3a7dfd7580145beb414cf8a7adf16aa53aef610d6d3df7a290f44e70c4abd5876aa1a')
 
 build() {
     R CMD INSTALL ${_cranname}_${_cranver}.tar.gz -l "${srcdir}"
