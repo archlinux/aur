@@ -1,7 +1,7 @@
 # Maintainer: ks1686 <ks1686@users.noreply.github.com>
 # Made by release/pack.sh in https://gitlab.peapod.fyi/ks1686/shards; change it there.
 pkgname=shards-ai-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='One program for everything you do with AI models, on your own machines'
 arch=('x86_64' 'aarch64')
@@ -14,11 +14,11 @@ provides=('shards-ai')
 conflicts=('shards-ai' 'shards')
 options=('!strip' '!debug')
 source=("shards-ai-${pkgver}-LICENSES::${url}/-/releases/v${pkgver}/downloads/LICENSES")
-sha256sums=('eb8194eb087dbe53ffcb06ca718495ec971358a196f4b46dcd145d161d313b24')
+sha256sums=('e3c1f65bff82de98d88bfc9473f302763022605185e784878c55b9fc5df14064')
 source_x86_64=("shards-ai-${pkgver}-x86_64.gz::${url}/-/releases/v${pkgver}/downloads/shards-linux-x64.gz")
-sha256sums_x86_64=('f874402dde0cb35ac24e31ddb50667d72f8a6597c8ee6f916610e47fdaee5d92')
+sha256sums_x86_64=('2e3b5f4d86e54bc718d9055fec7dbec5105d4583090a3928ed0fbf635681fc0a')
 source_aarch64=("shards-ai-${pkgver}-aarch64.gz::${url}/-/releases/v${pkgver}/downloads/shards-linux-arm64.gz")
-sha256sums_aarch64=('5fc3f022fe71586e1dfb7ab1d4c798a73d03c6a05b0459042220b9d176286681')
+sha256sums_aarch64=('c18ad0ae1e4cbf83f8511b725f7854d28ffd5deae493ec285f98a5829aeadcfd')
 
 package() {
   install -Dm755 "shards-ai-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/shards"
