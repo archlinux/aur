@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Fengus
+Comment=Fengus Launcher
+Exec=fengus
+TryExec=fengus
+Icon=fengus
+Terminal=false
+Categories=Game;
+Keywords=minecraft;bedrock;launcher;fengus;
+StartupNotify=true
+StartupWMClass=com.portalteam.fengus.launcher
+MimeType=x-scheme-handler/fengus;
