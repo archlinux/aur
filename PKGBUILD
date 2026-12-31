@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-setup binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-setup-bin
 _app=soroi-setup
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="First-run setup for Soroi Desktop: installs the apps, writes the Hyprland autostart and binds, and sets one theme (prebuilt binary)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('soroi-setup')
 conflicts=('soroi-setup')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e7259b6a09ac6cdb3bdfa0d236df1fe096e053a02ef9c076cc65ebce3a37b221')
+sha256sums_x86_64=('8127c3b77b21214a8459e4c144209620c53c239288fd5f4a0570aa27f2973ecb')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
