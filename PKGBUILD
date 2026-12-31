@@ -1,7 +1,7 @@
 # Maintainer: klpod221 <klpod221@gmail.com>
 pkgname=kbox-bin
 _pkgname=kbox
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Modern local-first desktop mail client built with Tauri v2, Vue 3, and Rust (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source=("$_pkgname-$pkgver-LICENSE::https://raw.githubusercontent.com/klpod221/kbox/v$pkgver/LICENSE")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('4864531fa469f16bda7e344cd3dc9dfa6abea4bf65475b0d6ca02f87f3fe71d1')
+sha256sums_x86_64=('40ed4a18400b7df1dfa0dc83aa3c9c55e30cac4fbbff4816da1ed051656d4508')
 
 package() {
     install -Dm755 "$srcdir/kbox" "$pkgdir/usr/bin/kbox"
