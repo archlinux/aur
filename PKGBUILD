@@ -2,7 +2,7 @@
 
 pkgname=oceanus-bin
 _pkgname=${pkgname%-bin}
-pkgver="1.6.2"
+pkgver="1.6.3"
 pkgrel=1
 pkgdesc="一个 Flutter 网易云音乐客户端"
 arch=('x86_64')
@@ -24,9 +24,7 @@ depends=(
     # Explicitly required by the app / its bundled plugins:
     'gtk3'             # bundled libflutter_linux_gtk.so + GTK UI
     'mpv'              # libapp.so dlopen()s libmpv.so.{1,2} via media_kit
-    'nodejs'           # DesktopNcmBridge spawns 'node' to run
-                       # flutter_assets/.../bundle.js (ncm_api_enhanced)
-    'gcc-libs'         # libstdc++.so.6, libgcc_s.so.1 pulled in transitively
+    'gcc-libs'         # libstdc++.so.6, libgcc_s.so.1 (Flutter + mpv LuaJIT)
 
     # Explicitly listing what namcap would otherwise flag as "implicitly
     # satisfied" (the linked libs are hard NEEDED in the Flutter binaries):
@@ -57,7 +55,7 @@ source=(
     # upstream .deb; we ship it ourselves to satisfy /usr/share/licenses).
     'GPL-3.0-or-later.txt::https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-3.0-or-later.txt'
 )
-sha512sums=('c35907fa361c27e6279264a0c0a6c7b69ec15eaa340f5ba143539c8594055838fbf8c7fe179179032ad7308d3979ba7c76ea45302b1f6da77988caffd43e0bd6'
+sha512sums=('9c321c5081e829abf61d8c723e4c9e87bcacaef5e0c17963bd3112bbed88cc17a83116b5d0bc5a3f5cf3be584df92e2e7911003e9651725770873fc4e306e44f'
             '165f8007d3397e1fd4c30a42039122c3ed8f9f5d45274d682f4707fadb093ab7a8f9336724db6eb7653acb9cee42d39fd98fb72811afce635af03a9f2ef66181')
 
 # ---------------------------------------------------------------------------

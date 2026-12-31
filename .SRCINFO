@@ -1,6 +1,6 @@
 pkgbase = oceanus-bin
 	pkgdesc = 一个 Flutter 网易云音乐客户端
-	pkgver = 1.6.2
+	pkgver = 1.6.3
 	pkgrel = 1
 	url = https://github.com/cmachsocket/oceanus
 	arch = x86_64
@@ -8,7 +8,6 @@ pkgbase = oceanus-bin
 	makedepends = patchelf
 	depends = gtk3
 	depends = mpv
-	depends = nodejs
 	depends = gcc-libs
 	depends = glib2
 	depends = gdk-pixbuf2
@@ -26,9 +25,9 @@ pkgbase = oceanus-bin
 	conflicts = oceanus
 	options = strip
 	options = debug
-	source = oceanus_1.6.2+1_amd64.deb::https://github.com/cmachsocket/oceanus/releases/download/v1.6.2/oceanus_1.6.2+1_amd64.deb
+	source = oceanus_1.6.3+1_amd64.deb::https://github.com/cmachsocket/oceanus/releases/download/v1.6.3/oceanus_1.6.3+1_amd64.deb
 	source = GPL-3.0-or-later.txt::https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-3.0-or-later.txt
-	sha512sums = c35907fa361c27e6279264a0c0a6c7b69ec15eaa340f5ba143539c8594055838fbf8c7fe179179032ad7308d3979ba7c76ea45302b1f6da77988caffd43e0bd6
+	sha512sums = 9c321c5081e829abf61d8c723e4c9e87bcacaef5e0c17963bd3112bbed88cc17a83116b5d0bc5a3f5cf3be584df92e2e7911003e9651725770873fc4e306e44f
 	sha512sums = 165f8007d3397e1fd4c30a42039122c3ed8f9f5d45274d682f4707fadb093ab7a8f9336724db6eb7653acb9cee42d39fd98fb72811afce635af03a9f2ef66181
 
 pkgname = oceanus-bin
