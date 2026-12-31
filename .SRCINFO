@@ -1,19 +1,24 @@
 pkgbase = byte
-	pkgdesc = A Music Player designed for elementary OS
-	pkgver = 0.4.2
+	pkgdesc = A small and fast Apple Music player for the Linux desktop
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/alainm23/byte
 	arch = x86_64
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = meson
 	makedepends = vala
-	depends = elementary-icon-theme
-	depends = granite
-	depends = gst-plugins-base-libs
-	depends = gtk-theme-elementary
-	depends = taglib
-	source = byte-0.4.2.tar.gz::https://github.com/alainm23/byte/archive/0.4.2.tar.gz
-	sha256sums = ea70db7a30f4a6bd4f252016f7cb8359d5b0c250a315ee5cce53e79bc0be055c
+	depends = dconf
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = json-glib
+	depends = libadwaita
+	depends = libsoup3
+	depends = sqlite
+	optdepends = google-chrome: Widevine DRM backend for Apple Music playback
+	source = byte-1.0.1.tar.gz::https://github.com/alainm23/byte/archive/v1.0.1.tar.gz
+	sha256sums = 7e118f9b6a8196da2ab9580ecd9774f95ae4ea462c30550d2897fac7441ccb5e
 
 pkgname = byte
-
