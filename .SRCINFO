@@ -1,6 +1,6 @@
 pkgbase = soroi-lineup
 	pkgdesc = A clean display manager for Linux and macOS: arrange screens, set modes and see what is plugged in
-	pkgver = 0.7.1
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-lineup
 	optdepends = kscreen: KDE Plasma
 	optdepends = wlr-randr: labwc, Wayfire, river and other wlroots desktops
 	optdepends = xorg-xrandr: X11 desktops
-	source = soroi-lineup-0.7.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/lineup-v0.7.1.tar.gz
-	sha256sums = 3181490da52607fe3d00ac53853656abc421c8042da371ad04905aa554eb81f5
+	source = soroi-lineup-0.7.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/lineup-v0.7.2.tar.gz
+	sha256sums = 1bbfed7e045825d14bd79086f985f1767e00f6446781c960e41a331fddd3ef0b
 
 pkgname = soroi-lineup
