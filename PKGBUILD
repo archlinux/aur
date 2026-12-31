@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=oasdiff
-pkgver=1.46.0
+pkgver=1.47.0
 pkgrel=1
 pkgdesc='Diff and breaking changes for OpenAPI specifications'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 checkdepends=('git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('2fc28f728da8984cad4deb89d0a7a153417f99afa18db11cbd5c77342dacf46b')
+sha256sums=('4a0bb0b992c9e3bd77948d505d9fbfdac9368aacf2a836f9d6098aa1b4cdab58')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
