@@ -1,8 +1,8 @@
 # Maintainer: Nasir A. <NasirA1991@users.noreply.github.com>
-# Template consumed by .github/workflows/release.yml; 2.4.1 and b7dad9091e913bff4113701d9e002feec245db7393a9d0cc425a89d9a94aa16d
+# Template consumed by .github/workflows/release.yml; 2.5.0 and bb60519b67f68e56a2e7977064d412314a2d26f84ac8302c1dbbfb8d75de5708
 # are filled in only for the generated AUR package.
 pkgname=gsp370-tray
-pkgver=2.4.1
+pkgver=2.5.0
 pkgrel=1
 pkgdesc='Tray and Plasma widget for the Sennheiser/EPOS GSP 370 (battery and sidetone)'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('libnotify: low-battery notifications'
 options=('!debug')
 install=gsp370-tray.install
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('b7dad9091e913bff4113701d9e002feec245db7393a9d0cc425a89d9a94aa16d')
+sha256sums=('bb60519b67f68e56a2e7977064d412314a2d26f84ac8302c1dbbfb8d75de5708')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
