@@ -1,6 +1,6 @@
 pkgname=fengus
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Fengus client launcher with automatic updates"
 arch=('x86_64')
 url="https://github.com/PortalTeam-Studios/client-update"
@@ -15,7 +15,7 @@ source=('Fengus-Linux-x86_64.AppImage::https://github.com/PortalTeam-Studios/cli
         'fengus.desktop'
         'fengus.png'
         'LICENSE')
-sha256sums=('d0f814e6b289432cd47ed1db5b75c491d072cdf30283679bf8ae43f5964af279'
+sha256sums=('ad9dd1cdcfab5a0aeecb4c1f62b2c08f8095f671668b224638bd083040c27fb3'
             '01545a7b5215de0939eaa128d92644d308300031e37fc0ba456f197a57fd3a3c'
             'c0f46b6773be9e9da773b8f798b058242d4017db4dae30000675c5423aaed6ea'
             'da42620567d7ce68f6144d64bc37002d9480026f0419fad46badcd5c8de7612e'
