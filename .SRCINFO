@@ -1,6 +1,6 @@
 pkgbase = gozellij-git
 	pkgdesc = gozellij - a host-native process fabric with a terminal UI, in Go (replaces gezellij)
-	pkgver = 0.r311.a7bbdb2
+	pkgver = 0.r312.568b545
 	pkgrel = 1
 	url = https://github.com/LaPingvino/gozellij
 	install = gozellij-git.install
