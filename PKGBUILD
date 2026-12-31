@@ -1,7 +1,7 @@
 # Maintainer: D Basso <dbas.so@poul.org>
 
 pkgname=strata-files
-pkgver=1.5.1
+pkgver=1.6.0
 pkgrel=1
 pkgdesc='A fast, keyboard-first file manager for Linux'
 url='https://stratafiles.io/ '
@@ -38,7 +38,7 @@ optdepends=(
 )
 arch=('i686' 'x86_64')
 source=("https://github.com/lgse/strata/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('40f1f629643d5eb0457b80e2524176f849dcc7de71fc3895bafba0a51bbe3734')
+sha256sums=('7ddc49925bad66711557aa59223db34917b97f84d29f719078f561f0edf71c7a')
 
 options=(!lto)
 
