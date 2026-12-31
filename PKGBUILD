@@ -3,7 +3,7 @@
 
 _pkgname=pikaur-static
 pkgname="${_pkgname}"
-pkgver=1.35
+pkgver=1.35.1
 pkgrel=1
 pkgdesc='AUR helper without dependencies which asks all questions before installing/building. Static build for recovery situations, similar to `pacman-static`'
 arch=('x86_64' 'i686' 'arm' 'armv6h' 'armv7h' 'aarch64')
@@ -12,7 +12,7 @@ license=('GPL-3.0-or-later')
 source=(
 	"$pkgname-$pkgver.tar.gz"::${url}/archive/"$pkgver".tar.gz
 )
-b2sums=('8081ace6fe474dab85ae6d68cf2eb085154147e0636c934486d0af5a66c0481bc05f61a627b6e14a334ee9afcd9d65b18675069bdc9ddcde60c85b633b91cd88')
+b2sums=('11e20757227cc651008d405e08b1cdb830c5f344ccd8021f8aeebd08850863986048990e0887c0b5db87cb79d1dd32c501ea8b129d4894679e4bbf89a15a135c')
 depends=(
 	'git'
 )
