@@ -2,7 +2,7 @@
 
 _pkgname=gostman
 pkgname=${_pkgname}-bin
-pkgver=1.36.0
+pkgver=1.37.0
 pkgrel=1
 pkgdesc='An API client for REST, GraphQL, gRPC and WebSocket that you, your CI pipeline and your coding agent share. Desktop app, web app and command line, no account.'
 arch=(x86_64)
@@ -29,7 +29,7 @@ options=(
 source_x86_64=(
 	"${_pkgname}-${pkgver}.deb::https://github.com/kunalgoesbyken/${_pkgname}/releases/download/v${pkgver}/Gostman-linux-amd64.deb"
 )
-b2sums_x86_64=('518ad6c514577464b5cadf2af7a28942f60ce9e3ede2635612784bcc33f5bfda6f757d8a234599818404aac56de0a0ffe8d551920283ab1a97a16de19751b4d0')
+b2sums_x86_64=('b160e479c9a9331ce093dcc03323140045d72c15f667de720d3c6a545b70562a85ee0b063041e93773d0d9e54fb57f6e71d0d88f8533be7c571e2388deb6232e')
 
 prepare() {
 	bsdtar -xf "${srcdir}/data.tar.xz" -C "${srcdir}/"
