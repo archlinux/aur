@@ -1,21 +1,20 @@
 pkgbase = singland-bin
-	pkgdesc = A GUI for sing-box.The universal proxy platform.(Prebuilt version.Use system-wide electron)
-	pkgver = pre_alpha_4
-	pkgrel = 5
+	pkgdesc = A clean, lightweight cross-platform desktop client for sing-box.
+	pkgver = 0.1.0
+	pkgrel = 1
 	url = https://github.com/net-breaker/sing-land
+	arch = aarch64
 	arch = x86_64
 	license = MIT
-	makedepends = gendesk
-	makedepends = asar
-	depends = electron23
-	optdepends = gnome-shell-extension-appindicator: for system tray icon if you are using Gnome
-	provides = singland=pre_alpha_4
+	depends = webkit2gtk-4.1
+	depends = gstreamer
+	provides = singland=0.1.0
 	conflicts = singland
-	source = singland-pre_alpha_4.rpm::https://github.com/net-breaker/sing-land/releases/download/pre-alpha-4/singland-alpha-linux-amd64.rpm
-	source = LICENSE-pre_alpha_4::https://raw.githubusercontent.com/net-breaker/sing-land/pre-alpha-4/LICENSE
-	source = singland.sh
-	sha256sums = b7fd155a6a8f71d42d220f8d51493e0cb1c6461fc0f706f42e14391a356f666f
-	sha256sums = 98137f871b486ba3e608ca184e98c22adc6f928521e70dc3f6d21b234252927d
-	sha256sums = 291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980
+	source = LICENSE-0.1.0::https://raw.githubusercontent.com/net-breaker/sing-land/v0.1.0/LICENSE
+	sha256sums = b5ec9ebd07c48d04b6bcb387e892fa8621ca66dd919810d68f06b2a136ddd47e
+	source_aarch64 = singland-0.1.0-aarch64.deb::https://github.com/net-breaker/sing-land/releases/download/v0.1.0/Singland_0.1.0_arm64.deb
+	sha256sums_aarch64 = 256dbea0d78698b0d3e11f3ff715ef76361e5ecd522ad784830d29b6690f5e1d
+	source_x86_64 = singland-0.1.0-x86_64.deb::https://github.com/net-breaker/sing-land/releases/download/v0.1.0/Singland_0.1.0_amd64.deb
+	sha256sums_x86_64 = a3dc3d6cd98647245718555ed6aa7c4fca94ab573900c499b55b694593a93a3d
 
 pkgname = singland-bin
