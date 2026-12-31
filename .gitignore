@@ -1,6 +1,6 @@
 pkg/
 src/
 nekokolpa2-*.pkg.tar.zst
-ee.nekoko.nlpa2.*.tar.gz
+*.tar.gz
 .dart_tool/
 flutter/
