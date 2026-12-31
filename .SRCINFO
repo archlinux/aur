@@ -1,6 +1,6 @@
 pkgbase = khushu
 	pkgdesc = An all-in-one Muslim app for Linux
-	pkgver = 1.3.5
+	pkgver = 1.3.6
 	pkgrel = 1
 	url = https://github.com/sniper1720/khushu
 	arch = x86_64
@@ -13,11 +13,12 @@ pkgbase = khushu
 	depends = gtk4
 	depends = libadwaita
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = alsa-lib
 	optdepends = xdg-desktop-portal: autostart portal support
 	options = !debug
-	source = khushu-1.3.5.tar.gz::https://github.com/sniper1720/khushu/archive/refs/tags/v1.3.5.tar.gz
-	sha256sums = f426870d3ac7523ccacb5f8b0518914563521f0585961d113cf1d49e340780cc
+	options = !lto
+	source = khushu-1.3.6.tar.gz::https://github.com/sniper1720/khushu/archive/refs/tags/v1.3.6.tar.gz
+	sha256sums = 621cd74a34fcc2face5a236c3abd1eaafc5f51cd1c01faeea469d07028c2cabd
 
 pkgname = khushu
