@@ -1,7 +1,7 @@
 # Maintainer: futpib <futpib@gmail.com>
 
 pkgname=acli-bin
-pkgver=1.3.42
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Software to interact with Atlassian Cloud from the terminal"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('acli')
 source_x86_64=("https://acli.atlassian.com/linux/${pkgver}-stable/acli_${pkgver}-stable_linux_amd64.tar.gz")
 source_aarch64=("https://acli.atlassian.com/linux/${pkgver}-stable/acli_${pkgver}-stable_linux_arm64.tar.gz")
 
-sha256sums_x86_64=('140d0a3a688cec7e1aa209a3592b129669ce983109da063c3539b4a930021967')
-sha256sums_aarch64=('5342418e889b5f90f7d6f7c66ecb8049f3d2429eaddbf0913cb78682139010b7')
+sha256sums_x86_64=('a2129c8712cb26808831614c12b02300bf643a22e3ffb7914f31a9548c19d2b5')
+sha256sums_aarch64=('adc3cc903407845f7ce2ec9dda15dce0b979f646dfd75b3450b5723f7a5adf7c')
 
 package() {
   local _arch
