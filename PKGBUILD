@@ -1,6 +1,6 @@
 # Maintainer: Coobyk <mail@coobyk.com>
 pkgname=oblyx-gui-bin
-pkgver=0.2.9
+pkgver=0.2.10
 pkgrel=1
 pkgdesc="Convert GoodNotes notebooks to SVG, PDF, PNG, and Notability .ntb (GUI, prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('oblyx-gui')
 source=("oblyx-linux-x64-$pkgver.tar.gz::https://github.com/Coobyk/oblyx/releases/download/v$pkgver/oblyx-$pkgver-linux-x64.tar.gz"
         "oblyx-gui.desktop::https://raw.githubusercontent.com/Coobyk/oblyx/v$pkgver/assets/oblyx-gui.desktop"
         "oblyx.svg::https://raw.githubusercontent.com/Coobyk/oblyx/v$pkgver/assets/oblyx.svg")
-sha256sums=('498777a080ab82babc49a4be4f9091878186096f5b4d952135dc92f4d0767b8b' '30f23f6b9a8bafd261bd9d2f7ae3bcffff0615982ff1a1c7021cc37b568c0fbd' '606ddf346df5758cccb52c746850088947ad4dd07701988331134a0aeb734ea1')
+sha256sums=('32597cf99b2aa4cbff4ca3a6bdfcdac87aa0c5f6c9fa68e7a3e9ff2ba8d2b289' '30f23f6b9a8bafd261bd9d2f7ae3bcffff0615982ff1a1c7021cc37b568c0fbd' '606ddf346df5758cccb52c746850088947ad4dd07701988331134a0aeb734ea1')
 
 package() {
   install -Dm755 "oblyx-$pkgver-linux-x64/oblyx-gui" "$pkgdir/usr/bin/oblyx-gui"
