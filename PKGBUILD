@@ -1,21 +1,21 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire-bin
 _pkgname=bentwire
-pkgver=0.18.0
+pkgver=0.18.1
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland (release binaries)'
 arch=(x86_64 aarch64)
 url='https://github.com/mschabhuettl/bentwire'
 license=('MIT OR Apache-2.0' 'LGPL-2.1-or-later')
-depends=(alsa-lib glibc libgcc libxkbcommon)
+depends=(alsa-lib curl glibc libgcc libxkbcommon)
 optdepends=('espeak-ng: speech output')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=(!debug)
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('46816eb51c46f76d60851018b2da66a1d920bfac973c8931add8fb7f21d9e6ce')
-sha256sums_aarch64=('46a6c19342d4e1734ddea7094d2b3d47c56ca87f21bd2ba39574be78d7391796')
+sha256sums_x86_64=('35046eab7c0d2f5e7d38304f61a46544e89c24282c193f8f1ec39ee236a79ef9')
+sha256sums_aarch64=('23791caa88089fb6f6c925e8c922453e9e4cb6d739c8d6f50b640ec192b63d81')
 
 check() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
