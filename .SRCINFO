@@ -1,6 +1,6 @@
 pkgbase = kubecm
 	pkgdesc = Manage your kubeconfig more easily
-	pkgver = 0.36.3
+	pkgver = 0.36.5
 	pkgrel = 1
 	url = https://github.com/sunny0826/kubecm
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = kubecm
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	source = kubecm-0.36.3.tar.gz::https://github.com/sunny0826/kubecm/archive/refs/tags/v0.36.3.tar.gz
-	sha256sums = c1aab78d88d209d0cfe08035f1b21103eec29680ab88cd30402a76ebc8a336df
+	source = kubecm-0.36.5.tar.gz::https://github.com/sunny0826/kubecm/archive/refs/tags/v0.36.5.tar.gz
+	sha256sums = 6f0c36255bf03011e627661105c1ac59fb94dfbfe99828f5413cf7174ef036d1
 
 pkgname = kubecm
