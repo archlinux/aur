@@ -1,9 +1,8 @@
 pkgname=atomsk-shell-git
-pkgver=1.0.0.r1.g1a369cd
+pkgver=1.0.0.r3.gfb8d5e3
 pkgrel=1
 pkgdesc='Hyprland and Quickshell desktop environment with dynamic theming (development version)'
 arch=('x86_64' 'aarch64')
-# The binary is stripped at link time, so a debug package would be empty.
 options=('!debug')
 url='https://github.com/kristyancarvalho/atomsk'
 license=('MIT')
