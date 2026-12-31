@@ -1,6 +1,6 @@
 # Maintainer: mk_root
 pkgname=pingboard
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Host monitor (ping, HTTP/HTTPS, TCP port, DNS) with console and graphical interfaces"
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=('libnotify: desktop notifications'
             'libpulse: sounds of notifications'
             'alsa-utils: sounds of notifications')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('37a27a6c3dcf33ed9e38adf1f1065a5d61ae08a7dd44a4c4a1e35a6cd804d0e6')
+sha256sums=('12c24b02ad6aeaff9fec1c00fe5be4cac056ce2d4ca912f7a792217d986e265b')
 
 build() {
   cd "$pkgname-$pkgver"
