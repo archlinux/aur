@@ -7,8 +7,8 @@ _appname=${_gitname,,}
 pkgname=${_appname}-autocomplete-bin
 pkgdesc="Shell auto-completion tool that works like code editors IntelliSense."
 
-pkgver=0.8.2
-pkgrel=1
+pkgver=0.8.3
+pkgrel=2
 _gitversion=v${pkgver}
 
 arch=('x86_64' 'aarch64')
@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
 sha256sums=('96704d69c4599be602cd47c8aaccec5558d2a18c9a5b722ead828e8450578052'
             '0db3336be1d50c18d8d0f844a996cdddaf66a018dbdee58ab94933c1c6ffc2e9')
-sha256sums_x86_64=('ad222705504012387a4394c5c910551e6faf93f48ee8720bf10cb4c2b9fb49b0')
-sha256sums_aarch64=('d5fd6446d8698f3062687ddf9c88770ff40ec675eae336cd5ec0be23df8ac294')
+sha256sums_x86_64=('902738e8732a27eff493c852de7a133e371dbf852fc47905fb156b4ecb55f44c')
+sha256sums_aarch64=('03b83ad036c2b2351ee840937d472f0aa7b4e743a19b1cc9c01192498658ad76')
 
 
 build() {
