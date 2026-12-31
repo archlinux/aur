@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=levelrail-cli
-pkgver=2.1.5
+pkgver=2.1.6
 pkgrel=1
 pkgdesc='Command line client for Levelrail, a self-hosted deployment platform'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=('git: check that a commit is pushed and add git remotes'
             'xdg-utils: open previews and the dashboard in a browser')
 install=levelrail-cli.install
 source=("levelrail-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8004d3d0f4c876aea01137cc48498befb5e3b5647c0a0132497bcb6e4490d30c')
+sha256sums=('766af20a78073cd0a5d1d11a4f72e48dd6d2e47da4a3868482765c6f730d6987')
 
 _go_env() {
   export HOME="${srcdir}/home"
