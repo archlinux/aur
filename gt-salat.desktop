@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=GT-SALAT
+Name[ar]=GT-SALAT ـ تذكير الصلاة والأذكار
+Comment=Prayer times and dhikr reminders for Linux
+Comment[ar]=واجهة حديثة لتذكير الصلاة وعرض الأذكار
+Exec=gt-salat %U
+Icon=gt-salat
+Terminal=false
+Categories=Education;
+Keywords=prayer;salat;dhikr;islam;adhan;muslim;quran;
+Keywords[ar]=صلاة;أذان;ذكر;إسلام;مواقيت;
+StartupWMClass=gt-salat
