@@ -1,6 +1,6 @@
 # Maintainer: Christian Loitsch <git@3.141.email>
 pkgname=atf15xx-fitter-bin
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='Open-source place-and-route fitter for Microchip/Atmel ATF15xx CPLDs (prebuilt static binary)'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ provides=('atf15xx-fitter')
 conflicts=('atf15xx-fitter')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/atf15xx-fitter-${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/atf15xx-fitter-${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('d788545ff206a5da409cf99d25a5cded69cf4ea3cfa2921bfe3a532bb0d3e121')
-sha256sums_aarch64=('98dad2f7997a1236833d17803d4fa179cb64ad6b13d61ba2832076539eae7843')
+sha256sums_x86_64=('02a0aeff7d2451e5676762a45fbf0862d636f0996c48fcd61ee47b6da359d1c0')
+sha256sums_aarch64=('e98ffad13b62777011f21be30acb10f9e6886d1a588d30fc28b24fa796d45473')
 
 package() {
   local _triple="${CARCH}-unknown-linux-musl"
