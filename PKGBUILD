@@ -2,7 +2,7 @@
 
 pkgname=whichllm
 _pkgname=whichllm
-pkgver=0.6.11
+pkgver=0.6.12
 pkgrel=1
 pkgdesc="Auto-detect your hardware and rank local LLMs by what actually fits and performs best"
 arch=('any')
@@ -27,7 +27,7 @@ makedepends=(
 )
 conflicts=("${_pkgname}-git")
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f2ff7451faee1e05b7b7cc997bb3760fe84bbe0a68ff4922ad21ce355e865944')
+sha256sums=('843c433cc3ff78010fd5c0a43e3e92df91e7c067487ad49d9bd3f9883c483347')
 
 build() {
     cd "${_pkgname}-${pkgver}"
