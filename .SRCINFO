@@ -1,16 +1,16 @@
 pkgbase = tscircuit
 	pkgdesc = Create electronic circuits, schematics and PCBs with React and TypeScript (tsci CLI)
-	pkgver = 0.0.3396
+	pkgver = 0.0.3397
 	pkgrel = 1
 	url = https://github.com/tscircuit/tscircuit
 	arch = x86_64
 	license = MIT
 	makedepends = npm
 	depends = bun
-	noextract = tscircuit-0.0.3396.tgz
+	noextract = tscircuit-0.0.3397.tgz
 	options = !strip
 	options = !debug
-	source = https://registry.npmjs.org/tscircuit/-/tscircuit-0.0.3396.tgz
-	sha256sums = fa11e1b733a8184a1bbbf17cc275512aa18ffd85b2232fe31bf5fb7a0a747b44
+	source = https://registry.npmjs.org/tscircuit/-/tscircuit-0.0.3397.tgz
+	sha256sums = e309e83dee6008107adb1dcb3c837d413bc847a5406ef3fe22b8639b189c8683
 
 pkgname = tscircuit
