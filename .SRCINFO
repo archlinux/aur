@@ -1,6 +1,6 @@
 pkgbase = strata-bin
 	pkgdesc = A fast, keyboard-first file manager for Linux
-	pkgver = 1.5.1
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://stratafiles.io/
 	arch = x86_64
@@ -33,9 +33,9 @@ pkgbase = strata-bin
 	optdepends = xdg-terminal-exec: preferred Open in Terminal launcher (AUR)
 	provides = strata-files
 	conflicts = strata-files
-	source_x86_64 = https://github.com/lgse/strata/releases/download/v1.5.1/strata-1.5.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 78fba5741ebc6c304f518986c7f6011b37bd57081fe8da03089bfd21c6333b01
-	source_aarch64 = https://github.com/lgse/strata/releases/download/v1.5.1/strata-1.5.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = bf3ac3b63422fc90c7d81118802a69b24b73351ecaca925e9425128da962f1ab
+	source_x86_64 = https://github.com/lgse/strata/releases/download/v1.6.0/strata-1.6.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 525f44744f0b9d4c3090b8a26951f5badfeb1242d091fc7fbf2283c1898a1560
+	source_aarch64 = https://github.com/lgse/strata/releases/download/v1.6.0/strata-1.6.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = cdcb5e88d980c8bf0a8d32c694fd992e627cbcec668f760f0f80d4351b312c7b
 
 pkgname = strata-bin
