@@ -4,14 +4,14 @@
 
 pkgname=filee-bin
 pkgver=2.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Offline file converter for images, PDF, Office, HWP, video, audio, e-books and archives (upstream binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/KnifeLemon/Filee"
 license=('MIT')
 # The bundle carries its own .NET runtime. These are the system libraries it
 # still loads, as listed in upstream's INSTALL.txt.
-depends=('glibc' 'gcc-libs' 'icu' 'openssl' 'krb5' 'zlib' 'fontconfig' 'freetype2'
+depends=('glibc' 'libgcc' 'libstdc++' 'icu' 'openssl' 'krb5' 'zlib' 'fontconfig' 'freetype2'
          'libx11' 'libice' 'libsm' 'libxrandr' 'libxkbcommon' 'libxi' 'libxtst' 'libxt'
          'libinput' 'systemd-libs' 'wayland' 'hicolor-icon-theme')
 # Filee cannot download LibreOffice and Ghostscript on Linux. The others it
