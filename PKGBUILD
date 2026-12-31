@@ -1,5 +1,5 @@
 pkgname=ayn
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Find any word on your X11 screen, in any program and even inside pictures"
 arch=('x86_64')
@@ -12,7 +12,7 @@ options=('!debug' '!lto')
 _data=4.1.0
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "eng-fast-$_data.traineddata::https://github.com/tesseract-ocr/tessdata_fast/raw/$_data/eng.traineddata")
-sha256sums=('28ef241877e37004528b9520ec5e4295434cbde9e2bba00fd801b091bbae3eb4'
+sha256sums=('6a04ed00a287f4749a66565f0b347d4de34abdc44bb50d853abf031aa80c159a'
             '7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2')
 
 prepare() {

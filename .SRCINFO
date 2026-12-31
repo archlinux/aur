@@ -1,6 +1,6 @@
 pkgbase = ayn
 	pkgdesc = Find any word on your X11 screen, in any program and even inside pictures
-	pkgver = 0.3.1
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/saeeedhany/ayn
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = ayn
 	optdepends = tesseract-data-ara: read arabic, other languages work the same way
 	options = !debug
 	options = !lto
-	source = ayn-0.3.1.tar.gz::https://github.com/saeeedhany/ayn/archive/refs/tags/v0.3.1.tar.gz
+	source = ayn-0.4.0.tar.gz::https://github.com/saeeedhany/ayn/archive/refs/tags/v0.4.0.tar.gz
 	source = eng-fast-4.1.0.traineddata::https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/eng.traineddata
-	sha256sums = 28ef241877e37004528b9520ec5e4295434cbde9e2bba00fd801b091bbae3eb4
+	sha256sums = 6a04ed00a287f4749a66565f0b347d4de34abdc44bb50d853abf031aa80c159a
 	sha256sums = 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2
 
 pkgname = ayn
