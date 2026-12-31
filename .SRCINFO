@@ -1,6 +1,6 @@
 pkgbase = uu-remote-linux-private-bin
 	pkgdesc = 自用维护：非官方 UU 远程 Linux 被控端 + 实验性控制端（网易 UU 远程），上游 VallierDev/uu-remote-linux
-	pkgver = 0.2.97
+	pkgver = 0.2.98
 	pkgrel = 6
 	url = https://github.com/VallierDev/uu-remote-linux
 	arch = x86_64
@@ -24,11 +24,11 @@ pkgbase = uu-remote-linux-private-bin
 	optdepends = libpipewire: Wayland 屏幕共享（libuu-portal.so）
 	optdepends = libei: Wayland 输入注入（libuu-portal.so）
 	optdepends = wl-clipboard: Wayland 剪贴板同步
-	provides = uu-remote-linux=0.2.97
+	provides = uu-remote-linux=0.2.98
 	conflicts = uu-remote-linux
-	source_x86_64 = https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.97/uu-remote-linux-v0.2.97-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 3560ded9ef5890f6ebdef2f15c24ac245706235e3bbe479ea7a177e7e307c132
-	source_aarch64 = https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.97/uu-remote-linux-v0.2.97-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 6a675cc80ccfe0d17adbda287f4bfb2a65aadfaecf7a868ae3626df0b91b36da
+	source_x86_64 = https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.98/uu-remote-linux-v0.2.98-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 27394ca06cab9b8f8d519c97e807bfc9a23d43b5800bde77ee1201b72e4106e6
+	source_aarch64 = https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.98/uu-remote-linux-v0.2.98-aarch64-linux.tar.gz
+	sha256sums_aarch64 = c1dffe63b9d1ee9563ba4f2111c127a52b614e73442df5683fff00f0c74c89b2
 
 pkgname = uu-remote-linux-private-bin
