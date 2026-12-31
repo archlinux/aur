@@ -2,7 +2,7 @@
 # Maintainer (AUR): voron00
 
 pkgname=proton-wineland-bin
-_srctag=11.0-20261226
+_srctag=11.0-20261231
 pkgver=${_srctag//-/.}
 pkgrel=1
 epoch=1
@@ -99,5 +99,5 @@ package() {
     mv "${_compatdir}/${pkgname}"/{PATENTS.AV1,LICENSE{,.OFL}} \
         "${pkgdir}/usr/share/licenses/${pkgname}"
 }
-sha256sums=('07727158a06286d0475ffe0fe5ed72b2216eeaaa1d4f4fbbfd9e7fc9a44546de'
+sha256sums=('68c19c700de025d3b1bea72a237435922b8f5b944e0ffe43f51487e384edddad'
             '6983622dc08784891929b843e8c5bf566c160eb2c23b7fc89c0f4dbabcd5db69')
