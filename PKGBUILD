@@ -6,17 +6,18 @@
 
 pkgname=sonarr-develop-bin
 pkgver=5.0.0.3250
-pkgrel=1
+pkgrel=2
 pkgdesc='Smart PVR for newsgroup and torrent users (develop branch)'
 arch=(x86_64 aarch64 armv7h)
 url='https://sonarr.tv'
 license=('GPL-3.0-or-later')
 groups=(servarr-develop-bin)
 depends=(
-  gcc-libs
-  glibc
+  glibc         # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, librt.so.1
+  libgcc        # libgcc_s.so.1
+  libstdc++     # libstdc++.so.6
+  lttng-ust2.12 # liblttng-ust.so.0
   sqlite
-  zlib
 )
 optdepends=(
   'postgresql: postgresql database'
