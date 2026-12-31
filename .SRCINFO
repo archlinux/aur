@@ -1,6 +1,6 @@
 pkgbase = mdcz
 	pkgdesc = Media metadata scraper (desktop, built on Electron)
-	pkgver = 0.25.3
+	pkgver = 0.25.4
 	pkgrel = 1
 	url = https://github.com/ShotHeadman/mdcz
 	install = mdcz.install
@@ -11,10 +11,10 @@ pkgbase = mdcz
 	depends = electron
 	conflicts = mdcz
 	replaces = mdcz
-	source = mdcz-0.25.3.tar.gz::https://github.com/ShotHeadman/mdcz/archive/refs/tags/v0.25.3.tar.gz
+	source = mdcz-0.25.4.tar.gz::https://github.com/ShotHeadman/mdcz/archive/refs/tags/v0.25.4.tar.gz
 	source = mdcz.desktop
 	source = mdcz.sh
-	sha256sums = ac52eb0b26133befc75b2275018b521695f2e28c18c9323dd03f3ae1c75cb32e
+	sha256sums = 94972ad4825d42b2f1ffb8147b6657cde592ee17d67b435b7bbe088e54f1dfdd
 	sha256sums = 045c3410b0ecb1aa6eb4e1a9c5d72f70d49146135f7f631decbc40bbb0bbde40
 	sha256sums = cbfd7e103b2cd99572348601e4e9d809d7dca993b1c7d664ddeeb7a24f84549a
 
