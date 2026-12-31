@@ -1,7 +1,7 @@
 pkgbase = cindy-cn-bin
 	pkgdesc = Open-source AI agent that works out of the box (cn edition)
 	pkgver = 0.1.216
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/makecindy/cindy
 	arch = x86_64
 	license = Apache-2.0

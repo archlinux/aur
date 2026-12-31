@@ -2,7 +2,7 @@
 
 pkgname=cindy-cn-bin
 pkgver=0.1.216
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source AI agent that works out of the box (cn edition)"
 arch=('x86_64')
 url="https://github.com/makecindy/cindy"
@@ -37,6 +37,6 @@ package() {
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
   rm -r "${pkgdir}/usr/share/doc" "${pkgdir}/usr/share/lintian"
   # Windows-only development scripts are unused by the Linux prebuilt node-pty.
-  rm -r "${pkgdir}/usr/lib/cindy/resources/app.asar.unpacked/node_modules/node-pty/deps/winpty"
+  rm -rf -- "${pkgdir}/usr/lib/cindy/resources/app.asar.unpacked/node_modules/node-pty/deps/winpty"
   chmod 4755 "${pkgdir}/usr/lib/cindy/chrome-sandbox"
 }
