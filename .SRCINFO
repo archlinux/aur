@@ -1,6 +1,6 @@
 pkgbase = paru-wrapper
 	pkgdesc = Enhanced paru wrapper with modular plugin hooks, local AUR repo management, and VCS migrations
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/Vikyek/paru-wrapper
 	install = paru-wrapper.install
@@ -22,7 +22,7 @@ pkgbase = paru-wrapper
 	optdepends = anneal: Marking/unmarking packages in anneal queue
 	optdepends = fnm: Optional Node.js version switching for package builds
 	optdepends = namcap: Lint PKGBUILDs before building
-	source = paru-wrapper-1.3.0.tar.gz::https://github.com/Vikyek/paru-wrapper/archive/refs/tags/v1.3.0.tar.gz
+	source = paru-wrapper-1.3.1.tar.gz::https://github.com/Vikyek/paru-wrapper/archive/refs/tags/v1.3.1.tar.gz
 	sha256sums = SKIP
 
 pkgname = paru-wrapper
