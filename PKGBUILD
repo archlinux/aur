@@ -6,11 +6,11 @@
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 # Contributor: Michele <king_duckz@gmx.com>
 
-declare -r _version_frequi="3.3.1"
+declare -r _version_frequi="3.3.2"
 readonly _pkgname="freqtrade"
 
 pkgname="python-freqtrade"
-pkgver="2026.11"
+pkgver="2026.12"
 pkgrel="1"
 pkgdesc="Free, open source crypto trading bot."
 arch=("any")
@@ -23,8 +23,8 @@ checkdepends=(
 conflicts=("python-freqtrade-git")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
     "frequi-v${_version_frequi}.zip::https://github.com/freqtrade/frequi/releases/download/${_version_frequi}/freqUI.zip")
-sha512sums=("6d3ae7b8186f5d3472cc3d8c252dab4ced14497465b0c0af6cd601965323e43d9cda5a97c9c0630604dcfa5bd56e1e12e3f3f3faef41de0af458ffd9671edd5c"
-    "b2aca78bc632355e812201ed5332f613aa6ce3098b1d26d92ce822bb5bb920f89e02a72cfd22681ea48b314d76ce7c31d3041f2cf954408f3f0529efc1c77ec8")
+sha512sums=("35078f57910b2303de8c60a480972ed4d9d55e1c5192ed0ba5635c64fcd5b185755c029287d05946a4e7cb1d7309430f483507d8bcbcfaac4d89f6bef402cb52"
+    "2395e6692d6426c7d9cde90c5ff298e3efe664243c5226d14fbb25ab632744ee3de1df9d5bc4222320f142ff4f408dcbb2c150e62a674887221a049e63e1ecc0")
 
 build()
 {
