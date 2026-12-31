@@ -1,5 +1,5 @@
 diff --git a/src/strands/bidi/models/bedrock.py b/src/strands/bidi/models/bedrock.py
-index 3c6fb6e..249092f 100644
+index 0fe633b..e70dab1 100644
 --- a/src/strands/bidi/models/bedrock.py
 +++ b/src/strands/bidi/models/bedrock.py
 @@ -19,19 +19,20 @@ from typing import Any, cast
@@ -54,8 +54,8 @@ index 3c6fb6e..249092f 100644
 +        self._stream: AsyncDuplexEventStream | None = None
          self._connection_id: str | None = None
          self._stopping = False
-         self._audio_content_id: str | None = None
-@@ -326,9 +327,9 @@ class BedrockNovaSonicModel(BidiModel, AudioCapable, Restartable):
+         self._prompt_open = False
+@@ -322,9 +323,9 @@ class BedrockNovaSonicModel(BidiModel, AudioCapable, Restartable):
          config = await AsyncBedrockRuntimeConfig.resolve(
              endpoint_uri=f"https://bedrock-runtime.{self.region}.amazonaws.com",
              region=self.region,
@@ -68,7 +68,7 @@ index 3c6fb6e..249092f 100644
              aws_secret_access_key=credentials.secret_key,
              aws_session_token=credentials.token,
 diff --git a/tests/strands/bidi/models/test_bedrock.py b/tests/strands/bidi/models/test_bedrock.py
-index 732081e..af219c4 100644
+index 4c42100..a9bc6fb 100644
 --- a/tests/strands/bidi/models/test_bedrock.py
 +++ b/tests/strands/bidi/models/test_bedrock.py
 @@ -15,7 +15,7 @@ from unittest.mock import ANY, AsyncMock, MagicMock, Mock, patch
