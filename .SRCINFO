@@ -1,6 +1,6 @@
 pkgbase = remember
 	pkgdesc = One key for every thought: notes, and reminders that stay until you deal with them
-	pkgver = 0.3.3
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/timbeach/remember
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = remember
 	optdepends = xdotool: the Board button with the Obsidian Kanban plugin
 	optdepends = libpulse: keep spoken reminders quiet during calls
 	options = !lto
-	source = remember-0.3.3.tar.gz::https://github.com/timbeach/remember/archive/refs/tags/v0.3.3.tar.gz
-	sha256sums = e1ed92bcc198dfbd47a5550d11e6f747c6d83a7f593fa01d2801f297ff3f1bb6
+	source = remember-0.4.0.tar.gz::https://github.com/timbeach/remember/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 0a435b215d71371172fb716df41b2e949f301a4f9603c338e39ad19aea6d5559
 
 pkgname = remember
