@@ -1,6 +1,6 @@
 pkgbase = chezmoi_modify_manager
 	pkgdesc = Tools for chezmoi to handle mixed settings and state
-	pkgver = 3.7.1
+	pkgver = 4.0.0
 	pkgrel = 1
 	url = https://github.com/VorpalBlade/chezmoi_modify_manager
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = chezmoi_modify_manager
 	license = GPL-3.0-only
 	makedepends = cargo
 	depends = dbus
-	source = chezmoi_modify_manager-3.7.1.tar.gz::https://static.crates.io/crates/chezmoi_modify_manager/chezmoi_modify_manager-3.7.1.crate
-	sha256sums = 00d01fe9e50b270cb15bcdee92e70933aacfb87a8818c46e1094fdce76534e20
+	source = chezmoi_modify_manager-4.0.0.tar.gz::https://static.crates.io/crates/chezmoi_modify_manager/chezmoi_modify_manager-4.0.0.crate
+	sha256sums = 26b115b8d46e487ca802108eab882b948b806abb9563dc829b0101d7b0ee53b2
 
 pkgname = chezmoi_modify_manager
