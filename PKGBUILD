@@ -1,5 +1,5 @@
 pkgname=xdg-desktop-portal-luminous
-pkgver=0.1.22
+pkgver=0.1.24
 pkgrel=1
 url='https://github.com/waycrate/xdg-desktop-portal-luminous'
 pkgdesc='xdg-desktop-portal backend for wlroots based compositors, providing screenshot and screencast'
@@ -11,7 +11,7 @@ conflicts=("xdg-desktop-portal-luminous-git")
 makedepends=('git' 'ninja' 'meson' 'rust' 'clang')
 source=("${pkgname}-v${pkgver}.tar.gz::https://github.com/waycrate/xdg-desktop-portal-luminous/archive/refs/tags/v${pkgver}.tar.gz")
 options+=(!lto)
-sha256sums=('4498c251bb53a2c12a315573bc17292846e04f85eb561cf2a7c4fbcc1487eb10')
+sha256sums=('bde10b21fe05db1309191f4cfe0ced9dcf933c8c8f441cbab4d05588fa7ba987')
 
 build() {
   cd "${pkgname}-$pkgver"
