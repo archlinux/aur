@@ -1,6 +1,6 @@
 pkgbase = urbackup2-server
 	pkgdesc = Client Server backup system
-	pkgver = 2.5.39
+	pkgver = 2.5.40
 	pkgrel = 1
 	url = http://www.urbackup.org/
 	install = urbackup.install
@@ -23,9 +23,9 @@ pkgbase = urbackup2-server
 	depends = zlib
 	conflicts = urbackup-server
 	backup = etc/default/urbackupsrv
-	source = https://hndl.urbackup.org/Server/2.5.39/urbackup-server-2.5.39.tar.gz
+	source = https://hndl.urbackup.org/Server/2.5.40/urbackup-server-2.5.40.tar.gz
 	source = md5-bytes.patch
-	sha512sums = 72f7486c7303f79acc0924ec4a23e5656af441f36f506b0315d8c0a53d4d20808706f9d598d8f38132455d2c5f143ab4b31d7e668538931345cf13d5b78d2463
+	sha512sums = 425da455efc510db265dfd0e21d3ee7853be3839e50f20443a6ce27af5cb006d215e5d03c0df9782c748ae8d849925fd649b587163f854b8b9ab7a0fb2f7c176
 	sha512sums = 34e25c868cf4572414fbc6c693877127152f9a97edf8865b4263a55cf16f71a5045ba96b1a9af8244ed49c35cab56e3fdb44348d191e9f85e2efb66392907132
 
 pkgname = urbackup2-server

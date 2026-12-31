@@ -1,7 +1,7 @@
 # Maintainer: Nissar Chababy <funilrys at outlook dot com>
 # Ex-Maintainer: K0n24d <konrad AT knauber DOT net>
 pkgname=urbackup2-server
-pkgver=2.5.39
+pkgver=2.5.40
 pkgrel=1
 pkgdesc="Client Server backup system"
 arch=('i686' 'x86_64' 'armv5' 'armv6h' 'armv6' 'armv7h' 'armv7' 'aarch64')
@@ -16,7 +16,7 @@ source=(
     "md5-bytes.patch"
 )
 install='urbackup.install'
-sha512sums=('72f7486c7303f79acc0924ec4a23e5656af441f36f506b0315d8c0a53d4d20808706f9d598d8f38132455d2c5f143ab4b31d7e668538931345cf13d5b78d2463'
+sha512sums=('425da455efc510db265dfd0e21d3ee7853be3839e50f20443a6ce27af5cb006d215e5d03c0df9782c748ae8d849925fd649b587163f854b8b9ab7a0fb2f7c176'
             '34e25c868cf4572414fbc6c693877127152f9a97edf8865b4263a55cf16f71a5045ba96b1a9af8244ed49c35cab56e3fdb44348d191e9f85e2efb66392907132')
 
 CFLAGS="-march=native -O2 -pipe -fstack-protector-strong"
