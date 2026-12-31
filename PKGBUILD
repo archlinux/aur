@@ -1,7 +1,7 @@
 # Maintainer: Pedro Lucas Porcellis <porcellis@eletrotupi.com>
 _npmname=percollate
 pkgname=nodejs-percollate
-pkgver=4.2.3
+pkgver=4.3.0
 pkgrel=1
 pkgdesc="Percollate is a command-line tool that turns web pages into beautifully formatted PDF, EPUB, or HTML files."
 arch=(any)
@@ -11,7 +11,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=(https://registry.npmjs.org/$_npmname/-/$_npmname-$pkgver.tgz)
 noextract=($_npmname-$pkgver.tgz)
-sha256sums=('a14bba93972213434a383de1e1ce720fd53ccf67283179c14f347686ae2c0c90')
+sha256sums=('5d3c9949da181b9d9f2011595434801e730637c6e728920191bdc5c458d87a92')
 options=(!strip)
 
 package() {
