@@ -1,6 +1,6 @@
 pkgbase = herdr-previewd
 	pkgdesc = Decoupled Rust sidecar daemon for secure remote browser previews in Herdr
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://entire.com/et/marang/herdr-previewd
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = herdr-previewd
 	conflicts = herdr-previewd-bin
 	options = !debug
 	options = !lto
-	source = herdr-previewd-0.3.1.tar.gz::https://get.izoone.com/herdr-previewd/v0.3.1/herdr-previewd-ffca5cdc51c29d6334ed798c04dc2ef234352010.tar.gz
-	sha256sums = 7c17a393479e4ce4dba9d1c87ad84bd185de9542157c55a1ae7f22b7516828f5
+	source = herdr-previewd-0.3.2.tar.gz::https://get.izoone.com/herdr-previewd/v0.3.2/herdr-previewd-f31cc1d44502783acc7b86d09e49427d1a220386.tar.gz
+	sha256sums = 7c4bbd9942497a43afa8ee87018e52d965f615cb3902fe76ab5709c45ead300b
 
 pkgname = herdr-previewd

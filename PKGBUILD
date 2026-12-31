@@ -3,9 +3,9 @@
 # and sha256sums from the approved immutable release tag before verification,
 # build, and publication. Placeholders must never reach the AUR.
 pkgname=herdr-previewd
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
-_commit=ffca5cdc51c29d6334ed798c04dc2ef234352010
+_commit=f31cc1d44502783acc7b86d09e49427d1a220386
 pkgdesc="Decoupled Rust sidecar daemon for secure remote browser previews in Herdr"
 arch=('x86_64' 'aarch64')
 url="https://entire.com/et/marang/herdr-previewd"
@@ -23,11 +23,11 @@ optdepends=(
 provides=('herdr-previewd')
 conflicts=('herdr-previewd-bin')
 options=('!debug' '!lto')
-source=("herdr-previewd-$pkgver.tar.gz::https://get.izoone.com/herdr-previewd/v$pkgver/herdr-previewd-ffca5cdc51c29d6334ed798c04dc2ef234352010.tar.gz")
-sha256sums=('7c17a393479e4ce4dba9d1c87ad84bd185de9542157c55a1ae7f22b7516828f5')
+source=("herdr-previewd-$pkgver.tar.gz::https://get.izoone.com/herdr-previewd/v$pkgver/herdr-previewd-f31cc1d44502783acc7b86d09e49427d1a220386.tar.gz")
+sha256sums=('7c4bbd9942497a43afa8ee87018e52d965f615cb3902fe76ab5709c45ead300b')
 
 prepare() {
-  cd "herdr-previewd-ffca5cdc51c29d6334ed798c04dc2ef234352010"
+  cd "herdr-previewd-f31cc1d44502783acc7b86d09e49427d1a220386"
   if [[ "${CARGO_NET_OFFLINE:-false}" != "true" ]]; then
     export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
@@ -35,19 +35,19 @@ prepare() {
 }
 
 build() {
-  cd "herdr-previewd-ffca5cdc51c29d6334ed798c04dc2ef234352010"
+  cd "herdr-previewd-f31cc1d44502783acc7b86d09e49427d1a220386"
   export CARGO_TARGET_DIR=target
   cargo build --release --frozen --bin herdr-previewd
 }
 
 check() {
-  cd "herdr-previewd-ffca5cdc51c29d6334ed798c04dc2ef234352010"
+  cd "herdr-previewd-f31cc1d44502783acc7b86d09e49427d1a220386"
   export CARGO_TARGET_DIR=target
   cargo test --release --frozen --lib
 }
 
 package() {
-  cd "herdr-previewd-ffca5cdc51c29d6334ed798c04dc2ef234352010"
+  cd "herdr-previewd-f31cc1d44502783acc7b86d09e49427d1a220386"
   install -Dm755 target/release/herdr-previewd "$pkgdir/usr/bin/herdr-previewd"
   ln -s herdr-previewd "$pkgdir/usr/bin/herdr-preview"
   install -Dm644 systemd/herdr-previewd.socket "$pkgdir/usr/lib/systemd/user/herdr-previewd.socket"
