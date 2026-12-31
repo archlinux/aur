@@ -1,6 +1,6 @@
 # Maintainer: lee <lee@yizhisec.com>
 #
-# Rendered by .github/workflows/release.yml — 0.6.0 / f02ecfa184005f10621c94d93fed37340a5a5e5dd3c80f9a488fe2274c384af2 are
+# Rendered by .github/workflows/release.yml — 0.7.0 / b9e8ab3ce4451920437d1d7bf0e3dea179b1d433b9c3031b1e220fe775ed8dc5 are
 # substituted with the tag and the checksum of the published release's
 # auto-generated source tarball.
 #
@@ -11,7 +11,7 @@
 # takes a minute or two.
 
 pkgname=inm
-pkgver=0.6.0
+pkgver=0.7.0
 # Resets to 1 with every new pkgver, which is every time this template is
 # rendered — it only ever moves when the same pkgver is repackaged, and that
 # is not something release.yml can do.
@@ -28,7 +28,7 @@ optdepends=(
     'xclip: copy screenshots and transfer RDP files on X11'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f02ecfa184005f10621c94d93fed37340a5a5e5dd3c80f9a488fe2274c384af2')
+sha256sums=('b9e8ab3ce4451920437d1d7bf0e3dea179b1d433b9c3031b1e220fe775ed8dc5')
 
 build() {
     cd "${pkgname}-${pkgver}"
