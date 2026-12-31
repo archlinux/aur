@@ -23,7 +23,7 @@
 #   The data directory holds the library database (reeden.db), settings.json, statistics.hive and cached book resources.
 #   Notes and exports go to the folder configured in the app; the default suggestion is a Reeden subdirectory of the user's Documents folder.
 pkgname='reeden-reader-bin'
-pkgver='2.0.0'
+pkgver='2.1.1'
 pkgrel=1
 pkgdesc='Modern cross-platform ebook reader (prebuilt Debian binary)'
 arch=('x86_64')
@@ -38,7 +38,7 @@ replaces=()
 options=('!strip' '!debug')
 backup=()
 source=('Reeden-linux-x86_64.deb::https://download.reeden.app/Reeden/latest/Reeden-linux-x86_64.deb')
-sha256sums=('955133ead3091a14d6645b371216fc25a89a98c5fbf9927db6baae356aff3f69')
+sha256sums=('67cec9d6b2b7c2cc3b1515b739e65327b23c0b90aaf4045983e63c6cedabe2b5')
 noextract=('Reeden-linux-x86_64.deb')
 
 prepare() {
