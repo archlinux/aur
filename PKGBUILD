@@ -2,8 +2,8 @@
 pkgname=note-gen
 _pkgname=note-gen
 pkgver=0.43.0
-pkgrel=1
-pkgdesc="A cross-platform Markdown note-taking application with AI integration (X11/Wayland compatible)"
+pkgrel=2
+pkgdesc="A local-first Markdown app that helps you collect scattered information and organize it into clear notes with AI."
 arch=('x86_64')
 url="https://github.com/codexu/note-gen"
 license=('GPL-3.0-only')
