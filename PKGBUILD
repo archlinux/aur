@@ -9,7 +9,7 @@
 # sha256sums to its archive, and pkgrel.
 
 pkgname=hyprmasq
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Computer use for Hyprland: an MCP server and tools for per-window screenshots and input'
 arch=(x86_64)
@@ -20,7 +20,7 @@ license=(MIT)
 depends=(ffmpeg glibc "hyprmasq-plugin>=$pkgver" jq libei libxkbcommon sh)
 makedepends=(go)
 source=("hyprmasq-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e2af12f26157a56c72d7e0f8c5050fa2b03067846b8f32baaf6c6cb2c0a27e49')
+sha256sums=('93f24c88e304c8e62a41943b1ca261446b31bf775f0e5636dc3d1f096f6816d7')
 
 # Keeps the modules in $srcdir, uses the installed Go only, and passes makepkg's flags.
 _go() {
