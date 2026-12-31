@@ -1,6 +1,6 @@
 pkgbase = gitflow
 	pkgdesc = A high-performance, type-safe implementation of the Gitflow AVH branching model in Rust.
-	pkgver = 1.0.0_beta.5
+	pkgver = 1.0.0_beta.6
 	pkgrel = 1
 	url = https://github.com/ImKairat-Rust-Lab/gitflow
 	arch = x86_64
@@ -9,10 +9,11 @@ pkgbase = gitflow
 	makedepends = cargo
 	makedepends = git
 	depends = gcc-libs
+	depends = git
 	provides = gitflow
 	conflicts = gitflow
 	options = !lto
-	source = git+https://github.com/ImKairat-Rust-Lab/gitflow.git#tag=v1.0.0-beta.5
+	source = git+https://github.com/ImKairat-Rust-Lab/gitflow.git#tag=v1.0.0-beta.6
 	sha256sums = SKIP
 
 pkgname = gitflow
