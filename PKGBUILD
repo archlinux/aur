@@ -1,8 +1,8 @@
 # Maintainer: Fangru Shao <matrixc7p@gmail.com>
 _pkgname=ant-browser
 pkgname="${_pkgname}-bin"
-pkgver=1.9.15
-_tag=v1.9.15
+pkgver=1.9.18
+_tag=v1.9.18
 pkgrel=1
 pkgdesc="Multi-profile anti-detect browser launcher with proxy management"
 arch=('x86_64')
@@ -25,7 +25,7 @@ options=('!strip' '!debug')
 # 全套 hicolor 图标和 AppStream metainfo，而 tar.gz 只有应用本体；
 # 且 deb 的 data.tar.zst 顶层就是 opt/ 和 usr/share/，正好对应 $pkgdir。
 source=("ant-browser_${pkgver}_amd64.deb::https://github.com/black-ant/Ant-Browser/releases/download/${_tag}/ant-browser_${pkgver}_amd64.deb")
-sha256sums=('5ed7494ff2e26d410298ba1fba9e2b36a60dd6d5426ada91648f39e6d8c204e0')
+sha256sums=('1d1e0639d18c3c1929fbc20799b8ae3c52e5472e0310e0eda9908a1132b74d72')
 
 prepare() {
     # makepkg 通常会把 .deb 当普通归档解开，data.tar.zst 已在 $srcdir；这里再显式
