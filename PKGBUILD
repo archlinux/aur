@@ -2,7 +2,7 @@
 pkgname=python-rclone-python
 _pkgname=${pkgname#python-}
 _name=rclone_python
-pkgver=0.1.28
+pkgver=0.1.29
 pkgrel=1
 pkgdesc="A python wrapper for rclone."
 arch=('any')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=(python python-rich rclone)
 makedepends=(python-build python-installer python-wheel python-setuptools)
 source=("$_name-$pkgver.tar.gz::https://github.com/Johannes11833/rclone_python/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ec26e3a6b07a4726e3041003645059be66a5ea387e9d9979db95850340495ec4')
+sha256sums=('46125f9c3d031379ada713b17d32f5f7502898211ea1fcec61e197bcc453e72c')
 
 build() {
 	cd "$srcdir/$_name-$pkgver"

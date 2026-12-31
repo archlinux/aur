@@ -1,6 +1,6 @@
 pkgbase = python-rclone-python
 	pkgdesc = A python wrapper for rclone.
-	pkgver = 0.1.28
+	pkgver = 0.1.29
 	pkgrel = 1
 	url = https://github.com/Johannes11833/rclone_python
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-rclone-python
 	depends = python
 	depends = python-rich
 	depends = rclone
-	source = rclone_python-0.1.28.tar.gz::https://github.com/Johannes11833/rclone_python/archive/refs/tags/v0.1.28.tar.gz
-	sha256sums = ec26e3a6b07a4726e3041003645059be66a5ea387e9d9979db95850340495ec4
+	source = rclone_python-0.1.29.tar.gz::https://github.com/Johannes11833/rclone_python/archive/refs/tags/v0.1.29.tar.gz
+	sha256sums = 46125f9c3d031379ada713b17d32f5f7502898211ea1fcec61e197bcc453e72c
 
 pkgname = python-rclone-python
