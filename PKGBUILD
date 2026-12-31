@@ -5,15 +5,16 @@
 pkgname=ombi-bin
 _pkgname="${pkgname%-bin}"
 pkgver=4.53.10
-pkgrel=1
+pkgrel=2
 pkgdesc='A media request tool that automatically syncs with your media servers'
 arch=(x86_64 aarch64 armv7h)
 url='https://ombi.io'
 license=('GPL-2.0-or-later')
 depends=(
-  gcc-libs
-  glibc
-  zlib
+  glibc     # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, librt.so.1
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
+  zlib      # libz.so.1
 )
 optdepends=(
   'jellyfin-server: The Free Software Media System'
