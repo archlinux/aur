@@ -15,6 +15,7 @@ conflicts=("${_pkgname}")
 options=(!strip)
 depends=('libstdc++'
          'hicolor-icon-theme')
+checkdepends=('desktop-file-utils')
 install="${_pkgname}.install"
 source=("${url}/releases/download/v${pkgver}/${_pkgname}_v${pkgver}_linux-x64.tar.gz"
 	"${_pkgname}.install"
