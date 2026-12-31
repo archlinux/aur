@@ -1,7 +1,7 @@
 # Maintainer: Amin Vakil <info AT aminvakil DOT com>
 # Contributor: Martino Pilia <martino.pilia@gmail.com>
 pkgname=hadolint
-pkgver=2.19.0
+pkgver=2.20.0
 pkgrel=1
 pkgdesc='Dockerfile linter, validate inline bash, written in Haskell'
 url='https://github.com/hadolint/hadolint/'
@@ -14,7 +14,7 @@ source=(
     "https://hackage.haskell.org/packages/archive/${pkgname}/${pkgver}/${pkgname}-${pkgver}.tar.gz"
     "stack.yaml"
 )
-sha256sums=('5853cf91382fe9f9e4cd247fed33843094384458eab92a678bf0f2f839252273'
+sha256sums=('1e1fba01bc7825a167ad57f9fea7701811f5a532c1e47d693d9e70d1aa8984bd'
             'a503df3f3bce126f925a58e11cb75d7840e50e2e25337794bfeee343c94c665d')
 
 build() {
