@@ -1,0 +1,18 @@
+pkgbase = xfig-qt
+	pkgdesc = A QT6 interactive drawing tool
+	pkgver = 1.0.0_rc1
+	pkgrel = 1
+	url = https://github.com/FabianHassler/xfig-qt
+	arch = x86_64
+	license = LicenseRef-Xfig
+	makedepends = cmake
+	depends = qt6-svg
+	depends = qt6-webengine
+	depends = hicolor-icon-theme
+	depends = fig2dev
+	provides = xfig
+	conflicts = xfig
+	source = xfig-qt-1.0.0_rc1.tar.gz::https://github.com/FabianHassler/xfig-qt/archive/refs/tags/v1.0.0-rc1.tar.gz
+	sha256sums = 8dc76608e3f86bd9ebf707995938ae87dcb1938737d47ede8b111d428a5ad726
+
+pkgname = xfig-qt
