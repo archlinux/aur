@@ -1,8 +1,9 @@
 pkgbase = fileconverter
 	pkgdesc = Right-click file conversion for your Linux file manager (ffmpeg / ImageMagick / LibreOffice)
 	pkgver = 1.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AlexDevFlow/Media-Converter
+	install = fileconverter.install
 	arch = any
 	license = GPL-3.0-or-later
 	makedepends = python-build
