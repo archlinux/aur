@@ -1,0 +1,16 @@
+pkgbase = python-ztchooks
+	pkgdesc = Hook verification for hooks fired from ZeroTier central
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/zerotier/ztchooks-py
+	arch = any
+	license = MPL-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	makedepends = python-wheel
+	depends = python
+	source = https://files.pythonhosted.org/packages/source/z/ztchooks/ztchooks-0.1.1.tar.gz
+	sha256sums = f6cd5ebb3cf372832b7070f961365664490a8aa85b6c1857149f5c60ffa65f56
+
+pkgname = python-ztchooks
