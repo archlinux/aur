@@ -5,8 +5,8 @@ _appauthor="BrianPugh"
 _appname="autoregistry"
 
 pkgname="python-${_appname}"
-pkgver=1.3.1
-pkgrel=2
+pkgver=1.4.0
+pkgrel=1
 pkgdesc="Automatic registry design-pattern library for mapping string names to code functionality."
 
 _pypi_package=${pkgname##python-}
@@ -24,7 +24,7 @@ depends=('python' 'python-pydantic' 'python-pydantic-core')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${_pypi_version}.tar.gz")
-sha256sums=('3110c5054fd6fb1f972c7adbfc9df8cfa49ab3ce6c90c0d465625db310a3cb6d')
+sha256sums=('f076a3e3d000322b95eb8d786d2c77171dffc302962735a12b8ac178700b7c63')
 
 
 build() {
