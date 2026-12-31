@@ -1,6 +1,6 @@
 pkgbase = shisa
 	pkgdesc = App lock for KDE Plasma 6 on Wayland: hides private windows and gates launches via fanotify
-	pkgver = 0.1.16
+	pkgver = 0.1.17
 	pkgrel = 1
 	url = https://github.com/RiverOnVenus/Shisa
 	install = shisa.install
@@ -21,7 +21,7 @@ pkgbase = shisa
 	optdepends = noto-fonts-cjk: Chinese UI font
 	optdepends = kconfig: hide the notifications of locked apps (kwriteconfig6)
 	options = !lto
-	source = https://github.com/RiverOnVenus/Shisa/releases/download/v0.1.16/shisa-0.1.16.tar.gz
-	sha256sums = 8573f45cb7acde122e130d544853779080d584675e37d74dbf684162c823155e
+	source = https://github.com/RiverOnVenus/Shisa/releases/download/v0.1.17/shisa-0.1.17.tar.gz
+	sha256sums = 948be5d7d5599dd4cea568e1a2f47b98626e0a5cf7a32151841d24b76343ac56
 
 pkgname = shisa

@@ -1,6 +1,6 @@
 # Maintainer: RiverOnVenus <aur@zhui.dev>
 pkgname=shisa
-pkgver=0.1.16
+pkgver=0.1.17
 pkgrel=1
 pkgdesc='App lock for KDE Plasma 6 on Wayland: hides private windows and gates launches via fanotify'
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=(
 )
 install=shisa.install
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('8573f45cb7acde122e130d544853779080d584675e37d74dbf684162c823155e')
+sha256sums=('948be5d7d5599dd4cea568e1a2f47b98626e0a5cf7a32151841d24b76343ac56')
 # wayland-backend's C log shim fails to link from GCC LTO objects under rust-lld.
 options=('!lto')
 

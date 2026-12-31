@@ -88,9 +88,10 @@ You can stop the services before removing:
   sudo systemctl disable --now shisad.service
   systemctl --user disable --now shisa-agent.service
 
-Configuration under /etc/shisa/ is kept.
-The shisa-lock account is not removed automatically. To delete it:
+Configuration under /etc/shisa/ and folder registrations under /var/lib/shisa-folders/ are kept.
+The shisa-lock account is not removed automatically. To remove leftovers after stopping services and releasing mounts:
 
+  sudo rm -rf /etc/shisa /var/lib/shisa-folders
   sudo userdel shisa-lock
 EOT
 }
