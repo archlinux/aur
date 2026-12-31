@@ -1,6 +1,6 @@
 pkgbase = python-sphinxcontrib-spelling
 	pkgdesc = Spelling checker for Sphinx
-	pkgver = 9.3.1
+	pkgver = 9.3.2
 	pkgrel = 1
 	url = https://sphinxcontrib-spelling.readthedocs.io/
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-sphinxcontrib-spelling
 	makedepends = python-hatch-vcs
 	depends = python-sphinx
 	depends = python-pyenchant
-	source = git+https://github.com/sphinx-contrib/spelling.git#tag=9.3.1
-	sha256sums = 46fab487ac97a9eaf02389748337307d80ba5eaddfb311807938c402c6f0681d
+	source = git+https://github.com/sphinx-contrib/spelling.git#tag=9.3.2
+	sha256sums = 006e18ac6cc4d472c62a5246823b9001a7023f4990a43c054760d21f7b78c140
 
 pkgname = python-sphinxcontrib-spelling
