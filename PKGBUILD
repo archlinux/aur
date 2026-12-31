@@ -1,12 +1,12 @@
 # Maintainer: Emanuele Sparvoli <sparvoli@gmail.com>
 pkgname=infopanel-bin
 pkgver=0.4.9
-pkgrel=1
+pkgrel=2
 pkgdesc="Hardware monitoring dashboards for desktop overlays, USB LCD panels and web browsers"
 arch=('x86_64')
 url="https://github.com/emaspa/InfoPanel-linux"
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'zlib' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxcursor' 'libxext' 'libxi' 'libxrandr' 'libjpeg-turbo')
+depends=('glibc' 'libgcc' 'libstdc++' 'zlib' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxcursor' 'libxext' 'libxi' 'libxrandr' 'libjpeg-turbo')
 optdepends=('ffmpeg: video and RTSP display items'
             'smartmontools: SMART drive health sensors'
             'pipewire-pulse: audio spectrum plugin (or pulseaudio)')
