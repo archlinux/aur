@@ -1,11 +1,11 @@
 pkgbase = savesync-desktop-bin
 	pkgdesc = Cloud saves for Steam, Switch emulators, recomps and repacks, with a history on your own SaveSync server (upstream binary)
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/savesync-app/savesync-desktop
 	arch = x86_64
 	license = MIT
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = fontconfig
 	depends = hicolor-icon-theme
