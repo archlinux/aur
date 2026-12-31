@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Read-only evidence ledger for the Linux host. Native kernel readers, eBPF event windows, zero external wrappers. Boring and serious."
 
-pkgver=80.9.0
+pkgver=80.10.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,11 +31,11 @@ _asset="${_gitname}-${_gitversion}-${_barch[0]}.tar.gz"
 
 source=("USAGE-${pkgver}.md::${_ghurlraw}/docs/USAGE.md")
 source_x86_64=("${_ghurl}/releases/download/${_gitversion}/${_asset}"{,.b3sum,.sha512sum,.shake256})
-sha256sums=('9ea49452ae18c48921a457767ef02698ae0632ea3ce7496ed22c4aad1c650567')
-sha256sums_x86_64=('5021f281daf55feb7bc6b39c0792a8f7a7bc6f4aa19ee0b9d66f76503631c73d'
-                   '899644d429651b7cdcc94a4dcabed92ff9c7a8cc3ac74e35585158eeee330cca'
-                   'bb9e4c687ebe299b17844018864a140b1b25684c26e3fcda6af9e3957d610356'
-                   'cfe4ad4463304e0a4029fc961e81560d67dd5c7212341ddf40388f613e66546c')
+sha256sums=('11c3f2a83d752652baa67989000a140ebe74de69e6ab4425302537fd08e02a84')
+sha256sums_x86_64=('a56f1802d7c70abbc91a4e84456391f864480637e905515036faf8439fd5e7b9'
+                   '63fab4190b0cb4cc1c8a5bcd74a32b54f64175c6ffb0ed6d2fa58a9f955ba581'
+                   'b6cb7e2823a0d9cace14d53457fe7c3539af752779d6b742ae60927c97158f63'
+                   'aed53b542c8e91b673446ee954cfa1662be8a82f3f100aded4bf1106f70c5987')
 
 
 verify() {
