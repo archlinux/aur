@@ -1,13 +1,13 @@
 pkgbase = php-phalcon
 	pkgdesc = Web framework delivered as a C-extension for PHP
 	pkgver = 5.25.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://phalcon.io
 	arch = x86_64
 	arch = i686
 	license = BSD-3-Clause
 	depends = php>=8.5
-	depends = php<8.6
+	depends = php<8.7
 	backup = etc/php/conf.d/phalcon.ini
 	source = cphalcon-5.25.0.tar.gz::https://github.com/phalcon/cphalcon/archive/refs/tags/v5.25.0.tar.gz
 	b2sums = ba87ac8623608ff17c1bb4512b111e808ad612895ef6365d484dfd884f173d8d19401758079bcbdd29987d9a74da3cf9ee0f0c5e9fb7661a738546e8936a1cb3
