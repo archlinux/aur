@@ -4,7 +4,7 @@ pkgname=(
   'piko-gui'
 )
 pkgbase=piko
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
@@ -27,7 +27,7 @@ makedepends=(
 )
 checkdepends=('desktop-file-utils')
 source=("git+https://github.com/guinux/piko.git#tag=v$pkgver")
-sha256sums=('563ca5b24f22345b2db529a5d8ec2ad4895b307669091bd10e162254930c258a')
+sha256sums=('b7f16270999e0cd5827a0984d4f3346fb8764e5fe5ad4ac353f8b6d0a0ef0e84')
 
 prepare() {
   cd "$pkgbase"
@@ -41,6 +41,7 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   export ZSTD_SYS_USE_PKG_CONFIG=1
   export CARGO_TARGET_DIR=target
+  export CARGO_PROFILE_RELEASE_LTO=fat
   just build --frozen
 }
 
@@ -53,7 +54,7 @@ package_piko() {
   pkgdesc+=" (CLI)"
 
   cd "$pkgbase"
-  just destdir="$pkgdir" _piko-copy
+  just destdir="$pkgdir" piko-copy
 
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
@@ -68,7 +69,7 @@ package_piko-gui() {
   )
 
   cd "$pkgbase"
-  just destdir="$pkgdir" _gui-copy _daemon-copy _updates-copy
+  just destdir="$pkgdir" gui-copy daemon-copy updates-copy
 
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
