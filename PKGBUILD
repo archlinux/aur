@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Screenshot app: in-session screenshots, with scrolling and much more"
 
-pkgver=1.0.8
+pkgver=1.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,7 +28,7 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname^}-${pkgver}-${arch[0]}.tar.gz")
 sha256sums=('95a9d275f18f3ea46fbe3b0c68aaad653304f8cbbe135644966836ad5f898c9c')
-sha256sums_x86_64=('4187b04ef749767609eb8157be140c3915f705eb40567c5ad1beee2ed594e497')
+sha256sums_x86_64=('f1edbd8126a8410540adc6af3d0f7e1cc84bbb50bbb3061ffa6c4a8ddc657ff9')
 
 
 package() {
