@@ -10,9 +10,7 @@ pkgbase = computer-use-linux
 	checkdepends = python-gobject
 	makedepends = cargo
 	source = computer-use-linux-0.7.81.tar.gz::https://github.com/agent-sh/computer-use-linux/archive/refs/tags/v0.7.81.tar.gz
-	source = gnome-indicator-test.patch
 	sha256sums = c1d466e394a462975b62a26f0ac48316cbc7dd554d9e3cc15a42cb601c86a33e
-	sha256sums = 3ee3fdbc16683dff37f012ae0f2a73954db3da3c67a226a1ee3776a811e1bf0d
 
 pkgname = computer-use-linux
 	depends = at-spi2-core

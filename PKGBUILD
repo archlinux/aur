@@ -10,18 +10,14 @@ url="https://github.com/agent-sh/computer-use-linux"
 license=('MIT')
 makedepends=('cargo')
 checkdepends=('dbus' 'python-gobject')
-source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
-        'gnome-indicator-test.patch')
-sha256sums=('c1d466e394a462975b62a26f0ac48316cbc7dd554d9e3cc15a42cb601c86a33e'
-            '3ee3fdbc16683dff37f012ae0f2a73954db3da3c67a226a1ee3776a811e1bf0d')
+source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('c1d466e394a462975b62a26f0ac48316cbc7dd554d9e3cc15a42cb601c86a33e')
 
 _uuid=computer-use-linux@avifenesh.dev
 
 prepare() {
     cd "${pkgbase}-${pkgver}"
     export RUSTUP_TOOLCHAIN=stable
-
-    patch -Np1 -i "${srcdir}/gnome-indicator-test.patch"
 
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
