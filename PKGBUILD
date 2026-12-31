@@ -1,9 +1,9 @@
 pkgname=blood-lang
-pkgver=0.0.28
+pkgver=0.0.29
 pkgrel=1
 # The Blood compiler is written in Blood. This is the release that upstream pins
 # in .github/release/seed.json to compile pkgver. The package does not install it.
-_seedver=0.0.27
+_seedver=0.0.28
 pkgdesc="Stupidly fast language for building anything"
 arch=('x86_64')
 url="https://github.com/anomalyco/blood"
@@ -22,8 +22,8 @@ source=(
   "${url}/archive/refs/tags/v${pkgver}.tar.gz"
   "${url}/releases/download/v${_seedver}/blood-${_seedver}-linux-x86_64.tar.gz"
 )
-sha256sums=('e17887a617fc51a5b75e21d86ca3c5bb9fe53cf51bafbd142d64c20af16fdb31'
-            'cf8ed8424b7a6bf28425c3464ba9f4d4c005bd0a3c424a14df612ece0e28878a')
+sha256sums=('7888c8ed824b428aee3eeeff40754e1618f5a4b77b852f610d4ddfe52d5d0a82'
+            '6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b')
 
 prepare() {
   # Stop if the seed is not the file that upstream pins for this release.
@@ -33,14 +33,13 @@ prepare() {
 build() {
   cd "blood-${pkgver}"
   export HOME="${srcdir}/home" XDG_CACHE_HOME="${srcdir}/home/.cache" XDG_STATE_HOME="${srcdir}/home/.local/state"
-  export BLOOD_STD_STORE=0 BLOOD_OBJ_CACHE=0
+  export BLOOD_STD_STORE=0 BLOOD_OBJ_CACHE="${BLOOD_OBJ_CACHE:-0}"
   local out="${srcdir}/out"
   mkdir -p "$HOME" "$out"
 
   sh tools/stage-bootstrap-ws.sh "${srcdir}/compiler" .
   cd "${srcdir}/compiler"
   "${srcdir}/blood" --db "${srcdir}/compiler-db" build ${BLOOD_BUILD_FLAGS} blood.drive.main -o "${out}/blood"
-  strip --strip-all "${out}/blood"
   "${out}/blood" build --std-store "${out}/std-store"
 
   mkdir -p "${srcdir}/dev/pkg" "${srcdir}/dev/apps"
@@ -50,7 +49,9 @@ build() {
   cp -a "../blood-${pkgver}/apps/bdev" apps/
   echo 'Workspace { members: ["std", "pkg/binfmt", "pkg/tar", "apps/bdev"] }' > workspace.blood
   "${out}/blood" --db "${srcdir}/dev-db" build ${BLOOD_BUILD_FLAGS} bdev.main -o "${out}/blood-dev"
-  strip --strip-all "${out}/blood-dev"
+  if [[ "${BLOOD_BUILD_FLAGS:-}" != --dev ]]; then
+    strip --strip-all "${out}/blood" "${out}/blood-dev"
+  fi
 
   cd "${srcdir}/blood-${pkgver}"
   sh tools/stage-compiler-share.sh --stage --root . --version "$pkgver" \
