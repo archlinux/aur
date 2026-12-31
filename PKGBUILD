@@ -1,6 +1,6 @@
 # Maintainer: CastSound Team <ci@castsound.app>
 pkgname=castsound-bin
-pkgver=1.0.43
+pkgver=1.0.44
 pkgrel=1
 pkgdesc="Turn your smartphone into complete PC peripherals (speaker, mic, webcam) with ultra-low latency"
 arch=('x86_64' 'aarch64')
@@ -8,22 +8,27 @@ url="https://castsound.app"
 license=('custom')
 provides=('castsound')
 conflicts=('castsound')
-depends=('alsa-lib' 'gtk3' 'libpulse' 'pipewire' 'ffmpeg')
+depends=('alsa-lib' 'gtk3' 'libpulse' 'ffmpeg')
 optdepends=(
+  'pipewire: Native PipeWire virtual microphone and camera support'
   'pipewire-pulse: PulseAudio compatibility via PipeWire'
   'v4l2loopback-dkms: Virtual camera streaming support'
 )
 source=('.managed_by_aur')
 sha256sums=('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
-source_x86_64=("CastSound-1.0.43-linux-x86_64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-1.0.43-linux-x86_64.tar.gz")
-source_aarch64=("CastSound-1.0.43-linux-aarch64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-1.0.43-linux-aarch64.tar.gz")
-sha256sums_x86_64=('870738589a8072e74d1db3842148d5616542474629542e0491f8820c017e0854')
-sha256sums_aarch64=('a54277d7d4873b6fb15c545d671816e4e992303141ff87244fae558e23f43f12')
+source_x86_64=("CastSound-1.0.44-linux-x86_64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-1.0.44-linux-x86_64.tar.gz")
+source_aarch64=("CastSound-1.0.44-linux-aarch64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-1.0.44-linux-aarch64.tar.gz")
+sha256sums_x86_64=('bf6b58e61be806b88bb0450fee70b4d602b64bd6eb04b993d77347f36358590f')
+sha256sums_aarch64=('1cce18367e83d39f2bb8f55f630c9a475c3be65592baaca2f45d3b06378f6eeb')
 
 package() {
   cd "${srcdir}"
 
   install -Dm755 castsound "${pkgdir}/usr/bin/castsound"
+  if [[ -f libcastsound_pipewire.so ]]; then
+    install -Dm755 libcastsound_pipewire.so \
+      "${pkgdir}/usr/lib/castsound/libcastsound_pipewire.so"
+  fi
 
   # USB cable streaming (AOA): udev ACL for Android phones (USB class 00).
   install -Dm644 99-castsound-usb.rules \
@@ -47,8 +52,7 @@ package() {
     fi
   done
 
-  # LICENSE must be provided by the product owner (see
-  # docs/plans/desktop-distribution-manual-steps.md). The build fails here
+  # LICENSE must be provided by the product owner. The build fails here
   # intentionally if it is missing, so the package is not published without it.
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
