@@ -4,16 +4,17 @@
 # sha256sums for each cli-v<version> tag and pushes the result to the AUR. Releasing is only:
 # bump cli/package.json, tag cli-v<version>, push the tag.
 pkgname=smallhours-dev
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="smallhours: developer CLI for Small Hours Games (dev.smallhours.se)"
 arch=('any')
 url="https://github.com/small-hours-games/smallhours/tree/main/cli"
 license=('MIT')
 depends=('nodejs>=22')
-optdepends=('qrencode: QR code for the phone link in smallhours play')
+optdepends=('qrencode: QR codes for the phone links'
+            'android-tools: measure games on a TV with smallhours bench')
 source=("https://github.com/small-hours-games/smallhours/releases/download/cli-v$pkgver/smallhours-cli-$pkgver.tar.gz")
-sha256sums=('2bd7e593b2dd0913770c014709b766d53ede20d8786291d6e8e6439f35b6f6f8')
+sha256sums=('d4441b9d1d379380dfdf710f02b4e9cc020bd03743d3ebf4171fbc241775348b')
 
 package() {
   cd "smallhours-cli-v$pkgver/cli"
