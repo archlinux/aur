@@ -2,7 +2,7 @@
 # Builds soroi-sheets from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-sheets
 _app=soroi-sheets
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Sheets: spreadsheets with formulas and tabs on this computer, with optional Soroi sync"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('xdg-utils: open the Soroi sign-in in the browser'
             'zenity: open and save CSV files')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('e2137dfa4c82988bf208a956014e6a85a192c29d50269ab16ad2c0bee5f68fe8')
+sha256sums=('c8078e20ff4818c2e3e762c0a0d6f4819bbe211f68b17c3eaa9a2e5fb5dfd2df')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
