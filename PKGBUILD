@@ -2,7 +2,7 @@
 # Builds beacon from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-beacon
 _app=beacon
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 pkgdesc="A fast keyboard launcher: apps, calculator, system commands and Claude, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('claude-code: ask Claude from the launcher' 'wl-clipboard: copy resu
 makedepends=('cargo')
 conflicts=('beacon')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('04fad4b3caec99661a24d0e546a73e87453def955baa66673182a1a209695d47')
+sha256sums=('f140b7602aa9573313f6835c1b8fe75c250c303f6cde66c67af4d7bb61784cc0')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = soroi-beacon
 	pkgdesc = A fast keyboard launcher: apps, calculator, system commands and Claude, with Rosé Pine themes
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = soroi-beacon
 	optdepends = noto-fonts-emoji: emoji picker
 	optdepends = xdotool: paste emojis on X11
 	conflicts = beacon
-	source = soroi-beacon-0.8.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/beacon-v0.8.2.tar.gz
-	sha256sums = 04fad4b3caec99661a24d0e546a73e87453def955baa66673182a1a209695d47
+	source = soroi-beacon-0.8.3.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/beacon-v0.8.3.tar.gz
+	sha256sums = f140b7602aa9573313f6835c1b8fe75c250c303f6cde66c67af4d7bb61784cc0
 
 pkgname = soroi-beacon
