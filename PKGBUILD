@@ -5,7 +5,7 @@ _gitname=atmosphera
 pkgname=atmosphera-git
 _release_ver=0.12.0.r0
 pkgver=0.6.0.r0.g0000000
-pkgrel=20
+pkgrel=21
 install=atmosphera-git.install
 pkgdesc="Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell (git version)"
 arch=('any')
@@ -41,6 +41,7 @@ optdepends=(
   'qt6-mangowcqml: mangowc IPC integration (workspaces, windows, session config)'
   'keyd: hardware-level keyboard remapping (bindings environments)'
   'xremap-niri-bin: session-level app-scoped keymaps (macos bindings)'
+  'wtype: clipboard auto-paste, and close-tab and special characters in the macos bindings'
   'qt6-5compat: required by some registry plugins (e.g. cookie-clock)'
   'qt6-websockets: required by some registry plugins (e.g. hassio)'
   'xdg-desktop-portal-gnome: screencast / screen-sharing support (niri cannot use -wlr)'
