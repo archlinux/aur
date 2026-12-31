@@ -1,7 +1,7 @@
 pkgbase = cssh
 	pkgdesc = Cluster Secure Shell/Copy based on libssh, for managing clusters in parallel
 	pkgver = 0.0.1.r36.gf66584f
-	pkgrel = 1
+	pkgrel = 2
 	url = https://git.andreasbaumann.cc/cgit/cssh/
 	arch = i486
 	arch = i686
@@ -19,7 +19,7 @@ pkgbase = cssh
 	depends = libssh
 	depends = ncurses
 	provides = cscp
-	source = git+https://git.andreasbaumann.cc/cgit/cssh#branch=master
-	sha256sums = SKIP
+	source = git+https://git.andreasbaumann.cc/cgit/cssh#commit=f66584f1cd1823a76b8a2dc8b053f5ecc6422b33
+	sha256sums = a76f638e339f51913208ebb1a12dcba3aacddffa8eb32b57a817cec8e9492d32
 
 pkgname = cssh

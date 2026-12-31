@@ -1,7 +1,8 @@
 # Maintainer: Andreas Baumann <mail at andreasbaumann dot cc>
 pkgname=cssh
 pkgver=0.0.1.r36.gf66584f
-pkgrel=1
+pkgrel=2
+_commit=f66584f1cd1823a76b8a2dc8b053f5ecc6422b33
 pkgdesc="Cluster Secure Shell/Copy based on libssh, for managing clusters in parallel"
 arch=('i486' 'i686' 'pentium4' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
 url="https://git.andreasbaumann.cc/cgit/cssh/"
@@ -10,8 +11,8 @@ depends=('libssh' 'ncurses')
 makedepends=('git' 'cmake' 'gengetopt')
 checkdepends=('openssh' 'inetutils')
 provides=('cscp')
-source=("git+https://git.andreasbaumann.cc/cgit/cssh#branch=master")
-sha256sums=('SKIP')
+source=("git+https://git.andreasbaumann.cc/cgit/cssh#commit=${_commit}")
+sha256sums=('a76f638e339f51913208ebb1a12dcba3aacddffa8eb32b57a817cec8e9492d32')
 
 pkgver() {
 	cd "$pkgname"
@@ -26,10 +27,10 @@ build() {
 }
 
 check() {
-	# CsshFunctional needs a real SSH identity for ssh_userauth_publickey_auto() to offer; the build user's $HOME starts with none.
-	mkdir -p "$HOME/.ssh"
-	[ -f "$HOME/.ssh/id_rsa" ] || ssh-keygen -t rsa -b 2048 -f "$HOME/.ssh/id_rsa" -N "" -q
-	ctest --test-dir build --output-on-failure
+	# libssh ignores $HOME when looking for keys, so offer a throwaway one through a private agent.
+	rm -f "$srcdir/test_key" "$srcdir/test_key.pub"
+	ssh-keygen -q -t rsa -b 2048 -N "" -f "$srcdir/test_key"
+	ssh-agent -T sh -c 'ssh-add -q "$1" && ctest --test-dir build --output-on-failure' sh "$srcdir/test_key"
 }
 
 package() {
