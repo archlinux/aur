@@ -1,9 +1,9 @@
-# Maintainer: sphekes <sphekes@qq.com>
+# Maintainer: Sphekes <sphekes@outlook.com>
 
 pkgname=edex-ui-revive-bin
 _pkgname=edex-ui-revive
 pkgver=3.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Modernized sci-fi fullscreen terminal emulator and system monitor (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Sphekes/edex-ui-revive'
@@ -51,24 +51,24 @@ source=(
   "${_license}::https://raw.githubusercontent.com/Sphekes/edex-ui-revive/v${pkgver}/LICENSE"
 )
 source_x86_64=(
-  "${_pkgname}-${pkgver}-amd64.deb::${url}/releases/download/v${pkgver}/eDEX-UI-Linux-amd64.deb"
+  "${_pkgname}-${pkgver}-${pkgrel}-amd64.deb::${url}/releases/download/v${pkgver}/eDEX-UI-Linux-amd64.deb"
 )
 source_aarch64=(
-  "${_pkgname}-${pkgver}-arm64.deb::${url}/releases/download/v${pkgver}/eDEX-UI-Linux-arm64.deb"
+  "${_pkgname}-${pkgver}-${pkgrel}-arm64.deb::${url}/releases/download/v${pkgver}/eDEX-UI-Linux-arm64.deb"
 )
 noextract=(
-  "${_pkgname}-${pkgver}-amd64.deb"
-  "${_pkgname}-${pkgver}-arm64.deb"
+  "${_pkgname}-${pkgver}-${pkgrel}-amd64.deb"
+  "${_pkgname}-${pkgver}-${pkgrel}-arm64.deb"
 )
 sha256sums=(
   'c7a0aa21111f275417cfbe22102b6ae24d78d6c79d8ca34bf64a9febb92e074a'
   'c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f'
 )
 sha256sums_x86_64=(
-  'eef69cd93dbbda1078a776d6163e536f67b1d03f6756ffce1951fe58f6095b45'
+  '47902bb920e7002bb890caa814cb9c4cbb946aa079f64cc1aa401a3ca83f6a3f'
 )
 sha256sums_aarch64=(
-  '03e1d6f81fa527222fa3dc918c5d5bb4d523b573bd0b3473f28810ab53573f95'
+  '920347f635da3a05f0fe78766e38e097910d2371f77f6b739129f9e033fd6a30'
 )
 
 prepare() {
@@ -81,7 +81,7 @@ prepare() {
       return 1
       ;;
   esac
-  deb_file="${_pkgname}-${pkgver}-${deb_arch}.deb"
+  deb_file="${_pkgname}-${pkgver}-${pkgrel}-${deb_arch}.deb"
 
   rm -rf deb extracted
   mkdir -p deb extracted
