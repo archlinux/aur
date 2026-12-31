@@ -1,0 +1,6 @@
+*
+!.gitignore
+!.SRCINFO
+!PKGBUILD
+!nautilus.portal
+!xdg-desktop-portal-nautilus.install

@@ -1,0 +1,18 @@
+post_install() {
+  cat <<'EOF'
+
+==> xdg-desktop-portal-nautilus
+==>
+==> To use Nautilus as your default file chooser,
+==> create a desktop-specific portal configuration:
+==>
+==>   ~/.config/xdg-desktop-portal/<desktop>-portals.conf
+==>
+==> Add the following contents:
+==>
+==>   [preferred]
+==>   org.freedesktop.impl.portal.FileChooser=nautilus
+==>
+
+EOF
+}

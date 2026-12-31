@@ -1,0 +1,13 @@
+pkgbase = xdg-desktop-portal-nautilus
+	pkgdesc = XDG Desktop Portal configuration to use Nautilus as file chooser
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/flatpak/xdg-desktop-portal
+	arch = any
+	license = GPL-3.0-or-later
+	depends = nautilus
+	depends = xdg-desktop-portal
+	source = nautilus.portal
+	sha256sums = 1de047a54bb20aef5a46f621aeeb6fec3512554b34a110385c39c9ce8c35887b
+
+pkgname = xdg-desktop-portal-nautilus
