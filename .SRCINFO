@@ -13,6 +13,7 @@ pkgbase = citadel
 	depends = gtk3
 	depends = hicolor-icon-theme
 	optdepends = poppler: PDF covers
+	options = !lto
 	source = citadel-0.9.1.tar.gz::https://github.com/everydaythingssoftware/citadel/archive/refs/tags/v0.9.1.tar.gz
 	b2sums = 94000918bfd4cde436219a9b7f9b26b1949ac43f89984bab931a22d721a5d399ba66dc36201d1eedad944f59e2225c3696cdb48168b582da8b02922c978a1457
 
