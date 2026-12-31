@@ -13,7 +13,7 @@ arch=('x86_64' 'aarch64')
 license=('MIT')
 depends=('openssl' 'hicolor-icon-theme'
     # base
-    'dbus' 'gcc-libs' 'glibc'
+    'dbus' 'glibc' 'libgcc'
     # gtk4
     'glib2' 'cairo' 'dconf' 'gtk4'
     # restart task
