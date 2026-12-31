@@ -1,7 +1,7 @@
 # Maintainer: vii <coderdayton14 at gmail dot com>
 
 pkgname=nightcap
-pkgver=0.7.3
+pkgver=0.7.4
 pkgrel=1
 pkgdesc='Android x86-64 Roblox compatibility runtime for Linux'
 arch=('x86_64')
@@ -12,18 +12,19 @@ depends=(
   'curl'
   'ffmpeg'
   'fontconfig'
-  'gcc-libs'
   'glib2'
   'glibc'
   'gtk4'
   'hicolor-icon-theme'
   'libadwaita'
   'libelf'
+  'libgcc'
   'libglvnd'
   'libplacebo'
   'libpng'
   'libsecret'
   'libsoup3'
+  'libstdc++'
   'libutf8proc'
   'libyaml'
   'minizip'
