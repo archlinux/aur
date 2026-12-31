@@ -1,24 +1,19 @@
 pkgbase = r-future.callr
-	pkgdesc = Implementation of the Future API on top of the callr package
-	pkgver = 1.0.0
-	pkgrel = 1
+	pkgdesc = Parallel Future Backend using 'callr'
+	pkgver = 1.0.2
+	pkgrel = 3
 	url = https://cran.r-project.org/package=future.callr
 	arch = any
-	license = LGPL-2.1-or-later
-	checkdepends = r-globals
+	license = Apache
 	checkdepends = r-future.apply
 	checkdepends = r-listenv
-	checkdepends = r-markdown
-	checkdepends = r-r.rsp
-	depends = r
-	depends = r-future>=1.33.0
-	depends = r-callr>=2.0.3
-	optdepends = r-globals
+	depends = r-callr
+	depends = r-future
+	depends = r-parallelly
 	optdepends = r-future.apply
 	optdepends = r-listenv
-	optdepends = r-markdown
-	optdepends = r-r.rsp
-	source = https://cran.r-project.org/src/contrib/future.callr_1.0.0.tar.gz
-	b2sums = d83641f2b524dabdc2cd37e324f230614ac570d6e80a1b67dcf98da7168b44b35f5c41a628badc06ff85cbf210b0a68f4bd504e01a21d8fde200d6b5ad30db5d
+	source = https://cran.r-project.org/src/contrib/future.callr_1.0.2.tar.gz
+	md5sums = 647fc3b3b6626a8c51ae95af903128aa
+	b2sums = d4d656c661fb913016b45440b7189ea4b900d8b7fdda40c9bafc321ccec3a7dfd7580145beb414cf8a7adf16aa53aef610d6d3df7a290f44e70c4abd5876aa1a
 
 pkgname = r-future.callr
