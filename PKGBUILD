@@ -1,7 +1,7 @@
 # Maintainer: TheFeelTrain <the@feeltra.in>
 pkgname=python-vsjetengine
 _origpkgname=vsjetengine
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="An engine for vapoursynth previewers, renderers, and script analysis tools."
 arch=("x86_64")
@@ -18,7 +18,7 @@ makedepends=(
 )
 conflicts=("vapoursynth-plugin-vsengine-git")
 source=("https://files.pythonhosted.org/packages/source/v/${_origpkgname}/${_origpkgname}-${pkgver}.tar.gz")
-sha256sums=('1ef30f73af79e9e3551929f9709f1305fe067740ccb4aa61de59045bec78bdad')
+sha256sums=('717b3d304b58849a3fcd3dd1aa4a17bc6d503046ea8cd85c1bc21297b3b5aabd')
 
 package() {
 	cd "${_origpkgname}-${pkgver}" || exit
