@@ -1,6 +1,6 @@
 # Maintainer: athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=kcircle
-pkgver=2.0.1
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='Circle to Search for Linux (KDE, GNOME, Wayland, X11): search anything on screen'
 arch=('any')
@@ -32,7 +32,7 @@ optdepends=(
 # The workflow-built sdist release asset (stable bytes), not GitHub's
 # generated source archive, whose compression has changed underfoot before.
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('630ae9626a7c37d08bff7eefb1327dbdbc819b0621affbfd8347641e883f50ea')
+sha256sums=('b57c16fd001debae4511237ec668d61c122ea4a3b13e3bf2c749f017d712d685')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
