@@ -1,6 +1,6 @@
 # Maintainer: Nomadcxx <noovie@gmail.com>
 pkgname=sysc-shell
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Desktop shell for sysc-compositor and Niri with bars, panels and settings"
 arch=('x86_64' 'aarch64')
@@ -8,13 +8,13 @@ url="https://github.com/Nomadcxx/sysc-shell"
 license=('BSD-3-Clause' 'GPL-3.0-only' 'MIT' 'Apache-2.0' 'Unicode-3.0')
 depends=('systemd' 'inter-font' 'sysc-clipboard' 'sysc-notify' 'sysc-tray' 'sysc-lock')
 optdepends=('sysc-compositor: scrollable-tiling Wayland session' 'niri: Niri session' 'sysc-terminal: live terminal-art wallpapers' 'sysc-plugins-git: official plugins' 'gslapper: video wallpapers' 'swaybg: static wallpapers' 'matugen: wallpaper-derived colors' 'wl-clipboard: plugin clipboard access' 'wireplumber: volume controls' 'networkmanager: network controls' 'bluez: Bluetooth controls' 'git: install plugins from source catalogs')
-makedepends=('go>=1.26.11')
+makedepends=('go>=1.26.12')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Nomadcxx/sysc-shell/archive/refs/tags/v${pkgver}.tar.gz"
   'config.example.json'
   'first-run.md'
   'niri-bindings.kdl')
-sha256sums=('ab456750607ecdf23a6015b57a1ed7110192bc790651b4f84f1ae17c424360d5'
+sha256sums=('48cd04f4d98529d42bebb3d2b2795791af826e61c2ecc9c8b197524b9e464f33'
             '57389e844b9d71c50f6bc9907042fab411f3152b17b4161ad7ad48438fd62724'
             '2d999f280775a20a289b62191a54b1a5f2c1c3ba3cf273148a49138e1c29a169'
             'cb1fbdb2f11eceaaa73fd7ce5a6a0866554e1d87014170290be58b8c97b9e09b')
