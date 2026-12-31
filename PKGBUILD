@@ -2,7 +2,7 @@
 # Installs the prebuilt standby binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-standby-bin
 _app=standby
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Power and idle settings for Hyprland laptops: power profiles, charge limit, idle timers and lid (prebuilt binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('soroi-standby')
 conflicts=('soroi-standby')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('ebdf6bd624f7a45ee5f9e73cf393f0136dd995ca3c4857f2519c58fbd4955660')
+sha256sums_x86_64=('38f55ba7cd5162341e400ed09a9171c7fd9052a27d5785bd45c128248dfa2f22')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
