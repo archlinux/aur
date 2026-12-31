@@ -1,7 +1,7 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 _pkgname=simi
 pkgname=simi-git
-pkgver=0.2.0.r270.g8934fdd
+pkgver=0.2.0.r282.g59fe93d
 pkgrel=1
 pkgdesc='Finds and manages software, and installs package files and AppImages with a double click'
 arch=('x86_64')
@@ -41,7 +41,7 @@ build() {
   cd "$_pkgname"
   export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target SIMI_VERSION="$pkgver"
   export RUSTFLAGS="-Clink-arg=-fuse-ld=lld -Clink-arg=-Wl,-z,relro,-z,now,-z,pack-relative-relocs,--icf=all"
-  cargo build --frozen --release --target "$CARCH-unknown-linux-gnu"
+  cargo build --frozen --release -p simi -p simaur --target "$CARCH-unknown-linux-gnu"
 }
 
 package() {
@@ -49,6 +49,8 @@ package() {
   install -Dm755 "target/$CARCH-unknown-linux-gnu/release/simi" -t "$pkgdir/usr/bin"
   # The part that runs as root, only ever started by pkexec.
   install -Dm755 "target/$CARCH-unknown-linux-gnu/release/simi-root" -t "$pkgdir/usr/lib/simi"
+  # What pac builds packages from the AUR with, in the revision that Cargo.lock names.
+  install -Dm755 "target/$CARCH-unknown-linux-gnu/release/simaur" -t "$pkgdir/usr/lib/simi"
   pac/packaging/install.sh "$pkgdir"
   install -Dm644 data/org.simi.install.policy -t "$pkgdir/usr/share/polkit-1/actions"
   install -Dm644 data/simi.desktop data/simi-link.desktop data/simi-manager.desktop -t "$pkgdir/usr/share/applications"
