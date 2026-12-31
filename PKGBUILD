@@ -2,7 +2,7 @@
 
 pkgname="sixng-bin"
 _pkgname="sixng"
-pkgver=0.55.3
+pkgver=0.58.1
 pkgrel=1
 pkgdesc="Asset extractor for Grand Theft Auto VI RPF9 archives"
 arch=("x86_64")
@@ -21,7 +21,7 @@ options=("!strip" "!debug")
 source=("SixNG-v${pkgver}-linux-x64.tar.gz::${url}/releases/download/v${pkgver}/SixNG-v${pkgver}-linux-x64.tar.gz"
         "${_pkgname}-${pkgver}-icon.svg::https://raw.githubusercontent.com/holdmysocks/SixNG/v${pkgver}/assets/logo/sixng_icon.svg"
         "${_pkgname}-gui.desktop")
-sha256sums=('28a01c8dbc9487275c6c36ef61ef5df7e07ca4a578f59d621a7cc009a3190362'
+sha256sums=('9e559a6c09fb6162d47a2f7368bc610582073c5f7cf067f4ce18f4a658e4bad4'
             '0df5dece8c8a90bf641589407de2650a03c5b9dd4a7d3d11969bfa4e9646b12f'
             '9273fb68b8010126d1bc8e5de36ad2124a28e713c7f48285511af4398a8a5034')
 
