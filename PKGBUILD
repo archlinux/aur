@@ -65,12 +65,6 @@
 #
 #   - Px437_IBM_VGA_9x16.ttf, Px437 IBM VGA 9x16 from the Ultimate Oldschool
 #     PC Font Pack 2.2, which the classic set ibm-vga names by its family.
-#     The pack is a zip of 15 MB, and prepare() takes the font and the
-#     pack's license out of it. The recipe downloads the pack from the
-#     Internet Archive's copy of int10h.org's download, because int10h.org
-#     answers GitHub's build runners with 239 bytes in place of the zip.
-#     The copy has the same bytes as int10h.org's file, and the SHA-256 pin
-#     holds both to them.
 #   - Glass_TTY_VT220.ttf, Glass TTY VT220 1.3, which the classic set
 #     dec-vt220 names by its family.
 #   - Tiny5Mono.bdf, Tiny5 Mono 3.000, the font of the small set tiny5.
@@ -86,6 +80,18 @@
 #     does not hold unscii-8.hex itself, so the recipe downloads both.
 #     viznut.fi's https certificate fails to verify, so both files come
 #     over http, and their SHA-256 pins protect them.
+#
+# The Ultimate Oldschool PC Font Pack 2.2 comes whole, as its author
+# publishes it, in /usr/share/vtium/oldschool-pc-fonts: 1,366 font files,
+# their documentation, README.NFO, README.TXT and the license. Neither
+# fontconfig nor vtium looks for fonts in that folder, so the pack adds
+# nothing to an application's font menu. Only Px437 IBM VGA 9x16 is copied
+# into /usr/share/fonts/vtium. It is a copy and not a link, because vtium
+# draws no font that is a symbolic link. To use another font of the pack,
+# copy it to /usr/local/share/fonts and activate it with vtium-config. The
+# recipe downloads the pack from a release of the recipe repository, which
+# holds the author's zip unchanged, because int10h.org answers GitHub's
+# build runners with 239 bytes in place of the zip.
 #
 # NOTICES.txt names every font that a set of the catalog names, with its
 # source, version, copyright line, license, and Reserved Font Name or the
@@ -103,21 +109,22 @@
 #   license field.
 # - ADR-1204 D9: vtium-fonts installs the catalog apart from the sets and
 #   layers the console packages install.
+# - ADR-1205 D4: vtium refuses a font that is a symbolic link.
 # - ADR-1205 D4: a font draws only once it is active, and the fonts of
 #   vtium-fonts wait until the person activates them.
 
 pkgname=vtium-fonts
 _tag=v0.1.0-alpha.18
 pkgver=0.1.0alpha.18
-pkgrel=1
+pkgrel=2
 pkgdesc='vtium font set catalog, and the fonts its font sets draw with'
 arch=('any')
 url='https://github.com/vtium/vtium'
 # The licenses of what the package itself holds: MIT for the font sets and
-# layers, CC-BY-SA-4.0 for Px437 IBM VGA 9x16, the Unlicense for Glass TTY
-# VT220, OFL-1.1 for Tiny5 Mono, and the public domain for Unscii-8. The
-# fonts it depends on keep their licenses in their own packages, and
-# NOTICES.txt names them.
+# layers, CC-BY-SA-4.0 for the Ultimate Oldschool PC Font Pack, the
+# Unlicense for Glass TTY VT220, OFL-1.1 for Tiny5 Mono, and the public
+# domain for Unscii-8. The fonts it depends on keep their licenses in their
+# own packages, and NOTICES.txt names them.
 license=('MIT' 'CC-BY-SA-4.0' 'OFL-1.1' 'Unlicense' 'LicenseRef-Public-Domain')
 depends=('adobe-source-code-pro-fonts' 'kbd' 'noto-fonts' 'noto-fonts-emoji'
          'terminus-font' 'ttf-cascadia-code' 'ttf-dejavu' 'ttf-fira-code'
@@ -177,7 +184,7 @@ backup=('etc/vtium/fonts/classic/dec-vt220.vtfrit'
         'etc/vtium/fonts/scripts/noto-vietnamese.vtfrit'
         'etc/vtium/fonts/small/tiny5.vtfrit')
 source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}"
-        'https://web.archive.org/web/20261105221733id_/https://int10h.org/oldschool-pc-fonts/download/oldschool_pc_font_pack_v2.2_linux.zip'
+        'https://github.com/vtium/vtium-arch/releases/download/oldschool-pc-font-pack-2.2/oldschool_pc_font_pack_v2.2_linux.zip'
         'https://github.com/svofski/glasstty/raw/845410289199833ca0d5d7697d06e1780bfe3715/Glass_TTY_VT220.ttf'
         'glasstty-LICENSE::https://github.com/svofski/glasstty/raw/845410289199833ca0d5d7697d06e1780bfe3715/LICENSE'
         'https://github.com/Gissio/font_Tiny5Mono/raw/7d30f9e887fdb29e0b951e92493822afba5f70a7/fonts/bdf/Tiny5Mono.bdf'
@@ -193,7 +200,7 @@ sha256sums=('SKIP'
             '33a935687277817534ddcc1decf586d977cee211550f611ba4bb4365e99755d3'
             '03094f7fbab7085cf6a6b624cee61e47e71ce5d0c2f308c2f4436afdc17f776c'
             '4d1215d495e49d005ae70828ec1529e997049b9a7f152b9439d78c7e70c65b57'
-            '7f3ce15babc1dd773537a78b9f108a0ddb80146ce7049cad22143999e62dee78'
+            '398f94dfebd64c39ed496d1609d3172e2a48751a09bf734f16c9706dfc37e5b0'
             'b78fdfa9ffe47c73062cbe69f711c350f20fe5a5847e1f6efd6f4670eddbfaa8')
 
 # The maintainer signs each release tag with the SSH key in allowed_signers,
@@ -215,14 +222,13 @@ _check_signature() {
     -c gpg.minTrustLevel=fully verify-tag "$_tag"
 }
 
-# prepare() takes Px437 IBM VGA 9x16 and the pack's license, LICENSE.TXT,
-# out of the font pack's zip into px437/, and leaves the pack's other fonts
-# in the zip.
+# prepare() unpacks the font pack's zip into a folder of its own,
+# oldschool-pc-fonts, because the zip holds its files at its top level.
 prepare() {
   _check_signature
-  mkdir -p "$srcdir/px437"
-  bsdtar -xf "$srcdir/oldschool_pc_font_pack_v2.2_linux.zip" -C "$srcdir/px437" \
-    'ttf - Px (pixel outline)/Px437_IBM_VGA_9x16.ttf' LICENSE.TXT
+  rm -rf "$srcdir/oldschool-pc-fonts"
+  mkdir "$srcdir/oldschool-pc-fonts"
+  bsdtar -xf "$srcdir/oldschool_pc_font_pack_v2.2_linux.zip" -C "$srcdir/oldschool-pc-fonts"
 }
 
 # build() converts Unscii-8 from upstream's .hex file to BDF with the
@@ -253,7 +259,8 @@ build() {
 # nothing, so the package needs no cargo. The sets stay in /etc whatever
 # PREFIX is, because vtium reads its font sets from /etc/vtium/fonts.
 #
-# The recipe then installs the fonts it carries, and the licenses: vtium's
+# The recipe then installs the font pack whole, the fonts the sets draw
+# with, and the licenses: vtium's
 # LICENSE and COPYING, which holds vtium's own notices, NOTICES.txt, and
 # the text of each license of a carried font under the name of its SPDX
 # identifier. The OFL's text is the one vtium-font keeps beside its own
@@ -263,14 +270,17 @@ build() {
 # packages stay with those packages.
 package() {
   make -C "$srcdir/vtium" PREFIX=/usr install-fonts DESTDIR="$pkgdir"
+  local pack="$pkgdir/usr/share/vtium/oldschool-pc-fonts"
+  install -dm755 "$pack"
+  cp -r --no-preserve=mode,ownership -t "$pack" "$srcdir/oldschool-pc-fonts/."
   install -Dm644 -t "$pkgdir/usr/share/fonts/vtium" \
-    "$srcdir/px437/ttf - Px (pixel outline)/Px437_IBM_VGA_9x16.ttf" \
+    "$srcdir/oldschool-pc-fonts/ttf - Px (pixel outline)/Px437_IBM_VGA_9x16.ttf" \
     "$srcdir/Glass_TTY_VT220.ttf" "$srcdir/Tiny5Mono.bdf" \
     "$srcdir/unscii-8.bdf"
   local licenses="$pkgdir/usr/share/licenses/$pkgname"
   install -Dm644 -t "$licenses" \
     "$srcdir/vtium/LICENSE" "$srcdir/vtium/COPYING" "$srcdir/NOTICES.txt"
-  install -Dm644 "$srcdir/px437/LICENSE.TXT" "$licenses/CC-BY-SA-4.0.txt"
+  install -Dm644 "$srcdir/oldschool-pc-fonts/LICENSE.TXT" "$licenses/CC-BY-SA-4.0.txt"
   install -Dm644 "$srcdir/glasstty-LICENSE" "$licenses/Unlicense.txt"
   install -Dm644 "$srcdir/vtium/crates/vtium-font/data/OFL-1.1.txt" \
     "$licenses/OFL-1.1.txt"

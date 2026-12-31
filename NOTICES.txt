@@ -8,7 +8,13 @@ The font sets and layers are text files of vtium, under the MIT License in LICEN
 Fonts that vtium-fonts carries
 ==============================
 
-vtium-fonts installs these files in /usr/share/fonts/vtium. It installs the first three unchanged, and it builds the fourth, unscii-8.bdf, from upstream's own file.
+vtium-fonts installs these files in /usr/share/fonts/vtium. It installs the first three unchanged, and it builds the fourth, unscii-8.bdf, from upstream's own file. It also installs the whole font pack that the first one comes from, in /usr/share/vtium/oldschool-pc-fonts, where no application lists its fonts.
+
+The Ultimate Oldschool PC Font Pack 2.2
+  The files: everything in oldschool_pc_font_pack_v2.2_linux.zip, https://int10h.org/oldschool-pc-fonts/download/oldschool_pc_font_pack_v2.2_linux.zip, unpacked and unchanged. vtium-fonts downloads the same zip from https://github.com/vtium/vtium-arch/releases/tag/oldschool-pc-font-pack-2.2.
+  Copyright: "(c) 2016-2020 VileR", as the pack's README.TXT states.
+  License: Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0), in CC-BY-SA-4.0.txt, which is the pack's LICENSE.TXT.
+  Attribution, which the license asks for: The Ultimate Oldschool PC Font Pack by VileR, https://int10h.org/oldschool-pc-fonts/, licensed under CC BY-SA 4.0. The files are not changed. The licensor offers them as-is and makes no warranties, as section 5 of the license states.
 
 Px437 IBM VGA 9x16
   The set: ibm-vga, which names the font by its family.
