@@ -1,17 +1,17 @@
 # Maintainer: Andres <andresdortiz@gmail.com>
 pkgname=dreamdump
-pkgver=0.6.0
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='Dump Sega Dreamcast GD-ROM discs'
 arch=('i686' 'x86_64' 'aarch64')
 url='https://codeberg.org/MoriGM/dreamdump'
-license=('MIT')
+license=('EPL-2.0')
 depends=('glibc')
-makedepends=('go>=1.26')
+makedepends=('go>=1.27')
 conflicts=('dreamdump-bin' 'dreamdump-git')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::https://codeberg.org/MoriGM/dreamdump/archive/$pkgver.tar.gz")
-sha256sums=('7ec6930802a6a952e45ac551f0d773c833b4524bda8b3e4168e0ede4e0226f88')
+sha256sums=('284e249a82e3a405bbecda11eae6e1be9dca46ae9030ad0b5cc02bbd7bac7466')
 
 _set_go_env() {
   # go.mod pins a toolchain. Use the system Go instead of downloading one.
