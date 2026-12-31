@@ -3,7 +3,7 @@
 
 pkgname=ripcord-arch-libs
 pkgver=0.4.29
-pkgrel=6
+pkgrel=7
 pkgdesc='Qt-based Discord and Slack client. Modified to run on system libraries for Wayland support.'
 arch=(x86_64)
 url='https://cancel.fm/ripcord/'
@@ -11,18 +11,18 @@ license=('LicenseRef-ripcord')
 depends=(
   # libsodium
   funchook
-  gcc-libs
-  glibc
-  libgl
-  libx11
-  libxss
-  opus
-  qt5-base
-  qt5-imageformats
-  qt5-multimedia
-  qt5-svg
   qt5-websockets
-  zlib
+  glibc          # libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0
+  libgcc         # libgcc_s.so.1
+  libglvnd       # libGL.so.1
+  libstdc++      # libstdc++.so.6
+  libx11         # libX11.so.6
+  libxss         # libXss.so.1
+  opus           # libopus.so.0
+  qt5-base       # libQt5Core.so.5, libQt5Gui.so.5, libQt5Network.so.5, libQt5Widgets.so.5, libQt5Concurrent.so.5
+  qt5-multimedia # libQt5Multimedia.so.5
+  qt5-svg        # libQt5Svg.so.5
+  zlib           # libz.so.1
 )
 makedepends=(git)
 provides=(ripcord)
