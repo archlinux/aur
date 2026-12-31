@@ -1,0 +1,3 @@
+[nodejs-cross-seed]
+source = "npm"
+npm = "cross-seed"
