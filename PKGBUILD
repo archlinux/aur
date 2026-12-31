@@ -7,8 +7,8 @@ pkgname=yocto-uninative-tarball
 # glibc the same build, so the uninative-vs-host version check below can never
 # be a judgement call. update-version.sh rewrites pkgver and _commit together
 # from Arch's packaging PKGBUILD; neither is hand-maintained.
-pkgver=2.44+r95+ga19add984c22
-_commit=a19add984c222ca8da3a788990126a05e358b97f
+pkgver=2.44+r118+gac9a357efef1
+_commit=ac9a357efef1c82ab0fac2e06929fdf20e44b3af
 pkgrel=1
 pkgdesc='Yocto uninative libc tarball built from the glibc commit Arch ships'
 arch=('x86_64')
