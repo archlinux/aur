@@ -1,6 +1,6 @@
 pkgbase = visor
 	pkgdesc = A minimal, fast, graphical UEFI boot manager
-	pkgver = 1.6.4
+	pkgver = 1.6.5
 	pkgrel = 1
 	url = https://github.com/IO-ZetZor/Visor-BootManager
 	install = visor.install
@@ -15,7 +15,7 @@ pkgbase = visor
 	optdepends = python-pillow: font baking (make bakefont)
 	optdepends = ffmpeg: animated backgrounds (visor convert)
 	optdepends = python-numpy: VBG backgrounds (visor convert --vbg)
-	source = visor-1.6.4.tar.gz::https://github.com/IO-ZetZor/Visor-BootManager/archive/refs/tags/v1.6.4.tar.gz
-	sha256sums = cb94e7f2a735164bf52ca57ce921eed40144c0bb1ebfc18803ba4975b352ad75
+	source = visor-1.6.5.tar.gz::https://github.com/IO-ZetZor/Visor-BootManager/archive/refs/tags/v1.6.5.tar.gz
+	sha256sums = 1e1d40f5dbd6e439bbd439d0c20e12a16337c5dae8e8ab24e2f606b8fca6d860
 
 pkgname = visor
