@@ -1,30 +1,31 @@
 pkgbase = nirikat
-	pkgdesc = Android KitKat-inspired status bar, notifications, app launcher and on-screen keyboard for Niri
-	pkgver = r17.gcc846b5
+	pkgdesc = Android KitKat-inspired status bar, notifications and app launcher for Niri
+	pkgver = r19.g03e0439
 	pkgrel = 1
 	url = https://github.com/bill88t/nirikat
 	arch = any
-	license = LicenseRef-unknown
+	license = unknown
 	makedepends = git
 	depends = python>=3.11
-	depends = gtk3
-	depends = python-gobject
+	depends = gtk4>=4.16
+	depends = python-gobject>=3.48.2
 	depends = python-setproctitle
-	depends = python-cairo
-	depends = gtk-layer-shell
+	depends = gtk4-layer-shell
+	depends = graphene
 	depends = wayland
 	depends = libxkbcommon
-	depends = libdbusmenu-gtk3
+	depends = libdbusmenu-glib
 	optdepends = brightnessctl: brightness slider
 	optdepends = wireplumber: PipeWire volume slider
 	optdepends = networkmanager: Wi-Fi and Airplane mode tiles
 	optdepends = nm-connection-editor: Wi-Fi tile tap action
 	optdepends = bluez-utils: Bluetooth tile power control
 	optdepends = blueman: Bluetooth tile tap action
-	provides = nirikat=r17.gcc846b5
-	provides = kitkat-statusbar=r17.gcc846b5
+	provides = nirikat=r19.g03e0439
+	provides = kitkat-statusbar=r19.g03e0439
 	conflicts = nirikat
 	conflicts = kitkat-statusbar
+	replaces = kitkat-statusbar
 	backup = etc/kitkat-statusbar/config.toml
 	source = nirikat::git+https://github.com/bill88t/nirikat.git
 	sha256sums = SKIP
