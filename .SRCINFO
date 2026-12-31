@@ -1,0 +1,14 @@
+pkgbase = perl-ppr
+	pkgdesc = Pattern-based Perl Recognizer
+	pkgver = 0.001010
+	pkgrel = 1
+	url = https://metacpan.org/release/PPR
+	arch = any
+	license = Artistic-1.0
+	depends = perl>=5.010
+	options = !emptydirs
+	source = http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/PPR-0.001010.tar.gz
+	md5sums = e7d479b484ab1d85aa25deec8d1dbf71
+	sha512sums = 014f99dd2b01fbcfe7aa4e6432ef0d08bd433a39d6fac5c2d359f1ed71ee3c169b168e460b7236685bbac0adb867b83c763609afd9fe1478f1431526bd0d231d
+
+pkgname = perl-ppr
