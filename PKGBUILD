@@ -4,15 +4,16 @@
 pkgname=ombi-develop
 _pkgname=Ombi
 pkgver=4.60.20
-pkgrel=2
+pkgrel=3
 pkgdesc='A media request tool that automatically syncs with your media servers'
 arch=(x86_64 aarch64 armv7h)
 url='https://ombi.io'
 license=('GPL-2.0-or-later')
 depends=(
+  glibc     # libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
   aspnet-runtime-8.0
-  gcc-libs
-  glibc
 )
 makedepends=(dotnet-sdk-8.0 yarn)
 optdepends=(
