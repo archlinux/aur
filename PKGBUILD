@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Keyboard sound for Linux, decided in the kernel, synthesized in pure math. A passive eBPF input tap hears every keystroke; the zero-sample procedural engine voices it. Boring and stealth."
 
-pkgver=80.7.4
+pkgver=80.8.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ options=('!strip')
 _asset="${_gitname}-${_gitversion}-${_barch[0]}.tar.gz"
 
 source_x86_64=("${_ghurl}/releases/download/${_gitversion}/${_asset}"{,.b3sum,.sha512sum,.shake256})
-sha256sums_x86_64=('40befdc3f5473bc18d7fc1df0c0b0be96371c9471f1f61c672cff4df453dfccf'
-                   'de076e110799a5cba41d10207058bfb89dbba3475b471cb945805ff683ea76ee'
-                   '00eb12996bc1174e5df30c2ef27951b5571cbe0b0fdb200d111c8f07ac7c253f'
-                   '0d165e015400c740380dcdad4a84f2edc32535d98e40e6e527b258b4e3a4eb36')
+sha256sums_x86_64=('7c71ff84c10d2b693143be68c3cc6453ea931f0f48c0440f668ff2bc278a1615'
+                   '94cc9fb1ef8b98613e649be49356f807595f4d2aa06b7cbf8fe636d588dfd2ef'
+                   'c18b35a41c152d1bc1ce5a94f9d973d149f7c4752bce8ac57ea4bdd5cb395122'
+                   'b270688e91b465cf59f7e8bffa4c51508dcfeb9d94f0351c674d9a08a70edfe4')
 
 
 verify() {
