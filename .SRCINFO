@@ -1,6 +1,6 @@
 pkgbase = kaltvox-bin
 	pkgdesc = Fast local desktop music player built with Rust and Tauri (prebuilt binary)
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/KaltVox
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = kaltvox-bin
 	optdepends = xdg-desktop-portal: native folder chooser dialog
 	provides = kaltvox
 	conflicts = kaltvox
-	source_x86_64 = https://github.com/BlucherSKK/KaltVox/releases/download/v0.1.5/kaltvox-v0.1.5-linux-x86_64-gnu.tar.gz
-	sha256sums_x86_64 = 78042ca470a37a42f76409320ada35673a19a7fbe2dc3efc5f28367afacd3e54
-	source_aarch64 = https://github.com/BlucherSKK/KaltVox/releases/download/v0.1.5/kaltvox-v0.1.5-linux-aarch64-gnu.tar.gz
-	sha256sums_aarch64 = 8213298c6ce6d679ca2b970816997c708d6ffd931c18525f5fa38b74bb77b9d4
+	source_x86_64 = https://github.com/BlucherSKK/KaltVox/releases/download/v0.1.6/kaltvox-v0.1.6-linux-x86_64-gnu.tar.gz
+	sha256sums_x86_64 = da4ebec896861470c2badb405858ba0bde957b2bc3379466345b113aeedd2752
+	source_aarch64 = https://github.com/BlucherSKK/KaltVox/releases/download/v0.1.6/kaltvox-v0.1.6-linux-aarch64-gnu.tar.gz
+	sha256sums_aarch64 = 24426c31b54e12ba858c3ed42cfbcab98134334415fb500c71b963fc87f71a0d
 
 pkgname = kaltvox-bin
