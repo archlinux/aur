@@ -2,7 +2,7 @@
 # Builds soroi-mcp from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-mcp
 _app=soroi-mcp
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="MCP server for the Soroi Desktop apps: Claude finds files, checks disk space, updates apps, adds Dispatch tasks and looks through videos"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc')
 optdepends=('ffmpeg: frames and subtitles of videos')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('797acfcc1f2d56858912314912c4f87cc2a83961bffe27253d726f7b94e3c561')
+sha256sums=('f526b9c1c5d6e0164f6419eca633186b90cd0ef8ee4f27b9039e7961b3200b20')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
