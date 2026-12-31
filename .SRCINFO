@@ -1,6 +1,6 @@
 pkgbase = typr
 	pkgdesc = A modern type system for R
-	pkgver = 0.7.1
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/we-data-ch/typr
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = typr
 	conflicts = typr-bin
 	options = !lto
 	options = !debug
-	source = typr-0.7.1.tar.gz::https://github.com/we-data-ch/typr/archive/v0.7.1.tar.gz
-	sha512sums = e6dd4913909bf86aacdbad20b27064eb4828b4f7e129be3ee0a8b41714627c8d637cdb51c1b853622bd3085ebddd5d0e44209b402db74321a162998561e8e166
+	source = typr-0.7.2.tar.gz::https://github.com/we-data-ch/typr/archive/v0.7.2.tar.gz
+	sha512sums = 9be2ef515b8129b4467fae2dd5f79d7f5a45bdcac738ed5b45970fea372f247750c08eea6b89422ea5fa10eafd1f54b311a8dfe210777463b7d20e101f0262bf
 
 pkgname = typr

@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=typr
-pkgver=0.7.1 # renovate: datasource=github-releases depName=we-data-ch/typr
+pkgver=0.7.2 # renovate: datasource=github-releases depName=we-data-ch/typr
 pkgrel=1
 pkgdesc="A modern type system for R"
 url=https://github.com/we-data-ch/typr
@@ -33,4 +33,4 @@ package() {
   install -Dm644 "${srcdir}/typr-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('e6dd4913909bf86aacdbad20b27064eb4828b4f7e129be3ee0a8b41714627c8d637cdb51c1b853622bd3085ebddd5d0e44209b402db74321a162998561e8e166')
+sha512sums=('9be2ef515b8129b4467fae2dd5f79d7f5a45bdcac738ed5b45970fea372f247750c08eea6b89422ea5fa10eafd1f54b311a8dfe210777463b7d20e101f0262bf')
