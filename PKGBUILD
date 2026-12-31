@@ -9,7 +9,7 @@ arch=('x86_64')
 url='https://github.com/Nerahikada/chromecast-sink'
 license=('MIT')
 depends=('glibc' 'libgcc' 'libpipewire' 'opus' 'pipewire')
-makedepends=('cargo' 'clang' 'git')
+makedepends=("cmake" 'cargo' 'clang' 'git')
 optdepends=('wireplumber: PipeWire session management when not provided by the desktop')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")

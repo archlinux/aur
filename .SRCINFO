@@ -5,6 +5,7 @@ pkgbase = chromecast-sink-git
 	url = https://github.com/Nerahikada/chromecast-sink
 	arch = x86_64
 	license = MIT
+	makedepends = cmake
 	makedepends = cargo
 	makedepends = clang
 	makedepends = git
