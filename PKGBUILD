@@ -1,13 +1,13 @@
 # Maintainer: Tsiry Sandratraina <tsiry.sndr@rocksky.app>
 
 pkgname=tunein-cli-bin
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Browse and listen to thousands of radio stations across the globe right from your terminal 🌎 📻 🎵✨"
 arch=('x86_64')
 url="https://github.com/tsirysndr/tunein-cli"
 source=("$url/releases/download/v${pkgver/_/-}/tunein_v${pkgver/_/-}_x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('93352d50c81ebf821d6b82ccc21882f23f951c333ba7f0b54c89a0a0a53121fa')
+sha256sums=('d1b00b5d0a68a54ed467da1851a0da9c643d6f7d2b7fccbde639b7b2739a3757')
 depends=('alsa-lib' 'dbus')
 license=('MIT')
 
