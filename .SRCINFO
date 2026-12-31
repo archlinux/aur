@@ -1,0 +1,22 @@
+pkgbase = kubidm-clients-bin
+	pkgdesc = Command line client of the Kubidm identity management server (release binary)
+	pkgver = 1.13.0rc6
+	pkgrel = 1
+	url = https://github.com/pando85/kubidm
+	arch = x86_64
+	arch = aarch64
+	license = MPL-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = systemd-libs
+	provides = kubidm-clients=1.13.0rc6
+	provides = kanidm-clients
+	conflicts = kubidm-clients
+	conflicts = kanidm-clients
+	options = !debug
+	source_x86_64 = https://github.com/pando85/kubidm/releases/download/v1.13.0-rc.6/kubidm-1.13.0-rc.6-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 34979394001a89efc654ef5e049b47036caa5223717ea8fae614875d978bcb24
+	source_aarch64 = https://github.com/pando85/kubidm/releases/download/v1.13.0-rc.6/kubidm-1.13.0-rc.6-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f6bb0166e7afd2e0f194880b4b79200fab152c4e483c48659a004f26e17d7ef0
+
+pkgname = kubidm-clients-bin
