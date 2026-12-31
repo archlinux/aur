@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="A modern, container-friendly, optionally-distributed, fault-tolerant, highly available, leader-electing, highly configurable, precompiled, multi-architecture, portable, security-hardened, production-ready cron replacement"
 
-pkgver=1.2.77
+pkgver=1.2.78
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -26,7 +26,7 @@ depends=('bash' 'python' 'python-uvloop' 'python-psutil' 'python-strictyaml' 'py
 options=(!strip)
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('10b2e8698acc6ce26b9ad29456789c67cf4d9d03725c4608c92e5d619a15fc19')
+sha256sums=('e7b455588edbd20492e3437e55fb947c942e1bbc9d8372ef320db5d9f2f79631')
 
 build() {
 	cd "${srcdir}/${pkgname}-${pkgver}/" || exit
