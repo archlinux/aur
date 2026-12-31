@@ -1,7 +1,7 @@
 # Maintainer: Envoy5371 <aur.underpass328 at simplelogin dot com>
 pkgname=niform
-pkgver=0.2.0
-pkgrel=2
+pkgver=0.2.1
+pkgrel=1
 pkgdesc='Shader-based audio visualizer for Wayland'
 arch=('x86_64')
 url='https://gitlab.com/khailz04/niform'
@@ -14,7 +14,7 @@ optdepends=(
 )
 makedepends=('cargo' 'libxkbcommon')
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz")
-b2sums=('f65b9b112643ee3e694ab5bfb47bd9af367c9a63bdaa91caeacfc2d4ea1daf6eeb830f8295a5513ba069854b670c3b4852e0739cd5df3b2f428077aacf61c7d5')
+b2sums=('ae8776734579ce80b492e7c3419e0ec3d5b5bf04caf8ffca6bdfa93fd40e52f755455dea3f6dcd6a5324cb491a0591d4b3b48b627eae6391e4375e0b2f9f9298')
 
 _archive="$pkgname-v$pkgver"
 
