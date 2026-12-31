@@ -5,7 +5,7 @@
 
 pkgname=hoarder-bin
 _pkgname=hoarder
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
 pkgdesc='Pixel-exact screenshots and clipboard history for Wayland, in one Rust binary that replaces grim and cliphist (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('0ec51575d0ac89b7f00777ea5cfbcc8547694f0760ab75819854a77e65f74fe5')
-sha256sums_aarch64=('6114b8b7ae8b184b8ab1b5aec966b9ac04ba00d0878427edec1e6824201857a7')
+sha256sums_x86_64=('909322dcc39591e99d89b8e9afe2a3b2075baf0ebdfb05444ed1b6a003792ff7')
+sha256sums_aarch64=('c3fa5bb7cbc04e0542c7ab30d11abc19d3e3ddfc9ff032af18c9b335d3193d96')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
