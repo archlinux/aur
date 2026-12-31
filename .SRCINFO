@@ -1,6 +1,6 @@
 pkgbase = sysforge
-	pkgdesc = AUR helper that catches library breakage after every update and diagnoses graphics stack issues
-	pkgver = 4.2.0
+	pkgdesc = Package health checker and AUR helper that finds and repairs what library updates break
+	pkgver = 4.3.0
 	pkgrel = 1
 	url = https://github.com/KeithRaghubar/sysforge
 	install = sysforge.install
@@ -30,10 +30,10 @@ pkgbase = sysforge
 	backup = etc/sysforge/packages.toml
 	backup = etc/sysforge/kernel.toml
 	backup = etc/sysforge/toolchain.toml
-	source = sysforge-4.2.0.tar.gz::https://github.com/KeithRaghubar/sysforge/archive/v4.2.0.tar.gz
-	source = sysforge-4.2.0.tar.gz.asc::https://github.com/KeithRaghubar/sysforge/releases/download/v4.2.0/sysforge-4.2.0.tar.gz.asc
+	source = sysforge-4.3.0.tar.gz::https://github.com/KeithRaghubar/sysforge/archive/v4.3.0.tar.gz
+	source = sysforge-4.3.0.tar.gz.asc::https://github.com/KeithRaghubar/sysforge/releases/download/v4.3.0/sysforge-4.3.0.tar.gz.asc
 	validpgpkeys = 23774499080F9288FEFB49CE7AAE22E6E1B4B22C
-	sha256sums = 9aea4d394585d894ed6bc36d9ddf610b8d9b16f15e4aaca1d5f29c41d0f64fd3
+	sha256sums = f7f8089e311153f7cce4a1dafa9686d32e45726480978e35290c4c1e97917814
 	sha256sums = SKIP
 
 pkgname = sysforge

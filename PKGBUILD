@@ -1,9 +1,9 @@
 # Maintainer: Keith Raghubar <aur.archlinux.org.buckskin000@passmail.net>
 
 pkgname=sysforge
-pkgver=4.2.0
+pkgver=4.3.0
 pkgrel=1
-pkgdesc="AUR helper that catches library breakage after every update and diagnoses graphics stack issues"
+pkgdesc="Package health checker and AUR helper that finds and repairs what library updates break"
 arch=('any')
 url="https://github.com/KeithRaghubar/sysforge"
 license=('MIT')
@@ -48,7 +48,7 @@ backup=(
 validpgpkeys=('23774499080F9288FEFB49CE7AAE22E6E1B4B22C')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/sysforge-$pkgver.tar.gz.asc")
-sha256sums=('9aea4d394585d894ed6bc36d9ddf610b8d9b16f15e4aaca1d5f29c41d0f64fd3'
+sha256sums=('f7f8089e311153f7cce4a1dafa9686d32e45726480978e35290c4c1e97917814'
             'SKIP')
 
 build() {
@@ -120,4 +120,19 @@ package() {
         "$pkgdir/usr/share/libalpm/hooks/sysforge-linkage.hook"
     install -Dm755 tools/pacman-hook-helper.sh \
         "$pkgdir/usr/lib/sysforge/pacman-hook-helper.sh"
+
+    # Desktop notification for what the linkage hook finds. The two units users
+    # need are enabled for everyone; [repair] notify = "off" turns them off.
+    install -Dm644 etc/systemd/user/sysforge-notify.path \
+        "$pkgdir/usr/lib/systemd/user/sysforge-notify.path"
+    install -Dm644 etc/systemd/user/sysforge-notify.service \
+        "$pkgdir/usr/lib/systemd/user/sysforge-notify.service"
+    install -Dm644 etc/systemd/user/sysforge-notify-login.service \
+        "$pkgdir/usr/lib/systemd/user/sysforge-notify-login.service"
+    install -Dm644 etc/systemd/user/sysforge-prepare.service \
+        "$pkgdir/usr/lib/systemd/user/sysforge-prepare.service"
+    install -Dm755 tools/notify-helper.sh "$pkgdir/usr/lib/sysforge/notify-helper.sh"
+    install -d "$pkgdir/usr/lib/systemd/user/default.target.wants"
+    ln -s ../sysforge-notify.path ../sysforge-notify-login.service \
+        "$pkgdir/usr/lib/systemd/user/default.target.wants/"
 }
