@@ -1,6 +1,6 @@
 pkgbase = vkpost
 	pkgdesc = A Vulkan and OpenGL Post Processing Layer For Linux. Next Gen vkBasalt.
-	pkgver = 1.5.2
+	pkgver = 1.5.3
 	pkgrel = 1
 	url = https://github.com/KowabungaOfficial/vkPost
 	install = vkpost.install
@@ -29,7 +29,7 @@ pkgbase = vkpost
 	optdepends = libadwaita: the settings app
 	optdepends = libxcb: the mouse in the settings menu, monitor names and the clipboard (X11)
 	backup = etc/vkPost.conf
-	source = vkPost-1.5.2.tar.gz::https://github.com/KowabungaOfficial/vkPost/archive/refs/tags/v1.5.2.tar.gz
-	b2sums = 4a40a113ac879201c71f5a08326c8ace5aab48ebb068a09d68db7e44bc861094afcbd2cd80117fa690fb6e0436a5e0d001ba2678b8c9a11138371c603ad61a60
+	source = vkPost-1.5.3.tar.gz::https://github.com/KowabungaOfficial/vkPost/archive/refs/tags/v1.5.3.tar.gz
+	b2sums = c682dac920196ed4c9f724ba71aa1ebb14093e60fd9fce9cd981ed0b6442df3cc92456ef274dfe77804af3f00b4b4018fc252b2460a2c810df6bfbcf70a36b96
 
 pkgname = vkpost
