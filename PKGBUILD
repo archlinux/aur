@@ -1,7 +1,7 @@
 # Maintainer: Toni500 <tonino512@linuxmail.org>
 pkgname="oshot-git"
 _pkgname="oshot"
-pkgver=0.5.0.rc3.r8.1b2666e
+pkgver=0.5.0.rc3.r14.ab217d4
 pkgrel=1
 pkgdesc="A fast and lightweight screenshot tool for extracting text on the fly (git)"
 arch=('x86_64' 'aarch64')
@@ -14,9 +14,9 @@ depends=(
   'sdl3'
   'tesseract'
   'zbar'
-  'libappindicator-gtk3'
+  'libayatana-appindicator'
 )
-makedepends=('base-devel' 'cmake')
+makedepends=('base-devel' 'cmake' 'git')
 optdepends=(
 	'grim: wlroots-based compositor screen capture'
 	'wl-clipboard: Wayland clipboard'
@@ -34,7 +34,7 @@ build() {
     cd "${srcdir}/${_pkgname}"
     cmake -B build -S . \
       -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_INSTALL_PREFIX="${pkgdir}/usr" \
+      -DCMAKE_INSTALL_PREFIX=/usr \
       -DDISABLE_PLUGINS=OFF
 
     cmake --build build
@@ -42,5 +42,5 @@ build() {
 
 package() {
     cd "${srcdir}/${_pkgname}"
-    cmake --install build
+    DESTDIR="${pkgdir}" cmake --install build
 }
