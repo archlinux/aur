@@ -3,8 +3,11 @@
 # The release archive CI builds (scripts/release/package.sh), installed
 # system-wide. The lock screen's helper goes to /usr/lib/strand, where
 # strand looks for it, and the lock gets a PAM service of its own.
+#
+# CI pushes this to the AUR at each release (scripts/release/aur.sh) with
+# pkgver, pkgrel and the archive's checksum filled in.
 pkgname=strand-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='A toolkit for Wayland shells: bars, launchers, lock screens and panels in one small typed language'
 arch=('x86_64')
@@ -28,7 +31,7 @@ backup=('etc/pam.d/strand')
 options=('!debug')
 source=("https://github.com/jakeb-grant/strand/releases/download/v$pkgver/strand-$pkgver-$CARCH-linux.tar.gz"
         'strand.pam')
-sha256sums=('37a3e8484cbb2b6c9c82db8767896974814164764f08943a745589153053be45'
+sha256sums=('3b486de43847d2eed66c4aa7b27ac01ac5348805163831866de128ad8d02d840'
             'c6eb27264202e5c7d2e0d0d15f5e6a4e2e0b0c6ac27d97cfffd7600b61198238')
 
 package() {
