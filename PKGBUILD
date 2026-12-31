@@ -3,17 +3,23 @@
 
 pkgname='python-enzyme'
 _name=${pkgname#python-}
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Python module to parse metadata in video files."
 arch=(any)
 url="https://github.com/Diaoul/enzyme"
 license=('Apache')
 depends=('python')
-makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel')
+makedepends=(
+  'python-setuptools'
+  'python-build'
+  'python-installer'
+  'python-wheel'
+  'python-hatchling'
+)
 conflicts=(${pkgname}-git)
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha512sums=('f85d5ee536f2a60d401bc57640b6c989ec94b325dcc6b2a70c27deab2b7336b0fd6cdd3d93790128d6fb3fa72a783dd7814da8ca3665da19593c065af2b07131')
+sha512sums=('d2ca6b97422f87d59074de9b215a9ef6abd1b1a678d0be28a933c0406d93a85e583e397ec6b48f201d4a30c29c24f933d80038134d81b05fe9f59bbf283f1bd4')
 
 build() {
     cd $_name-$pkgver
