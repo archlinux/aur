@@ -1,0 +1,21 @@
+pkgbase = libva-vulkan-driver-git
+	pkgdesc = VA-API driver on Vulkan Video (git version)
+	pkgver = r819.gea8f77c
+	pkgrel = 1
+	url = https://github.com/nvpro-samples/vk_video_samples/tree/vaapi-vulkan_drv_video/vk_video_vaapi/
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cmake
+	makedepends = git
+	makedepends = libva
+	makedepends = python
+	makedepends = vulkan-headers
+	depends = glibc
+	depends = glslang
+	depends = libgcc
+	depends = libstdc++
+	depends = vulkan-icd-loader
+	source = git+https://github.com/nvpro-samples/vk_video_samples#branch=vaapi-vulkan_drv_video
+	sha256sums = SKIP
+
+pkgname = libva-vulkan-driver-git
