@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach
-pkgver=1.0.16
+pkgver=1.0.17
 pkgrel=1
-_tag=1.0.16
+_tag=1.0.17
 pkgdesc='Lightweight pure-Rust Wayland stacking compositor (custom DRM/GBM/EGL/GLES2 stack, zero libxkbcommon)'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -28,17 +28,15 @@ optdepends=(
 options=('!lto')
 backup=('etc/xdg/gefach/rc.xml' 'etc/xdg/gefach/menu.xml' 'etc/xdg/gefach/themerc-override')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('7c1000bd4b9dcc47daaf7e2a71fdb501a00c84668ba91567f109b63669dd7ced')
+sha256sums=('edbcb0cd2235985c26e3f252f1842d44be4361152a6f80a791bdc77a7c2d12cb')
 
 prepare() {
   cd "Gefach-${_tag#v}"
-  export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
   cd "Gefach-${_tag#v}"
-  export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   export GEFACH_VERSION="${pkgver}"
   cargo build --frozen --release --bins
@@ -46,7 +44,6 @@ build() {
 
 check() {
   cd "Gefach-${_tag#v}"
-  export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo test --frozen
 }
