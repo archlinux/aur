@@ -1,6 +1,6 @@
 pkgbase = soroi-uplink
 	pkgdesc = A clean network manager: Wi-Fi, wired and VPN connections on one screen, with Rosé Pine themes
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-uplink
 	depends = libxrandr
 	depends = networkmanager
 	conflicts = uplink
-	source = soroi-uplink-0.8.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/uplink-v0.8.1.tar.gz
-	sha256sums = 625d9fbc65645ba54e616d2585adf3ecf0fcccdd825537a8b8c01a547d0c6071
+	source = soroi-uplink-0.8.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/uplink-v0.8.2.tar.gz
+	sha256sums = b823af5adfbb5a4ee666a5180f0911ee82a24d0bbef2347af3ea6e72d67d839d
 
 pkgname = soroi-uplink
