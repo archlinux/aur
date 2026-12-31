@@ -1,6 +1,6 @@
 pkgbase = otaripper
 	pkgdesc = Ultra-fast partition extractor for Android OTA files (source)
-	pkgver = 3.8.0
+	pkgver = 3.8.1
 	pkgrel = 1
 	url = https://github.com/syedinsaf/otaripper
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = otaripper
 	conflicts = otaripper-bin
 	conflicts = otaripper-git
 	options = !lto
-	source = otaripper-3.8.0.tar.gz::https://github.com/syedinsaf/otaripper/archive/refs/tags/v3.8.0.tar.gz
-	sha256sums = f71f68ada6cdf3684fe64a9c479dd914cfefbb8593659cfb87e5a244e7c371ac
+	source = otaripper-3.8.1.tar.gz::https://github.com/syedinsaf/otaripper/archive/refs/tags/v3.8.1.tar.gz
+	sha256sums = ba98ef7c23e0a5e8ff82a47eab5453c3dfac4d7cb5dc824f1b7b4bd826e341b6
 
 pkgname = otaripper
