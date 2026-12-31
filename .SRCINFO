@@ -1,0 +1,16 @@
+pkgbase = rivulet-engine
+	pkgdesc = Fast, IPv6-capable, pure-Go streaming server for Rivulet and other Stremio-compatible clients.
+	pkgver = 0.38.2
+	pkgrel = 1
+	url = https://github.com/rivulet-kodi/rivulet-engine
+	arch = x86_64
+	license = MIT
+	makedepends = go
+	depends = glibc
+	optdepends = ffmpeg: Transcoding support
+	optdepends = yt-dlp: Youtube support
+	backup = etc/rivulet-engine/rivulet-engine.env
+	source = rivulet-engine-0.38.2.tar.gz::https://github.com/rivulet-kodi/rivulet-engine/archive/refs/tags/v0.38.2.tar.gz
+	sha256sums = 6be5550f5e4ee2d185cc90788b375eccadcafbfabb663ebeaf088133db6cfe8f
+
+pkgname = rivulet-engine
