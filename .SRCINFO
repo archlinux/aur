@@ -1,6 +1,6 @@
 pkgbase = aurgen
 	pkgdesc = Generate, test and publish AUR packages for GitHub projects
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/eserlxl/aurgen
 	arch = any
@@ -27,10 +27,10 @@ pkgbase = aurgen
 	optdepends = shellcheck: lint mode
 	optdepends = namcap: PKGBUILD checks in test mode
 	optdepends = bubblewrap: PKGBUILD import and sandboxed make install for runtime dependency detection
-	source = https://github.com/eserlxl/aurgen/releases/download/v2.0.0/aurgen-2.0.0.tar.gz
-	source = https://github.com/eserlxl/aurgen/releases/download/v2.0.0/aurgen-2.0.0.tar.gz.sig
+	source = https://github.com/eserlxl/aurgen/releases/download/v2.0.1/aurgen-2.0.1.tar.gz
+	source = https://github.com/eserlxl/aurgen/releases/download/v2.0.1/aurgen-2.0.1.tar.gz.sig
 	validpgpkeys = 2B0541BF62E91D538C55739DF677BC1E3BD7246E
-	b2sums = f973eb77548e9cb084e05333d812cdc897f02ccb0fc2a6d217dbabd83df519ac1e3633b7b839ad9522c1672d7825ea172be4d98764e20aa71a28aaf221a3b5a6
+	b2sums = 4b99333304b448392175150a4f39f503f24315a58d33399c81922faccc762bc563048f5ce6c298d7918a20c43f66cf7274f74b1229aeac0da15bd98cb168f54b
 	b2sums = SKIP
 
 pkgname = aurgen
