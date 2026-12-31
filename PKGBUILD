@@ -1,7 +1,7 @@
 # Maintainer: Xavier Francisco <echo moc.liamg@ocsicnarf.n.reivax | rev>
 
 pkgname=cymbal
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Language-agnostic code navigation CLI powered by tree-sitter"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go' 'git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/1broseidon/cymbal/archive/v$pkgver.tar.gz")
-sha256sums=('1265cefc42c2c7bc139175b9feffaad3effc0887917a6ba6bdea5d08f9097d53')
+sha256sums=('d3bf0880501c07f5c08dfa8ba287e24c585816146ac330add534b756d9e90ebc')
 
 build() {
   cd "$pkgname-$pkgver"
