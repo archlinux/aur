@@ -3,7 +3,7 @@
 pkgname=mistral-vibe-system
 _pkgname=mistral-vibe
 pkgver=3.2.10
-pkgrel=4
+pkgrel=5
 pkgdesc='Minimal CLI coding agent by Mistral (system dependencies)'
 arch=('x86_64')
 url='https://github.com/mistralai/mistral-vibe'
@@ -36,7 +36,7 @@ depends=(
     "python-miniaudio"
     "python-mistralai"
     "python-mistralai-otel-observability"
-    "python-mistralai-vibe-harness=0.1.55"
+    "python-mistralai-vibe-harness>=0.1.55"
     "python-opentelemetry-api"
     "python-opentelemetry-exporter-otlp"
     "python-opentelemetry-sdk"
