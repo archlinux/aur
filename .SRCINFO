@@ -1,7 +1,7 @@
 pkgbase = chromecast-sink-git
 	pkgdesc = Use Google Chromecast and Nest devices as a PipeWire audio output
 	pkgver = 0.0.1.r2.g0d1fdae
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Nerahikada/chromecast-sink
 	arch = x86_64
 	license = MIT
