@@ -1,18 +1,18 @@
 pkgbase = metastore-rs
-	pkgdesc = Save, compare and restore file metadata, also with Git
-	pkgver = 0.1.0
+	pkgdesc = Save, compare and restore file permissions, owners, ACLs and xattrs, with or without Git
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/mnalmahmud/metastore-rs
 	arch = x86_64
 	arch = aarch64
-	license = GPL-2.0-only
+	license = MIT
 	checkdepends = git
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	optdepends = git: use the example hooks
+	optdepends = git: use the hooks
 	conflicts = metastore
-	source = metastore-rs-0.1.0.tar.gz::https://static.crates.io/crates/metastore-rs/metastore-rs-0.1.0.crate
-	sha256sums = 916911f75ee5669a1238a871fa269941c21f42074a5a1f2fa52731b8877cce12
+	source = https://static.crates.io/crates/metastore-rs/metastore-rs-0.2.0.crate
+	sha256sums = 8d646b05b13244e55f72c6ce22edbade0872e4b181bcb235fcabb054b13a5d0f
 
 pkgname = metastore-rs
