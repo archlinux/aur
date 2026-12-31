@@ -4,23 +4,26 @@
 
 pkgname=ripcord
 pkgver=0.4.29
-pkgrel=1
+pkgrel=2
 pkgdesc='Qt-based Discord and Slack client'
 arch=(x86_64)
 url='https://cancel.fm/ripcord/'
 license=('LicenseRef-ripcord')
 depends=(
-  expat
-  freetype2
-  gcc-libs
-  glib2
-  glibc
   harfbuzz
-  libdrm
-  libgl
-  libx11
-  libxcb
-  zlib
+  alsa-lib   # libasound.so.2
+  expat      # libexpat.so.1
+  fontconfig # libfontconfig.so.1
+  freetype2  # libfreetype.so.6
+  glib2      # libglib-2.0.so.0, libgobject-2.0.so.0
+  glibc      # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, libresolv.so.2, librt.so.1
+  libdrm     # libdrm.so.2
+  libgcc     # libgcc_s.so.1
+  libglvnd   # libGL.so.1
+  libstdc++  # libstdc++.so.6
+  libx11     # libX11.so.6
+  libxcb     # libxcb.so.1
+  zlib       # libz.so.1
 )
 options=(!strip)
 _file="Ripcord-${pkgver}-x86_64.AppImage"
