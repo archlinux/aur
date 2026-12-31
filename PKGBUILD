@@ -1,8 +1,8 @@
 # Maintainer: Leonid Lednev <leonidledn at gmail dot com>
 pkgname=python-dploot
-pkgver=4.1.3
+pkgver=4.1.4
 pkgrel=1
-_commit=cb0c18a0a812bddd378d6d0f71f703bbe91a9653
+_commit=c10aaa9394910961ca97eeba28d95388aacc02e0
 pkgdesc="DPAPI looting remotely in Python"
 arch=('any')
 url="https://github.com/zblurx/dploot"
@@ -25,7 +25,7 @@ makedepends=(
   'git'
 )
 source=("git+$url#commit=$_commit")
-b2sums=('7dfccf0406a40372acf7a5732f9df8932ca42705ea60a362bdfc41b6bae65bb268a7a170f6ef3eaf54c3850f4cc4822d58a7bce97e234931cf3b09165623fa0d')
+b2sums=('fe5c078ad9465cf8432ab2ac2cb446797e7b005cf236417ae5ab57ff0458e24e612d49de06afd4a545b07caeb7a2e5bd9293329f6e63739014ee0273f7b68d69')
 
 prepare() {
   git -C dploot clean -dfx
