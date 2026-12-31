@@ -3,7 +3,7 @@
 # Contributor: kiromantia <aur@dataclast.network>
 
 pkgname=cinc-workstation-bin
-pkgver=26.4.1
+pkgver=26.4.2
 pkgrel=1
 pkgdesc="The Cinc installation package includes everything you need to start converging your machines."
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('Apache-2.0')
 depends=(libxcrypt-compat)
 conflicts=(chef chef-solo chef-dk chef-client cinc)
 source=("http://downloads.cinc.sh/files/stable/cinc-workstation/${pkgver}/ubuntu/24.04/cinc-workstation_${pkgver}-1_amd64.deb")
-sha256sums=('522b82c545308d1aafa2ed85eb80d11f829521aabfa0e606f0931d98f2d66df1')
+sha256sums=('46105c58cc713bcc58e65ea1136abffa284a33ff04098d3675eba3cf3c78eaf9')
 
 package() {
   cd "$srcdir"
