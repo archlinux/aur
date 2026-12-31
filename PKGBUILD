@@ -1,6 +1,6 @@
 pkgname=fengus
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fengus client launcher with automatic updates"
 arch=('x86_64')
 url="https://github.com/PortalTeam-Studios/client-update"
