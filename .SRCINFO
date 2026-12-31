@@ -1,12 +1,12 @@
 pkgbase = tinytc
 	pkgdesc = System-wide typing autocorrect, wrong-layout switcher, and offline voice dictation for Linux (installs tinytc-bin by default)
-	pkgver = 0.1.1
-	pkgrel = 2
+	pkgver = 0.1.2
+	pkgrel = 1
 	url = https://github.com/securenqwerty/TinyTypeCorrect
 	arch = any
 	license = MIT
 	license = Apache-2.0
-	depends = tinytc-bin=0.1.1
+	depends = tinytc-bin=0.1.2
 	conflicts = tinytc-git
 
 pkgname = tinytc
