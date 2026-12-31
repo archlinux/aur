@@ -1,5 +1,5 @@
 pkgbase = open-audioctl-driver-razer
-	pkgdesc = Razer Hammerhead V3 HyperSpeed USB HID / BLE V4 and Airoha FOTA driver for open-audioctl
+	pkgdesc = Razer audio devices (V4 HID/BLE, FOTA) driver for open-audioctl
 	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/open-audioctl/driver-razer

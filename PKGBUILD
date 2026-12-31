@@ -3,7 +3,7 @@
 pkgname=open-audioctl-driver-razer
 pkgver=1.0.0
 pkgrel=1
-pkgdesc='Razer Hammerhead V3 HyperSpeed USB HID / BLE V4 and Airoha FOTA driver for open-audioctl'
+pkgdesc='Razer audio devices (V4 HID/BLE, FOTA) driver for open-audioctl'
 arch=('x86_64')
 url='https://github.com/open-audioctl/driver-razer'
 license=('LicenseRef-MITNC-1.1')
