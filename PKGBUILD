@@ -1,12 +1,12 @@
 pkgname=nzportable-bin
 pkgver=2.0.0indev20261224144452
-pkgrel=1
+pkgrel=2
 scriptver=1.8
 pkgdesc='Nazi Zombies: Portable, a Call of Duty: Zombies "de-make" powered by various enhanced forks of the Quake engine'
 arch=('x86_64' 'i686' 'aarch64' 'armv7l')
 url="https://gitlab.com/linuxbombay/nzp"
 license=('GPL2')
-depends=('sdl2' 'zenity')
+depends=('sdl2' 'sdl_mixer' 'zenity')
 makedepends=('unzip')
 sha256sums=('f1a2513213abcdd03f2abab326c46ffc845299f0a4136f94a8ba7937ad8f17b3')
 sha256sums_x86_64=('ded83df99e1029d969d1590d2281ae6b03ae830c918b92b32f1b32d135efbd8d')
