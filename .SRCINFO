@@ -1,13 +1,13 @@
 pkgbase = smallhours-dev
 	pkgdesc = smallhours: developer CLI for Small Hours Games (dev.smallhours.se)
-	pkgver = 0.1.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/small-hours-games/smallhours/tree/main/cli
 	arch = any
 	license = MIT
 	depends = nodejs>=22
 	optdepends = qrencode: QR code for the phone link in smallhours play
-	source = https://github.com/small-hours-games/smallhours/releases/download/cli-v0.1.1/smallhours-cli-0.1.1.tar.gz
-	sha256sums = 976d218c948273615bac87a2e39135a4dbd775e123c94efcf5db7e73ffff93d6
+	source = https://github.com/small-hours-games/smallhours/releases/download/cli-v0.3.0/smallhours-cli-0.3.0.tar.gz
+	sha256sums = 2bd7e593b2dd0913770c014709b766d53ede20d8786291d6e8e6439f35b6f6f8
 
 pkgname = smallhours-dev
