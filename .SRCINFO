@@ -1,6 +1,6 @@
 pkgbase = yacreader
 	pkgdesc = Comic reader for cross-platform reading and managing your digital comic collection.
-	pkgver = 10.5.1
+	pkgver = 10.6.0
 	pkgrel = 1
 	url = http://www.yacreader.com
 	install = yacreader.install
@@ -22,8 +22,8 @@ pkgbase = yacreader
 	conflicts = yacreader-bin
 	conflicts = yacreaderlibraryserver-standalone
 	conflicts = yacreader-git
-	source = https://github.com/YACReader/yacreader/releases/download/10.5.1/yacreader-10.5.1-src.tar.xz
-	sha256sums = 21294e0020f3e8715f2ca9d27b1514688e6cdbb0e2b0a000a0a678bdb672dcc5
+	source = https://github.com/YACReader/yacreader/releases/download/10.6.0/yacreader-10.6.0-src.tar.xz
+	sha256sums = 35ec77c74164ef6dde0c3831ef2203f2ccae1f5ed0c07cd26c50dbea132f16f9
 
 pkgname = yacreader
 

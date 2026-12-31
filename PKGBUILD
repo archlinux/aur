@@ -1,7 +1,7 @@
 # Maintainer: Felix Kauselmann <licorn at gmail dot com>
 pkgname=(yacreader yacreaderlibraryserver)
 pkgbase=yacreader
-pkgver=10.5.1
+pkgver=10.6.0
 pkgrel=1
 pkgdesc="Comic reader for cross-platform reading and managing your digital comic collection."
 arch=('i686' 'x86_64')
@@ -13,7 +13,7 @@ makedepends=('qt6-tools' 'cmake' 'ninja')
 conflicts=('yacreader-bin' 'yacreaderlibraryserver-standalone' 'yacreader-git')
 install='yacreader.install'
 source=( "https://github.com/YACReader/yacreader/releases/download/${pkgver}/yacreader-${pkgver}-src.tar.xz")
-sha256sums=('21294e0020f3e8715f2ca9d27b1514688e6cdbb0e2b0a000a0a678bdb672dcc5')
+sha256sums=('35ec77c74164ef6dde0c3831ef2203f2ccae1f5ed0c07cd26c50dbea132f16f9')
 
 build() {
   cd $srcdir/$pkgbase-$pkgver/
