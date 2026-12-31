@@ -1,6 +1,6 @@
 # Maintainer: H3mul <phil.d324@gmail.com>
 pkgname=isolait-git
-pkgver=r238.g033f336
+pkgver=r240.g6e89f94
 pkgrel=1
 pkgdesc='Rootless sandbox for AI coding agents, on bubblewrap (builds from git)'
 arch=('x86_64' 'aarch64')
