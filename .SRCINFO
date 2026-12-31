@@ -1,6 +1,6 @@
 pkgbase = jnext
 	pkgdesc = A ZX Spectrum Next emulator using VHDL sources as a reference
-	pkgver = 1.5.46
+	pkgver = 1.5.52
 	pkgrel = 1
 	url = https://github.com/jorgegv/jnext
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = jnext
 	depends = qt6-svg
 	depends = hicolor-icon-theme
 	optdepends = ffmpeg: video recording support
-	source = jnext-1.5.46.tar.gz::https://github.com/jorgegv/jnext/archive/refs/tags/v1.5.46.tar.gz
-	sha256sums = c87a02413d7c4c356a7dd6ccf7d2aca803336d529b65b9e5266efc128795b966
+	source = jnext-1.5.52.tar.gz::https://github.com/jorgegv/jnext/archive/refs/tags/v1.5.52.tar.gz
+	sha256sums = 9afa58a20cb6ba3c96b871a24b46ff90588681880a48da4ed38c39b6c3c8d3cd
 
 pkgname = jnext
