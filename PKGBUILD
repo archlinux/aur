@@ -3,7 +3,7 @@
 
 _pkgname=slang
 pkgname=$_pkgname-verilog
-pkgver=12.2
+pkgver=12.3
 pkgrel=1
 pkgdesc="SystemVerilog Language Services"
 arch=('x86_64')
@@ -26,7 +26,7 @@ checkdepends=('catch2')
 provides=('slang-verilog')
 conflicts=('slang-verilog-git')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/MikePopoloski/slang/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('29c8dee801e489e10f84ebc8a65b641bbcee18614fd183223b35e85c2461b6ab')
+sha256sums=('73d938971bfd8bd08c536077540ce8077250c39185c9b724663cf959990ac071')
 
 build() {
   local cmake_options=(
