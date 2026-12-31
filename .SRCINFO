@@ -1,0 +1,28 @@
+pkgbase = friction-bin
+	pkgdesc = Motion graphics and animation app
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://friction.graphics/
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = fontconfig
+	depends = freetype2
+	depends = glib2
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libglvnd
+	depends = libice
+	depends = libpulse
+	depends = libsm
+	depends = libstdc++
+	depends = libx11
+	depends = libxau
+	depends = libxext
+	depends = wayland
+	provides = friction=1.0.0
+	conflicts = friction
+	options = !debug
+	source = friction-1.0.0-linux-x86_64.tar.xz::https://github.com/friction2d/friction/releases/download/v1.0.0/friction-1.0.0-linux-x86_64.tar.xz
+	sha256sums = 2aacb1e60ff7821312de98dbf26c0886111aab1e0324f3b135d238864b30af94
+
+pkgname = friction-bin
