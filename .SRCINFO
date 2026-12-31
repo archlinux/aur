@@ -1,7 +1,7 @@
 pkgbase = paperboat
 	pkgdesc = An unofficial port of Paper Mario 64
-	pkgver = 1.0.3
-	pkgrel = 2
+	pkgver = 1.0.4
+	pkgrel = 1
 	url = https://github.com/HarbourMasters/PaperBoat
 	install = paperboat.install
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = paperboat
 	depends = zenity
 	optdepends = vulkan-driver: Vulkan backend (recommended)
 	options = !lto
-	source = git+https://github.com/HarbourMasters/PaperBoat.git#tag=1.0.3
+	source = git+https://github.com/HarbourMasters/PaperBoat.git#tag=1.0.4
 	source = git+https://github.com/HarbourMasters/Torch.git#tag=72960ca16f4723f96aaf4037b76072c230af8c11
 	source = git+https://github.com/JeodC/libultraship.git#commit=7f1bd60e9442d83acd3bee00c9d8a07270d0777e
 	source = imgui-v1.91.9b-docking.tar.gz::https://github.com/ocornut/imgui/archive/v1.91.9b-docking.tar.gz

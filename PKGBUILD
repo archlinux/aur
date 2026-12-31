@@ -15,8 +15,8 @@ _zlib_tag=v1.3.1
 _sdl_gamecontrollerdb_tag=ad9777100860e892d4970b7061e0efddd08f9f8a
 
 pkgname=paperboat
-pkgver=1.0.3
-pkgrel=2
+pkgver=1.0.4
+pkgrel=1
 pkgdesc="An unofficial port of Paper Mario 64"
 arch=("x86_64" "aarch64")
 url="https://github.com/HarbourMasters/${_reponame}"
@@ -62,7 +62,7 @@ source=(
 	"gamecontrollerdb-${_sdl_gamecontrollerdb_tag}.txt::https://raw.githubusercontent.com/mdqinc/SDL_GameControllerDB/${_sdl_gamecontrollerdb_tag}/gamecontrollerdb.txt"
 )
 sha256sums=(
-	'0f61fa46c71451a876ec8bc4ee44907ed3bb260e3d2d3023611a0d9cf9445790'
+	'582451a3bb8143aeeecb1da985fe2c42bcd65df2eeb50493b625d5013dad17de'
 	'608903565e9520a45defd55ddea58be58ec517885b317380efa91f85a60d29f9'
 	'91090651e65d9226ea0f9c12e31c55b99205ef16ebe295d5c7cec8564c4636d4'
 	'466fdef9b18de15f0bb6e288e3d00ffa3d82200ec458ce5e4f724a161d9528a5'
@@ -76,7 +76,6 @@ sha256sums=(
 	'17e88863f3600672ab49182f217281b6fc4d3c762bde361935e436a95214d05c'
 	'c1f20cc2d80da42dcd056aaa95b4f1f1faa40eee7bb1bc8584b9633919b913b8'
 )
-
 prepare() {
 	cd "${_reponame}"
 
