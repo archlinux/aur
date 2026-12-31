@@ -2,18 +2,19 @@
 # Builds latch from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-latch
 _app=latch
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A Wayland lock screen with a blurred wallpaper, a clock and a quote of the day"
 arch=('x86_64' 'aarch64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
 depends=('gcc-libs' 'glibc' 'libxkbcommon' 'wayland' 'pam' 'fontconfig')
+optdepends=('polkit: password window for apps that need admin rights')
 makedepends=('cargo')
 conflicts=('latch')
 backup=('etc/pam.d/latch')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('e503afcd6fa370472da4f8475d650562890d148c420fff057293fbbb774dc411')
+sha256sums=('ed8f07f1c779142f487d04a6e5ba43c0c847ded241fc44fb206e59299b62f29a')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -37,6 +38,7 @@ check() {
 package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/latch "$pkgdir/usr/bin/latch"
+  install -Dm755 target/release/latch-agent "$pkgdir/usr/bin/latch-agent"
   install -Dm644 apps/latch/assets/pam "$pkgdir/etc/pam.d/latch"
   install -Dm644 apps/latch/assets/latch.desktop "$pkgdir/usr/share/applications/latch.desktop"
   for s in 32 48 64 128 256 512; do
