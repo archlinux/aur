@@ -1,6 +1,6 @@
 pkgbase = vsview-split-planes
 	pkgdesc = A vsview plugin displaying video clips' constituent planes
-	pkgver = 0.4.2
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/Jaded-Encoding-Thaumaturgy/vs-view
 	arch = x86_64
@@ -12,9 +12,10 @@ pkgbase = vsview-split-planes
 	makedepends = python-setuptools
 	makedepends = python-hatchling
 	makedepends = python-hatch-sbom
+	makedepends = python-versioningit
 	depends = vsview
 	depends = vapoursynth-plugin-vsakarin
-	source = vsview-split-planes::git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-view.git#tag=split-planes/v0.4.2
-	sha256sums = SKIP
+	source = vsview-split-planes::git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-view.git#tag=split-planes/v0.5.0
+	sha256sums = 1b570fc7a93214f5efae321f6a702e1c840bbb541cd7eb7d82f563a7e17a7fa5
 
 pkgname = vsview-split-planes
