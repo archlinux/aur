@@ -1,7 +1,8 @@
 # Maintainer: Julian Houba <info@craftingdragon.ch>
 pkgname=opengrep
 pkgver=2.2.0
-pkgrel=1
+pkgrel=2
+_opengrep_commit=9978e7fc9109cad51f34b7ee1aa6e856e5e9f348 #tag=v2.2.0
 _memprof_limits_commit=c2cced325a93d2271379f0712db85867b29dbee1
 _visitors_commit=e18a7a67150a54a3aef51661e0317cacc313d764
 _semgrep_apex_commit=024974494b1042141388e1efda11cd5dbcc273e3
@@ -42,7 +43,7 @@ _semgrep_typescript_commit=08a13a2a846e6d64dc859435be5f0214dff2d72c
 _ocaml_tree_sitter_core_commit=1392efc21e60d5acde72d0d1c6586f5692fedace
 _pcre2_ocaml_commit=2633911369201dd7e2b58dc479940924b443578b
 _testo_commit=634c978b8c03f02f8f172820fed4554aff721313
-_semgrep_rules_commit=bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3
+_semgrep_rules_commit=f0a382de1184139c5a356eb64ccd9bdfcc8ce526
 _memtrace_commit=874e70b283cf8bd7734d5c598dc176d0eb2547f3
 _opam_switch_stamp=6
 pkgdesc="Lightweight static analysis for many languages. Find bug variants with patterns that look like source code. Fork of semgrep"
@@ -52,7 +53,8 @@ license=('LGPL-2.1-only')
 
 depends=(
   'glibc'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'zstd'
   'git'
   'ca-certificates'
@@ -113,23 +115,59 @@ _submodules=(
 )
 
 source=(
-  "${pkgname}::git+https://github.com/opengrep/opengrep.git#tag=v${pkgver}"
+  "${pkgname}::git+https://github.com/opengrep/opengrep.git#commit=${_opengrep_commit}"
   "memprof-limits::git+https://gitlab.com/dimitris-m/memprof-limits.git#commit=${_memprof_limits_commit}"
   "memtrace::git+https://github.com/opengrep/memtrace.git#commit=${_memtrace_commit}"
   "visitors::git+https://github.com/opengrep/visitors.git#commit=${_visitors_commit}"
 )
 
-sha256sums=(
-    'SKIP'
-    'SKIP'
-    'SKIP'
-    'SKIP'
-)
+sha256sums=('969c915202e8bf19a99aaa1c677605f43cee1aa5d30f2f8e2c87c4d71e8b6754'
+            'f00565119cc3e4adbdfc19fb8bf4e42678ffd657d67243c659965c72e27ac640'
+            '3258cf36ff1f4b07f54cfb161aa2f53b458ad913345685702708d9e4d5af9785'
+            '7b64c6b353071cf2068828d67daa7555ac1ed3c07aa16ef627982335feadbf6e'
+            '68629e2ff2a4074a9edcdc7f1fe147e9ee6ca1ee0620ef58439e07bf2f2d5458'
+            '546c5e38db7ddc28d5246439e145685506900f21b52cd29b585f2d86108cf20b'
+            '7b1fa285abb6329fde77c24f9d809c9d8de9283f2c5bdbbdf127d516ef3ec13e'
+            '1e0633c5d199bae4a2a3a63db261b4d8f4c6d1a8a765b121ff975e247f7d21f8'
+            'e292b49cd190fec5c110331428ff29115a5c67505810eab51fb3d966c3249d64'
+            'ecf23231b9b1c66ecd0f13ed0d91b6c9bc95e4d0dbcced6f2d85a7f5d86af8e6'
+            'c8580689fd772ca8729b85d1d3d4660d0d20d2c1eeb05bfef1a3b1e50466d6c2'
+            '1b338d9ae0e58fb1b629f7dce1cbc001b78a07cfbec76491e002984849c29577'
+            '56c067c30da5a3153d6e0e646105ac05df80e708bab313662e403ebc140a8ed8'
+            '1d2fcdf5ad4a882fb1588ae06c8b80b27ba3436613bdf580d5ac3123eacc4681'
+            '3500684cccc23f6807a15b957fc3a4e76e5a0f6fbf36e0eb6803a9ca3d696ff9'
+            'b0ca55329bde0a33860128a3c6dde83eacb22142adca03d1d0afb9d831465902'
+            '416b45054dd5286b3968e33af2590f683d96129b6dc1b28f164920e6e1b8e287'
+            'fedae813af7e7224ce22dc4a0939200910144c107434b0e126759cda2df48e32'
+            '8b70ce32528913e9005852fdf369d1a4544495f968ae18ea70af4225f8459d23'
+            'a7e0c23a399ca362d3d4097a3634f4832cc75731f5664c300b25798b3833237d'
+            '0a37cf730edf3d3df9c754803e6242b704381936bf633b43997f64165988258a'
+            '0d6e392ddbfe819c988acfdb045410e4fa59387f5c624ba61eb5058ecc282680'
+            'f268902b0892030a267790f7e89e4423ef54d0881595381acd966473b2604f79'
+            'cbc3ebbe589b9fd831bee316aea549f04a0f32a4775ff9ad23e3e514701576b8'
+            '3233ab5b418999c003f2ad824f5ee0776620d4ad243a5ec2edc0d05d44c1e383'
+            '6ff85b3a6dc7396ea4607ec65c6b1c23818e7e9726f870b759939d948d1ff380'
+            'cdd2d75856e7f715752979b111ffcd1e34b1a3d38764e4d9c4798084f507a01c'
+            'ae7ae8732f11cf43a5fe0f86eecc9d780798ad28b3820eebdd3233382c232c09'
+            '8b812c5019b2263ec2ae621ac0d80b2871e6bd2532cf8e09dfca4273405c2374'
+            'e7b21675b6015abbb24323f93a32d4c8c2eec294bb529dd9c1d871511264e79a'
+            '622e590f777f5fc575ab94cc40fe3a1c96f55e8d14a44c5337b749f432d45ca6'
+            'c25d55867ed2ffeb192dd1e9296e89e014d64f0e3d75c3e2181e663ef3bfa5d9'
+            '8eedb5d68b6df23a590f6cf8ab5b3d4ae64e1286b173ac27c12d8d0af7b039c6'
+            '0231d3d0ee59c234607e1797942a75cb1d5541a37c3bbe87bd12326f8b9f8889'
+            '69e0d71b4427434d69761104a9afc27ee5f8b638233317dc203bb9314ea5edd1'
+            'e0963bf4f5ce0cc4628513cc6ad6cdd2a8413362d2c803dd3d54cf4e3e25ba90'
+            '8c77fef69122124e48c823927711d00fdeb2388bdd5f6ab9fd608219a79ec452'
+            'd1098232d2ca35239196e81c712b69b19c01809b9acaa131ea0ba307c455d24f'
+            'e455515f7c75cdf7822fbe6f229f4245bcba7ccd54862cce7500853974b05ec3'
+            '86ce97babdbdc5ac8b7fdd7f6ffb18ff5474d4d52a4588aa5c6af8275d8f4329'
+            'fa7daa80fcdac38b69e4ebe04ec724f1bb63632bce29f06e56e056c495daa8f8'
+            'dee40b6dd2dcb8ae2bc03ad981e3140efd85097c688f7ed8804b63966b5ecf6a'
+            '2baf0a0912e8861c36c900aaf98633e5b8cf250a6a95d0cea50fb0f9f151857f')
 
 for _submodule in "${_submodules[@]}"; do
   IFS='|' read -r _name _path _repo _url _commit <<< "${_submodule}"
   source+=("${_repo}::git+${_url}#commit=${_commit}")
-  sha256sums+=('SKIP')
 done
 
 prepare() {
