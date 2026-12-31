@@ -1,0 +1,21 @@
+pkgbase = amoxtli-bin
+	pkgdesc = Index and search documents and source code, from the command line or over MCP
+	pkgver = 0.26.0
+	pkgrel = 1
+	url = https://github.com/bornholm/amoxtli
+	license = MIT
+	optdepends = pandoc-cli: index office documents, web pages and other formats
+	optdepends = libreoffice: index .doc files, along with pandoc-cli
+	conflicts = amoxtli
+	provides = amoxtli
+	arch = aarch64
+	source_aarch64 = amoxtli-bin_0.26.0_aarch64.tar.gz::https://github.com/Bornholm/amoxtli/releases/download/v0.26.0/amoxtli_0.26.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4c6cdeb3e6f9130c4f5aa4a5a4a28df237dcd87f72f1d9170f253526fe9af6bc
+	arch = i686
+	source_i686 = amoxtli-bin_0.26.0_i686.tar.gz::https://github.com/Bornholm/amoxtli/releases/download/v0.26.0/amoxtli_0.26.0_linux_386.tar.gz
+	sha256sums_i686 = e2b920adb2dd85cc37996128a71d47441a2567c053dee7fe297a96f7ea42fadc
+	arch = x86_64
+	source_x86_64 = amoxtli-bin_0.26.0_x86_64.tar.gz::https://github.com/Bornholm/amoxtli/releases/download/v0.26.0/amoxtli_0.26.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 08ed9c3eb1e62849d47cebe155b78440ad4d0f733eadb3b6e5aabbc724890cd3
+	
+pkgname = amoxtli-bin
