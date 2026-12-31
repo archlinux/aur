@@ -1,0 +1,22 @@
+pkgbase = unipkg-bin
+	pkgdesc = UniPkg is a fast, flexible, and enterprise-grade Golang CLI application and foundational template.
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/snowdreamtech/unipkg
+	license = MIT
+	conflicts = unipkg
+	provides = unipkg
+	arch = aarch64
+	source_aarch64 = unipkg-bin_0.2.0_aarch64.tar.gz::https://github.com/snowdreamtech/unipkg/releases/download/v0.2.0/unipkg_0.2.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 6bd50e838e98a310dbafa5644f96a39a4363beaff28be8efccba1bc00d87889e
+	arch = armv7h
+	source_armv7h = unipkg-bin_0.2.0_armv7h.tar.gz::https://github.com/snowdreamtech/unipkg/releases/download/v0.2.0/unipkg_0.2.0_linux_armv7.tar.gz
+	sha256sums_armv7h = 910a14601d5c9cd44118b07f18d4d7069821bc26921b37d222e9f67f847dee49
+	arch = i686
+	source_i686 = unipkg-bin_0.2.0_i686.tar.gz::https://github.com/snowdreamtech/unipkg/releases/download/v0.2.0/unipkg_0.2.0_linux_386.tar.gz
+	sha256sums_i686 = 7664656be6fac1df0af3b76654d5cc9658c12b895f74aa8cedf1a4d930379515
+	arch = x86_64
+	source_x86_64 = unipkg-bin_0.2.0_x86_64.tar.gz::https://github.com/snowdreamtech/unipkg/releases/download/v0.2.0/unipkg_0.2.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 01968748c5d9ebb2d9c9f077ce0b876a83543d8ec6b3a3ef9f16334463502103
+	
+pkgname = unipkg-bin
