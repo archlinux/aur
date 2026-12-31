@@ -1,11 +1,11 @@
 # Maintainer: Andres <andresdortiz@gmail.com>
 pkgname=dreamdump-bin
-pkgver=0.6.0
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='Dump Sega Dreamcast GD-ROM discs'
 arch=('i686' 'x86_64' 'aarch64')
 url='https://codeberg.org/MoriGM/dreamdump'
-license=('MIT')
+license=('EPL-2.0')
 provides=('dreamdump')
 conflicts=('dreamdump' 'dreamdump-git')
 # Upstream's static Go binary has DWARF that debugedit cannot rewrite.
@@ -22,10 +22,10 @@ noextract=(
   "dreamdump-$pkgver-linux-amd64"
   "dreamdump-$pkgver-linux-arm64"
 )
-sha256sums=('7ec6930802a6a952e45ac551f0d773c833b4524bda8b3e4168e0ede4e0226f88')
-sha256sums_i686=('feaf4688b938f90fe62e903544d6aa30066503416122f526173b94f153170a92')
-sha256sums_x86_64=('45ccf5152536ce2eb36c3bc8420c9d3615c2ec401c7ecd04478d4b79a787d0d7')
-sha256sums_aarch64=('c72df283245729f71d34d5a52c1e3b68ec1b5631cc0b17100f08775941e7b561')
+sha256sums=('284e249a82e3a405bbecda11eae6e1be9dca46ae9030ad0b5cc02bbd7bac7466')
+sha256sums_i686=('e0ab31d59b3c7b6027d5d45b97b6ea45db5930b1848a502b0f4993de52800482')
+sha256sums_x86_64=('23a8e05c86b359eedd919603404557bf762630ad08da36974715b3f3edd1909b')
+sha256sums_aarch64=('4e285c891009ebc083c86e642939054b836789a7079429e129dd3553534515dd')
 
 package() {
   local bins=("$srcdir/dreamdump-$pkgver-linux-"*)
