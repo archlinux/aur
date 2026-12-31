@@ -1,7 +1,7 @@
 # Maintainer: Kamack38 <kamack38.biznes@gmail.com>
 _pkgname='oh-my-posh'
 pkgname="${_pkgname}-bin"
-pkgver=33.6.1
+pkgver=33.7.0
 pkgrel=1
 pkgdesc="A prompt theme engine for any shell."
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -10,11 +10,11 @@ license=('MIT')
 makedepends=('curl')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-sha256sums=('a926134beaacc877151f99c2f1bd274769d42d56833de7f27a958db4f0e9a4c2'
+sha256sums=('c5e5da280f5be2fa18f051ab5af0f15beb332560b7428b547850284e1b660b75'
             'a5308c4e51268229a039ec4ec9a251a4cdb89d9380383e6e13aeba64a74f19ad')
-sha256sums_x86_64=('a6676a888f5708b22b80b85eababe671ab069072a91fae6e237fdfc1479675f8')
-sha256sums_armv7h=('dfcd965b45a119fcd8c3cd0207fcef13841ae86f21a8343ec097c4df8e244ad0')
-sha256sums_aarch64=('72e55dd09bb38325e2ca1cd7e36c72705737e1113e617bd0a766be1fc2f5a12d')
+sha256sums_x86_64=('17903ca9c4bae6fe91b7e97e89bc9a03998defccc6f0a18226abc7270ff62881')
+sha256sums_armv7h=('8cd58dc0035f2a7ff696700efe31459c30a36ae6c387d9d0bd8aa3255f79f69a')
+sha256sums_aarch64=('2de15c7d98275594c2059dd40776acfa4bc7c536d5904e0970b995ddb2731e89')
 source=(
 	"themes-${sha256sums[0]}.zip::https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v$pkgver/themes.zip"
 	"LICENSE-${sha256sums[1]}::https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/v${pkgver}/COPYING"
