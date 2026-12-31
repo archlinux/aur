@@ -1,0 +1,24 @@
+pkgbase = python-vsstubs
+	pkgdesc = Typing stubs for VapourSynth
+	pkgver = 3.0.2
+	pkgrel = 1
+	url = https://github.com/Ichunjo/vs-stubs
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-hatchling
+	makedepends = python-versioningit
+	depends = python
+	depends = vapoursynth
+	depends = python-cyclopts
+	depends = python-rich
+	depends = python-typing_extensions
+	depends = python-build
+	depends = python-uv-build
+	depends = python-packaging
+	source = https://files.pythonhosted.org/packages/49/a4/110221b297eb755e3ff4ae72140eb4cca10ed006108258b011bae3c359e8/vsstubs-3.0.2.tar.gz
+	sha256sums = 9a2c40c076c9679bac715a643687b0bcd7c410cbb8522254904bbc77e94c5070
+
+pkgname = python-vsstubs
