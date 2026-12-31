@@ -1,8 +1,8 @@
 # Maintainer: Andreas Baumann <mail at andreasbaumann dot cc>
 pkgname=cssh
-pkgver=0.0.1.r36.gf66584f
-pkgrel=2
-_commit=f66584f1cd1823a76b8a2dc8b053f5ecc6422b33
+pkgver=0.0.1.r37.g4c0832c
+pkgrel=1
+_commit=4c0832ce1246893dadcecff796aa95019fb4707d
 pkgdesc="Cluster Secure Shell/Copy based on libssh, for managing clusters in parallel"
 arch=('i486' 'i686' 'pentium4' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
 url="https://git.andreasbaumann.cc/cgit/cssh/"
@@ -12,10 +12,10 @@ makedepends=('git' 'cmake' 'gengetopt')
 checkdepends=('openssh' 'inetutils')
 provides=('cscp')
 source=("git+https://git.andreasbaumann.cc/cgit/cssh#commit=${_commit}")
-sha256sums=('a76f638e339f51913208ebb1a12dcba3aacddffa8eb32b57a817cec8e9492d32')
+sha256sums=('83f0964b0cba82d791ca95b4682b6c314ba1f02e4889c79ce65005e9283ddbec')
 # armv6h: makepkg 6.0 can't checksum git sources, the commit hash still pins it
 if [ "${CARCH}" = "armv6h" ]; then
-	sha256sums=('SKIP')
+	sha256sums[0]='SKIP'
 fi
 
 pkgver() {
