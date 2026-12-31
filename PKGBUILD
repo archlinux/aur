@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=pocket-tts-git
-pkgver=r246.796abfa
+pkgver=r264.04646ed
 pkgrel=1
 pkgdesc="Kyutai's pocket-sized text-to-speech on the CPU, without Python (git version)"
 arch=('x86_64' 'aarch64')
