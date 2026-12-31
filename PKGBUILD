@@ -3,8 +3,8 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux-bin
 _pkgname=gemini-desktop-linux
-pkgver=1.30.5
-pkgrel=3
+pkgver=1.31.1
+pkgrel=1
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
@@ -29,7 +29,7 @@ source=(
   "${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst::${url}/releases/download/v${pkgver}-${pkgrel}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst"
 )
 noextract=("${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst")
-sha256sums=('37659bc5f0be9e49442b97b5dc7df0bbde3c5e8746aa024891d0cc9318c13b89')
+sha256sums=('76b8a81e3a17a4c08433906af37646ee8508c9ad57aef4c8eb3ea30dd081075d')
 
 package() {
   bsdtar --no-same-owner -xf "${srcdir}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst" -C "${pkgdir}" usr
