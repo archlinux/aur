@@ -5,7 +5,7 @@
 # pkgver. Each release raises the version below here too.
 
 pkgname=linux-trackpad-driver-app-git
-pkgver=0.1.12.r0
+pkgver=0.1.13.r0
 pkgrel=1
 pkgdesc="Trackpad Studio, an optional settings app for linux-trackpad-driver — git snapshot"
 arch=('x86_64' 'aarch64')
