@@ -2,7 +2,7 @@
 # Contributor: Wu Junyu <wu DOT junyu DOT aur AT outlook DOT com>
 
 pkgname=mopac
-pkgver=23.2.6
+pkgver=23.3.1
 pkgrel=1
 pkgdesc='Molecular Orbital PACkage'
 arch=(x86_64)
@@ -14,7 +14,7 @@ provides=(mopac)
 replaces=(mopac7)
 conflicts=(mopac7)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('55aa6e48856ab6373eaa45ace3ce04db6a831f8e0800ba158e87ab98d9b9cfa4')
+sha256sums=('59e498a80363071699ab106932121651b0217dd5b8a5d229471a720032c7a1c9')
 
 build(){
     cd "$pkgname-$pkgver"
