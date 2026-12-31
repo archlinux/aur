@@ -1,0 +1,15 @@
+version = 1
+
+[[annotations]]
+path = ["**"]
+SPDX-FileCopyrightText = "Upstream / package maintainer"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    ".SRCINFO",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
