@@ -1,10 +1,11 @@
 pkgbase = xfce4-meowmenu-plugin
 	pkgdesc = Modern menu launcher plugin for the Xfce panel
-	pkgver = 1.0.0rc2
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 	arch = x86_64
 	license = GPL-2.0-or-later
+	checkdepends = dbus
 	checkdepends = xorg-server-xvfb
 	checkdepends = xorg-xauth
 	makedepends = gettext
@@ -20,7 +21,7 @@ pkgbase = xfce4-meowmenu-plugin
 	depends = libxfce4util
 	depends = xfce4-panel
 	depends = xfconf
-	source = xfce4-meowmenu-plugin-1.0.0-rc2.tar.gz::https://github.com/matteobonanomi/xfce4-meowmenu-plugin/archive/refs/tags/v1.0.0-rc2.tar.gz
-	sha256sums = c2f9dcdc21c280427b91733dc02d2a65ead32e277a17f4769499bbe2af7863e8
+	source = xfce4-meowmenu-plugin-1.0.0.tar.gz::https://github.com/matteobonanomi/xfce4-meowmenu-plugin/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = b2799e01bb79d3a714ea0a722c49c6eb66e755c7a06a6d9fa96c69029f8d02e4
 
 pkgname = xfce4-meowmenu-plugin

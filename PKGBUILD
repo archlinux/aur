@@ -1,8 +1,8 @@
 # Maintainer: Matteo Bonanomi <mbonanomi.dev@proton.me>
 
 pkgname=xfce4-meowmenu-plugin
-_upstream_version=1.0.0-rc2
-pkgver=1.0.0rc2
+_upstream_version=1.0.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Modern menu launcher plugin for the Xfce panel"
 arch=('x86_64')
@@ -13,9 +13,9 @@ depends=('exo' 'garcon' 'glib2' 'gtk3'
 # base-devel is assumed present (standard makepkg requirement) and is NOT
 # listed here. meson/ninja are real build inputs not guaranteed by base-devel.
 makedepends=('gettext' 'git' 'meson' 'ninja' 'pkgconf')
-checkdepends=('xorg-server-xvfb' 'xorg-xauth')
+checkdepends=('dbus' 'xorg-server-xvfb' 'xorg-xauth')
 source=("${pkgname}-${_upstream_version}.tar.gz::${url}/archive/refs/tags/v${_upstream_version}.tar.gz")
-sha256sums=('c2f9dcdc21c280427b91733dc02d2a65ead32e277a17f4769499bbe2af7863e8')
+sha256sums=('b2799e01bb79d3a714ea0a722c49c6eb66e755c7a06a6d9fa96c69029f8d02e4')
 
 build() {
   cd "${srcdir}"
@@ -34,12 +34,16 @@ build() {
 }
 
 check() {
+  local status=0
   cd "${srcdir}"
   GTK_THEME=Adwaita \
   GDK_BACKEND=x11 \
   MEOWMENU_REQUIRE_DISPLAY=1 \
   MEOWMENU_REQUIRE_XFCONF=1 \
-    xvfb-run -a meson test -C build --print-errorlogs
+    xvfb-run -a meson test -C build --print-errorlogs || status=$?
+  python3 "${srcdir}/${pkgname}-${_upstream_version}/tests/test_suite_metrics.py" \
+    --verify build/meson-info/intro-tests.json build/meson-logs/testlog.json || return 1
+  return "${status:-0}"
 }
 
 package() {
