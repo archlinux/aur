@@ -1,6 +1,6 @@
 # Maintainer: RamazanBerk20 <ramazanberksirin@protonmail.com>
 pkgname=sirinvpn-bin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 _tag="v${pkgver/rc/-rc.}"
 pkgdesc="Self-hosted WireGuard VPN: set up your own VPS and connect your devices (prebuilt)"
@@ -23,7 +23,7 @@ source_x86_64=("$_deb::$url/releases/download/$_tag/$_deb"
                "LICENSE-$pkgver::https://raw.githubusercontent.com/RamazanBerk20/SirinVPN/$_tag/LICENSE")
 noextract=("$_deb")
 # Filled from the published release by scripts/update-aur-checksums.sh.
-sha256sums_x86_64=('3efebb04911b643b0be83ece803013393e7d0ca91d083fef5bfefed89b263a71'
+sha256sums_x86_64=('4999d3f6b944177a8719b6f2f63a1aeb556f53f75c29498a4e966cc2aa8964f2'
                    'd8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee')
 
 package() {
