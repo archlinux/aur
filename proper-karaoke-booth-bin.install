@@ -1,0 +1,8 @@
+post_install() {
+  cat <<'EOF'
+==> Update KaraBooth through the AUR. Its built-in "Upgrade Now" action and
+    "karabooth-cli upgrade" expect a Debian system and do not work here.
+    To silence update notices, set the update preference to "Do Nothing"
+    under Preferences > Updates & Support.
+EOF
+}
