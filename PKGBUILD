@@ -8,35 +8,36 @@
 pkgname=trillian
 pkgver=6.3.0.2
 _pkgver="${pkgver%????}"
-pkgrel=1
+pkgrel=2
 pkgdesc='A commercial, multi-protocol and cross-platform IM client'
 arch=(x86_64)
 url='https://trillian.im'
 license=('LicenseRef-proprietary')
 depends=(
-  atkmm
-  cairo
-  cairomm
-  expat
-  gcc-libs
-  gdk-pixbuf2
-  glib2
-  glibc
-  glibmm
-  gtk3
-  gtkmm3
   hicolor-icon-theme
-  libnotify
-  libsecret
-  libsigc++
-  libx11
-  libxss
   openssl-1.1
-  pango
-  pangomm
-  util-linux-libs
   wayland
-  zlib
+  atkmm           # libatkmm-1.6.so.1
+  cairo           # libcairo.so.2
+  cairomm         # libcairomm-1.0.so.1
+  expat           # libexpat.so.1
+  gdk-pixbuf2     # libgdk_pixbuf-2.0.so.0
+  glib2           # libgio-2.0.so.0, libglib-2.0.so.0, libgobject-2.0.so.0
+  glibc           # libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, libresolv.so.2
+  glibmm          # libgiomm-2.4.so.1, libglibmm-2.4.so.1
+  gtk3            # libgtk-3.so.0, libgdk-3.so.0
+  gtkmm3          # libgdkmm-3.0.so.1, libgtkmm-3.0.so.1
+  libgcc          # libgcc_s.so.1
+  libnotify       # libnotify.so.4
+  libsecret       # libsecret-1.so.0
+  libsigc++       # libsigc-2.0.so.0
+  libstdc++       # libstdc++.so.6
+  libx11          # libX11.so.6
+  libxss          # libXss.so.1
+  pango           # libpangocairo-1.0.so.0
+  pangomm         # libpangomm-1.4.so.1
+  util-linux-libs # libuuid.so.1
+  zlib            # libz.so.1
 )
 optdepends=('libappindicator-gtk3: tray icon support')
 options=(!debug)
