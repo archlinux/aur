@@ -27,9 +27,11 @@ paru -S uuplugin-netns
 Quit Steam if it is already running, then:
 
 ```bash
-sudo systemctl start uuplugin
 uu-run steam
 ```
+
+This starts UU if it is not running yet. It asks for your password through
+`sudo`, so run it from a terminal.
 
 In the UU mobile app, on the same LAN, select the device with the namespace's
 address and start accelerating. To see that address:
@@ -40,16 +42,21 @@ sudo ip -n uu -4 -br addr show uu0
 
 Only programs started with `uu-run`, and their children, are accelerated.
 
-To stop, quit Steam first, then:
+When the last `uu-run` exits, UU and the namespace are stopped, even if you
+started UU by hand. They are left running if `uuplugin` is enabled at boot, or
+if a program started with `uu-run` is still running in the background.
+
+To keep UU running all the time, enable `uuplugin`; it brings up the namespace
+itself:
+
+```bash
+sudo systemctl enable --now uuplugin
+```
+
+To stop everything by hand, quit Steam first, then:
 
 ```bash
 sudo systemctl stop uuplugin uuplugin-netns
-```
-
-To start UU at boot, enable only `uuplugin`; it brings up the namespace itself:
-
-```bash
-sudo systemctl enable uuplugin
 ```
 
 ## Uninstallation

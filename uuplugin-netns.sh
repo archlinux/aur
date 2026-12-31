@@ -1,9 +1,10 @@
 #!/bin/bash
-# Create or remove the network namespace that confines UU and the games it accelerates.
+# Create or remove the network namespace that confines UU and the games it accelerates,
+# and run programs inside it.
 # INTERFACE and NAMESERVERS come from /etc/uuplugin-netns.conf via systemd.
 set -euo pipefail
 
-readonly ns=uu link=uu0 run=/run/uuplugin-netns
+readonly ns=uu link=uu0 run=/run/uuplugin-netns lock=/run/uuplugin-netns.lock
 
 die() { echo "uuplugin-netns: $*" >&2; exit 1; }
 
@@ -60,7 +61,81 @@ down() {
   ip netns del "$ns"
 }
 
+# Whether a regular user's program runs in the namespace. UU and dhcpcd use system accounts.
+in_use() {
+  local pid uid
+  for pid in $(ip netns pids "$ns" 2>/dev/null); do
+    uid=$(sed -n 's/^Uid:[[:space:]]*\([0-9]*\).*/\1/p' "/proc/$pid/status" 2>/dev/null) || continue
+    if (( ${uid:-0} >= 1000 )); then
+      return 0
+    fi
+  done
+  return 1
+}
+
+# Stop UU unless it is enabled at boot or something still needs it.
+stop_if_unused() {
+  local i
+  # Every running "run" holds a shared lock, so only the last one gets this.
+  flock --exclusive --nonblock 9 || return 0
+  if systemctl is-enabled --quiet uuplugin.service 2>/dev/null ||
+    ! systemctl is-active --quiet uuplugin-netns.service; then
+    return 0
+  fi
+  # Helper processes may take a moment to exit after the main program.
+  for (( i = 0; i < 10; i++ )); do
+    if ! in_use; then
+      # UU and the DHCP client require this unit, so they are stopped first.
+      systemctl stop uuplugin-netns.service
+      return
+    fi
+    sleep 1
+  done
+  echo "UU is left running: programs are still using it. To stop it:" \
+    "sudo systemctl stop uuplugin uuplugin-netns" >&2 || :
+}
+
+# Run a command in the namespace as USER, with UU running for as long as it is needed.
+# This stays root throughout, so stopping UU hours later needs no second password.
+run() {
+  local user=$1 child rc
+  shift
+
+  exec 9>"$lock"
+  flock --shared 9
+  trap stop_if_unused EXIT
+  systemctl start uuplugin.service || die "could not start UU; see: journalctl -u uuplugin -u 'uuplugin-netns*'"
+
+  # The host's resolv.conf may point at a loopback resolver, which the namespace
+  # cannot reach, so the command gets the namespace's own copy.
+  # Background jobs ignore SIGINT and SIGQUIT by default; restore them for the command.
+  # shellcheck disable=SC2016
+  env --default-signal=INT,QUIT \
+    nsenter --net="/run/netns/$ns" -- \
+    unshare --mount --propagation slave -- \
+    sh -c 'mount --bind "$0" /etc/resolv.conf && exec "$@"' "$run/resolv.conf" \
+    runuser -u "$user" -- "$@" <&0 9>&- &
+  child=$!
+
+  # Survive signals until the command has exited, so that UU is still cleaned up.
+  # On a terminal, sudo and the kernel deliver INT, QUIT and HUP to the command too.
+  trap 'kill -TERM "$child" 2>/dev/null || :' TERM
+  trap : INT QUIT HUP
+  while :; do
+    rc=0
+    wait "$child" || rc=$?
+    if (( rc <= 128 )) || ! kill -0 "$child" 2>/dev/null; then
+      break
+    fi
+  done
+  exit "$rc"
+}
+
 case ${1:-} in
   up | down) "$1" ;;
-  *) die "usage: $0 up|down" ;;
+  run)
+    (( $# >= 3 )) || die "usage: $0 run USER COMMAND [ARGS...]"
+    run "${@:2}"
+    ;;
+  *) die "usage: $0 up|down|run" ;;
 esac
