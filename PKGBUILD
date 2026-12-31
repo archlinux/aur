@@ -1,15 +1,14 @@
 # Maintainer: PASRC <pasrc at proton dot me>
 
 pkgname=chimera-tas
-_tag=nightly-2026-12-29
-pkgver=20261229
+_tag=nightly-2026-12-31
+pkgver=20261231
 pkgrel=1
 pkgdesc="Modular frontend for creating tool-assisted speedruns (TAS)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ToolAssisted-run/chimera"
-# Chimera, miniBox, Lua, cJSON, miniz and glad are MIT; the bundled SDL3,
-# OpenAL Soft, zstd and SQLite keep their own terms
-license=('MIT' 'Zlib' 'LGPL-2.0-or-later' 'BSD-3-Clause OR GPL-2.0-only' 'blessing')
+# Chimera and miniBox, and the cJSON, miniz and glad they are built with
+license=('MIT')
 depends=(
   'bash'
   'glibc'
@@ -17,27 +16,22 @@ depends=(
   'libgcc'
   'libglvnd'
   'libstdc++'
+  'lua54'
+  'openal'
   'qt6-base'
   'qt6-declarative'
+  'sdl3'
+  'zstd'
 )
 makedepends=(
-  'alsa-lib'
-  'cmake'
   'git'
-  'jack'
-  'libpulse'
-  'libusb'
   'meson'
-  'nasm'
   'ninja'
   'patchelf'
-  'pipewire'
   'python'
 )
 optdepends=(
   'ffmpeg: Encode Video (File > Encode Video)'
-  'pipewire: audio output through PipeWire'
-  'libpulse: audio output through PulseAudio'
   'libusb: more gamepads, such as the GameCube adapter'
 )
 # Chimera keeps its settings, cores and firmware beside the program, so
@@ -46,22 +40,10 @@ install=chimera-tas.install
 source=(
   "chimera::git+https://github.com/ToolAssisted-run/chimera.git#tag=${_tag}"
   "chimera-minibox::git+https://github.com/ToolAssisted-run/chimera-common-minibox.git"
-  "SDL::git+https://github.com/libsdl-org/SDL.git"
-  "libusb::git+https://github.com/libusb/libusb.git"
-  "lua::git+https://github.com/lua/lua.git"
-  "zstd::git+https://github.com/facebook/zstd.git"
-  "openal-soft::git+https://github.com/kcat/openal-soft.git"
-  "sqlite3-cb::git+https://github.com/ericsink/cb.git"
   "chimera-tas.sh"
   "chimera-tas.desktop"
 )
 sha256sums=('SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
             'SKIP'
             '069fa8ced2e67c0caac67555a781c1b446d06ee3539c41839dd2e510a44f0e17'
             '1579d9576dac149f459b4b8174393a4a60171150f1ce6ddacfd5aa977382e40b')
@@ -70,15 +52,10 @@ _opt=/opt/chimera-tas
 
 prepare() {
   cd chimera
-  git submodule init
+  # miniBox alone: the other libraries are the system's (-Dsystem_libraries)
+  git submodule init extern/chimera-common-minibox
   git config submodule.extern/chimera-common-minibox.url "$srcdir/chimera-minibox"
-  git config submodule.extern/SDL3/SDL.url "$srcdir/SDL"
-  git config submodule.extern/SDL3/libusb.url "$srcdir/libusb"
-  git config submodule.extern/lua.url "$srcdir/lua"
-  git config submodule.extern/zstd.url "$srcdir/zstd"
-  git config submodule.extern/openal-soft.url "$srcdir/openal-soft"
-  git config submodule.extern/sqlite3.url "$srcdir/sqlite3-cb"
-  git -c protocol.file.allow=always submodule update
+  git -c protocol.file.allow=always submodule update extern/chimera-common-minibox
 }
 
 build() {
@@ -88,8 +65,11 @@ build() {
     --libdir dll \
     --buildtype release \
     -Dqt_ui=enabled \
-    -Db_lto=false
-  meson compile -C build
+    -Db_lto=false \
+    -Dsystem_libraries=lua,openal,sdl3,zstd
+  # what is installed, not the tests, which take longer than all of it
+  meson compile -C build \
+    ./source/ui/chimera:executable chimera-run chimera-mcp miniboxhost
   meson install -C build --no-rebuild
 }
 
@@ -138,13 +118,7 @@ package() {
   # the bundled libraries' own licences
   local lic="$pkgdir/usr/share/licenses/$pkgname"
   install -Dm644 extern/chimera-common-minibox/LICENSE "$lic/minibox-LICENSE"
-  install -Dm644 extern/SDL3/SDL/LICENSE.txt "$lic/SDL3-LICENSE"
-  install -Dm644 extern/openal-soft/COPYING "$lic/openal-soft-COPYING"
-  install -Dm644 extern/zstd/LICENSE "$lic/zstd-LICENSE"
-  install -Dm644 extern/zstd/COPYING "$lic/zstd-COPYING"
   install -Dm644 extern/cjson/LICENSE "$lic/cjson-LICENSE"
   install -Dm644 extern/miniz/LICENSE "$lic/miniz-LICENSE"
   install -Dm644 extern/glad/LICENSE "$lic/glad-LICENSE"
-  # Lua's notice is at the end of lua.h
-  sed -n '/^\* Copyright (C) 1994/,/^\*\*\*\*/p' extern/lua/lua.h > "$lic/lua-LICENSE"
 }
