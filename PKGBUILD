@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=yutu-bin
-pkgver=0.11.2
+pkgver=0.11.3
 pkgrel=1
 pkgdesc='CLI, MCP server, and AI agent to automate YouTube workflows (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('yutu')
 _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("yutu-${pkgver}-linux-amd64::${_release}/yutu-linux-amd64")
 source_aarch64=("yutu-${pkgver}-linux-arm64::${_release}/yutu-linux-arm64")
-sha256sums_x86_64=('489af3fc72b9b8128c9229faf6846a282a65e3e2b2883e0882c997288ab41377')
-sha256sums_aarch64=('f17fa918bb1f3a0d76d18eb88fb77bcdc3ed05b870c4b19f9820c86116228d0e')
+sha256sums_x86_64=('2e89fc48ee9a1857ea6d8bd5b495b9efb6bdc6d72d122954fe1bb520d72048af')
+sha256sums_aarch64=('92cc54926c394739f043a1851bc526b3921b2b6dfc2c14355b5edeebdd3deef6')
 
 build() {
   install -m755 yutu-"${pkgver}"-linux-* yutu
