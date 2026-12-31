@@ -3,7 +3,7 @@
 # Contributor: Kyle Keen <keenerd@gmail.com>
 
 pkgname=seamonkey
-pkgver=2.53.24
+pkgver=2.53.25
 pkgrel=1
 pkgdesc="Web-browser, advanced e-mail, newsgroup and feed client, IRC chat, and HTML editing made simple"
 arch=(x86_64)
@@ -72,7 +72,7 @@ source=(
 )
 validpgpkeys=('A035C8C19219BA821ECEA86B64E628F8D684696D')  # Pablo Galindo Salgado <pablogsal@gmail.com>
 sha256sums=(
-  '52907d9241643c0c0c1ab05ea261b063b37d9fc49f16181a6a038b8ec6e4b6bc'
+  '07fd6ad15b167ccc7942592d52e5e348f876abbefe6e55dd2cbfcfa2e42fd16c'
   '2858ea3b53a79d5f7c18d301932ac2cd709b86255312fcdfe6c4935ca33f5823'
   '07a4356e912900e61a15cb0949a06c4a05012e213ecd6b4e84d0f67aabbee372'
   'SKIP'
