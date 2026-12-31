@@ -1,6 +1,6 @@
 pkgbase = bkcrack-bin
 	pkgdesc = Crack legacy zip encryption with Biham and Kocher's known plaintext attack.
-	pkgver = 1.8.2
+	pkgver = 1.8.3
 	pkgrel = 1
 	url = https://github.com/kimci86/bkcrack
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = bkcrack-bin
 	depends = glibc
 	provides = bkcrack
 	conflicts = bkcrack
-	source = https://github.com/kimci86/bkcrack/releases/download/v1.8.2/bkcrack-1.8.2-Linux-x86_64.tar.gz
-	sha256sums = a4fa9bd0d84da4f78a8b65c18dbbe962be61d572c59e218442bfb7a9f1260d37
+	source = https://github.com/kimci86/bkcrack/releases/download/v1.8.3/bkcrack-1.8.3-Linux-x86_64.tar.gz
+	sha256sums = c5a70c9fb568dfc6ffd6a1542cc0baa61895e13412c7668c675c6b54268672b1
 
 pkgname = bkcrack-bin
