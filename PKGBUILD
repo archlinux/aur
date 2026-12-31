@@ -30,7 +30,9 @@ check() {
 	# libssh ignores $HOME when looking for keys, so offer a throwaway one through a private agent.
 	rm -f "$srcdir/test_key" "$srcdir/test_key.pub"
 	ssh-keygen -q -t rsa -b 2048 -N "" -f "$srcdir/test_key"
-	ssh-agent -T sh -c 'ssh-add -q "$1" && ctest --test-dir build --output-on-failure' sh "$srcdir/test_key"
+	local agentdir=$(mktemp -d)
+	ssh-agent -a "$agentdir/socket" sh -c 'ssh-add -q "$1" && ctest --test-dir build --output-on-failure' sh "$srcdir/test_key"
+	rm -rf "$agentdir"
 }
 
 package() {
