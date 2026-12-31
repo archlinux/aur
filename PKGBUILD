@@ -1,11 +1,11 @@
 pkgname=openmodelica-git
-pkgver=r41221.9a536ef759
+pkgver=r41571.2acf58055b
 pkgrel=1
 pkgdesc="Open-source Modelica-based modeling and simulation environment (git)"
 arch=('x86_64')
 url="https://www.openmodelica.org"
 license=('OSMC-PL')
-depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'zip' 'unzip' 'hdf5' 'zlib' 'minizip' 'expat' 'zeromq' 'python-lxml' 'libglvnd' 'qt6-base' 'qt6-httpserver' 'qt6-quick3d' 'qt6-webengine' 'qt6-svg' 'qt6-5compat' 'qwt')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'zip' 'unzip' 'hdf5' 'zlib' 'minizip' 'expat' 'zeromq' 'python-lxml' 'cminpack' 'libglvnd' 'qt6-base' 'qt6-httpserver' 'qt6-quick3d' 'qt6-webengine' 'qt6-svg' 'qt6-5compat' 'qwt')
 makedepends=('gcc-fortran' 'cmake' 'java-environment' 'rust' 'qt6-tools' 'git' 'clang' 'lld' 'wasi-compiler-rt')
 provides=('openmodelica' 'openmodelica-omc')
 conflicts=('openmodelica')
@@ -38,12 +38,15 @@ build() {
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
       | sh -s -- -y --no-modify-path --profile minimal --default-toolchain none
   fi
+  export CARGO_PROFILE_RELEASE_LTO=false
+  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
   # the proxy needs a default stable to run because rust-toolchain.toml is absent
   rustup default stable
   cmake \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DOM_USE_CCACHE=OFF \
+    -DOM_USE_SYSTEM_CMINPACK=ON \
     -DOM_USE_SYSTEM_ZMQ=ON \
     -DOM_USE_SYSTEM_QWT=ON \
     -DOM_UNITY_BUILD=ON \
@@ -55,7 +58,5 @@ build() {
 package() {  
   cd $pkgname
   DESTDIR="${pkgdir}" cmake --build build --target install
-  rm -rf "${pkgdir}"/usr/share/cminpack "${pkgdir}"/usr/include/cminpack-1
-  rm -r "${pkgdir}"/usr/include/{FMI*,JM}
   rm -r "${pkgdir}"/home
 }
