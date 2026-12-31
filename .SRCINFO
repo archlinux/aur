@@ -1,12 +1,12 @@
 pkgbase = any2fasta
 	pkgdesc = convert various sequence formats to FASTA
-	pkgver = 1.0.0
+	pkgver = 1.0.21
 	pkgrel = 1
 	url = https://github.com/tseemann/any2fasta
 	arch = any
 	license = GPL3
 	depends = perl
-	source = any2fasta-1.0.0.tar.gz::https://github.com/tseemann/any2fasta/archive/refs/tags/v1.0.0.tar.gz
-	b2sums = 6075eb199c5cdb284a7f70fae62e9b68e8260dea67dc80d8b9350e7d7d8d02c3324b18648edb732e94c4b5725a7e992ded1eac3b7d171a3c6d78ee02a3166cfa
+	source = any2fasta-1.0.21.tar.gz::https://github.com/tseemann/any2fasta/archive/refs/tags/v1.0.21.tar.gz
+	b2sums = a28b3ab6051d73da206b06d4dfc1c3e86f95c5d6ce745183a4735658402b6408199677aa3e3838cecfd32773a565cde01fb16342749eef97e7624bc2a8b2a2f8
 
 pkgname = any2fasta
