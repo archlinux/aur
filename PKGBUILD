@@ -1,7 +1,7 @@
 # Maintainer: mc_klatz
 
 pkgname=sone
-pkgver=0.23.0
+pkgver=0.25.1
 pkgrel=1
 pkgdesc="Native Linux TIDAL client — lossless streaming with bit-perfect ALSA output"
 arch=('x86_64')
@@ -35,7 +35,7 @@ optdepends=(
 )
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('80885e39c6b6493dcfb6f9fe1ae369a359947ed1023561122439e502032d4000')
+sha256sums=('c9bb385b3269a70ae4f92a8cad44520147d317610a48ea0a76ea276a4ad4c444')
 
 prepare() {
     cd "$pkgname-$pkgver"
