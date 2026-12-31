@@ -2,6 +2,9 @@ post_install() {
 	cat << 'EOF'
 ==> To start tracking system uptime and enable periodic syncs, run:
     sudo systemctl enable --now cuptime.service cuptime.timer
+==> Zsh / Oh My Zsh users: if tab completion does not trigger immediately,
+    clear your completion cache once and reload the shell:
+    find ~ ~/.cache/oh-my-zsh -maxdepth 1 -name '*zcompdump*' -delete 2>/dev/null; exec zsh
 EOF
 }
 
