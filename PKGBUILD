@@ -8,17 +8,17 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=lightxdm
-pkgver=1.7.1
+pkgver=1.8.0
 pkgrel=1
 pkgdesc='Display-manager-free TTY1 login: your desktop starts and its keyring unlocks'
 arch=('any')
 url='https://github.com/eserlxl/lightXDM'
 license=('GPL-3.0-or-later')
 validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
-depends=('bash' 'sudo' 'coreutils' 'findutils' 'gawk' 'gnupg' 'grep' 'gzip' 'sed' 'systemd' 'util-linux')
+depends=('bash' 'sudo' 'coreutils' 'dbus' 'findutils' 'gawk' 'gnupg' 'grep' 'gzip' 'procps-ng' 'sed' 'systemd' 'util-linux')
 install='lightxdm.install'
-source=("https://github.com/eserlxl/lightXDM/releases/download/v1.7.1/lightxdm-1.7.1.tar.gz" "https://github.com/eserlxl/lightXDM/releases/download/v1.7.1/lightxdm-1.7.1.tar.gz.sig")
-b2sums=('ac2ec1d39992503832e23fc03e08fc939f22528a12ba302c1bf257110a523446c98b2773ef52eccf07163dd1ea01aa0a4ef5ed285eb3448315d28cfa0da6ec01'
+source=("https://github.com/eserlxl/lightXDM/releases/download/v1.8.0/lightxdm-1.8.0.tar.gz" "https://github.com/eserlxl/lightXDM/releases/download/v1.8.0/lightxdm-1.8.0.tar.gz.sig")
+b2sums=('9565b5898a76c982b2d2d411aa34de7d2b3f9aa5616af49c3791780c385c8dca5f366c6ae6ecfd591e6e8b3cbbdd89540d94445d6cf90cfed300088b4237731a'
         'SKIP')
 
 build() {
@@ -176,6 +176,9 @@ package() {
     copy_tree "pam" "usr/share/$pkgname/pam" "644"
     copy_status=$?
     (( copy_status == 0 )) || return "$copy_status"
+    copy_tree "initcpio" "usr/share/$pkgname/initcpio" "644"
+    copy_status=$?
+    (( copy_status == 0 )) || return "$copy_status"
     copy_tree "lib" "usr/share/$pkgname/lib" "644"
     copy_status=$?
     (( copy_status == 0 )) || return "$copy_status"
@@ -196,6 +199,7 @@ package() {
     (( copy_status == 0 )) || return "$copy_status"
     install -Dm644 -t "$pkgdir/usr/share/$pkgname" install.sh uninstall.sh enable-autologin.sh
     install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md LICENSE
+    install -Dm755 -t "$pkgdir/usr/share/$pkgname/lib" lib/start-guard.sh
     local _aurgen_post_status=$?
     (( _aurgen_post_status == 0 )) || return "$_aurgen_post_status"
     local _aurgen_pkg_root="" _aurgen_staged="" _aurgen_rel="" _aurgen_has_payload=0
@@ -212,7 +216,7 @@ package() {
         done < <(find "$_aurgen_pkg_root" \( -type f -o -type l \) -print0)
     fi
     if (( ! _aurgen_has_payload )); then
-        echo 'No package payload was installed outside usr/share/licenses/. Check the copy rule sources (bin dotfiles pam lib alpm docs completions/bash completions/zsh completions/fish) or package.post_package in aurgen.install.yaml.' >&2
+        echo 'No package payload was installed outside usr/share/licenses/. Check the copy rule sources (bin dotfiles pam initcpio lib alpm docs completions/bash completions/zsh completions/fish) or package.post_package in aurgen.install.yaml.' >&2
         return 1
     fi
 }
