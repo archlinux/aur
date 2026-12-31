@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=arcane-cli
-pkgver=3.5.1
+pkgver=3.6.0
 pkgrel=1
 pkgdesc='Official command line interface for Arcane, modern Docker management'
 arch=('x86_64' 'aarch64' 'armv7h' 'riscv64')
@@ -10,7 +10,7 @@ license=('BSD-3-Clause')
 depends=('glibc')
 makedepends=('go')
 source=("arcane-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('fe124d523a2bb5445df57d7c084f1fcd7902e792c7d0626811c039be14fdb294')
+sha256sums=('199f5a2019e03c16a6becc4439e9b005e53671902c8c28c9666135a035d8362d')
 
 prepare() {
   cd "arcane-${pkgver}/cli"
