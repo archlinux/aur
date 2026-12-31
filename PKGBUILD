@@ -1,8 +1,11 @@
 # Maintainer: Chris Severance aur.severach aATt spamgourmet dott com
 # Contributor: Andreas Radke <andyrtr@archlinux.org>
 
+_opt_ZFS=0
+_opt_ZFS_ver='2.4.5'
+
 pkgbase=linux-lts66
-pkgver=6.6.166
+pkgver=6.6.167
 pkgrel=1
 pkgdesc="LTS ${pkgver%.*} Linux"
 url='https://www.kernel.org'
@@ -45,7 +48,7 @@ validpgpkeys=(
 # https://www.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc
 md5sums=('452098d80ba925af3a4ab35998f3aef5'
          'SKIP'
-         '04cb50128d11763724afd3857c793dcd'
+         '09385dceefd2e2c1f69e6ca4b2f09551'
          'cb32cb125ea45ac05782630dfc9fc951'
          'c99abef85da3185e66da920deb9897f3'
          'c308b5c13e18863919a366bd4a4f5159'
@@ -55,7 +58,7 @@ md5sums=('452098d80ba925af3a4ab35998f3aef5'
          '645c20da36fc5ac07eabc6ad025c660d')
 sha256sums=('d926a06c63dd8ac7df3f86ee1ffc2ce2a3b81a2d168484e76b5b389aba8e56d0'
             'SKIP'
-            '9857a08fd42fa576f43159959142f8c6ed5afad457478f0513b824ca71e5de85'
+            '1369a1704a283faf68f9310463ac1b425b4e7ca65f7619d0c14e5d57d648e860'
             '21195509fded29d0256abfce947b5a8ce336d0d3e192f3f8ea90bde9dd95a889'
             '2f23be91455e529d16aa2bbf5f2c7fe3d10812749828fc752240c21b2b845849'
             '6400a06e6eb3a24b650bc3b1bba9626622f132697987f718e7ed6a5b8c0317bc'
@@ -67,6 +70,39 @@ sha256sums=('d926a06c63dd8ac7df3f86ee1ffc2ce2a3b81a2d168484e76b5b389aba8e56d0'
 export KBUILD_BUILD_HOST=archlinux
 export KBUILD_BUILD_USER=$pkgbase
 export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
+
+if [ "${_opt_ZFS}" -ne 0 ]; then
+  _srcdirzfs="zfs-${_opt_ZFS_ver}"
+  source+=("https://github.com/zfsonlinux/zfs/releases/download/zfs-${_opt_ZFS_ver}/zfs-${_opt_ZFS_ver}.tar.gz")
+  license+=('CDDL-1.0')
+
+_build_zfs() {
+  local -
+  set -u
+  if ! grep -qe 'CONFIG_ZFS=' '.config'; then
+    set -x
+    make prepare
+    pushd "${srcdir}/${_srcdirzfs}" > /dev/null
+    if [ ! -s 'configure' ]; then
+      ./autogen.sh
+    fi
+    local _cfzfs=(
+      --enable-linux-builtin
+      --with-linux="${srcdir}/${_srcname}"
+      --with-linux-obj="${srcdir}/${_srcname}"
+    )
+    ./configure "${_cfzfs[@]}"
+    ./copy-builtin "${srcdir}/${_srcname}"
+    popd > /dev/null
+    scripts/config --enable 'CONFIG_ZFS'
+    make olddefconfig
+    set +x
+  fi
+}
+
+else
+_build_zfs() { :; }
+fi
 
 prepare() {
   cd $_srcname
@@ -117,6 +153,7 @@ exec /usr/bin/gcc -std='gnu17' -Wno-error=discarded-qualifiers "\$@"
 EOF
     chmod 755 'gcc'
   fi
+  _build_zfs
   nice -n1 make -j1 htmldocs < /dev/null & # SPHINXOPTS='--keep-going'
   local _pid_docs="$!"
   nice -n2 make all
