@@ -1,6 +1,6 @@
 pkgbase = iris-colors
 	pkgdesc = semantic color scheme generator for linux ricing
-	pkgver = 0.1.2
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Harman1307/iris
 	arch = any
@@ -12,7 +12,8 @@ pkgbase = iris-colors
 	depends = python
 	depends = python-pillow
 	depends = python-numpy
-	source = iris-colors-0.1.2.tar.gz::https://github.com/Harman1307/iris/archive/v0.1.2.tar.gz
-	sha256sums = 4aa00afdae88111bf176b7f7375945daea57f33f3a5cf65725f03eeb31d8f901
+	optdepends = ffmpeg: extract frames from video wallpapers
+	source = iris-colors-0.2.0.tar.gz::https://github.com/Harman1307/iris/archive/v0.2.0.tar.gz
+	sha256sums = 17a589fc2df0c097d52e61cdc01bdb63a34eb333f8349e7703628696a30189c3
 
 pkgname = iris-colors
