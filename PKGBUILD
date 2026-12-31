@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=intelis-interfacing-bin
 _pkgname='InteLIS Interfacing'
-pkgver=5.0.2
+pkgver=5.0.3
 _electronversion=44
 pkgrel=1
 pkgdesc="A standalone Electron application that receives test results from laboratory analyzers and stores them where a laboratory information system can pick them up."
@@ -25,10 +25,10 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('b873a164e98fb444ae393351cab3ff2359702c79b0a2c6508904bd30b245f4fe'
-            '90e8f1d7651f22d814f741854e325de31508a7d77cdc512f7244b87961612e41'
-            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
-            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
+sha256sums=('a88c4ce3d27253da238aa9a96b78afe9390b9901d87447a9abb06304feb902a8'
+			'90e8f1d7651f22d814f741854e325de31508a7d77cdc512f7244b87961612e41'
+			'6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null

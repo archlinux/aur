@@ -1,21 +1,21 @@
 pkgbase = intelis-interfacing-bin
 	pkgdesc = A standalone Electron application that receives test results from laboratory analyzers and stores them where a laboratory information system can pick them up.
-	pkgver = 5.0.2
+	pkgver = 5.0.3
 	pkgrel = 1
 	url = https://deforay.github.io/intelis-interfacing/
 	arch = x86_64
 	license = AGPL-3.0-or-later
 	depends = electron44
 	depends = nodejs
-	provides = intelis-interfacing=5.0.2
+	provides = intelis-interfacing=5.0.3
 	conflicts = intelis-interfacing
 	options = !strip
 	options = !emptydirs
-	source = intelis-interfacing-5.0.2.deb::https://github.com/deforay/intelis-interfacing/releases/download/v5.0.2/intelis-interfacing-5.0.2-linux-amd64.deb
-	source = LICENSE-5.0.2.md::https://raw.githubusercontent.com/deforay/vlsm-interfacing/v5.0.2/LICENSE.md
+	source = intelis-interfacing-5.0.3.deb::https://github.com/deforay/intelis-interfacing/releases/download/v5.0.3/intelis-interfacing-5.0.3-linux-amd64.deb
+	source = LICENSE-5.0.3.md::https://raw.githubusercontent.com/deforay/vlsm-interfacing/v5.0.3/LICENSE.md
 	source = intelis-interfacing.js
 	source = intelis-interfacing.sh
-	sha256sums = b873a164e98fb444ae393351cab3ff2359702c79b0a2c6508904bd30b245f4fe
+	sha256sums = a88c4ce3d27253da238aa9a96b78afe9390b9901d87447a9abb06304feb902a8
 	sha256sums = 90e8f1d7651f22d814f741854e325de31508a7d77cdc512f7244b87961612e41
 	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
 	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
