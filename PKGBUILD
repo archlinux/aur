@@ -3,7 +3,7 @@
 # Contributor: Cosmo <cptncosmo@gmail.com>
 
 pkgname=fluxer-canary-bin
-pkgver=2026.1230.170237
+pkgver=2026.1230.191316
 pkgrel=1
 pkgdesc="Fluxer Canary Desktop Application"
 arch=('x86_64' 'aarch64')
@@ -19,10 +19,10 @@ source=("app.fluxer.FluxerDesktopCanary.desktop")
 sha256sums=('51cd326b0e89ca07d9f54e901689ac4fa6792a3c520e9416ceb5e2c41ed0800f')
 
 source_x86_64=("fluxer-canary-${pkgver}-x64.tar.gz::https://pkgs.fluxer.com/desktop/canary/linux/x64/${pkgver}/tar_gz")
-sha256sums_x86_64=('af2e49022375475797a56fb43b138bacf7f8fc210537dbee34575c63241df50a')
+sha256sums_x86_64=('93cb2abb068059a1aca7fdd03e1c95efc7630abea1091f54baf750670eb94fd5')
 
 source_aarch64=("fluxer-canary-${pkgver}-arm64.tar.gz::https://pkgs.fluxer.com/desktop/canary/linux/arm64/${pkgver}/tar_gz")
-sha256sums_aarch64=('d9cf7ab2046f65d8b014ec6a061cee8f7fc26509270e8da575891cd9ef8b712c')
+sha256sums_aarch64=('77bb40d10ed10aa781c9f5adade7745569e6ee754b54fed3c51570f03664db1d')
 
 package() {
     local _dir
