@@ -6,18 +6,21 @@
 pkgname=anker-launcher-bin
 _pkgname=anker-launcher
 pkgver=0.1.39
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop client for AnkerGames (upstream AppImage)"
 arch=('x86_64')
 url="https://ankergames.net/launcher"
 license=('LicenseRef-proprietary')
 # The AppImage bundles WebKitGTK, GTK3, GLib, libsoup, aria2, and ludusavi;
 # these are the base system libraries needed to run the AppRun runtime and launcher.
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libglvnd' 'libx11' 'libxcb' 'zlib')
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libglvnd' 'libstdc++' 'libx11' 'libxcb' 'zlib')
 optdepends=('xdg-utils: desktop integration and browser URL opening')
 provides=("anker-launcher=${pkgver}")
 conflicts=('anker-launcher')
 options=('!strip' '!debug')
+# If this download fails with a 403, the site only lets browsers in. Open the
+# URL in a browser then, and save the file next to this PKGBUILD under the name
+# before the "::". makepkg uses it and still checks its checksum.
 source=("${pkgname}-${pkgver}.AppImage::https://ankergames.net/api/v1/launcher-files/v${pkgver}/AnkerLauncher-${pkgver}-x86_64.AppImage")
 noextract=("${pkgname}-${pkgver}.AppImage")
 sha256sums=('a62617a168d361495a6bc828c175196f260af3aa2c9ca2346c2a010119355c49')

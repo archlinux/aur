@@ -1,14 +1,15 @@
 pkgbase = anker-launcher-bin
 	pkgdesc = Desktop client for AnkerGames (upstream AppImage)
 	pkgver = 0.1.39
-	pkgrel = 1
+	pkgrel = 2
 	url = https://ankergames.net/launcher
 	arch = x86_64
 	license = LicenseRef-proprietary
-	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
+	depends = libgcc
 	depends = libglvnd
+	depends = libstdc++
 	depends = libx11
 	depends = libxcb
 	depends = zlib
