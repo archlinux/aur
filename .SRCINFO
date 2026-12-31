@@ -1,6 +1,6 @@
 pkgbase = caqtdm-git
 	pkgdesc = caQtDM is a popular Epics framework for developing panels
-	pkgver = 4.9.0.r6359.g4e9f122
+	pkgver = 4.9.0.r6501.g6e5b974
 	pkgrel = 1
 	url = https://caqtdm.github.io/
 	arch = x86_64
@@ -8,8 +8,9 @@ pkgbase = caqtdm-git
 	makedepends = git
 	makedepends = qt6-5compat
 	depends = epics-base
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = python
 	depends = qt6-base
 	depends = qt6-opcua
@@ -18,7 +19,7 @@ pkgbase = caqtdm-git
 	depends = qt6-tools
 	depends = qwt
 	depends = zeromq
-	provides = caqtdm=4.9.0.r6359.g4e9f122
+	provides = caqtdm=4.9.0.r6501.g6e5b974
 	conflicts = caqtdm
 	source = caqtdm::git+https://github.com/caqtdm/caqtdm.git
 	sha256sums = SKIP

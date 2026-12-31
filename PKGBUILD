@@ -1,7 +1,7 @@
 # Maintainer: Julian Houba <info at craftingdragon dot ch>
 _pkgsrc=caqtdm
 pkgname='caqtdm-git'
-pkgver=4.9.0.r6359.g4e9f122
+pkgver=4.9.0.r6501.g6e5b974
 pkgrel=1
 pkgdesc='caQtDM is a popular Epics framework for developing panels'
 arch=('x86_64')
@@ -9,8 +9,9 @@ url='https://caqtdm.github.io/'
 license=('GPL-3.0-or-later')
 depends=(
     'epics-base'
-    'gcc-libs'
     'glibc'
+    'libgcc'
+    'libstdc++'
     'python'
     'qt6-base'
     'qt6-opcua'
