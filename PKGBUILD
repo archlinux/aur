@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=data-peek
 _pkgname=Data-Peek
-pkgver=0.41.2
+pkgver=0.41.3
 _electronversion=38
 _nodeversion=24
 pkgrel=1
@@ -29,9 +29,9 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('d2c6e935744b774333e005e08483196d8e9669770cddbe45913d172394528e82'
-            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('3bce3d5f43b68e098b7e57908bbebed26aafb20646ede68d1d57a55db9620a05'
+            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }
@@ -56,45 +56,40 @@ _delete_other_arch_files() {
 	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
 		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
 		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "${_regex_full}" \
-		-o \( -type f -iregex '.*/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
+		-o \( -type f -iregex '.*/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' -o -type f \( -iname '*.exe' -o -iname '*.dll' \) \) \) -prune -exec rm -rf -- {} +
 }
 _set_electron_build_env() {
-	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
-	export ELECTRON_OVERRIDE_DIST_PATH="${ELECTRON_DIST}"
-	export ELECTRON_SKIP_BINARY_DOWNLOAD=1
-	export ELECTRON_BUILDER_OFFLINE=true
-	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
+	export ELECTRON_DIST="/usr/lib/electron${_electronversion}" ELECTRON_OVERRIDE_DIST_PATH="${ELECTRON_DIST}" \
+		ELECTRON_SKIP_BINARY_DOWNLOAD=1 ELECTRON_BUILDER_OFFLINE=true SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
 }
 _set_build_cache() {
 	export HOME="${srcdir}/.home"
-	export XDG_CACHE_HOME="${HOME}/.cache"
-	export XDG_CONFIG_HOME="${HOME}/.config"
-	export XDG_DATA_HOME="${HOME}/.local/share"
-	export XDG_STATE_HOME="${HOME}/.local/state"
+	export XDG_CACHE_HOME="${HOME}/.cache" XDG_CONFIG_HOME="${HOME}/.config" \
+		XDG_DATA_HOME="${HOME}/.local/share" XDG_STATE_HOME="${HOME}/.local/state"
 	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
 }
 _set_pnpm_build_env() {
 	_set_build_cache
-	export PNPM_HOME="${HOME}/.pnpm/bin" pnpm_config_store_dir="${HOME}/.pnpm_store" pnpm_config_global_dir="${HOME}/.pnpm/global" pnpm_config_node_linker=hoisted COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache"
-	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}" npm_config_registry="${COREPACK_NPM_REGISTRY}"
-	mkdir -p "${PNPM_HOME}" "${pnpm_config_store_dir}" "${pnpm_config_global_dir}" "${COREPACK_HOME}" "${npm_config_cache}"
-	export PATH="${PNPM_HOME}:${PATH}"
-	_pkgjson="$(_get_project_dir)/package.json"
-	_ver="${_pnpmver:-$(awk '/"packageManager"[[:space:]]*:[[:space:]]*\{/{pm=1; next} /"packageManager"[[:space:]]*:[[:space:]]*"/{pm=1} pm && /"version"/{gsub(/[^0-9.]/,""); print; exit}' "${_pkgjson}" 2>/dev/null)}"
-	[[ -n "${_ver}" ]] || _ver="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | head -n1 | grep -oE '[0-9][0-9.]*')"
-	[[ -n "${_ver}" ]] && npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" --registry "${COREPACK_NPM_REGISTRY}"
+	export PNPM_HOME="${HOME}/.pnpm" COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache" PATH="${HOME}/.pnpm/bin:${PATH}"
+	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
+	export npm_config_registry="${COREPACK_NPM_REGISTRY}" pnpm_config_registry="${COREPACK_NPM_REGISTRY}"
+	mkdir -p "${PNPM_HOME}"/{bin,global,state} "${HOME}/.pnpm_cache" "${HOME}/.pnpm_store" "${COREPACK_HOME}" "${npm_config_cache}"
+	for _pnpm_config_setting in cache_dir="${HOME}/.pnpm_cache" store_dir="${HOME}/.pnpm_store" global_dir="${HOME}/.pnpm/global" state_dir="${HOME}/.pnpm/state" node_linker=hoisted minimum_release_age=0 update_notifier=false block_exotic_subdeps=false strict_dep_builds=false; do
+		export "npm_config_${_pnpm_config_setting}" "pnpm_config_${_pnpm_config_setting}"; done
+	_pnpm_package_json="$(_get_project_dir)/package.json"
+	_pnpm_version="${_pnpmver:-$(grep -o '"packageManager"[^,]*' "${_pnpm_package_json}" 2>/dev/null | grep -oE 'pnpm@[^"+]+' | head -n1 | sed 's/^pnpm@//')}"; [ -n "${_pnpm_version}" ] || _pnpm_version="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pnpm_package_json}" 2>/dev/null | grep -oE '[0-9][0-9.]*' | head -n1)"
+	if [ -n "${_pnpm_version}" ]; then npm install -g "pnpm@${_pnpm_version}" --prefix "${PNPM_HOME}" --registry "${COREPACK_NPM_REGISTRY}"; fi
 }
 makedepends+=('imagemagick')
 _generate_icons() {
-	_src="$(_get_project_dir)/apps/desktop/resources/icon.png"
-	_dir="${pkgdir}/usr/share/icons/hicolor"
-	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	local _src="$(_get_project_dir)/apps/desktop/resources/icon.png" _dir="${pkgdir}/usr/share/icons/hicolor"
+	local _max; _max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	[[ $_src == *.svg ]] && install -Dm644 "$_src" "${_dir}/scalable/apps/${pkgname}.svg"
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
-		(( _size <= _max )) || continue
-		install -d "${_dir}/${_size}x${_size}/apps"
-		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
-			-gravity center -extent "${_size}x${_size}" -strip \
-			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname}.png"
+		(( _size <= _max )) || break
+		install -d "${_dir}/${_size}x${_size}/apps" && magick "$_src" -background none \
+			-filter Lanczos -resize "${_size}x${_size}^" -gravity center -extent "${_size}x${_size}" \
+			-strip -define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname}.png"
 	done
 }
 prepare() {
@@ -132,8 +127,8 @@ build() {
 package() {
 	_app_dir="$(_get_app_dir)"
 	install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
-	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}"
-	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname}/"
+	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}/resources/"
+	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname}/resources/"
 	_generate_icons
 	install -Dm644 "$(_get_project_dir)/${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "$(_get_project_dir)/LICENSE.md" -t "${pkgdir}/usr/share/licenses/${pkgname}"
