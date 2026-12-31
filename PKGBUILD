@@ -3,7 +3,7 @@
 
 pkgname=megazeux
 pkgver=2.93e
-pkgrel=1
+pkgrel=2
 pkgdesc="Game creation system"
 arch=('i686' 'x86_64')
 url="https://www.digitalmzx.com/"
@@ -40,7 +40,7 @@ build() {
   ./config.sh \
 	  --platform unix \
 	  --prefix /usr \
-	  --bindir /usr/lib/megazeux \
+	  --bindir /usr/bin \
 	  --gamesdir /usr/bin \
 	  --libdir /usr/lib \
 	  --enable-release \
