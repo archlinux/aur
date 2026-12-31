@@ -31,15 +31,6 @@ makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools
 source=("$pkgname-$pkgver.tar.gz::https://github.com/AlexDevFlow/Media-Converter/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('1da6af081add865325fb4ebdb4573f3ab96b0bd431cbaf50d75ab05f8bf92c93')
 
-prepare() {
-  cd "Media-Converter-$pkgver"
-  # The setup script only looks for Nautilus 4.0 and 3.0, but Arch has 4.1, so
-  # it skipped GNOME Files. Does nothing once this is fixed upstream, and can
-  # then be deleted.
-  sed -i 's/require_version("Nautilus", "4.0")/require_version("Nautilus", "4.1")/' \
-    fileconverter/integration/install.py
-}
-
 build() {
   cd "Media-Converter-$pkgver"
   python -m build --wheel --no-isolation
