@@ -1,6 +1,6 @@
 pkgbase = rsenv
 	pkgdesc = Hierarchical environment management with secure vault storage
-	pkgver = 8.1.1
+	pkgver = 8.1.2
 	pkgrel = 1
 	url = https://github.com/sysid/rs-env
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = rsenv
 	depends = direnv
 	depends = sops
 	provides = rsenv
-	source = rsenv-v8.1.1.tgz::https://github.com/sysid/rs-env/archive/v8.1.1.tar.gz
-	sha256sums = ea6f99043ebe26aa0aa39e93da3207a8744c99ef6f670449a5bf506024d0fc8f
+	source = rsenv-v8.1.2.tgz::https://github.com/sysid/rs-env/archive/v8.1.2.tar.gz
+	sha256sums = a0c98f547b051a5c2862a18919cb3c41c37205bda6188ebddfe1af95ce86942d
 
 pkgname = rsenv
