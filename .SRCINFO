@@ -1,7 +1,7 @@
 pkgbase = drumlabooh
 	pkgdesc = LV2/VSTi drum machine that supports Hydrogen, Drumlabooh and SFZ drumkits
-	pkgver = 14.1.0
-	pkgrel = 2
+	pkgver = 15.0.0
+	pkgrel = 1
 	url = https://github.com/psemiletov/drumlabooh
 	arch = x86_64
 	groups = lv2-plugins
@@ -23,7 +23,7 @@ pkgbase = drumlabooh
 	depends = libxrandr
 	depends = libxrender
 	provides = drumlabooh
-	source = https://github.com/psemiletov/drumlabooh/archive/14.1.0.tar.gz
-	md5sums = 04a4c8a67ae84712bfe31428f64abb11
+	source = https://github.com/psemiletov/drumlabooh/archive/15.0.0.tar.gz
+	md5sums = bbf19637275279adc93521f1f290dcb8
 
 pkgname = drumlabooh

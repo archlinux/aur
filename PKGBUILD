@@ -1,8 +1,8 @@
 # Maintainer: Peter Semiletov peter.semiletov at gmail dot com
 
 pkgname=drumlabooh
-pkgver=14.1.0
-pkgrel=2
+pkgver=15.0.0
+pkgrel=1
 pkgdesc='LV2/VSTi drum machine that supports Hydrogen, Drumlabooh and SFZ drumkits'
 arch=('x86_64')
 license=('GPL')
@@ -12,7 +12,7 @@ makedepends=('git' 'cmake')
 depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'alsa-lib' 'freetype2' 'libx11' 'libxcomposite' 'libxcursor' 'libxext' 'libxinerama' 'libxrandr' 'libxrender')
 provides=("drumlabooh")
 source=("https://github.com/psemiletov/drumlabooh/archive/${pkgver}.tar.gz")
-md5sums=('04a4c8a67ae84712bfe31428f64abb11')
+md5sums=('bbf19637275279adc93521f1f290dcb8')
 
 build() {
 	cd "${srcdir}/drumlabooh-${pkgver}"
