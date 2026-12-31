@@ -2,7 +2,7 @@
 # Based on the upstream Arch recipe by FengYing1314.
 pkgname=fcitx5-wetypex-next
 pkgver=3.0.4.702
-pkgrel=2
+pkgrel=4
 provides=("fcitx5-wetypex=$pkgver")
 conflicts=('fcitx5-wetypex' 'fcitx5-wetypex-next-bin')
 pkgdesc='WeTypeX-Next native Linux input method for Fcitx5'
@@ -23,7 +23,7 @@ optdepends=('fcitx5-configtool: manage input methods'
 install=fcitx5-wetypex.install
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.gz::${url}/releases/download/v${pkgver}-${pkgrel}/fcitx5-wetypex-${pkgver}.tar.gz"
         'libkqueue::git+https://github.com/mheily/libkqueue.git#commit=46a3e130f88b0b0742575dcb01d77e336538024b')
-sha256sums=('092f198c3bf0fbcd60acad2f03eab0b439983f922531d7b9a32f3b777b5dcf6b' 'SKIP')
+sha256sums=('e2382629c3050397a582d0cc37c0c3ae719a2beca2dad21a769178f439981df6' 'SKIP')
 
 
 source_aarch64=(
