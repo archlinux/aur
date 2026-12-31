@@ -1,14 +1,14 @@
 pkgbase = face-unlock-bin
 	pkgdesc = Face ID for Linux: the lock screen, sudo and admin prompts by face, on Plasma, GNOME, Hyprland and Niri (upstream binary)
 	pkgver = 3.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/LoonixTools/face-unlock
 	install = face-unlock-bin.install
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = MIT
 	license = Apache-2.0
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = pam
 	depends = polkit
