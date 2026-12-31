@@ -4,7 +4,7 @@ pkgname=thinwire-nightly-bin
 _pkgname=thinwire
 # scripts/aur-nightly.sh in thinwire rewrites pkgver= and pkgrel= every
 # day, then runs updpkgsums and makepkg --printsrcinfo. Keep both lines plain.
-pkgver=0.1.0.r431.g7495d9c
+pkgver=0.1.0.r456.g42076ec
 pkgrel=1
 pkgdesc='Thin multi-protocol desktop messenger (nightly build of main)'
 arch=('x86_64')
@@ -52,7 +52,7 @@ source=(
   'thinwire.svg'
 )
 noextract=("thinwire-linux-x86_64-${pkgver}.tar.gz")
-sha256sums=('e1f76603d0bacfa4f36f96b60d53897a91bb654266759e644262ef63fbc39a1c'
+sha256sums=('72994f6552e345cd5df527176363755cce4eea786372d5c66315684b90e2547c'
             'ab5aee42e19c83ef29d941cdf2de29a24c5b198a3b49e750ffe802274605a26d'
             '98f6e18715c5cba816fa30e26b22f18582a2ac2d4e68ab38aa9701f8a5e615e6')
 
