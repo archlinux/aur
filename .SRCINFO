@@ -1,6 +1,6 @@
 pkgbase = vsview-plugins-all
 	pkgdesc = Meta package to install all vsview plugins
-	pkgver = 2
+	pkgver = 3
 	pkgrel = 1
 	url = https://github.com/Jaded-Encoding-Thaumaturgy/vs-view
 	arch = any
@@ -10,6 +10,9 @@ pkgbase = vsview-plugins-all
 	depends = vsview-frameprops-extended
 	depends = vsview-fftspectrum
 	depends = vsview-audio-convert
+	depends = vsview-graph
+	depends = vsview-editor
+	depends = vsview-remote
 	depends = vsview-nativeres
 	depends = vsview-histogram
 

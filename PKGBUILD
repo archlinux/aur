@@ -1,7 +1,7 @@
 # Maintainer: TheFeelTrain <the@feeltra.in>
 
 pkgname=vsview-plugins-all
-pkgver=2
+pkgver=3
 pkgrel=1
 pkgdesc='Meta package to install all vsview plugins'
 arch=(any)
@@ -13,6 +13,9 @@ depends=(
     'vsview-frameprops-extended'
     'vsview-fftspectrum'
     'vsview-audio-convert'
+    'vsview-graph'
+    'vsview-editor'
+    'vsview-remote'
     'vsview-nativeres'
     'vsview-histogram'
 )
