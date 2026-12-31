@@ -1,6 +1,6 @@
 # Maintainer: xtccc <small_parking@outlook.com>
 pkgname=miclip-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Xiaomi HyperConnect clipboard, history, and KDE Dolphin share menu integration'
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=('miclip')
 conflicts=('miclip')
 options=('!strip' '!debug')
 source=("https://github.com/xtccc/miclip/releases/download/v${pkgver}/miclip-${pkgver}-linux-amd64.tar.gz")
-sha256sums=('003de780e5783d5f4c6aaba67a62d57b9b69a891bb055ede48465315ef521005')
+sha256sums=('ff19f07e4f4ed9313b529b301acee060933b89431fbb5ba5e991026409dabd73')
 
 package() {
 	cd "$srcdir"
