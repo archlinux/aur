@@ -1,6 +1,6 @@
 # Maintainer: xxanqw <70416831+xxanqw@users.noreply.github.com>
 pkgname=spotvoreny-bin
-pkgver=0.1.11
+pkgver=0.1.12
 pkgrel=1
 pkgdesc='Unofficial Spotify desktop client with Soloist and librespot'
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=("spotvoreny=$pkgver")
 conflicts=('spotvoreny')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/spotvoreny-$pkgver-x86_64.tar.gz")
-sha256sums=('4be3514c6b2b970be95f27cc1c2e972c07a8834ded8d18951dd1ecd6a9bc4abd')
+sha256sums=('934dc885478db7dfc6ec8d8a9f15613c4dcb8a1643b5ba688534d66cb553a4ab')
 
 package() {
     cp -r "spotvoreny-$pkgver-x86_64/usr" "$pkgdir/"
