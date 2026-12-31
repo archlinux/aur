@@ -6,7 +6,7 @@ _appname=${_pkgname##go-}
 pkgname=${_appname}-bin
 pkgdesc="Interactive minimalist TUI to query JSON, CSV, and TSV using SQL"
 
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -23,8 +23,8 @@ conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_appname}_${pkgver}_linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_appname}_${pkgver}_linux_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('9d518db00929f43a4f685cdfe7459b09c5fd9f5bc1c070618f91ca205ac0e8a4')
-sha256sums_aarch64=('a147fde496266d713a8f37604ca15fc05f4331cc656820eb99227435230661f0')
+sha256sums_x86_64=('dcd11ddcdc9dcb711edff9a90907ad260463b0dfb5c876dfba89c61882a922f3')
+sha256sums_aarch64=('2bbe32c4816cb1b86d91c440c35c371531a342aa90077ad3450dc8171e5c37f7')
 
 
 package() {
