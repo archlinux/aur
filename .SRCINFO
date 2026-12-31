@@ -1,6 +1,6 @@
 pkgbase = perl-config-inifiles
 	pkgdesc = A Perl module for reading .ini-style configuration files
-	pkgver = 3.003000
+	pkgver = 3.004000
 	pkgrel = 1
 	url = http://search.cpan.org/dist/Config-IniFiles/
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = perl-config-inifiles
 	depends = perl-list-moreutils
 	depends = perl-io-stringy
 	options = !emptydirs
-	source = http://search.cpan.org/CPAN/authors/id/S/SH/SHLOMIF/Config-IniFiles-3.003000.tar.gz
-	md5sums = 017c009abafe1e060ce3d4038bca62b9
+	source = http://search.cpan.org/CPAN/authors/id/S/SH/SHLOMIF/Config-IniFiles-3.004000.tar.gz
+	md5sums = c8d08883f77b815efaf9b79dc9ec1a2b
 
 pkgname = perl-config-inifiles
