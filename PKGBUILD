@@ -1,6 +1,6 @@
 pkgname=zestshell
-pkgver=0.1.10
-_tag=v0.1.10
+pkgver=0.1.11
+_tag=v0.1.11
 pkgrel=1
 pkgdesc="Bar, tray, launcher, notifications, polkit agent, wallpaper and settings for Hyprland and zestwm"
 arch=('x86_64')
@@ -28,10 +28,9 @@ optdepends=(
   'ffmpeg: videos as wallpaper and recordings of the screen'
   'headsetcontrol: batteries of more wireless headsets'
   'hyprland: workspaces, window titles, monitors'
-  'libpulse: change the volume'
   'networkmanager: Wi-Fi and VPN'
   'papirus-icon-theme: icons in the colour of the wallpaper'
-  'pavucontrol: mixer'
+  'pipewire-pulse: change the volume, mixer'
   'polkit: administrator passwords, and settings of the whole computer'
   'power-profiles-daemon: power profiles'
   'upower: batteries'
@@ -41,7 +40,7 @@ optdepends=(
   'zestwm: compositor, with a colour picker'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('1375a08c52b20cd1aa8d2040a499d5fffcc5d1e65cdfcea084f43648f3f4dcf7')
+sha256sums=('1500b84c6eea3b4d78f12ab531e067a478cac1a252431f31466af3f1789bc93b')
 
 prepare() {
   cd "$pkgname-${_tag#v}"
