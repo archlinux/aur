@@ -1,6 +1,6 @@
 # Maintainer: securenqwerty <203150557+securenqwerty@users.noreply.github.com>
 pkgname=tinytc-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="System-wide typing autocorrect, wrong-layout switcher, and offline voice dictation for Linux (pre-built binary)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ optdepends=(
   'hunspell-ru: Russian Hunspell dictionary'
 )
 source=("tinytypecorrect-$pkgver-1-x86_64.pkg.tar.zst::https://github.com/securenqwerty/TinyTypeCorrect/releases/download/v$pkgver/tinytypecorrect-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('0b7a05fa5461b069cb26765bda4576b9946cd83d612ecc4eb0d0b406918140eb')
+sha256sums=('4f9540dcea5ddad2a37e7ba3142b1cb007c4e86fea64164e5f5432b322f97844')
 
 package() {
   cp -a "$srcdir/usr" "$srcdir/etc" "$pkgdir/"

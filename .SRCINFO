@@ -1,6 +1,6 @@
 pkgbase = tinytc-bin
 	pkgdesc = System-wide typing autocorrect, wrong-layout switcher, and offline voice dictation for Linux (pre-built binary)
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/securenqwerty/TinyTypeCorrect
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = tinytc-bin
 	conflicts = tinytc-git
 	replaces = tinytypecorrect
 	backup = etc/tinytc/config.toml
-	source = tinytypecorrect-0.1.1-1-x86_64.pkg.tar.zst::https://github.com/securenqwerty/TinyTypeCorrect/releases/download/v0.1.1/tinytypecorrect-0.1.1-1-x86_64.pkg.tar.zst
-	sha256sums = 0b7a05fa5461b069cb26765bda4576b9946cd83d612ecc4eb0d0b406918140eb
+	source = tinytypecorrect-0.1.2-1-x86_64.pkg.tar.zst::https://github.com/securenqwerty/TinyTypeCorrect/releases/download/v0.1.2/tinytypecorrect-0.1.2-1-x86_64.pkg.tar.zst
+	sha256sums = 4f9540dcea5ddad2a37e7ba3142b1cb007c4e86fea64164e5f5432b322f97844
 
 pkgname = tinytc-bin
