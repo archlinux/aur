@@ -1,12 +1,12 @@
 pkgbase = plasma6-applets-vutronmusic-lyrics
-	pkgver = 26.12.31
+	pkgver = 26.12.31.1
 	pkgrel = 1
 	url = https://github.com/cmachsocket/org.kde.plasma.vutronmusic-lyrics
 	arch = any
 	license = GPL-3.0-or-later
 	depends = plasma-desktop
 	depends = kdeplasma-addons
-	source = https://github.com/cmachsocket/org.kde.plasma.vutronmusic-lyrics/archive/refs/tags/v26.12.31.tar.gz
-	sha256sums = 2fbfe1f75130ea89d3e27e2832125ca358cec366462f6c47999fcab5f6c50946
+	source = https://github.com/cmachsocket/org.kde.plasma.vutronmusic-lyrics/archive/refs/tags/v26.12.31.1.tar.gz
+	sha256sums = 90b3ccdebd126176e9aaa44377f536649d25e6cc47a6186049bf2c79775a5e19
 
 pkgname = plasma6-applets-vutronmusic-lyrics
