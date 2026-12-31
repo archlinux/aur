@@ -57,8 +57,10 @@ sha256sums=(SKIP)
 
 pkgver() {
     cd pila
+    # Without a pre-release's hyphen, which pkgver can't have: 1.0.0beta.1,
+    # older than 1.0.0 to pacman.
     printf '%s.r%s.g%s' \
-        "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)" \
+        "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1 | tr -d -)" \
         "$(git rev-list --count HEAD)" \
         "$(git rev-parse --short=7 HEAD)"
 }
