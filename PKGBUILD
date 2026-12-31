@@ -1,7 +1,7 @@
 # Maintainer: NorthWestWind <nw@northwestw.in>
 _pkgname=cls
 pkgname=$_pkgname-rs
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc="cls - Command-Line Soundboard written in Rust"
 arch=("i686" "x86_64")
@@ -15,7 +15,7 @@ optdepends=(
 replaces=("cls-soundboard")
 conflicts=("cls-rs-git" "cls-rs-bin")
 source=("$url/archive/v$pkgver.tar.gz")
-sha256sums=("fe9363a86b39fe8c986bc03f82e4c8219adbba002702d539d28fbb6b30d738ed")
+sha256sums=("f641d15dbaa7b3091504c67cd6ef3686787e9c23a5e67795dda82371a6f225a2")
 
 prepare() {
   export RUSTUP_TOOLCHAIN=stable

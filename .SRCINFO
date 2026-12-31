@@ -1,6 +1,6 @@
 pkgbase = cls-rs
 	pkgdesc = cls - Command-Line Soundboard written in Rust
-	pkgver = 4.0.0
+	pkgver = 4.0.1
 	pkgrel = 1
 	url = https://codeberg.org/NorthWestWind/cls
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = cls-rs
 	conflicts = cls-rs-git
 	conflicts = cls-rs-bin
 	replaces = cls-soundboard
-	source = https://codeberg.org/NorthWestWind/cls/archive/v4.0.0.tar.gz
-	sha256sums = fe9363a86b39fe8c986bc03f82e4c8219adbba002702d539d28fbb6b30d738ed
+	source = https://codeberg.org/NorthWestWind/cls/archive/v4.0.1.tar.gz
+	sha256sums = f641d15dbaa7b3091504c67cd6ef3686787e9c23a5e67795dda82371a6f225a2
 
 pkgname = cls-rs
