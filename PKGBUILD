@@ -3,7 +3,7 @@
 
 pkgname=ripcord-arch-libs
 pkgver=0.4.29
-pkgrel=5
+pkgrel=6
 pkgdesc='Qt-based Discord and Slack client. Modified to run on system libraries for Wayland support.'
 arch=(x86_64)
 url='https://cancel.fm/ripcord/'
@@ -48,7 +48,8 @@ prepare() {
 build() {
   cd ripcord-audio-hook
 
-  gcc -shared -fPIC -o hook.so hook.c -ldl -lfunchook
+  # gcc -shared -fPIC -o hook.so hook.c -ldl -lfunchook
+  gcc -shared -fPIC -o hook.so source/build.c -ldl -lfunchook
 }
 
 package() {

@@ -1,7 +1,7 @@
 pkgbase = ripcord-arch-libs
 	pkgdesc = Qt-based Discord and Slack client. Modified to run on system libraries for Wayland support.
 	pkgver = 0.4.29
-	pkgrel = 5
+	pkgrel = 6
 	url = https://cancel.fm/ripcord/
 	arch = x86_64
 	license = LicenseRef-ripcord
