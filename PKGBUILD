@@ -1,7 +1,7 @@
 # Maintainer: Aleksandr Ryzhkov <nietonchique@users.noreply.github.com>
 
 pkgname=open-audioctl-driver-soundcore
-pkgver=1.0.0
+pkgver=1.1.2
 pkgrel=1
 pkgdesc='Soundcore audio devices (dongle & ATT diagnostics) driver for open-audioctl'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('LicenseRef-MITNC-1.1')
 depends=('open-audioctl' 'dbus' 'openssl' 'systemd-libs')
 makedepends=('cargo' 'pkgconf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/open-audioctl/driver-soundcore/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('4afc43cabe178babca1457ed5b445c5c8c83e719d07722915abd1b6a66bcc72c')
+sha256sums=('e937d5e18a1921d39dcccaf1d5257bd80d791cfaaed5ef272ef0bb368ab934d3')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
