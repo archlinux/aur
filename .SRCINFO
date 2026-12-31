@@ -1,6 +1,6 @@
 pkgbase = zestwm
 	pkgdesc = Tiling Wayland compositor with HDR, screen capture and a colour picker
-	pkgver = 0.1.12
+	pkgver = 0.1.13
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestwm
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = zestwm
 	options = !lto
 	options = !debug
 	backup = etc/xdg/xdg-desktop-portal-wlr/zestwm
-	source = zestwm-0.1.12.tar.gz::https://github.com/lemonxah/zestwm/archive/refs/tags/v0.1.12.tar.gz
-	sha256sums = 50160afd1f32f8261b30e285d7258d840f24e6e6dbb1528289a38d6b090c1f95
+	source = zestwm-0.1.13.tar.gz::https://github.com/lemonxah/zestwm/archive/refs/tags/v0.1.13.tar.gz
+	sha256sums = a94f1cc25d5e816bbbc05b37f393b807fc768b1e5ad010c8e985ec87ff99baee
 
 pkgname = zestwm

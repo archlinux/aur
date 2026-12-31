@@ -1,6 +1,6 @@
 pkgname=zestwm
-pkgver=0.1.12
-_tag=v0.1.12
+pkgver=0.1.13
+_tag=v0.1.13
 pkgrel=1
 pkgdesc="Tiling Wayland compositor with HDR, screen capture and a colour picker"
 arch=('x86_64')
@@ -36,7 +36,7 @@ makedepends=('cargo' 'git' 'pkgconf')
 provides=('wayland-compositor')
 backup=('etc/xdg/xdg-desktop-portal-wlr/zestwm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('50160afd1f32f8261b30e285d7258d840f24e6e6dbb1528289a38d6b090c1f95')
+sha256sums=('a94f1cc25d5e816bbbc05b37f393b807fc768b1e5ad010c8e985ec87ff99baee')
 
 prepare() {
   cd "$pkgname-${_tag#v}"
