@@ -1,6 +1,6 @@
 # Maintainer: David Borzek <mail@davidborzek.de>
 pkgname=ringo-flow-bin
-pkgver=0.14.4
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Declarative telephony scenario test runner for baresip"
 arch=('x86_64' 'aarch64')
@@ -11,10 +11,10 @@ license=('MIT')
 depends=('opus' 'spandsp')
 provides=('ringo-flow')
 conflicts=('ringo-flow')
-source_x86_64=("ringo-flow-$pkgver-x86_64.tar.gz::https://github.com/davidborzek/ringo/releases/download/ringo-flow-v0.14.4/ringo-flow-0.14.4-x86_64-unknown-linux-gnu.tar.gz")
-source_aarch64=("ringo-flow-$pkgver-aarch64.tar.gz::https://github.com/davidborzek/ringo/releases/download/ringo-flow-v0.14.4/ringo-flow-0.14.4-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('6ac895c04817d7dcde87c33f8796fa354dcfa77e3ca8bcb692dd558af3a5da2a')
-sha256sums_aarch64=('aa952696ee88ea58e10b62ecfb2d7df7cd63bc881402a93d2eb08f7991aff961')
+source_x86_64=("ringo-flow-$pkgver-x86_64.tar.gz::https://github.com/davidborzek/ringo/releases/download/ringo-flow-v0.15.0/ringo-flow-0.15.0-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("ringo-flow-$pkgver-aarch64.tar.gz::https://github.com/davidborzek/ringo/releases/download/ringo-flow-v0.15.0/ringo-flow-0.15.0-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('41a593256c237ca05ce8f1f8d5061c4545d6341a1e5140d50b20d1238fc91ddf')
+sha256sums_aarch64=('e2ac64c1ba158a0d9ceb81f750083bebf088d81dd17f2036f6c6f5297e3cd2de')
 
 package() {
   case "$CARCH" in
