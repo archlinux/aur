@@ -2,7 +2,7 @@
 # Current Maintainer: Dylan "Dizzy" O'Malley-Morrison <dizzy at domad.science>
 
 pkgname=megazeux
-pkgver=2.93d
+pkgver=2.93e
 pkgrel=1
 pkgdesc="Game creation system"
 arch=('i686' 'x86_64')
@@ -17,11 +17,11 @@ _filename=${_base}src.tar.xz
 # To get the _rid from upstream, look at the last page of
 # https://www.digitalmzx.com/search.php?browse=4&desc=recordReleaseDate.
 # Look for the "Source Code" download.
-_rid=2919
+_rid=2975
 
 # To get the _sha256sum from upstream, open the link from the table in the step
 # above, and look at the target of the download link in the sidebar on the left.
-_sha256sum=33dd6bced55dcbe5dcaf89e640191ee4c70e7a63fd5b66a6150a59740f20bc29
+_sha256sum=81478545b5b4b712200648dbd725575aade0876a7b721e85dba0f3d5967f38f6
 # download.php URL: Identifies the download using the Megazeux version.
 #source=("${_filename}::https://www.digitalmzx.com/download.php?latest=src&ver=${pkgver}")
 
