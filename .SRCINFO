@@ -1,12 +1,12 @@
 pkgbase = maple-mono-nf-cn
 	pkgdesc = Maple Mono font with Nerd Fonts symbols and Chinese support
-	pkgver = 7.9
+	pkgver = 8.0
 	pkgrel = 1
 	url = https://github.com/subframe7536/maple-mono-nf
 	arch = any
 	groups = fonts
 	license = OFL
-	source = https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMono-NF-CN-unhinted.zip
-	sha256sums = ab88522932cf4015dffeaef6dedc59a22a5fefecdcc6e583d9fcd997da5b7cac
+	source = https://github.com/subframe7536/maple-font/releases/download/v8.0/MapleMono-NF-CN-unhinted.zip
+	sha256sums = c96e84e50c552ab5e3db7b44c94f772aa63e636d44b7a07f3e3311fd8396485b
 
 pkgname = maple-mono-nf-cn
