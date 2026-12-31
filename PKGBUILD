@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A real-time network throughput monitor for the terminal, built with SharpConsoleUI"
 
-pkgver=0.0.4
+pkgver=0.0.5
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,8 +31,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('c876a489faf9f99ede9e1babd17d35a82a10379c4fb2d50bbf537db27c3e9abc'
             'c5d50f2ab68a8939a4c0986e3ab5f9fe21f5f8b525f013f72680a2198b14ee73')
-sha256sums_x86_64=('849e730e02da2753c6c7cf4fc30cff48726a884701dcafc2514b4736f1c4ab97')
-sha256sums_aarch64=('63410d69a59ac2ac5ffbcf3e7dd0addc11fd0cabdd2cf03de4145f450e487e39')
+sha256sums_x86_64=('b8a49553f8b34f2aac267133aec003ab636b3f5417bdbdf0a6a8492483ca3400')
+sha256sums_aarch64=('ed28e7f0e1d480f06d91e9004fa9368ee1da49ae89c1fa461ca8feb726c9a91c')
 
 
 package() {
