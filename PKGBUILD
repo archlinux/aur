@@ -4,7 +4,7 @@
 # sha256sums and pushes it here. Send changes there.
 
 pkgname=ibus-ngosen-bin
-pkgver=1.14.0
+pkgver=1.15.0
 pkgrel=1
 pkgdesc="Ngó Sen, a Vietnamese input method for IBus (prebuilt)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ options=('!debug' '!strip')
 source=("$url/releases/download/ibus-ngosen-$pkgver-$pkgrel/ibus-ngosen-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
 # Unpacked in package(), so nothing from an earlier version in $srcdir gets in.
 noextract=("ibus-ngosen-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
-sha256sums=('2315f3f108574fc7f02e2f0bd0d5d03013c3fb3d46e1eb27e6e8ac1430f92e30')
+sha256sums=('ac226add30baa6479de7de14eb41ae514c1808a8a525d1aee1634670c066c7d7')
 
 package() {
     bsdtar -xf "${noextract[0]}" -C "$pkgdir" --exclude .BUILDINFO --exclude .INSTALL --exclude .MTREE --exclude .PKGINFO
