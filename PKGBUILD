@@ -4,14 +4,14 @@
 
 pkgname=savesync-desktop
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Cloud saves for Steam, Switch emulators, recomps and repacks, with a history on your own SaveSync server"
 arch=('x86_64')
 url="https://github.com/savesync-app/savesync-desktop"
 license=('MIT')
 # The window is drawn with Rune, which opens fontconfig, the Vulkan loader,
 # wayland and libxkbcommon by name. vulkan-driver: the loader alone draws nothing.
-depends=('gcc-libs' 'glibc' 'fontconfig' 'hicolor-icon-theme' 'libxkbcommon' 'vulkan-driver'
+depends=('libgcc' 'glibc' 'fontconfig' 'hicolor-icon-theme' 'libxkbcommon' 'vulkan-driver'
          'vulkan-icd-loader' 'wayland')
 makedepends=('cargo')
 # The app installs its Decky plugin with pkexec, which asks for the password.
