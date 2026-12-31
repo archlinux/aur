@@ -1,7 +1,7 @@
 # Maintainer: AlphaJack <alphajack at tuta dot io>
 
 pkgname="citadel"
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 # the previous AUR package of this name (Citadel/UX groupware) was at version 902
 epoch=1
@@ -15,7 +15,7 @@ makedepends=("bun" "cargo")
 options=("!lto")
 optdepends=("poppler: PDF covers")
 source=("${pkgname}-${pkgver}.tar.gz::${_repo}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=("94000918bfd4cde436219a9b7f9b26b1949ac43f89984bab931a22d721a5d399ba66dc36201d1eedad944f59e2225c3696cdb48168b582da8b02922c978a1457")
+b2sums=('1692e24f665c9873825f96598f4686b9e0ec6ab406d33cdb957c1dac0a6dda66eb42e2e07daf43c0ef936a9167fd1983d2bcd2d169e18d4d3947b20223abbc99')
 
 prepare(){
  cd "${pkgname}-${pkgver}"
