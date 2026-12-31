@@ -1,6 +1,6 @@
 pkgbase = openssh-gui-bin
 	pkgdesc = SSH key manager with a GUI: keys, SSH config, known_hosts, authorized_keys and SSH agent (release build)
-	pkgver = 3.9.0
+	pkgver = 3.10.0
 	pkgrel = 1
 	url = https://frequency403.github.io/OpenSSH-GUI/
 	arch = x86_64
@@ -20,16 +20,16 @@ pkgbase = openssh-gui-bin
 	depends = libxrandr
 	depends = openssl
 	optdepends = openssh: SSH agent
-	provides = openssh-gui=3.9.0
+	provides = openssh-gui=3.10.0
 	conflicts = openssh-gui
 	options = !strip
 	options = !debug
-	source = openssh-gui-3.9.0::https://github.com/frequency403/OpenSSH-GUI/releases/download/v3.9.0/OpenSSH-GUI-linux-x64
-	source = openssh-gui-3.9.0.svg::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.9.0/images/openssh-gui.svg
-	source = openssh-gui-3.9.0.png::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.9.0/packaging/appicon.png
-	source = openssh-gui-3.9.0.desktop::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.9.0/openssh-gui.desktop
-	source = LICENSE-3.9.0::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.9.0/LICENSE
-	sha256sums = 5ba89c74e2505968e7ba502e234747f0b516ea634373ecf34bae9e8d67467701
+	source = openssh-gui-3.10.0::https://github.com/frequency403/OpenSSH-GUI/releases/download/v3.10.0/OpenSSH-GUI-linux-x64
+	source = openssh-gui-3.10.0.svg::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.10.0/images/openssh-gui.svg
+	source = openssh-gui-3.10.0.png::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.10.0/packaging/appicon.png
+	source = openssh-gui-3.10.0.desktop::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.10.0/openssh-gui.desktop
+	source = LICENSE-3.10.0::https://raw.githubusercontent.com/frequency403/OpenSSH-GUI/v3.10.0/LICENSE
+	sha256sums = 84b727ffdaa97da25a0392392c533c8aaa4c0ad834e9c47230380e5aba7a93bf
 	sha256sums = 9c0a7832334523908dd6e23578f093093c702bc1fee3c8069d8d379f474596af
 	sha256sums = 19d7c119dcd8aaf1b2bac47325ebf73ac4b32bb3f757e62276a154845be49774
 	sha256sums = 06b2f0e1639a8ea7195b0df09686e1af0d3a3116115aeeb636fce9fb319677d4
