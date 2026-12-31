@@ -1,7 +1,7 @@
 # Maintainer: Siyia <eutychios23@gmail.com>
 pkgname=iso-commander
-pkgver=8.0.149
-pkgrel=2
+pkgver=8.0.150
+pkgrel=1
 pkgdesc='The Fastest ISO Manager on the Planet, written in C++'
 arch=('x86_64')
 url="https://github.com/siyia2/iso-commander"
@@ -16,7 +16,7 @@ optdepends=(
 )
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-md5sums=('dcf4eeb3e9e2749e00d9f4934cba5a33')
+md5sums=('8e1a7d34103f9e2967bf978f34e8fe9b')
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
     make CXX=g++
