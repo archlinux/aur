@@ -1,6 +1,6 @@
 pkgbase = clipargo-bin
-	pkgdesc = Fast, lightweight clipboard manager for Wayland (prebuilt binaries)
-	pkgver = 0.1.2
+	pkgdesc = All-in-one clipboard manager for Linux on Wayland (prebuilt binaries)
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/genogenov/clipargo
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = clipargo-bin
 	conflicts = clipargo-cli
 	options = !debug
 	options = !strip
-	source_x86_64 = clipargo-0.1.2-x86_64-linux.tar.gz::https://github.com/genogenov/clipargo/releases/download/v0.1.2/clipargo-0.1.2-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 931f9fbae8d77e45aaae39136a3f0c75f32847d366a1560b6cf2ead648c9e1c9
-	source_aarch64 = clipargo-0.1.2-aarch64-linux.tar.gz::https://github.com/genogenov/clipargo/releases/download/v0.1.2/clipargo-0.1.2-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 1c7af133d7cbf1ecca8b7a2048143d3912203babb7602dd3cf672e6dd89d75a7
+	source_x86_64 = clipargo-0.1.3-x86_64-linux.tar.gz::https://github.com/genogenov/clipargo/releases/download/v0.1.3/clipargo-0.1.3-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 3ca6e59b625c71321bf96e1f723c10b1ff78a9c996ea29d17d4ba95888b36709
+	source_aarch64 = clipargo-0.1.3-aarch64-linux.tar.gz::https://github.com/genogenov/clipargo/releases/download/v0.1.3/clipargo-0.1.3-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 77179945dce5d2341bfee1238e77fc9db1dc5dba79a62551e6694392dc1ce0e9
 
 pkgname = clipargo-bin

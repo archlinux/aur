@@ -2,9 +2,9 @@
 
 pkgname=clipargo-bin
 _pkgname=clipargo
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
-pkgdesc='Fast, lightweight clipboard manager for Wayland (prebuilt binaries)'
+pkgdesc='All-in-one clipboard manager for Linux on Wayland (prebuilt binaries)'
 arch=(x86_64 aarch64)
 url='https://github.com/genogenov/clipargo'
 license=('MIT OR Apache-2.0')
@@ -19,8 +19,8 @@ conflicts=(clipargo clipargo-cli)
 options=(!debug !strip)
 source_x86_64=("$_pkgname-$pkgver-x86_64-linux.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64-linux.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-linux.tar.gz")
-sha256sums_x86_64=('931f9fbae8d77e45aaae39136a3f0c75f32847d366a1560b6cf2ead648c9e1c9')
-sha256sums_aarch64=('1c7af133d7cbf1ecca8b7a2048143d3912203babb7602dd3cf672e6dd89d75a7')
+sha256sums_x86_64=('3ca6e59b625c71321bf96e1f723c10b1ff78a9c996ea29d17d4ba95888b36709')
+sha256sums_aarch64=('77179945dce5d2341bfee1238e77fc9db1dc5dba79a62551e6694392dc1ce0e9')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-linux"
