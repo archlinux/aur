@@ -1,7 +1,7 @@
 # Maintainer: Anıl Akpınar <4ni1ak@gmail.com>
 pkgname=openlogi
 pkgver=0.9.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Local-first companion for Logitech HID++ peripherals (native alternative to Logitech Options+)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/AprilNEA/OpenLogi"
@@ -32,7 +32,8 @@ build() {
 
 check() {
   cd "OpenLogi-$pkgver"
-  cargo test --release --frozen --workspace --exclude=openlogi-desktop
+  # GPUI records the debug selectors the overlay tests look up only in debug builds.
+  cargo test --frozen --workspace --exclude=openlogi-desktop
 }
 
 package() {
