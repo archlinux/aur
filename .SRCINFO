@@ -1,6 +1,6 @@
 pkgbase = lwpe-ng-git
 	pkgdesc = use steam's wallpaperengine on linux (community fork)
-	pkgver = r886.846f167
+	pkgver = r888.a491f8d
 	pkgrel = 1
 	url = https://github.com/AakrishtSP/lwpe-ng
 	arch = x86_64
@@ -14,6 +14,8 @@ pkgbase = lwpe-ng-git
 	makedepends = nlohmann-json
 	makedepends = stb
 	makedepends = argparse
+	makedepends = glslang-lwpe
+	makedepends = spirv-cross-lwpe
 	depends = lz4
 	depends = ffmpeg
 	depends = mpv
