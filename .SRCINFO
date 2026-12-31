@@ -1,5 +1,5 @@
 pkgbase = llvm-minimal-git
-	pkgver = 21.0.0_r537041.f2e62cfca5e5
+	pkgver = 24.0.0_r617235.8ac672c2454d
 	pkgrel = 1
 	url = https://llvm.org/
 	arch = x86_64
@@ -11,67 +11,68 @@ pkgbase = llvm-minimal-git
 	makedepends = ncurses
 	makedepends = libxml2
 	makedepends = libxcrypt
-	makedepends = python
-	makedepends = python-setuptools
 	makedepends = zstd
 	makedepends = ninja
+	makedepends = libstdc++
+	makedepends = python
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
 	options = !lto
 	options = !debug
 	source = git+https://github.com/llvm/llvm-project.git
+	source = llvm-minimal-git.conf
 	sha512sums = SKIP
+	sha512sums = 6a79b99537b74b475e32ec0b9baa2e31e6e375bbed48c8ac8939b322047c2617d37f520d2c2349327e67d73cf06827c9f3dcfcbbf285b347cbdef8e5ff6855ca
 
 pkgname = llvm-minimal-git
 	pkgdesc = Collection of modular and reusable compiler and toolchain technologies, trimmed down git version
-	depends = llvm-libs-minimal-git=21.0.0_r537041.f2e62cfca5e5-1
+	depends = llvm-libs-minimal-git=24.0.0_r617235.8ac672c2454d-1
+	depends = llvm-minimal-lit-git=24.0.0_r617235.8ac672c2454d-1
 	depends = zstd
 	depends = zlib
 	depends = glibc
-	depends = gcc-libs
-	optdepends = python: for using lit (LLVM Integrated Tester)
-	optdepends = python-setuptools: for using lit
-	provides = llvm
-	conflicts = llvm
+	depends = libgcc
+	depends = xz
+	depends = libxml2
+	depends = libstdc++
 
 pkgname = llvm-libs-minimal-git
 	pkgdesc = LLVM runtime libraries, trimmed down trunk version
-	depends = gcc-libs
+	depends = libgcc
 	depends = zlib
 	depends = libffi
 	depends = libedit
-	depends = ncurses
 	depends = libxml2
 	depends = zstd
 	depends = glibc
+	depends = libstdc++
+	depends = xz
+
+pkgname = llvm-minimal-lit-git
+	pkgdesc = An LLVM testing tool, trimmed down trunk version
+	arch = any
+	depends = python
 
 pkgname = clang-minimal-git
 	pkgdesc = C language family frontend for LLVM (trimmed down git version)
-	depends = llvm-libs-minimal-git
-	depends = clang-libs-minimal-git
-	depends = gcc-libs
+	depends = llvm-libs-minimal-git=24.0.0_r617235.8ac672c2454d-1
+	depends = clang-libs-minimal-git=24.0.0_r617235.8ac672c2454d-1
+	depends = compiler-rt-minimal-git=24.0.0_r617235.8ac672c2454d-1
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
-	optdepends = openmp: OpenMP support in clang with -fopenmp
-	optdepends = python: for scan-view, scan-build, git-clang-format, clang-rename and python bindings
-	optdepends = llvm-minimal-git: referenced by some clang headers
-	provides = compiler-rt
-	provides = clang
-	provides = clang-analyzer
-	provides = clang-tools-extra
-	conflicts = compiler-rt
-	conflicts = clang
 
 pkgname = clang-libs-minimal-git
 	pkgdesc = clang runtime libraries, trunk version
-	depends = llvm-libs-minimal-git=21.0.0_r537041.f2e62cfca5e5-1
-	depends = gcc-libs
+	depends = llvm-libs-minimal-git=24.0.0_r617235.8ac672c2454d-1
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
-	provides = clang-libs
-	conflicts = clang<21.0.0_r537041.f2e62cfca5e5-1
-	conflicts = clang-libs
 
-pkgname = clang-opencl-headers-minimal-git
-	pkgdesc = clang headers & include files for OpenCL, trunk version
-	arch = any
-	depends = clang-libs-minimal-git=21.0.0_r537041.f2e62cfca5e5-1
-	provides = clang-opencl-headers
-	conflicts = clang<21.0.0_r537041.f2e62cfca5e5-1
-	conflicts = clang-opencl-headers
+pkgname = compiler-rt-minimal-git
+	pkgdesc = Compiler runtime libraries for clang
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
