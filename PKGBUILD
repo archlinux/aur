@@ -1,8 +1,8 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=bar-gtk
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
-pkgdesc="A clean GTK4/Libadwaita Wayland status bar and visual studio."
+pkgdesc="A clean GTK4/Libadwaita Wayland status bar and visual studio"
 arch=('any')
 url="https://github.com/marleylinux/bar-gtk"
 license=('GPL-3.0-only')
@@ -22,9 +22,10 @@ optdepends=(
   'wlr-randr: Monitor detection on wlroots compositors (River, Labwc, Wayfire, MangoWC, dwl)'
   'lswt: Active Window and Window Taskbar on wlroots compositors'
   'wlrctl: Clickable Window Taskbar actions on wlroots compositors'
+  'launcher-gtk: Native GTK4 Wayland application drawer for the App Launcher module'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/marleylinux/bar-gtk/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('356d5f4448fd8511bbe29517a25cbc81bf3665fe70764d86bcedbd99a01197f8')
+sha256sums=('d90c2fa2ed1d47af15495e08665a40187009d4ea63d6debba2946ad322effd8c')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -33,7 +34,7 @@ package() {
   install -d "$pkgdir/usr/share/bar-gtk"
   install -m644 src/*.py "$pkgdir/usr/share/bar-gtk/"
   chmod 755 "$pkgdir/usr/share/bar-gtk/app.py"
-  python -m compileall -q "$pkgdir/usr/share/bar-gtk"
+  python -m compileall -q -f -d /usr/share/bar-gtk "$pkgdir/usr/share/bar-gtk"
 
   # copy graphics and logos into assets
   install -d "$pkgdir/usr/share/bar-gtk/assets"
@@ -55,7 +56,7 @@ package() {
   cat <<WRAPPER > "$pkgdir/usr/bin/bar-gtk"
 #!/bin/sh
 export PYTHONPATH="/usr/share/bar-gtk\${PYTHONPATH:+:\$PYTHONPATH}"
-exec python3 /usr/share/bar-gtk/app.py "\$@"
+exec /usr/bin/python3 /usr/share/bar-gtk/app.py "\$@"
 WRAPPER
   chmod 755 "$pkgdir/usr/bin/bar-gtk"
 }
