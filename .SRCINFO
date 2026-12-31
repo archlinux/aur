@@ -1,7 +1,7 @@
 pkgbase = gust-fm
 	pkgdesc = A fast, calm file manager for Omarchy
 	pkgver = 0.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Zeus-Deus/gust
 	arch = x86_64
 	arch = aarch64
