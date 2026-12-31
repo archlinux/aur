@@ -1,6 +1,6 @@
 pkgbase = vsview
 	pkgdesc = The next-generation VapourSynth previewer
-	pkgver = 0.17.1
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/Jaded-Encoding-Thaumaturgy/vs-view
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = vsview
 	makedepends = python-hatchling
 	makedepends = python-installer
 	makedepends = python-hatch-sbom
+	makedepends = python-versioningit
 	depends = vapoursynth
 	depends = python-jetpytools
 	depends = python-vsjetengine
@@ -31,9 +32,9 @@ pkgbase = vsview
 	optdepends = vsview-audio-convert: Convert and resample audio
 	optdepends = vsview-nativeres: Analyze and determine native resolution
 	optdepends = vsview-plugins-all: Meta package for all plugins
-	source = vsview::git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-view.git#tag=vsview/v0.17.1
+	source = vsview::git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-view.git#tag=vsview/v0.18.0
 	source = vsview.desktop
-	sha256sums = SKIP
+	sha256sums = 2d6742761ce6c83e514977f119bc25c99b65b644f42659f91ed4a687d2acc9f9
 	sha256sums = 20a08e239e1ccd181023f5fa51b2bc98f415b194c86a352777bd441197188755
 
 pkgname = vsview

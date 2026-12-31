@@ -1,7 +1,7 @@
 # Maintainer: TheFeelTrain <the@feeltra.in>
 
 pkgname=vsview
-pkgver=0.17.1
+pkgver=0.18.0
 pkgrel=1
 pkgdesc='The next-generation VapourSynth previewer'
 arch=('x86_64')
@@ -28,6 +28,7 @@ makedepends=(
     'python-hatchling'
     'python-installer'
     'python-hatch-sbom'
+    'python-versioningit'
 )
 optdepends=(
     'vapoursynth-plugin-bestsource: Source filter'
@@ -43,10 +44,8 @@ source=(
     "${pkgname}::git+${url}.git#tag=vsview/v${pkgver}"
     "${pkgname}.desktop"
 )
-sha256sums=(
-    'SKIP'
-    '20a08e239e1ccd181023f5fa51b2bc98f415b194c86a352777bd441197188755'
-)
+sha256sums=('2d6742761ce6c83e514977f119bc25c99b65b644f42659f91ed4a687d2acc9f9'
+            '20a08e239e1ccd181023f5fa51b2bc98f415b194c86a352777bd441197188755')
 
 build() {
     cd "${pkgname}"
