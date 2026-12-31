@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach-dockapp-gfscreensaver
-pkgver=1.0.19
+pkgver=1.0.20
 pkgrel=1
-_tag=1.0.19
+_tag=1.0.20
 pkgdesc='Window Maker-style runtime-rendered mini screensaver dockapp (gears, donut, snow) for Gefach'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -12,7 +12,7 @@ depends=('gefach')
 makedepends=('rust')
 options=('!lto')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('ece6d770d2ccafd7ccd082b57c49d2f9989483ae95b06e013063e51a02c6cc83')
+sha256sums=('40180c532d2df4ed9917907e052eabd54f2c7b637b12aa70505f52a318598be4')
 
 prepare() {
   cd "Gefach-${_tag#v}"
