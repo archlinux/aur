@@ -2,7 +2,7 @@
 
 _npmscope=agentmemory
 pkgname=agentmemory
-pkgver=0.9.34
+pkgver=0.9.40
 pkgrel=1
 pkgdesc="Persistent memory for AI coding agents based on real-world benchmarks"
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tgz::https://registry.npmjs.org/@$_npmscope/$pkgname/-/$pkgname-$pkgver.tgz"
         "LICENSE-$pkgname-$pkgver::https://raw.githubusercontent.com/rohitg00/agentmemory/v$pkgver/LICENSE")
 noextract=("$pkgname-$pkgver.tgz")
-sha1sums=('fb6910571d95aba4ec8437026720159a57ee72e4'
+sha1sums=('5150acc20c9b50fa4d9d37e0498c57f4631a59ba'
           '828dcdad822eadebbf9b29e4412b2e7e4b1f68b4')
 
 # npm runs in build(), outside fakeroot: under fakeroot, npm's worker threads and
