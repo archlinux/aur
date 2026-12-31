@@ -1,7 +1,7 @@
 # Maintainer: MegalithOfficial
 
 pkgname='lettuceai-cuda-bin'
-pkgver='3.0.0'
+pkgver='3.0.2'
 pkgrel=1
 pkgdesc='AI character chat and roleplay (NVIDIA CUDA, prebuilt binary)'
 arch=('x86_64')
@@ -9,14 +9,14 @@ url='https://www.lettuceai.app'
 license=('AGPL-3.0-only')
 depends=('glibc>=2.39' 'gcc-libs' 'gtk3' 'webkit2gtk-4.1' 'libsoup3' 'dbus' 'alsa-lib' 'wayland' 'libx11' 'xdg-utils' 'nvidia-utils')
 optdepends=('xdg-desktop-portal: file dialogs (requires a desktop portal backend)' 'gnome-keyring: system keyring for API keys' )
-provides=('lettuceai=3.0.0')
+provides=('lettuceai=3.0.2')
 conflicts=('lettuceai' 'lettuceai-bin' 'lettuceai-vulkan-bin')
 options=('!strip' '!debug')
-source=('LettuceAI_3.0.0_linux-x64-cuda.tar.gz::https://github.com/LettuceAI/app/releases/download/v3.0.0/LettuceAI_3.0.0_linux-x64-cuda.tar.gz')
-sha256sums=('1f26415e667f041a7dbed0d39dfec55269fc69510137c132ed63a124c701cb48')
+source=('LettuceAI_3.0.2_linux-x64-cuda.tar.gz::https://github.com/LettuceAI/app/releases/download/v3.0.2/LettuceAI_3.0.2_linux-x64-cuda.tar.gz')
+sha256sums=('6ccfb9f9fc8011c8c84a79e55040721e5f6a9173cc55cce2f5b0b8f388633505')
 
 _appname='lettuceai'
-_archive_dir='LettuceAI_3.0.0_linux-x64-cuda'
+_archive_dir='LettuceAI_3.0.2_linux-x64-cuda'
 
 package() {
   install -dm755 "$pkgdir/opt/$_appname" "$pkgdir/usr/bin"
