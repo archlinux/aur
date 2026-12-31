@@ -1,56 +1,64 @@
+# Maintainer: Adityarup Laha <me@adityaruplaha.me>
 # Maintainer: Adam Schadler <ajschadler@gmail.com>
 
 _pkgname=cmdstanr
-_pkgver=0.8.1
+_pkgver=1.0.0
 pkgname=r-${_pkgname,,}
-pkgver=${_pkgver//[:-]/.}
-pkgrel=1
-pkgdesc="Lightweight interface to Stan. Alternative to RStan."
-arch=('any')
-url="https://stan-dev.r-universe.dev/${_pkgname}"
-license=("BSD-3-Clause AND LicenseRef-StanDev AND CC-BY-4.0")
+pkgver=${_pkgver//-/.}
+pkgrel=2
+pkgdesc="R Interface to 'CmdStan'"
+arch=(any)
+url="https://mc-stan.org/cmdstanr/"
+license=('BSD-3-Clause AND CC-BY-4.0')
 depends=(
-    "r"
-    "cmdstan"
-    "r-checkmate"
-    "r-data.table"
-    "r-jsonlite>=1.2.0"
-    "r-posterior>=1.4.1"
-    "r-processx>=3.5.0"
-    "r-r6>=2.4.0"
-    "r-withr>=2.5.0"
-    "r-rlang>=0.4.7"
+  cmdstan
+  r-checkmate
+  r-data.table
+  r-jsonlite
+  r-posterior
+  r-processx
+  r-r6
+  r-rlang
+  r-withr
 )
-makedepends=("r-knitr")
 optdepends=(
-    "r-bayesplot"
-    "r-ggplot2"
-    "r-knitr>=1.37"
-    "r-loo>=2.0.0"
-    "r-rmarkdown"
-    "r-rcpp"
+  r-bayesplot
+  r-ggplot2
+  r-knitr
+  r-loo
+  r-progressr
+  r-qs2
+  r-rcpp
+  r-rcppparallel
+  r-rmarkdown
+  r-testthat
+  r-vctrs
 )
-checkdepends=("r-testthat>=2.1.0" "${optdepends[@]}")
-source=("https://stan-dev.r-universe.dev/src/contrib/${_pkgname}_${_pkgver}.tar.gz"
-        "BSD-3-Clause.txt"::"https://raw.githubusercontent.com/stan-dev/cmdstanr/master/LICENSE.md")
-b2sums=('daced7015735f6fd53c3898379ff10a6ca17f6ddeb58e385b43aeb6070ff7911d4c3c74b3276e8548a23e6e309f50a5aa519e1609c2dec4346936c010602d56e'
-        '103db25a67ccbd2c5ce9f1b9e4eaed6f4405629511a8d827aae09b5374ba6d9ef6268e4f311638f2c5e31701afa9a705ba9900cd625c2240df97fbd1f743fc25')
+source=("$_pkgname-$_pkgver.tar.gz::https://github.com/stan-dev/$_pkgname/archive/refs/tags/v$_pkgver.tar.gz")
+b2sums=('c089712c98338fa260234d7ce086c4eb19edaef18c1e6f1fd4b4b9229398e29959ef67cab42726e9905e5312e8aec850983a673d063157d611eb058c550e1051')
 
 build() {
-    R CMD INSTALL "${_pkgname}_${_pkgver}.tar.gz" -l "${srcdir}"
+  mkdir build
+  R CMD INSTALL -l build "$_pkgname-$_pkgver"
 }
 
-# Check requires optional dependencies
-#check () {
-#    R CMD check --no-manual -l "${srcdir}" "${_pkgname}_${_pkgver}.tar.gz"
-#}
+check() {
+  # Find the packaged CmdStan, then compile and run its example model.
+  CMDSTAN=/opt/cmdstan R_LIBS="$srcdir/build" Rscript --vanilla - <<'R'
+library(cmdstanr)
+example <- file.path(cmdstan_path(), "examples/bernoulli")
+model <- cmdstan_model(file.path(example, "bernoulli.stan"), dir = tempdir(),
+                       cpp_options = list(stan_threads = TRUE))
+fit <- model$sample(file.path(example, "bernoulli.data.json"), chains = 2,
+                    threads_per_chain = 1, seed = 1)
+stopifnot(all(fit$return_codes() == 0))
+print(fit$summary())
+R
+}
 
 package() {
-    install -dm0755 "${pkgdir}/usr/lib/R/library" "${pkgdir}/usr/share/licenses/${pkgname}"
+  install -d "$pkgdir/usr/lib/R/library"
+  cp -a --no-preserve=ownership "build/$_pkgname" "$pkgdir/usr/lib/R/library"
 
-    cp -a --no-preserve=ownership "${_pkgname}" "${pkgdir}/usr/lib/R/library"
-
-    # License installation
-    install -Dm644 "BSD-3-Clause.txt" "${pkgdir}/usr/share/licenses/${pkgname}/"
-    install -Dm644 "${srcdir}/${_pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "$_pkgname-$_pkgver/LICENSE.md" -t "$pkgdir/usr/share/licenses/$pkgname"
 }
