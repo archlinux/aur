@@ -1,6 +1,6 @@
 pkgbase = shadps4-bin
 	pkgdesc = Sony PlayStation 4 emulator.
-	pkgver = 0.22.0
+	pkgver = 0.22.5
 	pkgrel = 1
 	url = https://shadps4.net/
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = shadps4-bin
 	depends = zlib-ng-compat
 	depends = alsa-lib
 	depends = hicolor-icon-theme
-	provides = shadps4=0.22.0
+	provides = shadps4=0.22.5
 	conflicts = shadps4
-	source = shadps4-0.22.0.zip::https://github.com/shadps4-emu/shadPS4/releases/download/v.0.22.0/shadps4-linux-sdl-0.22.0.zip
+	source = shadps4-0.22.5.zip::https://github.com/shadps4-emu/shadPS4/releases/download/v.0.22.5/shadps4-linux-sdl-0.22.5.zip
 	source = shadps4.sh
-	sha256sums = 728a44c433dce59dceff0c24e66fe6e786e2edf3e4243084afd40253ca666a66
+	sha256sums = 8b3d3af2be5abbde0a7d4e9908cc2621864dab4045d0371dcadea950ae3a34be
 	sha256sums = c2668b966dc1f5fef271c64e1749cf136e26b42dd9f993f063c69900a191e323
 
 pkgname = shadps4-bin

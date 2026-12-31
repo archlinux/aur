@@ -2,7 +2,7 @@
 pkgname=shadps4-bin
 _pkgname=shadPS4
 _debname="net.${pkgname%-bin}.${_pkgname}"
-pkgver=0.22.0
+pkgver=0.22.5
 pkgrel=1
 pkgdesc="Sony PlayStation 4 emulator."
 arch=('x86_64')
@@ -21,7 +21,7 @@ source=(
 	"${pkgname%-bin}-${pkgver}.zip::${_ghurl}/releases/download/v.${pkgver}/${pkgname%-bin}-linux-sdl-${pkgver}.zip"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('728a44c433dce59dceff0c24e66fe6e786e2edf3e4243084afd40253ca666a66'
+sha256sums=('8b3d3af2be5abbde0a7d4e9908cc2621864dab4045d0371dcadea950ae3a34be'
             'c2668b966dc1f5fef271c64e1749cf136e26b42dd9f993f063c69900a191e323')
 _get_app_dir() {
 	printf '%s\n' "${srcdir}/squashfs-root"
