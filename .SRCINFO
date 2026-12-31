@@ -1,6 +1,6 @@
 pkgbase = floc-git
 	pkgdesc = Flo Compiler
-	pkgver = 0.3.0.r4.0e48335
+	pkgver = 0.3.2.r0.01b824c
 	pkgrel = 1
 	url = https://github.com/romch007/floc
 	arch = x86_64

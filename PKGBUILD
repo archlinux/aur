@@ -1,6 +1,6 @@
 # Maintainer: Romain Chardiny <romain.chardiny@gmail.com>
 pkgname=floc-git
-pkgver=0.3.0.r4.0e48335
+pkgver=0.3.2.r0.01b824c
 pkgrel=1
 pkgdesc="Flo Compiler"
 arch=("x86_64")
@@ -16,7 +16,7 @@ sha256sums=('SKIP')
 pkgver() {
   cd "$srcdir/floc"
 
-  printf "%s" "$(git describe --long | sed 's/\([^-]*-\)g/r\1/;s/-/./g')"
+  printf "%s" "$(git describe --long --tags | sed 's/\([^-]*-\)g/r\1/;s/-/./g')"
 }
 
 prepare() {
