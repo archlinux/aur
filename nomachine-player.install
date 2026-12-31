@@ -1,0 +1,14 @@
+post_install() {
+    echo "==> NoMachine Player is the client only: it connects to a"
+    echo "    machine running NoMachine Personal Edition or an"
+    echo "    Enterprise product. No server or service was installed."
+    echo "==> Launch it from your application menu or run:"
+    echo "      nomachine-player"
+    echo "==> Updates are managed by pacman/AUR. If the Player offers"
+    echo "    a built-in update, decline it and update this package"
+    echo "    instead, so pacman stays in sync with the files on disk."
+}
+
+post_upgrade() {
+    post_install
+}
