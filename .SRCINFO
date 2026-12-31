@@ -1,19 +1,22 @@
 pkgbase = pharmaspot-bin
-	pkgdesc = A cross-platform Point of Sale system designed for pharmacies and built to streamline operations and enhance customer service.(Prebuilt version.Use system-wide electron)
-	pkgver = 1.5.3
+	pkgdesc = A cross-platform Point of Sale system designed for pharmacies and built to streamline operations and enhance customer service.
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://www.patternsdigital.com/pharmaspot
 	arch = x86_64
 	license = MIT
-	depends = electron41
-	provides = pharmaspot=1.5.3
+	makedepends = imagemagick
+	depends = electron45
+	provides = pharmaspot=1.6.0
 	conflicts = pharmaspot
 	options = !emptydirs
-	source = pharmaspot-1.5.3.rpm::https://github.com/drkNsubuga/PharmaSpot/releases/download/v1.5.3/PharmaSpot-1.5.3-1.x86_64.rpm
-	source = LICENSE-1.5.3::https://raw.githubusercontent.com/drkNsubuga/PharmaSpot/v1.5.3/LICENSE
+	source = pharmaspot-1.6.0.deb::https://github.com/drkNsubuga/PharmaSpot/releases/download/v1.6.0/pharmaspot_1.6.0_amd64.deb
+	source = LICENSE-1.6.0::https://raw.githubusercontent.com/drkNsubuga/PharmaSpot/v1.6.0/LICENSE
+	source = pharmaspot.js
 	source = pharmaspot.sh
-	sha256sums = a0a688217444ca7efba12b1291b1f142507095dc52346dd30ad310a4b4427156
+	sha256sums = 964c9efed2410b17b6f7b700e1ec3439232f0dbe6b589eb5a700ca442bb8d4e2
 	sha256sums = 66d59240c025ee617d78f981b88b1bb53393e657f064f9e8e0d68204644d8e1c
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = pharmaspot-bin
