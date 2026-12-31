@@ -6,15 +6,16 @@
 pkgname=usockets
 _pkgname=uSockets
 pkgver=0.8.8
-pkgrel=2
+pkgrel=3
 pkgdesc='Miniscule cross-platform eventing, networking & crypto for async applications.'
 arch=(x86_64)
 url='https://github.com/uNetworking/uSockets'
 license=('Apache-2.0')
 depends=(
-  gcc-libs
-  glibc
-  openssl
+  glibc     # ld-linux-x86-64.so.2, libc.so.6
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
+  openssl   # libcrypto.so.4, libssl.so.4
 )
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/uNetworking/uSockets/archive/refs/tags/v${pkgver}.tar.gz"

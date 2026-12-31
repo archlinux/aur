@@ -1,12 +1,13 @@
 pkgbase = usockets
 	pkgdesc = Miniscule cross-platform eventing, networking & crypto for async applications.
 	pkgver = 0.8.8
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/uNetworking/uSockets
 	arch = x86_64
 	license = Apache-2.0
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = openssl
 	source = usockets-0.8.8.tar.gz::https://github.com/uNetworking/uSockets/archive/refs/tags/v0.8.8.tar.gz
 	source = usockets-0.8.8-Makefile.patch
