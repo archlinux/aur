@@ -7,3 +7,4 @@ Icon=tchmaterial-parser
 Categories=Network;FileTransfer;
 Terminal=false
 StartupNotify=true
+StartupWMClass=Tchmaterial-parser

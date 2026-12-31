@@ -3,7 +3,7 @@
 
 pkgname=tchmaterial-parser
 pkgver=4.5
-pkgrel=1
+pkgrel=2
 pkgdesc="国家中小学智慧教育平台 资源下载工具，帮助您从国家中小学智慧教育平台中获取电子课本的 PDF 文件网址并进行下载，让您更方便地获取课本内容。"
 arch=('any')
 url="https://github.com/happycola233/tchMaterial-parser"
@@ -15,7 +15,7 @@ source=(
         "tchmaterial-parser.desktop"
 )
 sha256sums=('6bbbf87f1f1dee4c81fe4f9f21a2a39036387e7dc75615a314f7f861a86c9de9'
-            '806a543e1790762e4011820e21cbf021facb337a19a1c190bb806beb954530ec')
+            '10cab8aac84a555fd4a0bf0353ccbf05a2c10feb59fa916138ca90c6597d7194')
 
 build() {
   cd "tchMaterial-parser-$pkgver"
