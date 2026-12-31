@@ -8,7 +8,6 @@ pkgbase = ladybird-bin
 	license = BSD-2-Clause
 	depends = glib2
 	depends = glibc
-	depends = libatomic
 	depends = libdrm
 	depends = libgcc
 	depends = libglvnd
