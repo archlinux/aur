@@ -1,6 +1,6 @@
 pkgbase = sysforge-git
-	pkgdesc = AUR helper that catches library breakage after every update and diagnoses graphics stack issues (git)
-	pkgver = 4.2.0.r0.g0000000
+	pkgdesc = Package health checker and AUR helper that finds and repairs what library updates break (git)
+	pkgver = 4.3.0.r0.g0000000
 	pkgrel = 1
 	url = https://github.com/KeithRaghubar/sysforge
 	install = sysforge.install

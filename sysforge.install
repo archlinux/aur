@@ -1,10 +1,13 @@
 # sysforge install scriptlet
 #
-# Drops a first-install notice consumed by the sysforge CLI. The CLI advises
-# running `sysforge run reconfigure` and `sysforge run hardware` before other
-# commands while the marker is present and those stages are incomplete, and
-# self-deletes the marker once both complete. Delete the file to dismiss the
-# notice manually. Only fires on a fresh install, not on upgrades.
+# Says what the package does from now on (4.2.0-F7), since the check needs no
+# command and nothing else would mention it.
+#
+# Also drops a first-install notice consumed by the sysforge CLI. While the marker is
+# present, commands that build with sysforge's profiles offer `sysforge run
+# reconfigure` and `sysforge run hardware`; checks and repairs work without
+# them. The CLI deletes the marker once both have completed. Delete the file to
+# dismiss the notice. Only fires on a fresh install, not on upgrades.
 
 post_install() {
     # The tmpfiles.d/sysusers.d entries that own /var/lib/sysforge run at
@@ -13,4 +16,10 @@ post_install() {
     install -d -m 2775 /var/lib/sysforge 2>/dev/null || mkdir -p /var/lib/sysforge
     : > /var/lib/sysforge/.sysforge-init-notice 2>/dev/null || true
     chgrp sysforge /var/lib/sysforge/.sysforge-init-notice 2>/dev/null || true
+
+    cat <<'EOF_MESSAGE'
+sysforge now checks your AUR packages after every pacman transaction.
+  If one breaks:              sysforge repair
+  To build packages with it:  sudo sysforge run reconfigure && sudo sysforge run hardware
+EOF_MESSAGE
 }

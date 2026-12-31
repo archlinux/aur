@@ -1,9 +1,9 @@
 # Maintainer: Keith Raghubar <aur.archlinux.org.buckskin000@passmail.net>
 
 pkgname=sysforge-git
-pkgver=4.2.0.r0.g0000000  # updated dynamically by pkgver()
+pkgver=4.3.0.r0.g0000000  # updated dynamically by pkgver()
 pkgrel=1
-pkgdesc="AUR helper that catches library breakage after every update and diagnoses graphics stack issues (git)"
+pkgdesc="Package health checker and AUR helper that finds and repairs what library updates break (git)"
 arch=('any')
 url="https://github.com/KeithRaghubar/sysforge"
 license=('MIT')
@@ -120,4 +120,19 @@ package() {
         "$pkgdir/usr/share/libalpm/hooks/sysforge-linkage.hook"
     install -Dm755 tools/pacman-hook-helper.sh \
         "$pkgdir/usr/lib/sysforge/pacman-hook-helper.sh"
+
+    # Desktop notification for what the linkage hook finds. The two units users
+    # need are enabled for everyone; [repair] notify = "off" turns them off.
+    install -Dm644 etc/systemd/user/sysforge-notify.path \
+        "$pkgdir/usr/lib/systemd/user/sysforge-notify.path"
+    install -Dm644 etc/systemd/user/sysforge-notify.service \
+        "$pkgdir/usr/lib/systemd/user/sysforge-notify.service"
+    install -Dm644 etc/systemd/user/sysforge-notify-login.service \
+        "$pkgdir/usr/lib/systemd/user/sysforge-notify-login.service"
+    install -Dm644 etc/systemd/user/sysforge-prepare.service \
+        "$pkgdir/usr/lib/systemd/user/sysforge-prepare.service"
+    install -Dm755 tools/notify-helper.sh "$pkgdir/usr/lib/sysforge/notify-helper.sh"
+    install -d "$pkgdir/usr/lib/systemd/user/default.target.wants"
+    ln -s ../sysforge-notify.path ../sysforge-notify-login.service \
+        "$pkgdir/usr/lib/systemd/user/default.target.wants/"
 }
