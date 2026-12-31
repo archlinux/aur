@@ -1,6 +1,6 @@
 pkgbase = fastflowlm-gtk
-	pkgdesc = A clean GTK4 and Libadwaita desktop chat app for FastFlowLM.
-	pkgver = 2.5.8
+	pkgdesc = A clean GTK4 and Libadwaita desktop chat app for FastFlowLM
+	pkgver = 2.5.9
 	pkgrel = 1
 	url = https://github.com/marleylinux/FastFlowLM-gtk
 	install = fastflowlm-gtk.install
@@ -15,7 +15,8 @@ pkgbase = fastflowlm-gtk
 	depends = python-psutil
 	depends = fastflowlm
 	depends = xrt-plugin-amdxdna
-	source = fastflowlm-gtk-2.5.8-1.tar.gz::https://github.com/marleylinux/FastFlowLM-gtk/archive/refs/tags/v2.5.8.tar.gz
-	sha256sums = a42c34633344b922d2fb4a36e492ae18b9fe370745fee5f10d1f77d89d3d71d3
+	optdepends = polkit: Automatic memlock setup via pkexec
+	source = fastflowlm-gtk-2.5.9.tar.gz::https://github.com/marleylinux/FastFlowLM-gtk/archive/refs/tags/v2.5.9.tar.gz
+	sha256sums = eda611eceedb6ed44a0dd11a74a1a12477491653a927c2264cae2ced3af8bd02
 
 pkgname = fastflowlm-gtk

@@ -7,10 +7,6 @@ post_install() {
 }
 
 post_upgrade() {
-    post_install
-}
-
-post_remove() {
-    echo "Removing memlock config (/etc/security/limits.d/99-fastflowlm-gtk.conf)..."
-    rm -f /etc/security/limits.d/99-fastflowlm-gtk.conf
+    echo ">>> FastFlowLM-gtk upgraded. If this is your first time configuring memlock,"
+    echo ">>> log out and back in (or reboot) for /etc/security/limits.d/99-fastflowlm-gtk.conf to take effect."
 }
