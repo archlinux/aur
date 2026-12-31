@@ -1,13 +1,13 @@
 # Maintainer: Andres <andresdortiz@gmail.com>
 pkgname=dreamdump-git
-pkgver=0.6.0.r2.g742d0ef
+pkgver=0.6.2.r0.g095dc0b
 pkgrel=1
 pkgdesc='Dump Sega Dreamcast GD-ROM discs'
 arch=('i686' 'x86_64' 'aarch64')
 url='https://codeberg.org/MoriGM/dreamdump'
 license=('EPL-2.0')
 depends=('glibc')
-makedepends=('git' 'go>=1.26')
+makedepends=('git' 'go>=1.27')
 provides=('dreamdump')
 conflicts=('dreamdump' 'dreamdump-bin')
 options=('!lto' '!debug')
