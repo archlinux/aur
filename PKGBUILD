@@ -8,7 +8,7 @@ pkgrel=1
 pkgdesc="Automated dependency update tool"
 arch=('any')
 depends=('nodejs>=24.11.0' 'nodejs<27')
-makedepends=('git' 'pnpm' 'semver')
+makedepends=('git' 'libatomic' 'pnpm' 'semver')
 url="https://github.com/renovatebot/renovate"
 license=('AGPL-3.0-only')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")

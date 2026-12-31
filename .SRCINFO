@@ -6,6 +6,7 @@ pkgbase = renovate
 	arch = any
 	license = AGPL-3.0-only
 	makedepends = git
+	makedepends = libatomic
 	makedepends = pnpm
 	makedepends = semver
 	depends = nodejs>=24.11.0
