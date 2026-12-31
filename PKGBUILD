@@ -1,6 +1,6 @@
 # Maintainer: mel-edo <https://github.com/mel-edo>
 pkgname=fpixiv-bin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Fast, lightweight desktop Pixiv artwork viewer"
 arch=('x86_64')
@@ -23,7 +23,7 @@ source=(
   "LICENSE-${pkgver}::https://raw.githubusercontent.com/mel-edo/fpixiv/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  '0b491410cc63f66d393ef16c95e6298ed05d159ff48ea184dd67cd31ce5a3df1'
+  '16aee2d6aa2be8cd46abd975d3ed995b78ca22fa4ddc3b49e2dfb7c0dcab5972'
   '1cafcbf86ff7fa74174214095e75d5f699c6895a99216fee215626fc707fec69'
 )
 
