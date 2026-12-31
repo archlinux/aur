@@ -1,0 +1,17 @@
+pkgbase = open-audioctl-driver-soundcore
+	pkgdesc = Soundcore VR P10 read-only diagnostics and ATT-over-BR/EDR driver for open-audioctl
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/open-audioctl/driver-soundcore
+	arch = x86_64
+	license = LicenseRef-MITNC-1.1
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = open-audioctl
+	depends = dbus
+	depends = openssl
+	depends = systemd-libs
+	source = open-audioctl-driver-soundcore-1.0.0.tar.gz::https://github.com/open-audioctl/driver-soundcore/releases/download/v1.0.0/open-audioctl-driver-soundcore-1.0.0.tar.gz
+	sha256sums = 4afc43cabe178babca1457ed5b445c5c8c83e719d07722915abd1b6a66bcc72c
+
+pkgname = open-audioctl-driver-soundcore
