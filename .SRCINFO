@@ -1,0 +1,21 @@
+pkgbase = claude-find
+	pkgdesc = Every Claude Code and Claude Desktop session on this machine in one searchable window
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/timbeach/claude-find
+	arch = x86_64
+	license = MIT
+	depends = gtk3
+	depends = sqlite
+	depends = python
+	depends = xclip
+	depends = xdotool
+	depends = xorg-xprop
+	depends = xorg-xwininfo
+	depends = xdg-utils
+	optdepends = claude-code: terminal sessions
+	optdepends = claude-desktop-aegix-bin: desktop sessions and projects
+	source = claude-find-0.1.0.tar.gz::https://github.com/timbeach/claude-find/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 7e3cf9a715cab389c15422a21eb1b47489af403a7682284c7499175c548eab27
+
+pkgname = claude-find
