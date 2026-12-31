@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A minimal OBS CLI for obs-websocket v5"
 
-pkgver=1.0.4
+pkgver=1.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,9 +28,9 @@ options=(!strip)
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
-sha256sums=('e9f19975f3092457d5831f53ce6608952aeb3bcaa29e64ad5624bb88f0dfefde'
+sha256sums=('c28ec93dab146125f29971b38a632dbec91e5ef1a182289bd8642d704a590bd1'
             'ba4889412c2cfdd1c0b7d0453202de9264a90a7665a0cd799e6c1ec2f3c062c3')
-sha256sums_x86_64=('9086f7082435227d45215bbb8af93dbc8729ed452a68b6073a6f1d4bdd025c02')
+sha256sums_x86_64=('eb63c0cef302a84f51186fea0fd74e01c68e55491f624333b71a215502c412af')
 
 
 package() {
