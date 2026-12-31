@@ -1,7 +1,7 @@
 # Maintainer: executter <executter at hotmail dot com>
 
 pkgname=bankperfect
-pkgver=9.11.2
+pkgver=9.13.0
 pkgrel=1
 pkgdesc='Personal bank account manager: transactions, reconciliation, budgets and reports'
 arch=('x86_64')
@@ -22,7 +22,8 @@ license=(
   'LicenseRef-Ubuntu-font-1.0'
   # Hack font, derived from Bitstream Vera (egui)
   'Bitstream-Vera'
-  # winit, codespan-reporting, owned_ttf_parser, spirv, zopfli, ring (with ISC)
+  # winit, glutin, codespan-reporting, gethostname, owned_ttf_parser,
+  # spirv, unicode-general-category, zopfli, ring (with ISC)
   'Apache-2.0'
   # bytemuck, cursor-icon, glow, miniz_oxide, raw-window-handle, tinyvec
   'MIT OR Apache-2.0 OR Zlib'
@@ -32,6 +33,8 @@ license=(
   'Apache-2.0 OR ISC OR MIT'
   # zerocopy
   'BSD-2-Clause OR Apache-2.0 OR MIT'
+  # arrayref (resvg)
+  'BSD-2-Clause'
   # adler2
   '0BSD OR MIT OR Apache-2.0'
   # memchr, byteorder-lite
@@ -40,8 +43,8 @@ license=(
   'Apache-2.0 OR BSD-3-Clause'
   # self_cell
   'Apache-2.0 OR GPL-2.0-only'
-  # curve25519-dalek, ed25519-dalek, subtle, zstd bindings, WHATWG data
-  # (encoding_rs)
+  # curve25519-dalek, ed25519-dalek, subtle, tiny-skia (resvg), zstd
+  # bindings, WHATWG data (encoding_rs)
   'BSD-3-Clause'
   # ring, libloading, rustls-webpki, simple_asn1, untrusted
   'ISC'
@@ -92,7 +95,7 @@ source=(
   'bankperfect.desktop'
   'bankperfect-mime.xml'
 )
-sha256sums=('40af91e88e360d76ed09a80b9827d5c873e81fa461b5ae7f0f4d03c84096154a'
+sha256sums=('78a7d70e62149ae4fdb78dbfa15daf5560930db50e63a4fde0d49bb48bc20eae'
             'a18ab3f09dfdd77e8596d6e2cb54b4b8fb440aa56eadaacfbe58d4ef744a33cc'
             '0f76d520ba615149f2987084ec088c71e9b930254569adf8d1e4123c5a6f0992')
 
