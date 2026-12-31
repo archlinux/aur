@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A tiling window manager for the terminal: i3's tree, Hyprland's dwindle, configured in Lua"
 
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,7 +32,7 @@ optdepends=('git: hako, the plugin manager, clones itself on the first start'
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('27b8598cb17a59d39f440b570537d14129317ab3be062fcf47cbcedd48fce57a')
+sha256sums_x86_64=('27d6a7d4b250d799e6d71346e2133241da0d7c2a9467f829a483a7e904c3c8ee')
 
 
 case ${CARCH} in

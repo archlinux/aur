@@ -1,6 +1,6 @@
 pkgbase = ranma-bin
 	pkgdesc = A tiling window manager for the terminal: i3's tree, Hyprland's dwindle, configured in Lua
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/masshirodev/ranma
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = ranma-bin
 	provides = ranma
 	conflicts = ranma
 	options = !strip
-	source_x86_64 = ranma-x86_64-0.7.0.tgz::https://github.com/masshirodev/ranma/releases/download/v0.7.0/ranma-0.7.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 27b8598cb17a59d39f440b570537d14129317ab3be062fcf47cbcedd48fce57a
+	source_x86_64 = ranma-x86_64-0.8.0.tgz::https://github.com/masshirodev/ranma/releases/download/v0.8.0/ranma-0.8.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 27d6a7d4b250d799e6d71346e2133241da0d7c2a9467f829a483a7e904c3c8ee
 
 pkgname = ranma-bin
