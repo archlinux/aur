@@ -2,7 +2,7 @@
 # Maintainer: Michael Lass <bevan@bi-co.net>
 
 pkgname=sslyze
-pkgver=7.0.1
+pkgver=7.1.0
 pkgrel=1
 pkgdesc="Fast and full-featured SSL scanner."
 arch=('i686' 'x86_64')
@@ -12,7 +12,7 @@ depends=('python')
 makedepends=('python-pip')
 source=("https://github.com/nabla-c0d3/sslyze/archive/${pkgver}.tar.gz"
         "sslyze")
-sha256sums=('0bdb0c371c26b34626f8a2e6f8c5489cb6a527d9d074876c310af3f2ace0664a'
+sha256sums=('8a8d4277ebfcdc24fa52b95b7941bc39746a7fe6a8b3bd44cfa421b1b7853ee5'
             '042db33726a889a64910121f2098e10e6a5ebf4a102a54d09d9a27ed363a8e5d')
 
 package() {

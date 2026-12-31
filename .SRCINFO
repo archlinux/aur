@@ -1,6 +1,6 @@
 pkgbase = sslyze
 	pkgdesc = Fast and full-featured SSL scanner.
-	pkgver = 7.0.1
+	pkgver = 7.1.0
 	pkgrel = 1
 	url = https://github.com/nabla-c0d3/sslyze
 	arch = i686
@@ -8,9 +8,9 @@ pkgbase = sslyze
 	license = AGPL-3.0-only
 	makedepends = python-pip
 	depends = python
-	source = https://github.com/nabla-c0d3/sslyze/archive/7.0.1.tar.gz
+	source = https://github.com/nabla-c0d3/sslyze/archive/7.1.0.tar.gz
 	source = sslyze
-	sha256sums = 0bdb0c371c26b34626f8a2e6f8c5489cb6a527d9d074876c310af3f2ace0664a
+	sha256sums = 8a8d4277ebfcdc24fa52b95b7941bc39746a7fe6a8b3bd44cfa421b1b7853ee5
 	sha256sums = 042db33726a889a64910121f2098e10e6a5ebf4a102a54d09d9a27ed363a8e5d
 
 pkgname = sslyze
