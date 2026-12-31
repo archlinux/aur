@@ -3,7 +3,7 @@
 pkgname=python-vspackrgb
 _origpkgname=vspackrgb
 pkgver=2.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc="RGB packing for VapourSynth frames"
 arch=("x86_64")
 url='https://github.com/Jaded-Encoding-Thaumaturgy/vs-view'
@@ -22,6 +22,7 @@ makedepends=(
     "python-versioningit"
     "python-hatch-sbom"
     "python-hatch-rs"
+    "rust"
 )
 source=("${pkgname}::git+${url}.git#tag=${_origpkgname}/v${pkgver}")
 sha256sums=('9b6f03ebeaa80025db76c2f77399f8ad61a8ff480f7508a9b7a2975149efb9dd')
