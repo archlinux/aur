@@ -1,5 +1,5 @@
 pkgname=imageflow-bin
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Photoshop-class image editor with layers, masks, PSD support and on-device AI (binary release)"
 arch=('x86_64')
@@ -38,7 +38,7 @@ provides=("imageflow=${pkgver}")
 conflicts=('imageflow')
 options=('!debug' '!strip')
 source=("https://updates.imageflow.dev/releases/${pkgver}/ImageFlow-${pkgver}-linux-amd64.deb")
-sha256sums=('69cef34a68af93d903ba55f222058863847c4367a6ea169ffc9f160e42cd3a95')
+sha256sums=('8949eb722329604fb37518f7f92739b4638b9e3129484ba108a3ce7709b74872')
 
 # The main process is V8 bytecode built for the bundled Electron release,
 # so the system electron packages cannot run it. Keep the upstream runtime
