@@ -1,7 +1,7 @@
 # Maintainer: sbysb <sbysb@protonmail.com>
 pkgname=ouijit-bin
-pkgver=1.14.0
-pkgrel=2
+pkgver=1.15.0
+pkgrel=1
 pkgdesc='Kanban terminal manager for CLI agent workflows with git worktree isolation'
 arch=('x86_64')
 url='https://github.com/ouijit/ouijit'
@@ -29,7 +29,7 @@ options=('!strip' '!debug')
 source=(
   "${pkgname}-${pkgver}.zip::https://github.com/ouijit/ouijit/releases/download/v${pkgver}/ouijit-linux-x64.zip"
 )
-sha256sums=('cb72ae8d98417933f0a8991963fb4001ad8bd73d250aea6d99150c32e9674d43')
+sha256sums=('d897ba074ff54aed28b5e73f26af2974140094d14df44f1fba4b7486d197ff3a')
 
 package() {
   # Install app to /opt
