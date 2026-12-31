@@ -4,7 +4,7 @@
 
 pkgname=concat
 pkgver=0.2.15
-pkgrel=1
+pkgrel=2
 pkgdesc="Free and open-source CapCut replacement, a video editor with a Rust engine"
 arch=('x86_64')
 url="https://github.com/jub0t/Concat"
@@ -20,7 +20,7 @@ license=('AGPL-3.0-or-later')
 depends=('ffmpeg' 'onnxruntime' 'alsa-lib' 'fontconfig' 'freetype2'
          'libglvnd' 'vulkan-icd-loader' 'libxkbcommon' 'libxkbcommon-x11'
          'libx11' 'libxcursor' 'libxi' 'libxrender' 'wayland' 'dbus'
-         'gcc-libs' 'glibc' 'hicolor-icon-theme')
+         'libgcc' 'libstdc++' 'glibc' 'hicolor-icon-theme')
 # clang: bindgen (FFmpeg headers, whisper.cpp) needs libclang.
 # cmake: whisper.cpp is compiled in, by its own CMake build.
 makedepends=('rust' 'cmake' 'clang' 'pkgconf')
