@@ -6,7 +6,7 @@
 
 pkgname=mingw-w64-libdvdread
 _pkgname=libdvdread
-pkgver=7.1.1
+pkgver=7.1.2
 pkgrel=1
 pkgdesc='Library for reading DVD video disks (mingw-w64)'
 arch=('any')
@@ -26,7 +26,7 @@ optdepends=(
   'mingw-w64-libdvdcss: Decoding encrypted DVDs'
 )
 source=("git+https://code.videolan.org/videolan/libdvdread.git#tag=$pkgver")
-b2sums=('6da11c869a7fef3e21c6df94201b9fef4cc9ff51077d405431fba1915c829900b2cea93023afd9c7dad1a80898dd0faaa55679419523126c47fec141a546ef9c')
+b2sums=('ae245c40552577cf523cd432833df229d572a9615043471ef2ca8002a102efae405cbf45d18c4d36861923251c9b109f6c152339df1c39d925fb0b212ddf19be')
 validpgpkeys=('65F7C6B4206BD057A7EB73787180713BE58D1ADC') # VideoLAN Release Signing Key (2015)
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
