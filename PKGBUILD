@@ -1,6 +1,6 @@
 # Maintainer: unstable-code <assa0620@gmail.com>
 pkgname=wshowlyrics
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="Wayland-native lyrics display for MPD with online fallback"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=(
 )
 makedepends=('meson' 'ninja' 'wayland-protocols')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('625dfc88283a2095c241a95e694b4e9026c1b9ec9868af8bf0039e0d42a38778')
+sha256sums=('381a4a7957e298f339e0841ae52dcbf123d6084eba03592159bcf054351c64f1')
 
 build() {
     cd "wshowlyrics-$pkgver"

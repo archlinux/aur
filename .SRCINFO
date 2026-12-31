@@ -1,6 +1,6 @@
 pkgbase = wshowlyrics
 	pkgdesc = Wayland-native lyrics display for MPD with online fallback
-	pkgver = 0.12.0
+	pkgver = 0.12.1
 	pkgrel = 1
 	url = https://github.com/wshowlyrics/wshowlyrics
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = wshowlyrics
 	depends = gdk-pixbuf2
 	optdepends = snixembed: System tray support for Swaybar
 	optdepends = libexttextcat: Language detection for translation validation
-	source = wshowlyrics-0.12.0.tar.gz::https://github.com/wshowlyrics/wshowlyrics/archive/refs/tags/v0.12.0.tar.gz
-	sha256sums = 625dfc88283a2095c241a95e694b4e9026c1b9ec9868af8bf0039e0d42a38778
+	source = wshowlyrics-0.12.1.tar.gz::https://github.com/wshowlyrics/wshowlyrics/archive/refs/tags/v0.12.1.tar.gz
+	sha256sums = 381a4a7957e298f339e0841ae52dcbf123d6084eba03592159bcf054351c64f1
 
 pkgname = wshowlyrics
