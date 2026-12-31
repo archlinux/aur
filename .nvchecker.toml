@@ -1,0 +1,4 @@
+[balatro-save-editor]
+source = "git"
+git = "https://github.com/BurntToasters/balatro-save-editor-gui.git"
+prefix = "v"

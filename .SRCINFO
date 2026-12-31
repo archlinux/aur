@@ -1,0 +1,23 @@
+pkgbase = balatro-save-editor
+	pkgdesc = Save editor for Balatro
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/BurntToasters/balatro-save-editor-gui
+	arch = any
+	license = MIT
+	makedepends = icoutils
+	makedepends = gendesk
+	depends = python-pywebview
+	depends = bash
+	depends = python
+	depends = glib2
+	depends = python-gobject
+	depends = python-qtpy
+	depends = pyside6
+	depends = hicolor-icon-theme
+	source = balatro-save-editor-1.0.3.tar.gz::https://github.com/BurntToasters/balatro-save-editor-gui/archive/refs/tags/v1.0.3.tar.gz
+	source = app-id.patch
+	sha256sums = 19df02fcfecade5b249c88184079208ee90d6ebefe0f7910cbc6c632bcc5aa2f
+	sha256sums = 837b8db88aa4bc6c2f8abc67b5cfe64eb8d607bdd0e910929982771a3f78cdf7
+
+pkgname = balatro-save-editor

@@ -1,0 +1,48 @@
+--- A/app/main.py	2026-12-31 12:32:42.576303908 -1000
++++ B/app/main.py	2026-12-31 12:36:09.440532231 -1000
+@@ -7,10 +7,30 @@
+ from .resources import index_html
+ 
+ TITLE = 'Balatro Save Editor'
++APP_ID = 'balatro-save-editor'
++
++
++def _configure_desktop_identity():
++    try:
++        import gi
++        gi.require_version('GLib', '2.0')
++        from gi.repository import GLib
++        GLib.set_prgname(APP_ID)
++        GLib.set_application_name(TITLE)
++    except Exception:
++        pass
++
++    try:
++        from qtpy.QtGui import QGuiApplication
++        QGuiApplication.setDesktopFileName(APP_ID)
++    except Exception:
++        pass
+ 
+ 
+ def main():
+     debug = os.environ.get('BALATRO_EDITOR_DEBUG') == '1'
++    _configure_desktop_identity()
++
+     api = Api(debug=debug)
+     window = webview.create_window(
+         TITLE,
+@@ -29,6 +49,14 @@
+ 
+ 
+ def _show_fallback(window, delay=3.0):
++    try:
++        import gi
++        gi.require_version('GLib', '2.0')
++        from gi.repository import GLib
++        GLib.set_prgname(APP_ID)
++    except Exception:
++        pass
++
+     # The page calls api.ui_ready() once rendered; never leave the window hidden if it doesn't.
+     time.sleep(delay)
+     window.show()
