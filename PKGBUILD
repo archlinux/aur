@@ -4,7 +4,7 @@
 
 pkgname=kitty-tune-bin
 pkgver=2.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="SoundCloud and YouTube music player (upstream binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/alan7383/KittyTuneDesktop"
@@ -13,8 +13,8 @@ license=('GPL-3.0-only')
 # From 2.0 they hold a native executable with FFmpeg beside it. This list
 # covers the system libraries of both.
 depends=('alsa-lib' 'brotli' 'bzip2' 'cairo' 'dbus' 'expat' 'fontconfig'
-         'freetype2' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3'
-         'hicolor-icon-theme' 'libbsd' 'libglvnd' 'libmd' 'libpng' 'libx11'
+         'freetype2' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3'
+         'hicolor-icon-theme' 'libbsd' 'libgcc' 'libglvnd' 'libmd' 'libpng' 'libstdc++' 'libx11'
          'libxau' 'libxcb' 'libxdmcp' 'libxext' 'libxi' 'libxrender' 'libxtst'
          'pango' 'systemd-libs' 'xdg-utils' 'zlib')
 provides=("kitty-tune=${pkgver}")
