@@ -1,6 +1,6 @@
 pkgbase = ttt
 	pkgdesc = A terminal text editor IDE
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/eugenioenko/ttt
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = ttt
 	optdepends = ripgrep: Workspace Search
 	provides = ttt
 	options = !strip
-	source = ttt-2.0.0.tgz::https://github.com/eugenioenko/ttt/archive/v2.0.0.tar.gz
-	sha256sums = 7e26497e95be03a8753edf9dfb49a3c93fbe3a910d3d6ac3c8220a2a3eb1bd13
+	source = ttt-2.1.0.tgz::https://github.com/eugenioenko/ttt/archive/v2.1.0.tar.gz
+	sha256sums = 63f389f90bcc0c823ed7cefea04a8eaf91fb7ac92b9c800147d2dc3299be4d9d
 
 pkgname = ttt

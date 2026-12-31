@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="A terminal text editor IDE"
 
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ optdepends=('git: Source Control Features' 'ripgrep: Workspace Search')
 options=(!strip)
 
 source=("${pkgname}-${pkgver}.tgz::https://github.com/${_gitauthor}/${_gitname}/archive/${_gitversion}.tar.gz")
-sha256sums=('7e26497e95be03a8753edf9dfb49a3c93fbe3a910d3d6ac3c8220a2a3eb1bd13')
+sha256sums=('63f389f90bcc0c823ed7cefea04a8eaf91fb7ac92b9c800147d2dc3299be4d9d')
 
 
 prepare() {
