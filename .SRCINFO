@@ -1,6 +1,6 @@
 pkgbase = ds4u-git
 	pkgdesc = DualSense 4 You — DualSense controller manager (git)
-	pkgver = r77.g0733039
+	pkgver = r80.g0c3a174
 	pkgrel = 1
 	url = https://github.com/deadYokai/ds4u
 	arch = x86_64
