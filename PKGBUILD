@@ -4,7 +4,7 @@
 _pkggit=terramate
 
 pkgname=terramate-bin
-pkgver=0.17.3
+pkgver=0.17.4
 pkgrel=1
 pkgdesc="Terramate is a tool for managing multiple Terraform stacks that comes with support for change detection and code generation."
 arch=('x86_64')
@@ -17,8 +17,8 @@ source=(
   "https://github.com/terramate-io/${_pkggit}/archive/refs/tags/v${pkgver}.tar.gz"
 )
 sha256sums=(
-  '303fd597a76af00c728b3eb626493dc2a71585dcd679c5e07a338da44d24a060'
-  'b783e10d2045401fa42187b58a759d8dd75035ef9811befe9c4a4f788bddf61e'
+  '4bd2bcaebf2e6366fa68cb8f89108ed6d2d67ce2b6ff944236cc94e67e12f2a2'
+  '3f95c5d24efd57c6af8935ecf22461b17f1a8c9867bfc1269cd8849e19910cfc'
 )
 
 depends=()
