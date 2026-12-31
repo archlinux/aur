@@ -1,18 +1,17 @@
 pkgbase = leyen
 	pkgdesc = Keep a library of Windows games and run them with Proton through umu-launcher
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/sachesi/leyen
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cargo
-	makedepends = blueprint-compiler
 	makedepends = just
-	makedepends = gettext
-	depends = gtk4>=1:4.22
-	depends = libadwaita>=1:1.9
-	depends = glib2
+	depends = fontconfig
+	depends = wayland
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
 	depends = hicolor-icon-theme
 	depends = libgcc
 	depends = glibc
@@ -23,7 +22,7 @@ pkgbase = leyen
 	depends = tar
 	optdepends = winetricks: use the installed winetricks instead of downloading it
 	optdepends = mangohud: MangoHud switch
-	source = leyen-0.11.0.tar.gz::https://github.com/sachesi/leyen/archive/v0.11.0/leyen-0.11.0.tar.gz
-	sha256sums = 8429495217b925ecc4bd72da2bd62f51898fa33175c8fbe7d0ce06dc692cfa48
+	source = leyen-0.12.0.tar.gz::https://github.com/sachesi/leyen/archive/v0.12.0/leyen-0.12.0.tar.gz
+	sha256sums = 18fbc45cf8d06634f37bbf6946d1fba79e8e512ef5bd4d75a9acb1cb0d9f760a
 
 pkgname = leyen
