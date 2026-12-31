@@ -1,6 +1,6 @@
 pkgbase = bxdecay0
 	pkgdesc = C++ port of the legacy Decay0 FORTRAN library
-	pkgver = 1.1.2
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/BxCppDev/bxdecay0
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = bxdecay0
 	provides = libBxDecay0.so
 	provides = bxdecay0-config
 	provides = bxdecay0-run
-	source = https://github.com/BxCppDev/bxdecay0/archive/refs/tags/1.1.0.tar.gz
-	sha256sums = f10fc4ae1783ff0118f2f75ad9156222a5b05f6825eb1419132f4231392cbf70
+	source = https://github.com/BxCppDev/bxdecay0/archive/refs/tags/1.2.2.tar.gz
+	sha256sums = 1874a1e2e50ee99a8a77f8c55297187fd8c07fa146a4f2237a5ffa36584a2454
 
 pkgname = bxdecay0
 	conflicts = bxdecay0-geant4
