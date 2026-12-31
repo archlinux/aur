@@ -6,18 +6,18 @@ _pkgname=Whisparr
 __pkgname=Whisparr-Eros
 pkgver=3.6.5.1886
 _pkgver=${pkgver%.*}-release.${pkgver##*.}
-pkgrel=3
+pkgrel=4
 pkgdesc='Adult movie organizer/manager for usenet and torrent users'
 arch=(x86_64 aarch64 armv7h)
 url='https://whisparr.com'
 license=('GPL-3.0-or-later')
 groups=(servarr)
 depends=(
+  glibc     # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, libresolv.so.2
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
   aspnet-runtime-10.0
-  gcc-libs
-  glibc
   sqlite
-  zlib
 )
 makedepends=(dotnet-sdk-10.0 yarn aspnet-targeting-pack-10.0)
 optdepends=(
