@@ -1,13 +1,14 @@
 pkgbase = nomachine-player
 	pkgdesc = NoMachine Player - standalone remote desktop client (no server)
 	pkgver = 10.3.10
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.nomachine.com/everybody/player
 	install = nomachine-player.install
 	arch = x86_64
 	license = LicenseRef-NoMachine-EULA
 	depends = bash
 	depends = glibc
+	depends = gcc-libs
 	depends = libx11
 	provides = nomachine-enterprise-client
 	conflicts = nomachine

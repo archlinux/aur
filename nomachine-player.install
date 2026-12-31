@@ -1,4 +1,10 @@
 post_install() {
+    # Machine identity file upstream's installer creates; keep it
+    # across upgrades, remove it on uninstall (post_remove).
+    if [ ! -f /usr/NX/etc/uuid ]; then
+        NX_SYSTEM=/usr/NX LD_LIBRARY_PATH=/usr/NX/lib \
+            /usr/NX/bin/nxkeygen -u > /usr/NX/etc/uuid 2>/dev/null || true
+    fi
     echo "==> NoMachine Player is the client only: it connects to a"
     echo "    machine running NoMachine Personal Edition or an"
     echo "    Enterprise product. No server or service was installed."
@@ -11,4 +17,9 @@ post_install() {
 
 post_upgrade() {
     post_install
+}
+
+post_remove() {
+    rm -f /usr/NX/etc/uuid
+    rmdir /usr/NX/etc /usr/NX 2>/dev/null || true
 }

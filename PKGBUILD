@@ -15,12 +15,12 @@
 pkgname=nomachine-player
 pkgver=10.3.10
 _upstream_rel=1
-pkgrel=1
+pkgrel=2
 pkgdesc="NoMachine Player - standalone remote desktop client (no server)"
 arch=('x86_64')
 url="https://www.nomachine.com/everybody/player"
 license=('LicenseRef-NoMachine-EULA')
-depends=('bash' 'glibc' 'libx11')
+depends=('bash' 'glibc' 'gcc-libs' 'libx11')
 provides=('nomachine-enterprise-client')
 conflicts=('nomachine' 'nomachine-personal-edition'
            'nomachine-enterprise-client' 'nxclient' 'nxnode'
@@ -40,6 +40,23 @@ package() {
         tar -xzf "${srcdir}/NX/etc/NX/player/packages/${_sub}.tar.gz" \
             -C "${pkgdir}/usr" --no-same-owner
     done
+
+    # Steps upstream's nxinstall would do after unpacking, done here
+    # so the results stay pacman-owned:
+    # - X11/XCB entry points are NoMachine's own shim libraries; the
+    #   player finds them through LD_LIBRARY_PATH=/usr/NX/lib.
+    ln -s libnxdixl.so "${pkgdir}/usr/NX/lib/libxcb.so.1"
+    ln -s libnxdixl.so "${pkgdir}/usr/NX/lib/libX11.so.6"
+    ln -s libnxdiex.so "${pkgdir}/usr/NX/lib/libXext.so.6"
+    # - Bundled libstdc++ (GLIBCXX 3.4.28) is older than Arch's;
+    #   upstream removes the symlink in that case, use the system's.
+    rm -f "${pkgdir}/usr/NX/lib/libstdc++.so.6"
+    # - Legacy nxfs variants are only for glibc < 2.24.
+    rm -f "${pkgdir}/usr/NX/lib/libnxfs-legacy.so" \
+          "${pkgdir}/usr/NX/bin/nxfs-legacy" \
+          "${pkgdir}/usr/NX/bin/nxfsm-legacy"
+    # - Shared-folder mount point used by the player.
+    install -dm777 "${pkgdir}/media/nomachine"
 
     # System-wide player config (upstream sample, PlayerRoot=/usr/NX).
     install -Dm644 \
