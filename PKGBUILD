@@ -12,14 +12,16 @@
 #      - combase.dll（x86_64 / i386）：STA 在同步 SendMessage 回调中延迟释放跨进程代理，
 #        修复 WeMail.exe <-> WXWorkWeb.exe 销毁子窗口时的 ABBA 死锁
 #      - wineserver：driver-only 硬件消息查询不再被阻塞兄弟线程置 got_one，
-#        修复共享 thread_input 的 QS_HARDWARE 忙等活锁
+#        修复共享 thread_input 的 QS_HARDWARE 忙等活锁；get_nls_dir() 优先查找
+#        与可执行文件同包安装的 wine/share/wine/nls，避免卸载系统 wine 后
+#        wineserver 报 failed to load l_intl.nls 而无法启动
 # 性质：deb -> pacman 包的重打包 + 修复文件覆盖 + launch.sh 注入一处取屏开关，
 #       不编译任何源码，不改 prefix；无需 LD_PRELOAD hook 或包装脚本。
 #
 
 pkgname=com.qq.wecom.spark
 pkgver=5.0.13.8035_8rc12
-pkgrel=9
+pkgrel=10
 pkgdesc='企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版|weixin.work|wxwork|linux 企业微信，好用如原生应用'
 arch=('x86_64')
 url='https://github.com/pujx233/wecom-linux'
@@ -69,7 +71,7 @@ source_x86_64=(
 )
 sha256sums_x86_64=(
   'ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224'
-  '39915622c2571dae183b4dd64c6c5b548d15581dfc4717c66bcf6237f28cc611'
+  'e11a0a9b64244c01328a83423bea2a50f30ff8ec9bd14abdf6a29ff3cf1d981f'
   '52f58186db615bf1a0c4ac4954d3dbfb3c61d35801c36910eb91c124f17b2d43'
   '1e4e51434492bd8e2582ec2d91e11aae0f2b023e627d46c2db9765ab12a97b4e'
 )
