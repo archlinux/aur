@@ -1,6 +1,6 @@
 # Maintainer: MegalithOfficial
 pkgname=trilith-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Widgets for the desktop that run in a WebAssembly sandbox'
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=('trilith')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/trilith-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/trilith-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('be22c7cf42aeebc97c8736581d94a087b07102ad822f6f7b50fb2b581489ef6a')
-sha256sums_aarch64=('e96ccf4e2e2289655d87209839d2bb3efa0d46927fe45fc1a5a8ad05b5d855e9')
+sha256sums_x86_64=('c2cc867d6a4a41c46aec6b9b100e48535a89547c74eb9dacf0c913d0c1363f7f')
+sha256sums_aarch64=('aa3df96d0d7e421ab0052c4865603a1ea326eac437f20493265f2386fa229ca8')
 
 package() {
     cd "trilith-$pkgver-linux-$CARCH"
