@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Krema Contributors
 
 pkgname=krema
-pkgver=0.16.0
+pkgver=0.16.1
 pkgrel=1
 pkgdesc='A lightweight dock for KDE Plasma 6 — spiritual successor to Latte Dock'
 arch=('x86_64' 'aarch64')
@@ -52,8 +52,8 @@ makedepends=(
     'kwin>=6.6.4'
     'vulkan-headers'
 )
-source=("$pkgname-$pkgver.tar.gz::https://github.com/isac322/krema/releases/download/v0.16.0/krema-0.16.0.tar.gz")
-sha256sums=('a60714b7387c1058414c6496eceaaa6f98a84a87580e0140aafaddf136aac776')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/isac322/krema/releases/download/v0.16.1/krema-0.16.1.tar.gz")
+sha256sums=('3d1158ad6e554a8db46102e3209dedc31185998862f59e530849d18892d7526c')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build \
