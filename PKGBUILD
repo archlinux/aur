@@ -6,8 +6,9 @@ pkgver=r3176.b4872e2
 pkgrel=1
 pkgdesc="BOSL2 library for OpenSCAD"
 arch=('any')
-url='github.com/revarbat/BOSL2'
+url='https://github.com/revarbat/BOSL2'
 license=('BSD 2-Clause')
+makedepends=('git')
 source=(git+https://github.com/revarbat/BOSL2.git)
 
 md5sums=('SKIP')
