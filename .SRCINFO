@@ -1,0 +1,20 @@
+pkgbase = sofka-bin
+	pkgdesc = A Kubernetes TUI, reimagined in Rust (prebuilt binary)
+	pkgver = 0.44.1
+	pkgrel = 1
+	url = https://github.com/nklmilojevic/sofka
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	depends = glibc
+	depends = libgcc
+	provides = sofka=0.44.1
+	conflicts = sofka
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d23368c4f8086d547cf6419e4eb909dfeac15ad3f1a97a1a33864ca08acf307b
+	source_aarch64 = https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 8ada1894d18e9f971d431641befbd312ffacc4c506638aad5d7e620d7f02d245
+
+pkgname = sofka-bin
