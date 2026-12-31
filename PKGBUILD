@@ -2,7 +2,7 @@
 # Maintainer: MonstrousOgre <monstrousogre0813@gmail.com>
 
 pkgname=zsh-vi-mode
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="A better and friendly vi(vim) mode plugin for ZSH"
 arch=('any')
@@ -10,7 +10,7 @@ url="https://github.com/jeffreytse/zsh-vi-mode"
 license=('MIT')
 depends=('zsh')
 source=("https://github.com/jeffreytse/zsh-vi-mode/archive/v$pkgver.tar.gz")
-sha256sums=('0305acf14a28fb45f7cc1f12e45f7985d9ddc78c8c488838f004667b22e44f86')
+sha256sums=('23aa8c366ffe33beab7e5d50a291367b0b124312f079b2b924003f8ed7cc68c2')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver/"
