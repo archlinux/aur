@@ -1,13 +1,13 @@
 # Maintainer: yobson <aur@yobson.xyz>
 pkgname=stremio-web
 pkgver=6.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Stremio web client frontend"
 arch=('x86_64')
 url="https://github.com/Stremio/$pkgname"
 license=('GPL-2.0-only')
 depends=('nodejs')
-makedepends=('nvm' 'pnpm' 'esbuild')
+makedepends=('nvm' 'pnpm' 'esbuild' 'libatomic')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver//_/-}.tar.gz")
 sha256sums=('ac78cb2b82776559b462610b981f699967e8d795de5b17f8ca7fb1227d2f2b83')
 
