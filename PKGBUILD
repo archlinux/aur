@@ -1,7 +1,7 @@
 # Maintainer: mizorewww <mizorewww@users.noreply.github.com>
 # Generated from course2md/packaging/aur/PKGBUILD-gui.template on release.
 pkgname=course2md-gui-bin
-pkgver=3.0.3
+pkgver=3.0.4
 pkgrel=1
 pkgdesc='Native desktop app to turn course videos into illustrated notes'
 arch=(x86_64)
@@ -21,7 +21,7 @@ provides=(course2md-gui)
 conflicts=(course2md-gui)
 options=('!strip')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/course2md-desktop-linux-x86_64.tar.gz")
-sha256sums=('70b6a6f8ef0d3d15733b6b9f2a5863864decbe6d7f61706877909b4ef69e6607')
+sha256sums=('a759f324346a28413c2b43a45251930f875ba6fce09646f8db1b5b42a15041a5')
 
 package() {
     cd "${srcdir}/course2md-desktop-linux-x86_64"
