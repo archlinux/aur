@@ -2,7 +2,7 @@
 # Contributor: Carl Smedstad <carl.smedstad at protonmail dot com>
 
 pkgname=maigret
-pkgver=0.6.7
+pkgver=0.6.8
 pkgrel=1
 pkgdesc="Collect a dossier on a person by username from thousands of sites"
 arch=(any)
@@ -39,7 +39,7 @@ makedepends=(
   python-wheel
 )
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$pkgname-$pkgver.tar.gz")
-sha256sums=('b1c029f70b44ceed2e4dd7cc48412ff7b208230767640011de543bce8037d5ef')
+sha256sums=('f59e79bc23b7663cf3c91b82558907cd788ef1ffcfbc48d4846bbb8a5b403bec')
 
 _archive="$pkgname-$pkgver"
 
