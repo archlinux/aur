@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A lightweight console-based .NET IDE with LSP IntelliSense, built-in terminal, and git integration"
 
-pkgver=0.1.5
+pkgver=0.1.7
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,8 +31,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('662c83fad4bc331f632948cf56f4c06f2993e825d946a0325dba62be80a7459a'
             'dd9eeb7fbd91f48147f181650bf8751228ff67c0fb5ddb2d09ed132280791f4f')
-sha256sums_x86_64=('28b52458e58bbcb75d9d1570a9261f3a97493d19f588467acf658e77f6ac9c8f')
-sha256sums_aarch64=('a51bb03785330340ccda61214c1e0b7a192110b79c0dcab45fdc50dec4d163eb')
+sha256sums_x86_64=('f71fc9a9e209c9abf9c623fc3484baf03cbcb88454281562998a72e89123e5c6')
+sha256sums_aarch64=('124ef21afc7126dcea2fec90491e8f3b57f6dc8a4ee1abf84b72326f5c4d5eb5')
 
 
 package() {
