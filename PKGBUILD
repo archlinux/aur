@@ -15,25 +15,22 @@ depends=(
 )
 makedepends=(
     'git'
-    'nodejs'
-    'pnpm'
     'python-build'
     'python-installer'
     'python-wheel'
     'python-hatchling'
-    'python-hatch-js'
     'python-versioningit'
 )
 source=("${pkgname}::git+${url}.git#tag=${_plugin}/v${pkgver}")
 sha256sums=('SKIP')
 
 build() {
-    cd "${pkgname}/src/plugins/${_plugin}" || exit
+    cd "${pkgname}/src/workspaces/${_plugin}" || exit
     python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "${pkgname}/src/plugins/${_plugin}" || exit
+    cd "${pkgname}/src/workspaces/${_plugin}" || exit
     python -m installer --destdir="$pkgdir" dist/*.whl
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

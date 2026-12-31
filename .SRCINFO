@@ -6,13 +6,10 @@ pkgbase = vsview-remote
 	arch = x86_64
 	license = MIT
 	makedepends = git
-	makedepends = nodejs
-	makedepends = pnpm
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
 	makedepends = python-hatchling
-	makedepends = python-hatch-js
 	makedepends = python-versioningit
 	depends = vsview>=0.11.0
 	depends = python-keyring>=25.7.0
