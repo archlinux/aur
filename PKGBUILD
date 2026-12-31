@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=doriterm-bin
 _pkgname=Doriterm
-pkgver=0.1.179
+pkgver=0.1.181
 _electronversion=45
 pkgrel=1
 pkgdesc="Your devices, one terminal. Every machine you own, linked through an end-to-end encrypted mesh: the shells and coding agents on your machines in a browser tab, a phone and a desktop app, through a relay that only sees ciphertext."
@@ -25,8 +25,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/downl
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 sha256sums=('6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
 			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('76a7287b5a321d9468a4d387805898fdbff073045ebbe941c5f8d75e2762c110')
-sha256sums_x86_64=('5213d82fde7e9ed1b9360e5f2880a377ac19b449d0f3a6e56c69b74a9781e1e8')
+sha256sums_aarch64=('3c02e927eaf93ececfa001d20669444a6fc11029090aadff90fe2e6ea7252192')
+sha256sums_x86_64=('1c6777279eca1620ae9acddbf8da0c75806a06512c30eca519bd26e43e123506')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
