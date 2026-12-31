@@ -6,16 +6,17 @@
 pkgname=lidarr
 _pkgname=Lidarr
 pkgver=3.1.6.5079
-pkgrel=4
+pkgrel=5
 pkgdesc='Music collection manager for newsgroup and torrent users.'
 arch=(x86_64 aarch64 armv7h)
 url='https://lidarr.audio'
 license=('GPL-3.0-or-later')
 groups=(servarr)
 depends=(
+  glibc     # libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
   aspnet-runtime-8.0
-  gcc-libs
-  glibc
   sqlite
 )
 makedepends=(dotnet-sdk-8.0 yarn)
