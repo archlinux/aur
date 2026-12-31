@@ -1,4 +1,4 @@
-# Maintainer: Async <your_email@example.com>
+# Maintainer: async <719939143@qq.com>
 pkgname=fcitx5-themes-macos-git
 pkgver=r1.1f5a392
 pkgrel=1
