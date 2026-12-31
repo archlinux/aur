@@ -3,16 +3,16 @@
 
 pkgname=sierra-breeze-enhanced
 _pkgname=SierraBreezeEnhanced
-pkgver=2.1.1
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="A kwin decoration with support for transparency, rounded corners, multiple titlebar button presets and more"
 arch=('x86_64')
-url="https://github.com/kupiqu/${_pkgname,,}"
+url="https://github.com/axtaylor/${_pkgname,,}"
 license=('GPL-3.0-or-later')
-depends=('kwin>=6.3' 'qt6-base>=6.9')
+depends=('kwin>=6.3' 'qt6-base>=6.6')
 makedepends=('cmake' 'extra-cmake-modules')
 source=("${url}/archive/V.${pkgver}/${pkgname}-V.${pkgver}.tar.gz")
-sha512sums=('5ebe3dcb0e9ab56eee914aefa249a2664e62d1c68e1d623bf0e2ef7e1c1c735e3a63f841db8a5c910b21935ee13ba35eef4443ef2f1bc23fc9eda2e36d81ad7b')
+sha512sums=('70a6f7a3f9165b34479989ee87d2528acc911be015f91f3fdea1d71aa425082e3b2748d52cc4e4a916140b3250057d051cb4b83ad92daefb38fe1424cdcff6ed')
 
 build() {
 	cmake -B build -S "${_pkgname}-V.${pkgver}" \
