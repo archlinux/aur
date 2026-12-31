@@ -1,6 +1,6 @@
 pkgbase = niri-fx-git
 	pkgdesc = Complete NiriFX compositor, presets, CLI and visual Studio for Niri
-	pkgver = 0.26.0.r101.g08636bd
+	pkgver = 0.26.1.r103.gd2b66cc
 	pkgrel = 1
 	url = https://github.com/jturbide/niri-fx
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = niri-fx-git
 	optdepends = xdg-desktop-portal-gtk: fallback desktop portal
 	optdepends = org.freedesktop.secrets: secret portal provider
 	optdepends = xwayland-satellite: run X11 applications
-	provides = niri-fx=0.26.0
+	provides = niri-fx=0.26.1
 	conflicts = niri-fx
 	options = !strip
 	options = !debug
