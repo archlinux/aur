@@ -6,16 +6,17 @@
 pkgname=radarr
 _pkgname=Radarr
 pkgver=7.1.2.11103
-pkgrel=1
+pkgrel=2
 pkgdesc='Movie organizer/manager for usenet and torrent users'
 arch=(x86_64 aarch64 armv7h)
 url='https://radarr.video'
 license=('GPL-3.0-or-later')
 groups=(servarr)
 depends=(
+  glibc     # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
   aspnet-runtime-10.0
-  gcc-libs
-  glibc
   sqlite
 )
 makedepends=(
