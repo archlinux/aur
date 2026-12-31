@@ -1,0 +1,16 @@
+pkgbase = open-audioctl-driver-sony
+	pkgdesc = Sony WH-1000XM6 MDR v2 and Airoha FOTA driver for open-audioctl
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/open-audioctl/driver-sony
+	arch = x86_64
+	license = LicenseRef-MITNC-1.1
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = open-audioctl
+	depends = bluez-utils
+	depends = openssl
+	source = open-audioctl-driver-sony-1.0.0.tar.gz::https://github.com/open-audioctl/driver-sony/releases/download/v1.0.0/open-audioctl-driver-sony-1.0.0.tar.gz
+	sha256sums = ede500988a5370c1464f3968cfca6ae533b9c53b41e003d7cdbaf25b81e71e9b
+
+pkgname = open-audioctl-driver-sony
