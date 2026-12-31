@@ -3,23 +3,23 @@
 
 _pkgname=harbour-amazfish
 pkgname=${_pkgname}-git
-pkgver=r2014.b37db67
+pkgver=r2872.750158c5
 pkgrel=1
 pkgdesc="Companion application for Huami Devices and the Pinetime Infinitime"
 arch=('x86_64' 'aarch64')
 url="https://github.com/piggz/${_pkgname}"
 license=('GPL-3.0-only')
 depends=(
-	'qt5-base'
-	'karchive5'
+	'qt6-base'
+	'karchive'
 	'kdb'
-	'kcontacts5'
-	'qt5-location'
-	'qt5-connectivity'
-	'qtmpris'
+	'kcontacts'
+	'qt6-location'
+	'qt6-connectivity'
+	'amber-mpris'
 	'nemo-qml-plugin-dbus'
-	'kirigami2'
-	'bluez-qt5'
+	'kirigami'
+	'bluez-qt'
 )
 makedepends=('git' 'cmake')
 provides=("${_pkgname}")
