@@ -1,7 +1,7 @@
 # Maintainer: deadYokai
 
 pkgname=ds4u
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="DualSense 4 You — DualSense controller manager for Linux"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('ds4u-git')
 depends=('hidapi' 'openssl' 'alsa-lib' 'hicolor-icon-theme')
 makedepends=('rust' 'cargo' 'clang' 'lld')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('c2376a2a214966cfe0f4836b98b571b95a0c60510ab83e7bf6bdea30af769cf8')
+sha256sums=('f63552a5ba6c13e8100fba5477a179c68d3b6e66f27c016cedd0a8385d88151d')
 
 prepare()
 {
