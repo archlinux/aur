@@ -1,11 +1,9 @@
 # Maintainer: metaneutrons
+#
+# A template: .github/scripts/package-manifests.sh fills in the @...@ values of a
+# release. Everything is installed from the release archive of the architecture.
 pkgname=snapdog-client
-# _tag is the full published git tag suffix (release core, optionally with a
-# prerelease identifier, e.g. "0.27.5-test1"); it names the GitHub release
-# assets. pkgver must never carry that suffix or its hyphen (Arch policy), so
-# it always holds just the release core.
-_tag=0.38.1
-pkgver=0.38.1
+pkgver=0.38.2
 pkgrel=1
 pkgdesc="SnapDog multiroom audio client with F32+LZ4 codec, parametric EQ, and encryption"
 arch=('x86_64' 'aarch64')
@@ -13,22 +11,16 @@ url="https://github.com/SnapDogRocks/snapdog"
 license=('GPL-3.0-only')
 depends=('alsa-lib' 'avahi')
 backup=('etc/default/snapdog-client')
-source=(
-  "snapdog-client.service::https://raw.githubusercontent.com/SnapDogRocks/snapdog/v${_tag}/snapdog-client/systemd/snapdog-client.service"
-  "snapdog-client.default::https://raw.githubusercontent.com/SnapDogRocks/snapdog/v${_tag}/snapdog-client/debian/snapdog-client.default"
-  "snapdog-client.dbus.conf::https://raw.githubusercontent.com/SnapDogRocks/snapdog/v${_tag}/snapdog-client/dbus/snapdog-client.conf"
-)
-sha256sums=('2230284816739ff4bc27ec66b18992e5fdc3e805347c14b6fbf9d370f713f6f6' 'cfb6929454873362485e6c94b26e4fc73159a209e850a36bcf1f61e892ea0be5' '85de09c7bb9cdd426c3f251066353cd94f31c3010e16e338cd53097163657a2d')
-source_x86_64=("snapdog-v${_tag}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/SnapDogRocks/snapdog/releases/download/v${_tag}/snapdog-v${_tag}-x86_64-unknown-linux-gnu.tar.gz")
-source_aarch64=("snapdog-v${_tag}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/SnapDogRocks/snapdog/releases/download/v${_tag}/snapdog-v${_tag}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b49b6309d3ab9f8a1d118f94d669d8ab2dcf18cddf98d8bc523db953713385d4')
-sha256sums_aarch64=('bde5333c22c290fab02a8fff6a9f8935f346aebfeec852207f9bbb214aa4284c')
+source_x86_64=("https://github.com/SnapDogRocks/snapdog/releases/download/v0.38.2/snapdog-v0.38.2-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("https://github.com/SnapDogRocks/snapdog/releases/download/v0.38.2/snapdog-v0.38.2-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('30c4ee66c3f5b1d716b22116909661187dea8cb220076afbc1224312d59ce28d')
+sha256sums_aarch64=('6075a41609108d9558ba3cabb04acbfdb6e7f4c3c3bce51a6855feeca7f51e09')
 
 package() {
-  cd "snapdog-v${_tag}-${CARCH}-unknown-linux-gnu"
+  cd "snapdog-v0.38.2-${CARCH}-unknown-linux-gnu"
   install -Dm755 snapdog-client "$pkgdir/usr/bin/snapdog-client"
-  install -Dm644 "$srcdir/snapdog-client.service" "$pkgdir/usr/lib/systemd/system/snapdog-client.service"
-  install -Dm644 "$srcdir/snapdog-client.default" "$pkgdir/etc/default/snapdog-client"
-  install -Dm644 "$srcdir/snapdog-client.dbus.conf" "$pkgdir/usr/share/dbus-1/system.d/snapdog-client.conf"
+  install -Dm644 packaging/snapdog-client.service "$pkgdir/usr/lib/systemd/system/snapdog-client.service"
+  install -Dm644 packaging/snapdog-client.default "$pkgdir/etc/default/snapdog-client"
+  install -Dm644 packaging/snapdog-client.conf "$pkgdir/usr/share/dbus-1/system.d/snapdog-client.conf"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
