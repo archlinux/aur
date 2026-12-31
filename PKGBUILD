@@ -1,5 +1,5 @@
 pkgname=tymaat-bin
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="Develops software with an AI agent from a human-written, sectioned specification (binary package)"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('tymaat')
 source_x86_64=("tymaat-x86_64-$pkgver.tar.gz::https://github.com/x71c9/tymaat/releases/download/v$pkgver/tymaat-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("tymaat-aarch64-$pkgver.tar.gz::https://github.com/x71c9/tymaat/releases/download/v$pkgver/tymaat-aarch64-unknown-linux-gnu.tar.gz")
 
-sha256sums_x86_64=("c9015408029e435371fc785b8607c7f68d5119ec5dd497b4fc2ce49f9acba0f0")
-sha256sums_aarch64=("7d0e45e01a19912d494ac16dd0491902d49102c0ab1bd8ac4f0fb37b4642fc38")
+sha256sums_x86_64=("5099e7d59e40c4abab60d406146862876554cfff68e462621deba099aec00a5e")
+sha256sums_aarch64=("347443d87e8de53509a109e6b28477cd05306d63bee14b10aa4644e7a82d9739")
 
 package() {
   if [[ $CARCH == "x86_64" ]]; then
