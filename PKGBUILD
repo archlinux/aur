@@ -1,6 +1,6 @@
 # Maintainer: Omni <team@omni.dev>
 pkgname=omnidotdev-synapse-gateway-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="AI model router and gateway (pre-built)"
 arch=('x86_64')
@@ -16,5 +16,5 @@ package() {
   install -Dm755 "synapse" "$pkgdir/usr/bin/synapse"
   install -Dm644 "$pkgname-$pkgver-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-sha256sums=('776b91143b2d4ef6b8b9acd58467254caa6ecfbc717fb75db0208643723b2060'
+sha256sums=('f01be7484822f959020d90662c94f4cfd791d24aa788df3a4f88c6f2457abf9a'
             '64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92')
