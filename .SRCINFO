@@ -7,6 +7,7 @@ pkgbase = noita_proxy-bin
 	arch = x86_64
 	license = MIT
 	license = Apache-2.0
+	checkdepends = desktop-file-utils
 	depends = sh
 	depends = alsa-lib
 	depends = openssl-3

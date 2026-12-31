@@ -17,6 +17,7 @@ depends=(
     'alsa-lib'
     'openssl-3'
 )
+checkdepends=('desktop-file-utils')
 provides=(${_pkgname})
 conflicts=(${_pkgname})
 source=(
@@ -56,6 +57,6 @@ package() {
     install -Dm 644 noita_proxy.desktop \
         -t "$pkgdir/usr/share/applications"
 
-    printf '#!/usr/bin/env sh\nexec /usr/lib/noita_proxy/noita_proxy "$@"' | \
+    printf '#!/usr/bin/env sh\nexec /usr/lib/noita_proxy/noita_proxy "$@"\n' | \
         install -Dm 755 /dev/stdin "$pkgdir/usr/bin/noita_proxy"
 }
