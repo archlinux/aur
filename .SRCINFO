@@ -1,6 +1,6 @@
 pkgbase = obs-cmd
 	pkgdesc = A minimal OBS CLI for obs-websocket v5
-	pkgver = 1.0.4
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/grigio/obs-cmd
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = obs-cmd
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = obs-cmd-1.0.4.tar.gz::https://github.com/grigio/obs-cmd/archive/refs/tags/v1.0.4.tar.gz
-	sha512sums = 2fdeab2253e0b7bde3c3c3c06eac15324d874d5e26302c5e0cc10e5babc0d3fe3eb3885be7795d74a324734528bde0ea78797d6eb39b6235080563e7acfb847f
+	source = obs-cmd-1.1.0.tar.gz::https://github.com/grigio/obs-cmd/archive/refs/tags/v1.1.0.tar.gz
+	sha512sums = 4c7a2ca0279c9de7726122e016f6c16b049523084e6a9ccdc77fd7bf8860282751aba697a36266ae73022676b3ee055d20045d8edee965774df9debf17c58388
 
 pkgname = obs-cmd

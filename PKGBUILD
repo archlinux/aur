@@ -1,7 +1,7 @@
 # Maintainer: Sean Snell <ssnell@lakecs.net>
 
 pkgname=obs-cmd
-pkgver=1.0.4
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A minimal OBS CLI for obs-websocket v5"
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/grigio/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
 
 # Upstream tar.gz
-sha512sums=('2fdeab2253e0b7bde3c3c3c06eac15324d874d5e26302c5e0cc10e5babc0d3fe3eb3885be7795d74a324734528bde0ea78797d6eb39b6235080563e7acfb847f')
+sha512sums=('4c7a2ca0279c9de7726122e016f6c16b049523084e6a9ccdc77fd7bf8860282751aba697a36266ae73022676b3ee055d20045d8edee965774df9debf17c58388')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
