@@ -5,17 +5,18 @@
 pkgname=whisparr-nightly-bin
 pkgver=2.3.0.develop.453
 _pkgver=${pkgver//.develop/-develop}
-pkgrel=1
+pkgrel=2
 pkgdesc='Adult movie organizer/manager for usenet and torrent users (nightly builds)'
 arch=(x86_64 aarch64 armv7h)
 url='https://whisparr.com'
 license=('GPL-3.0-or-later')
 groups=(servarr-nightly-bin)
 depends=(
-  gcc-libs
-  glibc
+  glibc         # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, librt.so.1
+  libgcc        # libgcc_s.so.1
+  libstdc++     # libstdc++.so.6
+  lttng-ust2.12 # liblttng-ust.so.0
   sqlite
-  zlib
 )
 optdepends=(
   'postgresql: postgresql database'
