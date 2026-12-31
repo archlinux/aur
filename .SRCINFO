@@ -1,6 +1,6 @@
 pkgbase = nexis
 	pkgdesc = Linux system optimizer and monitoring tool
-	pkgver = 2.17.0
+	pkgver = 2.17.1
 	pkgrel = 1
 	url = https://github.com/s4solutionsllc/Nexis
 	arch = x86_64
@@ -14,8 +14,9 @@ pkgbase = nexis
 	depends = qt6-charts
 	depends = qt6-svg
 	depends = xdg-utils
+	optdepends = smartmontools: drive health (SMART) data
 	options = !lto
-	source = nexis-2.17.0.tar.gz::https://github.com/s4solutionsllc/Nexis/releases/download/v2.17.0/nexis-2.17.0-source.tar.gz
-	sha256sums = 0c1193635d3ee9ff9a110e9e8d2ea5f6fc747d6dda618a2225cc55d136c369ed
+	source = nexis-2.17.1.tar.gz::https://github.com/s4solutionsllc/Nexis/releases/download/v2.17.1/nexis-2.17.1-source.tar.gz
+	sha256sums = f8ac6cb0362d01ee268a5ae4aa98cd50afaba14d608553e935f17fa0b642e67a
 
 pkgname = nexis
