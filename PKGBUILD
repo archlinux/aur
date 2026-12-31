@@ -13,7 +13,7 @@
 
 pkgname=vibex-bin
 pkgver=0.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Local-first AI coding workbench: Agent sessions, Git, terminals, and previews'
 arch=('x86_64' 'aarch64')
 url='https://vibex-ai.dev'
@@ -56,11 +56,11 @@ source_aarch64=(
   "vibex-${pkgver}-LICENSE::https://raw.githubusercontent.com/vibex-ai/vibex/v${pkgver}/LICENSE"
 )
 sha256sums_x86_64=(
-  'a761a7ac14de436ac7a1272290e80dbd217b5d42f61a4e8ea896e76869a76323'
+  'fe161c0b962d5591851bf8ed01f992268c0289f14df4d19f97d5c1dcc73dc93f'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 sha256sums_aarch64=(
-  'cb27c8a244a634c1cedefebee41fbae5561e3729c845dbba77c2c6a7a61809f1'
+  '44e80c26f10268a7128f9a0d0963ef447109ad0e8f43fa1713360b0c8ec80b9a'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 
