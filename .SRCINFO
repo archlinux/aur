@@ -1,6 +1,6 @@
 pkgbase = rusty-teams
 	pkgdesc = A fast, native Microsoft Teams client written in Rust
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/danieldaeschle/rusty-teams
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = rusty-teams
 	makedepends = fontconfig
 	makedepends = freetype2
 	makedepends = git
+	makedepends = libpipewire
 	makedepends = libva
 	makedepends = mold
 	makedepends = pkgconf
@@ -29,7 +30,7 @@ pkgbase = rusty-teams
 	depends = sqlite
 	depends = vulkan-icd-loader
 	depends = wayland
-	optdepends = libpipewire: Wayland screen sharing in calls
+	optdepends = libpipewire: PipeWire cameras and Wayland screen sharing in calls
 	optdepends = libva: VA-API hardware-accelerated video encoding and decoding in calls
 	optdepends = libxcomposite: X11 screen capture in calls
 	optdepends = libxdamage: X11 screen capture in calls
@@ -41,9 +42,9 @@ pkgbase = rusty-teams
 	optdepends = xdg-desktop-portal: Wayland screen sharing and desktop integration
 	conflicts = teams
 	options = !lto
-	source = rusty-teams::git+https://github.com/danieldaeschle/rusty-teams.git#tag=v0.12.0
+	source = rusty-teams::git+https://github.com/danieldaeschle/rusty-teams.git#tag=v0.13.0
 	source = webrtc-linux-x64-release-webrtc-89d790b.zip::https://github.com/livekit/rust-sdks/releases/download/webrtc-89d790b/webrtc-linux-x64-release.zip
-	sha256sums = 4b5709fa0a5c408181fbc561e5b4d3262fd1f40c788720aa056a9bbf5203624c
+	sha256sums = 1ee6237ca6d34ea8bfce99162b97ed4d06324e6a18370a236d5060dc468d4bba
 	sha256sums = b167adad5291cea0e4d66a0454d9d52d2ad714e6b0ed70f4410317d3ebde70c5
 
 pkgname = rusty-teams
