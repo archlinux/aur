@@ -1,6 +1,6 @@
 pkgbase = prism-download-manager-bin
 	pkgdesc = The fast, beautiful, open-source download manager for Windows, macOS and Linux — Up to 32 connections, browser integration, video & MP3 downloads, crash-safe resume
-	pkgver = 1.4.5
+	pkgver = 1.4.6
 	pkgrel = 1
 	url = https://prismdl.site/
 	arch = x86_64
@@ -19,13 +19,13 @@ pkgbase = prism-download-manager-bin
 	depends = hicolor-icon-theme
 	conflicts = prism-download-manager
 	options = !strip
-	source = BROWSER-EXTENSION-1.4.5.md::https://raw.githubusercontent.com/FortoGraphy/prism-download-manager/v1.4.5/docs/guide/browser-extension.md
-	source = README-1.4.5.md::https://raw.githubusercontent.com/FortoGraphy/prism-download-manager/v1.4.5/README.md
-	source = LICENSE-1.4.5::https://raw.githubusercontent.com/FortoGraphy/prism-download-manager/v1.4.5/LICENSE
+	source = BROWSER-EXTENSION-1.4.6.md::https://raw.githubusercontent.com/FortoGraphy/prism-download-manager/v1.4.6/docs/guide/browser-extension.md
+	source = README-1.4.6.md::https://raw.githubusercontent.com/FortoGraphy/prism-download-manager/v1.4.6/README.md
+	source = LICENSE-1.4.6::https://raw.githubusercontent.com/FortoGraphy/prism-download-manager/v1.4.6/LICENSE
 	sha256sums = 6ea0b55c136fc5dc4e2b2825cdde9f2995bf5bc3df55ae45cee9fdc97fa3a672
-	sha256sums = 5550be3095dc7d9e56c61097657820a99df5b326a3bf5dd266aca194df5e8311
+	sha256sums = 105a8405571567a6a689f264b69346ec4c5d68b65ed331e502b38c894eb4d010
 	sha256sums = 25a36f52335b77308ed7ed587d1b70e074e1757d997686ef6eb936952c5da956
-	source_x86_64 = prism-x86_64-1.4.5.deb::https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.4.5/Prism_1.4.5_amd64.deb
-	sha256sums_x86_64 = 8855ed7c219f238074a3a78836259b856661ef3b314b862dfa3b0bada459ddde
+	source_x86_64 = prism-x86_64-1.4.6.deb::https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.4.6/Prism_1.4.6_amd64.deb
+	sha256sums_x86_64 = 61f701781941a576dc3d18a3949b6cf6e985d2b0995dbe75d757ca8b7c2cf461
 
 pkgname = prism-download-manager-bin
