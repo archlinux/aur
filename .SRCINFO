@@ -1,0 +1,27 @@
+pkgbase = ayn
+	pkgdesc = Find any word on your X11 screen, in any program and even inside pictures
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/saeeedhany/ayn
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	makedepends = cargo
+	depends = fontconfig
+	depends = glibc
+	depends = libgcc
+	depends = libgomp
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = tesseract
+	depends = tesseract-data-eng
+	optdepends = tesseract-data-ara: read arabic, other languages work the same way
+	options = !debug
+	options = !lto
+	source = ayn-0.2.0.tar.gz::https://github.com/saeeedhany/ayn/archive/refs/tags/v0.2.0.tar.gz
+	source = eng-fast-4.1.0.traineddata::https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/eng.traineddata
+	sha256sums = 46566436067d812cd0f81dcc8a9b5ed3ebb3134d562a4f837bb3c2d5b9c8bf76
+	sha256sums = 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2
+
+pkgname = ayn
