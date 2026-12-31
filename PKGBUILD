@@ -2,7 +2,7 @@
 pkgname=sanderling-bin
 _tag=0.1.0-preview.25
 pkgver=${_tag/-/}  # 0.1.0preview.25 sorts before 0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Web browser written in Rust on the Servo engine, with built-in ad blocking (preview)'
 arch=('x86_64')
 url='https://sanderlingbrowser.com'
@@ -14,7 +14,7 @@ depends=(
   'dbus'
   'ffmpeg'
   'fontconfig'
-  'gcc-libs'
+  'libgcc'
   'glibc'
   'hicolor-icon-theme'
   'libglvnd'

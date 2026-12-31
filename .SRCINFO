@@ -1,7 +1,7 @@
 pkgbase = sanderling-bin
 	pkgdesc = Web browser written in Rust on the Servo engine, with built-in ad blocking (preview)
 	pkgver = 0.1.0preview.25
-	pkgrel = 1
+	pkgrel = 2
 	url = https://sanderlingbrowser.com
 	arch = x86_64
 	license = MIT AND MPL-2.0 AND (CC-BY-SA-3.0 OR GPL-3.0-or-later)
@@ -9,7 +9,7 @@ pkgbase = sanderling-bin
 	depends = dbus
 	depends = ffmpeg
 	depends = fontconfig
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libglvnd
