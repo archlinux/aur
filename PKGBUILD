@@ -1,14 +1,14 @@
 # Maintainer: Daniil T <contact.2imt@mail.ru>
 pkgname="polycat"
 pkgver="2.0.0"
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="Runcat module for Polybar"
 arch=("x86_64")
 url="https://github.com/2IMT/polycat.git"
 license=("MIT")
 groups=()
-depends=("glibc" "gcc-libs")
+depends=("glibc" "libgcc" "libstdc++")
 makedepends=("make" "gcc")
 checkdepends=()
 optdepends=()
