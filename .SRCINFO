@@ -1,0 +1,27 @@
+pkgbase = mootool-next-compose-bin
+	pkgdesc = Handy tool set for developers.
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://mootool.luoboduner.com/
+	arch = x86_64
+	license = MIT
+	makedepends = imagemagick
+	depends = alsa-lib
+	depends = libx11
+	depends = libxrender
+	depends = libxtst
+	depends = hicolor-icon-theme
+	depends = libxext
+	depends = libxi
+	depends = fontconfig
+	depends = libglvnd
+	depends = libstdc++
+	provides = mootool-next-compose=1.0.0
+	conflicts = mootool-next-compose
+	options = !strip
+	source = mootool-next-compose-1.0.0.deb::https://github.com/rememberber/MooTool/releases/download/next-compose-v1.0.0/MooTool-Next-Compose-1.0.0-linux-x64.deb
+	source = LICENSE-1.0.0::https://raw.githubusercontent.com/rememberber/MooTool/next-compose-v1.0.0/LICENSE.txt
+	sha256sums = 541e369b5cc25a5354c0e063a3ef012e46fde3d4404d3e8e1e34d595491da9f5
+	sha256sums = 91930d61ff6e2bd3ceaf0ac0de4431d4ede9a9a940ca327367820df54762e333
+
+pkgname = mootool-next-compose-bin
