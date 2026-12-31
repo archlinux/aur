@@ -1,6 +1,6 @@
 pkgname=zestfiles
-pkgver=0.1.2
-_tag=v0.1.2
+pkgver=0.1.3
+_tag=v0.1.3
 pkgrel=1
 pkgdesc="File browser for Wayland desktops"
 arch=('x86_64')
@@ -40,7 +40,7 @@ optdepends=(
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('ca56f168354f1dfdd9eac1a1670c2a2bb11bd64650382e51d682745def3675b3')
+sha256sums=('7a7cb0e828148ccdbc0e96bc93bd01e831dfd8b18fc35396c6d2b78f54070685')
 
 prepare() {
   cd "$pkgname-${_tag#v}"
