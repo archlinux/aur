@@ -8,6 +8,7 @@ pkgbase = cuptime
 	arch = aarch64
 	license = MIT
 	depends = sqlite
+	options = !debug
 	source = cuptime-1.7.0.tar.gz::https://github.com/tkuschel/cuptime/releases/download/v1.7.0/cuptime-1.7.0.tar.gz
 	sha256sums = d2ee6e7fdfdfddd7a7d9fc19db2aacd2c072f77232b1e4dfc56bef5618176647
 

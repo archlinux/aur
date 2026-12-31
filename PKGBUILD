@@ -6,6 +6,7 @@ pkgdesc="Fast, lightweight C replacement for tuptime, a historical system uptime
 arch=('x86_64' 'aarch64')
 url="https://github.com/tkuschel/cuptime"
 license=('MIT')
+options=('!debug')
 depends=('sqlite')
 install=cuptime.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
