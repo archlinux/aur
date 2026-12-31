@@ -1,6 +1,6 @@
 pkgbase = cuprum-bin
 	pkgdesc = Mod manager and Steam launcher for Casualties: Unknown
-	pkgver = 0.2.0pre.4
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Cuprum-Unknown/Cuprum
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = cuprum-bin
 	depends = pango
 	depends = xdg-utils
 	optdepends = steam: launch the game through Steam
-	provides = cuprum=0.2.0pre.4
+	provides = cuprum=0.2.0
 	conflicts = cuprum
 	options = !strip
 	options = !debug
-	source = cuprum-0.2.0-pre.4.tar.gz::https://github.com/Cuprum-Unknown/Cuprum/releases/download/v0.2.0-pre.4/Cuprum.tar.gz
+	source = cuprum-0.2.0.tar.gz::https://github.com/Cuprum-Unknown/Cuprum/releases/download/v0.2.0/Cuprum.tar.gz
 	source = fusion-pixel-2026.11.10-OFL::https://raw.githubusercontent.com/TakWolf/fusion-pixel-font/2026.11.10/LICENSE-OFL
-	sha256sums = c077c3572d24bee4ea19000af1d1f69468fa421a72073b25cfa93705cd039ea2
+	sha256sums = 5296ca84053cc7d52adbfdbe06eb90bf19a55c40021f81defe320514a7376c7b
 	sha256sums = bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63
 
 pkgname = cuprum-bin
