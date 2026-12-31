@@ -1,0 +1,26 @@
+pkgbase = royal-game-of-ur-git
+	pkgdesc = A 3D reconstruction of the Royal Game of Ur
+	pkgver = 0.2.0.r1.ga6c4418
+	pkgrel = 1
+	url = https://github.com/rabfulton/Royal-Game-of-Ur
+	arch = x86_64
+	license = MIT
+	license = GPL-3.0-only
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = git
+	makedepends = python
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-quick3d
+	depends = qt6-multimedia
+	optdepends = qt6-wayland: Wayland platform support
+	provides = royal-game-of-ur
+	conflicts = royal-game-of-ur
+	source = royal-game-of-ur::git+https://github.com/rabfulton/Royal-Game-of-Ur.git#branch=main
+	sha256sums = SKIP
+
+pkgname = royal-game-of-ur-git
