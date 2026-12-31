@@ -1,7 +1,7 @@
 # Maintainer: WorMzy Tykashi <wormzy.tykashi@gmail.com>
 
 pkgname=openxcom-extended
-pkgver=8.7.1
+pkgver=8.7.2
 epoch=1
 # Repo doesn't use tags, so set which commit this version corresponds to in
 # https://github.com/MeridianOXC/OpenXcom/commits/oxce-plus/src/version.h
@@ -11,12 +11,33 @@ pkgdesc="An extended version of the open-source reimplementation of X-COM (OXCE)
 arch=('i686' 'x86_64')
 url="https://openxcom.org/forum/index.php/topic,5251.0.html"
 license=('GPL-3.0-or-later')
-depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libgl' 'libstdc++' 'sdl'
-         'sdl_gfx' 'sdl_image' 'sdl_mixer' 'yaml-cpp')
-makedepends=('boost' 'cmake' 'docbook-xml' 'docbook-xsl'
-             'doxygen' 'git' 'glu' 'xmlto' 'xorgproto')
-optdepends=('openxcom-data-steam: pacman-tracked X-COM data files from Steam'
-            'openxcom-tftd-data-steam: pacman-tracked Terror From The Deep data files from Steam')
+depends=(
+  'glibc'
+  'hicolor-icon-theme'
+  'libgcc'
+  'libgl'
+  'libstdc++'
+  'sdl'
+  'sdl_gfx'
+  'sdl_image'
+  'sdl_mixer'
+  'yaml-cpp'
+)
+makedepends=(
+  'boost'
+  'cmake'
+  'docbook-xml'
+  'docbook-xsl'
+  'doxygen'
+  'git'
+  'glu'
+  'xmlto'
+  'xorgproto'
+)
+optdepends=(
+  'openxcom-data-steam: pacman-tracked X-COM data files from Steam'
+  'openxcom-tftd-data-steam: pacman-tracked Terror From The Deep data files from Steam'
+)
 provides=('openxcom' 'openxcom-git')
 conflicts=('openxcom')
 install="${pkgname}.install"
