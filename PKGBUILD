@@ -2,7 +2,7 @@
 
 pkgname=g0v0
 _pkgname=${pkgname%-bin}
-pkgver=2026.1231.0
+pkgver=2026.1231.1
 _pkgtag=v${pkgver}-g0v0
 pkgrel=1
 pkgdesc="g0v0! -- free and open rhythm experience!"
@@ -27,7 +27,7 @@ source=(
   "g0v0-uri-handler.desktop"
   "g0v0"
 )
-sha256sums=('f97cfc2d658358780df53f2b8b94eddbbfffff8c55f1f9114e2693e92083a547'
+sha256sums=('a3b9ecf2bb2690c03795b9938ccc2bc2f40c8b05cd2c7897c3d0c2099d8114df'
             'c93f6981c6c528e717d5215eeed775cf4926fe61476d95163b3ecd5770f40dda'
             '96276add86bd921e64255ce7e5487599dbe13e6e48e96a6af1a58cc99c187648'
             'b1d3d8ad2b05ff2f461d15ff8fd73ce6ffbb75568dae2bd123b0599292259c53'
