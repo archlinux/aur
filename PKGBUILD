@@ -3,7 +3,7 @@
 # Contributor: Asuka Minato <i at asukaminato dot eu dot org>
 
 pkgname=bkcrack-bin
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc="Crack legacy zip encryption with Biham and Kocher's known plaintext attack."
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('gcc-libs' python glibc)
 provides=("bkcrack")
 conflicts=("bkcrack")
 source=("https://github.com/kimci86/bkcrack/releases/download/v$pkgver/bkcrack-$pkgver-Linux-$arch.tar.gz")
-sha256sums=('45dc7d81adbaaad5c0aa2d8615ea920fd08b732fda1ea945504e0a3e8dc1d2ab')
+sha256sums=('a4fa9bd0d84da4f78a8b65c18dbbe962be61d572c59e218442bfb7a9f1260d37')
 
 package() {
 	install -vd "$pkgdir/usr/share/bkcrack"
