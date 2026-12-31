@@ -4,14 +4,14 @@
 
 pkgname=filee-git
 pkgver=2.0.0.r14.g014e851
-pkgrel=1
+pkgrel=2
 pkgdesc="Offline file converter for images, PDF, Office, HWP, video, audio, e-books and archives (git)"
 arch=('x86_64')
 url="https://github.com/KnifeLemon/Filee"
 license=('MIT')
 # Framework-dependent build, so Arch's .NET runtime replaces the one upstream
 # bundles. The rest are the system libraries upstream's INSTALL.txt lists.
-depends=('dotnet-runtime-10.0' '7zip' 'glibc' 'gcc-libs' 'openssl' 'krb5'
+depends=('dotnet-runtime-10.0' '7zip' 'glibc' 'libgcc' 'libstdc++' 'openssl' 'krb5'
          'fontconfig' 'freetype2' 'libx11' 'libice' 'libsm' 'libxrandr'
          'libxkbcommon' 'libxi' 'libxtst' 'libxt' 'libinput' 'systemd-libs'
          'wayland' 'hicolor-icon-theme')
