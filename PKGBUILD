@@ -14,7 +14,7 @@ source=('Fengus-Linux-x86_64.AppImage::https://github.com/PortalTeam-Studios/cli
         'fengus-wrapper.sh'
         'fengus.desktop'
         'fengus.png')
-sha256sums=('6d6e15ca7b221da2122f6f63658b95d974b1ff5f50ec958eebc27eb306786845'
+sha256sums=('87ef6869e08541fbd539e8287a447c38313edea13e4b34911ea172599f7c5cca'
             '01545a7b5215de0939eaa128d92644d308300031e37fc0ba456f197a57fd3a3c'
             'c0f46b6773be9e9da773b8f798b058242d4017db4dae30000675c5423aaed6ea'
             'da42620567d7ce68f6144d64bc37002d9480026f0419fad46badcd5c8de7612e')
