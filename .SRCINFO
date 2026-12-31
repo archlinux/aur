@@ -1,11 +1,13 @@
 pkgbase = krema
 	pkgdesc = A lightweight dock for KDE Plasma 6 — spiritual successor to Latte Dock
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://krema.bhyoo.com/
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
+	license = LGPL-2.1-or-later
+	license = MIT
 	license = MIT-CMU
 	makedepends = cmake>=3.22
 	makedepends = ninja
@@ -13,6 +15,8 @@ pkgbase = krema
 	makedepends = gcc>=14
 	makedepends = qt6-shadertools
 	makedepends = qt6-base
+	makedepends = kwin>=6.6.4
+	makedepends = vulkan-headers
 	depends = qt6-declarative>=6.8
 	depends = qt6-wayland
 	depends = qt6-quick3d>=6.8
@@ -35,11 +39,15 @@ pkgbase = krema
 	depends = layer-shell-qt>=6.0
 	depends = plasma-workspace
 	depends = kpipewire
+	depends = libepoxy
+	depends = libpipewire
 	depends = pipewire
 	depends = pulseaudio-qt
+	depends = plasma-activities-stats
 	depends = wayland>=1.22
-	source = krema-0.15.0.tar.gz::https://github.com/isac322/krema/releases/download/v0.15.0/krema-0.15.0.tar.gz
-	sha256sums = 95de089d1b5eb21982f86a43f2c7a8030c6b3021dc2cecc9409fc4f14f15d5b0
+	optdepends = kio-extras: previews of the files in folders
+	source = krema-0.16.0.tar.gz::https://github.com/isac322/krema/releases/download/v0.16.0/krema-0.16.0.tar.gz
+	sha256sums = a60714b7387c1058414c6496eceaaa6f98a84a87580e0140aafaddf136aac776
 
 pkgname = krema
 	depends = qt6-declarative>=6.8
@@ -64,8 +72,11 @@ pkgname = krema
 	depends = layer-shell-qt>=6.0
 	depends = plasma-workspace
 	depends = kpipewire
+	depends = libepoxy
+	depends = libpipewire
 	depends = pipewire
 	depends = pulseaudio-qt
+	depends = plasma-activities-stats
 	depends = wayland>=1.22
 	depends = qt6-base>=.
 	depends = qt6-base<.1
