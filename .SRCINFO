@@ -1,6 +1,6 @@
 pkgbase = triangles-qt-bin
 	pkgdesc = Cryptographic Triangles (TRI) cryptocurrency wallet - Qt GUI
-	pkgver = 6.2.6.9
+	pkgver = 6.2.7.1
 	pkgrel = 1
 	url = https://cryptographic-triangles.org
 	arch = x86_64
@@ -20,11 +20,11 @@ pkgbase = triangles-qt-bin
 	conflicts = triangles-qt
 	conflicts = trianglesd
 	conflicts = triangles-cli
-	source = https://github.com/SamiAhmed7777/triangles_v5/releases/download/v6.2.6.9/cryptographic-triangles_6.2.6.9_amd64.deb
-	source = https://github.com/SamiAhmed7777/triangles_v5/releases/download/v6.2.6.9/cryptographic-triangles-daemon_6.2.6.9_amd64.deb
+	source = https://github.com/SamiAhmed7777/triangles_v5/releases/download/v6.2.7.1/cryptographic-triangles_6.2.7.1_amd64.deb
+	source = https://github.com/SamiAhmed7777/triangles_v5/releases/download/v6.2.7.1/cryptographic-triangles-daemon_6.2.7.1_amd64.deb
 	source = triangles-qt.desktop
-	sha256sums = 65c520f2fffafde7a5535ada48aab51bd2c32f4e42a949343cce0e043a041145
-	sha256sums = 90bb0581a3ce1fb6c465f6a285dc3e7763d758b874bd106759d706af8e5f9fd6
+	sha256sums = 4819f0296bfa3d1eb89c6ef4ff70db39802d14f486cb54af5eaede4c2696bb0b
+	sha256sums = 653071e90e90402e80126dd3148d4ae223d0ad309f909e03a10f39b3976dd6b4
 	sha256sums = SKIP
 
 pkgname = triangles-qt-bin
