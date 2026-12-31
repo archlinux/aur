@@ -1,0 +1,19 @@
+pkgbase = helion-slides-bin
+	pkgdesc = Native presentation editor built with Rust, GTK 4 and libadwaita (official AppImage)
+	pkgver = 1.0.0rc38
+	pkgrel = 1
+	url = https://github.com/exo273/helion-suite
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	provides = helion-slides=1.0.0rc38
+	conflicts = helion-slides
+	conflicts = helion-slides-git
+	options = !strip
+	options = !debug
+	source_x86_64 = Helion-Slides-1.0.0-rc.38-x86_64.AppImage::https://github.com/exo273/helion-suite/releases/download/v1.0.0-rc.38/Helion-Slides-1.0.0-rc.38-x86_64.AppImage
+	sha256sums_x86_64 = ac8101f9e6da081970083677d03edc13d259cf4304f5a7fe0390d14265b944d8
+	source_aarch64 = Helion-Slides-1.0.0-rc.38-aarch64.AppImage::https://github.com/exo273/helion-suite/releases/download/v1.0.0-rc.38/Helion-Slides-1.0.0-rc.38-aarch64.AppImage
+	sha256sums_aarch64 = 0b2de96d76f1bd454196f68ba64b24b8bd023fe1ceb517f7379afe89b0be9ae5
+
+pkgname = helion-slides-bin
