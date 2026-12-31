@@ -1,0 +1,5 @@
+[getman-bin]
+source = "github"
+github = "thiagomiranda3/Getman"
+use_latest_release = true
+prefix = "v"
