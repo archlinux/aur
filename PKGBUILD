@@ -3,14 +3,14 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=rubylight-bin
-pkgver=8.2.1
+pkgver=8.3.0
 pkgrel=1
 pkgdesc="Game streaming host for Nightjar, Moonlight and web browsers (upstream binary)"
 arch=('x86_64')
 url="https://github.com/RamazanKara/Rubylight"
 license=('GPL-3.0-only')
 # The same list as upstream's package, checked by pkg.sh.
-depends=('gcc-libs' 'glibc>=2.39' 'libcap' 'libdrm' 'libpipewire' 'libva'
+depends=('glibc>=2.39' 'libcap' 'libdrm' 'libgcc' 'libpipewire' 'libstdc++' 'libva'
          'libxkbcommon' 'mesa' 'opus' 'pipewire-audio'
          'pipewire-session-manager' 'polkit' 'sqlite' 'systemd'
          'vulkan-icd-loader' 'wayland' 'xdg-utils')
@@ -39,7 +39,7 @@ install="${pkgname}.install"
 # tag and is run by our .install file.
 source=("${url}/releases/download/v${pkgver}/rubylight-${pkgver}-linux-x86_64.pkg.tar.zst"
         "postinstall-${pkgver}.sh::https://raw.githubusercontent.com/RamazanKara/Rubylight/v${pkgver}/packaging/linux/postinstall.sh")
-sha256sums=('9909c532cecaa7f95f93244b27a6872754420a88534097b26671722752a9994f' 'b2bdd61ae464939d809aaa6b55cda017099b04a310743d9dae4a1970de9ecbfe')
+sha256sums=('f069da4cde364653b738da0fcb71604417d8dd694c6728baec9e4b662d990f2a' '54713be7bc365b79570b03cb2640ef1ad08adacdde6502af5b3971163565ce91')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
