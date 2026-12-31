@@ -1,7 +1,7 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=tree-sitter-swift
-pkgver=0.7.6
+pkgver=0.7.7
 pkgrel=1
 pkgdesc="Swift grammar for tree-sitter"
 arch=('i686' 'x86_64')
@@ -13,7 +13,7 @@ makedepends=('nodejs' 'tree-sitter-cli')
 provides=('libtree-sitter-swift.so')
 options=('staticlibs')
 source=("$pkgname-$pkgver-src.tar.gz::https://github.com/alex-pinkus/tree-sitter-swift/archive/refs/tags/release-$pkgver.tar.gz")
-sha256sums=('f7a14cacee73892985b6a3ee54fed51d4ff1e22a9688b0984e663b635d11b150')
+sha256sums=('d43f792325a321df531eaf7cdff2ba15fd621c9d4505c383511fc08113df8aca')
 
 
 build() {
