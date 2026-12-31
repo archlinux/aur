@@ -1,0 +1,19 @@
+pkgbase = helion-notes-bin
+	pkgdesc = Native note-taking app built with Rust, GTK 4 and libadwaita (official AppImage)
+	pkgver = 1.0.0rc38
+	pkgrel = 1
+	url = https://github.com/exo273/helion-suite
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	provides = helion-notes=1.0.0rc38
+	conflicts = helion-notes
+	conflicts = helion-notes-git
+	options = !strip
+	options = !debug
+	source_x86_64 = Helion-Notes-1.0.0-rc.38-x86_64.AppImage::https://github.com/exo273/helion-suite/releases/download/v1.0.0-rc.38/Helion-Notes-1.0.0-rc.38-x86_64.AppImage
+	sha256sums_x86_64 = f39d287f17d46b723c2731dc97a741331c5c720e071fe94f2ef1fa6d8644e465
+	source_aarch64 = Helion-Notes-1.0.0-rc.38-aarch64.AppImage::https://github.com/exo273/helion-suite/releases/download/v1.0.0-rc.38/Helion-Notes-1.0.0-rc.38-aarch64.AppImage
+	sha256sums_aarch64 = 604189d49b3ddcd7811c62b72b53c5c4ff3bced745d690f11980a9143b7af43e
+
+pkgname = helion-notes-bin
