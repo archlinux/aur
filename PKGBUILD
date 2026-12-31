@@ -1,7 +1,7 @@
 # Maintainer: João Gabriel V. Melão <jgvasconcellos22@gmail.com>
 
 pkgname=docker-native-manager-bin
-pkgver=1.19.1
+pkgver=1.19.2
 pkgrel=1
 pkgdesc="Native Docker Desktop alternative for Linux"
 arch=('x86_64')
@@ -20,7 +20,7 @@ source=(
     "LICENSE::https://raw.githubusercontent.com/pedrofariasx/dockernativemanager/main/LICENSE"
 )
 
-sha256sums=('c219641f77156518f3ad9e028fb13b000d8afe4ebb4f668e43370ce839542127'
+sha256sums=('1716fac2b8e64642780b723d9972dfc0da9c83d38bde8752ef626d6da1850321'
             '0d93996f2338981b6a5e11eadf77c832f482c9523447d9e7952080e18db94cea')
 
 check() {

@@ -1,6 +1,6 @@
 pkgbase = docker-native-manager-bin
 	pkgdesc = Native Docker Desktop alternative for Linux
-	pkgver = 1.19.1
+	pkgver = 1.19.2
 	pkgrel = 1
 	url = https://github.com/pedrofariasx/dockernativemanager
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = docker-native-manager-bin
 	depends = webkit2gtk-4.1
 	options = !strip
 	options = !debug
-	source = Docker.Native.Manager_1.19.1_amd64.deb::https://github.com/pedrofariasx/dockernativemanager/releases/download/v1.19.1/Docker.Native.Manager_1.19.1_amd64.deb
+	source = Docker.Native.Manager_1.19.2_amd64.deb::https://github.com/pedrofariasx/dockernativemanager/releases/download/v1.19.2/Docker.Native.Manager_1.19.2_amd64.deb
 	source = LICENSE::https://raw.githubusercontent.com/pedrofariasx/dockernativemanager/main/LICENSE
-	sha256sums = c219641f77156518f3ad9e028fb13b000d8afe4ebb4f668e43370ce839542127
+	sha256sums = 1716fac2b8e64642780b723d9972dfc0da9c83d38bde8752ef626d6da1850321
 	sha256sums = 0d93996f2338981b6a5e11eadf77c832f482c9523447d9e7952080e18db94cea
 
 pkgname = docker-native-manager-bin
