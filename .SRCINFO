@@ -1,13 +1,13 @@
 pkgbase = quadrant-bin
 	pkgdesc = An easy way to manage your Minecraft mods and modpacks. (Prebuilt version)
 	pkgver = 27.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://usequadrant.dev/
 	arch = aarch64
 	arch = x86_64
 	license = MPL-2.0
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = libxcb
 	depends = libxkbcommon
 	depends = libxkbcommon-x11

@@ -4,7 +4,7 @@
 # PKGBUILD by hand, edit this template instead.
 pkgname=quadrant-bin
 pkgver=27.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="An easy way to manage your Minecraft mods and modpacks. (Prebuilt version)"
 arch=('aarch64' 'x86_64')
 url="https://usequadrant.dev/"
@@ -14,8 +14,8 @@ provides=("quadrant=${pkgver}")
 conflicts=('quadrant')
 # gpui opens Wayland and Vulkan at runtime.
 depends=(
-    'gcc-libs'
     'glibc'
+    'libgcc'
     'libxcb'
     'libxkbcommon'
     'libxkbcommon-x11'
