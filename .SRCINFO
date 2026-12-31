@@ -6,8 +6,10 @@ pkgbase = vulkan-vrooom
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	makedepends = clang
+	makedepends = cargo
 	makedepends = rust
+	makedepends = git
+	makedepends = clang
 	makedepends = wayland-protocols
 	depends = glibc
 	depends = libgcc
@@ -16,7 +18,7 @@ pkgbase = vulkan-vrooom
 	depends = vulkan-icd-loader
 	provides = vulkan-driver
 	conflicts = vulkan-vrooom-git
-	source = vrooom-0.1.1.tar.gz::https://github.com/google/vrooom/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 6cb116e7b2d4d70ea78e36bede9e1fe7610e28e3c86fd7256c3196bb7850be90
+	source = vulkan-vrooom::git+https://github.com/google/vrooom.git#tag=v0.1.1
+	sha256sums = SKIP
 
 pkgname = vulkan-vrooom
