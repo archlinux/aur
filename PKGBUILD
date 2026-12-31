@@ -2,12 +2,13 @@
 
 pkgname=blud-bin
 pkgver=0.46.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Unofficial native app for T3 Code: see which coding agent needs you, and read, answer and steer them all'
 arch=('x86_64')
 url='https://github.com/OneNoted/blud'
 license=('MIT' 'OFL-1.1')
 depends=(
+  'curl'
   'fontconfig'
   'freetype2'
   'glibc'
