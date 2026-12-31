@@ -1,6 +1,6 @@
 pkgbase = driftleaf-bin
 	pkgdesc = A local-first encrypted notes, graph, and database app
-	pkgver = 0.9.3
+	pkgver = 0.9.4
 	pkgrel = 1
 	url = https://github.com/AetherAssembly/Driftleaf
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = driftleaf-bin
 	depends = libgcc
 	provides = driftleaf
 	conflicts = driftleaf
-	source = LICENSE-0.9.3::https://raw.githubusercontent.com/AetherAssembly/Driftleaf/v0.9.3/LICENSE
+	source = LICENSE-0.9.4::https://raw.githubusercontent.com/AetherAssembly/Driftleaf/v0.9.4/LICENSE
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-	source_x86_64 = https://github.com/AetherAssembly/Driftleaf/releases/download/v0.9.3/Driftleaf_0.9.3_amd64.deb
-	sha256sums_x86_64 = bc691fcd085a155ec624eb4987a2dbaee9234cf4056c643b071bd45c4b0d8620
-	source_aarch64 = https://github.com/AetherAssembly/Driftleaf/releases/download/v0.9.3/Driftleaf_0.9.3_arm64.deb
-	sha256sums_aarch64 = 93092cce47b8e733fb340f89f29034551c69e4c3a10100722996fae1be899873
+	source_x86_64 = https://github.com/AetherAssembly/Driftleaf/releases/download/v0.9.4/Driftleaf_0.9.4_amd64.deb
+	sha256sums_x86_64 = b0d4a982a2d95dfa81ac342b01b1b094c3568fba61592e7c5f07e1a6fb1312df
+	source_aarch64 = https://github.com/AetherAssembly/Driftleaf/releases/download/v0.9.4/Driftleaf_0.9.4_arm64.deb
+	sha256sums_aarch64 = f1840021634816a97f061744cc89435ac3dbd1f10768365f514917d09cfe2f87
 
 pkgname = driftleaf-bin
