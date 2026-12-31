@@ -1,6 +1,6 @@
 pkgbase = pgschema
 	pkgdesc = Declarative schema migration CLI for Postgres (Terraform-style)
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/pgplex/pgschema
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = pgschema
 	makedepends = go
 	depends = glibc
 	conflicts = pgschema-bin
-	source = pgschema-3.0.0.tar.gz::https://github.com/pgplex/pgschema/archive/v3.0.0.tar.gz
-	sha256sums = a1e5817b016c9141c7ad21dcffba84e9187c8f699b8bf7f8f3faff6512d21e4a
+	source = pgschema-3.0.1.tar.gz::https://github.com/pgplex/pgschema/archive/v3.0.1.tar.gz
+	sha256sums = f9fd395421a0f8bd3cb544c7dc65f5d4ea3072f82ce0203d0a08ee9b88ad1f4e
 
 pkgname = pgschema
