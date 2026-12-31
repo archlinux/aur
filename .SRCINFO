@@ -1,7 +1,7 @@
 pkgbase = dux-music
 	pkgdesc = Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell
-	pkgver = 0.1.1
-	pkgrel = 2
+	pkgver = 0.2.0
+	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-music
 	arch = x86_64
 	arch = aarch64
@@ -33,7 +33,7 @@ pkgbase = dux-music
 	conflicts = dux-music-bin
 	conflicts = dux-music-git
 	options = !debug
-	source = https://github.com/duxlabs-dev/dux-music/releases/download/v0.1.1/dux-music-0.1.1.tar.gz
-	sha256sums = 3c37beb249a141c0060aef5be0a121a526f4b540d454449c1999400190e19cf0
+	source = https://github.com/duxlabs-dev/dux-music/releases/download/v0.2.0/dux-music-0.2.0.tar.gz
+	sha256sums = 9d9e8abb9f81d1538923e6a11d9766a11344b2af9bbf34bf12c4c38b0708ffc0
 
 pkgname = dux-music

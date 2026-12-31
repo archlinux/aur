@@ -1,8 +1,8 @@
 # Maintainer: Avenge Media <avengemediallc at gmail dot com>
 # Contributor: Marlon Kranz <dev@marlonkranz.com>
 pkgname=dux-music
-pkgver=0.1.1
-pkgrel=2
+pkgver=0.2.0
+pkgrel=1
 pkgdesc="Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell"
 arch=('x86_64' 'aarch64')
 url="https://github.com/duxlabs-dev/dux-music"
@@ -26,7 +26,7 @@ conflicts=('dux-player' 'dmusic' 'dux-music-bin' 'dux-music-git')
 # the binary is linked with -s -w, so there are no symbols for a debug package
 options=('!debug')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('3c37beb249a141c0060aef5be0a121a526f4b540d454449c1999400190e19cf0')
+sha256sums=('9d9e8abb9f81d1538923e6a11d9766a11344b2af9bbf34bf12c4c38b0708ffc0')
 
 _goflags() {
   export GOPATH="$srcdir/gopath" GOPROXY=off
