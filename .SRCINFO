@@ -53,7 +53,7 @@ pkgbase = ceph
 	makedepends = ninja
 	makedepends = nss
 	makedepends = oath-toolkit
-	makedepends = openssl
+	makedepends = openssl-3
 	makedepends = pkgconf
 	makedepends = python
 	makedepends = snappy
@@ -159,7 +159,7 @@ pkgname = ceph-compressor
 pkgname = ceph-crypto
 	pkgdesc = Ceph Storage crypto libs
 	depends = gcc-libs
-	depends = openssl
+	depends = openssl-3
 
 pkgname = ceph-erasure
 	pkgdesc = Ceph Storage erasure coding libs
