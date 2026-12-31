@@ -1,6 +1,6 @@
 # Maintainer: nyrda <nyrda@keymasq.tools>
 
-# The hyprmasq plugin of a release, prebuilt for the Hyprland builds that Arch and Omarchy's stable channel ship, so that
+# The hyprmasq plugin of a release, prebuilt for the Hyprland builds that Arch and Omarchy's channels ship, so that
 # nothing is compiled on your machine and a Hyprland update needs no rebuild. A plugin must match the Hyprland build
 # that loads it, so the release has one plugin for each Hyprland release that hyprmasq targets, each built on the
 # oldest userland that runs it. hyprland-builds names the Hyprland builds that each one runs: CI added a build there
@@ -11,8 +11,8 @@
 # hyprland-builds, sha256sums and pkgrel. A Hyprland build that it verifies later bumps pkgrel.
 
 pkgname=hyprmasq-plugin-bin
-pkgver=0.5.1
-pkgrel=5
+pkgver=0.6.0
+pkgrel=1
 pkgdesc='Hyprland plugin of hyprmasq: per-window screenshots and input, prebuilt for the Hyprland of Arch and Omarchy'
 arch=(x86_64)
 url='https://github.com/nyrda/hyprmasq'
@@ -24,16 +24,15 @@ provides=("hyprmasq-plugin=$pkgver")
 conflicts=(hyprmasq-plugin 'hyprmasq<0.3.0')
 options=(!debug !strip)
 # The Hyprland version of the build that each plugin was compiled against.
-_plugins=(0.56.2 0.57.2)
+_plugins=(0.57.2)
 source=(hyprland-builds hyprmasq_plugin.lua "LICENSE-$pkgver::https://raw.githubusercontent.com/nyrda/hyprmasq/v$pkgver/LICENSE")
 for _plugin in "${_plugins[@]}"; do
   source+=("hyprmasq-$pkgver-hyprland-$_plugin.so::$url/releases/download/v$pkgver/hyprmasq-$pkgver-hyprland-$_plugin.so")
 done
-sha256sums=('ef6509832b4fe4c89f42f88221fb2b6a5a1ff608fc8cd12ed3d7f311c839ac44'
+sha256sums=('a13a03dc9bd5e154e93f413c409e4659a44f02747c3ee03e4ed09eecbff36d32'
             'dd7b29118e7671e24e3adc50f50fd186e0b3df971d96a35072bde52d6f012547'
             '0b338958047a8d42649c764ea82411c99c366b5d935c90f2465732afef950156'
-            '6e50d713f9e46a3eaf3243cd29c59645ef6aead69d652a2d2b32c44987399930'
-            'e35326a552647e6322a8466d73eb9f987949ff32d5cac59d4af1ea2d5cc5c8c4')
+            '3470abac18c6d68718415c78c4933e14579c6143def86a6fd26942d93d5f09f4')
 
 package() {
   local plugin abi label version how

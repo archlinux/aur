@@ -1,7 +1,7 @@
 pkgbase = hyprmasq-plugin-bin
 	pkgdesc = Hyprland plugin of hyprmasq: per-window screenshots and input, prebuilt for the Hyprland of Arch and Omarchy
-	pkgver = 0.5.1
-	pkgrel = 5
+	pkgver = 0.6.0
+	pkgrel = 1
 	url = https://github.com/nyrda/hyprmasq
 	arch = x86_64
 	license = MIT
@@ -14,20 +14,18 @@ pkgbase = hyprmasq-plugin-bin
 	depends = libstdc++
 	depends = libxcb
 	depends = libxkbcommon
-	provides = hyprmasq-plugin=0.5.1
+	provides = hyprmasq-plugin=0.6.0
 	conflicts = hyprmasq-plugin
 	conflicts = hyprmasq<0.3.0
 	options = !debug
 	options = !strip
 	source = hyprland-builds
 	source = hyprmasq_plugin.lua
-	source = LICENSE-0.5.1::https://raw.githubusercontent.com/nyrda/hyprmasq/v0.5.1/LICENSE
-	source = hyprmasq-0.5.1-hyprland-0.56.2.so::https://github.com/nyrda/hyprmasq/releases/download/v0.5.1/hyprmasq-0.5.1-hyprland-0.56.2.so
-	source = hyprmasq-0.5.1-hyprland-0.57.2.so::https://github.com/nyrda/hyprmasq/releases/download/v0.5.1/hyprmasq-0.5.1-hyprland-0.57.2.so
-	sha256sums = ef6509832b4fe4c89f42f88221fb2b6a5a1ff608fc8cd12ed3d7f311c839ac44
+	source = LICENSE-0.6.0::https://raw.githubusercontent.com/nyrda/hyprmasq/v0.6.0/LICENSE
+	source = hyprmasq-0.6.0-hyprland-0.57.2.so::https://github.com/nyrda/hyprmasq/releases/download/v0.6.0/hyprmasq-0.6.0-hyprland-0.57.2.so
+	sha256sums = a13a03dc9bd5e154e93f413c409e4659a44f02747c3ee03e4ed09eecbff36d32
 	sha256sums = dd7b29118e7671e24e3adc50f50fd186e0b3df971d96a35072bde52d6f012547
 	sha256sums = 0b338958047a8d42649c764ea82411c99c366b5d935c90f2465732afef950156
-	sha256sums = 6e50d713f9e46a3eaf3243cd29c59645ef6aead69d652a2d2b32c44987399930
-	sha256sums = e35326a552647e6322a8466d73eb9f987949ff32d5cac59d4af1ea2d5cc5c8c4
+	sha256sums = 3470abac18c6d68718415c78c4933e14579c6143def86a6fd26942d93d5f09f4
 
 pkgname = hyprmasq-plugin-bin
