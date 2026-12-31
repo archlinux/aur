@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=webdav
-pkgver=6.0.2
+pkgver=6.0.3
 pkgrel=1
 pkgdesc='Standalone WebDAV server'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         'webdav.service'
         'webdav.sysusers'
         'webdav.tmpfiles')
-sha256sums=('f06617a7f33ef4e986538b5a241387e966c71c6618c762d2e394df36513db6b8'
+sha256sums=('3cf1e4333907782befcf3060a2e79b68babcd92f8871d7c95a47734bcef95827'
             'd178253eaf9dee6faad783ec9a1d61c0babca6ddced3216ee81957e05873b201'
             'f775c6ec0eb47472b7d7a13a10508b5aedf2fa7a92aeb4a8492484e64dd64b56'
             '2e6ceac8a2cbdd85ceb6ebbb7cae7d1ad00b14fc8a7e131da9c7ef573f3246e0'
