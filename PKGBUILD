@@ -6,7 +6,7 @@
 _pkgname=WasIstLos
 pkgname=${_pkgname,,}
 pkgver=1.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="An unofficial WhatsApp desktop application for Linux."
 url="https://github.com/xeco23/${_pkgname}"
 arch=('i686' 'x86_64' 'x86_64_v3' 'armv7h' 'aarch64')
@@ -17,7 +17,7 @@ conflicts=(
 depends=(
     'intltool'
     'gtkmm3'
-    'webkit2gtk'
+    'webkit2gtk-4.1'
     'libayatana-appindicator'
     'libcanberra'
     'gst-plugins-base'

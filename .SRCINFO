@@ -1,7 +1,7 @@
 pkgbase = wasistlos
 	pkgdesc = An unofficial WhatsApp desktop application for Linux.
 	pkgver = 1.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/xeco23/WasIstLos
 	arch = i686
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = wasistlos
 	makedepends = git
 	depends = intltool
 	depends = gtkmm3
-	depends = webkit2gtk
+	depends = webkit2gtk-4.1
 	depends = libayatana-appindicator
 	depends = libcanberra
 	depends = gst-plugins-base
