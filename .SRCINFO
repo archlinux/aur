@@ -1,6 +1,6 @@
 pkgbase = workfort
 	pkgdesc = Desktop app for Sharkfin chat and fort services, plus the headless service shell
-	pkgver = 0.163.0
+	pkgver = 0.164.0
 	pkgrel = 1
 	url = https://github.com/Work-Fort/Scope
 	install = workfort.install
@@ -31,7 +31,7 @@ pkgbase = workfort
 	optdepends = libnotify: desktop notification daemon client
 	optdepends = sudo: approve the root commands of agents from the desktop
 	options = !lto
-	source = https://github.com/Work-Fort/Scope/archive/refs/tags/v0.163.0.tar.gz
-	sha256sums = 300c14b97f2a020a56d8ec9516ec5ad8e078b455576bf09a16696d6fb62e2fe8
+	source = https://github.com/Work-Fort/Scope/archive/refs/tags/v0.164.0.tar.gz
+	sha256sums = c7ec56f3120dd76c7c637bdadab39ed14f1eddd6a4f6090d29c510f28e370681
 
 pkgname = workfort
