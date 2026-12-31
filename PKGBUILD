@@ -8,7 +8,7 @@
 
 pkgname=rn-launcher-bin
 _pkgname=rn
-pkgver=0.9.9
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="A small launcher for sway and other wlroots compositors (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ depends=('cairo' 'glib2' 'glibc' 'graphene' 'gtk4' 'gtk4-layer-shell' 'libgcc'
 optdepends=(
   'xdg-utils: open files and links'
   'curl: weather and favicons'
-  'libnotify: notifications when a script fails'
+  'libnotify: reminders, and notifications when a script fails'
   'foot: default terminal for files and folders'
 )
 # The release profile already strips.
@@ -29,8 +29,8 @@ provides=("rn-launcher=$pkgver")
 conflicts=('rn-launcher' 'rn' 'rn-bin')
 source_x86_64=("$url/releases/download/v$pkgver/rn-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/rn-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('ae9d4e075e2b7b0675b665581ad95a9fb4b8b0e8451da9c136062bd5fe6a3e57')
-sha256sums_aarch64=('7c4a28716b32f9cdef9bd58f49403b51ca35f8d3c0302c1033ef90762bb847f3')
+sha256sums_x86_64=('43d0dcac9596a5da911cd6882edf4d033a34ebdea6a20670c903ce48c5705e1f')
+sha256sums_aarch64=('0bceb8c08df2ad0a744d8a0e1e150bb62979f3a6d98c13e2a7e2a137b319450c')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
