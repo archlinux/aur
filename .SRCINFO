@@ -1,6 +1,6 @@
 pkgbase = nexus-nm
 	pkgdesc = Keyboard-first TUI and CLI for NetworkManager on Wayland: Wi-Fi, Ethernet, VPN, hotspot and tethering, never as root
-	pkgver = 2.0.2
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://github.com/CPT-Dawn/Nexus
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = nexus-nm
 	provides = nexus
 	conflicts = nexus
 	conflicts = nexus-nm-bin
-	source = nexus-nm-2.0.2.tar.gz::https://github.com/CPT-Dawn/Nexus/archive/refs/tags/v2.0.2.tar.gz
-	sha256sums = 45497b7eacb805d01783274ec03cc7b95b5ec04b26d16b4844220bba046f9c38
+	source = nexus-nm-2.0.3.tar.gz::https://github.com/CPT-Dawn/Nexus/archive/refs/tags/v2.0.3.tar.gz
+	sha256sums = 1391225b217e4e00dc9f9daed58ad8d1c0a8bbad542faab2afaa98451ace2dd3
 
 pkgname = nexus-nm
