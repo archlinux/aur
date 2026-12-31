@@ -1,0 +1,15 @@
+pkgbase = kanman
+	pkgdesc = App-aware Kanata: switches layers for the focused app
+	pkgver = 1.2.2
+	pkgrel = 1
+	url = https://github.com/sohanemon/kanman
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = kanata
+	conflicts = kanman-bin
+	source = kanman-1.2.2.tar.gz::https://github.com/sohanemon/kanman/archive/refs/tags/v1.2.2.tar.gz
+	sha256sums = e691f8c153e6896e514ac7f650b50227f351a106e87ea667eb9252d82a69136d
+
+pkgname = kanman
