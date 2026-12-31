@@ -22,17 +22,17 @@ pkgname=(
   ceph-cli
 )
 makedepends=(
-  'bash'           'boost'           'boost-libs'   'cmake'           'coreutils'
-  'cryptsetup'     'curl'            'cython'       'expat'           'fmt'
-  'fuse3'          'gawk'            'gcc-libs'     'git'             'glibc'
-  'gperf'          'gperftools'      'jq'           'junit'           'keyutils'
-  'libaio'         'libatomic_ops'   'libcap'       'libcap-ng'       'libcurl-compat'
-  'libedit'        'libgudev'        'libnl'        'librabbitmq-c'   'librdkafka'
-  'libnbd'         'libutil-linux'   'libuv'        'libxcrypt'       'lua53'
-  'lz4'            'nasm'            'ninja'        'nss'             'oath-toolkit'
-  'openssl-3'      'pkgconf'         'python'       'snappy'          'sqlite'
-  'systemd-libs'   'thrift'          'util-linux'   'xfsprogs'        'zlib'
-  'zstd'
+  'bash'            'boost'           'boost-libs'     'cmake'           'coreutils'
+  'cryptsetup'      'curl'            'cython'         'expat'           'fmt'
+  'fuse3'           'gawk'            'git'            'glibc'           'gperf'
+  'gperftools'      'jq'              'junit'          'keyutils'        'libaio'
+  'libatomic'       'libatomic_ops'   'libcap'         'libcap-ng'       'libcurl-compat'
+  'libedit'         'libgcc'          'libgudev'       'libnbd'          'libnl'
+  'librabbitmq-c'   'librdkafka'      'libstdc++'      'libutil-linux'   'libuv'
+  'libxcrypt'       'lua53'           'lz4'            'nasm'            'ninja'
+  'nss'             'oath-toolkit'    'openssl-3'      'pkgconf'         'python'
+  'snappy'          'sqlite'          'systemd-libs'   'thrift'          'util-linux'
+  'xfsprogs'        'zlib'            'zstd'
 
   'python-bcrypt'     'python-cherrypy'  'python-coverage'     'python-dateutil'  'python-jinja'
   'python-packaging'  'python-pecan'     'python-prettytable'  'python-pyjwt'     'python-pyopenssl'
@@ -655,7 +655,8 @@ package_ceph-common() {
 package_ceph-compressor() {
   pkgdesc='Ceph Storage compressor libs'
   depends=(
-    'gcc-libs' 'lz4' 'snappy' 'zlib' 'zstd'
+    'libatomic'   'libgcc'   'libstdc++'   'lz4'   'snappy'
+    'zlib'        'zstd'
   )
 
   mv __pkg__/$pkgname/* "$pkgdir"
@@ -665,7 +666,7 @@ package_ceph-compressor() {
 package_ceph-crypto() {
   pkgdesc='Ceph Storage crypto libs'
   depends=(
-    'gcc-libs' 'openssl-3'
+    'libatomic' 'libgcc' 'libstdc++' 'openssl-3' 
   )
 
   mv __pkg__/$pkgname/* "$pkgdir"
@@ -675,7 +676,7 @@ package_ceph-crypto() {
 package_ceph-erasure() {
   pkgdesc='Ceph Storage erasure coding libs'
   depends=(
-    'gcc-libs'
+    'libatomic' 'libgcc' 'libstdc++'  
   )
 
   mv __pkg__/$pkgname/* "$pkgdir"
@@ -702,7 +703,7 @@ package_ceph-rados() {
   depends=(
     "librados=${__version}"
 
-    'gcc-libs'
+    'libatomic' 'libgcc' 'libstdc++'
   )
 
   mv __pkg__/$pkgname/* "$pkgdir"
