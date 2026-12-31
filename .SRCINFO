@@ -1,0 +1,24 @@
+pkgbase = folio-agent-bin
+	pkgdesc = Privacy-first, offline document intelligence and local AI agent
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/agapa-co/FolioAgent
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = gtk3
+	depends = libsecret
+	depends = xz
+	depends = glib2
+	depends = glibc
+	depends = gcc-libs
+	optdepends = vulkan-icd-loader: Vulkan GPU acceleration for local GGUF LLM inference
+	optdepends = tesseract: system Tesseract OCR engine
+	provides = folio-agent
+	conflicts = folio-agent
+	conflicts = folio-agent-git
+	options = !strip
+	options = !debug
+	source = folio-agent-bin-1.0.0.tar.gz::https://github.com/agapa-co/FolioAgent/releases/download/v1.0.0/FolioAgent-v1.0.0-linux-x64.tar.gz
+	sha256sums = 6858815c96543088f1c1f837e5b7226b5b53cc1b21732fa76502b59b4960ea96
+
+pkgname = folio-agent-bin
