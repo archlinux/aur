@@ -2,8 +2,8 @@
 # Contributor: Vincent Långström <vincent dot langstrom at gmail dot com>
 
 pkgname=furmark
-pkgver=2.11.0.4
-pkgrel=3
+pkgver=2.12.0
+pkgrel=1
 pkgdesc='Lightweight but intensive GPU stress test and benchmarking tool for OpenGL and Vulkan'
 arch=('x86_64' 'aarch64')
 url='https://www.geeks3d.com/furmark/v2/'
@@ -13,10 +13,10 @@ optdepends=('vulkan-driver: Vulkan benchmark support')
 makedepends=('7zip')
 source=('furmark-gui.desktop' 'https://geeks3d.com/furmark/i/20240220-furmark-logo-02.png')
 source_x86_64=("https://gpumagick.com/downloads/files/2026/fm2/FurMark_${pkgver}_linux64.7z")
-source_aarch64=("https://gpumagick.com/downloads/files/2026/fm2/FurMark_${pkgver}_arm64.7z")
+source_aarch64=("https://gpumagick.com/downloads/files/2026/fm2/FurMark_2.11.0.4_arm64.7z")
 sha256sums=('5debb3a66411da54f1ab12b5ceb36d10698312f2d401541c63c647be786ef3f8'
             '12a8564204c4985ff601ca83c601adaf69b948c62ea76f213c4848eacb05c3b8')
-sha256sums_x86_64=('265e6e3b06e5cb1311f3f1eeb942d347d261c809acbf4d9c5b84e8ed470a1cac')
+sha256sums_x86_64=('f9ef1b5841ec6157e68c96ab51735fd97761fadd424afc0f661fb82663f3b3c8')
 sha256sums_aarch64=('1e1c713475d094d1d7baf6988ac2afe15862bf4bbbc2de8f6f3744535f37dd6a')
 
 package(){
