@@ -1,0 +1,16 @@
+pkgbase = spirv-cross-lwpe
+	pkgdesc = SPIRV-Cross patched for Wallpaper Engine shader leniency (lwpe-ng)
+	pkgver = 1.4.370.0
+	pkgrel = 1
+	url = https://github.com/AakrishtSP/lwpe-ng
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cmake
+	options = staticlibs
+	options = !lto
+	source = spirv-cross-1.4.370.0.tar.gz::https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz
+	source = spirv-cross-lwpe.patch::https://raw.githubusercontent.com/AakrishtSP/lwpe-ng/a491f8d1278c97e25e91459896b7063e127e636d/patches/spirv-cross-lwpe.patch
+	sha256sums = b18cbcbc564ba21853e2d77956de949157cf70cf50928a7f97a5287e70494093
+	sha256sums = 94fe0e3e7c7b5e96e99c45f8829faf5ac0ad23b5e7397cedaf045b633a47bdd9
+
+pkgname = spirv-cross-lwpe
