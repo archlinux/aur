@@ -1,7 +1,7 @@
 # Maintainer: ivlev.dev <ai@itegroup.ru>
 
 pkgname=rustyclam
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Antivirus for Linux desktop powered by ClamAV with real-time and on-access protection"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('GPL-2.0-only' 'Apache-2.0' 'MIT' 'OFL-1.1')
 depends=('clamav' 'wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader' 'glibc' 'gcc-libs')
 makedepends=('cargo' 'rust' 'pkgconf' 'clang' 'cmake' 'vulkan-headers')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ivlev-dev/rustyclam/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cc4af07e5dda7be10a3181704378714b1ade3cb554da3e2b2a8e189eee7232c2')
+sha256sums=('5a30fae59afa32fd3086ea6b1019413c14374c4f5772323cd87513076b43026d')
 
 build() {
   cd "$pkgname-$pkgver"
