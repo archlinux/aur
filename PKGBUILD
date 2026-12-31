@@ -3,13 +3,14 @@ pkgver=7.5.2.2
 # Pinned commits can be found in snap/snapcraft.yaml:
 # https://github.com/telegramdesktop/tdesktop/blob/dev/snap/snapcraft.yaml
 _td_commit=d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
+_tg_owt_commit=3c0cd50d09e268004a9b83702692760da415e3e4
 _tlottie_commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
 _wallet_engine_commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
 _tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
 _tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
 _tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
 _tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
-pkgrel=1
+pkgrel=2
 pkgdesc='An independent Telegram client built with Qt.'
 arch=('x86_64')
 url="https://github.com/NextAlone/Nagram-Qt"
@@ -24,6 +25,7 @@ depends=(
   'kcoreaddons'
   'libavif'
   'libdispatch'
+  'libdrm'
   'libfido2'
   'libgcc'
   'libheif'
@@ -67,15 +69,18 @@ makedepends=(
   'git'
   'glib2-devel'
   'gobject-introspection'
-  'qt6-shadertools'
   'gperf'
-  'libtg_owt'
+  'libepoxy'
+  'libva'
   'microsoft-gsl'
   'ninja'
+  'protobuf'
   'python'
+  'qt6-shadertools'
   'range-v3'
   'tl-expected'
   'vulkan-headers'
+  'yasm'
 )
 optdepends=(
   'crow-translate: translation provider'
@@ -88,6 +93,10 @@ optdepends=(
 source=(
   "git+https://github.com/NextAlone/Nagram-Qt.git#tag=v${pkgver}"
   "git+https://github.com/tdlib/td.git#commit=${_td_commit}"
+  # tg_owt and its submodules
+  "git+https://github.com/desktop-app/tg_owt.git#commit=${_tg_owt_commit}"
+  "git+https://gitlab.com/chromiumsrc/libyuv.git"
+  "git+https://github.com/cisco/sframe.git"
   # Upstream combines all Rust dependencies into a single static archive
   "git+https://github.com/dkaraush/tlottie.git#commit=${_tlottie_commit}"
   "git+https://github.com/i582/wallet-engine.git#commit=${_wallet_engine_commit}"
@@ -142,6 +151,9 @@ source=(
 )
 sha512sums=('c091f50fb221669be0372c8f73b7f7cb847d98a493bd63a7f5473f2d53e9ddcca399350d7daddf6023b8f3e2f1f1e7d90ff05f73d4e6797768dca39236bb1db4'
             'b224a8488ce904af4c9aa03384878811af2fb779aee2bd7daa76acbd3adfd5e0688340e4eea619f069c324397dc0422002526b2f9445c9f3bc0344c767fbbd54'
+            'fd557b4b0d617c7a63ef036c05a024357792ae48ac0d9706876c2f348d570f5016d609593e073ee64f371295957bcd0f83d2013f139dd7d2605e075cc0e23847'
+            'SKIP'
+            'SKIP'
             'a7314f2d08e5a18e83f2d152f7b16f2279e8f43e5825b70f789cd3212d9455067251503dd18c9ae95a6a5ef764467a02aa1b177d196229ed4c9122669c0f95e1'
             '65bcdd86fa48896d4640f813c6e363b96310396ccb14db80539b4eefabe554c732e8771dec25a11b08382a4cd974d04d57e940c887d8e6497c9354edfe2e2f41'
             '412b129e16e9c3eea91d542fc10f8b448a5a733df8fc82f17a9e502dfdd7bd95c0a12dfa6fb1447aec31ff4b440ff0757bf9f01f0351279b2aeeb5ddf9de2be7'
@@ -244,15 +256,22 @@ prepare() {
   git -C Nagram-Qt/Telegram/ThirdParty/widget-sandbox config --local submodule."packages/ios/Sources/CQuickJS/quickjs".url "file://${srcdir}/quickjs"
   git -C Nagram-Qt/Telegram/ThirdParty/widget-sandbox -c protocol.file.allow=always submodule update
 
+  git -C tg_owt rm src/third_party/{abseil-cpp,libsrtp}
+  git -C tg_owt submodule init
+  git -C tg_owt config --local submodule."src/third_party/libyuv".url "file://${srcdir}/libyuv"
+  git -C tg_owt config --local submodule."src/third_party/sframe/src".url "file://${srcdir}/sframe"
+  git -C tg_owt -c protocol.file.allow=always submodule update
+
   local _patches="$srcdir/Nagram-Qt/Telegram/ThirdParty/patches"
 
   # Telegram's wallet bindings depend on the patched wallet-engine API.
-  patch -d wallet-engine -Np1 -i "$_patches/wallet-engine.patch"
-  cargo fetch --locked --manifest-path wallet-engine/bindgen/cpp/bindgen/Cargo.toml --target host-tuple
+  patch -d "$srcdir/wallet-engine" -Np1 -i "$_patches/wallet-engine.patch"
+  cargo fetch --locked --manifest-path "$srcdir/wallet-engine/bindgen/cpp/bindgen/Cargo.toml" --target host-tuple
+
   install -Dm644 "$_patches"/tdesktop_rust/Cargo.{toml,lock} -t tdesktop_rust/
   install -Dm644 tdesktop-rust.lib.rs tdesktop_rust/src/lib.rs
 
-  cd tdesktop_rust
+  cd "$srcdir/tdesktop_rust"
   cargo fetch --locked --target host-tuple
 }
 
@@ -285,6 +304,17 @@ build() {
   cmake --build td/build
   cmake --install td/build
 
+  # Build tg_owt
+  # Upstream stated that only static builds are really supported so that's what we'll do.
+  # https://github.com/desktop-app/tg_owt/issues/75#issuecomment-992061171
+  cmake -S "$srcdir/tg_owt" -B "$srcdir/tg_owt/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX="$srcdir/tg_owt/install" \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_SHARED_LIBS=OFF
+  cmake --build "$srcdir/tg_owt/build"
+  cmake --install "$srcdir/tg_owt/build"
+
   if [[ -n "${MAKEPKG_NAGRAM_DESKTOP_API_ID}" ]] && [[ -n "${MAKEPKG_NAGRAM_DESKTOP_API_HASH}" ]]
   then
   	_api_defines=(-DTDESKTOP_API_ID="${MAKEPKG_NAGRAM_DESKTOP_API_ID}"
@@ -297,6 +327,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX="/usr" \
     -DCMAKE_INSTALL_LIBEXECDIR=lib \
     -Dtde2e_DIR="$PWD/td/install/lib/cmake/tde2e" \
+    -Dtg_owt_DIR="$srcdir/tg_owt/install/lib/cmake/tg_owt" \
     -DCMAKE_PREFIX_PATH="$PWD/tdesktop_rust/install" \
     -DCMAKE_BUILD_TYPE=None \
     -DDESKTOP_APP_USE_PACKAGED_FONTS=ON \
