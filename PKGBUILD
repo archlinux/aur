@@ -2,22 +2,23 @@
 # Contributor: Liam Timms <timms5000 gmail.com>
 _localname=afni_atlases_dist
 pkgname=afni-atlases
-pkgver=2.02
+pkgver=2.03
 pkgrel=1
 pkgdesc="Collection of atlases for use in AFNI"
 arch=("any")
 url="http://afni.nimh.nih.gov"
-license=('custom')
+license=('CC-BY-4.0 AND LicenseRef-AFNI-PublicDomain AND LicenseRef-MNI-McGill')
 depends=()
 optdepends=("afni")
 source=("https://afni.nimh.nih.gov/pub/dist/atlases/afni_atlases_dist.tgz"
         "LICENSE::https://afni.nimh.nih.gov/pub/dist/src/README.copyright")
-sha256sums=('e6c2f83eb630ff8e5626fe43c4d43292305c040592491cb5751ce65b4a34af63'
+sha256sums=('41b808b5f4e502ebdbfd7b0a0a684abdd0966476b634f7ee48c2289fbf6ac36f'
             '86d6a552038e50f15b618c16322cbb342d6c359cd77f3d9c826c220b7542e8e7')
 
-pkgver () {
-    cd $srcdir/$_localname
-    tail -n 1 AFNI_atlases_history.txt | cut -f 1 -d ' '
+pkgver() {
+    cd "$srcdir/$_localname"
+    awk '/^[0-9]+(\.[0-9]+)+([ \t\r]|$)/ { sub(/\r$/, "", $1); print $1; found=1; exit }
+         END { exit !found }' AFNI_atlases_version.txt
 }
 
 package() {

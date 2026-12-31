@@ -1,14 +1,14 @@
 pkgbase = afni-atlases
 	pkgdesc = Collection of atlases for use in AFNI
-	pkgver = 2.02
+	pkgver = 2.03
 	pkgrel = 1
 	url = http://afni.nimh.nih.gov
 	arch = any
-	license = custom
+	license = CC-BY-4.0 AND LicenseRef-AFNI-PublicDomain AND LicenseRef-MNI-McGill
 	optdepends = afni
 	source = https://afni.nimh.nih.gov/pub/dist/atlases/afni_atlases_dist.tgz
 	source = LICENSE::https://afni.nimh.nih.gov/pub/dist/src/README.copyright
-	sha256sums = e6c2f83eb630ff8e5626fe43c4d43292305c040592491cb5751ce65b4a34af63
+	sha256sums = 41b808b5f4e502ebdbfd7b0a0a684abdd0966476b634f7ee48c2289fbf6ac36f
 	sha256sums = 86d6a552038e50f15b618c16322cbb342d6c359cd77f3d9c826c220b7542e8e7
 
 pkgname = afni-atlases
