@@ -6,7 +6,7 @@ _appname=${_gitname%-cli}
 pkgname=${_gitname}-bin
 pkgdesc="CLI tool for saving a faithful copy of a complete web page in a single HTML file"
 
-pkgver=2.42.2
+pkgver=2.43.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('fcdacdde376d9996cc13f276f4a8ff6cd41a1ed294517fd24e2d4d4ed4306749'
             '8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('54d77b626a0a9548b79b7230c49a9d6445e5901f1fe050bf80ac8c499122de90')
-sha256sums_aarch64=('9b3702a7d27639ba84590d88bf943b706f411e032a88dc7ff83252570a435890')
+sha256sums_x86_64=('074f43d973472504c8cbac78230eafda9c5295f02b5da4665a6aa4b09e92362c')
+sha256sums_aarch64=('6fdd4b0d06ece99adcf584c520927e11dc9b27bc9fd3492abbd57821f1b887f0')
 
 
 package() {
