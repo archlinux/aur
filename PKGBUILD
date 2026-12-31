@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=postybirb-bin
 _pkgname=PostyBirb
-pkgver=4.1.13
+pkgver=4.1.14
 _electronversion=42
 pkgrel=1
 pkgdesc="An application that helps artists post art and other multimedia to multiple websites more quickly."
@@ -28,10 +28,10 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-deb-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-deb-amd64.deb")
 sha256sums=('f549ac630b1a4e0e8a80ae21c37d1c7d63f00e1cd155d5f747a5315b54ae2e31'
-            '6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
-            '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('86a04ff896645bcb885eea798980f3f184d3cfcba2fc993784bae3effa6ba9b0')
-sha256sums_x86_64=('d91fbc4d11530f9ebdb8ab1fa716df453a4726cd84ebc3e98a6cb0fc9777b969')
+			'6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
+			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
+sha256sums_aarch64=('7e45bd45e5bed4d3ec74723abd40d60099b5778a15dbea8a42adb33003f96f2d')
+sha256sums_x86_64=('80fcb0bf495b828c1c55027926172d13be769243a7cbcde0fa136dcdb288ea93')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
