@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=dardo-bin
-pkgver=0.5.10
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Computer-use agent that carries out typed tasks with your mouse and keyboard, via Claude Code or a model of your own"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('dardo')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/manurueda/dardo/releases/download/v${pkgver}/Dardo-for-Linux.tar.gz"
         "dardo-${pkgver}.svg::https://raw.githubusercontent.com/manurueda/dardo/v${pkgver}/linux/packaging/dardo.svg")
-sha256sums=('eaafc048b6937aff584aab453f5873e0b2053d358a23004455cc62e0c55b863d'
+sha256sums=('393a8226038d9738e009c79ce04199ff9dee5c186678cae0a4f91a6aedddefbe'
             '332329890c762c592ecc1a08f748246cf9fd8534147a397a0131e41025cc9318')
 
 package() {
