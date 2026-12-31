@@ -11,7 +11,7 @@
 # New version: ../publish.sh (pkgver, updpkgsums, makepkg --printsrcinfo > .SRCINFO, push to the AUR)
 
 pkgname=hydra64
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Chess databases, engine analysis, play against an engine and engine tournaments"
 arch=('x86_64')
@@ -23,7 +23,7 @@ conflicts=('hydra64-bin')
 _ads=5.1.1
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Antidote1911/Hydra64/archive/refs/tags/v$pkgver.tar.gz"
         "qt-advanced-docking-system-$_ads.tar.gz::https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System/archive/refs/tags/v$_ads.tar.gz")
-sha256sums=('1a388f679da267e6ac2d76bf121bb0f5bc5372a37171f67b472cb7c0c704872c'
+sha256sums=('c402847d4fa3743cd8070e2a92b7aabb8b029b41349a034e5cbae8b4ff49630a'
             '9ce947acbb1984946f9145c976e42e6984f99b98fb414dd7354a290af6d4ff04')
 
 prepare() {
