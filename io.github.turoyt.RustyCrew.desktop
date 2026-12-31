@@ -2,7 +2,9 @@
 Type=Application
 Name=RustyCrew
 GenericName=Coding agents
+GenericName[fr]=Agents de code
 Comment=Run a crew of coding agents
+Comment[fr]=Dirigez une équipe d’agents de code
 Exec=rustycrew-desktop
 Icon=io.github.turoyt.RustyCrew
 Terminal=false
