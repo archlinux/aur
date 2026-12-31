@@ -2,7 +2,7 @@
 
 pkgname=pcl-me-bin
 pkgver=1.0.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Cross-platform Minecraft launcher based on Plain Craft Launcher'
 arch=('x86_64' 'aarch64')
 url='https://github.com/TheUnknownThing/PCL-ME'
@@ -28,9 +28,9 @@ options=('!strip')
 _tag="v${pkgver/beta./-beta.}"
 source=(
   'pcl-me.desktop'
-  "pcl-me.png::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/src/PCL.Frontend.Avalonia/Assets/icon.png"
-  "LICENSE::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/LICENSE"
-  "FRONTEND-LICENSE::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/src/PCL.Frontend.Avalonia/LICENSE"
+  "pcl-me-${_tag}.png::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/src/PCL.Frontend.Avalonia/Assets/icon.png"
+  "pcl-me-${_tag}-LICENSE::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/LICENSE"
+  "pcl-me-${_tag}-FRONTEND-LICENSE::https://raw.githubusercontent.com/TheUnknownThing/PCL-ME/${_tag}/src/PCL.Frontend.Avalonia/LICENSE"
 )
 source_x86_64=("PCL-ME-linux-x64-${_tag}.tar.gz::https://github.com/TheUnknownThing/PCL-ME/releases/download/${_tag}/PCL-ME-linux-x64.tar.gz")
 source_aarch64=("PCL-ME-linux-arm64-${_tag}.tar.gz::https://github.com/TheUnknownThing/PCL-ME/releases/download/${_tag}/PCL-ME-linux-arm64.tar.gz")
@@ -46,7 +46,7 @@ sha256sums_aarch64=('549206ff7fce99dc000df605f21f25ca1001ddc0d27517e242a7484a54b
 package() {
   install -Dm755 "${srcdir}/PCL-ME" "${pkgdir}/usr/bin/pcl-me"
   install -Dm644 "${srcdir}/pcl-me.desktop" "${pkgdir}/usr/share/applications/pcl-me.desktop"
-  install -Dm644 "${srcdir}/pcl-me.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/pcl-me.png"
-  install -Dm644 "${srcdir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 "${srcdir}/FRONTEND-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/FRONTEND-LICENSE"
+  install -Dm644 "${srcdir}/pcl-me-${_tag}.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/pcl-me.png"
+  install -Dm644 "${srcdir}/pcl-me-${_tag}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "${srcdir}/pcl-me-${_tag}-FRONTEND-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/FRONTEND-LICENSE"
 }
