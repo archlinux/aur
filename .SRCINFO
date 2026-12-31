@@ -1,6 +1,6 @@
 pkgbase = lurviko
 	pkgdesc = Qt Quick file manager with media libraries, cloud storage and an encrypted vault
-	pkgver = 1.7.4
+	pkgver = 1.7.5
 	pkgrel = 1
 	url = https://github.com/G-grbz/Lurviko
 	install = lurviko.install
@@ -67,8 +67,10 @@ pkgbase = lurviko
 	optdepends = avahi: finding SSH/SFTP servers on the local network
 	optdepends = kio-admin: authenticated administrator locations
 	optdepends = polkit: administrator authentication for permissions, Samba password and share status
+	optdepends = bluedevil: sending files via Bluetooth
+	optdepends = bluez-obex: file transfer service required for sending via Bluetooth
 	optdepends = xdg-desktop-portal: optional system-wide native Open/Save dialogs
-	source = Lurviko-1.7.4-1.tar::https://github.com/G-grbz/Lurviko/releases/download/v1.7.4/Lurviko-1.7.4.tar
-	sha256sums = ff105a584f8bf191a258fb70dc16f47099eb4c54f95cfcd10a218a766543cc8d
+	source = Lurviko-1.7.5-1.tar::https://github.com/G-grbz/Lurviko/releases/download/v1.7.5/Lurviko-1.7.5.tar
+	sha256sums = 2321c410ec45b818e8a06562841ad12bb25d2187be1e67ca9c7891e77d9ea9d9
 
 pkgname = lurviko
