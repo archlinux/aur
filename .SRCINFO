@@ -1,6 +1,6 @@
 pkgbase = sonarr-develop-bin
 	pkgdesc = Smart PVR for newsgroup and torrent users (develop branch)
-	pkgver = 5.0.0.3190
+	pkgver = 5.0.0.3250
 	pkgrel = 1
 	url = https://sonarr.tv
 	install = sonarr.install
@@ -40,11 +40,11 @@ pkgbase = sonarr-develop-bin
 	sha256sums = a5fc162aeafb2c6322176db736a503047a39f2740eea4dead05438ed47187fbd
 	sha256sums = 00141d4cbf34daa6d91b26179d4847ec970e2767382e18fdf9af2ec84a0ff43e
 	sha256sums = d6b18a83dd9c213470d984f71ddcefcd64d12bb87f68225cc4ebf5fa4a831703
-	source_x86_64 = Sonarr.develop.5.0.0.3190.linux-x64.tar.gz::https://services.sonarr.tv/v1/update/develop/download?version=5.0.0.3190&os=linux&runtime=netcore&arch=x64
-	sha256sums_x86_64 = 85d6ad119baea84cafa58e12ed3b32c45d83d3c5c285aa9f8ac6bfdf703f843b
-	source_aarch64 = Sonarr.develop.5.0.0.3190.linux-arm64.tar.gz::https://services.sonarr.tv/v1/update/develop/download?version=5.0.0.3190&os=linux&runtime=netcore&arch=arm64
-	sha256sums_aarch64 = 68ebab67726e27c53a99928239486431c5505add992e9960e5b0c0d95551c0a2
-	source_armv7h = Sonarr.develop.5.0.0.3190.linux-arm.tar.gz::https://services.sonarr.tv/v1/update/develop/download?version=5.0.0.3190&os=linux&runtime=netcore&arch=arm
-	sha256sums_armv7h = c9ae32692d3c67ba072da4f600260817eb39b6a832cb33cb0ee660b5d7d76561
+	source_x86_64 = Sonarr.develop.5.0.0.3250.linux-x64.tar.gz::https://services.sonarr.tv/v1/update/develop/download?version=5.0.0.3250&os=linux&runtime=netcore&arch=x64
+	sha256sums_x86_64 = ff192678c9d9b2ef06835568cdda0376d371a2b98cc5a4e039e35ec86ce077a7
+	source_aarch64 = Sonarr.develop.5.0.0.3250.linux-arm64.tar.gz::https://services.sonarr.tv/v1/update/develop/download?version=5.0.0.3250&os=linux&runtime=netcore&arch=arm64
+	sha256sums_aarch64 = 10cbdf4bfeb946dfdf2b790e3273e034051d45f6cdb1c15c666fa637498767c1
+	source_armv7h = Sonarr.develop.5.0.0.3250.linux-arm.tar.gz::https://services.sonarr.tv/v1/update/develop/download?version=5.0.0.3250&os=linux&runtime=netcore&arch=arm
+	sha256sums_armv7h = 9d886a05c82f60253931c8ac335d40ebee25008a675af17a1fe90ccb54d2b41b
 
 pkgname = sonarr-develop-bin

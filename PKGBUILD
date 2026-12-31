@@ -5,7 +5,7 @@
 # Helpful URL: https://services.sonarr.tv/v1/releases
 
 pkgname=sonarr-develop-bin
-pkgver=5.0.0.3190
+pkgver=5.0.0.3250
 pkgrel=1
 pkgdesc='Smart PVR for newsgroup and torrent users (develop branch)'
 arch=(x86_64 aarch64 armv7h)
@@ -53,9 +53,9 @@ sha256sums=('1a609451c6de4fe0f03c8019e2232b04a552bea98e5863f7e49bba9f00ed05ba'
             'a5fc162aeafb2c6322176db736a503047a39f2740eea4dead05438ed47187fbd'
             '00141d4cbf34daa6d91b26179d4847ec970e2767382e18fdf9af2ec84a0ff43e'
             'd6b18a83dd9c213470d984f71ddcefcd64d12bb87f68225cc4ebf5fa4a831703')
-sha256sums_x86_64=('85d6ad119baea84cafa58e12ed3b32c45d83d3c5c285aa9f8ac6bfdf703f843b')
-sha256sums_aarch64=('68ebab67726e27c53a99928239486431c5505add992e9960e5b0c0d95551c0a2')
-sha256sums_armv7h=('c9ae32692d3c67ba072da4f600260817eb39b6a832cb33cb0ee660b5d7d76561')
+sha256sums_x86_64=('ff192678c9d9b2ef06835568cdda0376d371a2b98cc5a4e039e35ec86ce077a7')
+sha256sums_aarch64=('10cbdf4bfeb946dfdf2b790e3273e034051d45f6cdb1c15c666fa637498767c1')
+sha256sums_armv7h=('9d886a05c82f60253931c8ac335d40ebee25008a675af17a1fe90ccb54d2b41b')
 
 package() {
   install -dm755 "${pkgdir}/usr/lib/sonarr/bin"
