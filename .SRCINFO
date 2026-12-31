@@ -1,7 +1,7 @@
 pkgbase = vitetris
 	pkgdesc = Virtual terminal *tris clone
 	pkgver = 0.59.1
-	pkgrel = 3
+	pkgrel = 4
 	url = http://victornils.net/tetris
 	arch = i686
 	arch = x86_64

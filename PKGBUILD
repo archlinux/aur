@@ -5,7 +5,7 @@
 
 pkgname=vitetris
 pkgver=0.59.1
-pkgrel=3
+pkgrel=4
 pkgdesc="Virtual terminal *tris clone"
 arch=('i686' 'x86_64')
 url="http://victornils.net/tetris"
@@ -30,6 +30,9 @@ prepare() {
 # Change configuration file to a standard one:
   sed -i 's|#define CONFIG_FILENAME ".vitetris"|#define CONFIG_FILENAME ".config/vitetris"|' src/config2.h
   sed -i 's|ctime(&t)|"%s", &|' src/netw/gameserver.c
+
+# Fix binary name in desktop file:
+  sed -i 's|^Exec=tetris |Exec=vitetris |' ${pkgname}.desktop
 }
 
 build() {
