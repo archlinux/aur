@@ -1,15 +1,25 @@
 version = 1
 
 [[annotations]]
-path = ["**"]
-SPDX-FileCopyrightText = "Upstream / package maintainer"
-SPDX-License-Identifier = "LicenseRef-Proprietary"
-
-[[annotations]]
 path = [
     "PKGBUILD",
+    "README.md",
+    "keys/**",
     ".SRCINFO",
+    ".gitignore",
+    ".nvchecker.toml",
+    "*.install",
+    "*.sysusers",
+    "*sysusers.conf",
+    "*.tmpfiles",
+    "*tmpfiles.conf",
+    "*.logrotate",
+    "*.pam",
+    "*.service",
+    "*.socket",
+    "*.timer",
+    "*.desktop",
+    "*.hook",
 ]
-precedence = "override"
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
