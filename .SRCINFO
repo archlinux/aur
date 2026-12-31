@@ -1,6 +1,6 @@
 pkgbase = fmradio-bin
 	pkgdesc = An FM radio demodulator and RDS decoder in pure Rust
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/xoolive/desperado
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = fmradio-bin
 	depends = alsa-lib
 	provides = fmradio
 	conflicts = fmradio
-	source_x86_64 = fmradio-0.6.0-x86_64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/desperado/releases/download/v0.6.0/fmradio-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = e58b9b09ccb3e4eeafabf08e46034cdfbfbf4f671d52ce8bc2d0a7d572323765
-	source_aarch64 = fmradio-0.6.0-aarch64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/desperado/releases/download/v0.6.0/fmradio-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = bb617001faf267658bebb4f157b14a51861f6762ea49b5b833ec666ead1d1ac6
+	source_x86_64 = fmradio-0.7.0-x86_64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/desperado/releases/download/v0.7.0/fmradio-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 81e9d17e0048e323db589ef5e2e4c49951ac150284255fcc9f66571ffa51fd1d
+	source_aarch64 = fmradio-0.7.0-aarch64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/desperado/releases/download/v0.7.0/fmradio-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = f166e858fc693ff51c6cf34cde6b00335557c3206017707c68b19504ca63a375
 
 pkgname = fmradio-bin
