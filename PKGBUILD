@@ -1,7 +1,7 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 _pkgname=simaur
 pkgname=simaur-git
-pkgver=0.1.0.r53.g1ae2a48
+pkgver=0.1.0.r62.g19b84ab
 pkgrel=1
 pkgdesc='Installs packages from the AUR and the repositories, for scripts and by hand'
 arch=('x86_64')
