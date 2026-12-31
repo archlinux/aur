@@ -1,7 +1,7 @@
 # Maintainer: Damian Höster <damian.hoester@posteo.de>
 
 pkgname=ansi
-pkgver=3.0.1
+pkgver=4.2.0
 pkgrel=1
 pkgdesc='ANSI escape codes in pure bash - change text color, position cursor, and more'
 arch=(any)
@@ -9,7 +9,7 @@ url=https://github.com/fidian/ansi
 license=(LicenseRef-MIT-custom)
 depends=(bash)
 source=($pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz)
-sha256sums=(8dae1314d98a015d4d64fd2a99895700138756f2b456baea7cf1d6dd3ccf1261)
+sha256sums=(6d5b8a6708edc6961ba30a579ebc1b358eaf480d37d657afbbbbc39e5004fce2)
 
 package() {
   cd $pkgname-$pkgver
