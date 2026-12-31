@@ -1,7 +1,7 @@
 # Maintainer: beefsizzle <291534302+beefsizzle@users.noreply.github.com>
 
 pkgname=cyclorama
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Color-cycling wallpapers for Wayland'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 optdepends=('wl-clipboard: copy pictures for a chatbot from the list')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d967de23ff4fc403d45417163227aacf5172daac6c6fc84a4eeb6c34ae4f7a53')
+sha256sums=('e610926d91a31c5b30a842c410c4edbc1944ecddc27d7ce9bd1d5df812f8d7f7')
 
 prepare() {
     cd "$pkgname-$pkgver"
