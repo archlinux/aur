@@ -1,18 +1,18 @@
 # Maintainer: Nomadcxx <noovie@gmail.com>
 pkgname=sysc-compositor-git
-pkgver=0.1.0.r0.g8fb0ee8
+pkgver=0.2.0.r0.gde1b97a
 pkgrel=1
 pkgdesc="A scrollable-tiling Wayland compositor built in Go (development version)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Nomadcxx/sysc-compositor"
 license=('GPL-3.0-or-later')
-depends=('wlroots0.20' 'scenefx' 'libpipewire' 'libinput' 'libxkbcommon' 'wayland'
+depends=('wlroots0.20' 'scenefx-sysc>=0.5.sysc2' 'libpipewire' 'libinput' 'libxkbcommon' 'wayland'
          'pixman' 'libdrm' 'dbus' 'xkeyboard-config')
 makedepends=('go>=1.26.4' 'wayland-protocols' 'pkgconf' 'git')
 optdepends=('xwayland-satellite: X11 applications'
-            'xdg-desktop-portal-gnome: screencasting and screenshots'
+            'xdg-desktop-portal-gnome: screencasting, screenshots and global shortcuts'
             'xdg-desktop-portal-gtk: file pickers and settings'
-            'sysc-shell: bar, launcher and the rest of the sysc desktop')
+            'sysc-shell>=0.5.0: desktop shell and global shortcut approval')
 provides=('sysc-compositor')
 conflicts=('sysc-compositor')
 install="${pkgname}.install"
