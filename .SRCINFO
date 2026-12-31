@@ -1,17 +1,18 @@
 pkgbase = openssh-askpass
 	pkgdesc = A plasma-like passphrase dialog for ssh
 	pkgver = 2.1.0
-	pkgrel = 6
+	pkgrel = 7
 	url = http://hugo.pereira.free.fr/software/index.php?page=package&package_list=software_list_qt4&package=openssh-askpass&full=0
 	install = openssh-askpass.install
 	arch = x86_64
 	license = GPL-2.0-or-later
 	makedepends = cmake
-	depends = gcc-libs
+	depends = openssh
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = libx11
 	depends = libxcb
-	depends = openssh
 	depends = qt5-base
 	depends = qt5-svg
 	depends = qt5-x11extras

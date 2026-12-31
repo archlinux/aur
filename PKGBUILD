@@ -5,22 +5,23 @@
 
 pkgname=openssh-askpass
 pkgver=2.1.0
-pkgrel=6
+pkgrel=7
 pkgdesc='A plasma-like passphrase dialog for ssh'
 arch=(x86_64)
 url='http://hugo.pereira.free.fr/software/index.php?page=package&package_list=software_list_qt4&package=openssh-askpass&full=0'
 license=('GPL-2.0-or-later')
 depends=(
-  gcc-libs
-  glibc
-  libx11
-  libxcb
   openssh
-  qt5-base
-  qt5-svg
-  qt5-x11extras
-  xcb-util-keysyms
-  zlib
+  glibc            # libc.so.6
+  libgcc           # libgcc_s.so.1
+  libstdc++        # libstdc++.so.6
+  libx11           # libX11-xcb.so.1
+  libxcb           # libxcb.so.1, libxcb-shape.so.0
+  qt5-base         # libQt5Core.so.5, libQt5Gui.so.5, libQt5Widgets.so.5, libQt5Xml.so.5
+  qt5-svg          # libQt5Svg.so.5
+  qt5-x11extras    # libQt5X11Extras.so.5
+  xcb-util-keysyms # libxcb-keysyms.so.1
+  zlib             # libz.so.1
 )
 makedepends=(cmake)
 provides=(x11-ssh-askpass)
