@@ -15,8 +15,7 @@ pkgdesc="Reference, targeting and text-only NuGet packages of .NET's source buil
 arch=(any)
 url='https://github.com/dotnet/source-build-assets'
 license=(MIT)
-# Arcade, the MSBuild SDKs and ILAsm come from the source-built .NET $_dotnetsdkver, which Arch Linux's
-# current one provides
+# Arcade, the MSBuild SDKs and ILAsm come from the source-built .NET $_dotnetsdkver
 makedepends=(
   "dotnet-sdk-$_dotnetsdkver"
   "dotnet-source-built-artifacts-$_dotnetsdkver"
@@ -94,7 +93,7 @@ prepare() {
   # Besides Arcade and the tools, some reference packages restore their dependencies from there, like
   # in the VMR (e.g. Newtonsoft.Json for NuGet.Packaging)
   mkdir -p nuget-local
-  bsdtar -xf /usr/share/dotnet/source-built-artifacts/Private.SourceBuilt.Artifacts."$_dotnetsdkver".*.tar.gz -C nuget-local '*.nupkg'
+  bsdtar -xf /usr/share/dotnet/source-built-artifacts-"$_dotnetsdkver"/Private.SourceBuilt.Artifacts."$_dotnetsdkver".*.tar.gz -C nuget-local '*.nupkg'
 
   cd "source-build-assets-$_commit" || exit
   # The installed SDK and the Arcade of the source-built .NET, instead of the versions upstream pins
