@@ -1,6 +1,6 @@
 pkgbase = dragonfly-bin
 	pkgdesc = Dragonfly is a modern in-memory datastore, fully compatible with Redis and Memcached APIs
-	pkgver = 2.2.1
+	pkgver = 2.2.3
 	pkgrel = 1
 	url = https://dragonflydb.io/
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = dragonfly-bin
 	sha256sums = ac7e5bfbf6e33de1140e1804374ca1e01c2b86215daf75b532d00bcdc04355ee
 	sha256sums = 1fc7b7cd3da8d9efc427b78116274a5c801feb5652b86a339521c2ab729e19be
 	sha256sums = c2390e6ea09e629450946fb2c8b9875c447e7034c5174dd3e0286d6f9410003b
-	source_x86_64 = dragonfly-2.2.1-x86_64.tgz::https://github.com/dragonflydb/dragonfly/releases/download/v2.2.1/dragonfly-x86_64.tar.gz
-	sha256sums_x86_64 = 1a2aa305387a8797218a8824be7d3af9f77961479f41c1453bc16fbc5aa3c88b
-	source_aarch64 = dragonfly-2.2.1-aarch64.tgz::https://github.com/dragonflydb/dragonfly/releases/download/v2.2.1/dragonfly-aarch64.tar.gz
-	sha256sums_aarch64 = 0cf7cb578a017235806ee7fd1e1ea35fce35c97817279cb720db378cb75451db
+	source_x86_64 = dragonfly-2.2.3-x86_64.tgz::https://github.com/dragonflydb/dragonfly/releases/download/v2.2.3/dragonfly-x86_64.tar.gz
+	sha256sums_x86_64 = de0663978b72c3766c3778282c75a6a6d52c4a15e639e8aac299f05f14464442
+	source_aarch64 = dragonfly-2.2.3-aarch64.tgz::https://github.com/dragonflydb/dragonfly/releases/download/v2.2.3/dragonfly-aarch64.tar.gz
+	sha256sums_aarch64 = bb863256adc1fd58d7352925a1892bb0eb3a455e75ba37d73b3e1706609e82de
 
 pkgname = dragonfly-bin
