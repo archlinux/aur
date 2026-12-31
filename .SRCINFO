@@ -1,6 +1,6 @@
 pkgbase = spaceknife-bin
 	pkgdesc = A modern cross-platform disk usage analyzer with a live treemap.现代化的跨平台硬盘占用分析工具，实时树图
-	pkgver = 0.3.7
+	pkgver = 0.3.8
 	pkgrel = 1
 	url = https://spaceknife.kaltsit.dev
 	arch = aarch64
@@ -13,16 +13,16 @@ pkgbase = spaceknife-bin
 	depends = webkit2gtk-4.1
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = spaceknife=0.3.7
+	provides = spaceknife=0.3.8
 	conflicts = spaceknife
 	options = !emptydirs
-	source = spaceknife-0.3.7.png::https://raw.githubusercontent.com/DuskXi/SpaceKnife/v0.3.7/site/public/icon-512.png
+	source = spaceknife-0.3.8.png::https://raw.githubusercontent.com/DuskXi/SpaceKnife/v0.3.8/site/public/icon-512.png
 	source = spaceknife.sh
 	sha256sums = fe565afa07a5cc5977f66594f3942f9019b19edcddd94f3984b00cd3dfd607bc
 	sha256sums = ce404a41eba50acbb5f4907faea65314f909695b14e81e20aad4e5691dd79e8a
-	source_aarch64 = spaceknife-0.3.7-aarch64.tar.gz::https://github.com/DuskXi/SpaceKnife/releases/download/v0.3.7/SpaceKnife-0.3.7-linux-arm64-tauri.tar.gz
-	sha256sums_aarch64 = 2b80d99e2d5e9ce7579f0d1b9d8fcafcd7a03b1445f3bb7eed5280fe1b0a4e95
-	source_x86_64 = spaceknife-0.3.7-x86_64.tar.gz::https://github.com/DuskXi/SpaceKnife/releases/download/v0.3.7/SpaceKnife-0.3.7-linux-x64-tauri.tar.gz
-	sha256sums_x86_64 = d4bf26d247b85c411e2ff465174519cb8939fa57f30f022b91987ffddfb320f8
+	source_aarch64 = spaceknife-0.3.8-aarch64.tar.gz::https://github.com/DuskXi/SpaceKnife/releases/download/v0.3.8/SpaceKnife-0.3.8-linux-arm64-tauri.tar.gz
+	sha256sums_aarch64 = 2293561491a8157fe61d05ecdf36ff094819f1c7246ec790ff7f7c9ee1ddcdc5
+	source_x86_64 = spaceknife-0.3.8-x86_64.tar.gz::https://github.com/DuskXi/SpaceKnife/releases/download/v0.3.8/SpaceKnife-0.3.8-linux-x64-tauri.tar.gz
+	sha256sums_x86_64 = 502daab3fa0d0fecbf6addfc315397e79420e20cdc9c3d273857e31b4830270c
 
 pkgname = spaceknife-bin
