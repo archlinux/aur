@@ -22,9 +22,9 @@ post_remove() {
     echo "  -> Reloading systemd daemon..."
     systemctl daemon-reload >/dev/null 2>&1 || true
 
-    # clean up the passwordless sudo files
-    if [ -f /etc/sudoers.d/ryzenadj-gtk ] || [ -f /etc/sudoers.d/ryzenadj-gtk-user ]; then
-        echo "  -> Removing sudoers drop-in..."
-        rm -f /etc/sudoers.d/ryzenadj-gtk /etc/sudoers.d/ryzenadj-gtk-user
+    # clean up any runtime created per user sudoers file (pacman removes /etc/sudoers.d/ryzenadj-gtk)
+    if [ -f /etc/sudoers.d/ryzenadj-gtk-user ]; then
+        echo "  -> Removing user sudoers config..."
+        rm -f /etc/sudoers.d/ryzenadj-gtk-user
     fi
 }

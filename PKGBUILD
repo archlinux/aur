@@ -1,32 +1,36 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=ryzenadj-gtk
-pkgver=1.9.3
+pkgver=1.9.4
 pkgrel=1
 
-pkgdesc="A modern, polished GTK4/Libadwaita graphical wrapper for ryzenadj (AMD power management adjustment tool)."
+pkgdesc="A modern, polished GTK4/Libadwaita graphical wrapper for ryzenadj (AMD power management adjustment tool)"
 arch=('any')
 url="https://github.com/marleylinux/Ryzenadj-gtk"
 license=('GPL-3.0-only')
 install=ryzenadj-gtk.install
 depends=('python>=3.11' 'python-gobject' 'gtk4>=4.16' 'libadwaita>=1.6' 'ryzenadj' 'sudo')
-optdepends=('ryzen_smu-dkms-git: enhanced hardware monitoring and control')
-source=("$pkgname-$pkgver-$pkgrel.tar.gz::https://github.com/marleylinux/Ryzenadj-gtk/archive/refs/tags/v${pkgver}-${pkgrel}.tar.gz")
-sha256sums=('64307ff9ad23f954d1a8ce183ebf42b87c7edea33b8f1e72bc8e2e1a79cb7827')
+optdepends=(
+  'ryzen_smu-dkms-git: enhanced hardware monitoring and control'
+  'polkit: in app Grant Background Access and Reboot Now actions via pkexec'
+)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/marleylinux/Ryzenadj-gtk/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('96d3a5a80a13daace9765fcd9085214dde02daca76a375c47031c0aaf2595da9')
 
 
 package() {
-  cd "$srcdir/Ryzenadj-gtk-$pkgver-$pkgrel"
+  cd "$srcdir/Ryzenadj-gtk-$pkgver"
 
   # copy our python code files and timer helper to the system share folder
   install -d "$pkgdir/usr/share/ryzenadj-gtk"
   install -m644 src/*.py "$pkgdir/usr/share/ryzenadj-gtk/"
   chmod 755 "$pkgdir/usr/share/ryzenadj-gtk/app.py"
+  python -m compileall -q -f -d /usr/share/ryzenadj-gtk "$pkgdir/usr/share/ryzenadj-gtk"
   install -m755 src/ryzenadj-gtk-timer.sh "$pkgdir/usr/share/ryzenadj-gtk/ryzenadj-gtk-timer.sh"
   install -m755 src/ryzenadj-gtk-sysfs.sh "$pkgdir/usr/share/ryzenadj-gtk/ryzenadj-gtk-sysfs.sh"
 
   # put our graphics and logos in the asset folder
   install -d "$pkgdir/usr/share/ryzenadj-gtk/assets"
-  cp -r src/assets/. "$pkgdir/usr/share/ryzenadj-gtk/assets/"
+  cp -R src/assets/. "$pkgdir/usr/share/ryzenadj-gtk/assets/"
   find "$pkgdir/usr/share/ryzenadj-gtk/assets" -type d -exec chmod 755 {} +
   find "$pkgdir/usr/share/ryzenadj-gtk/assets" -type f -exec chmod 644 {} +
 
@@ -46,7 +50,7 @@ package() {
   install -Dm755 "ryzenadj-gtk-sleep" "$pkgdir/usr/lib/systemd/system-sleep/ryzenadj-gtk"
 
   # add passwordless sudo rules for wheel group users so ryzenadj can apply limits on demand
-  # (group-based for AUR/packages; install.sh uses per-$SUDO_USER rules for manual installs)
+  # (group based for AUR/packages; install.sh uses per $SUDO_USER rules for manual installs)
   install -d -m750 "$pkgdir/etc/sudoers.d"
   cat <<WRAPPER > "$pkgdir/etc/sudoers.d/ryzenadj-gtk"
 %wheel ALL=(ALL) NOPASSWD: /usr/bin/ryzenadj
@@ -70,5 +74,5 @@ WRAPPER
 export PYTHONPATH="/usr/share/ryzenadj-gtk\${PYTHONPATH:+:\$PYTHONPATH}"
 exec /usr/bin/python3 /usr/share/ryzenadj-gtk/app.py "\$@"
 WRAPPER
-  chmod +x "$pkgdir/usr/bin/ryzenadj-gtk"
+  chmod 755 "$pkgdir/usr/bin/ryzenadj-gtk"
 }
