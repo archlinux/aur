@@ -1,9 +1,9 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=discord-phoenix-sunbird
 epoch=1
-pkgver=2.0.101652
-pkgrel=5
-_distro=2.0.101652
+pkgver=2.0.102204
+pkgrel=1
+_distro=2.0.102204
 _channel=stable
 _loader=2026.12.27.2058-c0b1d4a34
 _sunbird=c0b1d4a347e6b274fd7d924aa92c56f9d32b1bce
@@ -41,7 +41,7 @@ source=("discord-phoenix-${pkgver}.distro::$_distrourl"
         "com.discord.libdiscord-128.png"
         "com.discord.libdiscord-256.png"
         "com.discord.libdiscord-512.png")
-sha256sums=('517779a5488151314e0a28b02376509be896c05ecbfe235fd062693bf91a64dd'
+sha256sums=('5c07dec9a82f8b5510b1d90e95fb71ce053b2c0067a0a7b23f3b4768f601a46b'
             'ec932622a2d783e6832f12f4d445733e749386e12ce20a19e0ac9f76f81eb307'
             '655cca4a63ddba8508d0657bdb035c76827e92958f0e87a51001616a977bb99b'
             '3cdbfd3335030f85ae0f10ba5ce72cfd687d294bc80eaf0c42fcb70f5e6657c0'
