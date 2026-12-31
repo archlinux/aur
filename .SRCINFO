@@ -1,14 +1,14 @@
 pkgbase = cista
 	pkgdesc = Simple, high-performance, zero-copy C++ serialization & reflection library
-	pkgver = 0.17
+	pkgver = 0.18
 	pkgrel = 1
 	url = https://cista.rocks
 	arch = any
 	license = MIT
 	makedepends = cmake
-	source = cista-0.17.tar.gz::https://github.com/felixguendling/cista/archive/v0.17.tar.gz
-	source = https://github.com/felixguendling/cista/releases/download/v0.17/cista.h
-	b2sums = d44afaef89245dc1237c86937661c8c623f8e14bf791e294c461bf01d0ddd0676916d7785ffaf9e851ff1cbbb28f7552c58d6d655546ddb2cdc2faffd17b398c
-	b2sums = 161fa4be74015117f832392c72f6d7ecb53d27b62e6c71befe119e0beed9d14754449796d44ffd80e419fbf8853ba4e5473e3e3d285867c4a7b26996230c22ef
+	source = cista-0.18.tar.gz::https://github.com/felixguendling/cista/archive/v0.18.tar.gz
+	source = cista-0.18.h::https://github.com/felixguendling/cista/releases/download/v0.18/cista.h
+	b2sums = c1965f2d769253c9225be54e69264ec0e23e227498aca76c270585cbc88315b18a8802cc4d54162305042d53a21a849493d3a3d4fe533fabfc47607d19490edf
+	b2sums = 195ef77a7a75653b563bef15314884d30738651e794dbe6c34410eca883ea9e6854c83bdefc93af559aa9a4e9ec1e60edc9fcacd0a1ccd83c9f17f52b6f2b14b
 
 pkgname = cista
