@@ -1,6 +1,6 @@
 pkgbase = shadps4
 	pkgdesc = Sony PlayStation 4 emulator
-	pkgver = 0.22.0
+	pkgver = 0.22.5
 	pkgrel = 1
 	url = https://github.com/shadps4-emu/shadPS4
 	arch = aarch64
@@ -34,7 +34,7 @@ pkgbase = shadps4
 	depends = xxhash
 	depends = zlib
 	options = !lto
-	source = shadps4::git+https://github.com/shadps4-emu/shadPS4.git#tag=v.0.22.0
-	sha256sums = 4a2c35d6732d19d9a1846883f24182dec83b8631b1ca9309c43718f0a1c2cbf6
+	source = shadps4::git+https://github.com/shadps4-emu/shadPS4.git#tag=v.0.22.5
+	sha256sums = bcbaf1380072faa9c92154ffbda4d3ec321f1862af13e2e12856f46bd9d62305
 
 pkgname = shadps4

@@ -7,7 +7,7 @@
 
 _pkgname="shadps4"
 pkgname="$_pkgname"
-pkgver=0.22.0
+pkgver=0.22.5
 pkgrel=1
 pkgdesc="Sony PlayStation 4 emulator"
 url="https://github.com/shadps4-emu/shadPS4"
@@ -55,7 +55,7 @@ options=('!lto')
 
 _pkgsrc="$_pkgname"
 source=("$_pkgsrc"::"git+$url.git#tag=v.$pkgver")
-sha256sums=('4a2c35d6732d19d9a1846883f24182dec83b8631b1ca9309c43718f0a1c2cbf6')
+sha256sums=('bcbaf1380072faa9c92154ffbda4d3ec321f1862af13e2e12856f46bd9d62305')
 
 prepare() {
   cd "$_pkgsrc"
