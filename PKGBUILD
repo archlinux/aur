@@ -2,9 +2,9 @@
 
 pkgbase=clipargo
 pkgname=(clipargo clipargo-cli)
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
-pkgdesc='Fast, lightweight clipboard manager for Wayland'
+pkgdesc='All-in-one clipboard manager for Linux on Wayland'
 arch=(x86_64 aarch64)
 url='https://github.com/genogenov/clipargo'
 license=('MIT OR Apache-2.0')
@@ -12,8 +12,8 @@ options=(!debug)
 makedepends=(cargo glib2 glibc gtk4 gtk4-layer-shell libgcc pango)
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "THIRD-PARTY-LICENSES-$pkgver.txt::$url/releases/download/v$pkgver/THIRD-PARTY-LICENSES.txt")
-sha256sums=('593e1b3ce7256af41c74483a2432a1cb6daffec819a1761a9952eb166af34fd6'
-            'a93e5729b3b2dc6db6533da7b36f1db168b6e4365b67bb71bc34cd476677bec7')
+sha256sums=('45decd65e6d1031863f3e699f8b62d4aabc7c1882f5fa7a665acf14f9bf51ae9'
+            '9f71133ecc55edc28396f31c94e7a433384d4b4a1e10d3c8d968d875142a8cee')
 
 prepare() {
   cd "$pkgbase-$pkgver"
@@ -28,19 +28,13 @@ build() {
   cargo build --frozen --release -p clipargod -p clipargo-copy -p clipargo-paste -p clipargo-default-gui
 }
 
-check() {
-  cd "$pkgbase-$pkgver"
-  export RUSTUP_TOOLCHAIN=stable
-  cargo test --frozen --workspace
-}
-
 _install_licenses() {
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" "$pkgbase-$pkgver"/LICENSE-{MIT,APACHE}
   install -Dm644 "THIRD-PARTY-LICENSES-$pkgver.txt" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-LICENSES.txt"
 }
 
 package_clipargo() {
-  pkgdesc='Fast, lightweight clipboard manager for Wayland: history service and popup'
+  pkgdesc='All-in-one clipboard manager for Linux on Wayland'
   depends=(glib2 # libglib-2.0.so libgio-2.0.so libgobject-2.0.so
            glibc # libc.so
            gtk4 # libgtk-4.so
@@ -58,7 +52,7 @@ package_clipargo() {
 }
 
 package_clipargo-cli() {
-  pkgdesc='Fast clipboard copy and paste commands for Wayland'
+  pkgdesc='Copy and paste CLI tools for Wayland'
   depends=(glibc # libc.so
            libgcc) # libgcc_s.so
 

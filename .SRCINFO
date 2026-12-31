@@ -1,6 +1,6 @@
 pkgbase = clipargo
-	pkgdesc = Fast, lightweight clipboard manager for Wayland
-	pkgver = 0.1.2
+	pkgdesc = All-in-one clipboard manager for Linux on Wayland
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/genogenov/clipargo
 	arch = x86_64
@@ -14,13 +14,13 @@ pkgbase = clipargo
 	makedepends = libgcc
 	makedepends = pango
 	options = !debug
-	source = clipargo-0.1.2.tar.gz::https://github.com/genogenov/clipargo/archive/v0.1.2.tar.gz
-	source = THIRD-PARTY-LICENSES-0.1.2.txt::https://github.com/genogenov/clipargo/releases/download/v0.1.2/THIRD-PARTY-LICENSES.txt
-	sha256sums = 593e1b3ce7256af41c74483a2432a1cb6daffec819a1761a9952eb166af34fd6
-	sha256sums = a93e5729b3b2dc6db6533da7b36f1db168b6e4365b67bb71bc34cd476677bec7
+	source = clipargo-0.1.3.tar.gz::https://github.com/genogenov/clipargo/archive/v0.1.3.tar.gz
+	source = THIRD-PARTY-LICENSES-0.1.3.txt::https://github.com/genogenov/clipargo/releases/download/v0.1.3/THIRD-PARTY-LICENSES.txt
+	sha256sums = 45decd65e6d1031863f3e699f8b62d4aabc7c1882f5fa7a665acf14f9bf51ae9
+	sha256sums = 9f71133ecc55edc28396f31c94e7a433384d4b4a1e10d3c8d968d875142a8cee
 
 pkgname = clipargo
-	pkgdesc = Fast, lightweight clipboard manager for Wayland: history service and popup
+	pkgdesc = All-in-one clipboard manager for Linux on Wayland
 	depends = glib2
 	depends = glibc
 	depends = gtk4
@@ -30,6 +30,6 @@ pkgname = clipargo
 	optdepends = clipargo-cli: clipargo-copy and clipargo-paste commands
 
 pkgname = clipargo-cli
-	pkgdesc = Fast clipboard copy and paste commands for Wayland
+	pkgdesc = Copy and paste CLI tools for Wayland
 	depends = glibc
 	depends = libgcc
