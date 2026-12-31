@@ -1,6 +1,6 @@
 pkgbase = seuil-git
 	pkgdesc = Pass Galaxy Buds audio between a Samsung phone and Linux over Samsung Continuity
-	pkgver = 1.0.1.r3.gcd18317
+	pkgver = 1.0.2.r18.g6f6fd6e
 	pkgrel = 1
 	url = https://github.com/Eddie02345/seuil
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = seuil-git
 	depends = pipewire-pulse
 	depends = libpulse
 	depends = playerctl
-	provides = seuil=1.0.1
+	provides = seuil=1.0.2
 	conflicts = seuil
 	conflicts = seuil-bin
 	source = seuil::git+https://github.com/Eddie02345/seuil.git

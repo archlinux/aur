@@ -2,7 +2,7 @@
 # Contributor: Eddie02345 <Eddie02345@users.noreply.github.com>
 _pkgname="seuil"
 pkgname="$_pkgname-git"
-pkgver=1.0.1.r3.gcd18317
+pkgver=1.0.2.r18.g6f6fd6e
 pkgrel=1
 pkgdesc="Pass Galaxy Buds audio between a Samsung phone and Linux over Samsung Continuity"
 arch=('x86_64')
@@ -19,8 +19,11 @@ sha256sums=('SKIP' 'c6dafe60aa18090696237eb0881a7e9cec27bf37c329ba3639f57b5a158c
 
 pkgver() {
   cd "$_pkgname"
-  local _tag=$(git tag -l --contains $(git describe --tags --abbrev=0) --sort=-v:refname | head -n1 | sed 's/^v//')
-  printf "%s.r%s.g%s" "$_tag" $(git rev-list --count --cherry-pick "v${_tag}...HEAD") $(git rev-parse --short=7 HEAD)
+  local _tag
+  _tag="$(git describe --tags --abbrev=0)"
+  local _version="${_tag#v}"
+  _version="${_version//-/}"
+  printf "%s.r%s.g%s" "$_version" "$(git rev-list --count --cherry-pick "${_tag}...HEAD")" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
