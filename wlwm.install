@@ -1,0 +1,8 @@
+# El caché de los íconos lo crea y lo borra gtk-update-icon-cache. Si se quita junto con wlwm
+# («pacman -Rns»), ya no está para borrarlo.
+post_remove() {
+    rm -f usr/share/icons/wlwm-win10/icon-theme.cache
+    if [ -d usr/share/icons/wlwm-win10 ]; then
+        rmdir --ignore-fail-on-non-empty usr/share/icons/wlwm-win10
+    fi
+}
