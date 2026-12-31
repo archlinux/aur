@@ -1,7 +1,7 @@
 # Maintainer: Pasical <pasicalyang@gmail.com>
 # Rendered by Everywhere-AUR/scripts/sync_release.py; submit out/PKGBUILD.
 pkgname=everywhere-bin
-pkgver=1.0.0canary.20261228.45
+pkgver=1.0.0canary.20261231.46
 pkgrel=1
 pkgdesc='Context-aware AI assistant for your desktop'
 arch=('x86_64')
@@ -11,13 +11,13 @@ depends=('python' 'glibc' 'gcc-libs' 'zlib' 'openssl' 'icu' 'fontconfig' 'libx11
 optdepends=('grim: Hyprland screenshot capture' 'wl-clipboard: Wayland text-selection monitoring' 'libnotify: desktop notifications')
 provides=('everywhere')
 conflicts=('everywhere')
-_upstream_tag='v1.0.0-canary.20261228.45'
+_upstream_tag='v1.0.0-canary.20261231.46'
 _mirror_repository='pasical/Everywhere-mirror'
 _base="https://github.com/${_mirror_repository}/releases/download/${_upstream_tag}"
 source=("${_base}/LICENSE" "${_base}/Everywhere-icon.png")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0' 'ef52179d078f3ee23a1eec9ded2dbb8a9529de49dd4412375fea7566f9f83c34')
-source_x86_64=("${_base}/Everywhere-Linux-x64-v1.0.0-canary.20261228.45.tar.zst")
-sha256sums_x86_64=('774fd1224c39bad8edd8641f349790be8c3930163b005786aea0f7327948d6ec')
+source_x86_64=("${_base}/Everywhere-Linux-x64-v1.0.0-canary.20261231.46.tar.zst")
+sha256sums_x86_64=('5922b969ef5d7c12927967a694121094273bb617c301303571ea54acb1cc8401')
 noextract=("Everywhere-Linux-x64-${_upstream_tag}.tar.zst" "Everywhere-Linux-arm64-${_upstream_tag}.tar.zst")
 
 package() {
