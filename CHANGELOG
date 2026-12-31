@@ -2546,9 +2546,9 @@ Mon Sep 7 08:23:54 2026 +0200
     *  2026-09-03 b6fb48f8 actionless fix(install_cli: get_package_builds): index cloned pkgbuild by pkgbase instead of pkgname (fixes: #917, #918)
 
 
-Wed Dec 30 23:09:47 2026 +0100
+Wed Dec 30 23:19:31 2026 +0100
 -------------------------------------------------
-1.35            Release 1.35
+1.35            🎄 Release 1.35 🎄
     
     Notable changes:
     
@@ -2600,3 +2600,12 @@ Wed Dec 30 23:09:47 2026 +0100
     *  2026-12-18 419bdfe5 mountaa chore(locale): update it.po (#939)
     *  2026-12-18 faf846ab mountaa chore(locale): update es.po (#940)
     *  2026-09-07 6edf6ca2 summoner Makefile: add hu to LANGS list and and sorting list by ABC (#922)
+
+
+Thu Dec 31 18:36:43 2026 +0100
+-------------------------------------------------
+1.35.1          Hotfix Release 1.35.1
+    
+    Notable changes:
+    *  2026-12-31 f7b5f157 actionless fix(config: Home): use SUDO_HOME unless SUDO_USER==root
+    *  2026-12-31 13d82b26 actionless feat(args, config): better integration with sudo - SUDO_HOME, SUDO_UID, SUDO_GID - breaking change for some users, as when running pikaur as root, it now would read the config from the user dir instead of the root
