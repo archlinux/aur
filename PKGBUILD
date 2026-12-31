@@ -1,7 +1,7 @@
 # Maintainer: Valentin Batz <valentin.batz+archlinux@posteo.de>
 
 pkgname=zux-bin
-pkgver=1.26.0
+pkgver=1.27.0
 pkgrel=1
 pkgdesc="mDNS-SD Visualizer - A cross platform mDNS browsing visualizer written in Rust using tauri and svelte"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon
 options=('!strip' '!emptydirs')
 conflicts=('zux')
 source_x86_64=("https://github.com/hrzlgnm/zux/releases/download/v$pkgver/zux_${pkgver}_amd64.deb" "zux_${pkgver}_amd64.deb.sig::https://github.com/hrzlgnm/zux/releases/download/v$pkgver/zux_${pkgver}_amd64.deb.asc" "https://github.com/hrzlgnm/zux/releases/download/v$pkgver/zux_linux_x64" "zux_linux_x64.sig::https://github.com/hrzlgnm/zux/releases/download/v$pkgver/zux_linux_x64.asc")
-sha256sums_x86_64=('e6fbd5c71197cac89397961fbcbaf6b08fee86545fe077323cee711d710b3707' 'SKIP' '84f73502e3b9bcf553d63ea4ad6e75ab2295685a5f93aa365eab95e809bff445' 'SKIP')
+sha256sums_x86_64=('f31eed835ae1da06afbad93e65488c209cdbbe0e174fff36ebdf486cce0b33ba' 'SKIP' 'fda96119f1553d986114b148258a9e942fef89c72284a7b86314ef3e6d3b8cc3' 'SKIP')
 validpgpkeys=('030E86C19549819CB9BA36B8A97DB931AA7EFF13')
 package() {
     # The .deb contains the icons, .desktop file and other files installed to shared.
