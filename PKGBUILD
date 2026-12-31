@@ -2,7 +2,7 @@
 
 pkgname=gravecord-nightly-bin
 _pkgname=gravecord
-pkgver=0.7.2.nightly.202612292106
+pkgver=0.7.2.nightly.202612310651
 pkgrel=1
 pkgdesc='Unofficial native Discord client written in Rust on GPUI (nightly binary release)'
 arch=(x86_64)
@@ -41,24 +41,44 @@ optdepends=(
 provides=(gravecord)
 conflicts=(gravecord gravecord-bin gravecord-git)
 options=(!strip !debug)
-# Upstream keeps only the last three nightly builds, so this pin must be
-# refreshed manually whenever a newer nightly is pushed. Derive the asset name
-# from the nightly release name with '-nightly.' -> '.nightly.' and take the
-# sha256 from the GitHub release API asset .digest. No scheduled updater.
-_archive="$_pkgname-$pkgver-1-x86_64.pkg.tar.zst"
-source=("$_archive::$url/releases/download/nightly/$_archive")
-noextract=("$_archive")
-sha256sums=('c57c1b330c37db252725e6f234413dc25bcf30eb42b0e15be2797bea41d2af69')
+# Upstream rotates the last 12 nightly builds and publishes each under a versioned
+# filename, so pkgver here is only the AUR baseline. makepkg downloads source=
+# before calling pkgver(), so the static release JSON endpoint is the source;
+# pkgver() and prepare() then resolve the current asset and verify it against
+# GitHub's own .digest. No scheduled updater.
+makedepends=('jq')
+source=("release.json::https://api.github.com/repos/LoreanXavier/gravecord/releases/tags/nightly")
+sha256sums=('SKIP')
+
+pkgver() {
+  jq -r '.name | sub("-nightly\\."; ".nightly.")' "$srcdir/release.json"
+}
+
+prepare() {
+  cd "$srcdir"
+  # makepkg calls prepare() before pkgver(), so resolve the version from release.json here.
+  local version archive info
+  version=$(jq -r '.name | sub("-nightly\\."; ".nightly.")' release.json)
+  archive="$_pkgname-$version-1-x86_64.pkg.tar.zst"
+  mapfile -t info < <(jq -r --arg want "$archive" \
+    '.assets[] | select(.name == $want) | .browser_download_url, (.digest | sub("^sha256:"; ""))' \
+    release.json)
+  : "${info[0]:?ERROR: nightly asset $archive not found in release.json}"
+  : "${info[1]:?ERROR: missing sha256 digest for $archive}"
+  curl -fsSL -o "$archive" "${info[0]}"
+  printf '%s  %s\n' "${info[1]}" "$archive" | sha256sum -c -
+}
 
 package() {
-  bsdtar --no-same-owner -xf "$_archive" -C "$pkgdir" usr
+  local archive="$_pkgname-$pkgver-1-x86_64.pkg.tar.zst"
+  bsdtar --no-same-owner -xf "$srcdir/$archive" -C "$pkgdir" usr
   local upstream_lic="$pkgdir/usr/share/licenses/$_pkgname"
   local pkg_lic="$pkgdir/usr/share/licenses/$pkgname"
   if [[ -d "$upstream_lic" && "$upstream_lic" != "$pkg_lic" ]]; then
     mv "$upstream_lic" "$pkg_lic"
   fi
   if [[ ! -f "$pkg_lic/LICENSE" ]]; then
-    printf 'ERROR: LICENSE not found in %s\n' "$_archive" >&2
+    printf 'ERROR: LICENSE not found in %s\n' "$archive" >&2
     return 1
   fi
 }
