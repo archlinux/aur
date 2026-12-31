@@ -1,16 +1,15 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=pclink
 _app_id=xyz.bytedz.PCLink
-pkgver=5.2.1
+pkgver=5.2.2
 pkgrel=1
-_fc_ver=0.2.0
+_fc_ver=0.2.1
 pkgdesc="Desktop app for secure remote PC control and management"
 arch=('x86_64' 'aarch64')
 url="https://bytedz.com/products/pclink"
 license=(
   'AGPL-3.0-or-later'
-  'LicenseRef-custom'
-  'PolyForm-Noncommercial-1.0.0'
+  'LicenseRef-BYTEDz-Commercial-License'
 )
 depends=(
   'gst-libav'
@@ -72,8 +71,8 @@ optdepends=(
 )
 source=("PCLink-$pkgver.tar.gz::https://github.com/BYTEDz/PCLink/archive/refs/tags/v$pkgver.tar.gz"
         "FerrumCast-${_fc_ver}.tar.gz::https://github.com/BYTEDz/FerrumCast/archive/refs/tags/v${_fc_ver}.tar.gz")
-sha256sums=('2aea61f42ab6d1343b9eacbe67c27c9ccddc251a2e4b0c4d6cb816111227f566'
-            '3b58bc84b95f1491eefb24f9e1ada197bc5fb6fb3c4579de3f4417a94f1f7cae')
+sha256sums=('ede9c6e53a80d627d525ff7b110b1494808cb10f25beaa16f0234a8e7ad92a0c'
+            '6bafe109b9eb860b300219dc32386ce1c8ac724bebf1e57cba76188da63f20f2')
 
 prepare() {
   export RUSTUP_TOOLCHAIN=stable
@@ -94,8 +93,6 @@ build() {
   pushd "FerrumCast-${_fc_ver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  export CARGO_PROFILE_RELEASE_LTO=true
-  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
   cargo build --frozen --release
   popd
 
@@ -127,7 +124,5 @@ package() {
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/${_app_id}.svg"
   install -Dm644 "${_app_id}.desktop" -t "$pkgdir/usr/share/applications/"
   install -Dm644 "scripts/linux/$pkgname.1" -t "$pkgdir/usr/share/man/man1/"
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-PCLink"
-  install -Dm644 "$srcdir/FerrumCast-${_fc_ver}/LICENSE" \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE-FerrumCast"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
