@@ -4,7 +4,7 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname=whph-bin
-pkgver=0.24.4
+pkgver=0.24.5
 pkgrel=1
 epoch=
 pkgdesc="A comprehensive productivity app designed to help you manage tasks, develop new habits, and optimize your time."
@@ -25,7 +25,7 @@ install="${pkgname%-bin}.install"
 changelog=
 source=("$url/releases/download/v$pkgver/${pkgname%-bin}-v$pkgver-linux.tar.gz")
 noextract=()
-sha256sums=('9cabf1ae8864d241eedd673392b8f40244461e2659c2c55b10bbeb6695234b54')
+sha256sums=('d12d883557ce12070dd8d469b7efd27d5a0d5ff5c043311344c9a62618ed8fb0')
 validpgpkeys=()
 
 package() {
