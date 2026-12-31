@@ -1,0 +1,27 @@
+pkgbase = inkline
+	pkgdesc = Native Markdown editor that shows your text formatted as you write
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/asm0dey/inkline
+	arch = x86_64
+	license = MIT AND OFL-1.1
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = hicolor-icon-theme
+	depends = fontconfig
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	optdepends = xdg-desktop-portal: file dialogs
+	optdepends = zenity: file dialogs without a desktop portal
+	options = !lto
+	source = inkline-0.4.0.tar.gz::https://github.com/asm0dey/inkline/archive/v0.4.0.tar.gz
+	sha256sums = 0e8cdaba604ace75bf2703eb764d8fc55d4243c41a3cf22d795788e2df1a0d9f
+
+pkgname = inkline
