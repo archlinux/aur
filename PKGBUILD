@@ -3,7 +3,7 @@
 
 pkgname=lceda-pro-bin
 _pkgname=lceda-pro
-pkgver=4.1.128
+pkgver=4.1.148
 pkgrel=1
 pkgdesc="免费、专业、强大的国产PCB设计工具"
 arch=("x86_64" "aarch64")
@@ -19,8 +19,8 @@ source=("$pkgname.install")
 source_x86_64=("$_pkgname-x86_64-$pkgver.zip::https://image.lceda.cn/files/lceda-pro-linux-x64-$pkgver.zip")
 source_aarch64=("$_pkgname-aarch64-$pkgver.zip::https://image.lceda.cn/files/lceda-pro-linux-arm64-$pkgver.zip")
 sha256sums=('afba3c6712227a37c08783b3cc1a97ae71e90dc2f575409213d2773372220697')
-sha256sums_x86_64=('461d5b2d6003f642ab96b6dc71d80c1dd3196c5829f8ba1ecbc6dfb1f1cb23f5')
-sha256sums_aarch64=('51359bce491101a430da34205e89d1c677a7af1977a84484f9e14e80a4d8906c')
+sha256sums_x86_64=('432a3401880cb552292ed7f9e95b4b5efc20cfd297d406b7ac821aad4584fdfb')
+sha256sums_aarch64=('0f9655d2b6280d5c2653c1cc18be939ec45a4ca4f1f6390827df5bcd0ecc2c72')
 
 package() {
     if [ -f "$srcdir/$_pkgname.xml" ]; then
