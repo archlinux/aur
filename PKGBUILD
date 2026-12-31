@@ -1,7 +1,7 @@
 # Maintainer: XSilverTH <XSilverTH@proton.me>
 
 pkgname=silverscreen-bin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Native GTK4 YouTube client that plays videos with MPV (precompiled binary)'
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('yt-dlp: view videos through external mpv'
 provides=('silverscreen')
 conflicts=('silverscreen')
 source=("$pkgname-$pkgver.tar.zst::$url/releases/download/v$pkgver/silverscreen-v$pkgver-x86_64.tar.zst")
-sha256sums=('5372f3b51f13629426b874771865785538c156fa001a1195ffbd0fab407b78c2')
+sha256sums=('31a622912d35204a79bbfdfc3b05cca515ac97cadbff856873741255255bdc9d')
 
 package() {
   cd "$srcdir"

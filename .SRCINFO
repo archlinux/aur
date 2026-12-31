@@ -1,6 +1,6 @@
 pkgbase = silverscreen-bin
 	pkgdesc = Native GTK4 YouTube client that plays videos with MPV (precompiled binary)
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/XSilverTH/SilverScreen
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = silverscreen-bin
 	optdepends = deno: JavaScript runtime for playback and downloads (Node.js also works)
 	provides = silverscreen
 	conflicts = silverscreen
-	source = silverscreen-bin-0.6.0.tar.zst::https://github.com/XSilverTH/SilverScreen/releases/download/v0.6.0/silverscreen-v0.6.0-x86_64.tar.zst
-	sha256sums = 5372f3b51f13629426b874771865785538c156fa001a1195ffbd0fab407b78c2
+	source = silverscreen-bin-0.7.0.tar.zst::https://github.com/XSilverTH/SilverScreen/releases/download/v0.7.0/silverscreen-v0.7.0-x86_64.tar.zst
+	sha256sums = 31a622912d35204a79bbfdfc3b05cca515ac97cadbff856873741255255bdc9d
 
 pkgname = silverscreen-bin
