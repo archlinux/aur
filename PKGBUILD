@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=soulfire-bin
 _pkgname=SoulFire
-pkgver=2.11.0
+pkgver=2.11.1
 _electronversion=45
 pkgrel=1
 pkgdesc="A frontend for the SoulFire server , with Electron while still using the official SoulFire gRPC API."
@@ -25,8 +25,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.pacman::${_ghurl}/releases/do
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.pacman::${_ghurl}/releases/download/${pkgver}/${_pkgname}-${pkgver}-x64.pacman")
 sha256sums=('6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
 			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('a6ade9bebd279212fc8c80bb4459e714ceb6645379309c2778be7b80387aba8e')
-sha256sums_x86_64=('7f57579666af34426ec7a448038504a4aa7ab84e10796dd7282d3d9e58614ab5')
+sha256sums_aarch64=('e6f08d860dd52cd4302d4faff7fbfab227ec137e4ef360242ad3993c35a31ff6')
+sha256sums_x86_64=('14f39e8eea11fd9aef2349d5704c258f59238dda97b60d6b61c1ecd29d33604b')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
