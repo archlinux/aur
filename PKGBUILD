@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=yutu
-pkgver=0.11.2
+pkgver=0.11.3
 pkgrel=1
 pkgdesc='CLI, MCP server, and AI agent to automate YouTube workflows'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('git' 'go')
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('1dea0c2034086944fbc08a370f2eb71fce643938526c805bfd816b9da8fe9904')
+sha256sums=('dea2ca57c48222c322b4c5652e6a3668be52340641b66e6ac879dc203e97e3c2')
 
 _go_env() {
   export HOME="${srcdir}/home"
