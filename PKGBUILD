@@ -3,7 +3,7 @@
 
 _pyname=lizard
 pkgname=python-$_pyname
-pkgver=1.26.2
+pkgver=1.26.3
 pkgrel=1
 pkgdesc="Code analyzer for Java, C/C++, JavaScript, Python, Ruby, Swift and Objective C"
 arch=('any')
@@ -13,7 +13,6 @@ depends=(
     'python'
     'python-flask'
     'python-jinja'
-    'python-pathspec'
     'python-pygments'
 )
 makedepends=(
@@ -29,7 +28,7 @@ checkdepends=(
     'python-pytest'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/terryyin/lizard/archive/refs/tags/${pkgver}.tar.gz")
-b2sums=('1466c55308c87afc6d11d8b44f87c18f69c50bc0bc4698b6a7b1bfd74b4751b5da4d151129ea034f88cca952a914b00079705b63837a45748f2fe4d76b03eea5')
+b2sums=('90454506535ea624624bb80f23c28a1fdb720ff0481e6da2809b484a689ff47924ee0a63a7b0a95ebc19c45a3723c7fe4c79d10d007b2f9a6317907bdd8d1628')
 
 build() {
     cd $_pyname-$pkgver
