@@ -1,0 +1,14 @@
+pkgbase = stirl
+	pkgdesc = Window switcher for Sway that finds windows by the processes running inside them
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://gitlab.com/bullbytes/stirl
+	arch = any
+	license = AGPL-3.0-or-later
+	depends = fuzzel
+	depends = python
+	depends = sway
+	source = https://gitlab.com/bullbytes/stirl/-/archive/v0.1.0/stirl-v0.1.0.tar.gz
+	b2sums = 2d382611ba56f2d386020bc2d2556fb936d307a4767e8c65c89418f8177505e73bd11d24ffe89c3b1d988bae0a365f4754ada5e577c4b93b4c65df1c8218b060
+
+pkgname = stirl
