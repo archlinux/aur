@@ -6,7 +6,7 @@ _appname=${_gitname%script}
 pkgname=${_gitname}-bin
 pkgdesc="Simple, extendable and embeddable scripting language."
 
-pkgver=0.13.1
+pkgver=0.14.0
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -25,7 +25,7 @@ conflicts=("${pkgname%-bin}")
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.zip::${_ghurl}/releases/download/${_gitversion}/${_gitname}-v${_gitversion}-${_barch[0]}.zip")
-sha256sums_x86_64=('a8c3e1afa214ac6a092cbf8fe5928eb3d95c7cda0a4b584683a007da55131e29')
+sha256sums_x86_64=('06f463db131817d08b579ffce31cb6dbc2dea03b8a9027f0091c8a110edeef93')
 
 
 case ${CARCH} in
