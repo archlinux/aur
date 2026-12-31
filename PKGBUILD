@@ -4,22 +4,22 @@
 # Contributor: Marcel Dykstra <marcel dot dykstra at gmail dot com>
 
 _pkgname=xf86-video-openchrome
-pkgname=$_pkgname-git
+pkgname="${_pkgname}"-git
 pkgver=0.6.0.r808.g857d892
 pkgrel=1
 pkgdesc='Open Source X driver for VIA IGPs'
 arch=('i686' 'x86_64')
-url='http://www.freedesktop.org/wiki/Openchrome'
+url='https://wiki.freedesktop.org/Openchrome'
 license=('MIT')
 depends=('libdrm' 'libxvmc' 'xorg-server')
 makedepends=('git' 'xorg-server-devel' 'X-ABI-VIDEODRV_VERSION=25.2')
-provides=("$_pkgname")
-conflicts=("$_pkgname" 'X-ABI-VIDEODRV_VERSION<25' 'X-ABI-VIDEODRV_VERSION>=26')
-source=("git+https://anongit.freedesktop.org/git/openchrome/$_pkgname.git#branch=main")
-sha256sums=("SKIP")
+provides=("${_pkgname}")
+conflicts=("${_pkgname}" 'X-ABI-VIDEODRV_VERSION<25' 'X-ABI-VIDEODRV_VERSION>=26')
+source=("git+https://anongit.freedesktop.org/git/openchrome/${_pkgname}.git#branch=main")
+sha256sums=('SKIP')
 
 pkgver() {
-    cd $_pkgname
+    cd ${_pkgname}
     git describe --always | sed "s/^xf86-video-openchrome-//;s/-/.r/;s/-/./"
 }
 
@@ -30,14 +30,14 @@ build() {
     export CFLAGS=${CFLAGS/-fno-plt}
     export CXXFLAGS=${CXXFLAGS/-fno-plt}
     export LDFLAGS=${LDFLAGS/-Wl,-z,now}
-    cd $_pkgname
+    cd ${_pkgname}
     ./autogen.sh --prefix=/usr
     make
 }
 
 package() {
-    cd $_pkgname
-    make DESTDIR=$pkgdir install
-    install -D -m644 $srcdir/$_pkgname/COPYING \
-      $pkgdir/usr/share/licenses/$pkgname/LICENSE
+    cd ${_pkgname}
+    make DESTDIR="${pkgdir}" install
+    install -D -m644 "${srcdir}"/${_pkgname}/COPYING \
+      "${pkgdir}"/usr/share/licenses/${pkgname}/LICENSE
 }
