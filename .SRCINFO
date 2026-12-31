@@ -1,0 +1,14 @@
+pkgbase = gnome-shell-extension-removable-media-activity
+	pkgdesc = One top bar icon per USB drive or SD card, with read/write activity, speeds and eject
+	pkgver = 1.1
+	pkgrel = 1
+	url = https://github.com/willy059/gnome-shell-extension-removable-media-activity
+	arch = any
+	license = GPL-2.0-or-later
+	depends = gnome-shell>=1:51
+	depends = gvfs
+	depends = udisks2
+	source = gnome-shell-extension-removable-media-activity-1.1.tar.gz::https://github.com/willy059/gnome-shell-extension-removable-media-activity/archive/refs/tags/v1.1.tar.gz
+	sha256sums = 52e7ab11d0d65799b9ffc4c2748d8410ad5f777ffed9dd6e13407f0626c71599
+
+pkgname = gnome-shell-extension-removable-media-activity
