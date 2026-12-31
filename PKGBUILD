@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach-bin
-pkgver=1.0.18
+pkgver=1.0.19
 pkgrel=1
-_tag=1.0.18
+_tag=1.0.19
 pkgdesc='Lightweight pure-Rust Wayland stacking compositor (custom DRM/GBM/EGL/GLES2 stack, zero libxkbcommon) (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -24,12 +24,12 @@ optdepends=(
   'gefach-dockapp-gfscreensaver: Window Maker-style mini screensaver dockapp module'
   'gefach-dockapp-gfmix: Window Maker-style audio mixer dockapp module'
 )
-provides=('gefach=1.0.18')
+provides=('gefach=1.0.19')
 conflicts=('gefach')
 options=('!strip')
 backup=('etc/xdg/gefach/rc.xml' 'etc/xdg/gefach/menu.xml' 'etc/xdg/gefach/themerc-override')
 source=("gefach-${_tag}-linux-x86_64.tar.gz::https://github.com/BlucherSKK/Gefach/releases/download/${_tag}/gefach-${_tag}-linux-x86_64.tar.gz")
-sha256sums=('da44554eb287c15cc2e8638eb2533c81d6fb9e69e89e3c402e7071f7bcfa763e')
+sha256sums=('b277da68a1c7af33dccebefd09b784195bcbed9bac47db75227d4c43776ee478')
 
 package() {
   cd "gefach-${_tag}-linux-x86_64"
