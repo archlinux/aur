@@ -1,6 +1,6 @@
 pkgbase = openartifact
 	pkgdesc = Free-as-in-freedom artifact repository manager (Maven, npm, PyPI, OCI, Helm, ...)
-	pkgver = 0.34.0
+	pkgver = 0.34.1
 	pkgrel = 1
 	url = https://github.com/openartifact/openartifact
 	arch = x86_64
@@ -8,12 +8,12 @@ pkgbase = openartifact
 	license = AGPL-3.0-or-later
 	makedepends = go
 	makedepends = bun
-	provides = oa-cli=0.34.0
+	provides = oa-cli=0.34.1
 	conflicts = openartifact-bin
 	backup = etc/openartifact/openartifact.yaml
-	source = openartifact-0.34.0.tar.gz::https://github.com/openartifact/openartifact/archive/refs/tags/v0.34.0.tar.gz
+	source = openartifact-0.34.1.tar.gz::https://github.com/openartifact/openartifact/archive/refs/tags/v0.34.1.tar.gz
 	source = openartifact.service
-	sha256sums = b11f4ace68091bd83a6fafa683e495b8960960946f3bc2d627f39c36f5d06101
+	sha256sums = 072724b7f7e0a8ef0a5560ec681a712c404e0245fb1b287824ffdd8d6e7507a0
 	sha256sums = bc1ec1cb88982f5c3bfc5a86505bcc8b87e6e83541609526b90b298ea2c473cb
 
 pkgname = openartifact
