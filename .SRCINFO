@@ -1,6 +1,6 @@
 pkgbase = opencode-git-bin
 	pkgdesc = The open source coding agent (prebuilt dev binary)
-	pkgver = 2.7.0.r217.ga90d712
+	pkgver = 2.7.0.r219.g8c8b669
 	pkgrel = 1
 	url = https://github.com/SashaMTR/opencode-git
 	arch = x86_64
@@ -14,6 +14,6 @@ pkgbase = opencode-git-bin
 	provides = opencode
 	conflicts = opencode
 	conflicts = opencode-git
-	source = opencode-git-2.7.0.r217.ga90d712-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-git/releases/download/bin-2.7.0.r217.ga90d712/opencode-git-2.7.0.r217.ga90d712-1-x86_64.pkg.tar.zst
-	sha256sums = 977801b0117bb48baea56035f9a0d8bd155f6004e545e550a500646ffd5720a3
+	source = opencode-git-2.7.0.r219.g8c8b669-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-git/releases/download/bin-2.7.0.r219.g8c8b669/opencode-git-2.7.0.r219.g8c8b669-1-x86_64.pkg.tar.zst
+	sha256sums = c454ec3e6001cd85018031f129cfaefa205c9641efcd685a89053c16d44b9a75
 pkgname = opencode-git-bin
