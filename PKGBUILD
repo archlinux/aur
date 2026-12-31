@@ -1,8 +1,8 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=discord-phoenix-bin
-pkgver=2.0.101652
-pkgrel=2
-_distro=2.0.101652
+pkgver=2.0.102204
+pkgrel=1
+_distro=2.0.102204
 _channel=stable
 pkgdesc="Native Rust Discord client, alpha build (needs Discord alpha channel access)"
 arch=('x86_64')
@@ -30,7 +30,7 @@ source=("discord-phoenix-${pkgver}.distro::$_distrourl"
         "com.discord.libdiscord-128.png"
         "com.discord.libdiscord-256.png"
         "com.discord.libdiscord-512.png")
-sha256sums=('517779a5488151314e0a28b02376509be896c05ecbfe235fd062693bf91a64dd'
+sha256sums=('5c07dec9a82f8b5510b1d90e95fb71ce053b2c0067a0a7b23f3b4768f601a46b'
             '5e6b531ac59351975b0bfa7780897bc44ba73d857ccffb19fa90db0e27439fe2'
             '161642680b20e55521d1fcabc9e4a6b8e6dd274b166c66b986b3b37ed4c68ffc'
             '3abf7f0dcce8d9eab71effc2970078fdfa8c67ed680da3153d2c9ede03636293'
