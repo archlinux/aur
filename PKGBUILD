@@ -1,13 +1,13 @@
 # Maintainer: fuero <fuerob@gmail.com>
 pkgname=wsmancer
 # renovate: datasource=github-releases depName=sresarehumantoo/wsmancer
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='PSRP-native WinRM shell'
 arch=('x86_64')
 url='https://github.com/sresarehumantoo/wsmancer'
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('99b62c35b8ad2dafa7f10dab101245199083a6a83b7c2118d07d420f8abc4c84')
+sha256sums=('38b5ca8e03b48bb97f911b89018b044ea7e9a6241a4e00189078c10cf5d0b05b')
 license=('LGPL-3.0-only')
 depends=('glibc')
 makedepends=('go-pie' 'git')
