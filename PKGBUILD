@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=risuai-bin
 _pkgname=RisuAI
-pkgver=2026.12.242
+pkgver=2026.12.244
 pkgrel=1
 pkgdesc="Make your own story. User-friendly software for LLM roleplaying.(Prebuilt version)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ depends=(
 	'python-pydantic'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('e39e3e77859c5414f81d8213ffa4f0c7c99e54c1a188ae460cc56bd3b69a182a')
+sha256sums=('528fbea086774b71df3e487585a42ebec85a7a51095c3e5f82a6e030a3569e58')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
