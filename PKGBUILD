@@ -1,5 +1,5 @@
 pkgname=basalt-ada-inference-git
-pkgver=rb418586
+pkgver=rd19f973
 pkgrel=1
 pkgdesc="Local inference engine optimized for NVIDIA Ada Lovelace (sm_89)"
 arch=(x86_64)
