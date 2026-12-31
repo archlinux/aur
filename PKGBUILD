@@ -3,8 +3,8 @@
 # Helpful URL: https://services.lidarr.audio/v1/update/nightly?version=0.0.0.0&os=linux&runtime=netcore&arch=x64&includeMajorVersion=true
 
 pkgname=lidarr-nightly-bin
-pkgver=4.0.0.5391
-pkgrel=2
+pkgver=4.0.0.5397
+pkgrel=1
 pkgdesc='Music collection manager for newsgroup and torrent users (nightly builds)'
 arch=(x86_64 aarch64 armv7h)
 url='https://lidarr.audio'
@@ -52,9 +52,9 @@ sha256sums=('6db4ebbe0bcda95bab9228e9cb37b2ffd53d9d782f63f7b4de8695b0aa62671d'
             '85098d47734e8087480f8a29eafec50faa453487221ef01173888155d2b06e42'
             'd71e37213ac65722e42f6f2c5772d4515c2d28a77b9f7608dc05c787d86ebaa5'
             '90a1960fef0d3833cd3635cedd16af3ee9ae6c7b95babc3021f6031d4e44c200')
-sha256sums_x86_64=('ce72e2525e33f9de07a03d6b69b61108e0fa44b54d4daee9da759fdba45f1748')
-sha256sums_aarch64=('a7bd4488386f3331934b08aaab2ec52841ac5abd163819f35ab8e16225bccedd')
-sha256sums_armv7h=('8e54a50e6a487a636baba42c4dd3b5a29ce2adf61ea25ce7cbc8bd06fc5452e8')
+sha256sums_x86_64=('5fb0b69f3721d4ffc8eed89a53946800537f0b9e5947d2bf5f6f5a9e134ee86e')
+sha256sums_aarch64=('8de9b82b375c5436cd6f2e18c07d2d1d435f4d949e8b16fd42bf486851a2d26b')
+sha256sums_armv7h=('4fd1cfcb83cb5a18e7186263d9ba8eef7d711b96ba0fb93d940238bbd2614ea6')
 
 package() {
   install -dm755 "${pkgdir}/usr/lib/lidarr/bin"
