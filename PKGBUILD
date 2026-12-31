@@ -2,7 +2,7 @@
 
 _pkgname="ntsync-iocp"
 pkgname="${_pkgname}-dkms-git"
-pkgver=r428.g6f639ae
+pkgver=r20.g89a77ba
 pkgrel=1
 pkgdesc="Salkim ntsync kernel module with IOCP support (DKMS)"
 arch=("any")
@@ -62,8 +62,8 @@ AUTOINSTALL="yes"
 DKMS_EOF
 
   # Licenses
-  install -Dm644 amdgpu/LICENSES/preferred/GPL-2.0 "${pkgdir}/usr/share/licenses/${pkgname}/GPL-2.0"
-  install -Dm644 amdgpu/LICENSES/exceptions/Linux-syscall-note "${pkgdir}/usr/share/licenses/${pkgname}/Linux-syscall-note"
+  install -Dm644 LICENSES/preferred/GPL-2.0 "${pkgdir}/usr/share/licenses/${pkgname}/GPL-2.0"
+  install -Dm644 LICENSES/exceptions/Linux-syscall-note "${pkgdir}/usr/share/licenses/${pkgname}/Linux-syscall-note"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
   # Documentation

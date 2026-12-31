@@ -1,6 +1,6 @@
 pkgbase = ntsync-iocp-dkms-git
 	pkgdesc = Salkim ntsync kernel module with IOCP support (DKMS)
-	pkgver = r428.g6f639ae
+	pkgver = r20.g89a77ba
 	pkgrel = 1
 	url = https://github.com/nanomatters/salkim-kernel-modules
 	arch = any
@@ -8,8 +8,8 @@ pkgbase = ntsync-iocp-dkms-git
 	license = GPL-2.0-only WITH Linux-syscall-note
 	makedepends = git
 	depends = dkms
-	provides = ntsync-iocp-dkms=r428.g6f639ae
-	provides = ntsync-iocp-git=r428.g6f639ae
+	provides = ntsync-iocp-dkms=r20.g89a77ba
+	provides = ntsync-iocp-git=r20.g89a77ba
 	provides = NTSYNC-MODULE
 	conflicts = ntsync-iocp-dkms
 	conflicts = ntsync-iocp-git
