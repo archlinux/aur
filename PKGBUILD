@@ -3,7 +3,7 @@
 # does): the setup asks for yours. Written by packaging/aur/make.sh and sent
 # to the AUR by the release workflow.
 pkgname=misalatv
-pkgver=0.1.0beta.9
+pkgver=0.1.0beta.10
 pkgrel=1
 pkgdesc="Your TV watch history, kept by itself: follows your TVs and sends what you watch to Trakt and Simkl"
 arch=('x86_64' 'aarch64')
@@ -15,9 +15,9 @@ optdepends=('xdg-utils: open the dashboard from the app menu'
             'chromium: sign in to Netflix and Prime Video (or Chrome, Edge, Brave)')
 options=('!debug')
 install=misalatv.install
-_ver=0.1.0-beta.9
+_ver=0.1.0-beta.10
 source=("$url/releases/download/v${_ver}/misalatv_${_ver}_source.tar.gz")
-sha256sums=('973cc2c743dfd5d3d1ae08f107e51f35cf09396d0eb7e0d3b3f3e9f9bd9f181e')
+sha256sums=('ad4e115ba5414b8c9ab3dc2592b9f3e3a4bf5e599ed85d0217ac060eb1f1bd23')
 
 prepare() {
   cd "misalatv_${_ver}_source/misalatv"
