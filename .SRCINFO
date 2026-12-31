@@ -1,6 +1,6 @@
 pkgbase = reaparr-dev-bin
 	pkgdesc = Plex media downloader that brings content from any server to yours!
-	pkgver = 1.1.0_dev.1
+	pkgver = 1.1.0_dev.2
 	pkgrel = 1
 	url = https://github.com/Reaparr/Reaparr
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = reaparr-dev-bin
 	conflicts = reaparr
 	conflicts = reaparr-bin
 	options = !strip
-	source = Reaparr-1.1.0-dev.1-dev.AppImage::https://github.com/Reaparr/Reaparr/releases/download/v1.1.0-dev.1/Reaparr-linux-x64-dev.AppImage
-	source = LICENSE-1.1.0-dev.1::https://raw.githubusercontent.com/Reaparr/Reaparr/v1.1.0-dev.1/LICENSE
-	sha256sums = fd5b09a785269c65fba79b15dcb8da4687ec98af0bff5f54d140064c07858c5e
+	source = Reaparr-1.1.0-dev.2-dev.AppImage::https://github.com/Reaparr/Reaparr/releases/download/v1.1.0-dev.2/Reaparr-linux-x64-dev.AppImage
+	source = LICENSE-1.1.0-dev.2::https://raw.githubusercontent.com/Reaparr/Reaparr/v1.1.0-dev.2/LICENSE
+	sha256sums = 1807af6534e2c07e3fbe61134e36f6aa058065ee4843e4b98f8d01b72a5165d3
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 
 pkgname = reaparr-dev-bin
