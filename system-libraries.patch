@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index c5228de6..1ab065be 100644
+index 8be768da..d1837b36 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -436,20 +436,9 @@ else()
+@@ -441,20 +441,9 @@ else()
  endif()
  target_link_libraries(${LIB_NAME} PUBLIC nlohmann_json::nlohmann_json)
  
@@ -27,10 +27,10 @@ index c5228de6..1ab065be 100644
  find_package(CURL QUIET)
  find_package(Libcurl QUIET)
 diff --git a/plugins/base/CMakeLists.txt b/plugins/base/CMakeLists.txt
-index 0a33baca..19737601 100644
+index 112da2cf..5aa74eac 100644
 --- a/plugins/base/CMakeLists.txt
 +++ b/plugins/base/CMakeLists.txt
-@@ -228,7 +228,6 @@ add_definitions(-DASIO_STANDALONE)
+@@ -229,7 +229,6 @@ add_definitions(-DASIO_STANDALONE)
  target_include_directories(
    ${LIB_NAME}
    PUBLIC "${ADVSS_SOURCE_DIR}/deps/asio/include"
@@ -60,141 +60,20 @@ index f4af791e..c51ac82c 100644
  
  if(OS_MACOS OR OS_WINDOWS)
    set(OPENSSL_USE_STATIC_LIBS
-diff --git a/plugins/speech/CMakeLists.txt b/plugins/speech/CMakeLists.txt
-index 0d56947a..b13f7c58 100644
---- a/plugins/speech/CMakeLists.txt
-+++ b/plugins/speech/CMakeLists.txt
-@@ -3,121 +3,7 @@ project(advanced-scene-switcher-speech)
- 
- # --- Check requirements ---
- 
--get_target_property(ADVSS_SOURCE_DIR advanced-scene-switcher-lib SOURCE_DIR)
--set(WHISPER_DIR "${ADVSS_SOURCE_DIR}/deps/whisper.cpp")
--if(NOT EXISTS "${WHISPER_DIR}/CMakeLists.txt")
--  message(WARNING "whisper.cpp directory \"${WHISPER_DIR}\" not found!\n"
--                  "Speech condition will be disabled!\n\n"
--                  "Clone whisper.cpp into: ${WHISPER_DIR}")
--  return()
--endif()
--
--set(WHISPER_BUILD_TESTS
--    OFF
--    CACHE BOOL "" FORCE)
--set(WHISPER_BUILD_EXAMPLES
--    OFF
--    CACHE BOOL "" FORCE)
--set(BUILD_SHARED_LIBS
--    OFF
--    CACHE BOOL "" FORCE)
--
--# Vulkan GPU backend. Auto-enabled when VULKAN_SDK is set (e.g. in CI).
--option(ADVSS_SPEECH_VULKAN "Use Vulkan GPU backend for speech recognition" OFF)
--
--if(NOT ADVSS_SPEECH_VULKAN AND DEFINED ENV{VULKAN_SDK})
--  set(ADVSS_SPEECH_VULKAN ON)
--endif()
--
--if(ADVSS_SPEECH_VULKAN)
--  set(GGML_VULKAN
--      ON
--      CACHE BOOL "" FORCE)
--endif()
--
--# Suppress warnings-as-errors on all targets in a whisper.cpp source subtree.
--function(_advss_whisper_suppress_werror dir)
--  get_property(
--    _subdirs
--    DIRECTORY "${dir}"
--    PROPERTY SUBDIRECTORIES)
--  foreach(_sub IN LISTS _subdirs)
--    _advss_whisper_suppress_werror("${_sub}")
--  endforeach()
--  get_property(
--    _targets
--    DIRECTORY "${dir}"
--    PROPERTY BUILDSYSTEM_TARGETS)
--  foreach(_target IN LISTS _targets)
--    get_target_property(_type ${_target} TYPE)
--    if(_type STREQUAL "INTERFACE_LIBRARY" OR _type STREQUAL "UTILITY")
--      continue()
--    endif()
--    get_target_property(_opts ${_target} COMPILE_OPTIONS)
--    if(_opts)
--      list(FILTER _opts EXCLUDE REGEX "^-Werror")
--      list(REMOVE_ITEM _opts /WX)
--      set_target_properties(${_target} PROPERTIES COMPILE_OPTIONS "${_opts}")
--    endif()
--    target_compile_options(
--      ${_target}
--      PRIVATE $<$<C_COMPILER_ID:GNU,Clang,AppleClang>:-Wno-error
--              -Wno-shorten-64-to-32
--              -Wno-ambiguous-macro
--              -Wno-unused-parameter
--              -Wno-unreachable-code
--              -Wno-unguarded-availability-new>
--              $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wno-error
--              -Wno-shorten-64-to-32
--              -Wno-ambiguous-macro
--              -Wno-unused-parameter
--              -Wno-unreachable-code
--              -Wno-unguarded-availability-new>
--              $<$<C_COMPILER_ID:MSVC>:/WX->
--              $<$<CXX_COMPILER_ID:MSVC>:/WX->)
--  endforeach()
--endfunction()
--
--set(_advss_saved_werror ${CMAKE_COMPILE_WARNING_AS_ERROR})
--set(_advss_saved_pic ${CMAKE_POSITION_INDEPENDENT_CODE})
--set(CMAKE_COMPILE_WARNING_AS_ERROR OFF)
--set(CMAKE_POSITION_INDEPENDENT_CODE ON)
--if(NOT TARGET whisper)
--  add_subdirectory("${WHISPER_DIR}" "${CMAKE_BINARY_DIR}/whisper.cpp"
--                   EXCLUDE_FROM_ALL)
--  _advss_whisper_suppress_werror("${WHISPER_DIR}")
--  # ggml-metal's .m files use manual retain/release; disable ARC on that target.
--  if(TARGET ggml-metal)
--    set_target_properties(ggml-metal
--                          PROPERTIES XCODE_ATTRIBUTE_CLANG_ENABLE_OBJC_ARC NO)
--    target_compile_options(ggml-metal
--                           PRIVATE $<$<COMPILE_LANGUAGE:OBJC>:-fno-objc-arc>)
--  endif()
--endif()
--set(CMAKE_COMPILE_WARNING_AS_ERROR ${_advss_saved_werror})
--set(CMAKE_POSITION_INDEPENDENT_CODE ${_advss_saved_pic})
--
--# ggml-vulkan finds SPIRV-Headers but does not link it.
--if(ADVSS_SPEECH_VULKAN
--   AND TARGET ggml-vulkan
--   AND TARGET SPIRV-Headers::SPIRV-Headers)
--  target_link_libraries(ggml-vulkan PRIVATE SPIRV-Headers::SPIRV-Headers)
--endif()
--
--# OBS deps ship older Vulkan headers; put the SDK headers first so ggml-vulkan
--# sees the full API.
--if(ADVSS_SPEECH_VULKAN
--   AND TARGET ggml-vulkan
--   AND DEFINED ENV{VULKAN_SDK})
--  if(WIN32)
--    set(_vk_sdk_include "$ENV{VULKAN_SDK}/Include")
--  else()
--    set(_vk_sdk_include "$ENV{VULKAN_SDK}/include")
--  endif()
--  if(EXISTS "${_vk_sdk_include}")
--    target_include_directories(ggml-vulkan BEFORE PRIVATE "${_vk_sdk_include}")
--  endif()
--endif()
-+find_package(whisper REQUIRED)
+diff --git a/plugins/midi/CMakeLists.txt b/plugins/midi/CMakeLists.txt
+index 1d27eae6..de2b391f 100644
+--- a/plugins/midi/CMakeLists.txt
++++ b/plugins/midi/CMakeLists.txt
+@@ -11,6 +11,9 @@ if(NOT EXISTS "${LIBREMIDI_DIR}/CMakeLists.txt")
+                   "MIDI support will be disabled!")
+   return()
+ endif()
++set(CMAKE_CXX_STANDARD 20)
++find_package(readerwriterqueue CONFIG REQUIRED)
++add_library(readerwriterqueue ALIAS readerwriterqueue::readerwriterqueue)
+ add_subdirectory("${LIBREMIDI_DIR}" "${LIBREMIDI_DIR}/build" EXCLUDE_FROM_ALL)
  
  # --- End of section ---
- 
-@@ -130,7 +16,6 @@ target_sources(
- setup_advss_plugin(${PROJECT_NAME})
- set_target_properties(${PROJECT_NAME} PROPERTIES PREFIX "")
- 
--target_include_directories(${PROJECT_NAME} PRIVATE "${WHISPER_DIR}")
- target_link_libraries(${PROJECT_NAME} PRIVATE whisper)
- 
- install_advss_plugin(${PROJECT_NAME})
 diff --git a/plugins/twitch/CMakeLists.txt b/plugins/twitch/CMakeLists.txt
 index 36da9577..2069fc6e 100644
 --- a/plugins/twitch/CMakeLists.txt
@@ -250,17 +129,3 @@ index 2ad6297a..bc320f13 100644
  # --- Check cascade classifier availability ---
  # CascadeClassifier was moved to the xobjdetect contrib module in OpenCV 5
  if(OpenCV_VERSION_MAJOR LESS 5
-diff --git a/plugins/midi/CMakeLists.txt b/plugins/midi/CMakeLists.txt
-index 1d27eae6..de2b391f 100644
---- a/plugins/midi/CMakeLists.txt
-+++ b/plugins/midi/CMakeLists.txt
-@@ -11,6 +11,9 @@ if(NOT EXISTS "${LIBREMIDI_DIR}/CMakeLists.txt")
-                   "MIDI support will be disabled!")
-   return()
- endif()
-+set(CMAKE_CXX_STANDARD 20)
-+find_package(readerwriterqueue CONFIG REQUIRED)
-+add_library(readerwriterqueue ALIAS readerwriterqueue::readerwriterqueue)
- add_subdirectory("${LIBREMIDI_DIR}" "${LIBREMIDI_DIR}/build" EXCLUDE_FROM_ALL)
- 
- # --- End of section ---
