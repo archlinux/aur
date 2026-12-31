@@ -3,7 +3,7 @@
 pkgname=open-audioctl-driver-soundcore
 pkgver=1.0.0
 pkgrel=1
-pkgdesc='Soundcore VR P10 read-only diagnostics and ATT-over-BR/EDR driver for open-audioctl'
+pkgdesc='Soundcore audio devices (dongle & ATT diagnostics) driver for open-audioctl'
 arch=('x86_64')
 url='https://github.com/open-audioctl/driver-soundcore'
 license=('LicenseRef-MITNC-1.1')
