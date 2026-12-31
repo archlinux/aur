@@ -10,7 +10,7 @@ provides=('opencode-desktop' 'opencode-rune')
 conflicts=('opencode-desktop' 'opencode-desktop-git' 'opencode-rune-git' 'opencode-rune-git-bin' 'opencode-rune-bin')
 options=('!strip' '!debug')
 source=("opencode-desktop-git-2.7.0.dev.r7208.g7e97fc2-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-desktop/releases/download/bin-2.7.0.dev.r7208.g7e97fc2/opencode-desktop-git-2.7.0.dev.r7208.g7e97fc2-1-x86_64.pkg.tar.zst")
-sha256sums=('a474595a019ff24bc114246cdee61adf806e9cf2e09cca12a6e063f95e696f9c')
+sha256sums=('b02307aac6fa5ff53ffa2536e9518f455afa3d6ed71b1914125fe98c83836144')
 package() {
   bsdtar -xf "$srcdir/opencode-desktop-git-2.7.0.dev.r7208.g7e97fc2-1-x86_64.pkg.tar.zst" -C "$pkgdir"
   rm -f "$pkgdir/.PKGINFO" "$pkgdir/.MTREE" "$pkgdir/.BUILDINFO" "$pkgdir/.INSTALL"
