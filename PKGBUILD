@@ -1,6 +1,6 @@
 # Maintainer: Offbeat <offbeatdx at pm dot me>
 pkgname=spice2tux-bin
-pkgver=2026.12.31.1
+pkgver=2026.12.31.2
 pkgrel=1
 pkgdesc="Linux launcher and PipeWire/Wine runtime companion for upstream spice2x (prebuilt)"
 arch=('x86_64')
@@ -29,7 +29,7 @@ options=('!strip' '!debug')
 _id=io.github.offbeatdx.spice2tux
 _archive="spice2tux-$pkgver-linux-$CARCH.tar.gz"
 source=("$url/releases/download/v$pkgver/$_archive")
-sha256sums=('c1ca6c44583b3233309abc687ed6fca8feffa6bd407ddc64e4cdeda1877da89f')
+sha256sums=('6e0a1e4d0cf201a1a1ce9094691635f80dd1a1c0381c031f5c022e1b196a31e7')
 
 check() {
     [[ $("spice2tux-$pkgver-linux-$CARCH/bin/spice2tux" --version) == "spice2tux $pkgver" ]]
