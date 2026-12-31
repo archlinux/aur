@@ -11,7 +11,7 @@
 # A template: .github/workflows/aur-publish.yml writes pkgver, _mcppver and the
 # checksums when it publishes the package.
 pkgname=xlings
-pkgver=2026.12.31.1
+pkgver=2026.12.31.2
 pkgrel=1
 _mcppver=2026.12.26.1
 pkgdesc="Universal package infrastructure with OS-like SubOS isolation"
@@ -26,7 +26,7 @@ conflicts=('xlings-bin')
 options=('!strip' '!debug' '!lto')
 source=("https://github.com/openxlings/xlings/releases/download/v${pkgver}/xlings-${pkgver}.tar.gz"
         "https://github.com/mcpp-community/mcpp/releases/download/v${_mcppver}/mcpp-${_mcppver}-openkal-bundle.tar.gz")
-sha256sums=('462ce65964956e438ed70583c652520f52ec11e98085571d55d8fe23e6d17c39'
+sha256sums=('91b6e2b81f70e1a93c8004dce797d8b4a547cb09a044bb6b75ce6be8f493e816'
             'cf9021d968dfc663e2c8629e6f493e1a8ab35032a1a65911df4bfc1ed1170523')
 
 build() {
