@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 
 _asset="daizy-browser-$pkgver-x86_64-linux.tar.gz"
 source=("$_asset::$_upstream/releases/download/v$pkgver/$_asset")
-sha256sums=('6eb40becfa7bd4a28afcab801ed398cc4bd0fd68d035275eb2fe0270a5f9cd13')
+sha256sums=('d16e74caf8c1e1950c74c7a18622b4682a6bb9a2f8f0a9e55a5434385a3f437b')
 
 package() {
   cd "$srcdir/daizy-browser-$pkgver-x86_64-linux"

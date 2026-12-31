@@ -19,6 +19,6 @@ pkgbase = daizy-browser-bin
 	options = !strip
 	options = !debug
 	source = daizy-browser-0.1.1-x86_64-linux.tar.gz::https://github.com/samibr/daizy/releases/download/v0.1.1/daizy-browser-0.1.1-x86_64-linux.tar.gz
-	sha256sums = 6eb40becfa7bd4a28afcab801ed398cc4bd0fd68d035275eb2fe0270a5f9cd13
+	sha256sums = d16e74caf8c1e1950c74c7a18622b4682a6bb9a2f8f0a9e55a5434385a3f437b
 
 pkgname = daizy-browser-bin
