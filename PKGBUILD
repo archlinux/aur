@@ -1,6 +1,6 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 pkgname=shorin-proton-wrapper-git
-pkgver=r148.8df6a89
+pkgver=r152.0674575
 pkgrel=1
 pkgdesc="Simple Proton wrapper for running Windows executables"
 arch=('x86_64' 'aarch64')
