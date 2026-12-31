@@ -7,16 +7,17 @@
 pkgname=sonarr
 _pkgname=Sonarr
 pkgver=4.0.20.3014
-pkgrel=3
+pkgrel=4
 pkgdesc='Smart PVR for newsgroup and torrent users'
 arch=(x86_64 aarch64 armv7h)
 url='https://sonarr.tv'
 license=('GPL-3.0-or-later')
 groups=(servarr)
 depends=(
+  glibc     # libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0
+  libgcc    # libgcc_s.so.1
+  libstdc++ # libstdc++.so.6
   aspnet-runtime-6.0
-  gcc-libs
-  glibc
   sqlite
 )
 makedepends=(dotnet-sdk-6.0 yarn)
