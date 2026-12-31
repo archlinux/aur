@@ -1,13 +1,13 @@
 # Maintainer: Andres <andresdortiz@gmail.com>
 pkgname=mpf-ui-git
-pkgver=3.10.0.r20.gbade587
-pkgrel=2
+pkgver=4.0.0.r8.gf08ef77
+pkgrel=1
 pkgdesc='Graphical frontend for Redumper, Aaru, and DiscImageCreator'
 arch=('x86_64' 'aarch64')
 url='https://github.com/SabreTools/MPF'
 license=('MIT')
 depends=(
-  'dotnet-runtime-10.0'
+  'dotnet-runtime-11.0'
   'fontconfig'
   'libgl'
   'libice'
@@ -18,7 +18,7 @@ depends=(
   'libxrandr'
 )
 makedepends=(
-  'dotnet-sdk-10.0'
+  'dotnet-sdk-11.0'
   'git'
   'imagemagick'
 )
@@ -55,7 +55,7 @@ build() {
 
   # MPF.UI is Windows-only. The Linux GUI in this repository is MPF.Avalonia.
   dotnet publish MPF.Avalonia/MPF.Avalonia.csproj \
-    --framework net10.0 \
+    --framework net11.0 \
     --runtime "$rid" \
     --configuration Release \
     --self-contained false \
@@ -78,7 +78,7 @@ if [ ! -s "$config" ]; then
   mkdir -p "$(dirname "$config")"
   cat > "$config" << 'ENDCFG'
 {
-  "Version": 2,
+  "Version": 3,
   "FirstRun": false,
   "Dumping": {
     "RedumperPath": "redumper",
