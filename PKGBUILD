@@ -1,6 +1,6 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=decomp-buddy
-pkgver=0.38.0
+pkgver=0.38.1
 pkgrel=1
 _electron=electron44
 pkgdesc="Point it at a decomp/recomp repo; it sets the PC build up so you only drop in your game (built from source, system Electron)"
@@ -11,10 +11,10 @@ depends=("$_electron" 'git')
 makedepends=('npm' 'nodejs')
 optdepends=('nodejs: run the bundled cli.js')
 options=('!strip' '!debug')
-# Upstream's v$pkgver tag predates the 0.38.0 source commit, so pin the commit.
-_commit=7df5fe150792fe81d933e807d1de56639b35bfb7
+# Upstream's v$pkgver tag predates the 0.38.1 source commit, so pin the commit.
+_commit=de72a2e355a909ba01ffd342ed00e0b534154ec6
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('3b46ae32ca3ab323e98a8d1c7aa85e5ca98d6e36278903300e458e111125e4cc')
+sha256sums=('091f83672d8226190c163842f6387b677318debf21e77dba4790ddaf87b93e1d')
 
 prepare() {
   cd "$pkgname-$_commit"
