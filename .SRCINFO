@@ -1,6 +1,6 @@
 pkgbase = engine-rocm-git
 	pkgdesc = Hanzo AI engine — native multimodal LLM inference server (ROCm/HIP, gfx90a build)
-	pkgver = 1.7.121.r120.g0e41b34
+	pkgver = 1.7.121.r169.g114834c
 	pkgrel = 1
 	url = https://github.com/hanzoai/engine
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = engine-rocm-git
 	depends = glibc
 	optdepends = ffmpeg: audio/video input decoding
 	options = !lto
-	source = engine::git+https://github.com/hanzoai/engine.git#commit=0e41b34e8a39524090b35362629e794a397be77d
+	source = engine::git+https://github.com/hanzoai/engine.git#commit=114834ccd13ba1dfbd8acbff440615b20767fb07
 	source = zen-dsl-rocmquant.patch
 	source = discovery-rocm-name-clone.patch
 	sha512sums = SKIP
