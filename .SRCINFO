@@ -1,21 +1,21 @@
 pkgbase = xf86-video-openchrome-git
 	pkgdesc = Open Source X driver for VIA IGPs
 	pkgver = 0.6.0.r808.g857d892
-	pkgrel = 1
+	pkgrel = 2
 	url = https://wiki.freedesktop.org/Openchrome
 	arch = i686
 	arch = x86_64
 	license = MIT
 	makedepends = git
 	makedepends = xorg-server-devel
-	makedepends = X-ABI-VIDEODRV_VERSION=25.2
+	makedepends = X-ABI-VIDEODRV_VERSION=28.0
 	depends = libdrm
 	depends = libxvmc
 	depends = xorg-server
 	provides = xf86-video-openchrome
 	conflicts = xf86-video-openchrome
-	conflicts = X-ABI-VIDEODRV_VERSION<25
-	conflicts = X-ABI-VIDEODRV_VERSION>=26
+	conflicts = X-ABI-VIDEODRV_VERSION<28
+	conflicts = X-ABI-VIDEODRV_VERSION>=29
 	source = git+https://anongit.freedesktop.org/git/openchrome/xf86-video-openchrome.git#branch=main
 	sha256sums = SKIP
 
