@@ -1,0 +1,7 @@
+*
+
+!.gitignore
+!.nvchecker.toml
+!.SRCINFO
+!99-zfsbootmenu.hook
+!PKGBUILD
