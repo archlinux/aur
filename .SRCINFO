@@ -1,6 +1,6 @@
 pkgbase = rawdogg
 	pkgdesc = Nepali typing trainer. No IME, no translation layer.
-	pkgver = 0.0.3
+	pkgver = 0.0.4
 	pkgrel = 1
 	url = https://github.com/RyuZinOh/rawdogg
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = rawdogg
 	depends = noto-fonts
 	depends = gcc-libs
 	depends = glibc
-	source = rawdogg::git+https://github.com/RyuZinOh/rawdogg.git#tag=v0.0.3
-	sha256sums = 9b6c9a39f36452994230128201840fbf5241487e71190a0b86e81c134e3311ff
+	source = rawdogg::git+https://github.com/RyuZinOh/rawdogg.git#tag=v0.0.4
+	sha256sums = bf43f0d6bc247b03c6495d9f32cb38f86d040456da62e986db50981163f357b1
 
 pkgname = rawdogg
