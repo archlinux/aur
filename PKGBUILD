@@ -2,7 +2,7 @@
 
 _plugin=frameprops-extended
 pkgname=vsview-${_plugin}
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A vsview plugin adding more categories and formatters to the built-in vsview frameprops tool"
 arch=("x86_64")
@@ -22,7 +22,7 @@ makedepends=(
     "python-hatch-sbom"
 )
 source=("${pkgname}::git+${url}.git#tag=${_plugin}/v${pkgver}")
-sha256sums=('SKIP')
+sha256sums=('2ea0bc97c09a778699924b531c67855b587498e424a4d19121ad2d40dbc02a53')
 
 package() {
 	cd "${pkgname}/src/plugins/${_plugin}" || exit
