@@ -22,9 +22,8 @@
 # source archive and the local files before anything is staged.
 
 pkgname=lamboot
-pkgver=0.17.1
-# pkgrel 2: The pacman hook doesn't run where LamBoot was never installed.
-pkgrel=2
+pkgver=0.18.0
+pkgrel=1
 pkgdesc="Memory-safe Rust UEFI bootloader, built from source and unsigned (for Secure Boot through shim use lamboot-bin)"
 arch=('x86_64')
 url="https://lamco.ai/products/lamboot/"
@@ -48,7 +47,7 @@ options=('!strip' '!debug')
 install=lamboot.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/lamco-admin/lamboot/archive/refs/tags/v$pkgver.tar.gz"
         '95-lamboot.hook')
-sha256sums=('04654c6e3e7ba58683a21078942b1882a0027c70b763ece61b0c34ad34ceac7f' '2d1c65bf5f76e79e7050a43620560f43fa2cf82c813d8a7062780dffc583098c')
+sha256sums=('bf030d3954b8677841498fb580e840f0b83e17563274eb5835a77752c5243430' '554baf3e8575aee863c16a6acfc319e358dbd91046900d8fa5c956925323598f')
 
 _target=$CARCH-unknown-uefi
 _modules=(nvme-diag mem-quick pci-inventory diag-shell)
@@ -87,6 +86,9 @@ build() {
     tools/registry-to-man tools/lamboot-inspect man/man1 >/dev/null
     tools/help-to-man tools/lamboot-install lamboot-install 8 "$pkgver" \
         "install, update or remove the LamBoot UEFI bootloader" man/man8/lamboot-install.8
+    # A tag of 0.17.1 or earlier has no lamboot-pcrlock.
+    [ ! -f tools/lamboot-pcrlock ] || tools/help-to-man tools/lamboot-pcrlock lamboot-pcrlock 8 "$pkgver" \
+        "write the systemd-pcrlock component files for LamBoot" man/man8/lamboot-pcrlock.8
 }
 
 package() {
@@ -115,6 +117,7 @@ package() {
                 lamboot-monitor.py build-ovmf-vars.sh sign-lamboot.sh sign-unlock sign-lock; do
         install -Dm0755 "$src/tools/$tool" "$stage/$tool"
     done
+    [ ! -f "$src/tools/lamboot-pcrlock" ] || install -Dm0755 "$src/tools/lamboot-pcrlock" "$stage/lamboot-pcrlock"
     cp -a "$src/tools/lamboot_inspect" "$stage/lamboot_inspect"
     find "$stage/lamboot_inspect" -name '__pycache__' -type d -prune -exec rm -rf {} +
     install -Dm0644 "$src/lib/esp-deploy.sh" "$stage/lib/esp-deploy.sh"
@@ -124,6 +127,9 @@ package() {
     #    plugin, the BootOrder guard and the Proxmox sampler units).
     install -d "$stage/systemd" "$stage/kernel-hooks" "$stage/kernel-install"
     install -m0644 "$src"/systemd/* "$stage/systemd/"
+    # For image-based systems; shipped disabled.
+    install -Dm0644 "$src/systemd/lamboot-update.service" \
+        "$pkgdir/usr/lib/systemd/system/lamboot-update.service"
     install -m0755 "$src"/kernel-hooks/* "$stage/kernel-hooks/"
     install -m0755 "$src/kernel-install/90-lamboot.install" "$stage/kernel-install/"
 
@@ -159,6 +165,8 @@ package() {
     chmod 0644 "$stage/man/lamboot-inspect.1.gz"
     install -Dm0644 "$src/tools/man/lamboot-sign.1" "$pkgdir/usr/share/man/man1/lamboot-sign.1"
     install -Dm0644 "$src/man/man8/lamboot-install.8" "$pkgdir/usr/share/man/man8/lamboot-install.8"
+    [ ! -f "$src/man/man8/lamboot-pcrlock.8" ] || install -Dm0644 "$src/man/man8/lamboot-pcrlock.8" \
+        "$pkgdir/usr/share/man/man8/lamboot-pcrlock.8"
     install -Dm0644 "$src/tools/completions/lamboot-inspect.bash" \
         "$pkgdir/usr/share/bash-completion/completions/lamboot-inspect"
     install -Dm0644 "$src/tools/completions/_lamboot-inspect" \

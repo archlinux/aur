@@ -1,5 +1,10 @@
 # Pacman alpm hook — refreshes LamBoot BLS entries + .install-manifest
-# after any operation that changes a kernel or its modules.
+# after any operation that changes a kernel or its modules, and updates LamBoot
+# on the ESP after an upgrade of its own package.
+#
+# The two are separate calls: A kernel change runs --update wherever LamBoot is
+# installed, a chroot included; the package's upgrade runs --package-upgrade,
+# which leaves BootOrder alone and does nothing in a chroot.
 #
 # Why this exists: Arch's `linux` (and linux-lts, linux-zen, linux-hardened)
 # packages drop /boot/vmlinuz-* + /usr/lib/modules/<ver>/vmlinuz directly,
@@ -25,6 +30,13 @@
 # manifest and --quiet suppresses interactive output. There's no --signed here
 # because this package (built from source) ships no signed loader; the
 # signed-loader hook belongs to lamboot-bin.
+# Exit 3 means "already current"; the wrapper reports it as success so pacman
+# doesn't print a failed-hook warning for a run that had nothing to do.
+# /usr/bin/lamboot-install can be an old copy, from a hand install years ago or
+# a package that's behind a release installed from its tarball. Releases before
+# 0.18 have no downgrade guard: One of them replaced the loader and rewrote the
+# entries at a kernel update, and the system no longer started. So the hook
+# compares it with the version lamboot-install last installed.
 # v0.11.15: --update no longer die()s when efibootmgr is missing, so
 # this hook still completes its BLS + manifest work even on hosts
 # where efibootmgr was not pacstrapped (NVRAM update logs PARTIAL).
@@ -37,11 +49,17 @@ Operation = Remove
 Target = usr/lib/modules/*/vmlinuz
 Target = boot/vmlinuz-*
 
+[Trigger]
+Type = Package
+Operation = Upgrade
+Target = lamboot-bin
+Target = lamboot
+
 [Action]
-Description = Refreshing LamBoot BLS entries...
+Description = Updating LamBoot and its boot entries...
 When = PostTransaction
-# This package doesn't install LamBoot, and 0.17.1's --update installs it where
-# there's none. So the hook runs only where lamboot-install has installed
-# LamBoot on this system: It writes this unit there, and --remove takes it away.
-Exec = /bin/sh -c '[ -e /usr/lib/systemd/system/lamboot-mark-success.service ] || exit 0; exec /usr/bin/lamboot-install --update --quiet'
+# A kernel update must not install LamBoot where nobody did: Releases before
+# 0.18 install it when --update finds none. lamboot-install writes this unit on
+# the system it installs, and --remove takes it away.
+Exec = /bin/sh -c 'k=; p=; while read -r t; do case "$t" in lamboot|lamboot-bin) p=1 ;; *) k=1 ;; esac; done; [ -z "$p" ] || /usr/bin/lamboot-install --package-upgrade; [ -n "$k" ] || exit 0; [ -e /usr/lib/systemd/system/lamboot-mark-success.service ] || exit 0; i=/usr/bin/lamboot-install; w=$(cat /etc/lamboot/installed-version 2>/dev/null); v=$(grep -m1 -E "^(readonly )?LAMBOOT_VERSION=" "$i" | cut -d- -f1 | tr -cd 0-9.); if [ -n "$w" ] && [ "$w" != "$v" ] && [ "$(printf "%s\n%s\n" "$w" "$v" | sort -V | tail -n1)" = "$w" ]; then echo "LamBoot $w is installed, but $i is version ${v:-unknown} and would put the older one back. Not run. Update or remove $i, then run the newer lamboot-install --update."; exit 0; fi; "$i" --update --quiet; rc=$?; [ "$rc" = 3 ] && rc=0; exit "$rc"'
 NeedsTargets

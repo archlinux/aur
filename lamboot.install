@@ -14,6 +14,13 @@ MSG
 
 post_install() {
     /usr/share/lamboot/lamboot-inspect-alternative register /usr/share/lamboot
+    # A hand-installed lamboot-install in /usr/local comes first on root's PATH.
+    for old in /usr/local/sbin/lamboot-install /usr/local/bin/lamboot-install; do
+        if [ -f "$old" ] && [ "$(readlink -f "$old")" != "${seen:-}" ] && head -n 5 "$old" | grep -q '^# lamboot-install '; then
+            seen=$(readlink -f "$old")
+            echo "WARNING: an older lamboot-install is at $old and comes first on PATH. Remove it as root: rm $old" >&2
+        fi
+    done
     _unsigned_notice
 }
 
