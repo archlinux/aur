@@ -1,0 +1,26 @@
+pkgbase = soroi-posts-bin
+	pkgdesc = Posts: answer threads from the accounts of your brands, and send each reply with Enter (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = soroi-rove
+	optdepends = xdg-utils: open the Soroi sign-in in the browser
+	optdepends = libnotify: notices when something waits for you
+	provides = soroi-posts
+	conflicts = soroi-posts
+	options = !debug
+	source_x86_64 = soroi-posts-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-posts-v0.1.0/soroi-posts-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = b88723d666de17c5936cd83da7608c8d4ec9a0017165f8b5943d220d2be9faa0
+
+pkgname = soroi-posts-bin
