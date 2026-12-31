@@ -1,6 +1,6 @@
 pkgbase = stashd
 	pkgdesc = Fast native clipboard manager with a popup at the cursor (formerly clipse-gui)
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/d7omdev/stashd
 	install = stashd.install
@@ -28,7 +28,7 @@ pkgbase = stashd
 	conflicts = clipse-gui
 	replaces = clipse-gui
 	options = !debug
-	source = stashd-0.2.0.tar.gz::https://github.com/d7omdev/stashd/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = dcf9fc47d59aae6a5a86fa06b39d0d290053caaebe0935662fd547ead1836b02
+	source = stashd-0.3.0.tar.gz::https://github.com/d7omdev/stashd/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 428ac3ad888b5ee20feca47d3be71eb4dd1ed04947d2b1160087207b241fbb87
 
 pkgname = stashd
