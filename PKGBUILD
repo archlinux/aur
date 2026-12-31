@@ -1,7 +1,7 @@
 # Maintainer: Adam Schadler <ajschadler@gmail.com>
 
 _cranname=paran
-_cranver=1.5.3
+_cranver=1.5.6
 pkgname=r-${_cranname,,}
 pkgver=${_cranver//[:-]/.}
 pkgrel=1
@@ -9,9 +9,12 @@ pkgdesc="Implementation of Horns technique for evaluating components retained in
 arch=('any')
 url="https://cran.r-project.org/package=${_cranname}"
 license=("GPL-2.0-only")
-depends=(r)
+depends=(
+    "r"
+    "r-rlang"
+)
 source=("https://cran.r-project.org/src/contrib/${_cranname}_${_cranver}.tar.gz")
-b2sums=('82c854c5b1638cbd29afd6afa1167948f15490fc3d15ed6f4d63a25a9c377bf88736b63bf9e05ae3d516edb921a005630f2e7883be0a42c43c3f19bba5bdeffc')
+b2sums=('346fdec4a582da0d92aa60455db9d3c6f9de7bd2089e50d4c08b9e9310f18bb7a8163d3a2b3d0d8ed549fa15886386784e61e5ae9f44a07c980efea33e9f73b4')
 
 build() {
     R CMD INSTALL "${_cranname}_${_cranver}.tar.gz" -l "${srcdir}"
