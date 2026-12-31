@@ -1,7 +1,7 @@
 # Maintainer: Jonathan Lahav <j.lahav@gmail.com>
 
 pkgname=surd
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Exact calculator with numbers of any size, for the desktop and the command line"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('gtk4' 'pango' 'glib2' 'gmp' 'mpfr' 'glibc' 'libgcc' 'hicolor-icon-them
 makedepends=('cargo')
 checkdepends=('desktop-file-utils')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bcb0616fbfd15f8a6ce008fda8637e76c157b7791b40c61abb3022352392d7a6')
+sha256sums=('988c2de29a5d9428125b8f30b5ceb659a96d654adb70264b3fc04c46481b2c21')
 
 prepare() {
   cd "$pkgname-$pkgver"
