@@ -1,6 +1,6 @@
 pkgbase = wolf-lang-bin
 	pkgdesc = The wolf systems language: the wolfgang compiler, its runtime and the C importer (release archive)
-	pkgver = 0.2.49
+	pkgver = 0.2.50
 	pkgrel = 1
 	url = https://github.com/wolffe-lang/wolf-lang
 	install = wolf-lang-bin.install
@@ -14,14 +14,14 @@ pkgbase = wolf-lang-bin
 	optdepends = lld: faster linking — wolf prefers ld.lld and says so when it is absent
 	optdepends = clang: for `import c` beyond the headers gcc ships
 	optdepends = lupin-bin: the reference interpreter wolf is differentially tested against
-	provides = wolf-lang=0.2.49
+	provides = wolf-lang=0.2.50
 	conflicts = wolf-lang
 	conflicts = wolf
 	options = !strip
 	options = !debug
-	source_x86_64 = wolf-lang-0.2.49-x86_64.tar.gz::https://github.com/wolffe-lang/wolf-lang/releases/download/v0.2.49/wolf-0.2.49-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 32b1dd9075a4d7f9675d3856d92128680bc2e5d802737c20b94c6392597b9b6d
-	source_aarch64 = wolf-lang-0.2.49-aarch64.tar.gz::https://github.com/wolffe-lang/wolf-lang/releases/download/v0.2.49/wolf-0.2.49-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 0515a58752cc5f464c3897a61a678053fdb2b1a98cead8440569568e4ae39f29
+	source_x86_64 = wolf-lang-0.2.50-x86_64.tar.gz::https://github.com/wolffe-lang/wolf-lang/releases/download/v0.2.50/wolf-0.2.50-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 20db0e27e79d825d08c262cebbca6e9d3272ca9c41bfab53cd735abc240cc6f2
+	source_aarch64 = wolf-lang-0.2.50-aarch64.tar.gz::https://github.com/wolffe-lang/wolf-lang/releases/download/v0.2.50/wolf-0.2.50-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 30ec10f54c922e83d97e50bee351d366acc137b7ae535d2e60d4e01634b082c1
 
 pkgname = wolf-lang-bin

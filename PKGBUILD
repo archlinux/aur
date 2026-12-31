@@ -2,7 +2,7 @@
 
 pkgname=wolf-lang-bin
 _pkgname=wolf-lang
-pkgver=0.2.49
+pkgver=0.2.50
 pkgrel=1
 pkgdesc='The wolf systems language: the wolfgang compiler, its runtime and the C importer (release archive)'
 arch=('x86_64' 'aarch64')
@@ -34,8 +34,8 @@ options=('!strip' '!debug')
 # no `+dev` suffix, which a from-tarball rebuild could not manage.
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/wolf-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/wolf-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('32b1dd9075a4d7f9675d3856d92128680bc2e5d802737c20b94c6392597b9b6d')
-sha256sums_aarch64=('0515a58752cc5f464c3897a61a678053fdb2b1a98cead8440569568e4ae39f29')
+sha256sums_x86_64=('20db0e27e79d825d08c262cebbca6e9d3272ca9c41bfab53cd735abc240cc6f2')
+sha256sums_aarch64=('30ec10f54c922e83d97e50bee351d366acc137b7ae535d2e60d4e01634b082c1')
 
 package() {
     local _triple
