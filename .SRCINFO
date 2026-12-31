@@ -1,6 +1,6 @@
 pkgbase = postybirb
 	pkgdesc = An application that helps artists post art and other multimedia to multiple websites more quickly.
-	pkgver = 4.1.13
+	pkgver = 4.1.14
 	pkgrel = 1
 	url = https://www.postybirb.com
 	arch = any
@@ -18,10 +18,10 @@ pkgbase = postybirb
 	conflicts = postybirb-plus
 	options = !strip
 	options = !emptydirs
-	source = postybirb-4.1.13.tar.gz::https://github.com/mvdicarlo/postybirb/archive/refs/tags/v4.1.13.tar.gz
+	source = postybirb-4.1.14.tar.gz::https://github.com/mvdicarlo/postybirb/archive/refs/tags/v4.1.14.tar.gz
 	source = postybirb.js
 	source = postybirb.sh
-	sha256sums = 408cd0cafe9e8adcd62349018f05f0ec53268b0f74e5416c0ba828757b78806b
+	sha256sums = 797e0067df8b76986c687556edffacbe3e08ad74ac362ec7544383422ef49797
 	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
 	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
