@@ -15,7 +15,7 @@ source=(
     "stack.yaml"
 )
 sha256sums=('1e1fba01bc7825a167ad57f9fea7701811f5a532c1e47d693d9e70d1aa8984bd'
-            'a503df3f3bce126f925a58e11cb75d7840e50e2e25337794bfeee343c94c665d')
+            'd5865be9d824bfb8c86912bb6938ffd217d6f43d955705444cfe7a7b397ed310')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
