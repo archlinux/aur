@@ -1,6 +1,6 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=cpupower-gtk
-pkgver=1.0.10
+pkgver=1.1.0
 pkgrel=1
 
 pkgdesc="GTK4/Libadwaita graphical interface for cpupower CPU power management"
@@ -9,23 +9,23 @@ url="https://github.com/marleylinux/cpupower-gtk"
 license=('GPL-3.0-only')
 install=cpupower-gtk.install
 depends=('python>=3.11' 'python-gobject' 'gtk4>=4.16' 'libadwaita>=1.6' 'cpupower' 'polkit')
-source=("$pkgname-$pkgver-$pkgrel.tar.gz::https://github.com/marleylinux/cpupower-gtk/archive/refs/tags/v${pkgver}-${pkgrel}.tar.gz")
-sha256sums=('2a26520429f72187ddc53cbb4d7ea22c0128a98b9bb198ea6d3efb5133f5b20d')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/marleylinux/cpupower-gtk/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('744489bfe406a11486c22035331b647d96ac5570c05bfe4cb359e20bf6cb1a71')
 
 
 package() {
-  cd "$srcdir/$pkgname-$pkgver-$pkgrel"
+  cd "$srcdir/$pkgname-$pkgver"
 
-  # copy python files and pre-compile bytecode so pacman owns __pycache__
+  # copy python files and precompile bytecode so pacman owns __pycache__
   install -d "$pkgdir/usr/share/cpupower-gtk"
   install -m644 src/*.py "$pkgdir/usr/share/cpupower-gtk/"
   chmod 755 "$pkgdir/usr/share/cpupower-gtk/app.py"
   chmod 755 "$pkgdir/usr/share/cpupower-gtk/backend.py"
-  python -m compileall -q -d /usr/share/cpupower-gtk "$pkgdir/usr/share/cpupower-gtk"
+  python -m compileall -q -f -d /usr/share/cpupower-gtk "$pkgdir/usr/share/cpupower-gtk"
 
   # copy assets
   install -d "$pkgdir/usr/share/cpupower-gtk/assets"
-  cp -r src/assets/. "$pkgdir/usr/share/cpupower-gtk/assets/"
+  cp -R src/assets/. "$pkgdir/usr/share/cpupower-gtk/assets/"
   find "$pkgdir/usr/share/cpupower-gtk/assets" -type d -exec chmod 755 {} +
   find "$pkgdir/usr/share/cpupower-gtk/assets" -type f -exec chmod 644 {} +
 
@@ -53,7 +53,7 @@ package() {
   cat <<WRAPPER > "$pkgdir/usr/bin/cpupower-gtk"
 #!/bin/sh
 export PYTHONPATH="/usr/share/cpupower-gtk\${PYTHONPATH:+:\$PYTHONPATH}"
-exec python3 /usr/share/cpupower-gtk/app.py "\$@"
+exec /usr/bin/python3 /usr/share/cpupower-gtk/app.py "\$@"
 WRAPPER
-  chmod +x "$pkgdir/usr/bin/cpupower-gtk"
+  chmod 755 "$pkgdir/usr/bin/cpupower-gtk"
 }
