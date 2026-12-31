@@ -1,6 +1,6 @@
 pkgbase = fpixiv
 	pkgdesc = Fast, lightweight desktop Pixiv artwork viewer
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/mel-edo/fpixiv
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = fpixiv
 	depends = hicolor-icon-theme
 	conflicts = fpixiv-bin
 	options = !lto
-	source = fpixiv-1.0.0.tar.gz::https://github.com/mel-edo/fpixiv/archive/refs/tags/v1.0.0.tar.gz
+	source = fpixiv-1.0.1.tar.gz::https://github.com/mel-edo/fpixiv/archive/refs/tags/v1.0.1.tar.gz
 	source = fpixiv.desktop
-	sha256sums = 60cbcc7387b5eca8a863e53253f7843ee1336689fec47c65809d8216e5b359d2
+	sha256sums = b70f5a59f6a92521b8739d5d105400ef521ae5df91fc77ae6b59772844d260d9
 	sha256sums = e0db71c6b2b0fff14388f483924ddb5be43f920982fa6e3b8cc254dfe7dd1b18
 
 pkgname = fpixiv
