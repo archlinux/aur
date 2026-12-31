@@ -1,7 +1,7 @@
 # Maintainer: Aleksandr Ryzhkov <nietonchique@users.noreply.github.com>
 
 pkgname=open-audioctl-driver-technics
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=1
 pkgdesc='Technics audio devices (RFCOMM/BLE, PEQ, SDM FOTA) driver for open-audioctl'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('LicenseRef-MITNC-1.1')
 depends=('open-audioctl' 'bluez-utils' 'openssl')
 makedepends=('cargo' 'pkgconf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/open-audioctl/driver-technics/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('6378ba8c71af9d1e55edcde5ca7560939e6e92c53d978f105cbadb1bc6e9916a')
+sha256sums=('93e5279ba3758a2f53c501a01a84fc2312bc119c38edbbe856b4d505e5afb23d')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
