@@ -3,7 +3,7 @@
 _pkgname=saklasak
 pkgname=${_pkgname}-bin
 pkgver=0.8.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Clipboard history manager for X11 and Wayland (prebuilt binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/yusufaktepe/saklasak'
@@ -26,8 +26,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('26d227dc2a8e4691f78a5cdffb7b6a9e947faedd0b677cbc2d39ede38927db92')
-sha256sums_aarch64=('7229e118ec6581f4796d759c2f89a9bbbc7547adebdcdd80b2cf9a008c2d53cf')
+sha256sums_x86_64=('c5dfd02a89b8ca4113f12f412a7a6888b4b0ea4ae2b791a912c9d793287ae9f7')
+sha256sums_aarch64=('4fbf17f34097ef457cd2c209be88ffd9112996dcb40287979475b35c2a449e07')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-musl"
