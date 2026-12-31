@@ -1,17 +1,20 @@
 pkgbase = foobillard++
 	pkgdesc = An OpenGL billiard game
 	pkgver = 3.42beta
-	pkgrel = 7
+	pkgrel = 8
 	url = https://foobillardplus.sourceforge.net/
 	arch = x86_64
-	license = GPL2
+	license = GPL-2.0-only
+	license = LicenseRef-CC-BY-NC-ND-2.0-DE
 	depends = freetype2
 	depends = libpng
 	depends = glu
+	depends = libgl
+	depends = sdl12-compat
 	depends = sdl_net
 	depends = sdl_mixer
 	replaces = foobillard
 	source = https://downloads.sourceforge.net/foobillardplus/foobillardplus-3.42beta.tar.gz
-	sha1sums = 51507efab0f595cfff26149003faf669c0a42f32
+	sha256sums = e276b70674a7d788c45eeff89f1f5db5d48d871a1ab92103813d424a3761e1d9
 
 pkgname = foobillard++
