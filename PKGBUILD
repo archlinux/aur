@@ -1,20 +1,20 @@
 # Maintainer: Prabhat Kumar <hi@prbhtkumr.xyz>
 pkgname=gaur
-pkgver=1.2.2
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A beautiful, interactive TUI for Arch Linux package management"
 arch=('x86_64' 'aarch64')
 url="https://github.com/prbhtkumr/gaur"
 license=('GPL-3.0-only')
 depends=('fzf' 'pacman-contrib' 'glibc')
-makedepends=('go>=1.21')
+makedepends=('go>=1.26')
 optdepends=(
     'paru: AUR helper (recommended)'
     'yay: AUR helper (alternative)'
     'reflector: mirror list updates'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/prbhtkumr/gaur/archive/v$pkgver.tar.gz")
-sha256sums=('dd83ea30f68e132bace9771258f75a92db2913b98389e67a609faf0119500f51')
+sha256sums=('5c8603bece8bd543f3d3d05d6f811286bcb4399a6e014ffafd291de26b6f7e02')
 
 prepare() {
     cd "$pkgname-$pkgver"
