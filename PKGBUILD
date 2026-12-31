@@ -8,7 +8,7 @@ _name=metamod-source
 # Metamod:Source's development builds: the tags of master's builds (2.0, released by upstream as
 # prereleases), <version>.<build>, the build being the number of commits, which its versioning
 # counts with git
-pkgver=2.0.0.1494
+pkgver=2.0.0.1496
 pkgrel=1
 pkgdesc="Metamod:Source, a plugin loader for Source engine game servers (development builds)"
 arch=(x86_64)
@@ -31,7 +31,7 @@ source=("git+https://github.com/alliedmodders/metamod-source.git#tag=$pkgver"
   "git+https://github.com/zyantific/zycore-c.git"
   loader-test-khook.patch
   source-sdk.txt)
-sha512sums=('6a21d12aad7b7cfb272c57677527b62660cd26e13d4f28304338ed74ef613e1af48826f59d82dd81ae3bf026a35f829d96f3101580b1c340dc993b019d5db926'
+sha512sums=('13ec9bb803d17d1641960f5b91e0272aa45e250a93c0444b9254c691806e60180c6d6eef83cdfb3b43c5faee069609cd2abb0446a25347e6301d7cc2f9729aca'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -40,7 +40,7 @@ sha512sums=('6a21d12aad7b7cfb272c57677527b62660cd26e13d4f28304338ed74ef613e1af48
   'SKIP'
   'a32501433e60802869ad970419ea1f73ba7af90aa6825299576184e6e43f06858a51727291a837129553af078354e150cb1265a85aa4528772ae018d21666e61'
   'f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3')
-b2sums=('ac84b49b586cf49f63af7b904bfa0c89b2e772ec13f9c357b8f35418c5d7d4b4f9596b64500de809453686f4a6b3b363293869184bb34e9642e08b23014b07c2'
+b2sums=('bdcf832a46b908ffa082dea27378c2f3067376ede9033a8066d56ba718b51512cd03addc499d8dffb32540d12bf7881ff3f2b0a6c58ecb187d2bd6286839ce7d'
   'SKIP'
   'SKIP'
   'SKIP'
