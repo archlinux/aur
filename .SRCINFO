@@ -1,6 +1,6 @@
 pkgbase = capturador-bin
 	pkgdesc = Screenshot app: in-session screenshots, with scrolling and much more
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/javicordero/capturador
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = capturador-bin
 	provides = capturador
 	conflicts = capturador
 	options = !strip
-	source = README-1.1.1.md::https://raw.githubusercontent.com/javicordero/capturador/v1.1.1/README.md
-	sha256sums = 92fbb85419fbf1a3584968b5a088f187ddb7dc021232d204b50bca9d4e81f3ed
-	source_x86_64 = capturador-x86_64-1.1.1.tgz::https://github.com/javicordero/capturador/releases/download/v1.1.1/Capturador-1.1.1-x86_64.tar.gz
-	sha256sums_x86_64 = a838c472cf3b89126f92ef9386200d209a825e51002a30f538e36928e9aa7e26
+	source = README-1.1.2.md::https://raw.githubusercontent.com/javicordero/capturador/v1.1.2/README.md
+	sha256sums = 8f52237636ed2a1a1f2e7feb6ad167f9cb68b5735cf29500b5c45ab6e14df6ab
+	source_x86_64 = capturador-x86_64-1.1.2.tgz::https://github.com/javicordero/capturador/releases/download/v1.1.2/Capturador-1.1.2-x86_64.tar.gz
+	sha256sums_x86_64 = dc1e34047e42bc3bd369904c0c2f80a1502ee437e3f47aa536715eb80801b845
 
 pkgname = capturador-bin
