@@ -1,8 +1,8 @@
 pkgbase = dux-music
 	pkgdesc = Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell
 	pkgver = 0.1.1
-	pkgrel = 1
-	url = https://github.com/Conava/dux-music
+	pkgrel = 2
+	url = https://github.com/duxlabs-dev/dux-music
 	arch = x86_64
 	arch = aarch64
 	license = MIT
@@ -14,7 +14,8 @@ pkgbase = dux-music
 	makedepends = go>=2:1.27.5
 	depends = glibc
 	depends = hicolor-icon-theme
-	depends = dux-qt-runtime
+	depends = libdux-qt-runtime.so
+	depends = qt6-declarative
 	optdepends = mpv: more formats, crossfade, speed, equalizer, several outputs
 	optdepends = ffmpeg: loudness measurement and lyrics timing
 	optdepends = yt-dlp: YouTube Music tracks that will not stream directly
@@ -29,8 +30,10 @@ pkgbase = dux-music
 	optdepends = xdg-utils: opening folders
 	conflicts = dux-player
 	conflicts = dmusic
+	conflicts = dux-music-bin
+	conflicts = dux-music-git
 	options = !debug
-	source = https://github.com/Conava/dux-music/releases/download/v0.1.1/dux-music-0.1.1.tar.gz
+	source = https://github.com/duxlabs-dev/dux-music/releases/download/v0.1.1/dux-music-0.1.1.tar.gz
 	sha256sums = 3c37beb249a141c0060aef5be0a121a526f4b540d454449c1999400190e19cf0
 
 pkgname = dux-music

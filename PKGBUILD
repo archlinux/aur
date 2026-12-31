@@ -1,13 +1,14 @@
-# Maintainer: Marlon Kranz <dev@marlonkranz.com>
+# Maintainer: Avenge Media <avengemediallc at gmail dot com>
+# Contributor: Marlon Kranz <dev@marlonkranz.com>
 pkgname=dux-music
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell"
 arch=('x86_64' 'aarch64')
-url="https://github.com/Conava/dux-music"
+url="https://github.com/duxlabs-dev/dux-music"
 # MIT itself; the rest covers the Go modules, TagLib and the fonts built into the binary
 license=('MIT' 'Apache-2.0' 'BSD-3-Clause' 'LGPL-2.1-only' 'OFL-1.1' 'Unlicense')
-depends=('glibc' 'hicolor-icon-theme' 'dux-qt-runtime')
+depends=('glibc' 'hicolor-icon-theme' 'libdux-qt-runtime.so' 'qt6-declarative')
 makedepends=('go>=2:1.27.5')
 optdepends=('mpv: more formats, crossfade, speed, equalizer, several outputs'
             'ffmpeg: loudness measurement and lyrics timing'
@@ -21,7 +22,7 @@ optdepends=('mpv: more formats, crossfade, speed, equalizer, several outputs'
             'qt6-imageformats: WebP covers and artist pictures'
             'noto-fonts-cjk: Chinese, Japanese and Korean titles'
             'xdg-utils: opening folders')
-conflicts=('dux-player' 'dmusic')
+conflicts=('dux-player' 'dmusic' 'dux-music-bin' 'dux-music-git')
 # the binary is linked with -s -w, so there are no symbols for a debug package
 options=('!debug')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
