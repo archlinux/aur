@@ -7,8 +7,8 @@ pkgname=${_appname}-bin
 pkgdesc="A modern, intuitive, terminal text editor. Single file. No dependencies. No config."
 
 pkgver=2026.12.31
-pkgrel=1
-_gitversion=2557c94
+pkgrel=2
+_gitversion=fc256b3
 
 arch=('any')
 
@@ -40,22 +40,22 @@ source=("LICENSE-${pkgver}::${_ghurlraw}/LICENSE"
 		"CHANGELOG-${pkgver}.md::${_ghurlraw}/docs/help/changelog.md"
 		"${_appname}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}")
 sha256sums=('9f3273e5e01858ed10ab7a253cbd6b1abd7259bd9b4b3fd1dfafc3bf902e89c3'
-            'c689a1d971bd9988c3c6a88d342930c3857b16ec2cc17a33d24d62887cca8388'
-            '9f4cd4defc1c79b3fd6cbf42572b29165e5aa30704e5a25913cf8192db1a49f7'
-            'ad91b2ec97463e826d9e76c3b1664b2f076fc0fc6e4c97866e43e48dc3a4ca05'
-            'f1bba84a3e08422d785cfde0d2ead51eeef9393cc5b1a8f44301ca6c23437d1e'
-            'e3690b13258271c2083188dcb016ef266ee11756cc5528949bbaf1e1a70ef2c0'
+            '4c165e360bbaf0acd4434be80962e5a1dbbfcfc1d49991321e355dfd08c63f78'
+            'f1ae926476fdab620540cd2ac21172ffd4afd1ff089092604405dc5783364452'
+            'adbdd372d21022f4eff4b8f132b006a3f4471d67034f903c74dfd0a51677a992'
+            '34486d8f8c9cb5d3e0c406e0bda8d88930fe0d8cfc2c9e451737da46ace5bb59'
+            'e5872e15f007ee9fbd7ee8a00b4d2ac57ff5e438d2f53189eb87103f63c0e8f0'
             'e579ffbb3112266a35e5d67d516d107d80381ed81a7408d71637a06df4a07cd2'
-            '01dd0a193a330bf8af74960a779fe25d8371ef7ba2797b73b100fc15f8ed3740'
+            '3ff4d07399319c54448d44dd518a9c27650ee67d6c5557dd4a8448eebe02413e'
             '286819d0c9035ce30cf4e49f35024ed252dfcd83b361b4b665fa3d24ff4d30ae'
-            'deebe1ae0665ca208fd1cd5778632b22b0886f3a3817fcab76d08b9c8d0bd2b0'
+            '1d672808d1c13dc6491af1ad548e4a2f8f4c763651eb1ad0c462f69c4a9d4612'
             '3868d83ddf5ec773b06bc20385eac7d3f95964d00bf9c75ee91f8be6f21d4538'
             'c615886c4e71268fd066bdb482e3c33bea2fcf88dff445a49368d1241aedde58'
-            '2c1d40500aec7391a4a692bdfb121b5bedbac96789387cac34519a530fe1c33f'
+            'c97ec2b234a78d83be6f13c97f3063edc0b7020e7c35887c0c04c847089e08dc'
             '84ea3ad12fa76e27f2e64add84a9b3fc50986c426b2b6fd65df3f582f3f20661'
-            'a17e4bdadbf7d0ca0cac128a3ad33a7b2364480f023562355ad9984002883ec1'
-            '1b7138600c571733cd703da4c590d254158af44007da6b2e13a9b0412b672e80'
-            '11d364819cc0825df60e051dd71f1923f8cb37b00054632967be04e82b57a4b3')
+            '83b65da09e4fbc0361f975b8a4a2e68d7d07f42475885e8f19f2431a6afc92fe'
+            'dbd3221dd3b12ca35a1bd38994e6be8e3e053702470267ed35e72302c0bdb179'
+            '53a821e42de264f269ceeef29d521baf9a915e47a3adc058228d0b1f511222eb')
 
 
 prepare() {
