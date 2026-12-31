@@ -6,7 +6,7 @@ pkgbase=metamod-source
 pkgname=(metamod-source metamod-source-src)
 # Metamod:Source's version: the stable branch's tag, <version>.<build>, the build being the number of
 # commits, which its versioning counts with git
-pkgver=1.12.0.1231
+pkgver=1.12.0.1232
 pkgrel=1
 pkgdesc="Metamod:Source, the plugin loader of SourceMod, for Source engine game servers, for the games of hl2sdk with Linux servers (the addons folder of a server)"
 arch=(x86_64)
@@ -21,12 +21,12 @@ source=("git+https://github.com/alliedmodders/metamod-source.git#tag=$pkgver"
   "git+https://github.com/alliedmodders/hl2sdk-manifests.git"
   metamod-ubsan.patch
   source-sdk.txt)
-sha512sums=('74604d0bf8b8b5e000416eff7515b2a3fedfb724a56422d1111fa8389c7fc842b697e233ece1624faa1d5859d280627d7c4e9954e8f82629df4049db1a48196a'
+sha512sums=('af332851f27437a3bada11ec43acc157d84a878f6e982e5fc0236bd3acfef815cb008a292f31fc6328d2aca6f9df451777f4f2bee0bc216ae3cecbbc20fd3ac8'
   'SKIP'
   'SKIP'
   '3dec8a576592e58891b1b2d3eacfa6b62822c501d828b459c1b8e1e4dcd8e2770fd3b95e4fc67468963f63ae782f0caa0acb57829ca77292d2c989907193e3a1'
   'f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3')
-b2sums=('7da26ee28e9d932810e29077f651ad705228876c4846ffca2edf3eafc97a434628f613b92a77aed1640d20ef0ed3f0ab070f9f48f1f80d9e5df5fec604660d41'
+b2sums=('51eaac200d7efc5bd94560f6d933f91c78e3c2653efaca2dc6cf3dfe0fb7c7471ec106b79d5e7d1987f9e8f3c22783e073f3c397844e9c9f4d295fa4093fc350'
   'SKIP'
   'SKIP'
   'a05c033d5fe6580d545d7caaf3333bfb78d87b023e1ce02303b7aa929c8426e4f8eb3267d6221c46b38cdbbf85318f346c1066b4166b7cb168c50b3772c8288e'
