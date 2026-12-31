@@ -1,19 +1,19 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire
-pkgver=0.18.0
+pkgver=0.18.1
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland'
 arch=(x86_64)
 url='https://github.com/mschabhuettl/bentwire'
 license=('MIT OR Apache-2.0' 'LGPL-2.1-or-later')
-depends=(alsa-lib glibc libgcc libxkbcommon)
+depends=(alsa-lib curl glibc libgcc libxkbcommon)
 optdepends=('espeak-ng: speech output')
 makedepends=(cargo pkgconf)
 checkdepends=(dbus)
 # libdeflate-sys builds C code: GCC LTO objects cannot be linked by rustc's lld
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('bb54552eb21336b3b92825535aa0c742b70806dfcf60941061409fa2c8a7aca3')
+sha256sums=('a8969c5e4c071dda36b4274b4c36458ef90ada9664cde3070f0434e6031421c4')
 
 prepare() {
   cd "$pkgname-$pkgver"
