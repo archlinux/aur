@@ -1,12 +1,12 @@
 pkgbase = jetfish-bin
 	pkgdesc = GPU-accelerated terminal emulator (jet.fish)
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/pindash-io/jet.fish
 	arch = x86_64
 	license = (Apache-2.0 OR MIT) AND OFL-1.1
 	depends = fontconfig
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libglvnd

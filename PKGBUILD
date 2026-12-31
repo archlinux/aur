@@ -1,7 +1,7 @@
 # Maintainer: Jahroots <jahroots972@gmail.com>
 pkgname=jetfish-bin
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='GPU-accelerated terminal emulator (jet.fish)'
 arch=('x86_64')
 url='https://github.com/pindash-io/jet.fish'
@@ -9,7 +9,7 @@ license=('(Apache-2.0 OR MIT) AND OFL-1.1')
 # The Wayland, X11, EGL and Vulkan libraries are loaded with dlopen.
 depends=(
   'fontconfig'
-  'gcc-libs'
+  'libgcc'
   'glibc'
   'hicolor-icon-theme'
   'libglvnd'
