@@ -12,7 +12,7 @@
 
 pkgname='getmail6'
 pkgdesc="mail retriever with support for POP3, IMAP4, SDPS; fork of getmail 5.14 modified to support python3"
-pkgver=6.21.04
+pkgver=6.22.00
 pkgrel=1
 arch=('any')
 url='http://getmail6.org/'
@@ -22,7 +22,7 @@ makedepends=('python-setuptools')
 optdepends=('python-keyring: secure password store'
             'python-keyrings-alt: alternative backends')
 source=("${pkgname}-${pkgver}.tgz::https://github.com/getmail6/getmail6/archive/v${pkgver}.tar.gz")
-sha512sums=('764022e133baf325caa53583cd7e82e5d824d553dadb333534ddf23d45cd6baf39e4794183817d7b87657a00f4d2f1ff49d4392fe3ebc1a817d45dff6d95eb52')
+sha512sums=('7c111291ee1e0fe28da66312add351398e1f6c74869b58e8466c7a21d3a751ff88ad217ca6020b50627a8aef917755e8cb7cdbb3bb67adad4326093047f67d24')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
