@@ -6,7 +6,7 @@ _appname=mg
 pkgname=${_gitname}-bin
 pkgdesc="Mango (mg) — a fast, LSP-powered terminal code editor"
 
-pkgver=0.14.0
+pkgver=0.14.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${pkgname%-bin}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname%-editor}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${pkgname%-bin}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname%-editor}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ba475fea8f2d0e0ac500da425b170d16a1087d400bf891e1911ea24079d037fc')
-sha256sums_aarch64=('59cc584ae36a263342b4759551032e7c72fa592fe1f57a58f8bf4ad07ea3dc63')
+sha256sums_x86_64=('dbf06fcc764f9b25ac9f26e873ffc904bbd62a3f5504d11d28a467b7c05fb4b8')
+sha256sums_aarch64=('301ba8e3369cde162c620d2c824ea9090cc8990219043a04e2a7a9a804ae7dde')
 
 
 case ${CARCH} in
