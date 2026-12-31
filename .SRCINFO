@@ -1,7 +1,7 @@
 pkgbase = goose-lang
 	pkgdesc = Memory-safe systems language with no heap allocator, GC, or lifetime annotations
-	pkgver = 2026.6
-	pkgrel = 2
+	pkgver = 2026.8
+	pkgrel = 1
 	url = https://github.com/aardappel/goose
 	arch = x86_64
 	arch = aarch64
@@ -18,7 +18,7 @@ pkgbase = goose-lang
 	conflicts = goose-cli-bin
 	conflicts = goose-desktop
 	conflicts = liamstask-goose-git
-	source = goose-lang-2026.6.tar.gz::https://github.com/aardappel/goose/archive/refs/tags/v2026.6.tar.gz
-	sha256sums = 310b99af2f80c3ec87417c8e3141dd89735492a56730366a0dee119d2910f0e9
+	source = goose-lang-2026.8.tar.gz::https://github.com/aardappel/goose/archive/refs/tags/v2026.8.tar.gz
+	sha256sums = 7d293a1f1e3953b7bc8c939678d974944a666f1566d4eb68e0906b156a2e334a
 
 pkgname = goose-lang
