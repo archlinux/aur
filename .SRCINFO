@@ -1,6 +1,6 @@
 pkgbase = cyclorama
 	pkgdesc = Color-cycling wallpapers for Wayland
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/beefsizzle/cyclorama
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = cyclorama
 	depends = glibc
 	depends = libgcc
 	optdepends = wl-clipboard: copy pictures for a chatbot from the list
-	source = cyclorama-0.1.0.tar.gz::https://github.com/beefsizzle/cyclorama/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = bd63a4477a2c7f939c69f7d77a209dd21c7b976051393475551cf77f9ada8d0e
+	source = cyclorama-0.1.1.tar.gz::https://github.com/beefsizzle/cyclorama/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = d967de23ff4fc403d45417163227aacf5172daac6c6fc84a4eeb6c34ae4f7a53
 
 pkgname = cyclorama
