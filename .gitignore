@@ -5,3 +5,4 @@
 !fix-static-syscalls.patch
 !PKGBUILD
 !ploop.tmpfiles
+!.nvchecker.toml

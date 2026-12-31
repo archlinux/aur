@@ -5,11 +5,13 @@ pkgver=9.0.30
 pkgrel=1
 pkgdesc="Disk loopback block device with many features like dynamic resize, snapshots, etc."
 arch=('x86_64')
-url="https://github.com/OpenVZ/ploop"
+# The upstream github.com/OpenVZ/ploop was removed in late 2026; this is a
+# preserved mirror of it (last upstream commit d5c202b, v9.0.30).
+url="https://github.com/fermino/ploop"
 license=('GPL-2.0-only' 'LGPL-2.1-only')
 depends=('bash' 'device-mapper' 'glibc' 'json-c' 'libutil-linux' 'libxml2' 'openssl' 'python')
 makedepends=('git' 'python-setuptools')
-source=("git+https://github.com/OpenVZ/ploop.git#tag=v${pkgver}"
+source=("git+https://github.com/fermino/ploop.git#tag=v${pkgver}"
         'fix-static-syscalls.patch'
         'ploop.tmpfiles')
 sha256sums=('SKIP'

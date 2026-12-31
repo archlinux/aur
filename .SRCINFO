@@ -2,7 +2,7 @@ pkgbase = ploop
 	pkgdesc = Disk loopback block device with many features like dynamic resize, snapshots, etc.
 	pkgver = 9.0.30
 	pkgrel = 1
-	url = https://github.com/OpenVZ/ploop
+	url = https://github.com/fermino/ploop
 	arch = x86_64
 	license = GPL-2.0-only
 	license = LGPL-2.1-only
@@ -16,7 +16,7 @@ pkgbase = ploop
 	depends = libxml2
 	depends = openssl
 	depends = python
-	source = git+https://github.com/OpenVZ/ploop.git#tag=v9.0.30
+	source = git+https://github.com/fermino/ploop.git#tag=v9.0.30
 	source = fix-static-syscalls.patch
 	source = ploop.tmpfiles
 	sha256sums = SKIP
