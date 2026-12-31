@@ -1,7 +1,7 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=windwakerhd-bin
 _pkgname=wind-waker-hd
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc='Native PC port of The Legend of Zelda: The Wind Waker HD (requires your own game dump)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip' '!debug')
 _dir="WindWakerHD-v${pkgver}-linux-x86_64"
 source=("$url/releases/download/v$pkgver/$_dir.zip"
         "$_pkgname-$pkgver.png::https://raw.githubusercontent.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/v$pkgver/android/icon/app_icon_1024.png")
-sha256sums=('72e9ccfb0c79cdebb1a53116dd6218104b67686dfff07973127775eee06dc032'
+sha256sums=('9523a48fbe73268b7528f391759d2d756c52daf0c41ee695dc538da91e182fe5'
             'a694242c9207b074fb2ec21ab1755ca0471374f06dba6c257ad5d38fd2fd319f')
 
 package() {
