@@ -2,3 +2,5 @@
 !.gitignore
 !.SRCINFO
 !PKGBUILD
+!shim.c
+!shim.map
