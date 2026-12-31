@@ -5,7 +5,7 @@ pkgname=("${pkgbase}-captain-ce"
          "${pkgbase}-salto-ce"
          "${pkgbase}-twig-ce"
          "${pkgbase}-hoof-ce")
-pkgver=2026.2.2
+pkgver=2026.2.3
 pkgrel=1
 pkgdesc='SIP3 monitoring system'
 arch=('any')
@@ -46,7 +46,7 @@ source=(
   "settings.xml"
 )
 b2sums=(
-  'f2eba0feba773f19f764be41aeacf9b6b28910266e820e688761d99d51f5a7c836fa4c8882d4a62ab1aa19f68cf2c464ac85158caa8f6b5f3dcbbb3b8229e8a9'
+  '13625f38fc789144fddabf6f241e54fcbacbe5c859e68f599bdc23923968fc8d21b3c32acf31705481b225f2fa8d7f22b6d1750c70ae7f0ed5f2da18839c1423'
   'SKIP'
   'SKIP'
   'SKIP'
