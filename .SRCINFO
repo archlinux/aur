@@ -1,6 +1,6 @@
 pkgbase = dabradio-bin
 	pkgdesc = A DAB/DAB+ digital radio decoder
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/xoolive/desperado
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = dabradio-bin
 	depends = alsa-lib
 	provides = dabradio
 	conflicts = dabradio
-	source_x86_64 = dabradio-0.6.0-x86_64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/desperado/releases/download/v0.6.0/dabradio-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 8f35bcc27c6363953a71c516cff58b1b13e0314da3d09c4582aedaeead487c9e
-	source_aarch64 = dabradio-0.6.0-aarch64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/desperado/releases/download/v0.6.0/dabradio-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 6b8f8170a2f79957e345f89f615165259be6246182ea2af7a3b47840c5b06c79
+	source_x86_64 = dabradio-0.7.0-x86_64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/desperado/releases/download/v0.7.0/dabradio-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 58ce226bb38be22662a97fb70135b4af9c870c8ab6411fe79e88a7cc39b81b88
+	source_aarch64 = dabradio-0.7.0-aarch64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/desperado/releases/download/v0.7.0/dabradio-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 395727cdb0e5df4004319ae017ddd08aa522bba554171bad0cd76bdfc798fa22
 
 pkgname = dabradio-bin

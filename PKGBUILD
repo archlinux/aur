@@ -1,6 +1,6 @@
 # Maintainer: Xavier Olive <git@xoolive.org>
 pkgname=dabradio-bin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="A DAB/DAB+ digital radio decoder"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('dabradio')
 
 source_x86_64=("dabradio-${pkgver}-x86_64-unknown-linux-gnu.tar.xz::${url}/releases/download/v${pkgver}/dabradio-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("dabradio-${pkgver}-aarch64-unknown-linux-gnu.tar.xz::${url}/releases/download/v${pkgver}/dabradio-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('8f35bcc27c6363953a71c516cff58b1b13e0314da3d09c4582aedaeead487c9e')
-sha256sums_aarch64=('6b8f8170a2f79957e345f89f615165259be6246182ea2af7a3b47840c5b06c79')
+sha256sums_x86_64=('58ce226bb38be22662a97fb70135b4af9c870c8ab6411fe79e88a7cc39b81b88')
+sha256sums_aarch64=('395727cdb0e5df4004319ae017ddd08aa522bba554171bad0cd76bdfc798fa22')
 
 package() {
     cd "dabradio-${CARCH}-unknown-linux-gnu"
