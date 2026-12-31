@@ -1,0 +1,25 @@
+pkgbase = session-gpd
+	pkgdesc = Kiosk terminal session: cage running foot and tmux
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/goabonga/session-gpd
+	arch = any
+	license = MIT
+	depends = cage
+	depends = foot
+	depends = tmux
+	depends = wlr-randr
+	depends = bash
+	depends = openssh
+	optdepends = ttf-meslo-nerd: the Nerd Font named by the packaged foot.ini
+	optdepends = keyd: applications menu on a long press on Super
+	optdepends = iwd: Wi-Fi menu
+	optdepends = openvpn: VPN menu
+	optdepends = bluetooth-gpd: Bluetooth item of the session menu
+	optdepends = mixer-gpd: Mixer item of the session menu and volume in the status line
+	optdepends = alsa-utils: volume in the status line
+	backup = etc/session-gpd.conf
+	source = session-gpd-0.1.0.tar.gz::https://github.com/goabonga/session-gpd/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 957a69f714f26efc77a291e88b4ae614fd62812e025ba28a3eb4ac7bcf5fa3a0
+
+pkgname = session-gpd
