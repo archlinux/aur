@@ -1,6 +1,6 @@
 pkgbase = soroi-burrow
 	pkgdesc = A fast, keyboard-friendly file browser for Linux, with previews and a trash
-	pkgver = 0.17.3
+	pkgver = 0.17.4
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = soroi-burrow
 	optdepends = gvfs-mtp: Android phones
 	optdepends = gvfs-smb: Windows and NAS shares
 	conflicts = burrow
-	source = soroi-burrow-0.17.3.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/burrow-v0.17.3.tar.gz
-	sha256sums = 9d776aec8633cfe8f9a71c896b0b4ab645b1779299e1ce17cf4a7ecf7cff28cd
+	source = soroi-burrow-0.17.4.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/burrow-v0.17.4.tar.gz
+	sha256sums = 47855ce2791697dde2b984b6814356e50121158c4cdc4b4c81b8d979a41fcb75
 
 pkgname = soroi-burrow
