@@ -2,7 +2,7 @@
 # Contributor: <add yourself when you start helping out>
 
 pkgname=scriber
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="Query, search, and analyze coding agent sessions across 21 harnesses (built from source)"
 arch=('x86_64' 'aarch64')
@@ -31,7 +31,7 @@ conflicts=('scriber-bin' 'scriber-git' 'claudex' 'claudex-bin' 'claudex-git')
 options=(!lto)
 
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('986fa60eb07afffc17b0e25dc3019382a5870c99b35e448bc137152fb34c449c')
+sha256sums=('4c3dd0eca1d4ab6a8eacbcb441030efb6c1fa919e0b6262a81cc983a06a81e65')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
