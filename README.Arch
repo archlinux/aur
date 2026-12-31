@@ -31,5 +31,5 @@ login entry. Log in to normal Niri first. Your saved session files are kept.
 System Python minor updates can require rebuilding this AUR package.
 
 Portable examples: /usr/share/doc/niri-fx/examples/
-Guide: https://github.com/jturbide/niri-fx/blob/main/docs/arch-linux.md
+Guide: https://github.com/jturbide/niri-fx/blob/main/docs/getting-started.md
 Source and issues: https://github.com/jturbide/niri-fx

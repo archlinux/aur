@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=niri-fx-lite
-pkgver=0.26.0
+pkgver=0.26.1
 pkgrel=1
 pkgdesc='NiriFX window effects and Studio for normal Niri: open, close and resize'
 arch=('any')
@@ -29,7 +29,7 @@ source=(
 sha256sums=(
   'SKIP'
   '7a3f838400c76a9b4e50749c77b8e8b285d34a19c8f716a5f916af04a12ebb34'
-  'b5e2b6640674378861a54e023eccfcd72f9a2cddb67faead478cd60cbef552a6'
+  'bd85c9753c891e077618f4d09e1b74d952cdfb3fa4488e4817023055e93d021f'
   '336feffd8a99323d56058efe2b2deb3480dcf935dbb6813324c95a7e61bbbca3'
 )
 
