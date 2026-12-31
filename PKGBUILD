@@ -22,7 +22,7 @@ makedepends=(
     'python-versioningit'
 )
 source=("${pkgname}::git+${url}.git#tag=${_plugin}/v${pkgver}")
-sha256sums=('SKIP')
+sha256sums=('8fa9e7cf836adce042bec007b954e5769569ad2c09b658fe27c0858cabae1f3b')
 
 build() {
     cd "${pkgname}/src/workspaces/${_plugin}" || exit

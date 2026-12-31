@@ -15,6 +15,6 @@ pkgbase = vsview-remote
 	depends = python-keyring>=25.7.0
 	depends = python-vsremote>=0.6.0
 	source = vsview-remote::git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-view.git#tag=remote/v0.5.0
-	sha256sums = SKIP
+	sha256sums = 8fa9e7cf836adce042bec007b954e5769569ad2c09b658fe27c0858cabae1f3b
 
 pkgname = vsview-remote
