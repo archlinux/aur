@@ -1,6 +1,6 @@
 pkgbase = sparkle-bin
 	pkgdesc = Another Mihomo GUI
-	pkgver = 1.26.11
+	pkgver = 1.26.12
 	pkgrel = 1
 	url = https://github.com/xishang0128/sparkle
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = sparkle-bin
 	depends = glibc
 	depends = gtk3
 	depends = nspr
-	depends = gcc-libs
+	depends = libgcc
 	depends = cairo
 	depends = at-spi2-core
 	depends = expat
@@ -31,13 +31,13 @@ pkgbase = sparkle-bin
 	depends = nss
 	depends = systemd-libs
 	depends = libxfixes
-	provides = sparkle=1.26.11
+	provides = sparkle=1.26.12
 	conflicts = sparkle
 	conflicts = sparkle-git
 	conflicts = sparkle-electron-git
-	source = https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-linux-1.26.11-amd64.deb
-	sha256sums = f3fa79e40a143edcaa59b5e12036ea3702a7519f530c31da519dcf94968be132
-	source_aarch64 = https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-linux-1.26.11-arm64.deb
-	sha256sums_aarch64 = 04944e48829ad59bb10eb1a339a2a789c3fced8d1afccc407bac7dba11070332
+	source = https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-linux-1.26.12-amd64.deb
+	sha256sums = 198e497fc783d371fa9bbe0479feb292f198e5621d2886e8a7d97cbe3cbaa5b1
+	source_aarch64 = https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-linux-1.26.12-arm64.deb
+	sha256sums_aarch64 = 4abf7b6ad8c606e7b56d21fe26c7d2321ed0949bc9840c001f49fe24b45b5765
 
 pkgname = sparkle-bin
