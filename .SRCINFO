@@ -1,6 +1,6 @@
 pkgbase = nimbra-bin
 	pkgdesc = A calm, fast email client
-	pkgver = 0.1.91
+	pkgver = 0.1.93
 	pkgrel = 1
 	url = https://nimbra.me
 	arch = x86_64
@@ -35,6 +35,7 @@ pkgbase = nimbra-bin
 	depends = sqlite
 	depends = wayland
 	depends = xdg-dbus-proxy
+	depends = xdg-utils
 	depends = xz
 	depends = zlib
 	optdepends = geoclue: org.freedesktop.GeoClue2 geolocation service for WebKit location requests
@@ -57,7 +58,7 @@ pkgbase = nimbra-bin
 	conflicts = nimbra
 	options = !strip
 	options = !debug
-	source = nimbra_0.1.91_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.91/nimbra_0.1.91_amd64.deb
-	sha256sums = a33236bc48a69ec05f7dd69f31c287c0f4630b748486f76affaee08a39202b20
+	source = nimbra_0.1.93_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.93/nimbra_0.1.93_amd64.deb
+	sha256sums = e547f7ebab0be9527c16c4398a91861a7868379614141c49949bafe6d2500114
 
 pkgname = nimbra-bin
