@@ -1,11 +1,12 @@
 pkgbase = falcond
 	pkgdesc = Advanced Linux gaming performance daemon
-	pkgver = 2.0.14
-	pkgrel = 2
+	pkgver = 2.0.16
+	pkgrel = 1
 	url = https://git.pika-os.com/general-packages/falcond
 	install = falcond.install
 	arch = x86_64
 	license = MIT
+	makedepends = git
 	makedepends = zig0.16
 	depends = dbus
 	depends = falcond-profiles
@@ -14,8 +15,7 @@ pkgbase = falcond
 	optdepends = dmemcg-booster: dmem cgroup profile protection
 	optdepends = scx-tools: SCX Scheduler Integration
 	conflicts = gamemode
-	noextract = falcond-2.0.14.tar.gz
-	source = falcond-2.0.14.tar.gz::https://git.pika-os.com/general-packages/falcond/archive/refs/tags/v2.0.14.tar.gz
-	sha256sums = 7cef1d6256820e1b99a0258f6d081b1e95a88842a0e519f99dcb1898160b46b3
+	source = git+https://git.pika-os.com/general-packages/falcond.git#tag=v2.0.16
+	sha256sums = 7b2f8d38f6c3aa58ee98094410acbfe2143cec166daac873492e074b8070b56a
 
 pkgname = falcond

@@ -34,6 +34,7 @@ post_upgrade() {
     echo "sudo mkdir -p /etc/falcond/profiles/user"
     echo "sudo cp -r /usr/share/falcond/profiles/user/* /etc/falcond/profiles/user/"
     echo "sudo chown root:falcond /etc/falcond/profiles/user"
+    echo "sudo chmod 2775 /etc/falcond/profiles/user"
     echo "sudo rm -rf /usr/share/falcond/profiles/user"
     echo ""
   fi
