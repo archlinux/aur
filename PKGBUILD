@@ -1,7 +1,7 @@
 # Maintainer: Matteo Bonora <bonora.matteo@gmail.com>
 
 pkgname=eez-studio-appimage
-pkgver=0.30.0
+pkgver=0.30.1
 pkgrel=1
 pkgdesc="Cross-platform low-code GUI and automation"
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ source=(
     "${pkgname}-${pkgver}.AppImage::https://github.com/eez-open/studio/releases/download/v${pkgver}/EEZ-Studio-${pkgver}.AppImage"
 )
 
-sha256sums=('13ced0286051380c1433f85ddab103d5dbe96891c322588c47a22b9901c2dc45')
+sha512sums=('1316fa26d1a7cd8061357c328248c906a23f810cf30f9a58cea0c4af26920eb498c68fd15d1fa8d537ea415e6e48e586fb92448a382c341e63c04edccc361e18')
 
 prepare() {
     chmod +x "${srcdir}/${pkgname}-${pkgver}.AppImage"
