@@ -1,6 +1,6 @@
 # Maintainer: Artem Vlasenko <artemvlas at proton dot me>
 pkgname=veretino
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Folder Integrity Checker"
 arch=('x86_64')
