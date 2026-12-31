@@ -1,6 +1,6 @@
 pkgbase = 18xx-maker-git
 	pkgdesc = 🚂 Prototyping tool for 18xx games 💸.
-	pkgver = 1.0.0_beta.150.r1.g53101b0
+	pkgver = 1.0.0.beta.151.r0.g6381476
 	pkgrel = 1
 	url = https://18xx-maker.com
 	arch = any
@@ -13,13 +13,13 @@ pkgbase = 18xx-maker-git
 	makedepends = jq
 	makedepends = imagemagick
 	depends = electron44
-	provides = 18xx-maker=1.0.0_beta.150
+	provides = 18xx-maker=1.0.0.beta.151
 	conflicts = 18xx-maker
 	source = 18xx-maker.git::git+https://github.com/18xx-maker/18xx-maker
 	source = 18xx-maker.js
 	source = 18xx-maker.sh
 	sha256sums = SKIP
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 
 pkgname = 18xx-maker-git
