@@ -2,7 +2,7 @@
 # Contributor: Thomas Heinemann <thomas@niphba.de>
 
 pkgname=mailparser
-pkgver=4.14.0
+pkgver=4.19.0
 pkgrel=1
 pkgdesc='Tokenizer for raw mails'
 arch=(any)
@@ -14,7 +14,7 @@ makedepends=(uv python-setuptools)
 provides=(python-mail-parser=${pkgver})
 conflicts=("python-mail-parser")
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz)
-sha512sums=('c97b7801d080dccaa3be4a81ac100c1b90b6b03b4081ecf037139148d8edc4e4b3e82c81219f1c3f6e2bac7e8f633e9115dbeed3bc4dc5c240c4be581369df30')
+sha512sums=('314edf45f551c6d71223798a81509e3b99fa8e7a8654229ed9bc94e70f5ba525e75f53841ef12bbff9f357901629ee2a6bfef47a0eea8c4ef7ac31c8895601ba')
 
 build() {
   cd mail-parser-${pkgver}
