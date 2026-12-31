@@ -1,15 +1,14 @@
 pkgbase = r-phia
-	pkgdesc = Analysis of model terms based on multiple comparisons of factor contrasts.
+	pkgdesc = Post-Hoc Interaction Analysis
 	pkgver = 0.3.2
-	pkgrel = 1
+	pkgrel = 4
 	url = https://cran.r-project.org/package=phia
 	arch = any
 	license = GPL-3.0-or-later
-	checkdepends = r-lme4
-	depends = r
 	depends = r-car
 	optdepends = r-lme4
 	source = https://cran.r-project.org/src/contrib/phia_0.3-2.tar.gz
+	md5sums = 74f5579b51b2d23d8f8f6cfb82fdbd02
 	b2sums = e9345ced33d7e4430e45e32015cd5ddc4f3a569e117f1459773f11ceb116a9169dd26835bf5be22a585176e1f2b5d36e122c63801386b29cc129fbc0f9e46c80
 
 pkgname = r-phia
