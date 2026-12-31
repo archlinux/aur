@@ -1,10 +1,11 @@
 pkgbase = hexkit
-	pkgdesc = Hex map editor for tabletop games
+	pkgdesc = Offline toolbox with 38+ developer utilities
 	pkgver = 0.3.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/trinvh/hexkit
 	arch = x86_64
-	license = custom
+	license = PolyForm-Noncommercial-1.0.0
+	depends = dbus
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = glib2
@@ -14,6 +15,8 @@ pkgbase = hexkit
 	depends = hidapi
 	depends = hicolor-icon-theme
 	source = hexkit-0.3.6.rpm::https://github.com/trinvh/hexkit/releases/download/v0.3.6/Hexkit-0.3.6-1.x86_64.rpm
+	source = LICENSE-0.3.6::https://raw.githubusercontent.com/trinvh/hexkit/v0.3.6/LICENSE
 	sha256sums = 217a55fe1e2fb74b9909e6c3a7a4b92c871830a3ec4b74937bcd8690f75b2557
+	sha256sums = 108497a1aebc466a197ebd9c021775bbc0476ff99b14d41497e5e2e0d3f82853
 
 pkgname = hexkit
