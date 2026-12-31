@@ -1,6 +1,6 @@
 # Maintainer: Timothy D Beach <beachtimothyd@gmail.com>
 pkgname=remember
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="One key for every thought: notes, and reminders that stay until you deal with them"
 arch=('x86_64')
@@ -11,9 +11,10 @@ depends=('gtk3' 'cron' 'libnotify' 'procps-ng' 'util-linux')
 makedepends=('cargo')
 optdepends=('notification-daemon: show the short messages'
             'jq: the Board button for an Obsidian board'
+            'xdotool: the Board button with the Obsidian Kanban plugin'
             'libpulse: keep spoken reminders quiet during calls')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('354401cc9cffeedb7981cf3c6a4064c83ff50e3d53c697abafb9c2e08abdd3e0')
+sha256sums=('47729492314d467216b333ed259ce1c6e2ff2b0ec650dcada7bf2fda80c1f4a7')
 
 build() {
   cd "$pkgname-$pkgver"
