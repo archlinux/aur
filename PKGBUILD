@@ -1,7 +1,7 @@
 # Maintainer: Xavier Francisco <echo moc.liamg@ocsicnarf.n.reivax | rev>
 
 pkgname=google-colab-cli
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="CLI for interacting with Google Colab"
 arch=('any')
@@ -29,7 +29,7 @@ makedepends=('python-build' 'python-installer' 'python-hatchling' 'python-hatch-
 # PyPI sdists lag the git tags (which nvchecker tracks), so build from the
 # tag tarball; hatch-vcs gets the version via SETUPTOOLS_SCM_PRETEND_VERSION.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c4a3b8075dd5111617820692d4a390d79c45f3925c08cee1cea90e8d6ff21e5e')
+sha256sums=('a30cea8ec57e0b4b5c1268bddb638d0f3d560d59b6b9e12a9359bb4fc488553c')
 
 build() {
   cd "$pkgname-$pkgver"
