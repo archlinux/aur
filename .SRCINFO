@@ -1,6 +1,6 @@
 pkgbase = mongrel
 	pkgdesc = Desktop control plane for databases, APIs, terminals, containers, and Kubernetes
-	pkgver = 5.78.10
+	pkgver = 5.78.13
 	pkgrel = 1
 	url = https://www.visorcraft.com/
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = mongrel
 	depends = fuse2
 	options = !strip
 	validpgpkeys = 1FEE29F48CBCAEDCA3A8A005ADDE097CAA99B277
-	source_x86_64 = mongrel-5.78.10.AppImage::https://downloads.visorcraft.com/mongrel/5.78.10/Mongrel_5.78.10_amd64.AppImage
-	source_x86_64 = mongrel-5.78.10.AppImage.sig::https://downloads.visorcraft.com/mongrel/5.78.10/Mongrel_5.78.10_amd64.AppImage.sig
-	sha256sums_x86_64 = 9be7a3620a16c88cc25fc3ea1d61e2020d33d331a9ba0c52daf2a4928cb502a4
+	source_x86_64 = mongrel-5.78.13.AppImage::https://downloads.visorcraft.com/mongrel/5.78.13/Mongrel_5.78.13_amd64.AppImage
+	source_x86_64 = mongrel-5.78.13.AppImage.sig::https://downloads.visorcraft.com/mongrel/5.78.13/Mongrel_5.78.13_amd64.AppImage.sig
+	sha256sums_x86_64 = b6cfc0d67a31263926d1bd2fcf92c5551c812036043517d6acfc910643425715
 	sha256sums_x86_64 = SKIP
 
 pkgname = mongrel
