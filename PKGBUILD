@@ -5,7 +5,7 @@ _pkgname=catwalk
 pkgname=${_pkgname}-bin
 pkgdesc="🐈 A collection of LLM inference providers and models"
 
-pkgver=3.14.11
+pkgver=3.14.12
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -26,8 +26,8 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/$
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
 sha256sums=('b7c1b52089de466a6ede12a1ffb97f57114d9e20b55d093832d67d2ec12d79c8'
             '8a77c755a1d1fbdc932e86f0449549121820b6f4cc1234b12fcfc8d38013c1de')
-sha256sums_x86_64=('bc52d9d771edcc0cc5edf0b83122a3580e44c0570ff4120f3f041a07e4f3d3ec')
-sha256sums_aarch64=('dc340a332e63018a6a41e931acbba40817868a09e72be59455563a4d898c7fd0')
+sha256sums_x86_64=('e8ce42fa8279fa0f3de5b78a80bd9f34f9e246ba990de3912e1a67ec73bfe994')
+sha256sums_aarch64=('8450f02356969b85660ee8c1d178bd3a4381bf5b0fc8a790f2299bebd44eb10e')
 
 
 package() {
