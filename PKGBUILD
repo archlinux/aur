@@ -1,8 +1,8 @@
 # Maintainer: Radu Potop <radu@wooptoo.com>
 
 pkgname=gufo
-pkgver=0.45.0
-pkgrel=3
+pkgver=0.46.0
+pkgrel=1
 pkgdesc="Fast inference engine for AMD APUs (gfx115x)"
 arch=(x86_64)
 url='https://github.com/gufo-org/gufo'
@@ -47,7 +47,7 @@ options=(!lto !debug)
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('e9d217aa4b54591a51d6ae8fec9d43e48b168c85e8dee15d2044ab78f88a55e8')
+sha256sums=('35606cfefd2691895b911dbeab7d7dc154e5683460201c0bec2bdbc402f1ee4d')
 
 build() {
   # HIP's __noinline__ macro conflicts with GCC 16's <format> attributes.
