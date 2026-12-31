@@ -6,7 +6,7 @@ pkgbase=openxcom-git
 pkgname=('openxcom-git' 'openxcom-docs-git')
 _gitname=OpenXcom
 pkgver=1.0_r3195_g4a4bae5fa
-pkgrel=1
+pkgrel=2
 pkgdesc="An open-source reimplementation of the famous X-COM game (git-version)"
 arch=('i686' 'x86_64')
 url="https://openxcom.org/"
@@ -20,9 +20,7 @@ makedepends=(
   'git'
   'glu'
   'hicolor-icon-theme'
-  'libgcc'
   'libgl'
-  'libstdc++'
   'sdl'
   'sdl_gfx'
   'sdl_image'
