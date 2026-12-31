@@ -2,14 +2,14 @@
 
 _pkgname=netsleuth
 pkgname="$_pkgname"-git
-pkgver=v1.1.1.r11.g298ba39
+pkgver=v1.1.5.r30.g7e31d1e
 pkgrel=1
 pkgdesc='A simple utility for the calculation and analysis of IP subnet values, designed to simplify network configuration tasks.'
 url="https://github.com/vmkspv/netsleuth"
-arch=('any')
+arch=('x86_64')
 license=('GPL3')
-depends=('gtk4' 'python-gobject' 'libadwaita' 'gtk-update-icon-cache')
-makedepends=('git' 'meson')
+depends=('gtk4' 'libadwaita' 'gtk-update-icon-cache')
+makedepends=('git' 'meson' 'rust')
 source=("${_pkgname}::git+${url}")
 sha1sums=('SKIP')
 
