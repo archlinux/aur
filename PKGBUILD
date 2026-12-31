@@ -2,7 +2,7 @@
 
 pkgname=pgbot-bin
 _pkgbin=pgbot
-pkgver=0.11.1
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Postgres intelligence for ai agents & apps"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('pgbot')
 options=('!strip' '!debug')
 
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/${_pkgbin}_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('8385d329ca8d154104360816970d6d40da1f1730a0cb62bf618a34cdd4cc56a5')
+sha256sums=('356afba9b6e095c932c62428339cc2ae692fb598f67a0f5e959c01fe1920d030')
 
 package() {
   cd "$srcdir"
