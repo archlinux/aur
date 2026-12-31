@@ -1,6 +1,6 @@
 pkgbase = tymaat
 	pkgdesc = Develops software with an AI agent from a human-written, sectioned specification
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/x71c9/tymaat
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = tymaat
 	license = MIT
 	makedepends = rust
 	depends = glibc
-	source = tymaat-0.3.1.tar.gz::https://codeload.github.com/x71c9/tymaat/tar.gz/refs/tags/v0.3.1
-	sha256sums = 1cb9d06cc67a4774175d4f3e3552d989bc09f7a3ccabbd46ea03c20a2c1afc4c
+	source = tymaat-0.3.2.tar.gz::https://codeload.github.com/x71c9/tymaat/tar.gz/refs/tags/v0.3.2
+	sha256sums = 7b32a09bf7df9d8ce017f049b334b5b49b4745ea283d3da96e71cf86276ebf20
 
 pkgname = tymaat
