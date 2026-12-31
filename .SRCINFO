@@ -1,15 +1,15 @@
 pkgbase = superseedr
 	pkgdesc = A BitTorrent Client in your Terminal
 	pkgver = 1.0.18
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Jagalite/superseedr
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	makedepends = python
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = libxcb
 	depends = openssl
 	options = !lto

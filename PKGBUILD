@@ -2,14 +2,14 @@
 
 pkgname=superseedr
 pkgver=1.0.18
-pkgrel=1
+pkgrel=2
 pkgdesc='A BitTorrent Client in your Terminal'
 arch=(x86_64 aarch64)
 url='https://github.com/Jagalite/superseedr'
 license=('GPL-3.0-or-later')
 depends=(
-  gcc-libs
-  glibc
+  glibc  # libc.so.6, libm.so.6
+  libgcc # libgcc_s.so.1
   libxcb
   openssl
 )
