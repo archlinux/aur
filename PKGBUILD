@@ -11,10 +11,10 @@ depends=('bluez' 'dbus' 'gcc-libs' 'glibc' 'libpulse' 'pipewire' 'systemd')
 makedepends=('cargo' 'dbus' 'python')
 optdepends=(
   'open-audioctl-plasma: KDE Plasma 6 system tray widget'
-  'open-audioctl-driver-sony: Sony WH-1000XM6 driver'
-  'open-audioctl-driver-technics: Technics EAH-AZ100 driver'
-  'open-audioctl-driver-razer: Razer Hammerhead V3 HyperSpeed driver'
-  'open-audioctl-driver-soundcore: Soundcore VR P10 diagnostic driver'
+  'open-audioctl-driver-sony: Sony audio device driver'
+  'open-audioctl-driver-technics: Technics audio device driver'
+  'open-audioctl-driver-razer: Razer audio device driver'
+  'open-audioctl-driver-soundcore: Soundcore audio device driver'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/open-audioctl/daemon/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
 sha256sums=('04724983c4bca1924962cc6a62e6d8f3d5727312f40ec3e970f9c6b288750cbb')

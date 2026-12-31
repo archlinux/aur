@@ -16,10 +16,10 @@ pkgbase = open-audioctl
 	depends = pipewire
 	depends = systemd
 	optdepends = open-audioctl-plasma: KDE Plasma 6 system tray widget
-	optdepends = open-audioctl-driver-sony: Sony WH-1000XM6 driver
-	optdepends = open-audioctl-driver-technics: Technics EAH-AZ100 driver
-	optdepends = open-audioctl-driver-razer: Razer Hammerhead V3 HyperSpeed driver
-	optdepends = open-audioctl-driver-soundcore: Soundcore VR P10 diagnostic driver
+	optdepends = open-audioctl-driver-sony: Sony audio device driver
+	optdepends = open-audioctl-driver-technics: Technics audio device driver
+	optdepends = open-audioctl-driver-razer: Razer audio device driver
+	optdepends = open-audioctl-driver-soundcore: Soundcore audio device driver
 	source = open-audioctl-1.0.0.tar.gz::https://github.com/open-audioctl/daemon/releases/download/v1.0.0/open-audioctl-1.0.0.tar.gz
 	sha256sums = 04724983c4bca1924962cc6a62e6d8f3d5727312f40ec3e970f9c6b288750cbb
 
