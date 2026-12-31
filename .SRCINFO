@@ -1,6 +1,6 @@
 pkgbase = infinitary-bin
 	pkgdesc = Your own AI studio: a first mate and crew that work for you
-	pkgver = 0.8.23
+	pkgver = 0.8.24
 	pkgrel = 1
 	url = https://getinfinitary.com/
 	arch = x86_64
@@ -30,13 +30,13 @@ pkgbase = infinitary-bin
 	conflicts = infinitary-alpha-bin
 	replaces = firstmate-3000
 	replaces = firstmate-3000-bin
-	noextract = infinitary-0.8.23-linux-amd64.deb
-	noextract = infinitary-0.8.23-linux-arm64.deb
+	noextract = infinitary-0.8.24-linux-amd64.deb
+	noextract = infinitary-0.8.24-linux-arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = https://downloads.getinfinitary.com/releases/v0.8.23/infinitary-0.8.23-linux-amd64.deb
-	sha256sums_x86_64 = 797a8185ad4d7dd76d7cf0af7978051c87d051ee0833ad4697fa907e4cdf04dd
-	source_aarch64 = https://downloads.getinfinitary.com/releases/v0.8.23/infinitary-0.8.23-linux-arm64.deb
-	sha256sums_aarch64 = bdf7f7c662e4e6bfc8e0a5890ae562ea157b7fd6be9376a198456344863d2559
+	source_x86_64 = https://downloads.getinfinitary.com/releases/v0.8.24/infinitary-0.8.24-linux-amd64.deb
+	sha256sums_x86_64 = ea933e8dc0ec4f24587b65cebd2ac229c33c33a4ce74dae27059a55e4de3555f
+	source_aarch64 = https://downloads.getinfinitary.com/releases/v0.8.24/infinitary-0.8.24-linux-arm64.deb
+	sha256sums_aarch64 = 3a1d73699f03abb3dba4d90d0f33a2e7f465931a8b6b89b66ac2ce05ccf41f2e
 
 pkgname = infinitary-bin
