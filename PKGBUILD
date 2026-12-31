@@ -24,6 +24,7 @@ makedepends=(
   'python-setuptools>=42.0.0'
   'git'
 )
+conflicts=("python-$_name")
 source=("$_name::git+$url?signed#commit=$_commit")
 b2sums=('7abdcc24d40eb8c820ba83e433304b0ff7cb871707d6af46199ab0cdde2b95bbf022802f43a11f5a008350faf2394e206bcdcef5d652bb7634f52f6409a2a8bd')
 validpgpkeys=('6D29A790AA820F7A51602DDC79653F553AEA621E') # Dirk-jan Mollema <dirkjan@outsidersecurity.nl>

@@ -17,6 +17,7 @@ pkgbase = python-bloodhound-ce
 	depends = python-pyasn1>=0.4
 	depends = python-pycryptodome
 	depends = impacket>=0.9.17
+	conflicts = python-bloodhound
 	source = bloodhound::git+https://github.com/dirkjanm/bloodhound.py?signed#commit=cd21b8228c8cf881017a28b9ef2e567958d735a6
 	validpgpkeys = 6D29A790AA820F7A51602DDC79653F553AEA621E
 	b2sums = 7abdcc24d40eb8c820ba83e433304b0ff7cb871707d6af46199ab0cdde2b95bbf022802f43a11f5a008350faf2394e206bcdcef5d652bb7634f52f6409a2a8bd
