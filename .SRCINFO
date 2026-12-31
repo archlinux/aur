@@ -1,29 +1,42 @@
 pkgbase = dux-music-git
 	pkgdesc = Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell (latest master)
-	pkgver = r292.57a616e
+	pkgver = 0.1.1.r5.g5026847
 	pkgrel = 1
-	url = https://github.com/Conava/dux-music
+	url = https://github.com/duxlabs-dev/dux-music
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = go>=2:1.27
+	license = Apache-2.0
+	license = BSD-3-Clause
+	license = LGPL-2.1-only
+	license = OFL-1.1
+	license = Unlicense
+	makedepends = go>=2:1.27.5
 	makedepends = git
 	depends = glibc
 	depends = hicolor-icon-theme
-	depends = dux-qt-runtime
-	optdepends = mpv: ALAC and other formats, crossfade, equalizer, several outputs
-	optdepends = ffmpeg: loudness and silence measurement, lyrics timing
-	optdepends = wireplumber: several outputs, equalizer, system volume
-	optdepends = org.freedesktop.secrets: storing server passwords and sign-in tokens
-	optdepends = yt-dlp: YouTube Music tracks YouTube refuses to stream directly
-	optdepends = deno: age-restricted YouTube Music tracks, with yt-dlp
-	optdepends = cast-helper: casting
-	provides = dux-music=r292.57a616e
+	depends = libdux-qt-runtime.so
+	depends = qt6-declarative
+	optdepends = mpv: more formats, crossfade, speed, equalizer, several outputs
+	optdepends = ffmpeg: loudness measurement and lyrics timing
+	optdepends = yt-dlp: YouTube Music tracks that will not stream directly
+	optdepends = deno: lets yt-dlp read the YouTube player
+	optdepends = pipewire-audio: several outputs and equalizer
+	optdepends = wireplumber: system volume and several outputs
+	optdepends = pipewire-pulse: sound without mpv
+	optdepends = org.freedesktop.secrets: saving server passwords and sign-ins
+	optdepends = cast-helper: casting to Chromecast, DLNA and Sonos devices
+	optdepends = qt6-imageformats: WebP covers and artist pictures
+	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean titles
+	optdepends = xdg-utils: opening folders
+	provides = dux-music=0.1.1.r5.g5026847
 	conflicts = dux-music
 	conflicts = dmusic
+	conflicts = dux-music-bin
 	conflicts = dux-player
 	replaces = dux-player-git
-	source = dux-music::git+https://github.com/Conava/dux-music.git
+	options = !debug
+	source = dux-music::git+https://github.com/duxlabs-dev/dux-music.git
 	source = dux-qml-common::git+https://github.com/duxlabs-dev/dux-qml-common.git
 	sha256sums = SKIP
 	sha256sums = SKIP
