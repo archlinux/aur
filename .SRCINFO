@@ -1,7 +1,7 @@
 pkgbase = jackett-bin
 	pkgdesc = Use many torrent trackers with software that supports torznab/potato feeds.
-	pkgver = 0.25.360
-	pkgrel = 2
+	pkgver = 0.25.388
+	pkgrel = 1
 	url = https://github.com/Jackett/Jackett
 	arch = x86_64
 	arch = aarch64
@@ -25,11 +25,11 @@ pkgbase = jackett-bin
 	sha256sums = 4cb8d61d3a7a85595af0d347e14729056cecdcbd96640a10ba7c0c02da4a3741
 	sha256sums = f865c06ffd21a12d37bf05953d9b483819c0f4e43d243a56db33986113fc40e4
 	sha256sums = 64022e15565a609f449090f02d53ee90ef95cffec52ae14f99e4e2132b6cffe1
-	source_x86_64 = Jackett.Binaries.LinuxAMDx64-0.25.360.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.360/Jackett.Binaries.LinuxAMDx64.tar.gz
-	sha256sums_x86_64 = 902f289cecb1c2cbf771edd301f039a40eca56e7e8da58707ffb1f14a3d0de54
-	source_aarch64 = Jackett.Binaries.LinuxARM64-0.25.360.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.360/Jackett.Binaries.LinuxARM64.tar.gz
-	sha256sums_aarch64 = 5835cb1ded5bc1aff22a891c8e17137f68aff8ddad79a643f5fb0bb73a69503d
-	source_armv7h = Jackett.Binaries.LinuxARM32-0.25.360.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.360/Jackett.Binaries.LinuxARM32.tar.gz
-	sha256sums_armv7h = fd86bb1ae690daad56be60ae353e78fe5927510cca84b962de41d74bd1813937
+	source_x86_64 = Jackett.Binaries.LinuxAMDx64-0.25.388.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.388/Jackett.Binaries.LinuxAMDx64.tar.gz
+	sha256sums_x86_64 = 0bb3e3fb75e5e840e3193246edd27855ab71c69a20cce39cd7206de1b1bb062c
+	source_aarch64 = Jackett.Binaries.LinuxARM64-0.25.388.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.388/Jackett.Binaries.LinuxARM64.tar.gz
+	sha256sums_aarch64 = 0e385393171522c688f12461521f192bd5667a6ec3e13f80742af8b0d6e10551
+	source_armv7h = Jackett.Binaries.LinuxARM32-0.25.388.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.388/Jackett.Binaries.LinuxARM32.tar.gz
+	sha256sums_armv7h = 0e79ce760094530b673e35ca42008639431881c9b3479e0363a6af892cc9d1e2
 
 pkgname = jackett-bin
