@@ -2,7 +2,7 @@
 
 pkgname=gefach
 pkgver=1.0.19
-pkgrel=1
+pkgrel=2
 _tag=1.0.19
 pkgdesc='Lightweight pure-Rust Wayland stacking compositor (custom DRM/GBM/EGL/GLES2 stack, zero libxkbcommon)'
 arch=('x86_64')
@@ -28,7 +28,7 @@ optdepends=(
 options=('!lto')
 backup=('etc/xdg/gefach/rc.xml' 'etc/xdg/gefach/menu.xml' 'etc/xdg/gefach/themerc-override')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('6474619072b8c03a72f0d51103acda132b1f4a8497b3d547a8e0e5c2d5294548')
+sha256sums=('ece6d770d2ccafd7ccd082b57c49d2f9989483ae95b06e013063e51a02c6cc83')
 
 prepare() {
   cd "Gefach-${_tag#v}"
