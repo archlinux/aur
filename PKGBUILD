@@ -3,7 +3,7 @@
 pkgname=deepskystacker-git
 _pkgname=deepskystacker
 _repo=DSSP
-pkgver=6.3.1_r1_g6453d37
+pkgver=6.3.2_r0_g1903b4f
 pkgrel=1
 pkgdesc='Register and stack deep sky astrophotography images (git version)'
 arch=('x86_64')
