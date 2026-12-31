@@ -1,6 +1,6 @@
 pkgbase = driftleaf
 	pkgdesc = A local-first encrypted notes, graph, and database app
-	pkgver = 0.9.3
+	pkgver = 0.9.4
 	pkgrel = 1
 	url = https://github.com/AetherAssembly/Driftleaf
 	arch = x86_64
@@ -25,9 +25,9 @@ pkgbase = driftleaf
 	depends = webkit2gtk-4.1
 	conflicts = driftleaf-bin
 	options = !lto
-	source = driftleaf::git+https://github.com/AetherAssembly/Driftleaf.git#tag=v0.9.3
+	source = driftleaf::git+https://github.com/AetherAssembly/Driftleaf.git#tag=v0.9.4
 	source = aether-packages::git+https://github.com/AetherAssembly/aether-packages.git#tag=v1.0.5
-	sha256sums = efe7f3a3a8a2f271f03becb8e7b60f514cda893f743cdeb10f3c2b01f164cc61
+	sha256sums = db65f2b7191d6cb5b900d65b0d8de77f5c010eacd692659f234bcd3e34f83630
 	sha256sums = 410949741ca2cf0ab3b4a92ff8255d1a096bbb49e276e264636153df6993e1c6
 
 pkgname = driftleaf

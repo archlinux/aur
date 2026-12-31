@@ -3,7 +3,7 @@
 # Compiles the tagged release on this machine. driftleaf-bin installs the same version
 # from the prebuilt release .deb instead.
 pkgname=driftleaf
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 # The @aetherAssembly/ui version in Driftleaf's package-lock.json at this tag.
 _uiver=1.0.5
@@ -19,7 +19,7 @@ conflicts=('driftleaf-bin')
 options=('!lto')
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}"
         "aether-packages::git+https://github.com/AetherAssembly/aether-packages.git#tag=v${_uiver}")
-sha256sums=('efe7f3a3a8a2f271f03becb8e7b60f514cda893f743cdeb10f3c2b01f164cc61'
+sha256sums=('db65f2b7191d6cb5b900d65b0d8de77f5c010eacd692659f234bcd3e34f83630'
             '410949741ca2cf0ab3b4a92ff8255d1a096bbb49e276e264636153df6993e1c6')
 
 _environment() {
