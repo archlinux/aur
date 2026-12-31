@@ -1,9 +1,9 @@
 # Maintainer: TJ Theesfeld <william@theesfeld.net>
 
 pkgname=scratchbuf
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
-_ios_core_ver=2.1.0
+_ios_core_ver=2.2.0
 pkgdesc="Persistent Emacs *scratch* buffer for Linux (GTK4/libadwaita + Unix CLI) with inline math, optional Emacs injection & zero-server P2P sync"
 arch=('x86_64' 'aarch64')
 url="https://theesfeld.net"
@@ -22,8 +22,8 @@ source=(
     "scratchbuf-core-${_ios_core_ver}.tar.gz::https://github.com/theesfeld/scratchbuf-ios/archive/refs/tags/v${_ios_core_ver}.tar.gz"
 )
 sha256sums=(
-    '644a72b6a605e9f9c84b5424bc8c82c7ab3260e97f08d7c66d5b97eeec394f5b'
-    '5e5d8da6b5bef4eaf0ab21f8a176f46ce0103b91c5ec5c8bb23521c366065af8'
+    'e6ffd45fb680ca4ea899e70425cd14746ec931840b81702dfc6f1b6c8dde617c'
+    '3b034f8faded8b9bace784ade9156df9b27b7f9365555c82ff2d429e6d505157'
 )
 
 build() {
