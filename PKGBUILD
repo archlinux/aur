@@ -1,7 +1,7 @@
 # Maintainer: Carlos Prieto Ortiz <prietus@live.com>
 
 pkgname=bgmonad
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Living wallpaper for Wayland, written and configured in Haskell'
 url='https://github.com/prietus/bgmonad'
@@ -13,7 +13,7 @@ depends=('ghc' 'ghc-libs' 'haskell-network' 'gdk-pixbuf2')
 optdepends=('rivermonad: wallpapers per workspace and the parallax between them'
             'libnotify: notifications when the configuration fails to compile')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('55bbc072161bcebbc93da8d38f504f5ca468cc767b702ee450a5765623aeb504')
+sha256sums=('addd2c74a327b508ce3f24940755ae30500111e97d062cf5d1353aa247c70ce8')
 
 build() {
   cd $pkgname-$pkgver
