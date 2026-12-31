@@ -1,9 +1,9 @@
 diff --git a/src/pins.rs b/src/pins.rs
-index 0876945..7b0b74f 100644
+index 7a83ff6..ad68d29 100644
 --- a/src/pins.rs
 +++ b/src/pins.rs
-@@ -44,7 +44,10 @@ impl Note {
-     fn learn(&mut self, booted: u64) { if let Some((g, at)) = self.trying.take() { if at < booted { self.failed(g); } } }
+@@ -51,7 +51,10 @@ impl Note {
+     }
  }
  
 -fn file() -> Option<PathBuf> { Some(std::env::current_exe().ok()?.with_file_name("page-lock.txt")) }

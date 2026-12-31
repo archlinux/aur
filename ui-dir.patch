@@ -1,5 +1,5 @@
 diff --git a/src/ui/mod.rs b/src/ui/mod.rs
-index 6cf6da6..9da5444 100644
+index 54d0794..8ecd582 100644
 --- a/src/ui/mod.rs
 +++ b/src/ui/mod.rs
 @@ -83,7 +83,11 @@ pub fn run(a: &crate::Args) -> Result<(), String> {
@@ -16,7 +16,7 @@ index 6cf6da6..9da5444 100644
      let (tx, rx) = channel();
      let ui = Arc::new(Ui { port, engine, root, extra, card: pc::card(), keeper: Mutex::new(tx), own: Mutex::default(), seen: Mutex::default(), scan: Mutex::default(), kept: Mutex::new(kept), asked: Mutex::default(), connections: AtomicUsize::new(0), hub: Default::default(), jobs: Default::default(), link: Mutex::new(link) });
 diff --git a/src/ui/models.rs b/src/ui/models.rs
-index 9b6539e..26e84a2 100644
+index c561337..b083c3c 100644
 --- a/src/ui/models.rs
 +++ b/src/ui/models.rs
 @@ -53,7 +53,11 @@ impl Found {

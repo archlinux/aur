@@ -1,7 +1,7 @@
 # Maintainer: ponleou <dev dot ponleousk at gmail dot com>
 
 pkgname=pyroclast
-pkgver=0.7.1
+pkgver=0.7.4
 pkgrel=1
 epoch=1
 pkgdesc="Runs large AI models on one AMD Radeon card, with a page in your browser. Written from scratch in Rust and HIP, with an OpenAI-compatible server. RDNA 3; RDNA 2 and 4 experimental. Windows and Linux."
@@ -21,14 +21,14 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/AlienTekOrigin/Pyroclast/ar
         pyroclast-resolve-symlink.patch
         start-tool-dir.patch
         ui-dir.patch)
-sha256sums=('4d316644282069348d6a90978ffa2eb7a19685c74bc58bb66fb7ef5889a8df0f'
+sha256sums=('def5d54d47f1c38ed0dce0165c03d70d04f539bdb7b757771a0bc3cbeefa90cf'
             'eacad53468c176efee48ad9bd3140d1b93973eb52e6c8d5e5d77562952a6308f'
             '29f5576c1bd004cd77bca08bb6fef5ec314ee81bfca7d62337c35fe8d8a00c8b'
-            '4500174d3838613fd6d675451b19c81a4505bafd7adfaa30b8a5574f909a698e'
-            '594640a0455868584e14d1a45df9618f13ceda9ab569828ad3db841ba492deff'
+            '14d0905560d6bb231ca2d7008518b501aceb198f335d4f61fb04d8947e7136a5'
+            '8feaf0a090203634e957ab8b0a0c1f61db5db4938303576a0d68326d62541eb6'
             'c0e0813f1094b2f56ed231f91bb77123e92e3e9a2ab5edaab697423ff4a33f54'
-            '6d7607dc832fa9efb609be63c001e42af1234968b3d9502c3d087734e9a6884d'
-            'b9d5605dbbebb16388ed37b15f20b3a41735d59c83d0617138a71c066b9a4e4e')
+            '57a5abb51599d705ff283416cc6a7b2e5f09317c023206cbf07788a8a6de0f34'
+            'b484cef09dedf67025f4c483be3ebcf50815f8d778ea2bed1086b43a57f55827')
 install=$pkgname.install
 
 prepare() {

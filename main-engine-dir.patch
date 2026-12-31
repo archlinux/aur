@@ -1,5 +1,5 @@
 diff --git a/src/main.rs b/src/main.rs
-index 99561b1..402eb01 100644
+index 8d6ded7..997a00e 100644
 --- a/src/main.rs
 +++ b/src/main.rs
 @@ -40,29 +40,29 @@ use std::time::Instant;
@@ -53,10 +53,10 @@ index 99561b1..402eb01 100644
 +  pyroclast-engine probe                                                    hardware checks, no model needed
 +  pyroclast-engine --version                                                which version this is
  
- Common: --model nemochonk|qwen4|muse|gemma-31b|gemma-26b-qat|DIR  --ple FILE (Qwen4: n-gram table from a separate GGUF)  --lora FILE (Muse: GGUF LoRA adapter)  --lora-scale F (default 1; 0 = off)  --ctx N (longest chat in tokens; without it what the model was made for, if it fits)  --chunk 16384  --reserve GIB (VRAM left for others)  --swaps 16 (8-bit Qwen4: 32)  --guess N (most tokens guessed per pass: 5 for Qwen, 15 for Gemma 31B, otherwise 3; 0 = off)  --draft DIR|off (draft head or draft model)
+ Common: --model nemochonk|qwen4|muse|gemma-31b-qat|gemma-26b-qat|DIR  --ple FILE (Qwen4: n-gram table from a separate GGUF)  --parts DIR (where parts of a split model lie that are not beside the others; several folders as in PATH)  --lora FILE (Muse: GGUF LoRA adapter)  --lora-scale F (default 1; 0 = off)  --ctx N (longest chat in tokens; without it what the model was made for, if it fits)  --chunk 16384  --reserve GIB (VRAM left for others)  --swaps 16 (8-bit Qwen4: 32)  --guess N (most tokens guessed per pass: 5 for Qwen, 15 for Gemma 31B, otherwise 3; 0 = off)  --draft DIR|off (draft head or draft model)
          --gpu N (which graphics card, if there are several)  --card GIB (use no more VRAM than a card of this size has)  --ram GIB (use no more RAM than this)
-@@ -120,7 +120,11 @@ fn model_dir(a: &Args) -> Result<PathBuf, String> {
-         m => return Ok(m.into()),
+@@ -122,7 +122,11 @@ fn model_dir(a: &Args) -> Result<PathBuf, String> {
+         m => return gguf::folder_of_model(m.into()),
      };
      let exe = std::env::current_exe().map_err(|e| e.to_string())?;
 -    let d = exe.ancestors().map(|d| d.join("models").join(name)).find(|d| d.is_dir()).ok_or_else(|| format!("no models/{name} folder found: use --model DIR"))?;
@@ -68,12 +68,12 @@ index 99561b1..402eb01 100644
      Ok(if file.is_empty() { d } else { d.join(file) })
  }
  
-@@ -873,7 +877,7 @@ fn validate_progress_interval() {
+@@ -881,7 +885,7 @@ fn validate_progress_interval() {
  }
  
  fn main() {
 -    if std::env::args().nth(1).is_some_and(|a| matches!(a.as_str(), "--version" | "-V" | "version")) { return println!("pyroclast {VERSION}"); }
 +    if std::env::args().nth(1).is_some_and(|a| matches!(a.as_str(), "--version" | "-V" | "version")) { return println!("pyroclast {VERSION} (AUR)"); }
      if std::env::args().nth(1).is_some_and(|a| matches!(a.as_str(), "--help" | "-h" | "help")) { return println!("{USAGE}"); }
-     let r = Args::parse(std::env::args().skip(1)).inspect(|a| NEXT_TESTS.store(a.str("model") == Some("flash-next"), std::sync::atomic::Ordering::Relaxed)).and_then(|a| { picture_tokens(&a)?; Ok(a) }).and_then(|a| match a.pos.first().map(|s| s.as_str()) {
+     let r = Args::parse(std::env::args().skip(1)).inspect(|a| NEXT_TESTS.store(a.str("model") == Some("flash-next"), std::sync::atomic::Ordering::Relaxed)).and_then(|a| { picture_tokens(&a)?; if let Some(p) = a.str("parts") { gguf::look_also(std::env::split_paths(p).collect()); } Ok(a) }).and_then(|a| match a.pos.first().map(|s| s.as_str()) {
          Some("probe") => gpu_wanted(&a).and_then(probe::run),
