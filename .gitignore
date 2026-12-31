@@ -1,0 +1,8 @@
+# ignore everything
+**/*
+
+# except build related files
+!PKGBUILD
+!.SRCINFO
+!.gitignore
+!*.patch
