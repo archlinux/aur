@@ -1,6 +1,6 @@
 pkgbase = python-nativeres
 	pkgdesc = Descale analysis tools for VapourSynth
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://pypi.org/project/nativeres/
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = python-nativeres
 	depends = python-scipy
 	depends = pyside6
 	depends = vapoursynth-plugin-vsjetpack
-	source = https://files.pythonhosted.org/packages/source/n/nativeres/nativeres-0.5.1.tar.gz
-	sha256sums = 902c03d7d474432d1d50412fda172b32c49f8461b327afd6b5cc2630fefbcd42
+	source = https://files.pythonhosted.org/packages/source/n/nativeres/nativeres-0.6.0.tar.gz
+	sha256sums = 784cfccd385a24dd239ab51ff0e6b91aa7708748a60275110ac975ecaec7e0d6
 
 pkgname = python-nativeres
