@@ -1,19 +1,17 @@
 # Maintainer: Julian Houba <info@craftingdragon.ch>
 pkgname=opengrep
-pkgver=2.2.0
-pkgrel=2
-_opengrep_commit=9978e7fc9109cad51f34b7ee1aa6e856e5e9f348 #tag=v2.2.0
+pkgver=2.3.0
+pkgrel=1
+_opengrep_commit=e18bd8098bd95d27f9718058b62a4a7d0403a9d7 #tag=v2.3.0
 _memprof_limits_commit=c2cced325a93d2271379f0712db85867b29dbee1
 _visitors_commit=e18a7a67150a54a3aef51661e0317cacc313d764
 _semgrep_apex_commit=024974494b1042141388e1efda11cd5dbcc273e3
-_semgrep_bash_commit=aa7d8eec0714a1e1492a1dcbac32c883a58bb6da
 _semgrep_cairo_commit=a8e2d5d5dcf8345735b15268b76b24377103a188
 _semgrep_circom_commit=a6084cd52d1dbae28365635934279c0100e89762
 _semgrep_cpp_commit=eddec4922e67e757c546cdec7e640a6e7b0ecba4
 _opengrep_crystal_commit=f279484792c259278c4e135e8f1048bbcea7c358
 _semgrep_c_sharp_commit=75c7277df0202ad6f8f8db968c38733ecdb9ea4e
 _semgrep_dart_commit=8e04531936bca9f508692e97646019abfd4c2774
-_semgrep_dockerfile_commit=783ee02353d0da80c03e74598394b2fb84745deb
 _semgrep_elixir_commit=dc48d05492c8d2020698f832ec43974bdd9aae15
 _semgrep_go_commit=51ff7be525c452c0201b3969b3117f7bf8e588dc
 _semgrep_hack_commit=d803e5719874de90ba9a0db9c6f7ba08314c50be
@@ -74,14 +72,12 @@ makedepends=(
 
 _submodules=(
   "languages/apex/tree-sitter/semgrep-apex|languages/apex/tree-sitter/semgrep-apex|semgrep-apex|https://github.com/opengrep/semgrep-apex.git|${_semgrep_apex_commit}"
-  "OSS/languages/bash/tree-sitter/semgrep-bash|languages/bash/tree-sitter/semgrep-bash|semgrep-bash|https://github.com/opengrep/semgrep-bash|${_semgrep_bash_commit}"
   "OSS/languages/cairo/tree-sitter/semgrep-cairo|languages/cairo/tree-sitter/semgrep-cairo|semgrep-cairo|https://github.com/opengrep/semgrep-cairo|${_semgrep_cairo_commit}"
   "OSS/languages/circom/tree-sitter/semgrep-circom|languages/circom/tree-sitter/semgrep-circom|semgrep-circom|https://github.com/opengrep/semgrep-circom.git|${_semgrep_circom_commit}"
   "OSS/languages/cpp/tree-sitter/semgrep-cpp|languages/cpp/tree-sitter/semgrep-cpp|semgrep-cpp|https://github.com/opengrep/semgrep-cpp|${_semgrep_cpp_commit}"
   "OSS/languages/crystal/tree-sitter/opengrep-crystal|languages/crystal/tree-sitter/opengrep-crystal|opengrep-crystal|https://github.com/opengrep/opengrep-crystal|${_opengrep_crystal_commit}"
   "OSS/languages/csharp/tree-sitter/semgrep-c-sharp|languages/csharp/tree-sitter/semgrep-c-sharp|semgrep-c-sharp|https://github.com/opengrep/semgrep-c-sharp|${_semgrep_c_sharp_commit}"
   "OSS/languages/dart/tree-sitter/semgrep-dart|languages/dart/tree-sitter/semgrep-dart|semgrep-dart|https://github.com/opengrep/semgrep-dart.git|${_semgrep_dart_commit}"
-  "OSS/languages/dockerfile/tree-sitter/semgrep-dockerfile|languages/dockerfile/tree-sitter/semgrep-dockerfile|semgrep-dockerfile|https://github.com/opengrep/semgrep-dockerfile|${_semgrep_dockerfile_commit}"
   "OSS/languages/elixir/tree-sitter/semgrep-elixir|languages/elixir/tree-sitter/semgrep-elixir|semgrep-elixir|https://github.com/opengrep/semgrep-elixir.git|${_semgrep_elixir_commit}"
   "OSS/languages/go/tree-sitter/semgrep-go|languages/go/tree-sitter/semgrep-go|semgrep-go|https://github.com/opengrep/semgrep-go|${_semgrep_go_commit}"
   "OSS/languages/tree-sitter-lang/semgrep-hack|languages/hack/tree-sitter/semgrep-hack|semgrep-hack|https://github.com/opengrep/semgrep-hack.git|${_semgrep_hack_commit}"
@@ -121,19 +117,17 @@ source=(
   "visitors::git+https://github.com/opengrep/visitors.git#commit=${_visitors_commit}"
 )
 
-sha256sums=('969c915202e8bf19a99aaa1c677605f43cee1aa5d30f2f8e2c87c4d71e8b6754'
+sha256sums=('5a2b7a482f11d2cfd580144af9c35a581f21b722fedb0481fd495a9c7e35ee61'
             'f00565119cc3e4adbdfc19fb8bf4e42678ffd657d67243c659965c72e27ac640'
             '3258cf36ff1f4b07f54cfb161aa2f53b458ad913345685702708d9e4d5af9785'
             '7b64c6b353071cf2068828d67daa7555ac1ed3c07aa16ef627982335feadbf6e'
             '68629e2ff2a4074a9edcdc7f1fe147e9ee6ca1ee0620ef58439e07bf2f2d5458'
-            '546c5e38db7ddc28d5246439e145685506900f21b52cd29b585f2d86108cf20b'
             '7b1fa285abb6329fde77c24f9d809c9d8de9283f2c5bdbbdf127d516ef3ec13e'
             '1e0633c5d199bae4a2a3a63db261b4d8f4c6d1a8a765b121ff975e247f7d21f8'
             'e292b49cd190fec5c110331428ff29115a5c67505810eab51fb3d966c3249d64'
             'ecf23231b9b1c66ecd0f13ed0d91b6c9bc95e4d0dbcced6f2d85a7f5d86af8e6'
             'c8580689fd772ca8729b85d1d3d4660d0d20d2c1eeb05bfef1a3b1e50466d6c2'
             '1b338d9ae0e58fb1b629f7dce1cbc001b78a07cfbec76491e002984849c29577'
-            '56c067c30da5a3153d6e0e646105ac05df80e708bab313662e403ebc140a8ed8'
             '1d2fcdf5ad4a882fb1588ae06c8b80b27ba3436613bdf580d5ac3123eacc4681'
             '3500684cccc23f6807a15b957fc3a4e76e5a0f6fbf36e0eb6803a9ca3d696ff9'
             'b0ca55329bde0a33860128a3c6dde83eacb22142adca03d1d0afb9d831465902'

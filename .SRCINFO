@@ -1,7 +1,7 @@
 pkgbase = opengrep
 	pkgdesc = Lightweight static analysis for many languages. Find bug variants with patterns that look like source code. Fork of semgrep
-	pkgver = 2.2.0
-	pkgrel = 2
+	pkgver = 2.3.0
+	pkgrel = 1
 	url = https://github.com/opengrep/opengrep
 	arch = x86_64
 	arch = aarch64
@@ -22,19 +22,17 @@ pkgbase = opengrep
 	depends = libev
 	depends = pcre2>=10.43
 	depends = tree-sitter
-	source = opengrep::git+https://github.com/opengrep/opengrep.git#commit=9978e7fc9109cad51f34b7ee1aa6e856e5e9f348
+	source = opengrep::git+https://github.com/opengrep/opengrep.git#commit=e18bd8098bd95d27f9718058b62a4a7d0403a9d7
 	source = memprof-limits::git+https://gitlab.com/dimitris-m/memprof-limits.git#commit=c2cced325a93d2271379f0712db85867b29dbee1
 	source = memtrace::git+https://github.com/opengrep/memtrace.git#commit=874e70b283cf8bd7734d5c598dc176d0eb2547f3
 	source = visitors::git+https://github.com/opengrep/visitors.git#commit=e18a7a67150a54a3aef51661e0317cacc313d764
 	source = semgrep-apex::git+https://github.com/opengrep/semgrep-apex.git#commit=024974494b1042141388e1efda11cd5dbcc273e3
-	source = semgrep-bash::git+https://github.com/opengrep/semgrep-bash#commit=aa7d8eec0714a1e1492a1dcbac32c883a58bb6da
 	source = semgrep-cairo::git+https://github.com/opengrep/semgrep-cairo#commit=a8e2d5d5dcf8345735b15268b76b24377103a188
 	source = semgrep-circom::git+https://github.com/opengrep/semgrep-circom.git#commit=a6084cd52d1dbae28365635934279c0100e89762
 	source = semgrep-cpp::git+https://github.com/opengrep/semgrep-cpp#commit=eddec4922e67e757c546cdec7e640a6e7b0ecba4
 	source = opengrep-crystal::git+https://github.com/opengrep/opengrep-crystal#commit=f279484792c259278c4e135e8f1048bbcea7c358
 	source = semgrep-c-sharp::git+https://github.com/opengrep/semgrep-c-sharp#commit=75c7277df0202ad6f8f8db968c38733ecdb9ea4e
 	source = semgrep-dart::git+https://github.com/opengrep/semgrep-dart.git#commit=8e04531936bca9f508692e97646019abfd4c2774
-	source = semgrep-dockerfile::git+https://github.com/opengrep/semgrep-dockerfile#commit=783ee02353d0da80c03e74598394b2fb84745deb
 	source = semgrep-elixir::git+https://github.com/opengrep/semgrep-elixir.git#commit=dc48d05492c8d2020698f832ec43974bdd9aae15
 	source = semgrep-go::git+https://github.com/opengrep/semgrep-go#commit=51ff7be525c452c0201b3969b3117f7bf8e588dc
 	source = semgrep-hack::git+https://github.com/opengrep/semgrep-hack.git#commit=d803e5719874de90ba9a0db9c6f7ba08314c50be
@@ -65,19 +63,17 @@ pkgbase = opengrep
 	source = pcre2-ocaml::git+https://github.com/semgrep/pcre2-ocaml#commit=2633911369201dd7e2b58dc479940924b443578b
 	source = testo::git+https://github.com/semgrep/testo.git#commit=634c978b8c03f02f8f172820fed4554aff721313
 	source = semgrep-rules::git+https://github.com/semgrep/semgrep-rules.git#commit=f0a382de1184139c5a356eb64ccd9bdfcc8ce526
-	sha256sums = 969c915202e8bf19a99aaa1c677605f43cee1aa5d30f2f8e2c87c4d71e8b6754
+	sha256sums = 5a2b7a482f11d2cfd580144af9c35a581f21b722fedb0481fd495a9c7e35ee61
 	sha256sums = f00565119cc3e4adbdfc19fb8bf4e42678ffd657d67243c659965c72e27ac640
 	sha256sums = 3258cf36ff1f4b07f54cfb161aa2f53b458ad913345685702708d9e4d5af9785
 	sha256sums = 7b64c6b353071cf2068828d67daa7555ac1ed3c07aa16ef627982335feadbf6e
 	sha256sums = 68629e2ff2a4074a9edcdc7f1fe147e9ee6ca1ee0620ef58439e07bf2f2d5458
-	sha256sums = 546c5e38db7ddc28d5246439e145685506900f21b52cd29b585f2d86108cf20b
 	sha256sums = 7b1fa285abb6329fde77c24f9d809c9d8de9283f2c5bdbbdf127d516ef3ec13e
 	sha256sums = 1e0633c5d199bae4a2a3a63db261b4d8f4c6d1a8a765b121ff975e247f7d21f8
 	sha256sums = e292b49cd190fec5c110331428ff29115a5c67505810eab51fb3d966c3249d64
 	sha256sums = ecf23231b9b1c66ecd0f13ed0d91b6c9bc95e4d0dbcced6f2d85a7f5d86af8e6
 	sha256sums = c8580689fd772ca8729b85d1d3d4660d0d20d2c1eeb05bfef1a3b1e50466d6c2
 	sha256sums = 1b338d9ae0e58fb1b629f7dce1cbc001b78a07cfbec76491e002984849c29577
-	sha256sums = 56c067c30da5a3153d6e0e646105ac05df80e708bab313662e403ebc140a8ed8
 	sha256sums = 1d2fcdf5ad4a882fb1588ae06c8b80b27ba3436613bdf580d5ac3123eacc4681
 	sha256sums = 3500684cccc23f6807a15b957fc3a4e76e5a0f6fbf36e0eb6803a9ca3d696ff9
 	sha256sums = b0ca55329bde0a33860128a3c6dde83eacb22142adca03d1d0afb9d831465902
