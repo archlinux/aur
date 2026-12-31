@@ -1,15 +1,15 @@
 # Maintainer: HttpAnimations
 pkgname=devinorium-git
 _pkgname=devinorium
-pkgver=0.150.0.r3.g2d25efae
+pkgver=0.151.0.r3.g2773a10d
 pkgrel=1
 pkgdesc="Self-hosted web UI for AI coding agents - desktop client (git build)"
 arch=('x86_64')
 url="https://gitlab.com/HttpAnimations/devinorium"
 license=('AGPL-3.0-only')
 options=('!lto')
-depends=('gtk3' 'webkit2gtk-4.1' 'glibc' 'gcc-libs' 'git')
-makedepends=('cargo' 'git' 'clang' 'cmake' 'ninja' 'pkgconf' 'unzip' 'zip' 'curl')
+depends=('gtk3' 'webkit2gtk-4.1' 'glibc' 'gcc-libs' 'git' 'libxkbcommon' 'mesa' 'wayland' 'libxcb' 'libdrm')
+makedepends=('cargo' 'git' 'clang' 'cmake' 'ninja' 'pkgconf' 'unzip' 'zip' 'curl' 'libpipewire' 'libxcb' 'libxkbcommon' 'wayland' 'libglvnd' 'mesa' 'libdrm')
 optdepends=('openssh: clone repositories over SSH'
             'xdg-utils: open URLs from the app'
             'zenity: native file dialogs')
