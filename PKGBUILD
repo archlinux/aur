@@ -2,7 +2,7 @@
 
 pkgname=piik-app-bin
 _pkgname=piik-app
-pkgver=3.2.1
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="a free, open-source screen sharing tool"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=("${_pkgname}" "${_pkgname}-git")
 
 source_x86_64=("${_pkgname}-${pkgver}-x64.zip::https://github.com/TNTcraftHIM/Piik/releases/download/v${pkgver}/${_pkgname}-linux-amd64.zip")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.zip::https://github.com/TNTcraftHIM/Piik/releases/download/v${pkgver}/${_pkgname}-linux-arm64.zip")
-sha256sums_x86_64=('94cfe668a20c34620538b78673345b1883f3ac6f08ad4982693e8e80a968e2db')
-sha256sums_aarch64=('8dab88eb2842cb93d4913ce7cee9aae0760d0b9d6f9e0e7918a201b266dbb942')
+sha256sums_x86_64=('752f2d8ae93ee12a0f0aca177e02ca3b0ac856232dde6afce99676d9e3f7f043')
+sha256sums_aarch64=('c01dc731e9b67535543e219ffad2f7ec57528fece3d0308c3189d5bb335ba8c6')
 
 package() {
     # 主程序与运行时资源（保持上游目录结构）
