@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Binary editor like vI"
 
-pkgver=3.5.3.3
+pkgver=3.5.4.4
 pkgrel=1
 _gitsuffix=stable
 _gitversion=v${pkgver}-${_gitsuffix}
@@ -21,7 +21,7 @@ license=('MIT')
 depends=('python')
 
 source=("${_appname}-${pkgver}.zip::${_ghurl}/archive/refs/tags/${_gitversion}.zip")
-sha256sums=('fd202b3ad65f9502449d709918000f17aa275e508545ad80fda0c0c974d8ed45')
+sha256sums=('b66ad880de9d6b6fbd4f2bdf9f656afb99134f9f973e1f4d31571dd5ad3d5e41')
 
 package() {
 	cd "${srcdir}/${_appname}-${pkgver}-${_gitsuffix}/" || exit

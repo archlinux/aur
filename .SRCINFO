@@ -1,12 +1,12 @@
 pkgbase = bi
 	pkgdesc = Binary editor like vI
-	pkgver = 3.5.3.3
+	pkgver = 3.5.4.4
 	pkgrel = 1
 	url = https://github.com/fygar256/bi
 	arch = any
 	license = MIT
 	depends = python
-	source = bi-3.5.3.3.zip::https://github.com/fygar256/bi/archive/refs/tags/v3.5.3.3-stable.zip
-	sha256sums = fd202b3ad65f9502449d709918000f17aa275e508545ad80fda0c0c974d8ed45
+	source = bi-3.5.4.4.zip::https://github.com/fygar256/bi/archive/refs/tags/v3.5.4.4-stable.zip
+	sha256sums = b66ad880de9d6b6fbd4f2bdf9f656afb99134f9f973e1f4d31571dd5ad3d5e41
 
 pkgname = bi
