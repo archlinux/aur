@@ -1,7 +1,7 @@
 pkgbase = cvrx-appimage
 	pkgdesc = A standalone companion app for ChilloutVR that expands the user experience! (binary AppImage version)
 	pkgver = 1.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AstroDogeDX/CVRX
 	arch = x86_64
 	license = MIT
@@ -11,6 +11,6 @@ pkgbase = cvrx-appimage
 	conflicts = cvrx
 	options = !strip
 	source = https://github.com/Malthbern/CVRX-Linux/releases/download/v1.2.0/cvrx-1.2.0.AppImage
-	sha256sums = 3017679a6cb32330977ee7005bfa95c521bc738573fbd0c13dcd36d514d7233c
+	sha256sums = bbd6cdbb939fb528768a7eca2fb61249312ae1c7cae10d2c9b24c073e5d797b4
 
 pkgname = cvrx-appimage
