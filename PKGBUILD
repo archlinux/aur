@@ -23,8 +23,8 @@ pkgname=unsloth-rocm-git
 # sorts ABOVE the plain 2026.12.8; epoch=1 makes this switch a valid upgrade
 # and keeps every future PyPI bump monotonic on its own.
 epoch=1
-pkgver=2026.12.18
-_wheelver=2026.12.18
+pkgver=2026.12.19
+_wheelver=2026.12.19
 pkgrel=1
 pkgdesc='2x faster LLM fine-tuning + Studio web UI (Unsloth full stack, ROCm python stack)'
 arch=('any')
@@ -106,14 +106,14 @@ provides=("python-unsloth=$pkgver")
 conflicts=('python-unsloth')
 backup=('etc/unsloth-studio/env')
 source=(
-  "unsloth-$_wheelver-py3-none-any.whl::https://files.pythonhosted.org/packages/1b/e0/bfdb655caf54528d504627329f779054d4dc01741ac7ccd14dbdfdc6f475/unsloth-2026.12.18-py3-none-any.whl"
+  "unsloth-$_wheelver-py3-none-any.whl::https://files.pythonhosted.org/packages/4b/80/ad5b913d8d3f5eef49ba9141529467fb9eb9670be6940096a452d4908262/unsloth-2026.12.19-py3-none-any.whl"
   'unsloth-studio.service'
   'unsloth-studio.user.service'
   'unsloth-studio.sysusers'
   'unsloth-studio.tmpfiles'
   'unsloth-studio.env'
 )
-sha256sums=('5f1c1de92f8bd9d18667a9b02fca827464432b5320c43f3087bf01858d3edc4a'
+sha256sums=('2bbad1f5a09936d6cafbc77d45fee5aee60a85d02be1643017f0713dde02ffea'
             '9ff5f9e0dedacc90ebacfa2aec1125416ef57c7832c233358d417e46f58d0155'
             '6f21621a80cb537c992d4660ddc641684015caccfd73180165c0dbf06f66db75'
             'd7461d6db19c6cb0535b1288c7264957fe30a56b94819d25298cdefc0bc80c29'
