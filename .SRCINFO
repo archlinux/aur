@@ -1,7 +1,7 @@
 pkgbase = python-muxtools-git
 	pkgdesc = Python Package: muxtools (GIT version)
 	pkgver = 0.4.3.5.gcea10d3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Jaded-Encoding-Thaumaturgy/muxtools
 	arch = any
 	license = MIT
@@ -10,6 +10,7 @@ pkgbase = python-muxtools-git
 	makedepends = python-wheel
 	makedepends = python-installer
 	makedepends = python-setuptools
+	makedepends = python-hatchling
 	makedepends = python-versioningit
 	depends = python-ass
 	depends = python-fontcollector

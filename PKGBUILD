@@ -4,7 +4,7 @@
 _plug=muxtools
 pkgname=python-${_plug}-git
 pkgver=0.4.3.5.gcea10d3
-pkgrel=1
+pkgrel=2
 pkgdesc="Python Package: ${_plug} (GIT version)"
 arch=('any')
 url='https://github.com/Jaded-Encoding-Thaumaturgy/muxtools'
@@ -31,6 +31,7 @@ makedepends=(
     'python-wheel'
     'python-installer'
     'python-setuptools'
+    'python-hatchling'
     'python-versioningit'
 )
 provides=("python-${_plug}")
