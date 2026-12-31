@@ -1,14 +1,14 @@
 pkgbase = sobjectizer
 	pkgdesc = An implementation of Actor, Publish-Subscribe, and CSP models in one rather small C++ framework
-	pkgver = 5.8.7.1
-	pkgrel = 2
+	pkgver = 5.8.7.3
+	pkgrel = 1
 	url = https://stiffstream.com/en/products/sobjectizer.html
 	arch = x86_64
 	license = LicenseRef-Custom-BSD-3-Clause
 	makedepends = cmake
 	depends = libgcc
 	depends = libstdc++
-	source = sobjectizer-5.8.7.1.tar.gz::https://github.com/Stiffstream/sobjectizer/archive/v5.8.7.1.tar.gz
-	b2sums = 7ef19be558b29e9b03d2f91e81a8fddcb392aae66e2cc6f3c680fedae4739fe58fd9d802a170a9f8b392578622aacdc80ca0cf81ab4f9058162f011a9da42885
+	source = sobjectizer-5.8.7.3.tar.gz::https://github.com/Stiffstream/sobjectizer/archive/v5.8.7.3.tar.gz
+	b2sums = 4e57b6c4597240268fa6a9d75c209566c7981c5445ea8656437ac1a636d6e08a200761653d5d95f8eda8afe8ef9f8fc308c11f2e316effd5ad618d5b8a94f03e
 
 pkgname = sobjectizer
