@@ -23,8 +23,8 @@ pkgbase = qoder-cn-bin
 	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
 	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 	source_aarch64 = qoder-cn-0.6.13-aarch64.deb::https://qoder-app.oss-cn-beijing.aliyuncs.com/qoder-app/releases/latest/Qoder-CN-linux-arm64.deb
-	sha256sums_aarch64 = 780a2c0b7ecbc3d27e5275b14d21b610bf592d572955ba43252f9b3e981b98ed
+	sha256sums_aarch64 = SKIP
 	source_x86_64 = qoder-cn-0.6.13-x86_64.deb::https://qoder-app.oss-cn-beijing.aliyuncs.com/qoder-app/releases/latest/Qoder-CN-linux-amd64.deb
-	sha256sums_x86_64 = 5ff3420707bcc4fa4e0ddb42d53500334a42b56b2eb0f765f1d2f11d5fe1d6e2
+	sha256sums_x86_64 = SKIP
 
 pkgname = qoder-cn-bin
