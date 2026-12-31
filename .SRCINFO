@@ -1,14 +1,14 @@
 pkgbase = cachy-auto-update-bin
 	pkgdesc = Unattended background updates for CachyOS, aware of battery, gaming and manual package management (upstream binary)
 	pkgver = 2.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/LoonixTools/cachy-auto-update
 	install = cachy-auto-update-bin.install
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = bash
 	depends = coreutils
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = pacman
 	depends = polkit
