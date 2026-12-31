@@ -1,7 +1,7 @@
 # Maintainer: xpufx <github@xpufx.com>
 pkgname=nota-daw-bin
-pkgver=0.64.1
-_appimage_sha='48d3b4520972d76b2486b72229cf4300859d3ea84b8eb81c9faaa3a4c736244a'
+pkgver=0.65.1
+_appimage_sha='aa5cd8d011944d4cab568dbdc1ae1777952c38af6a3c1f2ba501aae7816fdc70'
 _license_sha='0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 pkgrel=1
 pkgdesc="Modern digital audio workstation (DAW) (upstream binary)"
