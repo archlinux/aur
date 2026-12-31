@@ -18,7 +18,7 @@ pkgver() {
 }
 
 pkgver=1.12.0.r3.g66763bd69
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="https://handbrake.fr/"
 license=('GPL')
@@ -73,7 +73,8 @@ makedepends=(
   'lld'
   'llvm'
   # AMD VCE encoding on Linux requires Vulkan
-  #'vulkan-headers'  'cargo-c'
+  #'vulkan-headers'
+  'cargo-c'
   "${_commondeps[@]}"
   "${_guideps[@]}"
 )
@@ -118,7 +119,7 @@ build() {
     --lto=on
     --enable-qsv
     --enable-vce
-    -–enable-libdovi
+    --enable-libdovi
   )
 
   cd "${srcdir}/HandBrake" || exit
