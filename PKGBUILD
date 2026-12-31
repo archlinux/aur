@@ -1,7 +1,7 @@
 # Maintainer: <reg-archlinux AT klein DOT tuxli DOT ch> 
 
 pkgname=spidy
-pkgver=2.0.1
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='Expired Domain Name Scraper - scrap the web and find expired domains'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}archive/refs/tags/v${pkgver}.tar.gz")
 conflicts=("${pkgname}-bin" ${pkgname}-git)
 provides=('spidy')
-sha256sums=('e45aba7fe2093682953d0ff4914fab864ab2329ccb4d1f6505771b12ccf70a6f')
+sha256sums=('90fe53dd29f28fc39a9c3849166ece6351812d7f96d6b7c27a00352bbee8bae2')
 
 prepare(){
   cd "${pkgname}-${pkgver}"
