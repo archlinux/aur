@@ -1,6 +1,6 @@
 # Maintainer: Anna Rose Wiggins <annabunches at gmail dot com>
 pkgname=joyful
-pkgver=0.3
+pkgver=0.4
 pkgrel=1
 pkgdesc="Joystick remapper"
 arch=('x86_64')
@@ -10,11 +10,10 @@ depends=(
     'alsa-lib'
     'espeak-ng'
 )
-makedepends=('go>=1.24')
-checkdepends=('go>=1.24')
+makedepends=('go>=1.27')
 options=(!debug)
 source=("$url/archive/$pkgname-$pkgver.tar.gz")
-sha256sums=('d891a26cf4470b389171f2b9a2f547d13f9e679aaf3c591cc83aff610e09a28c')
+sha256sums=('352e1a2cd5d71e449b5063a2fea3b17cb1e68e6059bf08ae1855af0a66eda512')
 
 build() {
     cd "$pkgname"
