@@ -1,8 +1,8 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=codewhale
-pkgver=0.10.5
-pkgrel=2
+pkgver=0.10.6
+pkgrel=1
 pkgdesc="CodeWhale (formerly DeepSeek-TUI) - DeepSeek-first agentic terminal for open-source coding models"
 arch=('x86_64' 'aarch64')
 # Upstream moved from Hmbown/CodeWhale to the codewhale-hq organization.
@@ -21,8 +21,8 @@ conflicts=('codewhale-bin' 'codewhale-tui' 'deepseek' 'deepseek-tui' 'deepseek-t
 # Upstream's release binaries have no debug symbols.
 options=('!lto' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0054bc1e0cd0380e1d84a2176010e81dc8442a789601efe9bda20303c23b6d83')
-_commit=fbfb04730783a5ba2242b3307939c3cda58a951e
+sha256sums=('cb6c32786637cc71e40d56190d541e7f559d80cffd45d984648a4d48e9f83384')
+_commit=6b528cec9b3e09e2affaa518f76b2e61c981faa0
 
 prepare() {
     cd "Codewhale-${pkgver}"
