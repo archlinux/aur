@@ -1,6 +1,6 @@
 pkgname=python-chibi-lxc
 _pyname=chibi_lxc
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="definition of lxc containers using python class and manage lxc similar to vagrant"
 arch=('any')
@@ -10,7 +10,7 @@ groups=()
 depends=("python-chibi" "python-chibi-donkey" "python-chibi-command" "python-hosts")
 makedepends=("python-setuptools")
 source=("https://files.pythonhosted.org/packages/source/${_pyname::1}/${_pyname//-/_}/${_pyname//-/_}-$pkgver.tar.gz")
-sha256sums=('429f9a9ad320d28d31b4b976990bb958cb40464a6e50c51a21040c186c44b22c')
+sha256sums=('ba21633562216b5965c6bafa2878e44ac15ff9f446e2327899abfe8cacb64e12')
 
 build() {
 	cd "$_pyname-$pkgver"
