@@ -4,43 +4,21 @@ pkgname=flaresolverr-bin
 _pkgname="${pkgname%-bin}"
 __pkgname=FlareSolverr
 pkgver=3.5.2
-pkgrel=1
+pkgrel=2
 pkgdesc='A proxy server to bypass Cloudflare protection'
 arch=(x86_64)
 url='https://github.com/FlareSolverr/FlareSolverr'
 license=('MIT')
 depends=(
-  alsa-lib
-  at-spi2-core
-  bash
-  bzip2
-  cairo
+  glibc  # ld-linux-x86-64.so.2, libc.so.6, libdl.so.2, libm.so.6, libpthread.so.0, libresolv.so.2
+  libdrm # libdrm.so.2
+  libxcb # libxcb.so.1
   dbus
-  expat
-  gcc-libs
   glib2
-  glibc
-  libcups
-  libdrm
-  libffi
-  libx11
-  libxcb
-  libxcomposite
-  libxdamage
-  libxext
-  libxfixes
-  libxkbcommon
-  libxrandr
-  mesa
-  nspr
-  nss
-  openssl
-  pango
+  openssl-3
+  pcre2
   readline
-  util-linux-libs
   xorg-server-xvfb
-  xz
-  zlib
 )
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
@@ -64,6 +42,7 @@ package() {
 
   cp -dr "${_pkgname}" "${pkgdir}/opt"
   rm "${pkgdir}/opt/flaresolverr/_internal/libreadline.so.8"
+  rm -rf "${pkgdir}/opt/flaresolverr/_internal/selenium/webdriver/common/"{macos,windows}
 
   install -Dm644 flaresolverr.license "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 flaresolverr.service "${pkgdir}/usr/lib/systemd/system/${_pkgname}.service"
