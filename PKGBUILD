@@ -3,9 +3,9 @@
 # and sha256sums from the approved immutable release tag before verification,
 # build, and publication. Placeholders must never reach the AUR.
 pkgname=herdr-previewd
-pkgver=0.3.3
+pkgver=0.4.0
 pkgrel=1
-_commit=a4647eb014df7ed1b6da6d04fbe01e1b4195df30
+_commit=7e0fcae4aa294f8586b4c8c90ce935a32ba8e58b
 pkgdesc="Decoupled Rust sidecar daemon for secure remote browser previews in Herdr"
 arch=('x86_64' 'aarch64')
 url="https://entire.com/et/marang/herdr-previewd"
@@ -15,19 +15,22 @@ makedepends=('cargo')
 optdepends=(
   'tailscale: HTTPS exposure via tailscale serve'
   'bubblewrap: sandboxed stream browser isolation'
-  'sway: headless Wayland compositor for webcodecs-ws streams'
+  'sway: optional preferred headless Wayland compositor for webcodecs-ws streams (embedded fallback built in)'
   'ffmpeg: video encoding for webcodecs-ws streams'
+  'pipewire: isolated per-session Opus audio capture (--audio)'
+  'wireplumber: session manager for isolated PipeWire audio capture (--audio)'
+  'pipewire-pulse: PulseAudio compatibility socket for isolated audio capture (--audio)'
   'google-chrome: Chromium browser for stream backends'
   'ardia-bin: Ardia browser for stream backends'
 )
 provides=('herdr-previewd')
 conflicts=('herdr-previewd-bin')
 options=('!debug' '!lto')
-source=("herdr-previewd-$pkgver.tar.gz::https://get.izoone.com/herdr-previewd/v$pkgver/herdr-previewd-a4647eb014df7ed1b6da6d04fbe01e1b4195df30.tar.gz")
-sha256sums=('eea87e432b35128546191a0ff3b6cf9ef112e83af6fccd74231341b0f64a9fca')
+source=("herdr-previewd-$pkgver.tar.gz::https://get.izoone.com/herdr-previewd/v$pkgver/herdr-previewd-7e0fcae4aa294f8586b4c8c90ce935a32ba8e58b.tar.gz")
+sha256sums=('21c1abf9dca9190d242ca90322e1daa5a9bcb7cd8f02f2e8204a24afea7c0645')
 
 prepare() {
-  cd "herdr-previewd-a4647eb014df7ed1b6da6d04fbe01e1b4195df30"
+  cd "herdr-previewd-7e0fcae4aa294f8586b4c8c90ce935a32ba8e58b"
   if [[ "${CARGO_NET_OFFLINE:-false}" != "true" ]]; then
     export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
@@ -35,19 +38,19 @@ prepare() {
 }
 
 build() {
-  cd "herdr-previewd-a4647eb014df7ed1b6da6d04fbe01e1b4195df30"
+  cd "herdr-previewd-7e0fcae4aa294f8586b4c8c90ce935a32ba8e58b"
   export CARGO_TARGET_DIR=target
   cargo build --release --frozen --bin herdr-previewd
 }
 
 check() {
-  cd "herdr-previewd-a4647eb014df7ed1b6da6d04fbe01e1b4195df30"
+  cd "herdr-previewd-7e0fcae4aa294f8586b4c8c90ce935a32ba8e58b"
   export CARGO_TARGET_DIR=target
   cargo test --release --frozen --lib
 }
 
 package() {
-  cd "herdr-previewd-a4647eb014df7ed1b6da6d04fbe01e1b4195df30"
+  cd "herdr-previewd-7e0fcae4aa294f8586b4c8c90ce935a32ba8e58b"
   install -Dm755 target/release/herdr-previewd "$pkgdir/usr/bin/herdr-previewd"
   ln -s herdr-previewd "$pkgdir/usr/bin/herdr-preview"
   install -Dm644 systemd/herdr-previewd.socket "$pkgdir/usr/lib/systemd/user/herdr-previewd.socket"
