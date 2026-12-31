@@ -1,6 +1,6 @@
 pkgbase = xtop-git
 	pkgdesc = A TUI system monitor written in Rust for X
-	pkgver = r64.484718a
+	pkgver = r85.41db0b0
 	pkgrel = 1
 	url = https://github.com/xtop-cli/xtop
 	arch = x86_64

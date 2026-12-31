@@ -1,7 +1,7 @@
 # Maintainer: xscriptor <x@xscriptor.com>
 pkgname=xtop-git
 _pkgname=xtop
-pkgver=r64.484718a
+pkgver=r85.41db0b0
 pkgrel=1
 pkgdesc="A TUI system monitor written in Rust for X"
 arch=('x86_64' 'aarch64')
