@@ -1,5 +1,4 @@
 [maple-mono-nf-cn-unhinted]
-source = "github"
-github = "subframe7536/maple-font"
-use_latest_release = true
+source = "git"
+git = "https://github.com/subframe7536/maple-font.git"
 prefix = "v"
