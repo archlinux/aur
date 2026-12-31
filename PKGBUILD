@@ -15,9 +15,9 @@ license=(
 depends=(
     'sh'
     'alsa-lib'
-    'openssl'
+    'openssl-3'
 )
-provide=(${_pkgname})
+provides=(${_pkgname})
 conflicts=(${_pkgname})
 source=(
     "${url}/releases/download/v${pkgver}/noita_proxy-linux.zip"
