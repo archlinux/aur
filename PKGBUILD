@@ -26,7 +26,7 @@
 #   The optional user unit runs `mihome-pc serve --no-browser --port 0`; enable it with `systemctl --user enable --now mihome-pc`.
 #   The desktop entry runs `mihome-pc serve`, which opens a Chromium app window when available or the default browser otherwise.
 pkgname='mihome-pc-bin'
-pkgver='0.8.0rc.2'
+pkgver='0.8.0rc.3'
 pkgrel=1
 pkgdesc='Unofficial desktop client for Mi Home devices with a local web UI'
 arch=('any')
@@ -40,9 +40,9 @@ conflicts=()
 replaces=()
 options=('!strip')
 backup=()
-source=('pc-controller_0.8.0-rc.2_all.deb::https://github.com/shallow-seek-nothing/mihome-pc-unofficial/releases/download/v0.8.0-rc.2/pc-controller_0.8.0-rc.2_all.deb')
-sha256sums=('6ee9dc144d8b7c9c858f926ffa64831b9a4054ad01c3c89f3f6322562fe2d9f0')
-noextract=('pc-controller_0.8.0-rc.2_all.deb')
+source=('pc-controller_0.8.0-rc.3_all.deb::https://github.com/shallow-seek-nothing/mihome-pc-unofficial/releases/download/v0.8.0-rc.3/pc-controller_0.8.0-rc.3_all.deb')
+sha256sums=('3233c84062141023f70716426653cf0f7c6525ce568a96440fb3762169f2b5d2')
+noextract=('pc-controller_0.8.0-rc.3_all.deb')
 
 prepare() {
 cd "$srcdir"
