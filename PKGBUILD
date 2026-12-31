@@ -1,7 +1,7 @@
 # Maintainer: 0x90shell
 _pkgname=gamepad-osk
 pkgname=gamepad-osk-git
-pkgver=r53.67beaf6
+pkgver=r308.29e7809
 pkgrel=1
 pkgdesc="Gamepad-controlled on-screen keyboard for Linux"
 arch=('x86_64' 'aarch64')
@@ -41,6 +41,6 @@ package() {
   install -Dm644 config.example "$pkgdir/usr/share/gamepad-osk/config"
   install -Dm644 gamepad-osk.service "$pkgdir/usr/lib/systemd/user/gamepad-osk.service"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 README.md "$pkgdir/usr/share/doc/gamepad-osk/README.md"
+  install -Dm644 gamepad-osk.1 "$pkgdir/usr/share/man/man1/gamepad-osk.1"
   install -Dm644 gamepad-osk.udev "$pkgdir/usr/lib/udev/rules.d/80-gamepad-osk.rules"
 }
