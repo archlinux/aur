@@ -1,7 +1,7 @@
 # Maintainer: Dardrai <26252703+Dardrai@users.noreply.github.com>
 
 pkgname=fennecpace
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc='Controls FTMS treadmills over Bluetooth (early development, includes a simulator)'
 arch=('x86_64')
@@ -14,7 +14,8 @@ depends=('alsa-lib' 'dbus' 'fontconfig' 'glibc' 'hicolor-icon-theme'
 makedepends=('cargo')
 optdepends=('bluez: Bluetooth treadmill connection and the foot pod (send speed to a watch)'
             'speech-dispatcher: voice cues when the built-in voice cannot speak (spd-say)'
-            'espeak-ng: voice cues when the built-in voice cannot speak, without speech-dispatcher')
+            'espeak-ng: voice cues when the built-in voice cannot speak, without speech-dispatcher'
+            'gst-plugin-pipewire: scan codes with cameras that only PipeWire has (newer notebooks)')
 options=('!lto' '!debug')
 # The built-in voice and its runtime library, as pinned in packaging/voice/fetch.sh. The file
 # names are the ones that script looks for in its cache, so it downloads nothing.
@@ -27,7 +28,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "en_US-kathleen-medium-$_voice_rev.onnx.json::$_voice_url/en_US-kathleen-medium.onnx.json"
         "https://github.com/microsoft/onnxruntime/releases/download/v$_ort_version/$_ort")
 noextract=("$_ort")
-sha256sums=('9126a26025c063fd1449b40eb2f3d24a0cd7dbdefb3dd584908fbf5ca472d1ac'
+sha256sums=('334593c190fca8a6430352680b25095e709bb9b243ece5644f6c80470f832447'
             '173115e17ff8efb7aa895a4957fb0bccf7c6d9048d82f8c5821902a68f959cc3'
             '9cb87b28715abfe6d73a70df52283fe29849950ecce74d2c36556db91d93c124'
             'bb169b7e374731730d2ae406fb39de7be4b315f413a9132efe896261c31bb503')
