@@ -7,7 +7,7 @@ pkgdesc="Coding agent with the IDE wired in"
 arch=('x86_64')
 url="https://omp.sh/"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'icu' 'oniguruma' 'pcre2' 'zstd')
+depends=('glibc' 'icu' 'libgcc' 'oniguruma' 'pcre2' 'zstd')
 # cmake: the wasmtime-c-api-impl build script runs it to install headers.
 makedepends=('bun' 'cargo' 'cmake')
 # Keep the optional grammar package in sync with the generated registry.
