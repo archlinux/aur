@@ -1,7 +1,7 @@
 pkgbase = wlpipes
 	pkgdesc = The Windows 95 3D Pipes screensaver, as a native Wayland client
-	pkgver = 0.1.5
-	pkgrel = 2
+	pkgver = 0.1.6
+	pkgrel = 1
 	url = https://github.com/dragonruler1000/wlpipes
 	arch = x86_64
 	license = MIT
@@ -15,9 +15,7 @@ pkgbase = wlpipes
 	optdepends = hypridle: run the screensaver after an idle timeout
 	optdepends = hyprlock: lock the session once the screensaver has been running
 	options = !debug
-	source = wlpipes::git+https://github.com/dragonruler1000/wlpipes.git#tag=v0.1.5
-	source = translate-c-archive.patch
+	source = wlpipes::git+https://github.com/dragonruler1000/wlpipes.git#tag=v0.1.6
 	sha256sums = SKIP
-	sha256sums = 61dc76468321505059da32e126ffe0a132b8e31fdd1e597d7035d72a7db4da43
 
 pkgname = wlpipes
