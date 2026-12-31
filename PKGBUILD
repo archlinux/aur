@@ -2,7 +2,7 @@
 pkgname=gmark-bin
 _pkgname=Gmark
 _debname="com.kongweiguang.${pkgname%-bin}"
-pkgver=0.2.30
+pkgver=0.2.31
 pkgrel=1
 pkgdesc="Local-first desktop workbench built with Rust & GPUI for Markdown, Typst, fast code viewing & zero-LSP navigation, JSON/JSONL, CSV/TSV, SVG, and PDF. | 基于 Rust + GPUI 的本地优先桌面工作台，支持 Markdown、Typst、代码阅读与零 LSP 导航、JSON/JSONL、CSV/TSV、SVG 与 PDF。"
 arch=('x86_64')
@@ -22,7 +22,7 @@ options=(
 	'!strip'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}-v${pkgver}-linux-x86_64.deb")
-sha256sums=('263991c0023e93f98b66110dfbac05fdd179581df4fe4425ae619a9e2d217301')
+sha256sums=('ab220dc9b112abc448649affcac4f0836b35ffcc826724c8c719a75bd08ad994')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/usr/share/icons/hicolor/512x512/apps/${_debname}.png"
@@ -39,7 +39,10 @@ _generate_icons() {
 }
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
-	sed -i "s/^Icon=.*/Icon=${pkgname%-bin}/g" "${srcdir}/usr/share/applications/${_debname}.desktop"
+	sed -i -e "
+		s/^Icon=.*/Icon=${pkgname%-bin}/g
+		/^Icon=/a Keywords=${_debname};
+	" "${srcdir}/usr/share/applications/${_debname}.desktop"
 }
 package() {
 	install -Dm755 "${srcdir}/usr/bin/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
