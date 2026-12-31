@@ -1,14 +1,15 @@
 pkgbase = qcomix
 	pkgdesc = Qt-based comic viewer
 	pkgver = 1.0b7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitgud.io/qcomix/qcomix
 	arch = i686
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cmake
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = qt6-base
 	depends = qt6-multimedia
 	depends = quazip-qt6
