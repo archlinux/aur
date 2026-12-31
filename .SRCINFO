@@ -1,6 +1,6 @@
 pkgbase = termo-bin
 	pkgdesc = A terminal built from the ground up to run coding agents and your own local agents
-	pkgver = 0.37.0
+	pkgver = 0.38.0
 	pkgrel = 1
 	url = https://www.termo.im/
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = termo-bin
 	provides = termo
 	conflicts = termo
 	options = !strip
-	source_x86_64 = termo-x86_64-0.37.0.deb::https://github.com/nicoriff/termo-releases/releases/download/v0.37.0/Termo_0.37.0_amd64.deb
-	sha256sums_x86_64 = a27264e26021630305b33e3432c285727459ba6d530aaedfabe8b435590c5388
+	source_x86_64 = termo-x86_64-0.38.0.deb::https://github.com/nicoriff/termo-releases/releases/download/v0.38.0/Termo_0.38.0_amd64.deb
+	sha256sums_x86_64 = 0275e49bd4a4ca83c7eac277693b9ea91df09367d8ff0eab21fb81f6cdca7a88
 
 pkgname = termo-bin
