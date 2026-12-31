@@ -1,7 +1,7 @@
 # Maintainer: shilka <shilkazx at gmail dot com>
 
 pkgname=tdx-bin
-pkgver=7.64
+pkgver=7.73
 pkgrel=1
 pkgdesc="通达信信创桌面版，通达信金融终端"
 arch=("x86_64")
@@ -27,7 +27,7 @@ depends=(
 #source_x86_64=("${pkgname}-${pkgver}-${pkgrel}-x86_64.deb::https://data.tdx.com.cn/kylin/com.tdx.tdxcfv_${pkgver}_amd64.deb")
 # source_aarch64=("${pkgname}-${pkgver}-${pkgrel}-aarch64.deb::https://data.tdx.com.cn/kylin/com.tdx.tdxcfv_${pkgver}_arm64.deb")
 
-sha256sums=('22aff03c4b26fb67c2c049056f785d6fb56cd855fc3171dbb65a99ab9cfd4454')
+sha256sums=('757e13d97353aa20139552ee86609024f414443e49f6f4e1b1e3e5486cb49dae')
 #sha256sums_aarch64=('7ab7a0fc74aca6b750acb1439478b3477a7121eadd6a66a001cd4b81d2144793')
 
 prepare() {
