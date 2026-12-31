@@ -2,12 +2,12 @@
 
 pkgname=winepipe
 pkgver=1.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="PipeWire-native ASIO driver for Wine (no JACK), with a COSMIC settings app"
 arch=('x86_64')
 url="https://github.com/mrquantumoff/winepipe"
 license=('BSD-2-Clause')
-depends=('wine' 'libpipewire' 'glibc' 'gcc-libs' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libx11')
+depends=('wine' 'libpipewire' 'glibc' 'libgcc' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libx11')
 makedepends=('rustup' 'mingw-w64-gcc')
 # The PE DLLs are cross-built and must keep their Wine builtin marker;
 # the Rust release profile already strips debuginfo.

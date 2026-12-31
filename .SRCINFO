@@ -1,7 +1,7 @@
 pkgbase = winepipe
 	pkgdesc = PipeWire-native ASIO driver for Wine (no JACK), with a COSMIC settings app
 	pkgver = 1.0.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mrquantumoff/winepipe
 	install = winepipe.install
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = winepipe
 	depends = wine
 	depends = libpipewire
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = wayland
