@@ -1,12 +1,12 @@
 # Maintainer: Vita Yuzu <vita.yuzupon at gmail dot com>
 pkgname=wl-mitmproxy-git
 pkgver=v0.1.0.r4.g1302e7e
-pkgrel=4
+pkgrel=6
 pkgdesc="Wayland intercepting proxy for modifying protocol messages"
 arch=('x86_64')
 url="https://github.com/5andr0/wl-mitmproxy"
 license=('GPL-3.0-only' 'MIT' 'Apache-2.0')
-depends=('gcc-libs' 'glibc')
+depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git')
 options=('!lto')
 provides=('wl-mitmproxy')
