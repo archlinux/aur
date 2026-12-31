@@ -2,7 +2,7 @@
 # https://github.com/AshBuk/dabri
 
 pkgname=dabri
-pkgver=2.7.1
+pkgver=2.7.2
 pkgrel=1
 pkgdesc="Offline speech-to-text desktop application using Whisper and Parakeet"
 arch=('x86_64' 'aarch64')
@@ -47,7 +47,7 @@ source=(
     "whisper-cpp-${_whisper_version}.tar.gz::https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v${_whisper_version}.tar.gz"
 )
 sha256sums=(
-    '62ba3847c89a30d4d16ed9724608842620bc96f8de9b0c11d90bc27e7c6cbd9e'
+    'a297843e2690990279ac1c9b08d55a765a97d87450e4961c4f828f2454f9d3cf'
     '7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445'
 )
 
