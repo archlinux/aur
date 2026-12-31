@@ -1,6 +1,6 @@
 pkgbase = python-vsmuxtools
 	pkgdesc = The extension to muxtools with vapoursynth and encoding stuff
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://pypi.org/project/vsmuxtools/
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = python-vsmuxtools
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	makedepends = python-hatchling
+	makedepends = python-versioningit
 	depends = vapoursynth
 	depends = vapoursynth-plugin-vsjetpack
 	depends = vapoursynth-plugin-bestsource
@@ -23,7 +24,7 @@ pkgbase = python-vsmuxtools
 	provides = vapoursynth-plugin-vsmuxtools
 	provides = python-vsmuxtools
 	conflicts = vapoursynth-plugin-vsmuxtools
-	source = https://files.pythonhosted.org/packages/source/v/vsmuxtools/vsmuxtools-0.5.0.tar.gz
-	sha256sums = c3fc701b80c337c5f97d373ca112e7b0c41f385180ab27a78347dd4e9103b266
+	source = https://files.pythonhosted.org/packages/source/v/vsmuxtools/vsmuxtools-0.5.1.tar.gz
+	sha256sums = 35c31a210f34bb7c03de9b22c4531ab0a8df0858498b43b1351dec89e2cb4275
 
 pkgname = python-vsmuxtools

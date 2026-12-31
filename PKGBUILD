@@ -2,7 +2,7 @@
 
 pkgname=python-vsmuxtools
 _origpkgname=vsmuxtools
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="The extension to muxtools with vapoursynth and encoding stuff"
 arch=("x86_64")
@@ -26,6 +26,7 @@ makedepends=(
     "python-wheel"
     "python-setuptools"
     "python-hatchling"
+    "python-versioningit"
 )
 provides=(
     "vapoursynth-plugin-${_origpkgname}"
@@ -33,7 +34,7 @@ provides=(
 )
 conflicts=("vapoursynth-plugin-${_origpkgname}")
 source=("https://files.pythonhosted.org/packages/source/v/${_origpkgname}/${_origpkgname}-${pkgver}.tar.gz")
-sha256sums=('c3fc701b80c337c5f97d373ca112e7b0c41f385180ab27a78347dd4e9103b266')
+sha256sums=('35c31a210f34bb7c03de9b22c4531ab0a8df0858498b43b1351dec89e2cb4275')
 
 package() {
 	cd "${_origpkgname}-${pkgver}" || exit
