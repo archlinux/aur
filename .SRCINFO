@@ -1,7 +1,7 @@
 pkgbase = linutil
 	pkgdesc = Distro-agnostic toolbox designed to simplify everyday Linux tasks
 	pkgver = 2026.11.14
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ChrisTitusTech/linutil
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = linutil
 	makedepends = cargo
 	depends = git
 	depends = pacman
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	optdepends = ttf-nerd-fonts-symbols: symbols and icons
 	options = !lto
