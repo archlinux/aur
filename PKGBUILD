@@ -6,7 +6,7 @@
 # values here are the release this copy was last checked against.
 
 # pacman sorts a prerelease such as 0.3.0rc.1 before 0.3.0 only without the `-`.
-_version=0.49.0
+_version=0.50.0-beta.1
 # The beta channel's wikistow-desktop-beta-bin is this package, renamed and
 # with _channel=beta, which the app reads to offer betas (docs/releasing.md).
 _channel=beta
@@ -37,7 +37,7 @@ options=('!strip' '!debug')
 provides=("$_app")
 conflicts=("$_app")
 source=("https://github.com/skint007/wikistow/releases/download/v$_version/wikistow-desktop-$_version.tar.gz")
-sha256sums=('3ebf5becbb2cbf1b5222103ae628c82915694059c5c0b6d4badbff75f31e8acd')
+sha256sums=('c9195e80345a33e91d88f38fd2505da1f28aea2db43ba944bb77f0d954851345')
 
 package() {
     cd "wikistow-desktop-$_version"
