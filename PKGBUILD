@@ -1,11 +1,11 @@
 # Maintainer: Atharva Potdar <atharvapotdar07@gmail.com>
 
 pkgname=koreader-nightly-bin
-pkgver=2026.07.2_465_gefe768eae
-_realver=2026.07.2-465-gefe768eae
+pkgver=2026.07.2_471_g96f4d397f
+_realver=2026.07.2-471-g96f4d397f
 # Rewritten by CI on every run
-_jobid_x86_64=19405967459
-_jobid_aarch64=19405967460
+_jobid_x86_64=19433550363
+_jobid_aarch64=19433550364
 _pkgrel_x86_64=1
 _pkgrel_aarch64=1
 pkgrel=1
@@ -24,8 +24,8 @@ _baseurl="https://gitlab.com/koreader/nightly-builds/-/jobs"
 source_x86_64=("koreader-nightly-x86_64-${pkgver}.deb::${_baseurl}/${_jobid_x86_64}/artifacts/raw/koreader/koreader_${_realver}-${_pkgrel_x86_64}_amd64.deb")
 source_aarch64=("koreader-nightly-aarch64-${pkgver}.deb::${_baseurl}/${_jobid_aarch64}/artifacts/raw/koreader/koreader_${_realver}-${_pkgrel_aarch64}_arm64.deb")
 
-sha256sums_x86_64=('d19fdc7ede3a6c8033178a23dfee30395bf46d099afb9fcf9b03c8b9ce4b202a')
-sha256sums_aarch64=('3207140b775ff9a6421f9a9aea8275dc0018049d6612f69ec9f0e6e69a8af9bb')
+sha256sums_x86_64=('ba22e7effb2b9c38d90b916f14d92152dd8f0e9446894fb266b17ca5130930cd')
+sha256sums_aarch64=('d84a7d33959f784d8729a443fa9bff0d21718a5e9b857557c94136e2f7312e85')
 
 prepare() {
   rm -rf "${srcdir}/dpkgdir"
