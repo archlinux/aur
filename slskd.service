@@ -1,6 +1,6 @@
 [Unit]
-Description=slskd - Soulseek client/server
-Documentation=https://github.com/snapetech/slskdn
+Description=slskdN - unofficial slskd fork for Soulseek
+Documentation=https://github.com/snapetech-org/slskdN
 After=network-online.target
 Wants=network-online.target
 
@@ -12,7 +12,7 @@ Group=slskd
 ExecStart=/usr/lib/slskd/slskd --config /etc/slskd/slskd.yml
 WorkingDirectory=/var/lib/slskd
 Environment="HOME=/var/lib/slskd"
-UMask=0002
+UMask=0027
 Restart=on-failure
 RestartSec=10
 

@@ -4,15 +4,15 @@ pkgname=slskdn
 _pkgname=slskd
 pkgver=2026121619.slskdn.362
 _release_tag=v2026121619-slskdn.362
-pkgrel=8
+pkgrel=9
 _archive_root="slskdN-${pkgver//.slskdn/-slskdn}"
-pkgdesc="slskdN, an unofficial batteries-included fork of slskd with SongID, Discovery Graph, multi-source downloads, DHT mesh networking, auto-replace, wishlist, and security hardening."
+pkgdesc="Unofficial slskd fork. Public DHT on by default exposes your IP address and port. See slskd.yml to opt out."
 arch=('x86_64' 'aarch64')
-url="https://github.com/snapetech/slskdn"
+url="https://github.com/snapetech-org/slskdN"
 license=('AGPL-3.0-or-later')
 depends=('gcc-libs' 'glibc' 'icu' 'krb5' 'openssl' 'zlib' 'yt-dlp')
 makedepends=('nodejs' 'pnpm')
-_dotnet_sdk_version=11.0.100
+_dotnet_sdk_version=11.0.101
 optdepends=(
     'docker: for containerized deployment'
     'ffmpeg: for audio decoding and SongID media handling'
@@ -24,7 +24,7 @@ conflicts=('slskd' 'slskd-bin' 'slskdN-bin')
 backup=('etc/slskd/slskd.yml')
 install=slskd.install
 source=(
-    "${pkgname}-${pkgver}.tar.gz::https://github.com/snapetech/slskdn/archive/refs/tags/${_release_tag}.tar.gz"
+    "${pkgname}-${pkgver}.tar.gz::https://github.com/snapetech-org/slskdN/archive/refs/tags/${_release_tag}.tar.gz"
     "slskd.service"
     "slskd.yml"
     "slskd.sysusers"
@@ -33,12 +33,12 @@ source=(
 # Use a pinned SDK until the distribution can supply the required feature band.
 source_x86_64=("https://builds.dotnet.microsoft.com/dotnet/Sdk/${_dotnet_sdk_version}/dotnet-sdk-${_dotnet_sdk_version}-linux-x64.tar.gz")
 source_aarch64=("https://builds.dotnet.microsoft.com/dotnet/Sdk/${_dotnet_sdk_version}/dotnet-sdk-${_dotnet_sdk_version}-linux-arm64.tar.gz")
-sha512sums_x86_64=('1bec9cca2ec689b1e80245b84f2b53c9441d1aa6daccf2ceb27490768bffa95954fa585bd275def31069d874d543d9ba9e6591fe9ade2dbd9f34ec5c0fd0050c')
-sha512sums_aarch64=('cfa248bb1377606e868602fb5b4d66fa16b7546156593937d1982f7f2142e6ded76d71c4a26efdab99f87c46ab40c3c672ab1b57ef7fa25449efe5b140a55af4')
+sha512sums_x86_64=('295c0ef8402bc44557afca3ec502aae5cff0fd3b0311e3aa617b15b04d5346bec039012c109fc27f116ab4db2b96f3af0846d72b38dfc5fd7d1aa2c0fc2d6c06')
+sha512sums_aarch64=('cb8d2352cd729ecfdbf77df0f4fcd35304913bf4a6ad446c07a83b88190a51ec95a643372deca51e5d5ae24a7e539f347daefb7f8b3a20daf7c84d7d6847de7e')
 noextract=("dotnet-sdk-${_dotnet_sdk_version}-linux-x64.tar.gz" "dotnet-sdk-${_dotnet_sdk_version}-linux-arm64.tar.gz")
 
-# Note: First hash is SKIP (tarball changes each release), others are static file hashes
-sha256sums=('SKIP' '123cb6af52ee33d04f308751929f662c1437221937eeca9a896a60f746074177' 'd1f8914fe41681eabfbf0c9da33202ab1079a1016dfd00fde5d36a327919c39e' '28b6c2c8d969a91bc8b5ae3e7289562928fff39ed07b92973e5b93fa45033056' '949f950aeb0f24725c901ed9d73a4f679ae8eb4abdfaf108b80e62e6247b85e5')
+# Pin the release archive as well as every local packaging file.
+sha256sums=('b83516a969f1bcdd23ddc15a58047681890c21a3c1d869fe7a57e88faec3940b' '4762d43552e68bd8eee67f39b06bbddd1a927ac0c62a32bf8ce8037c2a48abc7' '69e093f05093e5a2fb4c9ddea3795a6c5af39a8005ef584e8f12ce5109b3500c' '28b6c2c8d969a91bc8b5ae3e7289562928fff39ed07b92973e5b93fa45033056' '54078d5ecdfab507616a7b0367da733f1cbb5c2649ed5f43f35382fd14e47b6d')
 
 build() {
     cd "${srcdir}/${_archive_root}"
@@ -121,7 +121,7 @@ EOF
     install -Dm644 "${srcdir}/slskd.service" "${pkgdir}/usr/lib/systemd/system/${_pkgname}.service"
     install -Dm644 "${srcdir}/slskd.sysusers" "${pkgdir}/usr/lib/sysusers.d/${_pkgname}.conf"
     install -Dm644 "${srcdir}/slskd.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/${_pkgname}.conf"
-    install -Dm644 "${srcdir}/slskd.yml" "${pkgdir}/etc/${_pkgname}/${_pkgname}.yml"
+    install -Dm600 "${srcdir}/slskd.yml" "${pkgdir}/etc/${_pkgname}/${_pkgname}.yml"
 
     install -Dm755 "publish-vpn-agent/slskdN-vpn-agent" "${pkgdir}/usr/bin/slskdN-vpn-agent"
     install_vpn_unit "src/slskdN.VpnAgent/systemd/slskdN-vpn-split.service" "${pkgdir}/usr/lib/systemd/system/slskdN-vpn-split.service"
@@ -132,9 +132,9 @@ EOF
     install_vpn_unit "src/slskdN.VpnAgent/systemd/slskdN-vpn-watchdog.service" "${pkgdir}/usr/lib/systemd/system/slskdN-vpn-watchdog.service"
     install -Dm644 "src/slskdN.VpnAgent/systemd/slskdN-vpn-watchdog.timer" "${pkgdir}/usr/lib/systemd/system/slskdN-vpn-watchdog.timer"
 
-    install -dm775 "${pkgdir}/var/lib/${_pkgname}"
-    install -dm775 "${pkgdir}/var/lib/${_pkgname}/downloads"
-    install -dm775 "${pkgdir}/var/lib/${_pkgname}/incomplete"
+    install -dm750 "${pkgdir}/var/lib/${_pkgname}"
+    install -dm750 "${pkgdir}/var/lib/${_pkgname}/downloads"
+    install -dm750 "${pkgdir}/var/lib/${_pkgname}/incomplete"
     install -dm755 "${pkgdir}/var/lib/slskdN-vpn"
 }
 
