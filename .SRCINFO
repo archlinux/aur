@@ -1,0 +1,15 @@
+pkgbase = chiikawa-cli
+	pkgdesc = Rust CLI to print an ASCII Chiikawa
+	pkgver = r2.04890d1
+	pkgrel = 1
+	url = https://github.com/ekusiadadus/chiikawa-cli/
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	source = git+https://github.com/ekusiadadus/chiikawa-cli/#commit=04890d14fae7f82c8a5d43e813469aaf41957335
+	sha256sums = a5dc762287a6f9e0d75a283097c500002cad5017bc6b2f11e550850a47e5014d
+
+pkgname = chiikawa-cli
