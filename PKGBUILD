@@ -3,13 +3,13 @@
 
 pkgname=tuxpaint-config
 pkgver=0.0.26
-pkgrel=1
+pkgrel=2
 pkgdesc='Tux Paint configuration tool'
 arch=(x86_64)
 url='https://www.tuxpaint.org/'
 license=(GPL-2.0-only)
-depends=(fltk fontconfig gcc-libs glibc hicolor-icon-theme
-         libpaper libunibreak pango)
+depends=(fltk fontconfig glibc hicolor-icon-theme libpaper libstdc++
+         libunibreak pango)
 optdepends=('tuxpaint: ability to use tuxpaint provided fonts')
 source=("https://downloads.sourceforge.net/sourceforge/tuxpaint/$pkgname-$pkgver.tar.gz")
 sha256sums=('f9ac5f2baf005e162841ceebc5ba0f77004fb05abe32354d5b26e3edc456e3b8')
