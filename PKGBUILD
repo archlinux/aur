@@ -4,7 +4,7 @@ pkgname=strata-app
 _pkgname=strata
 _binaryname=strata-desktop
 pkgdesc="Strata Desktop - Local inference engine and GUI for frontier AI models"
-pkgver=0.2.47
+pkgver=0.2.48
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/Niko1221/Strata"
@@ -54,11 +54,11 @@ _pbs_sha256=5864001bf969db329fadc2b654c4878c6027d170c6bd77e28f88666260bcaf63
 # are compiled for the Node that builds them, so the same Node is used for the
 # build and shipped as the runtime: the addon ABI always matches, a system
 # nodejs upgrade can't break the app, and it's the version upstream tests
-_node_version=24.12.0
-_node_sha256=6159227e0af7d7c3c6bb2fa900452b04a6cb8841a702a79acc613209d70b04d0
+_node_version=24.24.0
+_node_sha256=dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937
 # makepkg's checksums (a git archive of the ref) of the two git sources, which
 # have no upstream digest; they make a moved tag fail the build
-_src_sha256=541a826e4c44b264727c4352f95b0d1e5e077e8d257d080cb91c2e367b614caa
+_src_sha256=e8068f1adf338e523ef499a11f4cb871d60897ad2f519fb84f3c470d3b9172a3
 _harness_sha256=0828e92122ddbae364d23b85b76ca24dd83de726734d43845a4c1b2c42f399c2
 
 _pbs_file="cpython-${_python_version}_${_pbs_release}-x86_64-unknown-linux-gnu-install_only.tar.gz"
