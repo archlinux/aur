@@ -1,6 +1,6 @@
 pkgbase = xrosk
 	pkgdesc = Keyboard emulator from X
-	pkgver = 1.2
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://codeberg.org/maandree/xrosk
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = xrosk
 	depends = libxcb
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
-	source = xrosk-1.2.tar.gz::https://codeberg.org/maandree/xrosk/archive/1.2.tar.gz
-	sha256sums = 48b50e007191326b8bf190a9ba97720757faba96982266cb0baee5aa6b4a5107
+	source = xrosk-1.2.1.tar.gz::https://codeberg.org/maandree/xrosk/archive/1.2.1.tar.gz
+	sha256sums = 878661659a3fd8b48311d04a8b06a739488da37cfd8662f01ddc561511aee8ad
 
 pkgname = xrosk

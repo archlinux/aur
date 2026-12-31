@@ -1,6 +1,6 @@
 # Maintainer: Mattias Andrée <m@`base64 -d`(bWFhbmRyZWU).se>
 pkgname=xrosk
-pkgver=1.2
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="Keyboard emulator from X"
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://codeberg.org/maandree/xrosk"
 license=('custom:ISC')
 depends=(libsimple libutf8 libxcb libxkbcommon libxkbcommon-x11)
 source=(xrosk-$pkgver.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha256sums=(48b50e007191326b8bf190a9ba97720757faba96982266cb0baee5aa6b4a5107)
+sha256sums=(878661659a3fd8b48311d04a8b06a739488da37cfd8662f01ddc561511aee8ad)
 
 build() {
   cd "${srcdir}/xrosk"
