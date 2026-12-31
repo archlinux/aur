@@ -3,7 +3,7 @@
 pkgname=paseo-cli-bun
 _pkgname=cli
 _npmscope=@getpaseo
-pkgver=0.23.1
+pkgver=0.23.2
 pkgrel=1
 pkgdesc='Command-line interface for controlling Paseo AI coding agents, using Bun runtime'
 arch=('x86_64' 'aarch64')
@@ -15,9 +15,9 @@ optdepends=('mistral-vibe: Mistral Vibe provider via vibe-acp')
 provides=('paseo')
 conflicts=('paseo' 'paseo-bin' 'paseo-cli')
 source=("${_pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmscope}/${_pkgname}/-/${_pkgname}-${pkgver}.tgz"
-        "LICENSE-${pkgver}::https://raw.githubusercontent.com/getpaseo/paseo/3f6ccb69c10675b5b45b2ab3b954a612b2707d49/LICENSE")
+        "LICENSE-${pkgver}::https://raw.githubusercontent.com/getpaseo/paseo/c5fe6c9d1b3555a069217630cb24a47bd1f29877/LICENSE")
 noextract=("${_pkgname}-${pkgver}.tgz")
-sha256sums=('aded0ce3573452c714a45c7c323fec5db8a2bf0a32f75f344ae5ecd809a3faee'
+sha256sums=('2cab36abb481b33426975ae1a886baa8aac02648a7b4a84b3ec5e1375a77b288'
             '79d5aedce6aa0adc547336dc1bd34c5cc9308ba110fac7079ed97515ee573ad3')
 options=('!strip' '!debug')
 
