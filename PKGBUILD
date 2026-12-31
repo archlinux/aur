@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=cindy-bin
-pkgver=0.1.214
+pkgver=0.1.216
 pkgrel=1
 pkgdesc="Open-source AI agent that works out of the box (global edition)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 
 _deb="cindy-${pkgver}-linux-x64-global.deb"
 source_x86_64=("${_deb}::${url}/releases/download/v${pkgver}/${_deb}")
-sha256sums_x86_64=('8efd7f6042f587253a5d631e4c04d8526029bd9d07a868a08bed16fc1abde8ed')
+sha256sums_x86_64=('2f16d4a0025f26eac97c6e298453aa69ee4905bb058408955dc8fe44c4038786')
 noextract=("${_deb}")
 
 package() {
@@ -37,6 +37,6 @@ package() {
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
   rm -r "${pkgdir}/usr/share/doc" "${pkgdir}/usr/share/lintian"
   # Windows-only development scripts are unused by the Linux prebuilt node-pty.
-  rm -r "${pkgdir}/usr/lib/cindy/resources/app.asar.unpacked/node_modules/node-pty/deps/winpty"
+  rm -rf -- "${pkgdir}/usr/lib/cindy/resources/app.asar.unpacked/node_modules/node-pty/deps/winpty"
   chmod 4755 "${pkgdir}/usr/lib/cindy/chrome-sandbox"
 }
