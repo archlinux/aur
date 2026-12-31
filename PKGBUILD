@@ -1,14 +1,14 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=arch-gtk
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
-pkgdesc="A clean GTK4/Libadwaita system settings and telemetry app for Arch Linux."
+pkgdesc="A clean GTK4/Libadwaita system settings and telemetry app for Arch Linux"
 arch=('any')
 url="https://github.com/marleylinux/arch-gtk"
 license=('GPL-3.0-only')
 depends=('python>=3.11' 'python-gobject' 'gtk4>=4.16' 'libadwaita>=1.6' 'libpulse')
 optdepends=(
-  'networkmanager: Internet tab (Ethernet, Wi-Fi, DNS, VPN)'
+  'networkmanager: Internet tab (Ethernet, WiFi, DNS, VPN)'
   'bluez: Bluetooth tab'
   'polkit: Privileged actions via pkexec (firewall, services, hostname/shell, SSD TRIM, pacman maintenance, Tailscale)'
   'wlr-randr: Displays tab on wlroots WMs like River/labwc/Wayfire (not needed on Hyprland/Sway/Niri)'
@@ -23,10 +23,11 @@ optdepends=(
   'pacman-contrib: Safe update checks (checkupdates) and cache cleaning (paccache) on the Arch Updates tab'
   'reflector: Optional mirrorlist refresh button on the Arch Updates tab'
   'hyprsunset: Night Light color temperature on Hyprland (or wlsunset/gammastep on other WMs)'
+  'nvidia-utils: NVIDIA GPU load, temperature, VRAM, and power telemetry via nvidia-smi'
   'python-cairo: Solo system tray status badges'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/marleylinux/arch-gtk/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d8a6bcc5beceb69bdf24ad73ef3090249df987a42a7c627c27e6c3a17dae106a')
+sha256sums=('bae1c80f52ba0277c1179a0d22c037c263f3453d5df882560a11d93f6b675614')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -35,10 +36,11 @@ package() {
   install -d "$pkgdir/usr/share/arch-gtk"
   install -m644 src/*.py "$pkgdir/usr/share/arch-gtk/"
   chmod 755 "$pkgdir/usr/share/arch-gtk/app.py"
+  python -m compileall -q -f -d /usr/share/arch-gtk "$pkgdir/usr/share/arch-gtk"
 
   # copy graphics and logos into assets
   install -d "$pkgdir/usr/share/arch-gtk/assets"
-  cp -r src/assets/. "$pkgdir/usr/share/arch-gtk/assets/"
+  cp -R src/assets/. "$pkgdir/usr/share/arch-gtk/assets/"
   find "$pkgdir/usr/share/arch-gtk/assets" -type d -exec chmod 755 {} +
   find "$pkgdir/usr/share/arch-gtk/assets" -type f -exec chmod 644 {} +
 
@@ -56,7 +58,7 @@ package() {
   cat <<WRAPPER > "$pkgdir/usr/bin/arch-gtk"
 #!/bin/sh
 export PYTHONPATH="/usr/share/arch-gtk\${PYTHONPATH:+:\$PYTHONPATH}"
-exec python3 /usr/share/arch-gtk/app.py "\$@"
+exec /usr/bin/python3 /usr/share/arch-gtk/app.py "\$@"
 WRAPPER
-  chmod +x "$pkgdir/usr/bin/arch-gtk"
+  chmod 755 "$pkgdir/usr/bin/arch-gtk"
 }
