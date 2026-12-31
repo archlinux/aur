@@ -1,0 +1,16 @@
+pkgbase = glslang-lwpe
+	pkgdesc = glslang patched for Wallpaper Engine shader leniency (lwpe-ng)
+	pkgver = 1.4.370.0
+	pkgrel = 1
+	url = https://github.com/AakrishtSP/lwpe-ng
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cmake
+	options = staticlibs
+	options = !lto
+	source = glslang-1.4.370.0.tar.gz::https://github.com/KhronosGroup/glslang/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz
+	source = glslang-lwpe.patch::https://raw.githubusercontent.com/AakrishtSP/lwpe-ng/a491f8d1278c97e25e91459896b7063e127e636d/patches/glslang-lwpe.patch
+	sha256sums = c0e4fff6c3399ef024b01c26153763e31ac82306709c5fb02da43f37407d1e4c
+	sha256sums = a660d96e4942a9dc0d27949d43145d23335ba2948f121edc6c718f30256bfe54
+
+pkgname = glslang-lwpe
