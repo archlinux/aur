@@ -2,9 +2,9 @@
 
 _name=tree-sitter-zig
 pkgname=python-tree-sitter-zig
-pkgver=1.1.2
-pkgrel=10
-_commit=b670c8df85a1568f498aa5c8cae42f51a90473c0
+pkgver=2.0.0
+pkgrel=1
+_commit=6cf5c45cdfeaf7cb2691fb35927b4794380ae1f6
 pkgdesc="Zig grammar for tree-sitter"
 arch=('x86_64' 'aarch64')
 url="https://github.com/tree-sitter-grammars/tree-sitter-zig"
@@ -17,7 +17,7 @@ makedepends=(
     'python-setuptools'
 )
 source=("${pkgname}-${pkgver}-${_commit}.tar.gz::https://github.com/tree-sitter-grammars/tree-sitter-zig/archive/${_commit}.tar.gz")
-sha256sums=('c7af5b1a992fcaffdf50a11a9974fbf8f09d20c4d9ef42245ac90c152dd3a85a')
+sha256sums=('170f6cbf950055e394527f98779a9a040d0c209e17bca230a7c9b67455295395')
 
 build() {
     cd "${_name}-${_commit}"
