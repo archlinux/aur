@@ -1,6 +1,6 @@
 pkgbase = matchlock
 	pkgdesc = Lightweight Firecracker micro-VM sandbox for running AI agents securely
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/jingkaihe/matchlock
 	install = matchlock.install
@@ -16,7 +16,7 @@ pkgbase = matchlock
 	depends = kmod
 	depends = procps-ng
 	options = !debug
-	source = matchlock-0.3.1.tar.gz::https://github.com/jingkaihe/matchlock/archive/v0.3.1.tar.gz
-	sha256sums = 2637ae712cb75e63b8c83b15daa00bc5f05dc48925ccc3ed9ad78e737fed0472
+	source = matchlock-0.3.2.tar.gz::https://github.com/jingkaihe/matchlock/archive/v0.3.2.tar.gz
+	sha256sums = 8ba1da011e65208487d1917defd57f6cad0341304a1880a7e26b5ade44aa294c
 
 pkgname = matchlock
