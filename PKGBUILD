@@ -2,7 +2,7 @@
 # Installs the prebuilt lookout binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-lookout-bin
 _app=lookout
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="A fast, good-looking system monitor with Rosé Pine themes, an htop replacement with a GUI (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('soroi-lookout' 'lookout')
 replaces=('lookout-bin')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('a1ec55e673d6b959a8e0e5a5e1a345f749b5589cf86f107e19950788ab17b767')
+sha256sums_x86_64=('fcc816ad9774bb42349d27046519ab219ac9ffe51818313b462474b2d9c3ef95')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
