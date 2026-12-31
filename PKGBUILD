@@ -206,6 +206,20 @@ _fake_system_package_for_opam() {
   fi
 }
 
+_fix_atdgen_flags() {
+  local _atdgen_version _repo _dune_file
+  _atdgen_version="$(opam exec --switch="${pkgname}" -- atdgen -version)"
+
+  # Atdgen 3 and later use standard JSON by default.
+  if (( $(vercmp "${_atdgen_version}" 3.0.0) >= 0 )); then
+    for _repo in . libs/ocaml-tree-sitter-core; do
+      while IFS= read -r -d '' _dune_file; do
+        sed -i '/(run atdgen -j /s/ -j-std / /g' "${_repo}/${_dune_file}"
+      done < <(git -C "${_repo}" grep -lz -F -e ' -j-std ' -- ':(glob)**/dune')
+    done
+  fi
+}
+
 build() {
   cd "${pkgname}"
 
@@ -252,6 +266,8 @@ build() {
     --deps-only \
     ./opam/semgrep.opam \
     ./libs/ocaml-tree-sitter-core/tree-sitter.opam
+
+  _fix_atdgen_flags
 
   printf '%s\n' "${_opam_switch_stamp}" > "${OPAMROOT}/${pkgname}/.opengrep-package-switch"
 
