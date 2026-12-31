@@ -1,8 +1,8 @@
 # Maintainer: Timothy D Beach <beachtimothyd@gmail.com>
 pkgname=ear
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
-pkgdesc="many text sources, one output bus: your ears — local neural TTS reader (CLI + GUI)"
+pkgdesc="Reads text, PDFs and web pages aloud with local neural voices (CLI and GUI)"
 arch=('x86_64')
 url="https://github.com/timbeach/ear"
 license=('MIT' 'OFL-1.1')
@@ -13,7 +13,7 @@ makedepends=('cargo')
 optdepends=('poppler: PDF ingestion (pdftotext)'
             'piper-tts-bin: fast local TTS tier (or: pipx install piper-tts)')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/timbeach/ear/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7371c7208a880eff6db0ba2a0bedb97d6bac063809273cde53957ed20fb3fe48')
+sha256sums=('2c8f97e64886faa37122590f1ee909be170fe4829f3c98240ff70803d9355192')
 
 build() {
   cd "$pkgname-$pkgver"

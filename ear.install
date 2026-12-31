@@ -1,10 +1,6 @@
 post_install() {
   echo ""
-  echo ":: ear is installed, but it can't speak until the voice models exist."
-  echo ":: Run this once as your user (downloads ~400 MB of neural TTS models):"
-  echo "::"
-  echo "::     ear-cli setup"
-  echo "::"
-  echo ":: Then: type 'ear' for the GUI, or pipe anything: man ear | ear-cli"
+  echo ":: Type 'ear' to open it. The first time, it offers to download its voices"
+  echo ":: (about 400 MB). From a terminal: ear-cli setup"
   echo ""
 }
