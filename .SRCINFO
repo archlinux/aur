@@ -1,6 +1,6 @@
 pkgbase = python-yahooquery
 	pkgdesc = Python wrapper for an unofficial Yahoo Finance API
-	pkgver = 3.8.1
+	pkgver = 3.9.0
 	pkgrel = 1
 	url = https://github.com/dpguthrie/yahooquery
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = python-yahooquery
 	optdepends = python-websockets: streaming quotes
 	optdepends = python-mcp: MCP server (yahooquery-mcp)
 	optdepends = python-pydantic: MCP server (yahooquery-mcp)
-	source = yahooquery-3.8.1.tar.gz::https://github.com/dpguthrie/yahooquery/archive/refs/tags/v3.8.1.tar.gz
-	sha256sums = 89a11fbfd2b81a657b3a145692347dfbe677cf788674560924abffb3d56e251f
+	source = yahooquery-3.9.0.tar.gz::https://github.com/dpguthrie/yahooquery/archive/refs/tags/v3.9.0.tar.gz
+	sha256sums = 376bd357e7dc99ac71dbdb3182453272e8b6e7ef6875a8d0f75d3ed24f243bb2
 
 pkgname = python-yahooquery
