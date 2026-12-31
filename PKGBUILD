@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=codemap-bin
-pkgver=4.10.0
+pkgver=4.10.1
 pkgrel=1
 pkgdesc="A project brain for your AI. Give LLMs instant architectural context without burning tokens"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ depends=('git')
 optdepends=('ast-grep: for dependency flow mode')
 options=('!debug' '!strip')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/JordanCoin/codemap/releases/download/v${pkgver}/codemap_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('e1ecf74c9c8402bf8d9b911b3ec52d6216281b590137611ad6215c2583b133db')
-sha256sums_aarch64=('35e34dfca4b9aa14454d7ec72d4159e8c41613ee66f97ba93949dfbac92b94f3')
+sha256sums_x86_64=('a012d48d32784c052dc464fabc29e5f05c64425edba44bfaf45e6c02a7d39322')
+sha256sums_aarch64=('e6300178fc2b7200435257c6c4848459bbd37da39362cae5086ef6af9b205691')
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/JordanCoin/codemap/releases/download/v${pkgver}/codemap_${pkgver}_linux_arm64.tar.gz")
 
 latestver() {
