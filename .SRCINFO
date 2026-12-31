@@ -1,13 +1,13 @@
 pkgbase = vapoursynth-plugin-vszip
 	pkgdesc = Plugin for VapourSynth: vszip
-	pkgver = 24.0.0
+	pkgver = 25.0.0
 	pkgrel = 1
 	url = https://github.com/dnjulek/vapoursynth-zip
 	arch = x86_64
 	license = MIT
 	makedepends = zig
 	depends = vapoursynth
-	source = https://github.com/dnjulek/vapoursynth-zip/archive/refs/tags/24.0.0.tar.gz
-	sha256sums = 7054dde045c437b4f621397688177fca8fe542b2ada99767b337280a4ec8275a
+	source = https://github.com/dnjulek/vapoursynth-zip/archive/refs/tags/25.0.0.tar.gz
+	sha256sums = d101a18d5c3ca82ce91ebdc80a86cc9b1d31a8b31012c460bfcb200f0839fb94
 
 pkgname = vapoursynth-plugin-vszip

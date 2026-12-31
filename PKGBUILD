@@ -3,7 +3,7 @@
 
 _plug=vszip
 pkgname=vapoursynth-plugin-${_plug}
-pkgver=24.0.0
+pkgver=25.0.0
 pkgrel=1
 pkgdesc="Plugin for VapourSynth: ${_plug}"
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('MIT')
 depends=('vapoursynth')
 makedepends=('zig')
 source=("https://github.com/dnjulek/vapoursynth-zip/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7054dde045c437b4f621397688177fca8fe542b2ada99767b337280a4ec8275a')
+sha256sums=('d101a18d5c3ca82ce91ebdc80a86cc9b1d31a8b31012c460bfcb200f0839fb94')
 
 build() {
 	cd "vapoursynth-zip-${pkgver}"
