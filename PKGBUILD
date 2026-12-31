@@ -1,19 +1,19 @@
 # Maintainer: Thomas J Faughnan Jr <thomas@faughnan.net>
 
 pkgname=imessage-exporter
-pkgver=4.2.0
+pkgver=5.0.1
 pkgrel=1
 pkgdesc='Export iMessage data and run diagnostics'
 arch=(x86_64)
 url='https://github.com/ReagentX/imessage-exporter'
 license=(GPL-3.0-or-later)
-depends=(gcc-libs)
+depends=(glibc libgcc)
 makedepends=(cargo)
 optdepends=('imagemagick: image conversion support'
             'ffmpeg: audio and video conversion support')
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha512sums=('770bc039c95aec585006124e982e0293db2406682bbbd9bd00c317aa35839495f17c6226e455526ae8b4741b8d4270e9c122702ffdd5de57e58646239a8aad21')
+sha512sums=('ac3f6d4c7a80725df0841596a2b7318ad00a459301a3494beec2d2aa14a0784560c40a2845fffc1b9727b20be782123dcd0b6edc1fe83dd94d6df38a37a14dc6')
 
 prepare() {
     cd "$pkgname-$pkgver"
