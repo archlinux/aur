@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=niri-fx
-pkgver=0.27.0
+pkgver=0.28.0
 _niri_revision=916ab0abcf2f5cb1021fd9c8e10689c01908aa54
 pkgrel=1
 pkgdesc='Complete NiriFX compositor, presets, CLI and visual Studio for Niri'
@@ -49,7 +49,7 @@ sha256sums=(
   'SKIP'
   '7a3f838400c76a9b4e50749c77b8e8b285d34a19c8f716a5f916af04a12ebb34'
   '4f5b3d3b995d406866385c9b892557e4b3521645a59f4526ca999e93cabfb977'
-  '4386faa767a1d1ac438add195207772768f6d7af984fa36f6829eb331b517baf'
+  'b769293fae0ee46013bd5a694a0c61c039246b2cd4ff86b90c5dff63f859fdab'
   '336feffd8a99323d56058efe2b2deb3480dcf935dbb6813324c95a7e61bbbca3'
 )
 
