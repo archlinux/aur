@@ -1,6 +1,6 @@
 # Maintainer: RamazanBerk20 <ramazanberksirin@protonmail.com>
 pkgname=sirinvpn
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 _tag="v${pkgver/rc/-rc.}"
 _srcname="SirinVPN-${_tag#v}"
@@ -27,9 +27,9 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz"
         "sirinvpn-server-x86_64-$pkgver::$url/releases/download/$_tag/sirinvpn-server-x86_64"
         "sirinvpn-server-aarch64-$pkgver::$url/releases/download/$_tag/sirinvpn-server-aarch64")
 # Filled from the published release by scripts/update-aur-checksums.sh.
-sha256sums=('437c9205767c2d5cdfce57b386f57851cc74ccd78db6086c4ec0af8e89cd8e78'
-            'ccf924c9f93d4b40b7465827f30e5895d59f11bea14a47dda78f6e79c72219f1'
-            'c979d1b4ae174bb7bf9c4cc9a69f99530977f051f8f10d8ae1fd03d969015e6f')
+sha256sums=('9ecb90567ee1a6a0fcfbad2ab6aa588c10f232188fbb9de0475dd1d634fdfb73'
+            '9609dc93e5959476a1b5828951e1fd6da85cc6c594c014049cde394104a5b167'
+            'fb9939854173aade38df1818e33858370567039b360204c46857876ac9535ade')
 
 prepare() {
   cd "$_srcname"
