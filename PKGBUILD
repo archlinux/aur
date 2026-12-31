@@ -15,7 +15,7 @@
 
 pkgname=zotero-pdf2zh-system
 _pkgname=zotero-pdf2zh
-pkgver=4.4.2
+pkgver=4.4.5
 pkgrel=1
 pkgdesc="Local translation server for the Zotero PDF2zh plugin (release zip, system Python deps)"
 arch=('any')
@@ -46,7 +46,7 @@ source=(
   "$_pkgname"
   'LICENSE'
 )
-sha256sums=('3c9351227cc66f24f95eddb2f241ea67156def89e6b59ef9c08cdf832ffe299e'
+sha256sums=('b4509a83377bedc411d3f408d5052639c521b168c35e5a25773958629fe2bb7d'
             '610de18d9179a91db75bfdbcd0a6e514eac73248aa539ddc2ee9a654850c95d8'
             '8e7c4f78c646faa853089c36af1d3b3c7c2e47b31c31b6f8ea211045f62bc69f'
             '1e244726ae9f6f3aa64c286de5b1a77b824d5a54e76c330597aaf44daace5d3d'
