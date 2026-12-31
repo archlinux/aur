@@ -4,7 +4,7 @@
 # Contributor: éclairevoyant
 
 pkgname=nemo-qml-plugin-dbus-qt5
-pkgver=2.1.35
+pkgver=2.1.39
 pkgrel=1
 pkgdesc="Provides types to access D-Bus from QML"
 arch=(x86_64 aarch64)
@@ -13,7 +13,7 @@ license=(LGPL2.1)
 depends=(qt5-declarative)
 conflicts=("nemo-qml-plugin-dbus")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-b2sums=('8e2d9aa521ea0b7b6adf38bfbf1185241f0d3f8ebab20cd2ffee23f8149043afd6306b9ad339f1ae295fb39054173c729babfc6364b14eaeafc6b16a7b5ad138')
+sha512sums=('706f38689a2876250f380d497284b7e2301f0f32b1deefbf6db45e18ae3048748f3020096d5ccc13927f98a1e3abb70fa38da8894d1999e4897fca5e61f2bb0b')
 
 build() {
 	cd "nemo-qml-plugin-dbus-$pkgver"
