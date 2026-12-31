@@ -1,7 +1,7 @@
 # Maintainer: Arash Mousavi <mousavi.arash@gmail.com>
 
 pkgname=rexia-bin
-pkgver=0.14.2
+pkgver=0.14.3
 pkgrel=1
 pkgdesc="Unofficial native Linux client for Rex, built on GPUI (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=('rexia')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/rexia-$pkgver-1-x86_64.pkg.tar.zst")
 source_aarch64=("$url/releases/download/v$pkgver/rexia-$pkgver-1-aarch64.pkg.tar.zst")
-sha256sums_x86_64=('52b9e4e1739eb0d9c3ab9f49f4b9b581202cf3f2b5ddec6af96142631de08b2d')
-sha256sums_aarch64=('dc875f5e08b37a572e4ce5e35edeb8f541377d55c45ec599512b15614718c387')
+sha256sums_x86_64=('0b0006a052ca437a998ec7bb68a81cc8e0ff9bfe569a7ee28c5585c416af5ff5')
+sha256sums_aarch64=('9f6979063dd783a8274e1663d0ae4cce79ad37e24f0308102c223eafe26102a8')
 
 package() {
   # /usr/libexec/rexia-bind-port is hardcoded in the binary and its polkit policy, so it stays there.
