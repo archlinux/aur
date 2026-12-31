@@ -3,7 +3,7 @@
 # CI (aur-publish.yml) rewrites pkgver/pkgrel/sha256sums_* with ^-anchored sed:
 # keep those four assignments one-line and at column 0.
 pkgname=soundcloud-bin
-pkgver=10.2.1
+pkgver=10.3.0
 pkgrel=1
 pkgdesc="🎵🎵🎵 THE BEST SOUNDCLOUD DESKTOP APP FOR WINDOWS, LINUX & MACOS | AI WAVE | NO ADS | NO CAPTCHA | NO RESTRICTIONS"
 arch=('x86_64' 'aarch64')
@@ -22,10 +22,10 @@ sha256sums=('3bed3331b7048bac17cf50e249d560ccc9508c970da8d7b9283bf4f2e633a91d'
             '123e9a1e84eec9b29106ee83de9f5d24be17659468731babe22cf1faeb89bb3b')
 
 source_x86_64=("soundcloud-${pkgver}-x86_64.deb::${url}/releases/download/${pkgver}/soundcloud-desktop_amd64.deb")
-sha256sums_x86_64=('e77fd2192a452ccd5e072880964ae16b22c895e7d9cf288e58bce72a8237d711')
+sha256sums_x86_64=('ca887d363041c8452b7bf5664d0937149c80afd12a9a34b6da3ee57757006cb9')
 
 source_aarch64=("soundcloud-${pkgver}-aarch64.deb::${url}/releases/download/${pkgver}/soundcloud-desktop_arm64.deb")
-sha256sums_aarch64=('3af408c641171475580fb2d38d01f1b6c89d574f56851a0f58ccf68fac052753')
+sha256sums_aarch64=('eb136155650e41321d38d9d0061690ff8c826c85f92902bf76e3217ec0ccb83c')
 
 noextract=("soundcloud-${pkgver}-x86_64.deb"
            "soundcloud-${pkgver}-aarch64.deb")
