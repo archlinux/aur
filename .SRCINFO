@@ -1,0 +1,19 @@
+pkgbase = helion-sheets-bin
+	pkgdesc = Native spreadsheet app built with Rust, GTK 4 and libadwaita (official AppImage)
+	pkgver = 1.0.0rc38
+	pkgrel = 1
+	url = https://github.com/exo273/helion-suite
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	provides = helion-sheets=1.0.0rc38
+	conflicts = helion-sheets
+	conflicts = helion-sheets-git
+	options = !strip
+	options = !debug
+	source_x86_64 = Helion-Sheets-1.0.0-rc.38-x86_64.AppImage::https://github.com/exo273/helion-suite/releases/download/v1.0.0-rc.38/Helion-Sheets-1.0.0-rc.38-x86_64.AppImage
+	sha256sums_x86_64 = b4b516b286bcb205dfc081228f7fc5a9a5eab7eb5ff093d526ccddc087b255cf
+	source_aarch64 = Helion-Sheets-1.0.0-rc.38-aarch64.AppImage::https://github.com/exo273/helion-suite/releases/download/v1.0.0-rc.38/Helion-Sheets-1.0.0-rc.38-aarch64.AppImage
+	sha256sums_aarch64 = 9d20bd7b755fa3f4caa7f47aefcf11c33344c663c7819f71904e4f11a8e45de9
+
+pkgname = helion-sheets-bin
