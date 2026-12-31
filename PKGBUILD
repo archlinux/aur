@@ -1,6 +1,6 @@
 # Maintainer: Ninso112 <Ninso112@pm.me>
 pkgname=rustwhy-git
-pkgver=r4.78c2fb1
+pkgver=0.3.0.r2.g60806df
 pkgrel=1
 pkgdesc="Unified Linux system diagnostics - understand WHY things happen"
 arch=('x86_64')
@@ -16,7 +16,13 @@ sha256sums=('SKIP')
 
 pkgver() {
     cd "$pkgname"
-    git describe --long --tags --abbrev=7 2>/dev/null || printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+    git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+prepare() {
+    cd "$pkgname"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {

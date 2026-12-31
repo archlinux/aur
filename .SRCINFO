@@ -1,6 +1,6 @@
 pkgbase = rustwhy-git
 	pkgdesc = Unified Linux system diagnostics - understand WHY things happen
-	pkgver = 0.1.0
+	pkgver = 0.3.0.r2.g60806df
 	pkgrel = 1
 	url = https://github.com/Ninso112/rustwhy
 	arch = x86_64
