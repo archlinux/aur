@@ -1,7 +1,7 @@
 # Maintainer: Pablo Palazon <git@ppalazon.dev>
 
 pkgname=floci-cli-bin
-pkgver=1.1.1
+pkgver=1.1.5
 pkgrel=1
 pkgdesc="Command-line interface for Floci local cloud emulators"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ source_x86_64=("floci-$pkgver-x86_64::$url/releases/download/$pkgver/floci-linux
 source_aarch64=("floci-$pkgver-aarch64::$url/releases/download/$pkgver/floci-linux-arm64")
 noextract=("floci-$pkgver-x86_64" "floci-$pkgver-aarch64")
 sha256sums=('76ab864e89fba40a87ed6ad64ca0abab6957e98c419930916db8825fd6109d8a')
-sha256sums_x86_64=('b85f33dfcf9dc186772c5e64aa95d00158b17a6f6616f51a4ee0dc63bc6d19bd')
-sha256sums_aarch64=('f1dbb7debbb701f0df62fdb6419f58170c9b21dde5c8d449b5ba2ca5d3a46ac2')
+sha256sums_x86_64=('4b1fc5e019a1c45a0fcb69482a5c7684bbc4e594bb4dac4d0fdb206f78358407')
+sha256sums_aarch64=('ef7c6813d2513268a0016b316a4fea024b2bb975c1dde84877f2ae40c4274b2f')
 
 prepare() {
   chmod +x "floci-$pkgver-$CARCH"
