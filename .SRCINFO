@@ -1,6 +1,6 @@
 pkgbase = rakka-runner
 	pkgdesc = Fast Wayland-native application and file launcher built with tiny-skia, cosmic-text, and koakuma
-	pkgver = 0.1.0rc2
+	pkgver = 0.1.0rc3
 	pkgrel = 1
 	url = https://github.com/Sheyiyuan/rakka
 	arch = x86_64
@@ -13,7 +13,8 @@ pkgbase = rakka-runner
 	depends = xdg-utils
 	optdepends = pachyuri: Pachyuri file manager and matching pastel/chibi file icon themes
 	optdepends = fcitx5: CJK input method support via Wayland text-input-v3
-	source = rakka-runner-0.1.0rc2.tar.gz::https://github.com/Sheyiyuan/rakka/archive/refs/tags/v0.1.0-rc.2.tar.gz
-	sha256sums = 331b570749ca1397629e40d7e1c678ae93ab8ddce58b4c0e5bd6dd15fb149c73
+	optdepends = krunner: KDE Plasma Overview and KRunner D-Bus search integration
+	source = rakka-runner-0.1.0rc3.tar.gz::https://github.com/Sheyiyuan/rakka/archive/refs/tags/v0.1.0-rc.3.tar.gz
+	sha256sums = a59bc0578e0e430fec9651b293c0985443b4cfe38f2ba6b45a53e6c494206a7f
 
 pkgname = rakka-runner
