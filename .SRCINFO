@@ -1,0 +1,15 @@
+pkgbase = cro2
+	pkgdesc = A modern no-compromises PASC/MP1 encoder
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://cro2.dccmuseum.com/
+	arch = i686
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	source = cro2-0.5.0-src.zip::https://static.crates.io/crates/cro2/cro2-0.5.0.zip
+	sha256sums = 3504d64198ffa819b9767ac486a58640fad1691f82c2c7c09b5c56bf4a1bb292
+
+pkgname = cro2
