@@ -2,7 +2,7 @@
 # Builds backdrop from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-backdrop
 _app=backdrop
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc="A wallpaper manager for Wayland that changes the wallpaper with the time of day"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('xdg-utils: open the wallpaper folder')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('d9937b891fdff6394f1de24c31f6a15a6d59147d270ee3b9835ac53893f43ef5')
+sha256sums=('1f22694d6e052674a87d8a5c68eb493360ee6d99ad7c0638086925b70bb18666')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
