@@ -1,6 +1,6 @@
 pkgbase = dabri
 	pkgdesc = Offline speech-to-text desktop application using Whisper and Parakeet
-	pkgver = 2.7.0
+	pkgver = 2.7.1
 	pkgrel = 1
 	url = https://github.com/AshBuk/dabri
 	arch = x86_64
@@ -27,9 +27,9 @@ pkgbase = dabri
 	optdepends = ffmpeg: Alternative audio recording
 	optdepends = vulkan-icd-loader: GPU acceleration via Vulkan (falls back to CPU if unavailable)
 	options = !lto
-	source = dabri-2.7.0.tar.gz::https://github.com/AshBuk/dabri/archive/refs/tags/v2.7.0.tar.gz
+	source = dabri-2.7.1.tar.gz::https://github.com/AshBuk/dabri/archive/refs/tags/v2.7.1.tar.gz
 	source = whisper-cpp-1.9.6.tar.gz::https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz
-	sha256sums = 9de2e79e97d7b557eb6917ebce153378789880fb007a5553e207797e71fd3842
+	sha256sums = 62ba3847c89a30d4d16ed9724608842620bc96f8de9b0c11d90bc27e7c6cbd9e
 	sha256sums = 7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445
 
 pkgname = dabri
