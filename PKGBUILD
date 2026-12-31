@@ -13,9 +13,11 @@ license=('custom')
 
 depends=(
   'alsa-lib'
+  'fontconfig'
   'freetype2'
   'glibc'
   'libgcc'
+  'libglvnd'
   'libstdc++'
   'libx11'
   'libxext'
@@ -26,6 +28,7 @@ depends=(
 )
 
 optdepends=(
+  'libxkbcommon: native Wayland rendering'
   'wayland: native Wayland rendering'
   'xorg-xwayland: X11 fallback on Wayland sessions'
 )
