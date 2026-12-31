@@ -1,6 +1,6 @@
 pkgbase = quark-ide-git
 	pkgdesc = A batteries-included IDE written in Rust with Tauri, Leptos, and Tailwind CSS
-	pkgver = 0.5.0.r0.g724d35e
+	pkgver = 0.6.0.r0.g86c515f
 	pkgrel = 1
 	url = https://github.com/JamesClarke7283/Quark
 	arch = x86_64
