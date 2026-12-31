@@ -1,6 +1,6 @@
 pkgbase = python-urllib3-request
 	pkgdesc = urllib3 request extension.
-	pkgver = 0.1.6
+	pkgver = 0.1.6.1
 	pkgrel = 1
 	url = https://pypi.org/project/urllib3_request
 	arch = any
@@ -23,7 +23,7 @@ pkgbase = python-urllib3-request
 	conflicts = python-urllib3-request
 	options = !strip
 	options = !debug
-	source = urllib3_request-0.1.6.tar.gz::https://files.pythonhosted.org/packages/source/u/urllib3_request/urllib3_request-0.1.6.tar.gz
-	sha256sums = 5d2f17117cd5548f2afccfe1475e2475b575665560b93dbb938b3f15f383e952
+	source = urllib3_request-0.1.6.1.tar.gz::https://files.pythonhosted.org/packages/source/u/urllib3_request/urllib3_request-0.1.6.1.tar.gz
+	sha256sums = 4dfe2cee957de674dd2aba290ce5f00523c718bbac2aaa46038884790211e475
 
 pkgname = python-urllib3-request
