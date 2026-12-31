@@ -1,6 +1,6 @@
 pkgbase = open-audioctl-plasma
 	pkgdesc = Vendor-agnostic KDE Plasma 6 audio volume, mixer, and open-audioctl device widget
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/open-audioctl/ui-plasma
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = open-audioctl-plasma
 	depends = ki18n
 	depends = qt6-declarative
 	optdepends = open-audioctl: audio device management daemon and CLI
-	source = open-audioctl-plasma-1.1.1.tar.gz::https://github.com/open-audioctl/ui-plasma/releases/download/v1.1.1/open-audioctl-plasma-1.1.1.tar.gz
-	sha256sums = aed577476a8a5eb0e1ee6433451ceb629d8c51c32c288153722d1d2fa2bc0e4e
+	source = open-audioctl-plasma-1.1.2.tar.gz::https://github.com/open-audioctl/ui-plasma/releases/download/v1.1.2/open-audioctl-plasma-1.1.2.tar.gz
+	sha256sums = 96411718442215689e2980585ae08a93a6335e7a1bd0354356f841c6c5837515
 
 pkgname = open-audioctl-plasma
