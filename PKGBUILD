@@ -13,6 +13,10 @@ checkdepends=('openssh' 'inetutils')
 provides=('cscp')
 source=("git+https://git.andreasbaumann.cc/cgit/cssh#commit=${_commit}")
 sha256sums=('a76f638e339f51913208ebb1a12dcba3aacddffa8eb32b57a817cec8e9492d32')
+# armv6h: makepkg 6.0 can't checksum git sources, the commit hash still pins it
+if [ "${CARCH}" = "armv6h" ]; then
+	sha256sums=('SKIP')
+fi
 
 pkgver() {
 	cd "$pkgname"
