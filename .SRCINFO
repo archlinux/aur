@@ -1,6 +1,6 @@
 pkgbase = ip-desk-ctrl-git
 	pkgdesc = Encrypted, multi-platform remote desktop. Each PC acts as both a host (it can be accessed and controlled) and a viewer (it can access and control others). By IC8TEM Costantino (precompiled)
-	pkgver = 0.7.5
+	pkgver = 0.7.6
 	pkgrel = 1
 	url = https://github.com/ic8tem/IP-DESK-CTRL
 	arch = x86_64
@@ -8,12 +8,12 @@ pkgbase = ip-desk-ctrl-git
 	license = GPL3
 	provides = ip-desk-ctrl
 	conflicts = ip-desk-ctrl
-	noextract = ip-desk-ctrl-0.7.5-1-x86_64.pkg.tar.zst
-	noextract = ip-desk-ctrl-0.7.5-1-aarch64.pkg.tar.zst
+	noextract = ip-desk-ctrl-0.7.6-1-x86_64.pkg.tar.zst
+	noextract = ip-desk-ctrl-0.7.6-1-aarch64.pkg.tar.zst
 	options = !strip
-	source_x86_64 = https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.5/ip-desk-ctrl-0.7.5-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 4d62d882cabbddee14e974186977dbee9edfa63526b44b0a0e764ca7339fb5b8
-	source_aarch64 = https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.5/ip-desk-ctrl-0.7.5-1-aarch64.pkg.tar.zst
-	sha256sums_aarch64 = 9bbb87c46b8cf6dbc9c30c9314084d134d9c60510d29abe8783b2f1b5fa521f9
+	source_x86_64 = https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.6/ip-desk-ctrl-0.7.6-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 7e15ff3767057dbd0be30a1370c23f6e05fdbc2432f980713443ff93e3adc63f
+	source_aarch64 = https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.6/ip-desk-ctrl-0.7.6-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = efd9191aa72ee7a605035a20f70a547c25d3dd91fe425f139f37328a8f218277
 
 pkgname = ip-desk-ctrl-git
