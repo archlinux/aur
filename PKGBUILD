@@ -4,7 +4,7 @@
 
 pkgname=nextcloud-native-bin
 pkgver=0.1.0alpha.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Adaptive native client for Nextcloud files, media and apps (upstream binary)"
 arch=('x86_64')
 url="https://nati.ve"
@@ -13,8 +13,8 @@ license=('AGPL-3.0-or-later')
 # upstream .deb declares plus libsecret, whose secret-tool the client calls to
 # store account credentials in the Secret Service.
 depends=('alsa-lib' 'brotli' 'bzip2' 'expat' 'fontconfig' 'freetype2'
-         'gcc-libs' 'glibc' 'hicolor-icon-theme' 'libbsd' 'libglvnd' 'libmd'
-         'libpng' 'libsecret' 'libx11' 'libxau' 'libxcb' 'libxdmcp' 'libxext'
+         'glibc' 'hicolor-icon-theme' 'libbsd' 'libglvnd' 'libmd'
+         'libpng' 'libsecret' 'libstdc++' 'libx11' 'libxau' 'libxcb' 'libxdmcp' 'libxext'
          'libxi' 'libxrender' 'libxtst' 'xdg-utils' 'zlib')
 optdepends=('gnome-keyring: Secret Service provider for stored accounts'
             'kwallet: Secret Service provider for stored accounts on Plasma'
