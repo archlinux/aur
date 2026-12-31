@@ -2,7 +2,7 @@
 # Repackages the release's .deb (built on Ubuntu 22.04, glibc 2.35+).
 pkgname=xtermium-bin
 _pkgname=xtermium
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='Terminal and session manager for humans and agents'
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("https://github.com/xtermium/xtermium/releases/download/v$pkgver/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('2b34daa4d7ab3091bea9908ca9206f6fd0d2fedac7390dfb3f54fa2b9cb01492')
+sha256sums=('1a420a0f4b5930e5109c2ecfbc5c6f5cb4837a2a582a7f07f9558dce0f5a7892')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
