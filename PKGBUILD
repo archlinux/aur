@@ -1,6 +1,6 @@
 # Maintainer: Offbeat <offbeatdx at pm dot me>
 pkgname=spice2tux-bin
-pkgver=2026.12.29.1
+pkgver=2026.12.31.1
 pkgrel=1
 pkgdesc="Linux launcher and PipeWire/Wine runtime companion for upstream spice2x (prebuilt)"
 arch=('x86_64')
@@ -29,7 +29,7 @@ options=('!strip' '!debug')
 _id=io.github.offbeatdx.spice2tux
 _archive="spice2tux-$pkgver-linux-$CARCH.tar.gz"
 source=("$url/releases/download/v$pkgver/$_archive")
-sha256sums=('cd206576d0a2760accb522e4d57013d2aa1893b1b06b3817ade9df5712d8e365')
+sha256sums=('c1ca6c44583b3233309abc687ed6fca8feffa6bd407ddc64e4cdeda1877da89f')
 
 check() {
     [[ $("spice2tux-$pkgver-linux-$CARCH/bin/spice2tux" --version) == "spice2tux $pkgver" ]]
@@ -54,7 +54,7 @@ package() {
     install -Dm755 runtime/lib/libspice2tux-pcsc-filter.so "$root/runtime/lib/libspice2tux-pcsc-filter.so"
     install -Dm644 runtime/alsa.conf "$root/runtime/alsa.conf"
     local dll
-    for dll in SpicePipeWireASIO.dll dsdmo.dll x32/dsdmo.dll d3d10warp.dll SpiceWMA.dll SpiceXIF.dll SpiceREC.dll SpiceTouch.dll SpiceCamera.dll; do
+    for dll in SpicePipeWireASIO.dll dsdmo.dll x32/dsdmo.dll d3d10warp.dll SpiceWMA.dll SpiceXIF.dll SpiceREC.dll SpiceTouch.dll SpicePacing.dll SpiceCamera.dll; do
         install -Dm755 "runtime/plugins/$dll" "$root/runtime/plugins/$dll"
     done
     install -Dm755 runtime/plugins/record/nvEncodeAPI64.dll \
