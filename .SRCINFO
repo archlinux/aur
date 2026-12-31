@@ -1,6 +1,6 @@
 pkgbase = openscad-bosl2-git
 	pkgdesc = BOSL2 library for OpenSCAD
-	pkgver = r3176.b4872e2
+	pkgver = r6168.e3d33174
 	pkgrel = 1
 	url = https://github.com/revarbat/BOSL2
 	arch = any

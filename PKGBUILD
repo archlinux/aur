@@ -2,7 +2,7 @@
 # based on BOSL PKGBUILD by helsotainer <helsotainer at gmail dot com>
 pkgname=openscad-bosl2-git
 _name=BOSL2
-pkgver=r3176.b4872e2
+pkgver=r6168.e3d33174
 pkgrel=1
 pkgdesc="BOSL2 library for OpenSCAD"
 arch=('any')
