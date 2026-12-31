@@ -3,7 +3,7 @@
 _name=iris
 pkgname=${_name}-autocomplete
 pkgver=0.8.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Shell auto-completion tool that works like code editor''s IntelliSense.'
 url="https://github.com/versenilvis/${_name}"
 license=('0BSD')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 arch=('x86_64')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5d8fbb7cdda5fb96feeebefee96c1fb811379f4427f89377ceb200e0f2d43ae0')
+sha256sums=('288582f0a0d6fe198d287738132c187fa0e8f7d834520e39beea87df1c06aba6')
 
 _srcdir="IRIS-${pkgver}"
 
@@ -27,9 +27,7 @@ build() {
 		-buildmode=pie \
 		-mod=readonly \
 		-modcacherw \
-		-ldflags "-linkmode external -extldflags \"${LDFLAGS}\" \
-		-X github.com/elves/elvish/pkg/buildinfo.Reproducible=true \
-		-X github.com/elves/elvish/pkg/buildinfo.Version=$pkgver" \
+		-ldflags "-linkmode external -extldflags \"${LDFLAGS}\" -X github.com/versenilvis/iris/root.Version=${pkgver}" \
 		-o "${srcdir}/${_name}" \
 		"./cmd/${_name}"
 
