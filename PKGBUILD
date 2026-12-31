@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=raven-bin
-pkgver=0.28.2 # renovate: datasource=github-releases depName=jbearak/raven
+pkgver=0.30.0 # renovate: datasource=github-releases depName=jbearak/raven
 pkgrel=1
 pkgdesc="Static analyzer for R — a language server in your editor, a checker in CI"
 arch=('x86_64' 'aarch64')
@@ -23,5 +23,5 @@ package() {
     install -Dm644 NOTICE "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
 }
 
-sha256sums_x86_64=('d348729da6fdc857f714b46f7bd968bd507a9ebb8ae8efb9be5d7845f9d59617')
-sha256sums_aarch64=('0640021ecb5f1dba4721079a387477dd40233bbb56d2575b6846f97e902ba862')
+sha256sums_x86_64=('08a97c2467f48f0e081343aa0c1f6df2120390b438d8810a48d98ceb011207a3')
+sha256sums_aarch64=('017758ee2df0379d6e6f3b44c05d06fa3c1f86a728fd2c5c6efaf5bb8b158d84')
