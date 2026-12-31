@@ -2,7 +2,7 @@
 # Installs the prebuilt gangway binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-gangway-bin
 _app=gangway
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Your SSH hosts in one window: find one, see if it answers, and connect, with a built-in SSH client and Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-gangway')
 conflicts=('soroi-gangway')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('964f7f533d87f46fe8c7afcbaa2ee9baf2790100545ec570ded47c703d1b4717')
+sha256sums_x86_64=('10090a1b257eca29d25e2e6db8317ddfc1dd52d6bb2e50149bd8378dfb0a1bac')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
