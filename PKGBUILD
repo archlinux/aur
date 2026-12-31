@@ -1,17 +1,17 @@
 # Maintainer: Ilyas Turki <turki.ilyass at gmail dot com>
 pkgname=prayer-times
-pkgver=0.4.5
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Islamic Prayer Times Information and Notifications"
 arch=('x86_64' 'aarch64')
-url="https://github.com/Yasso9/prayer-times"
+url="https://github.com/ilyasturki/prayer-times"
 license=('MIT')
 depends=('gcc-libs' 'glibc')
 optdepends=('dbus: desktop notifications')
 makedepends=('rust')
 conflicts=('prayer-times-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('83978a7e51b8f1fa2ed85b04da466649b21992f83db1fc1a345738a6699b73b3')
 options=(!debug !lto)
 
 prepare() {
