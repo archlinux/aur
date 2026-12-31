@@ -1,7 +1,7 @@
 # Maintainer: Zoddo <archlinux+aur@zoddo.fr>
 _pkgname=redisinsight
 pkgname=${_pkgname}-bin
-pkgver=3.10.2
+pkgver=3.12.0
 pkgrel=1
 pkgdesc="Redis Insight is an intuitive and efficient GUI for Redis, allowing you to interact with your databases and manage your data."
 arch=('x86_64')
@@ -17,7 +17,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 _filename="Redis-Insight-linux-x86_64-${pkgver}.AppImage"
 source=("${_filename}::https://download.redisinsight.redis.com/releases/${pkgver}/Redis-Insight-linux-x86_64.AppImage")
-sha512sums=('da702f8aeb48b906bfb8c2d6dcf260c98e88ded78feec009a42deae57702007f16a72678484852e716bc0589e8c073282b215cb997885ac41cb7257f43a7fff1')
+sha512sums=('372b2f90ff7b54664073719a124bbaede1bf6a85601948d3164921c04d09911be3ec2bf59fdbf66f677aed55fa4f093b3f51d1d084db567df336eaf111269c41')
 
 prepare() {
 	chmod +x "${_filename}"
