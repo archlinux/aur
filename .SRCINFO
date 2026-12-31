@@ -1,16 +1,16 @@
 pkgbase = crtui-bin
 	pkgdesc = Terminal-based container registry management tool
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://kaanksc.com
 	license = MIT
 	conflicts = crtui
 	provides = crtui
 	arch = aarch64
-	source_aarch64 = crtui-bin_0.4.1_aarch64.tar.gz::https://github.com/ksckaan1/crtui/releases/download/v0.4.1/crtui_0.4.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = d05e0b85ccf528065f8ff854c268a30176a369d970e196365d07ea10d3318c48
+	source_aarch64 = crtui-bin_0.4.2_aarch64.tar.gz::https://github.com/ksckaan1/crtui/releases/download/v0.4.2/crtui_0.4.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 22db06af498554baf5b6f0d3edf13be152aadc9b9b46ff3bad9b272c0e93c778
 	arch = x86_64
-	source_x86_64 = crtui-bin_0.4.1_x86_64.tar.gz::https://github.com/ksckaan1/crtui/releases/download/v0.4.1/crtui_0.4.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = daca3ba998ac661994af4aade42e5ec02217988ca4b5632f0bb4a8447c8c5b07
+	source_x86_64 = crtui-bin_0.4.2_x86_64.tar.gz::https://github.com/ksckaan1/crtui/releases/download/v0.4.2/crtui_0.4.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = a87363428a07c8e7ed4c25b18f0e1806e36815c955c8a5dec33024a20a50427e
 	
 pkgname = crtui-bin
