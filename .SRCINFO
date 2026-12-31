@@ -1,6 +1,6 @@
 pkgbase = yankit
 	pkgdesc = Clipboard history for Wayland, made for KDE Plasma, with search and Lua scripts
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Gowtham2003/yankit
 	install = yankit.install
@@ -23,7 +23,7 @@ pkgbase = yankit
 	optdepends = tesseract: find images by the text in them
 	optdepends = tesseract-data-eng: English text in images
 	options = !lto
-	source = yankit-0.1.1.tar.gz::https://github.com/Gowtham2003/yankit/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 1fd4378a30b05a5fd05780249e941972bc44f9a2b760e19044fcbf02688375a8
+	source = yankit-0.2.0.tar.gz::https://github.com/Gowtham2003/yankit/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 1610b270e72174aa8adc45aac64ec962bccaf02ba5c4a77b39eab34c1482cdd7
 
 pkgname = yankit
