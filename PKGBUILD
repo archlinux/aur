@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-sheets binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-sheets-bin
 _app=soroi-sheets
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Sheets: spreadsheets with formulas and tabs on this computer, with optional Soroi sync (prebuilt binary)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=('soroi-sheets')
 conflicts=('soroi-sheets')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('df768999e9467d006838c431d11c308308924cfb0b6ae99dd61b5b25775f1ab7')
+sha256sums_x86_64=('8629739a14e10736738cb506578dc26febba9e84b4aa6b4e08cc0e27e5300322')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
