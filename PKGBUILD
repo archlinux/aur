@@ -5,9 +5,9 @@ pkgname=sunshine-bin
 _pkgname=${pkgname%-bin}
 pkgver=2026.914.233613
 _gittag=v$pkgver
-pkgrel=1
+pkgrel=2
 pkgdesc="A self-hosted game stream host for Moonlight."
-url="https://app.lizardbyte.dev"
+url="https://app.lizardbyte.dev/Sunshine"
 source=(
     "$_pkgname-$pkgver-1-x86_64.pkg.tar.zst"::"https://github.com/LizardByte/Sunshine/releases/download/$_gittag/sunshine-$pkgver-1-x86_64.pkg.tar.zst"
 )
@@ -18,40 +18,42 @@ install=sunshine.install
 depends=(
     'avahi'
     'curl'
-    'gcc-libs'
+    'glib2'
+    'glibc'
     'gtk3'
     'hicolor-icon-theme'
     'libayatana-appindicator'
     'libcap'
     'libdrm'
     'libevdev'
-    'libpipewire'
-    'miniupnpc'
     'libmfx'
+    'libpipewire'
     'libpulse'
+    'libstdc++'
     'libva'
     'libx11'
     'libxcb'
     'libxfixes'
     'libxrandr'
     'libxtst'
+    'mesa'
+    'miniupnpc'
     'numactl'
-    'openssl'
+    'openssl-3'
     'opus'
     'qt6-base'
     'qt6-svg'
     'udev'
     'vulkan-icd-loader'
+    'wayland'
     'which'
 )
 optdepends=(
-    'cuda: Nvidia GPU encoding support'
-    'libva-mesa-driver: AMD GPU encoding support'
     'xorg-server-xvfb: Virtual X server for headless testing'
 )
 # makedepends=('patchelf')
 conflicts=('sunshine')
-provides=('sunshine')
+provides=("sunshine=$pkgver")
 sha256sums=('17eb8c4d823a2693038f40aeeab56943ef0d5d6ace8ac90b3693905b0acbba87')
 
 # prepare() {
@@ -67,6 +69,5 @@ sha256sums=('17eb8c4d823a2693038f40aeeab56943ef0d5d6ace8ac90b3693905b0acbba87')
 # }
 
 package() {
-    install -Dm755 "usr/bin/sunshine" "$pkgdir/usr/bin/sunshine"
-    cp -r "usr/lib" "usr/share" "$pkgdir/usr"
+    cp -a "$srcdir/usr" "$pkgdir/"
 }
