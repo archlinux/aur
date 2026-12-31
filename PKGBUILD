@@ -6,9 +6,8 @@
 # at package-build time. The build-from-source recipe is the sibling `lamboot`
 # package; per AUR convention the prebuilt one carries the -bin suffix.
 pkgname=lamboot-bin
-pkgver=0.17.1
-# pkgrel 2: The pacman hook doesn't run where LamBoot was never installed.
-pkgrel=2
+pkgver=0.18.0
+pkgrel=1
 pkgdesc="Memory-safe Rust UEFI bootloader with native BLS, multiboot-aware menu, TPM measurements, and JSON-typed installer protocol (prebuilt signed)"
 # Each architecture has its own release tarball, from 0.17.1 on.
 arch=('x86_64' 'aarch64')
@@ -50,11 +49,11 @@ source_aarch64=(
 # (render-at-publish); they are SKIP placeholders in the dev tree so a
 # packaging-only revision never has to carry a committed hash.
 sha256sums=('SKIP')
-sha256sums_x86_64=('d378f5a65fdba8f5699d212c4bcc54deddafeb27621636b7d84774165ff52cda' 'SKIP' 'SKIP')
-sha256sums_aarch64=('ea062fec8149758ba4949dd6e76f4bedf36d3c6c598bdad670b0f4a9fe70df63' 'SKIP' 'SKIP')
+sha256sums_x86_64=('32031290f05fd989cbd21ccc7266a62c6d097b2f6134743009077ed082d882e7' 'SKIP' 'SKIP')
+sha256sums_aarch64=('3f63752773a2bb82b9213c7587acccba82f6810e094ddfa379fc35f2a876f617' 'SKIP' 'SKIP')
 b2sums=('SKIP')
-b2sums_x86_64=('1a502b2fe27a9fd53ae3f9832a89b81525de72c686c66c35138525de406a76ddaea424d991e70dd87fb3f26c84edbffa2419a06827f7c9ebaa0ada7d5a57b178' 'SKIP' 'SKIP')
-b2sums_aarch64=('5ef10bb5cc92874111961f8f21cdc3b66e8239e71c395947455295c249b1675a8757c20dc15e6a650e6168de77fc31ae98d00bc25ec12e2c10a8491e8e37893f' 'SKIP' 'SKIP')
+b2sums_x86_64=('dd3d7de115a3534f90f7ecc19852e9170fc5cc9525a28b4465dac4b0f257fc12c54a0b16bf92893525f0c8c89265d14140ebdd26f2f0c6e2df6e2a6d7b9cb4c6' 'SKIP' 'SKIP')
+b2sums_aarch64=('865f195fd28335cbd64d01fe39724572f52c7affacabfbab0c4349b0eac75b899073829da411d85bf7611a8e196f7f0fc9bfa12dd56bcb821a77f8d055a64d25' 'SKIP' 'SKIP')
 
 # OpenPGP key of the detached .asc: the Lamco release key, on
 # keyserver.ubuntu.com. makepkg checks the signature once the key is imported
@@ -89,6 +88,7 @@ package() {
     # Present from 0.17.0; an older tarball doesn't have them.
     [ -f "$src/lamboot-trust-rotate" ] && cp -a "$src/lamboot-trust-rotate" "$stage/"
     [ -f "$src/lamboot-inspect-alternative" ] && cp -a "$src/lamboot-inspect-alternative" "$stage/"
+    [ -f "$src/lamboot-pcrlock" ] && cp -a "$src/lamboot-pcrlock" "$stage/"
     # lamboot-install looks for the BootOrder guard here; without it every
     # kernel-upgrade --update reports a packaging defect and exits partial.
     # pacman-hooks/ isn't staged: The package installs 95-lamboot.hook itself
@@ -122,6 +122,7 @@ package() {
         "$stage/lamboot-monitor.py" \
         "$stage/lamboot-host-sampler" \
         "$stage/build-ovmf-vars.sh"
+    [ -f "$stage/lamboot-pcrlock" ] && chmod 0755 "$stage/lamboot-pcrlock"
     # esp-deploy.sh is sourced, not executed, so it stays 0644 (matches the deb).
 
     # 3. Operator CLIs on PATH as relative symlinks into the staged tree. They
@@ -140,6 +141,10 @@ package() {
     #    Must be /usr/lib/lamboot, NOT $(get_libdir): on x86_64 that is /usr/lib64
     #    and lamboot-install does not look there.
     install -Dm0644 "$src/lib/esp-deploy.sh" "$pkgdir/usr/lib/lamboot/esp-deploy.sh"
+
+    # For image-based systems; shipped disabled. 0.17.1 and earlier have none.
+    [ -f "$src/systemd/lamboot-update.service" ] && install -Dm0644 \
+        "$src/systemd/lamboot-update.service" "$pkgdir/usr/lib/systemd/system/lamboot-update.service"
 
     # 5. Pacman-native kernel hook. This is the one idiomatic exception to "the
     #    package wires no system integration": Arch hooks kernel events through
@@ -161,6 +166,8 @@ package() {
         "$pkgdir/usr/share/man/man1/lamboot-sign.1"
     [ -f "$src/man/man8/lamboot-install.8" ] && install -Dm0644 "$src/man/man8/lamboot-install.8" \
         "$pkgdir/usr/share/man/man8/lamboot-install.8"
+    [ -f "$src/man/man8/lamboot-pcrlock.8" ] && install -Dm0644 "$src/man/man8/lamboot-pcrlock.8" \
+        "$pkgdir/usr/share/man/man8/lamboot-pcrlock.8"
     install -Dm0644 "$src/completions/lamboot-inspect.bash" \
         "$pkgdir/usr/share/bash-completion/completions/lamboot-inspect"
     install -Dm0644 "$src/completions/_lamboot-inspect" \
