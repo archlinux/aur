@@ -1,6 +1,6 @@
 # Maintainer: Sami Ahmed <https://github.com/SamiAhmed7777>
 pkgname=triangles-qt-bin
-pkgver=6.2.6.8
+pkgver=6.2.6.9
 pkgrel=1
 pkgdesc="Cryptographic Triangles (TRI) cryptocurrency wallet - Qt GUI"
 arch=('x86_64')
@@ -16,8 +16,8 @@ source=(
     "triangles-qt.desktop"
 )
 sha256sums=(
-    '9d4c24509446c3d8f40078193846cc6016b874e8a9922eaccee8b00170524a4c'
-    'cb1bd465350406071aad6e4a16f74d16a95d59b3bf030ec9669596ca3a8e46fc'
+    '65c520f2fffafde7a5535ada48aab51bd2c32f4e42a949343cce0e043a041145'
+    '90bb0581a3ce1fb6c465f6a285dc3e7763d758b874bd106759d706af8e5f9fd6'
     'SKIP'
 )
 
