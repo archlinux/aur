@@ -1,7 +1,7 @@
 ## Maintainer: khanhas <xuankhanh963@gmail.com>, itsmeow <itsmeow@itsmeow.dev>
 pkgname=spicetify-cli
-pkgver=2.46.7
-pkgrel=2
+pkgver=2.47.0
+pkgrel=1
 pkgdesc='Command-line tool to customize Spotify client'
 arch=('x86_64' 'i686')
 url='https://github.com/spicetify/cli'
@@ -10,7 +10,7 @@ makedepends=('go' 'pnpm' 'nodejs')
 depends=('glibc' 'bash')
 optdepends=('xdg-utils: Allows for opening directories in default file manager')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('b6609b1f62cd2ee6bd8a6c4512d010f9ef041a219ae615cfa1d2c0904bb74729')
+sha256sums=('35863369febfcf8bde5f880fecd5c58e8ccb42e9466206e11e25bc65059f3d40')
 
 prepare() {
   mv "cli-${pkgver}" "${pkgname}-${pkgver}"
