@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=kirocrew-bin
-pkgver=0.17.1
+pkgver=0.18.0
 pkgrel=1
 pkgdesc='Persistent workspace for development work that self-improves across sessions (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ install=kirocrew.install
 _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("${_release}/KiroCrew-${pkgver}-x86_64.rpm")
 source_aarch64=("${_release}/KiroCrew-${pkgver}-aarch64.rpm")
-sha256sums_x86_64=('8021404752c19f655aba42b115a2d5e331b6d92748c8b104441bf892ddbab42f')
-sha256sums_aarch64=('b4b0d89b2861065827ac54e15e2774aa5746ad8af7a5665c4f110ffb16e5fe23')
+sha256sums_x86_64=('2de2e05f7638f7076cd1ae04f0c004bd1903f724d7cd76e9b7790aadd602b3c9')
+sha256sums_aarch64=('38a82ebcf326cb032df7fc3f1ec046ef66a562e14d6565a509083a7a0289be44')
 
 package() {
   install -d "${pkgdir}/usr/lib" "${pkgdir}/usr/bin"
