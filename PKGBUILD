@@ -1,7 +1,7 @@
 # Maintainer: cantosun <dev at cantosun dot org>
 pkgname=llama.cpp-sycl
-pkgver=v1.2.0
-pkgrel=2
+pkgver=v1.3.0
+pkgrel=1
 pkgdesc="llama.cpp with Intel Arc GPU acceleration via SYCL/oneAPI. Please read the README on Codeberg before use."
 arch=('x86_64')
 url="https://github.com/ggml-org/llama.cpp"
@@ -52,7 +52,7 @@ options=(!strip !buildflags)
 source=(
     "llama.cpp-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/${pkgver}.tar.gz"
 )
-sha256sums=('37b7738ab4410424bc0534720c39b9cfd0157f2ee99f971b2428f512c386f895')
+sha256sums=('dd8df5a3c2ce85d42f6a5fbaedfaac9211916fa39c1ed5b2ddf34bbc6b1f097c')
 
 prepare() {
     # GitHub tarballs extract to <repo>-<sanitized ref>, and the leading 'v' is
