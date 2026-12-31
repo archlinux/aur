@@ -1,7 +1,7 @@
 pkgbase = python-spotipy
 	pkgdesc = A light weight Python library for the Spotify Web API
-	pkgver = 2.26.0
-	pkgrel = 2
+	pkgver = 2.26.1
+	pkgrel = 1
 	url = https://github.com/spotipy-dev/spotipy
 	arch = any
 	license = MIT
@@ -13,9 +13,9 @@ pkgbase = python-spotipy
 	depends = python-requests
 	depends = python-redis
 	depends = python-urllib3
-	optdepends = python-pymemcache: to cache requests
+	optdepends = python-pymemcache: to store auth tokens in Memcached
 	conflicts = python-spotipy-git
-	source = python-spotipy-2.26.0.tar.gz::https://github.com/spotipy-dev/spotipy/archive/2.26.0.tar.gz
-	b2sums = 28aa615a2692ac7202946dfb30d25bd1e75c570cb68e1d7ed1671a10ae0b0598859c1deeaa44fa2a105112fe7c7171d5041e44c3e317d3331414c6b368af91ee
+	source = python-spotipy-2.26.1.tar.gz::https://github.com/spotipy-dev/spotipy/archive/2.26.1.tar.gz
+	b2sums = 2cb50732d225bb45f7b96591d7e4421af5af0a8d9513f9bd6eac79ab899cf2946a9823f6b1f59bb2b8765c7b94f1a862b9962327b49e851ad8e30267d6a609a2
 
 pkgname = python-spotipy
