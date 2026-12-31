@@ -3,7 +3,7 @@
 _pkgauthor=Owloops
 _pkgname=updo
 pkgname=${_pkgname}-bin
-pkgver=0.6.3
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Uptime monitoring CLI tool with alerting and advanced settings"
 url="https://github.com/${_pkgauthor}/${_pkgname}"
@@ -21,9 +21,9 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/v${pk
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_${_barch[1]}")
 
 sha256sums=('c4bb03bd6f1bc39a9a068700598796514a826d115a8a10c5d3fb9593ccbda18e'
-            'd52b25cc87dbb57b076c41de45b2119a827ac6f66f30e6df7049371aafbdc205')
-sha256sums_x86_64=('fc6ebfb27aa6b003ac2040f0289d0f2c587e10cf7fab251ea129d67787980a76')
-sha256sums_aarch64=('687fd011c058b6611267c1a568e0345bbe2aa2e4f6e414baf22f0c71bf2d2241')
+            '939072a8210bc1488990226b10af6ccde8f3f4dbe5ce2c790a89e9c3a97bac02')
+sha256sums_x86_64=('394e1cd3b8687c3112fcd7a83ef4d0f11c55a709661d958740fd0fd8ec14eeb6')
+sha256sums_aarch64=('42ed7f95100b05dba229c8d2ce568b92685c7ad49ae23f56bcfe353467399998')
 
 package() {
   cd "${srcdir}/" || exit
