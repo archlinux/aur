@@ -1,7 +1,7 @@
 # Maintainer: MotherSphere <mothersphere.colony@gmail.com>
 pkgname=colony-bin
 _pkgname=colony
-pkgver=0.11.5
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Application launcher for the Project-Colony ecosystem (prebuilt binary)"
 arch=('x86_64')
@@ -23,8 +23,8 @@ source=("${_pkgname}-${pkgver}::${url}/releases/download/v${pkgver}/colony-linux
 noextract=("${_pkgname}-${pkgver}")
 # Split sums so the release automation can update the binary's hash with a
 # simple line-anchored sed without touching the (stable) icon hash.
-_binsha='b87d00f3240d15603d02e437be508e544292ff1472dfda6baebe531f110033d7'
-_iconsha='b2a6ae79e9cea7718d0457f9e2623d3a62a2fc4978f4ff0ef5457c1b865b3af4'
+_binsha='a015e91a4bc53fe82397cb8a571015b2ac52e74d64758f2ee28a800901548549'
+_iconsha='49b7f62bf243974c5af3072a8b8762d2b5c8c5b20825ed5a30ac265634355268'
 sha256sums=("${_binsha}" "${_iconsha}")
 
 package() {
