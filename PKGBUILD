@@ -3,8 +3,8 @@
 # Contributor: giacomogiorgianni@gmail.com
 
 pkgname=boomaga
-pkgver=3.9.9
-pkgrel=2
+pkgver=4.0.0
+pkgrel=1
 pkgdesc="Virtual printer for viewing a document before printing it out using the physical printer"
 arch=(x86_64 aarch64)
 url="https://www.boomaga.org/"
@@ -27,7 +27,7 @@ makedepends=(
     qt6-tools
     )
 source=("git+$url_github.git#tag=v$pkgver")
-sha256sums=('05c73865161ea53226af2ca068b6fa9d63d36c3e945d33f3c471bb5685ef0177')
+sha256sums=('50729e1e46f7d2da03f022339312a443b40c25f3f288046defa98fd51ec39e68')
 
 build() {
   # Disable warning Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
