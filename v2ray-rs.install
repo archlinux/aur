@@ -279,6 +279,16 @@ post_install() {
         sudo usermod -aG v2ray-rs "$USER"
     then log out and back in. Until then, TUN connect and the anti-DPI
     engine fail with a permission error.
+
+==> The v2ray-rsd system service is installed disabled. systemd-sysusers created
+    the 'v2ray-rs' user; enabling the unit creates nothing by itself.
+    To migrate a desktop profile before enabling the service:
+        sudo v2ray-rsd import-user-data --source-config "$HOME/.config/v2ray-rs" --source-data "$HOME/.local/share/v2ray-rs" --source-state "$HOME/.local/state/v2ray-rs"
+    Add --source-runtime "$XDG_RUNTIME_DIR/v2ray-rs" when the source daemon is not running.
+    To opt in:
+        sudo systemctl enable --now v2ray-rsd.service
+    To control the daemon:
+        v2ray-rsctl status
 EOF
 }
 
@@ -298,5 +308,6 @@ pre_remove() {
     echo "==> Retaining the v2ray-rs group and v2ray-rs-bypass user across removal."
     echo "==> Capabilities granted earlier to your system backend are not revoked automatically;"
     echo "==> review the actual backend binary with its administrator before relying on them."
+    echo "==> If v2ray-rsd.service was enabled, run: sudo systemctl disable --now v2ray-rsd.service"
     return $_status
 }
