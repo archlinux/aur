@@ -1,6 +1,6 @@
 pkgbase = tinyfugue-rebirth
 	pkgdesc = flexible, screen-oriented MUD client, with python,lua,atcp,gmcp and option102 support
-	pkgver = 5.2.2
+	pkgver = 5.2.4
 	pkgrel = 1
 	url = http://https://github.com/ingwarsw/tinyfugue
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = tinyfugue-rebirth
 	depends = openssl
 	depends = lua51
 	depends = python
-	source = tinyfugue-rebirth-5.2.2.tar.gz::https://github.com/ingwarsw/tinyfugue/archive/refs/tags/5.2.2.tar.gz
-	sha256sums = b7d0d914e6ae86f817bee341da77b74a62e22d601e7763e9bc86b074daa8892c
+	source = tinyfugue-rebirth-5.2.4.tar.gz::https://github.com/ingwarsw/tinyfugue/archive/refs/tags/5.2.4.tar.gz
+	sha256sums = 96952030b46367814d5aec1acbf2260699c528a6ba419ca3695cf63620374553
 
 pkgname = tinyfugue-rebirth
