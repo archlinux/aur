@@ -4,7 +4,7 @@
 
 pkgbase=devilutionx
 pkgname=("${pkgbase}" "${pkgbase}-fonts" "${pkgbase}-voices")
-pkgver=1.5.6 # renovate: datasource=github-tags depName=diasurgical/devilutionX
+pkgver=1.5.6 # renovate: datasource=github-releases depName=diasurgical/devilutionX
 pkgrel=1
 pkgdesc="Diablo devolved for linux"
 arch=('armv6h' 'armv7h' 'arm' 'aarch64' 'x86_64')
