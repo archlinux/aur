@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-posts binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-posts-bin
 _app=soroi-posts
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Posts: answer threads from the accounts of your brands, and send each reply with Enter (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-posts')
 conflicts=('soroi-posts')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b88723d666de17c5936cd83da7608c8d4ec9a0017165f8b5943d220d2be9faa0')
+sha256sums_x86_64=('b8481bc8a5ae591b705ed9dfc6b832559d590b48b37e6450fa04c3ca87bb9574')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"

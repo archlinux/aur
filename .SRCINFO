@@ -1,6 +1,6 @@
 pkgbase = soroi-posts-bin
 	pkgdesc = Posts: answer threads from the accounts of your brands, and send each reply with Enter (prebuilt binary)
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-posts-bin
 	provides = soroi-posts
 	conflicts = soroi-posts
 	options = !debug
-	source_x86_64 = soroi-posts-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-posts-v0.1.0/soroi-posts-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = b88723d666de17c5936cd83da7608c8d4ec9a0017165f8b5943d220d2be9faa0
+	source_x86_64 = soroi-posts-0.1.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-posts-v0.1.1/soroi-posts-v0.1.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = b8481bc8a5ae591b705ed9dfc6b832559d590b48b37e6450fa04c3ca87bb9574
 
 pkgname = soroi-posts-bin
