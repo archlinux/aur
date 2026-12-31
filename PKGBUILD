@@ -4,15 +4,15 @@
 _pkgname=libinput
 pkgname=libinput-noaccum
 pkgver=1.33.1
-pkgrel=1
+pkgrel=1.1
 pkgdesc="libinput with ACC_V120_TRIGGER_THRESHOLD set to 1 for smooth high-resolution scrolling"
 url="https://wayland.freedesktop.org/libinput/doc/latest/"
 arch=(x86_64)
 license=(MIT)
 depends=(
-  gcc-libs
   glibc
   libevdev
+  libgcc
   libwacom
   lua
   mtdev
