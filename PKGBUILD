@@ -3,7 +3,7 @@
 pkgname=open-audioctl-driver-technics
 pkgver=1.0.0
 pkgrel=1
-pkgdesc='Out-of-process open-audioctl driver for Technics Bluetooth earbuds (EAH-AZ100)'
+pkgdesc='Technics audio devices (RFCOMM/BLE, PEQ, SDM FOTA) driver for open-audioctl'
 arch=('x86_64')
 url='https://github.com/open-audioctl/driver-technics'
 license=('LicenseRef-MITNC-1.1')
