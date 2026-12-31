@@ -2,8 +2,8 @@
 # Contributor: Fukumakoto Kure <kure dot fukukmakoto dot at gmail dot com>
 pkgname=jira-cli-bin
 pkgdesc='Feature-rich interactive Jira command line.'
-pkgver=1.7.0
-pkgrel=2
+pkgver=1.8.0
+pkgrel=1
 arch=('x86_64' 'i686' 'aarch64' 'armv6h')
 url='https://github.com/ankitpokhrel/jira-cli'
 license=('MIT')
@@ -14,11 +14,11 @@ source_x86_64=("${url}/releases/download/v${pkgver}/jira_${pkgver}_linux_x86_64.
 source_i686=("${url}/releases/download/v${pkgver}/jira_${pkgver}_linux_i386.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/jira_${pkgver}_linux_arm64.tar.gz")
 source_armv6h=("${url}/releases/download/v${pkgver}/jira_${pkgver}_linux_armv6.tar.gz")
-sha256sums=('ddd2aa179f5ed715a237897264892d32e7e4b79c2ff3cf7f8cb3bf6fb19b7bc1')
-sha256sums_x86_64=('b5e0ba4804f3f11f92c483d9a6ea9ebccec1c735cd2e12b0440cab9d7afd626a')
-sha256sums_i686=('e0136f58465a13ca059e87b58d0e97eedb26080c271b743d55ba6aadf43a793f')
-sha256sums_aarch64=('80aa3cc02790892b29e1580a8e49eb49a6550815b362c5ef8c05aea1dee73a95')
-sha256sums_armv6h=('05e17dbf67e74f9919ac27c9f8d185fc916a1b9c01767edf01588f478f3eaf38')
+sha256sums=('2a78b636fe1773f0416f777917c058aa8a6fbe9b8ef00374307302204dbc6903')
+sha256sums_x86_64=('8de0106ad3c551316d17e07355170560e2dd467504021d0c98cc71e70c7cea27')
+sha256sums_i686=('ee116e8aa03e4ea3a808d9b98e29e102c842ad361e05debfaee25e407843049a')
+sha256sums_aarch64=('11e6a45a046c4c512848ac15b30342881af9ec380db2dd3a50b2d13a505d8927')
+sha256sums_armv6h=('aa8fbc2b0e4b3372d306c52b1ce8184b74ca92256d19511fcf499c1ecc274468')
 
 package() {
     local x86_64=x86_64 i686=i386 aarch64=arm64 armv6h=armv6
