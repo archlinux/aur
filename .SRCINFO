@@ -1,6 +1,6 @@
 pkgbase = morgan-bin
 	pkgdesc = Shell de escritorio para Umbriel (y Hyprland): barra, centro de control, notificaciones, launcher, OSD y bloqueo (binario)
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/ImJustDoingMyPart/morgan
 	install = morgan.install
@@ -40,14 +40,14 @@ pkgbase = morgan-bin
 	optdepends = greetd: morgan-greet, la pantalla de inicio de sesión
 	optdepends = xdg-desktop-portal-gtk: que navegadores y apps de Electron sigan el modo claro u oscuro
 	optdepends = jq: capturas, morgan-cuota (cuotas de Claude Code y Antigravity) y umbriel-ciclar (atajos que ciclan apps en Umbriel)
-	provides = morgan=0.4.0
+	provides = morgan=0.5.0
 	provides = notification-daemon
 	conflicts = morgan
 	conflicts = morgan-git
 	options = !strip
 	options = !debug
 	backup = etc/pam.d/morgan-lock
-	source = morgan-0.4.0-x86_64.tar.gz::https://github.com/ImJustDoingMyPart/morgan/releases/download/v0.4.0/morgan-0.4.0-x86_64.tar.gz
-	sha256sums = 9e1301c2cd8b220e59352b8a80d3ad2fe950b2c1fd7c17bc6bbbdaa7d756a9a7
+	source = morgan-0.5.0-x86_64.tar.gz::https://github.com/ImJustDoingMyPart/morgan/releases/download/v0.5.0/morgan-0.5.0-x86_64.tar.gz
+	sha256sums = f01a555a9fbe698d640febfe68925904064cbd7b1ac707c40ddd9478a20dcc5c
 
 pkgname = morgan-bin

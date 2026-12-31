@@ -9,7 +9,7 @@
 
 pkgname=morgan-bin
 _nombre=morgan
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Shell de escritorio para Umbriel (y Hyprland): barra, centro de control, notificaciones, launcher, OSD y bloqueo (binario)'
 arch=('x86_64')
@@ -61,7 +61,7 @@ backup=('etc/pam.d/morgan-lock')
 options=('!strip' '!debug')
 install=morgan.install
 source=("$_nombre-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_nombre-$pkgver-x86_64.tar.gz")
-sha256sums=('9e1301c2cd8b220e59352b8a80d3ad2fe950b2c1fd7c17bc6bbbdaa7d756a9a7')
+sha256sums=('f01a555a9fbe698d640febfe68925904064cbd7b1ac707c40ddd9478a20dcc5c')
 
 package() {
     cp -a --no-preserve=ownership "$_nombre-$pkgver-x86_64"/. "$pkgdir/"
