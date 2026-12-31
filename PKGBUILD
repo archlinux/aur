@@ -1,7 +1,7 @@
 # Maintainer: Aleksandr Ryzhkov <nietonchique@users.noreply.github.com>
 
 pkgname=open-audioctl-driver-razer
-pkgver=1.0.0
+pkgver=1.1.2
 pkgrel=1
 pkgdesc='Razer audio devices (V4 HID/BLE, FOTA) driver for open-audioctl'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('LicenseRef-MITNC-1.1')
 depends=('open-audioctl' 'hidapi' 'openssl')
 makedepends=('cargo' 'pkgconf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/open-audioctl/driver-razer/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('4d212b3edb32f24474eab165db27e1a9be92fd70ca2e34a8f56147b528376be3')
+sha256sums=('27617a4d5aaa8c0fba3e15325baf88214bca0c459f31c7500772f3ade6f89522')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
