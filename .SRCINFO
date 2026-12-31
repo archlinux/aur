@@ -1,5 +1,5 @@
 pkgbase = open-audioctl-driver-sony
-	pkgdesc = Sony WH-1000XM6 MDR v2 and Airoha FOTA driver for open-audioctl
+	pkgdesc = Sony audio devices (MDR v2 / FOTA) driver for open-audioctl
 	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/open-audioctl/driver-sony

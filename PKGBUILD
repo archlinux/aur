@@ -3,7 +3,7 @@
 pkgname=open-audioctl-driver-sony
 pkgver=1.0.0
 pkgrel=1
-pkgdesc='Sony WH-1000XM6 MDR v2 and Airoha FOTA driver for open-audioctl'
+pkgdesc='Sony audio devices (MDR v2 / FOTA) driver for open-audioctl'
 arch=('x86_64')
 url='https://github.com/open-audioctl/driver-sony'
 license=('LicenseRef-MITNC-1.1')
