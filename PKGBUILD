@@ -13,14 +13,14 @@
 pkgbase=mesa-minimal-git
 pkgname=(mesa-minimal-git opencl-mesa-minimal-git)
 pkgdesc="an open-source implementation of the OpenGL specification, stripped down git version"
-pkgver=26.3.0_devel.227797.5ece56a815c
-pkgrel=2
+pkgver=27.0.0_devel.237228.388fffb96de
+pkgrel=1
 arch=('x86_64')
 makedepends=(git meson ninja libglvnd python-packaging python-mako xorgproto libxml2 libx11  libva elfutils libxrandr
-                            wayland-protocols glslang llvm-minimal-git libdrm libclc-minimal-git clang-minimal-git
-                            rust rust-bindgen spirv-tools spirv-llvm-translator-minimal-git systemd-libs clang-opencl-headers-minimal-git
-                            python-ply libunwind libxdamage vulkan-icd-loader xcb-util-keysyms python-pyaml libdisplay-info libpng
-                            cbindgen)
+              wayland-protocols glslang libdrm rust rust-bindgen spirv-tools llvm systemd-libs
+              libclc-minimal-git clang-minimal-git llvm-minimal-git spirv-llvm-translator-minimal-git
+              python-ply libunwind libxdamage vulkan-icd-loader xcb-util-keysyms python-pyaml libdisplay-info libpng
+              cbindgen opencl-headers)
 
 optdepends=('opengl-man-pages: for the OpenGL API man pages')
 provides=(mesa opengl-driver vulkan-driver libva-mesa-driver vulkan-mesa-layers vulkan-mesa-implicit-layers
@@ -73,9 +73,13 @@ pkgver() {
 
 build() {
     
+    # ensure meson finds desired llvm & libclc versions
+    export LLVM_CONFIG=/opt/llvm-minimal-git/bin/llvm-config
+    export PKG_CONFIG_PATH=/opt/llvm-minimal-git/share/pkgconfig/:$PKG_CONFIG_PATH
+    
     # Inject subproject packages
     export MESON_PACKAGE_CACHE_DIR="$srcdir"
-    
+        
     meson setup mesa _build \
       -D b_ndebug=true \
       -D b_lto=false \
@@ -101,10 +105,10 @@ build() {
       -D llvm=enabled \
       -D intel-rt=enabled \
       -D lmsensors=enabled \
-      -D amdgpu-virtio=true \
+      -D amd-options=virtio \
       -D intel-virtio-experimental=true \
-      -D vulkan-drivers=amd,intel,nouveau,virtio,swrast \
-      -D vulkan-layers=device-select,overlay,screenshot,anti-lag,vram-report-limit \
+      -D vulkan-drivers=amd,intel,virtio,swrast,nouveau \
+      -D vulkan-layers=device-select,overlay,screenshot,vram-report-limit \
       -D vulkan-manifest-per-architecture=false \
       -D zstd=enabled \
       -D tools=[] \
@@ -148,7 +152,7 @@ package_opencl-mesa-minimal-git() {
     provides=(opencl-mesa opencl-driver)
     depends=(libdrm spirv-llvm-translator-minimal-git libclc-minimal-git spirv-tools
                     mesa-minimal-git=$pkgver-$pkgrel llvm-libs-minimal-git clang-libs-minimal-git
-                    expat libelf zstd lm_sensors zlib glibc clang-opencl-headers-minimal-git libstdc++ libgcc
+                    expat libelf zstd lm_sensors zlib glibc opencl-headers libstdc++ libgcc
     )
     
     cp --preserve --recursive "$srcdir"/rusticl/* "$pkgdir"/
