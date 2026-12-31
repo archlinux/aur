@@ -1,6 +1,6 @@
 pkgname=warp-ai-terminal-bin
 pkgver=0.2026.12.16.08.18.stable_00
-pkgrel=2
+pkgrel=3
 pkgdesc="Blazingly fast, AI-powered terminal with modern UX"
 arch=(x86_64 aarch64)
 url="https://www.warp.dev"
