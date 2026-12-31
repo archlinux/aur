@@ -1,6 +1,6 @@
 pkgbase = lumina-code-bin
 	pkgdesc = A Tauri + React desktop GUI for OpenCode, bundling its own pinned server binary
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/iewnfod/lumina-code
 	arch = x86_64
@@ -11,14 +11,14 @@ pkgbase = lumina-code-bin
 	depends = libayatana-appindicator
 	depends = hicolor-icon-theme
 	optdepends = xdg-utils: open files/URLs from the app
-	provides = lumina-code=0.11.0
+	provides = lumina-code=0.11.1
 	conflicts = lumina-code
-	noextract = lumina-code-bin-0.11.0-*.deb
+	noextract = lumina-code-bin-0.11.1-*.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = lumina-code-bin-0.11.0-amd64.deb::https://github.com/iewnfod/lumina-code/releases/download/v0.11.0/Lumina.Code_0.11.0_amd64.deb
-	sha256sums_x86_64 = bf672422e78b80ab31d7b1c62c77a7091b2ded24af95e37fb3d750f8a8ffc3f3
-	source_aarch64 = lumina-code-bin-0.11.0-arm64.deb::https://github.com/iewnfod/lumina-code/releases/download/v0.11.0/Lumina.Code_0.11.0_arm64.deb
-	sha256sums_aarch64 = c0a5be7e5b2551a84bbe9dbc7a15d2c255566a42d4cfe44774e8a139507416f7
+	source_x86_64 = lumina-code-bin-0.11.1-amd64.deb::https://github.com/iewnfod/lumina-code/releases/download/v0.11.1/Lumina.Code_0.11.1_amd64.deb
+	sha256sums_x86_64 = 3a04e29eb73ecba525d14da7a1b8ff7a7184d2590d4aeb0d3b61248b5d442507
+	source_aarch64 = lumina-code-bin-0.11.1-arm64.deb::https://github.com/iewnfod/lumina-code/releases/download/v0.11.1/Lumina.Code_0.11.1_arm64.deb
+	sha256sums_aarch64 = 64853f0a7c4f4195ab90898f04b628c2ab1268187311a5a861029db9f6f844f4
 
 pkgname = lumina-code-bin
