@@ -2,7 +2,7 @@
 # Maintainer: William Petit <will.arcanadelirium@gmail.com>
 
 pkgname='conclave-bin'
-pkgver=0.24.1
+pkgver=0.25.0
 pkgrel=1
 pkgdesc='Multi-agent pull request review with local coding agents'
 url='https://github.com/bornholm/conclave'
@@ -13,13 +13,13 @@ conflicts=('conclave')
 depends=('git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Bornholm/conclave/releases/download/v${pkgver}/conclave_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('5391a915a02efc25aebf33d9bd6978a5e74b689a9e63b8a9385cffbe5f37d6a8')
+sha256sums_aarch64=('5d909b6edcbeb5666c2485c20533390843766427b2b4e2b58da9e0624d19ed62')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/Bornholm/conclave/releases/download/v${pkgver}/conclave_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('7f2ef239a29b85fd9ce12a6e83d633809c71c3ed9d8efe0891ab0c0a6b568d6e')
+sha256sums_i686=('ccc3f270be7a3ec35e46dd6845b4918f5e3bcf903d8825bed2f5ab212b1138bc')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Bornholm/conclave/releases/download/v${pkgver}/conclave_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('98058813ea0ac89aaa1b28cea66f63a3fe20431eb947ca476382e7a767d1e8c5')
+sha256sums_x86_64=('3646b11549123e9546767ae0d6e6be30f8adbb65778bf624c53570815d557ba3')
 
 package() {
   install -Dm755 ./conclave "${pkgdir}/usr/bin/conclave"
