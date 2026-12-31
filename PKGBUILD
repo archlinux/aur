@@ -1,13 +1,14 @@
-# Maintainer: Marlon Kranz <dev@marlonkranz.com>
+# Maintainer: Avenge Media <avengemediallc at gmail dot com>
+# Contributor: Marlon Kranz <dev@marlonkranz.com>
 pkgname=dux-music-bin
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell (prebuilt)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/Conava/dux-music"
+url="https://github.com/duxlabs-dev/dux-music"
 # MIT itself; the rest covers the Go modules, TagLib and the fonts built into the binary
 license=('MIT' 'Apache-2.0' 'BSD-3-Clause' 'LGPL-2.1-only' 'OFL-1.1' 'Unlicense')
-depends=('glibc' 'hicolor-icon-theme' 'dux-qt-runtime')
+depends=('glibc' 'hicolor-icon-theme' 'libdux-qt-runtime.so' 'qt6-declarative')
 optdepends=('mpv: more formats, crossfade, speed, equalizer, several outputs'
             'ffmpeg: loudness measurement and lyrics timing'
             'yt-dlp: YouTube Music tracks that will not stream directly'
@@ -21,7 +22,7 @@ optdepends=('mpv: more formats, crossfade, speed, equalizer, several outputs'
             'noto-fonts-cjk: Chinese, Japanese and Korean titles'
             'xdg-utils: opening folders')
 provides=("dux-music=$pkgver")
-conflicts=('dux-music' 'dux-player' 'dmusic')
+conflicts=('dux-music' 'dux-player' 'dmusic' 'dux-music-git')
 options=('!strip' '!debug')
 _release="$url/releases/download/v$pkgver"
 source_x86_64=("$_release/dmusic-$pkgver-x86_64.tar.gz")
