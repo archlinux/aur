@@ -1,6 +1,6 @@
 pkgbase = jack_transport_link
 	pkgdesc = A bridge between Ableton Link to and from JACK transport
-	pkgver = 0.0.13
+	pkgver = 0.0.14.beta.1
 	pkgrel = 1
 	url = https://github.com/x37v/jack_transport_link
 	arch = aarch64
@@ -12,8 +12,8 @@ pkgbase = jack_transport_link
 	depends = jack
 	depends = libgcc
 	depends = libstdc++
-	source = https://github.com/x37v/jack_transport_link/releases/download/v0.0.13/jack_transport_link-v0.0.13-src.tar.gz
-	sha256sums = 359da6dda7cc6df0edce63c5af6c1f767fede6114d8cf258c17f976064d7ec76
+	source = https://github.com/x37v/jack_transport_link/releases/download/v0.0.14-beta.1/jack_transport_link-v0.0.14-beta.1-src.tar.gz
+	sha256sums = 922db65320a4f0a676637ea4fd40d338ca32a558c906dc80b5460248db994469
 
 pkgname = jack_transport_link
 	depends = glibc
