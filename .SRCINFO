@@ -1,6 +1,6 @@
 pkgbase = tri7d-bin
 	pkgdesc = Cryptographic Triangles (TRI) lightweight Rust daemon (tri7) — PoS staking, Tor + I2P, built-in explorer
-	pkgver = 7.0.4
+	pkgver = 7.0.5
 	pkgrel = 1
 	url = https://github.com/SamiAhmed7777/tri7
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = tri7d-bin
 	depends = gcc-libs
 	provides = tri7d
 	conflicts = tri7d
-	source = tri7d-bin-7.0.4.tar.gz::https://github.com/SamiAhmed7777/tri7/archive/refs/tags/v7.0.4.tar.gz
-	sha256sums = 122ac5f6badbc14d32dd520652697309d3d73fcbf4e8d45287524c380d01f3a4
+	source = tri7d-bin-7.0.5.tar.gz::https://github.com/SamiAhmed7777/tri7/archive/refs/tags/v7.0.5.tar.gz
+	sha256sums = 4b3b4698f9722c739f719c9c139f6be60b1bfcdc44dfbc35fd8fe297e42f4dc3
 
 pkgname = tri7d-bin
