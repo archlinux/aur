@@ -1,0 +1,19 @@
+pkgbase = omnidotdev-beacon-gateway-bin
+	pkgdesc = Voice and messaging gateway for AI assistants (pre-built)
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://beacon.omni.dev
+	arch = x86_64
+	license = Apache-2.0
+	depends = alsa-lib
+	depends = gcc-libs
+	depends = glibc
+	depends = openssl
+	provides = omnidotdev-beacon-gateway
+	conflicts = omnidotdev-beacon-gateway
+	source = omnidotdev-beacon-gateway-bin-0.2.1.tar.gz::https://github.com/omnidotdev/beacon/releases/download/v0.2.1/beacon-x86_64-unknown-linux-gnu.tar.gz
+	source = omnidotdev-beacon-gateway-bin-0.2.1-LICENSE::https://raw.githubusercontent.com/omnidotdev/beacon/v0.2.1/LICENSE.md
+	sha256sums = 0261364d5ca4dc6955183abbc9ec8eb8f1118236e3b8424703a0450992b943d5
+	sha256sums = 64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92
+
+pkgname = omnidotdev-beacon-gateway-bin
