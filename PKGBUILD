@@ -115,6 +115,10 @@ source=(
 
   # Prevent simil snap_read+flatten ops from returning zeros to the librbd reader
   'ceph-20.2.5-backport-librbd-dont-load-clone-snapshot-omap-while-parent-alive.patch'
+
+  # Prevent the exporter daemon from getting linker errors against
+  # boost::charconv in boost 1.93+
+  'ceph-20.2.5-exporter-link-boost-charconv.patch'
 )
 sha512sums=('be239996ebb210fda90ee583e6706f24f277b054994be8059b036f242ad76310a6dca7ee44130ee4068ae7b36f2e3dda1aa49711b78af6a25407fc52cda247eb'
             '4354001c1abd9a0c385ba7bd529e3638fb6660b6a88d4e49706d4ac21c81b8e829303a20fb5445730bdac18c4865efb10bc809c1cd56d743c12aa9a52e160049'
@@ -136,7 +140,8 @@ sha512sums=('be239996ebb210fda90ee583e6706f24f277b054994be8059b036f242ad76310a6d
             '011f9a756d95d03ac6ddc0b7008071f8aa23a9660855a5583e08da59e025802d06603642d14b8d0606c8823fa208d873d7d1a467b23b413e96432499effc7f74'
             'ce1c5ccfdc595ce87ecf164a99d4205f7e303f527a9e3528c8a2e54ef387cff34eb03cbd9b25e6ba09fbc7efed23536d1612f57d0f9671a62e1e9dce05fdec35'
             '4b4c9c378518006c6b0720ac10b4c79aa6122cfe82e159517e32e4318d108712785709b5359000032db6850ab65949135cfc19d932f474935ea95a2a3fe97088'
-            '06c0935cc26907361c6dbaa4f5826c2f06a82fe28f7f05bf73a4574f7effd68946f971d11e00a23314d474b2a161bcfb78a239e35b6f1a078c56d85aef1f5a19')
+            '06c0935cc26907361c6dbaa4f5826c2f06a82fe28f7f05bf73a4574f7effd68946f971d11e00a23314d474b2a161bcfb78a239e35b6f1a078c56d85aef1f5a19'
+            'aa6e267cbbd3d93deff406500bd21aa2862194aced419c25e32b5e1060d6181ae8f8cef5a15ecb972c9ac67cbe6dfdd5457f8c61a8458e71d128717af7507fda')
 __version="${pkgver}-${pkgrel}"
 
 # -fno-plt causes linker errors (undefined reference to internal methods)
