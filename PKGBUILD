@@ -2,7 +2,7 @@
 
 _reponame=mdcz
 pkgname="${_reponame}-server"
-pkgver=0.25.3
+pkgver=0.25.4
 pkgrel=1
 pkgdesc="Media metadata scraper (server)"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ source=("${_reponame}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.
         "${_reponame}.service"
         "${_reponame}.sysusers"
         "${_reponame}u.service")
-sha256sums=('ac52eb0b26133befc75b2275018b521695f2e28c18c9323dd03f3ae1c75cb32e'
+sha256sums=('94972ad4825d42b2f1ffb8147b6657cde592ee17d67b435b7bbe088e54f1dfdd'
             'e5ef8c4e604874891257e57e9c6702f81e35562c55b7cb8b3ae5279cf5b3c8f7'
             'c80caf8e5dc0ec46f3aefd2b207a2ddf035685874102698196f050afe7719310'
             '0575d91aa4f55390c12ce0b77b82c01bb81566deecfa1efb2624b3e6a0bf0659')
