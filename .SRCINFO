@@ -1,6 +1,6 @@
 pkgbase = colony-bin
 	pkgdesc = Application launcher for the Project-Colony ecosystem (prebuilt binary)
-	pkgver = 0.12.0
+	pkgver = 0.12.1
 	pkgrel = 1
 	url = https://github.com/Project-Colony/Colony
 	arch = x86_64
@@ -15,10 +15,10 @@ pkgbase = colony-bin
 	provides = colony
 	conflicts = colony
 	conflicts = colony-git
-	noextract = colony-0.12.0
-	source = colony-0.12.0::https://github.com/Project-Colony/Colony/releases/download/v0.12.0/colony-linux
-	source = colony-icon-0.12.0.png::https://raw.githubusercontent.com/Project-Colony/Colony/v0.12.0/assets/icons/icon.png
-	sha256sums = a015e91a4bc53fe82397cb8a571015b2ac52e74d64758f2ee28a800901548549
+	noextract = colony-0.12.1
+	source = colony-0.12.1::https://github.com/Project-Colony/Colony/releases/download/v0.12.1/colony-linux
+	source = colony-icon-0.12.1.png::https://raw.githubusercontent.com/Project-Colony/Colony/v0.12.1/assets/icons/icon.png
+	sha256sums = 803ecba190044458407289f95b238898c9232a8b0f8b560a8adffe5888d70c99
 	sha256sums = 49b7f62bf243974c5af3072a8b8762d2b5c8c5b20825ed5a30ac265634355268
 
 pkgname = colony-bin
