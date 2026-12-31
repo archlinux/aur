@@ -2,7 +2,7 @@
 pkgname=agentty-bin
 _pkgname=xibe
 # pkgver is rewritten from CMakeLists.txt (project VERSION) by scripts/release.sh.
-pkgver=0.9.87
+pkgver=0.9.88
 pkgrel=1
 pkgdesc="(agentty is now xibe; this package tracks xibe-bin) Blazing-fast Claude in your terminal — 8.8 MB static binary, sandboxed by default, one-command SSH airgap. C++26 alternative to claude-code."
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_aarch64=("${_pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgv
 
 # Placeholders — release.sh runs `updpkgsums` and rewrites these from the
 # published SHA256SUMS before tagging the AUR commit.
-sha256sums_x86_64=('e1bb03a2fa430e9d228fd80725476d7cc4aadeeb1f59a2fc5fc2a98c65958eba')
-sha256sums_aarch64=('328abb818677e28267512c5af0927130dd282904ad78bd1e3c83ea28ed1b89c2')
+sha256sums_x86_64=('3b5071297f394f08d06293c5d0bc9d821867dbc210e4a54b2e44a3ff1ec7003e')
+sha256sums_aarch64=('8d0dc560518c5ac0adcdfc8326712ce3417a61f00ffca91f6c659be14c189351')
 
 package() {
     install -Dm755 "${srcdir}/${_pkgname}-${pkgver}-${CARCH}" \
