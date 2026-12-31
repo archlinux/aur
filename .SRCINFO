@@ -1,0 +1,17 @@
+pkgbase = lolcat-rust-git
+	pkgdesc = A simple cat utility written in Rust which outputs lols
+	pkgver = r20.d001b26
+	pkgrel = 1
+	url = https://github.com/BlueTufa/lolcat
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	provides = lolcat
+	conflicts = lolcat
+	source = lolcat::git+https://github.com/BlueTufa/lolcat.git
+	sha256sums = SKIP
+
+pkgname = lolcat-rust-git
