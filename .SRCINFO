@@ -1,6 +1,6 @@
 pkgbase = lamhix-bin
 	pkgdesc = Keyboard launcher: apps, files, windows, clipboard history, snippets, sums and extensions in one box
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://lamhix.com
 	install = lamhix.install
@@ -28,7 +28,7 @@ pkgbase = lamhix-bin
 	conflicts = lamhix
 	options = !strip
 	options = !debug
-	source = https://github.com/lamhix/lamhix/releases/download/v0.3.0/lamhix-0.3.0-linux-x86_64.tar.gz
-	sha256sums = aaf97df55a506d4efb4edf41b47a37a4bee5f97c043e00f9a1e399aa1e600773
+	source = https://github.com/lamhix/lamhix/releases/download/v0.3.1/lamhix-0.3.1-linux-x86_64.tar.gz
+	sha256sums = a33a1dbfa8bb28a6484b2bea6f0e3dde50efb07eb29585b683679dba01141a8b
 
 pkgname = lamhix-bin
