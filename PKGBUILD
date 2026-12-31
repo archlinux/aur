@@ -1,7 +1,7 @@
 pkgname=zap-glass-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc='Native zap.stream client built from glass_bench parts'
+pkgdesc='Native zap.stream client built from glasswork parts'
 arch=('x86_64' 'aarch64')
 url='https://github.com/v0l/zap-glass'
 license=('MIT' 'LGPL-2.1-or-later' 'BSD-2-Clause')
@@ -15,8 +15,8 @@ options=('!debug')
 _asset=zap-glass-v$pkgver
 source_x86_64=("$_asset-x86_64-unknown-linux-gnu.tar.gz::https://github.com/v0l/zap-glass/releases/download/v$pkgver/$_asset-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_asset-aarch64-unknown-linux-gnu.tar.gz::https://github.com/v0l/zap-glass/releases/download/v$pkgver/$_asset-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e2ffca464a20cfaebca110ffabe542cc18b0b44af186229df49374fdc5797a0c')
-sha256sums_aarch64=('6a5a53b65d145eade3691228316e928dabcc6f412690a909c055b76bdd81c18a')
+sha256sums_x86_64=('be683833dc213a946ac21ddacbc5be76b2a0bcdba67dc77fc4769b37619023a4')
+sha256sums_aarch64=('c2f08b12a28ab78dd2bf3ea98d82392d10d8f92c5424c54ce9161887785d3e6e')
 
 package() {
     cd "$srcdir/$_asset-$CARCH-unknown-linux-gnu"
