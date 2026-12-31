@@ -1,7 +1,7 @@
 # Maintainer: YahyaZekry <YahyaZekry@users.noreply.github.com>
 pkgname=rovyl-bin
 _pkgname=rovyl
-pkgver=1.20.1
+pkgver=1.20.2
 pkgrel=1
 pkgdesc="Rovyl radial launcher (prebuilt AppImage)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!strip' '!debug')
 provides=('rovyl')
 conflicts=('rovyl')
 source=("rovyl-${pkgver}.AppImage::https://github.com/YahyaZekry/rovyl-linux/releases/download/v${pkgver}/Rovyl-${pkgver}-linux.AppImage")
-sha256sums=('51883dac7c8ec9b534a99dce254cca82efe6dc3c3a1eb83db408a2fe36e19f76')
+sha256sums=('969777bbc98d4a9519b6ecb91fa013ca79ce7e2a4a2ab50db1320d299d4de96c')
 noextract=("rovyl-${pkgver}.AppImage")
 
 package() {
