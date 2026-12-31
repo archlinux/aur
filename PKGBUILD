@@ -13,7 +13,7 @@
 #   cd libfprint-goodix55b4-milan/packaging/arch && makepkg -si
 
 pkgname=libfprint-goodix55b4
-pkgver=1.94.100.m11
+pkgver=1.94.100.m12
 pkgrel=1
 pkgdesc="libfprint with the Goodix 27c6:55b4/5584/55a4 driver using the native Milan matcher"
 arch=('x86_64')
@@ -33,7 +33,7 @@ source=("libfprint::git+https://gitlab.freedesktop.org/libfprint/libfprint.git#c
 # cannot be: this file is part of the tagged tree. RELEASING.md step 6 runs
 # updpkgsums on the AUR copy, which pins the tag's exact content there.
 sha256sums=('18fcee9ffb2adb9ba2ea229850e9266d0bcad2df5fad556beffce6c8ba84f192'
-            'a6043423e3b62994e89694751697d9ef7f63f428c5e9ad8211b771f31a8087e6')
+            '9034f1f13d690b93942c82319a98a6618c97948b6158528dacb4c14bd57a039f')
 
 _examples=(img-capture enroll verify identify manage-prints)
 
