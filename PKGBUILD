@@ -11,7 +11,7 @@ depends=('fmt' 'pugixml' 'qt6-base' 'qt6-svg' 'spdlog')
 provides=('arma3-unix-launcher')
 conflicts=('arma3-unix-launcher')
 source=("https://github.com/muttleyxd/arma3-unix-launcher/releases/download/$_gittag/arma3-unix-launcher-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
-sha256sums=('bc51a814bbe2a9116d24be463481552d59f1f07f910d79434c6c4a36788e68fb')
+sha256sums=('42659baf3e8b45a38b3ad4c729dce402603ce2c871a0353770aa4beab81b6145')
 
 package() 
 {
