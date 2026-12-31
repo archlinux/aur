@@ -2,7 +2,7 @@
 
 pkgname=lobo-bin
 _pkgname=lobo
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc='A web server written in wolf: nginx-compatible configuration, prefork workers (release archive)'
 # x86_64 ONLY, and that is a named refusal rather than an omission.
@@ -44,7 +44,7 @@ options=('!strip' '!debug')
 # The archive is built FROM THE PIN by lobo's own release workflow, not
 # from whatever wolf the runner had, so `lobo -v` inside it is honest.
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/lobo-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('93ea29238ce2ec5564c578ab23238c435f59ccc4932b58a8c1dd5e9220523a1c')
+sha256sums_x86_64=('f5729f1398e7d1474ffef0cbf1547896f2968d8e72c88dce9701a5ec3c24a2ff')
 
 package() {
     cd "lobo-$pkgver-x86_64-unknown-linux-gnu"
@@ -71,4 +71,5 @@ package() {
     install -m644 docs/*.md "$pkgdir/usr/share/doc/$pkgname/docs/"
 
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 THIRD-PARTY-NOTICES "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES"
 }
