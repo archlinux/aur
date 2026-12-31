@@ -1,6 +1,6 @@
 pkgbase = pikaur
 	pkgdesc = AUR helper which asks all questions before installing/building. Inspired by pacaur, yaourt and yay.
-	pkgver = 1.35
+	pkgver = 1.35.1
 	pkgrel = 1
 	url = https://github.com/actionless/pikaur
 	changelog = CHANGELOG
@@ -20,7 +20,7 @@ pkgbase = pikaur
 	optdepends = pacman-contrib: to use in pacman hook/systemd timer for cleaning up pikaur cache
 	provides = pikaur
 	conflicts = pikaur-git
-	source = pikaur-1.35.tar.gz::https://github.com/actionless/pikaur/archive/1.35.tar.gz
-	b2sums = 8081ace6fe474dab85ae6d68cf2eb085154147e0636c934486d0af5a66c0481bc05f61a627b6e14a334ee9afcd9d65b18675069bdc9ddcde60c85b633b91cd88
+	source = pikaur-1.35.1.tar.gz::https://github.com/actionless/pikaur/archive/1.35.1.tar.gz
+	b2sums = 11e20757227cc651008d405e08b1cdb830c5f344ccd8021f8aeebd08850863986048990e0887c0b5db87cb79d1dd32c501ea8b129d4894679e4bbf89a15a135c
 
 pkgname = pikaur
