@@ -1,6 +1,6 @@
 # Maintainer: ALIBI Ghazi <123127137+GhaziAlibi@users.noreply.github.com>
 pkgname=deskstream
-pkgver=0.1.27
+pkgver=0.1.28
 pkgrel=1
 pkgdesc='Share your screen to a browser at a high frame rate, through your own server'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('xdg-desktop-portal: capture the screen on Wayland, with the backend
 # The C parts do not link with makepkg's LTO, and the program has no symbols for a debug package.
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f7e4671558eb0f99945d4673fa8e089195003aa9435e3817d516717026c2d8b0')
+sha256sums=('1def4f2a01ff5a4333d467b1e1c51ec0d4b3f794d2186214f7b55e6e4d00e8f2')
 
 prepare() {
   cd "Deskstream-$pkgver"
