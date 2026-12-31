@@ -1,7 +1,7 @@
 # Maintainer: aquova <mail at aquova dot net>
 
 pkgname="gearboy"
-pkgver=3.8.24
+pkgver=3.8.25
 pkgrel=1
 pkgdesc="Game Boy / Gameboy Color emulator"
 url="https://github.com/drhelius/Gearboy"
@@ -13,7 +13,7 @@ source=(
     "gearboy.desktop"
 )
 sha256sums=(
-    "20c3d6406d2600f423e69abc50f9ebff28500c68f57df8a47b7c900c60ca2a63"
+    "0fa4c3df027584135f4c3c78c16242abb7e83b200bea6e10c6c3d8cd0eb7aa29"
     "2508710d17e920a5d179c3c4ac737e240aec766eb8d63347f11eda00d7123de9"
 )
 
