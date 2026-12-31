@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=loganalyzer
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Filter, summarize and export log files from the command line'
 arch=('x86_64')
@@ -17,8 +17,8 @@ license=('GPL-3.0-or-later')
 validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
 depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'cli11' 'nlohmann-json')
-source=("https://github.com/eserlxl/logAnalyzer/releases/download/v1.0.0/loganalyzer-1.0.0.tar.gz" "https://github.com/eserlxl/logAnalyzer/releases/download/v1.0.0/loganalyzer-1.0.0.tar.gz.sig")
-b2sums=('b5690d367893aa3b4d10c043e8c488e9af3cc902bcc13a325a0e23dd672a1f004ff18a0a7851d723e29761a69fa17a93cdd60982b6b71d5fbdf32bb4df166c59'
+source=("https://github.com/eserlxl/logAnalyzer/releases/download/v1.1.0/loganalyzer-1.1.0.tar.gz" "https://github.com/eserlxl/logAnalyzer/releases/download/v1.1.0/loganalyzer-1.1.0.tar.gz.sig")
+b2sums=('df501c56e8dd69f34e0b7099ac4800c943d6a63daebb991fc410520813640d087432379bc8e16e40de19789a00a16b71bb5687ff83462b80c78f83c5950ccd08'
         'SKIP')
 
 build() {
