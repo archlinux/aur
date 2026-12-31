@@ -4,7 +4,7 @@ pkgname=(
   piko-gui-git
 )
 pkgbase=piko-git
-pkgver=1.2.1.r41.g798c110
+pkgver=1.3.0.r0.gdfcac9e
 pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
@@ -46,6 +46,7 @@ build() {
   export ZSTD_SYS_USE_PKG_CONFIG=1
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export CARGO_PROFILE_RELEASE_LTO=fat
   just build --frozen
 }
 
