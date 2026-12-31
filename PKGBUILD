@@ -2,7 +2,7 @@
 _pkgname=tidgi
 pkgname="${_pkgname}-desktop-bin"
 _appname=TidGi
-pkgver=0.20.0
+pkgver=0.22.0
 _electronversion=43
 pkgrel=1
 pkgdesc="An privatcy-in-mind, automated, auto-git-backup, freely-deployed Tiddlywiki knowledge management Desktop note app, with local REST API."
@@ -37,8 +37,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/downl
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 sha256sums=('6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
             '4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('fb3b3c3f062890bf1a84cb62c48a83d1b452bcbc5c22595db82e11efa4f42d33')
-sha256sums_x86_64=('733aebe45a2e874b53919102494f2d5516a1b47db37bd258db0ee932feed2a64')
+sha256sums_aarch64=('4087336525dc78b95c25a6e19f69b26dd4d6725168f9a18ab207cb5e3e8bb7b6')
+sha256sums_x86_64=('84b5b5d7550522be18537ee494e83d79657ae9931c84947bda623a6960a79772')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
