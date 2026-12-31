@@ -2,7 +2,7 @@
 
 _pkgname='opensuse'
 pkgname='libvirt-iso-opensuse-tumbleweed-bin'
-pkgver=20261227
+pkgver=20261229
 pkgrel=1
 pkgdesc='Official openSUSE Tumbleweed network installation ISO for libvirt'
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=(
 )
 noextract=("${_archive}")
 sha256sums=(
-	'c2397fd62b815e7b82183959b395ac231ddce2fab9ab8a233e734b7fc14967a4'
+	'3d027b06069a035d2dfe9c5f75afeebcc35c56ddd0efddfdad5ff3e3b89f84ed'
 	'SKIP'
 	'SKIP'
 	'SKIP'
