@@ -1,0 +1,26 @@
+pkgbase = open-audioctl
+	pkgdesc = Vendor-agnostic audio device control daemon and CLI
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/open-audioctl/daemon
+	arch = x86_64
+	license = LicenseRef-MITNC-1.1
+	makedepends = cargo
+	makedepends = dbus
+	makedepends = python
+	depends = bluez
+	depends = dbus
+	depends = gcc-libs
+	depends = glibc
+	depends = libpulse
+	depends = pipewire
+	depends = systemd
+	optdepends = open-audioctl-plasma: KDE Plasma 6 system tray widget
+	optdepends = open-audioctl-driver-sony: Sony WH-1000XM6 driver
+	optdepends = open-audioctl-driver-technics: Technics EAH-AZ100 driver
+	optdepends = open-audioctl-driver-razer: Razer Hammerhead V3 HyperSpeed driver
+	optdepends = open-audioctl-driver-soundcore: Soundcore VR P10 diagnostic driver
+	source = open-audioctl-1.0.0.tar.gz::https://github.com/open-audioctl/daemon/releases/download/v1.0.0/open-audioctl-1.0.0.tar.gz
+	sha256sums = 04724983c4bca1924962cc6a62e6d8f3d5727312f40ec3e970f9c6b288750cbb
+
+pkgname = open-audioctl
