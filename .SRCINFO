@@ -1,7 +1,7 @@
 pkgbase = vestige-bin
 	pkgdesc = Long-term memory MCP server for AI agents with deterministic root-cause retrieval
-	pkgver = 7.2.3
-	pkgrel = 2
+	pkgver = 7.3.0
+	pkgrel = 1
 	url = https://github.com/samvallad33/vestige
 	arch = x86_64
 	license = AGPL-3.0
@@ -12,7 +12,7 @@ pkgbase = vestige-bin
 	conflicts = vestige-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/samvallad33/vestige/releases/download/v7.2.3/vestige-mcp-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 96d015611f1daa149c34b901126680244b6d6eb474dd8895c98b313bbcedd447
+	source_x86_64 = https://github.com/samvallad33/vestige/releases/download/v7.3.0/vestige-mcp-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ca33eea3487775640aa0c0c018ef0d216d29a498d205a99f57cb2d2813928d1e
 
 pkgname = vestige-bin
