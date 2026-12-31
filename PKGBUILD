@@ -1,7 +1,7 @@
 # Maintainer: aquova <mail at aquova dot net>
 
 pkgname="gearlynx"
-pkgver=1.2.43
+pkgver=1.2.44
 pkgrel=1
 pkgdesc="Atari Lynx Emulator and Debugger"
 url="https://github.com/drhelius/Gearlynx"
@@ -13,7 +13,7 @@ source=(
     "gearlynx.desktop"
 )
 sha256sums=(
-    "626bf7c833f3b92ab1230ab69540ff84a306c07bc17d4548c6cd93cea89c65b7"
+    "07b71176f73d6b5821e40aa346dbf6f48937915eefd31c4030f1569fd5c2c611"
     "9cb6b4b0bd25acf40f7fd6b96d9aeb5d5a78ef00818e7fe14cd27626bad6d4d3"
 )
 
