@@ -4,7 +4,7 @@
 # Contributor: Luca Cesari < luca AT cesari DOT me>
 
 pkgname=tmuxinator
-pkgver=3.5.0
+pkgver=3.6.0
 pkgrel=1
 pkgdesc="Manage complex tmux sessions easily"
 arch=(any)
@@ -23,7 +23,7 @@ options=('!emptydirs')
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"  
 )
-sha256sums=('86d0e8f9362c462bc28963a7598a7a2806eb827822c1637e02c953064ff5cf88')
+sha256sums=('3718bab230ce1b69077f75357043d9ac5c7391c2b630dfad00899481b4f5281d')
 
 build() {
   cd ${pkgname}-${pkgver}
