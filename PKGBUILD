@@ -1,7 +1,7 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/cli-proxy-api-bin
 pkgname=cli-proxy-api-bin
-pkgver=8.1.41
+pkgver=8.1.43
 pkgrel=1
 pkgdesc=Proxy\ server\ providing\ OpenAI/Gemini/Claude\ compatible\ API\ interfaces
 arch=(x86_64 aarch64 )
@@ -18,10 +18,10 @@ validpgpkeys=()
 install=cli-proxy-api-bin.install
 source=(cli-proxy-api.service )
 sha256sums=('e303e0a3dc106f83aac76b1d2a7dfd891bbeccf5b668bbfb559cc69beb53cf2e')
-sha256sums_x86_64=('184393a5f5496c6745be2cc8724def851edfda3e648e9ca51da33d0f6341dee1')
-sha256sums_aarch64=('fa56acc92a2f3f921e852dbed4e3191941e41548f916ae411110862f25951432')
-source_x86_64=(cli-proxy-api-bin-8.1.41-x86_64.tar.gz::https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.41/CLIProxyAPI_8.1.41_linux_amd64.tar.gz )
-source_aarch64=(cli-proxy-api-bin-8.1.41-aarch64.tar.gz::https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.41/CLIProxyAPI_8.1.41_linux_aarch64.tar.gz )
+sha256sums_x86_64=('52d1f57d8ba8d295ca5464180a4f867969d9ea3b4de4d6839d65370ee32f1e3a')
+sha256sums_aarch64=('390dee855771640fc4f9e54e80d25d197b8e5a3b3563c4e9294e3f49597a7408')
+source_x86_64=(cli-proxy-api-bin-8.1.43-x86_64.tar.gz::https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.43/CLIProxyAPI_8.1.43_linux_amd64.tar.gz )
+source_aarch64=(cli-proxy-api-bin-8.1.43-aarch64.tar.gz::https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.43/CLIProxyAPI_8.1.43_linux_aarch64.tar.gz )
 
 _binary_source_path=cli-proxy-api
 _install_bin_path=/usr/bin/cli-proxy-api
