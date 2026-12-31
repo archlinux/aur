@@ -2,17 +2,17 @@
 pkgname=nthash-bcgsc
 _pkgname=ntHash
 pkgver=2.3.0
-pkgrel=3
+pkgrel=6
 pkgdesc="Fast hash function for DNA/RNA sequences. https://doi.org/10.1093/bioinformatics/btac564"
 arch=('x86_64')
 url="https://bcgsc.github.io/ntHash/"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'zlib' 'zstd')
+depends=('libgcc' 'libstdc++' 'glibc')
 makedepends=('cmake' 'btllib' 'argparse')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/bcgsc/ntHash/archive/refs/tags/v${pkgver}.tar.gz"
         "cmake.patch")
 sha256sums=('3115e140b50c9153c373e3a718d8e538e96724655caea7ed1bd2af1ef46f93da'
-            'dc38bef6af5497c79bec273539d511f49eba69e3dec72a299def3d5d9d530f7d')
+            'f0edb7fc01d89e3362b4cd2936c7957e12964db8cf262638802ce72213322544')
 
 prepare(){
     cd "$_pkgname-$pkgver"

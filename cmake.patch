@@ -21,14 +21,14 @@
  
 -add_executable(nthash main.cpp ${PROJECT_BINARY_DIR}/btllib/lib/libbtllib.a)
 -target_link_libraries(nthash ${PROJECT_BINARY_DIR}/btllib/lib/libbtllib.a)
-+add_executable(nthash main.cpp /usr/lib/libbtllib.a)
-+target_link_libraries(nthash /usr/lib/libbtllib.a)
++add_executable(nthash main.cpp)
  target_link_libraries(nthash ${PROJECT_BINARY_DIR}/libnthash.a)
++target_link_libraries(nthash /usr/lib/libbtllib.a)
  
 -add_executable(nthash_tests ${PROJECT_SOURCE_DIR}/tests/tests.cpp ${PROJECT_BINARY_DIR}/btllib/lib/libbtllib.a)
 -target_link_libraries(nthash_tests ${PROJECT_BINARY_DIR}/btllib/lib/libbtllib.a)
-+add_executable(nthash_tests ${PROJECT_SOURCE_DIR}/tests/tests.cpp /usr/lib/libbtllib.a)
-+target_link_libraries(nthash_tests /usr/lib/libbtllib.a)
++add_executable(nthash_tests ${PROJECT_SOURCE_DIR}/tests/tests.cpp)
  target_link_libraries(nthash_tests ${PROJECT_BINARY_DIR}/libnthash.a)
++target_link_libraries(nthash_tests /usr/lib/libbtllib.a)
  enable_testing()
  add_test(NAME nthash_tests COMMAND $<TARGET_FILE:nthash_tests>)
