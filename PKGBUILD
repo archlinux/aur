@@ -30,10 +30,8 @@ source=(
     "${pkgname}::git+${url}.git#tag=${_plugin}/v${pkgver}"
     "ruff-fallback.patch"
 )
-sha256sums=(
-    'SKIP'
-    '0c93de6cb0047985f59d2e1cf04a65f1d762c968f0b35bec571bce63d37a4ad2'
-)
+sha256sums=('e85a159771f54e10d919655682499890a703ae42afa7029ab00bec9bd0ea1d32'
+            '0c93de6cb0047985f59d2e1cf04a65f1d762c968f0b35bec571bce63d37a4ad2')
 
 prepare() {
     cd "${pkgname}" || exit

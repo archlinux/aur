@@ -21,7 +21,7 @@ pkgbase = vsview-editor
 	depends = python-vsstubs>=2.2.0
 	source = vsview-editor::git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-view.git#tag=editor/v0.6.0
 	source = ruff-fallback.patch
-	sha256sums = SKIP
+	sha256sums = e85a159771f54e10d919655682499890a703ae42afa7029ab00bec9bd0ea1d32
 	sha256sums = 0c93de6cb0047985f59d2e1cf04a65f1d762c968f0b35bec571bce63d37a4ad2
 
 pkgname = vsview-editor
