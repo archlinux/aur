@@ -4,9 +4,9 @@
 # <Hyprland version>.p<plus version>, and pkgrel counts the builds of it.
 pkgname=hyprland-plus-git
 pkgver=0.57.2.p8
-pkgrel=1
-_commit=907a5b505db7a7c686f9ffa4a881e12cab73d29f
-_toolkit_lua=71f36adbbc6a7bde43b662d0db268f06ed5b14bf
+pkgrel=2
+_commit=adbf4b70b795b689c4c99a99c3d532314eb19cbb
+_toolkit_lua=5f9dbf00cb23d17385a509cdd257ffca47a3132c
 _udis86=5336633af70f3917760a6d441ff02d93477b0c86
 pkgdesc="Hyprland's development version with Halcyon window features, app-scoped pen pressure curves and Surface touchD integration"
 arch=('x86_64')
