@@ -1,7 +1,7 @@
 # Maintainer: Aaron Coach <aur@awc.id.au>
 
 pkgname=yamtrack
-pkgver=0.26.3
+pkgver=0.27.0
 pkgrel=1
 pkgdesc="Self-hosted media tracker"
 arch=('any')
@@ -29,7 +29,7 @@ source=(
   "yamtrack-manage"
 )
 
-sha256sums=('ad567e3c61adcb00cc29e131dfe1c28cb7abe29a2d9b359a21e595e0a38f51d9'
+sha256sums=('036174dffb23600ad2129bcbaed4c67cf969db7084294c8f496dece65e0620c4'
             '46c31cdc79e0623f2e94b251a96e0d8c6b3a9cec6e8a29a685a553d57a5bbb15'
             'b802edf0f341b2ec008eedb79b1f4b4c7cec4b89428765a20fa6dd5db30e3a48'
             '1caecf3ac52fd3c0a9c2ada54d4130aba03ff454185c6b10f04f4cf514c4a3b7'
