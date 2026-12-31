@@ -4,7 +4,7 @@
 
 pkgname=cachy-auto-update
 pkgver=2.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Unattended background updates for CachyOS, aware of battery, gaming and manual package management"
 arch=('x86_64' 'aarch64')
 url="https://github.com/LoonixTools/cachy-auto-update"
@@ -13,7 +13,7 @@ license=('GPL-3.0-or-later')
 # opens its libraries by name: fontconfig, the Vulkan loader, and wayland or
 # the X11 libraries, for whichever session the user is in.
 # vulkan-driver: the loader alone draws nothing.
-depends=('bash' 'coreutils' 'gcc-libs' 'glibc' 'pacman' 'polkit' 'procps-ng'
+depends=('bash' 'coreutils' 'libgcc' 'glibc' 'pacman' 'polkit' 'procps-ng'
          'sudo' 'systemd' 'util-linux'
          'fontconfig' 'hicolor-icon-theme' 'libx11' 'libxcursor' 'libxi'
          'libxkbcommon' 'libxkbcommon-x11' 'vulkan-driver' 'vulkan-icd-loader'
