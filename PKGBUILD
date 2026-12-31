@@ -1,5 +1,5 @@
 pkgname=ww-launcher-bin
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="Wuthering Waves desktop launcher (prebuilt)"
 arch=('x86_64')
@@ -9,8 +9,8 @@ depends=('ww-manager' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11')
 provides=('ww-launcher')
 conflicts=('ww-launcher')
 options=('!debug')
-source_x86_64=("${pkgname}-${pkgver}.tar.gz::https://github.com/timetetng/ww-launcher/releases/download/v0.2.2/ww-launcher-v0.2.2-x86_64-linux.tar.gz")
-sha256sums_x86_64=('b4121b6a6db453a7b50e28ec2415262ffa28791e30beb32d055c2df4567b9f0e')
+source_x86_64=("${pkgname}-${pkgver}.tar.gz::https://github.com/timetetng/ww-launcher/releases/download/v0.2.3/ww-launcher-v0.2.3-x86_64-linux.tar.gz")
+sha256sums_x86_64=('8fd61d20d8601e01381c6c7742e341e4b511f961b848c44ee290852d3b6eab46')
 
 package() {
   install -Dm755 "${srcdir}/ww-launcher" "${pkgdir}/usr/bin/ww-launcher"
