@@ -5,6 +5,15 @@ post_install() {
     systemctl daemon-reload >/dev/null 2>&1 || true
     cat <<'EOF'
 slskdN: configuration lives at /etc/slskd/slskd.yml.
+Public DHT discovery is on by default. Peers can learn your IP address and port.
+Before first launch, set lan_only: true under dht in slskd.yml to skip public discovery.
+After launch, use System policies, select Save DHT and restart if prompted.
+Known peers, mesh STUN and local advertising have separate settings.
+A Soulseek proxy covers outgoing Soulseek TCP. Check UDP separately.
+Installing the VPN helper does not route traffic through a VPN.
+Set a unique web.authentication.password before starting the service.
+Open http://127.0.0.1:5030 and sign in as slskd unless you changed the username.
+Use the Web UI password you chose. Soulseek credentials are separate.
 slskdN: if pacman created /etc/slskd/slskd.yml.pacnew, merge any wanted new
 slskdN: defaults manually; pacman preserved your existing configuration.
 EOF

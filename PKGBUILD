@@ -4,10 +4,10 @@ pkgname=slskdn-bin
 _pkgname=slskd
 pkgver=2026121619.slskdn.362
 _release_tag=v2026121619-slskdn.362
-pkgrel=5
-pkgdesc="slskdN, an unofficial batteries-included fork of slskd with SongID, Discovery Graph, multi-source downloads, DHT mesh networking, auto-replace, wishlist, and security hardening."
+pkgrel=6
+pkgdesc="Unofficial slskd fork. Public DHT on by default exposes your IP address and port. See slskd.yml to opt out."
 arch=('x86_64')
-url="https://github.com/snapetech/slskdn"
+url="https://github.com/snapetech-org/slskdN"
 license=('AGPL-3.0-or-later')
 depends=()
 makedepends=('unzip')
@@ -23,15 +23,15 @@ backup=('etc/slskd/slskd.yml')
 options=('!strip')
 install=slskd.install
 source=(
-    "slskdn-${pkgver}-main-linux-glibc-x64.zip::https://github.com/snapetech/slskdn/releases/download/${_release_tag}/slskdn-main-linux-glibc-x64.zip"
+    "slskdn-${pkgver}-main-linux-glibc-x64.zip::https://github.com/snapetech-org/slskdN/releases/download/${_release_tag}/slskdn-main-linux-glibc-x64.zip"
     "slskd.service"
     "slskd.yml"
     "slskd.sysusers"
     "slskd.tmpfiles"
 )
 noextract=("slskdn-${pkgver}-main-linux-glibc-x64.zip")
-# Note: First hash is SKIP (zip changes each release), others are static file hashes
-sha256sums=('SKIP' '123cb6af52ee33d04f308751929f662c1437221937eeca9a896a60f746074177' 'd1f8914fe41681eabfbf0c9da33202ab1079a1016dfd00fde5d36a327919c39e' '28b6c2c8d969a91bc8b5ae3e7289562928fff39ed07b92973e5b93fa45033056' '949f950aeb0f24725c901ed9d73a4f679ae8eb4abdfaf108b80e62e6247b85e5')
+# Pin the release archive as well as every local packaging file.
+sha256sums=('6b3093b6fdfdc6ca31dba18d02858b4be5c3ce80a2370104980b27d99c307e4a' '4762d43552e68bd8eee67f39b06bbddd1a927ac0c62a32bf8ce8037c2a48abc7' '69e093f05093e5a2fb4c9ddea3795a6c5af39a8005ef584e8f12ce5109b3500c' '28b6c2c8d969a91bc8b5ae3e7289562928fff39ed07b92973e5b93fa45033056' '54078d5ecdfab507616a7b0367da733f1cbb5c2649ed5f43f35382fd14e47b6d')
 
 package() {
     local app_root="${pkgdir}/usr/lib/${_pkgname}"
@@ -69,7 +69,7 @@ EOF
     install -Dm644 "${srcdir}/slskd.service" "${pkgdir}/usr/lib/systemd/system/${_pkgname}.service"
     install -Dm644 "${srcdir}/slskd.sysusers" "${pkgdir}/usr/lib/sysusers.d/${_pkgname}.conf"
     install -Dm644 "${srcdir}/slskd.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/${_pkgname}.conf"
-    install -Dm644 "${srcdir}/slskd.yml" "${pkgdir}/etc/${_pkgname}/${_pkgname}.yml"
+    install -Dm600 "${srcdir}/slskd.yml" "${pkgdir}/etc/${_pkgname}/${_pkgname}.yml"
 
     if [[ -x "${stage_root}/vpn-agent/slskdN-vpn-agent" ]]; then
         install -Dm755 "${stage_root}/vpn-agent/slskdN-vpn-agent" "${pkgdir}/usr/bin/slskdN-vpn-agent"
@@ -82,9 +82,9 @@ EOF
         install -Dm644 "${stage_root}/vpn-agent/systemd/slskdN-vpn-watchdog.timer" "${pkgdir}/usr/lib/systemd/system/slskdN-vpn-watchdog.timer"
     fi
 
-    install -dm775 "${pkgdir}/var/lib/${_pkgname}"
-    install -dm775 "${pkgdir}/var/lib/${_pkgname}/downloads"
-    install -dm775 "${pkgdir}/var/lib/${_pkgname}/incomplete"
+    install -dm750 "${pkgdir}/var/lib/${_pkgname}"
+    install -dm750 "${pkgdir}/var/lib/${_pkgname}/downloads"
+    install -dm750 "${pkgdir}/var/lib/${_pkgname}/incomplete"
     install -dm755 "${pkgdir}/var/lib/slskdN-vpn"
 }
 

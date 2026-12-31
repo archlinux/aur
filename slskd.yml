@@ -1,5 +1,5 @@
 # slskd configuration
-# See https://github.com/snapetech/slskdn for full documentation
+# See https://github.com/snapetech-org/slskdN for full documentation
 
 soulseek:
   username: 
@@ -11,29 +11,34 @@ directories:
   incomplete: /var/lib/slskd/incomplete
 
 web:
+  address: 127.0.0.1
   port: 5030
   https:
     disabled: true
-  # Uncomment to set authentication
+  # Uncomment the following two lines and set a unique Web UI password.
   # authentication:
-  #   username: admin
-  #   password: changeme
+  #   password: ""
+
+# Public DHT is on by default. Uncomment both lines to skip public discovery.
+# dht:
+#   lan_only: true
 
 # shares:
 #   directories:
 #     - /path/to/music
 
-# Public BitTorrent DHT rendezvous and the mesh overlay are enabled by default.
-# Set feature.Dht and dht.enabled false to disable DHT cleanly. Forward
-# 50305/tcp and 50300/udp when exposing the mesh publicly -- dht_port shares
-# the soulseek.listen_port number since TCP and UDP are separate port spaces.
+# Public BitTorrent DHT rendezvous is enabled by default. Peers can learn
+# your public IP and port. Use LAN-only DHT in System > Security & Trust >
+# Policies and select Save DHT, or set lan_only: true below to skip public
+# discovery. Set enabled: false under dht to stop rendezvous. When changing
+# YAML manually, restart the daemon; in the UI, restart when it reports pending.
+# The shared peer ports default to 50300/tcp and 50300/udp.
 # If a VPN rewrites public ports, set
 # advertised_overlay_port manually or use vpn_port_sync after enabling the VPN
 # integration.
 # dht:
 #   enabled: true
 #   lan_only: false
-#   overlay_port: 50305
 #   advertised_overlay_port: 0
 #   vpn_port_sync: disabled
 #   dht_port: 50300
