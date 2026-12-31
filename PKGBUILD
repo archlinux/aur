@@ -8,7 +8,7 @@
 
 pkgname=fengmotion-appimage-bin
 pkgver=0.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc='AI video editor built on Remotion with multi-agent orchestration (official Linux AppImage)'
 arch=('x86_64')
 url='https://github.com/LuFering/FengMotion'
@@ -48,7 +48,7 @@ optdepends=(
   'pipewire: WebRTC desktop sharing under Wayland'
 )
 options=('!strip' '!debug')
-source=('LICENSE::https://raw.githubusercontent.com/LuFering/FengMotion/v${pkgver}/LICENSE')
+source=("LICENSE::https://raw.githubusercontent.com/LuFering/FengMotion/v${pkgver}/LICENSE")
 source_x86_64=("FengMotion-${pkgver}-x86_64.AppImage::https://github.com/LuFering/FengMotion/releases/download/v${pkgver}/FengMotion-${pkgver}-x86_64.AppImage")
 noextract=("FengMotion-${pkgver}-x86_64.AppImage")
 sha256sums=('b2ed840da3a73291a688d54e4209768857bc7a0ee5da4edc8a20c5b38fd14ec3')

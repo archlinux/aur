@@ -1,7 +1,7 @@
 pkgbase = fengmotion-appimage-bin
 	pkgdesc = AI video editor built on Remotion with multi-agent orchestration (official Linux AppImage)
 	pkgver = 0.2.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/LuFering/FengMotion
 	arch = x86_64
 	license = Apache-2.0
@@ -38,7 +38,7 @@ pkgbase = fengmotion-appimage-bin
 	noextract = FengMotion-0.2.3-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = LICENSE::https://raw.githubusercontent.com/LuFering/FengMotion/v${pkgver}/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/LuFering/FengMotion/v0.2.3/LICENSE
 	sha256sums = b2ed840da3a73291a688d54e4209768857bc7a0ee5da4edc8a20c5b38fd14ec3
 	source_x86_64 = FengMotion-0.2.3-x86_64.AppImage::https://github.com/LuFering/FengMotion/releases/download/v0.2.3/FengMotion-0.2.3-x86_64.AppImage
 	sha256sums_x86_64 = 4743c77dd06ba2f77dab2410a66bfc450be2892097173933c9663b8e811720d9
