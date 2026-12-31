@@ -1,0 +1,28 @@
+pkgbase = inkline-bin
+	pkgdesc = Native Markdown editor that shows your text formatted as you write
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/asm0dey/inkline
+	arch = x86_64
+	license = MIT AND OFL-1.1
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = fontconfig
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	optdepends = xdg-desktop-portal: file dialogs
+	optdepends = zenity: file dialogs without a desktop portal
+	provides = inkline=0.4.0
+	conflicts = inkline
+	source = IBMPlexMono-OFL-0.4.0.txt::https://raw.githubusercontent.com/asm0dey/inkline/v0.4.0/assets/IBMPlexMono-OFL.txt
+	sha256sums = 37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d
+	source_x86_64 = inkline-0.4.0-x86_64.tar.gz::https://github.com/asm0dey/inkline/releases/download/v0.4.0/inkline-linux-x86_64.tar.gz
+	sha256sums_x86_64 = beb78ca3fefcdfcbc663e9b81a71383ac9868f32c4bd1181b2774b93d95b2bd9
+
+pkgname = inkline-bin
