@@ -9,7 +9,7 @@
 
 pkgname=lightxdm
 pkgver=1.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Display-manager-free TTY1 login: your desktop starts and its keyring unlocks'
 arch=('any')
 url='https://github.com/eserlxl/lightXDM'
@@ -33,9 +33,12 @@ copy_tree() {
     shift 3
     [[ -d "$src" ]] || return 0
 
+    # Each `wait` ends the helper before the next file test: when both ask fakeroot at once, it prints
+    # "libfakeroot internal error".
     local rel_src
     # realpath prints an absolute path for a source outside --relative-base.
     IFS= read -r -d '' rel_src < <(realpath -ez --relative-base="$project_root" -- "$src") || return 1
+    wait "$!" 2>/dev/null || :
     if [[ "$rel_src" == /* ]]; then
         printf 'Copy source %s resolves outside the project to %s\n' "$src" "$rel_src" >&2
         return 1
@@ -54,6 +57,7 @@ copy_tree() {
     fi
     local pkg_root
     IFS= read -r -d '' pkg_root < <(realpath -ez -- "$pkgdir") || return 1
+    wait "$!" 2>/dev/null || :
     if [[ ! -d "$pkg_root" ]]; then
         printf 'Package root %s is not a directory\n' "$pkgdir" >&2
         return 1
@@ -74,11 +78,13 @@ copy_tree() {
 
     local -a files=()
     mapfile -d '' -t files < <("${find_cmd[@]}") || return 0
+    wait "$!" 2>/dev/null || :
 
     local file relpath rest part cur dest link_target file_mode i last
     local -a parts=()
     for file in "${files[@]}"; do
-        IFS= read -r -d '' relpath < <(realpath -sz --relative-to="$abs_src" -- "$file") || return 1
+        # find starts at $abs_src, so every name begins with it.
+        relpath="${file#"${abs_src%/}/"}"
         # An executable rule installs programs, not the notes and leftovers beside them. Files in
         # a subdirectory are data that a program can need.
         if (( 8#$mode & 8#111 )); then
@@ -137,6 +143,7 @@ copy_tree() {
         fi
         if [[ -L "$file" ]]; then
             IFS= read -r -d '' link_target < <(readlink -z -- "$file") || return 1
+            wait "$!" 2>/dev/null || :
             ln -sT -- "$link_target" "$dest" || return 1
         else
             # A read-only rule leaves a helper program executable.
@@ -152,7 +159,9 @@ package() {
     cd "$srcdir/$pkgname-$pkgver" || return 1
     local project_root src_root
     IFS= read -r -d '' project_root < <(realpath -ez .) || return 1
+    wait "$!" 2>/dev/null || :
     IFS= read -r -d '' src_root < <(realpath -ez -- "$srcdir") || return 1
+    wait "$!" 2>/dev/null || :
     if [[ "$project_root" != "$src_root" && "$project_root" != "${src_root%/}/"* ]]; then
         printf 'Source root %s resolves outside srcdir %s\n' "$project_root" "$src_root" >&2
         return 1
@@ -206,6 +215,7 @@ package() {
     local _aurgen_license_dir="usr/share/licenses${pkgname:+/$pkgname}"
     if [[ -n "${pkgdir:-}" && -d "$pkgdir" ]]; then
         IFS= read -r -d '' _aurgen_pkg_root < <(realpath -ez -- "$pkgdir") || return 1
+        wait "$!" 2>/dev/null || :
         while IFS= read -r -d '' _aurgen_staged; do
             if (( ! _aurgen_has_payload )); then
                 _aurgen_rel="${_aurgen_staged#"${_aurgen_pkg_root%/}/"}"
