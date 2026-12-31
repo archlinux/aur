@@ -1,22 +1,22 @@
 # Maintainer: Dashie Kattunge
 pkgname=neo-lolcat
-pkgver=0.1.0 # replace with the version listed on lib.rs/crates/neo-lolcat
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="A Rust implementation of lolcat"
-url='https://lib.rs/crates/neo-lolcat' # replace with upstream Git repo if preferred
+pkgdesc="Rust rewrite of lolcat from skyline69 – zero-dependency rainbow text with animations"
+url='https://github.com/skyline69/neo-lolcat'
 arch=('x86_64')
-license=('MIT') # verify license on the crate page (e.g. MIT, Apache-2.0)
+license=('BSD-3-Clause')
 provides=('lolcat')
 conflicts=('lolcat')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('36060e1f1f7977133c3cd88571f5d05dc08235095e1bce1d9fe7b474c14dec32')
+sha256sums=('88bc511ebf53bf7a76db37f64eda54fc5492c2d138a405ab13c005fd0ba43c08')
 
 prepare() {
     cd "$pkgname-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
-    cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
@@ -31,7 +31,7 @@ package() {
     install -Dm755 "target/release/lolcat" -t "$pkgdir/usr/bin"
     if [ -f LICENSE ]; then
         install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
-    elif [ -f LICENSE-MIT ]; then
-        install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname"
+    elif [ -f LICENSE-BSD ]; then
+        install -Dm644 LICENSE-BSD -t "$pkgdir/usr/share/licenses/$pkgname"
     fi
 }

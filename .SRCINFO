@@ -1,16 +1,16 @@
 pkgbase = neo-lolcat
-	pkgdesc = A Rust implementation of lolcat
-	pkgver = 0.1.0
+	pkgdesc = Rust rewrite of lolcat from skyline69 – zero-dependency rainbow text with animations
+	pkgver = 0.2.0
 	pkgrel = 1
-	url = https://lib.rs/crates/neo-lolcat
+	url = https://github.com/skyline69/neo-lolcat
 	arch = x86_64
-	license = MIT
+	license = BSD-3-Clause
 	makedepends = cargo
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	provides = lolcat
 	conflicts = lolcat
-	source = neo-lolcat-0.1.0.tar.gz::https://static.crates.io/crates/neo-lolcat/neo-lolcat-0.1.0.crate
-	sha256sums = 36060e1f1f7977133c3cd88571f5d05dc08235095e1bce1d9fe7b474c14dec32
+	source = neo-lolcat-0.2.0.tar.gz::https://static.crates.io/crates/neo-lolcat/neo-lolcat-0.2.0.crate
+	sha256sums = 88bc511ebf53bf7a76db37f64eda54fc5492c2d138a405ab13c005fd0ba43c08
 
 pkgname = neo-lolcat
