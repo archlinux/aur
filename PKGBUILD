@@ -4,7 +4,7 @@
 
 pkgname=hookshot-bin
 pkgver=3.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Builds a native PC port of Ocarina of Time (Switch 2) from your own copy of the game (upstream AppImage)"
 arch=('x86_64')
 url="https://github.com/ItsNotRexed/Hookshot"
@@ -12,7 +12,7 @@ license=('GPL-3.0-or-later')
 # the AppImage brings Python with Tk, clang, lld, a glibc sysroot, FFmpeg and
 # SDL2; these are what its files link to outside the bundle (readelf -d).
 # The game it builds loads libvulkan at runtime.
-depends=('fontconfig' 'freetype2' 'gcc-libs' 'glibc' 'hicolor-icon-theme' 'libx11'
+depends=('fontconfig' 'freetype2' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libstdc++' 'libx11'
   'libxcrypt' 'sh' 'vulkan-driver' 'vulkan-icd-loader' 'zlib')
 optdepends=('libpulse: game sound'
   'xdg-utils: the Open folder button'
