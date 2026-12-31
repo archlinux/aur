@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo-desktop-bin
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 pkgdesc='Desktop client for mcbtodo workspaces (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -15,13 +15,13 @@ options=('!strip' '!debug')
 _release="$url/releases/download/v$pkgver"
 source_x86_64=("mcbtodo-desktop-$pkgver-linux-x86_64.tar.gz::$_release/mcbtodo-desktop-linux-x86_64.tar.gz")
 source_aarch64=("mcbtodo-desktop-$pkgver-linux-aarch64.tar.gz::$_release/mcbtodo-desktop-linux-aarch64.tar.gz")
-sha256sums_x86_64=('a1895396f05e2464ef3ff1687b5f1973c87d75012c5a9490db1a5f0a1b4ad9de')
-sha256sums_aarch64=('2357e588fa56008bd1e4256006d5b8f5769593a77b8055bd1e5ac6eabaf8e9ab')
+sha256sums_x86_64=('aaf9adceba44d6eb6e94ebfd7c801f43da580eece246214d62ff4638203ad5da')
+sha256sums_aarch64=('60f65dad4e51731bdc78da0807907e57334e702ccf686b1ca286e094d4722247')
 
 check() {
   cd "$srcdir/usr"
   [[ $(./bin/mcbtodo-desktop --version) == "mcbtodo-desktop $pkgver" ]] &&
-    [[ $(./bin/mcbtodo-desktop --build-info) == '{"version":"0.17.0","sdk":"0.17.0","workspace_ipc":13,"workspace_contract":"segments-v2.plan-set-v2.vault-v1.errors-v1"}' ]] &&
+    [[ $(./bin/mcbtodo-desktop --build-info) == '{"version":"0.17.1","sdk":"0.17.1","workspace_ipc":13,"workspace_contract":"segments-v2.plan-set-v2.vault-v1.errors-v1"}' ]] &&
     [[ $(<share/doc/mcbtodo-desktop/requires.json) == '{
   "workspace_contract": "segments-v2.plan-set-v2.vault-v1.errors-v1",
   "workspace_ipc": 13
