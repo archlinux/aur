@@ -2,7 +2,7 @@
 
 pkgname=jfrog-cli-bin
 _pkgname=jfrog-cli
-pkgver=2.139.0
+pkgver=2.140.0
 pkgrel=1
 pkgdesc="Simple interface to Artifactory, Bintray and Mission Control"
 arch=(x86_64 i686 armv7h aarch64)
@@ -18,10 +18,10 @@ source_i686=("jf-${pkgver}-i686::$_source_base/$_pkgname-linux-386/jf")
 source_armv7h=("jf-${pkgver}-armv7h::$_source_base/$_pkgname-linux-arm/jf")
 source_aarch64=("jf-${pkgver}-aarch64::$_source_base/$_pkgname-linux-arm64/jf")
 
-sha256sums_x86_64=('4eb69688a6b29861bc6a97a8c15bea6455f8b4fef0d6dd6534852f26c969028d')
-sha256sums_i686=('59723b8d7805c9a4cee963affb0a06473bd2735bae6043f6f78e53e841f3c204')
-sha256sums_armv7h=('5ff62468f76ed6ebe8866303a10b3223263aa25c1497217ad0f1595464134e3a')
-sha256sums_aarch64=('3b693627018b2cb86e86f8bfd13374084bd67254f8e18ca8a9e2c960d3e98bc2')
+sha256sums_x86_64=('284ebdf42efa9876d19bbbdfb5cc41dd088bd50dfbdc3668dcf864abb6cf1b54')
+sha256sums_i686=('405fdf9f940bbc896489e3fff1c976656dbecaf8e31add19c86da881fbb07266')
+sha256sums_armv7h=('1d3539045a7f7889ae76d8ab482a0e7ee855780afe26d19e834a93e0b265ac34')
+sha256sums_aarch64=('5213b65c237dd1e143400853e6511da13d5c1a24501aaafa4d67c62dc26a95e9')
 
 noextract=("${source[@]%%::*}")
 
