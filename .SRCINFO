@@ -1,6 +1,6 @@
 pkgbase = biblioteq
 	pkgdesc = Qt application for library catalog and membership management
-	pkgver = 2026.10.31
+	pkgver = 2026.12.25
 	pkgrel = 1
 	url = https://textbrowser.github.io/biblioteq/
 	arch = x86_64
@@ -13,7 +13,8 @@ pkgbase = biblioteq
 	depends = yaz
 	depends = gcc-libs
 	optdepends = postgresql-libs: PostgreSQL database connectivity
-	source = biblioteq-2026.10.31.tar.gz::https://github.com/textbrowser/biblioteq/archive/2026.10.31.tar.gz
-	sha256sums = 9b171065463994e97cb06c48ce3d27d180073d425e12e6c0bd416501404f13f3
+	backup = opt/biblioteq/biblioteq.conf
+	source = biblioteq-2026.12.25.tar.gz::https://github.com/textbrowser/biblioteq/archive/2026.12.25.tar.gz
+	sha256sums = 9f0ad0ec46a51df98c5e6caa2ab43028a240bdd01e855551cde542f80af38edb
 
 pkgname = biblioteq

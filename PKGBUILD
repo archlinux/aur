@@ -1,7 +1,7 @@
 # Maintainer: Chris Charabaruk <chris [at] charabaruk [dot] net>
 
 pkgname=biblioteq
-pkgver=2026.10.31
+pkgver=2026.12.25
 pkgrel=1
 pkgdesc="Qt application for library catalog and membership management"
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('qt6-base'
 makedepends=('qt6-tools')
 optdepends=('postgresql-libs: PostgreSQL database connectivity')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/textbrowser/biblioteq/archive/$pkgver.tar.gz")
-sha256sums=('9b171065463994e97cb06c48ce3d27d180073d425e12e6c0bd416501404f13f3')
+sha256sums=('9f0ad0ec46a51df98c5e6caa2ab43028a240bdd01e855551cde542f80af38edb')
 backup=('opt/biblioteq/biblioteq.conf')
 
 build() {
