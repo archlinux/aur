@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=sara
-pkgver=0.13.0
+pkgver=0.13.1
 pkgrel=1
 pkgdesc='Architecture documents and requirements as an interconnected knowledge graph'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/sara-cli-v${pkgver}.tar.gz")
-sha256sums=('b871744a4420e727ea32999f5003e51b8683d897016bc7d72766ffa6c8f2e021')
+sha256sums=('62983118df3f3c75d5e36807bc55dd58d5dda35b2b9b6c00810046761923a28e')
 
 prepare() {
   cd "${pkgname}-sara-cli-v${pkgver}"
