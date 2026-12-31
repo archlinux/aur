@@ -19,6 +19,6 @@ pkgbase = polychromatic
 	depends = python-setproctitle
 	depends = qt6-svg
 	source = polychromatic-v0.9.9.tar.gz::https://github.com/polychromatic/polychromatic/archive/v0.9.9.tar.gz
-	sha512sums = 6fad75d51bbe5020a62e201b880e72e3591af3b8423935315f324a2b9ce6d4d7596c7b41f531d58d8ed85aeee561865fc866fb0b5a23eb019e12ad1b014ddf4f
+	sha512sums = 85914565a8a40e11b8d795b3630cf0d295ddae713080d78d4bc16d4230a8ed85cf30422d345e3b0568ed46bd9f464198cbc55be472f918e618fe322a71670c1b
 
 pkgname = polychromatic
