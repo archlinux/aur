@@ -3,7 +3,7 @@
 _pkgauthor=walles
 _pkgname=riff
 pkgname=${_pkgname}diff-bin
-pkgver=3.7.0
+pkgver=3.7.1
 pkgrel=1
 pkgdesc='A diff filter highlighting which line parts have changed'
 
@@ -24,9 +24,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-${_barch[0]}-linux")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-${_barch[1]}-linux")
 sha256sums=('8fe11bd57802035aa8be7cb7382edd1e5f7e53cc6d2ca078271b59b1f94bde26'
-            'fa622f9a15b96f5aebb65de430287cfaecb1bfd4ecae6ab5ce6b457c5964a307')
-sha256sums_x86_64=('279068ceb813670eed79b30145207f6d96776cec6764282a53e7313c8e4d477e')
-sha256sums_aarch64=('1acbe244b18a4d60b7ef5aafb5f8c538548817ab528c52bccabf27737e3698df')
+            '006cbc063998d53d7a80047c79d04d7f8dc65101eb13ec9e453ad784f3b03450')
+sha256sums_x86_64=('dc68604cf544b28618b391ab3f81b50b57d84b68da5c9fa77a70aedbb84c88ed')
+sha256sums_aarch64=('2438340c5f9ce647c06f5d7f515473cf51e4a626a1339d17a5bb81596fb3eff9')
 
 
 package() {
