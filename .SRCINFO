@@ -1,7 +1,7 @@
 pkgbase = stremio-web
 	pkgdesc = Stremio web client frontend
-	pkgver = 6.3.2
-	pkgrel = 2
+	pkgver = 6.3.3
+	pkgrel = 1
 	url = https://github.com/Stremio/stremio-web
 	arch = x86_64
 	license = GPL-2.0-only
@@ -10,7 +10,7 @@ pkgbase = stremio-web
 	makedepends = esbuild
 	makedepends = libatomic
 	depends = nodejs
-	source = stremio-web-6.3.2.tar.gz::https://github.com/Stremio/stremio-web/archive/refs/tags/v6.3.2.tar.gz
-	sha256sums = ac78cb2b82776559b462610b981f699967e8d795de5b17f8ca7fb1227d2f2b83
+	source = stremio-web-6.3.3.tar.gz::https://github.com/Stremio/stremio-web/archive/refs/tags/v6.3.3.tar.gz
+	sha256sums = 9a71569864ca05d7898b247cbf9615e93c0bd6294a0467869d13ab105a160ec2
 
 pkgname = stremio-web
