@@ -3,7 +3,7 @@
 
 pkgname=salam-bin
 _pkgname=salam
-pkgver=0.7.7
+pkgver=0.7.8
 pkgrel=1
 pkgdesc="General-purpose systems programming language with a built-in DSL (prebuilt binary)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -17,9 +17,9 @@ _url="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_url}/salam-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_url}/salam-${pkgver}-linux-aarch64.tar.gz")
 source_armv7h=("${pkgname}-${pkgver}-armv7h.tar.gz::${_url}/salam-${pkgver}-linux-armhf.tar.gz")
-sha256sums_x86_64=('0801471cd2a261385db4fbe8fedb80621915e0676dddbee5e14b6645ad5c265d')
-sha256sums_aarch64=('a8d901a448978287a4a3f2e1d36cfd187e66f671b8937648786ac82c2a2282b1')
-sha256sums_armv7h=('753a1e669fa65a7ec12efc186a255fa3408fb897ed102103f122eca9a28fac0d')
+sha256sums_x86_64=('c0f198572be0f8caab5b9df85d20b714bd678d7270ef194f3f0bf7d20b07c464')
+sha256sums_aarch64=('3a14593d9b6d6265c71f8fef4c0f1237243b406b999ced11e085fe6db8d06c76')
+sha256sums_armv7h=('126edbe7706d5e08fe070806c533ae145dfbf0f3a0109044941de3b089051e34')
 
 _srcdir() {
     case "$CARCH" in
