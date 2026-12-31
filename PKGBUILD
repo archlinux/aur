@@ -1,5 +1,5 @@
 pkgname=greetd-drmgreet-git
-pkgver=r41.gd021dc0156d7
+pkgver=r113.g0ba413a9c2b3
 pkgrel=1
 pkgdesc='DRM/KMS greeter for greetd'
 arch=('x86_64')
@@ -7,6 +7,7 @@ url='https://github.com/McbeEringi/drmgreet'
 license=('MIT')
 depends=('coreutils' 'fontconfig' 'glibc' 'greetd' 'libgcc' 'libglvnd' 'mesa' 'ttf-font')
 makedepends=('cargo' 'git' 'pkgconf')
+optdepends=('ttf-nerd-fonts-symbols: fallback glyphs for Nerd Fonts icons')
 provides=('drmgreet' 'drmgreet-git')
 conflicts=('drmgreet' 'drmgreet-git')
 source=("drmgreet::git+${url}.git#branch=main")
