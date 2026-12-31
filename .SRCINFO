@@ -1,6 +1,6 @@
 pkgbase = xlings-bin
 	pkgdesc = Universal package infrastructure with OS-like SubOS isolation (release binaries)
-	pkgver = 2026.12.31.2
+	pkgver = 2027.1.1.1
 	pkgrel = 1
 	url = https://github.com/openxlings/xlings
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = xlings-bin
 	license = Apache-2.0
 	optdepends = bubblewrap: kernel-enforced SubOS sandboxes
 	optdepends = passt: private networks (net=nat) for SubOS sandboxes
-	provides = xlings=2026.12.31.2
+	provides = xlings=2027.1.1.1
 	conflicts = xlings
 	options = !strip
 	options = !debug
-	source = https://github.com/openxlings/xlings/releases/download/v2026.12.31.2/xlings-2026.12.31.2-openkal-bundle.tar.gz
-	sha256sums = 0a367586958aad90297b93205e601c4dc775b0ff35d435aed5c495f8d0722218
+	source = https://github.com/openxlings/xlings/releases/download/v2027.1.1.1/xlings-2027.1.1.1-openkal-bundle.tar.gz
+	sha256sums = c4d43beab112719b7e578139e863db4d4a8d4b7980407e4ad3fc3983f598ff2d
 
 pkgname = xlings-bin
