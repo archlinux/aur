@@ -1,6 +1,6 @@
 pkgbase = gusco-bin
 	pkgdesc = An opinionated, orthodox file manager distilled from Commanders past, written in pure Go
-	pkgver = 1.10.4
+	pkgver = 1.10.5
 	pkgrel = 1
 	url = https://intestinate.com/gusco/
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = gusco-bin
 	provides = gusco
 	conflicts = gusco
 	options = !strip
-	source_x86_64 = gusco-x86_64-1.10.4.tgz::https://gitlab.com/intestinate/gusco/-/releases/v1.10.4/downloads/gusco-1.10.4-linux-amd64.tar.gz
-	sha256sums_x86_64 = 67b088cbd66faf524dbfa3a572ac53097eae6f6b2aa4fb5c7794b3d0f0a97d02
-	source_aarch64 = gusco-aarch64-1.10.4.tgz::https://gitlab.com/intestinate/gusco/-/releases/v1.10.4/downloads/gusco-1.10.4-linux-arm64.tar.gz
-	sha256sums_aarch64 = 626ef8da258540c5aa2358d1d4c32c52227f8ce28741f5d683e44db73f0be024
+	source_x86_64 = gusco-x86_64-1.10.5.tgz::https://gitlab.com/intestinate/gusco/-/releases/v1.10.5/downloads/gusco-1.10.5-linux-amd64.tar.gz
+	sha256sums_x86_64 = e77a5da549a12c64053abf0f6942a7a99d2ab55a0acdad0ca52131fc951115be
+	source_aarch64 = gusco-aarch64-1.10.5.tgz::https://gitlab.com/intestinate/gusco/-/releases/v1.10.5/downloads/gusco-1.10.5-linux-arm64.tar.gz
+	sha256sums_aarch64 = 5ca017f7cf3cb5c91f41b6e4fc83713c0b676bca01f0ee15c494d40cabb5cb47
 
 pkgname = gusco-bin
