@@ -1,14 +1,13 @@
 pkgbase = clash-party-bin
 	pkgdesc = :electron: Another Mihomo GUI.
 	pkgver = 2.0.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://clashparty.org/
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = asar
 	depends = electron43
-	depends = mihomo
 	optdepends = libappindicator: Allow clash-party to extend a menu via Ayatana indicators in Unity, KDE or Systray
 	optdepends = libayatana-appindicator
 	provides = clash-party=2.0.6
@@ -19,8 +18,8 @@ pkgbase = clash-party-bin
 	conflicts = clash-party-git
 	source = clash-party.js
 	source = clash-party.sh
-	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18
+	sha256sums = 4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f
 	source_aarch64 = clash-party-2.0.6-aarch64.deb::https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-arm64.deb
 	sha256sums_aarch64 = 6414c3cde0c422ac09be8671eb62b72ff078cd715a54f151b894940cda7cdaff
 	source_x86_64 = clash-party-2.0.6-x86_64.deb::https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-amd64.deb
