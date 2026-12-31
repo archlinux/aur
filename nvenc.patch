@@ -1,0 +1,761 @@
+diff -urN orig/src/CMakeLists.txt mod4/src/CMakeLists.txt
+--- orig/src/CMakeLists.txt	2026-12-01 09:42:31.000000000 +0200
++++ mod4/src/CMakeLists.txt	2026-12-31 15:55:37.385179062 +0200
+@@ -141,6 +141,7 @@
+                             gifencoder.cpp
+                             h264vaapiencoder.cpp
+                             libx264encoder.cpp
++                            nvencencoder.cpp
+                             libopenh264encoder.cpp
+                             libvpxencoder.cpp
+                             libvpxvp9encoder.cpp
+diff -urN orig/src/dmabufhandler.cpp mod4/src/dmabufhandler.cpp
+--- orig/src/dmabufhandler.cpp	2026-12-01 09:42:31.000000000 +0200
++++ mod4/src/dmabufhandler.cpp	2026-12-31 16:42:55.858353938 +0200
+@@ -4,6 +4,8 @@
+ #include "dmabufhandler.h"
+ #include "glhelpers.h"
+ #include "rendernodecontext_p.h"
++#include <QFile>
++#include <QFileInfo>
+ #include <fcntl.h>
+ #include <gbm.h>
+ #include <logging_dmabuf.h>
+@@ -159,6 +161,27 @@
+     }
+ }
+ 
++QByteArray DmaBufHandler::sessionNvidiaPciId()
++{
++    const auto node = RenderNodeResolver::resolveForCurrentSession().renderNode;
++    if (node.isEmpty())
++        return {};
++    const auto name = QFileInfo(QFile::decodeName(node)).fileName();
++    if (!name.startsWith(QStringLiteral("renderD")))
++        return {};
++    const auto path = QStringLiteral("/sys/class/drm/") + name + QStringLiteral("/device");
++    QFile vendor(path + QStringLiteral("/vendor"));
++    if (!vendor.open(QIODevice::ReadOnly) || vendor.readAll().trimmed().toLower() != "0x10de")
++        return {};
++    return QFileInfo(QFileInfo(path).canonicalFilePath()).fileName().toLatin1();
++}
++
++bool DmaBufHandler::makeCurrentForConversion()
++{
++    setupEgl();
++    return d->eglInitialized && eglMakeCurrent(d->egl.display, EGL_NO_SURFACE, EGL_NO_SURFACE, d->egl.context);
++}
++
+ bool DmaBufHandler::downloadFrame(QImage &qimage, const PipeWireFrame &frame)
+ {
+     Q_ASSERT(frame.dmabuf);
+diff -urN orig/src/dmabufhandler.h mod4/src/dmabufhandler.h
+--- orig/src/dmabufhandler.h	2026-12-01 09:42:31.000000000 +0200
++++ mod4/src/dmabufhandler.h	2026-12-31 16:42:55.854334676 +0200
+@@ -20,6 +20,8 @@
+     DmaBufHandler();
+     ~DmaBufHandler();
+ 
++    static QByteArray sessionNvidiaPciId();
++    bool makeCurrentForConversion();
+     bool downloadFrame(QImage &image, const PipeWireFrame &frame);
+ 
+ private:
+diff -urN orig/src/encoder.cpp mod4/src/encoder.cpp
+--- orig/src/encoder.cpp	2026-12-01 09:42:31.000000000 +0200
++++ mod4/src/encoder.cpp	2026-12-31 15:58:16.096392750 +0200
+@@ -88,7 +88,7 @@
+     int queued = 0;
+ 
+     for (;;) {
+-        if (auto result = av_buffersink_get_frame(m_outputFilter, frame); result < 0) {
++        if (auto result = nextFilteredFrame(frame); result < 0) {
+             if (result != AVERROR_EOF && result != AVERROR(EAGAIN)) {
+                 qCWarning(PIPEWIRERECORD_LOGGING) << "Failed receiving filtered frame:" << av_err2str(result);
+             }
+@@ -121,6 +121,11 @@
+     return std::make_pair(filtered, queued);
+ }
+ 
++int Encoder::nextFilteredFrame(AVFrame *frame)
++{
++    return av_buffersink_get_frame(m_outputFilter, frame);
++}
++
+ int Encoder::receivePacket()
+ {
+     auto packet = av_packet_alloc();
+@@ -254,8 +259,11 @@
+         avFrame->pts = m_produce->framePts(frame.presentationTimestamp);
+     }
+ 
+-    if (auto result = av_buffersrc_add_frame(m_inputFilter, avFrame); result < 0) {
++    const int result = av_buffersrc_add_frame(m_inputFilter, avFrame);
++    av_frame_free(&avFrame);
++    if (result < 0) {
+         qCWarning(PIPEWIRERECORD_LOGGING) << "Failed to submit frame for filtering";
++        return false;
+     }
+ 
+     return true;
+diff -urN orig/src/encoder_p.h mod4/src/encoder_p.h
+--- orig/src/encoder_p.h	2026-12-01 09:42:31.000000000 +0200
++++ mod4/src/encoder_p.h	2026-12-31 15:58:16.094275981 +0200
+@@ -111,6 +111,7 @@
+     void setColorRange(PipeWireBaseEncodedStream::ColorRange colorRange);
+ 
+ protected:
++    virtual int nextFilteredFrame(AVFrame *frame);
+     virtual AVDictionary *buildEncodingOptions();
+     void maybeLogOptions(AVDictionary *options);
+ 
+diff -urN orig/src/nvencencoder.cpp mod4/src/nvencencoder.cpp
+--- orig/src/nvencencoder.cpp	1970-01-01 02:00:00.000000000 +0200
++++ mod4/src/nvencencoder.cpp	2026-12-31 16:42:55.872184881 +0200
+@@ -0,0 +1,167 @@
++// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only
++#include "nvencencoder_p.h"
++#include "logging_record.h"
++
++#include <algorithm>
++#include <cmath>
++#include "nvencgpu_p.h"
++extern "C" {
++#include <libavfilter/buffersink.h>
++}
++
++using namespace Qt::StringLiterals;
++
++NvencEncoder::NvencEncoder(H264Profile profile, PipeWireProduce *produce, bool useGpu, int ordinal)
++    : SoftwareEncoder(produce)
++    , m_profile(profile)
++    , m_ordinal(ordinal)
++    , gpu(useGpu ? std::make_unique<NvencGpu>(m_dmaBufHandler, ordinal) : nullptr)
++{
++}
++
++int NvencEncoder::sessionDevice()
++{
++    const auto pci = DmaBufHandler::sessionNvidiaPciId();
++    if (pci.isEmpty() || !avcodec_find_encoder_by_name("h264_nvenc"))
++        return -1;
++    QLibrary driver(QStringLiteral("libcuda.so.1"));
++    const auto init = reinterpret_cast<tcuInit *>(driver.resolve("cuInit"));
++    const auto lookup = reinterpret_cast<tcuDeviceGetByPCIBusId *>(driver.resolve("cuDeviceGetByPCIBusId"));
++    CUdevice ordinal = -1;
++    if (!init || !lookup || init(0) != CUDA_SUCCESS || lookup(&ordinal, pci.constData()) != CUDA_SUCCESS)
++        return -1;
++    qCInfo(PIPEWIRERECORD_LOGGING) << "NVENC session GPU" << pci << "CUDA device" << ordinal;
++    return ordinal;
++}
++
++bool NvencEncoder::prepareDevice()
++{
++    return gpu && gpu->warmDevice();
++}
++
++bool NvencEncoder::initialize(const QSize &size)
++{
++    const auto *codec = avcodec_find_encoder_by_name("h264_nvenc");
++    if (!codec || size.isEmpty()) {
++        qCWarning(PIPEWIRERECORD_LOGGING) << "h264_nvenc unavailable or invalid size" << size;
++        return false;
++    }
++
++    auto *ctx = m_avCodecContext = avcodec_alloc_context3(codec);
++    if (!ctx) {
++        return false;
++    }
++    const bool full = m_colorRange == PipeWireBaseEncodedStream::ColorRange::Full;
++    ctx->width = size.width() + (size.width() & 1);
++    ctx->height = size.height() + (size.height() & 1);
++    ctx->pix_fmt = AV_PIX_FMT_YUV420P;
++    ctx->color_range = full ? AVCOL_RANGE_JPEG : AVCOL_RANGE_MPEG;
++    ctx->colorspace = AVCOL_SPC_BT709;
++    ctx->time_base = AVRational{1, 1000}; // PipeWireProduce supplies milliseconds.
++    const auto fps = m_produce->maxFramerate();
++    ctx->framerate = fps.numerator && fps.denominator ? AVRational{int(fps.numerator), int(fps.denominator)} : AVRational{60, 1};
++    ctx->max_b_frames = 0;
++    ctx->gop_size = 100;
++    ctx->bit_rate = 0;
++
++    if (gpu && !gpu->init(ctx))
++        return false;
++    const char *preset = qEnvironmentVariable("KPIPEWIRE_NVENC_PRESET") == u"p4" ? "p4" : "p2";
++    const int cq = m_quality ? std::clamp(30 - int(std::lround(*m_quality * 0.14)), 16, 30) : 21;
++
++    AVDictionary *opts = nullptr;
++    if (!gpu && m_ordinal >= 0)
++        av_dict_set_int(&opts, "gpu", m_ordinal, 0);
++    av_dict_set(&opts, "preset", preset, 0);
++    av_dict_set(&opts, "profile", m_profile == H264Profile::Baseline ? "baseline" : "main", 0);
++    av_dict_set(&opts, "rc", "vbr", 0);
++    av_dict_set_int(&opts, "cq", cq, 0);
++    // Keep the encoder delay below the producer's limited pending-frame queue.
++    av_dict_set(&opts, "tune", "ll", 0);
++    av_dict_set(&opts, "zerolatency", "1", 0);
++    av_dict_set(&opts, "rc-lookahead", "0", 0);
++    av_dict_set(&opts, "delay", "0", 0);
++    const int result = avcodec_open2(ctx, codec, &opts);
++    av_dict_free(&opts);
++    if (result < 0) {
++        qCWarning(PIPEWIRERECORD_LOGGING) << "h264_nvenc open failed:" << av_err2str(result);
++        return false;
++    }
++
++    // One RGB -> YUV conversion. Pad odd rectangular selections to even dimensions.
++    m_filterGraphToParse = u"scale=out_color_matrix=bt709:out_range=%1,format=yuv420p,pad=ceil(iw/2)*2:ceil(ih/2)*2"_s
++                               .arg(full ? u"full"_s : u"limited"_s);
++    if (gpu)
++        m_filterGraphToParse.replace(u"yuv420p"_s, u"nv12"_s);
++    if (!createFilterGraph(size)) {
++        return false;
++    }
++    if (gpu && qEnvironmentVariable("KPIPEWIRE_NVENC_WARMUP") != u"0") {
++        tryGL = gpu->warmSurface(ctx);
++        qCInfo(PIPEWIRERECORD_LOGGING) << "NVENC warmup" << (tryGL ? "ready" : "failed; CPU conversion");
++    }
++    qCInfo(PIPEWIRERECORD_LOGGING) << "NVENC active: h264_nvenc" << size << preset << "CQ" << cq << (gpu ? "CUDA frames" : "CPU conversion");
++    return true;
++}
++
++NvencEncoder::~NvencEncoder()
++{
++    for (auto *frame : ready)
++        av_frame_free(&frame);
++    if (gpu)
++        qCInfo(PIPEWIRERECORD_LOGGING) << "NVENC conversion totals: GPU" << converted << "CPU" << uploaded;
++}
++
++bool NvencEncoder::filterFrame(const PipeWireFrame &frame)
++{
++    if (!gpu)
++        return SoftwareEncoder::filterFrame(frame);
++
++    AVFrame *dst = av_frame_alloc();
++    auto cleanup = qScopeGuard([&] { av_frame_free(&dst); });
++    if (!dst || av_hwframe_get_buffer(m_avCodecContext->hw_frames_ctx, dst, 0) < 0)
++        return false;
++    if (!frame.dmabuf && !frame.dataFrame)
++        return false;
++    if (tryGL && gpu->convert(frame, dst, m_colorRange == PipeWireBaseEncodedStream::ColorRange::Full)) {
++        if (frame.presentationTimestamp)
++            dst->pts = m_produce->framePts(frame.presentationTimestamp);
++        if (++converted == 1)
++            qCInfo(PIPEWIRERECORD_LOGGING) << "GPU conversion active:" << (frame.dmabuf ? "DMA-BUF" : "RAM") << "-> GL BT.709 NV12 -> CUDA -> NVENC";
++    } else {
++        if (tryGL) {
++            qCWarning(PIPEWIRERECORD_LOGGING) << "GPU conversion failed; using CPU conversion";
++            tryGL = false;
++        }
++        if (!SoftwareEncoder::filterFrame(frame))
++            return false;
++        AVFrame *cpu = av_frame_alloc();
++        auto release = qScopeGuard([&] { av_frame_free(&cpu); });
++        if (!cpu || av_buffersink_get_frame(m_outputFilter, cpu) < 0 || av_hwframe_transfer_data(dst, cpu, 0) < 0) {
++            qCWarning(PIPEWIRERECORD_LOGGING) << "NVENC fallback upload failed";
++            return false;
++        }
++        dst->pts = cpu->pts;
++        if (++uploaded == 1)
++            qCInfo(PIPEWIRERECORD_LOGGING) << "CPU conversion + CUDA upload";
++    }
++    dst->color_range = m_avCodecContext->color_range;
++    dst->colorspace = AVCOL_SPC_BT709;
++    std::lock_guard lock(queueLock);
++    ready.push_back(dst);
++    dst = nullptr;
++    return true;
++}
++
++int NvencEncoder::nextFilteredFrame(AVFrame *frame)
++{
++    if (!gpu)
++        return Encoder::nextFilteredFrame(frame);
++    std::lock_guard lock(queueLock);
++    if (ready.empty())
++        return AVERROR(EAGAIN);
++    av_frame_move_ref(frame, ready.front());
++    av_frame_free(&ready.front());
++    ready.pop_front();
++    return 0;
++}
+diff -urN orig/src/nvencencoder_p.h mod4/src/nvencencoder_p.h
+--- orig/src/nvencencoder_p.h	1970-01-01 02:00:00.000000000 +0200
++++ mod4/src/nvencencoder_p.h	2026-12-31 16:42:55.865050606 +0200
+@@ -0,0 +1,27 @@
++// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only
++#pragma once
++
++#include "encoder_p.h"
++
++#include <deque>
++class NvencGpu;
++class NvencEncoder final : public SoftwareEncoder
++{
++public:
++    NvencEncoder(H264Profile profile, PipeWireProduce *produce, bool gpu, int ordinal);
++    static int sessionDevice();
++    ~NvencEncoder() override;
++    bool prepareDevice();
++    bool filterFrame(const PipeWireFrame &frame) override;
++    int nextFilteredFrame(AVFrame *frame) override;
++    bool initialize(const QSize &size) override;
++
++private:
++    const H264Profile m_profile;
++    const int m_ordinal;
++    std::unique_ptr<NvencGpu> gpu;
++    std::mutex queueLock;
++    std::deque<AVFrame *> ready;
++    bool tryGL = true;
++    int64_t converted = 0, uploaded = 0;
++};
+diff -urN orig/src/nvencgpu_p.h mod4/src/nvencgpu_p.h
+--- orig/src/nvencgpu_p.h	1970-01-01 02:00:00.000000000 +0200
++++ mod4/src/nvencgpu_p.h	2026-12-31 16:42:55.874639811 +0200
+@@ -0,0 +1,274 @@
++// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only
++#pragma once
++#include "glhelpers.h"
++#include "logging_record.h"
++#include <epoxy/gl.h>
++#include <QLibrary>
++#include <QScopeGuard>
++#include <ffnvcodec/dynlink_cuda.h>
++extern "C" {
++#include <libavutil/hwcontext.h>
++#include <libavutil/hwcontext_cuda.h>
++}
++
++// Each invocation writes four luma samples and one interleaved CbCr pair.
++// GL row zero maps to the first recorded scanline, as in downloadFrame().
++static constexpr char convertShader[] = R"GLSL(#version 430 core
++layout(local_size_x=16, local_size_y=16) in;
++layout(binding=0) uniform sampler2D src;
++layout(binding=1,r8ui) writeonly uniform uimage2D dst;
++uniform bool fullRange;
++const vec3 weights = vec3(.2126,.7152,.0722);
++void putByte(ivec2 p,float v) {
++    imageStore(dst,p,uvec4(uint(clamp(v+0.5,0.,255.)),0u,0u,0u));
++}
++void main() {
++    ivec2 p=ivec2(gl_GlobalInvocationID.xy)*2;
++    ivec2 dim=textureSize(src,0);
++    if(any(greaterThanEqual(p,dim))) return;
++    vec3 rgb=vec3(0.);
++    for(int y=0;y<2;++y) for(int x=0;x<2;++x) {
++        ivec2 pos=p+ivec2(x,y);
++        vec3 c=texelFetch(src,pos,0).rgb;
++        rgb+=c*.25;
++        float l=dot(weights,c);
++        putByte(pos,fullRange?255.*l:16.+219.*l);
++    }
++    float l=dot(weights,rgb);
++    float k=fullRange?255.:224.;
++    ivec2 uv=ivec2(p.x,dim.y+p.y/2);
++    putByte(uv,128.+k*(rgb.b-l)/1.8556);
++    putByte(uv+ivec2(1,0),128.+k*(rgb.r-l)/1.5748);
++}
++)GLSL";
++
++class NvencGpu
++{
++    QLibrary driver{QStringLiteral("libcuda.so.1")};
++    tcuCtxPushCurrent_v2 *push = nullptr;
++    tcuCtxPopCurrent_v2 *pop = nullptr;
++    tcuGraphicsGLRegisterImage *reg = nullptr;
++    tcuGraphicsUnregisterResource *unreg = nullptr;
++    tcuGraphicsMapResources *map = nullptr;
++    tcuGraphicsUnmapResources *unmap = nullptr;
++    tcuGraphicsSubResourceGetMappedArray *array = nullptr;
++    tcuMemcpy2D_v2 *copy = nullptr;
++    CUgraphicsResource resource = nullptr;
++    CUcontext context = nullptr;
++    AVBufferRef *device = nullptr;
++    GLint rangeLocation = -1;
++    GLuint program = 0, output = 0, staging = 0;
++    DmaBufHandler &handler;
++    const QByteArray cudaDevice;
++
++    bool check(CUresult r, const char *step)
++    {
++        if (r == CUDA_SUCCESS)
++            return true;
++        qCWarning(PIPEWIRERECORD_LOGGING) << step << "CUDA error" << int(r);
++        return false;
++    }
++
++    bool buildShader()
++    {
++        if (program)
++            return rangeLocation >= 0;
++        if (epoxy_gl_version() < 43)
++            return false;
++        GLuint shader = glCreateShader(GL_COMPUTE_SHADER);
++        auto release = qScopeGuard([&] { glDeleteShader(shader); });
++        const char *source = convertShader;
++        glShaderSource(shader, 1, &source, nullptr);
++        glCompileShader(shader);
++        GLint ok = 0;
++        glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);
++        if (!ok) {
++            char log[1024] = {};
++            glGetShaderInfoLog(shader, sizeof(log), nullptr, log);
++            qCWarning(PIPEWIRERECORD_LOGGING) << log;
++            return false;
++        }
++        program = glCreateProgram();
++        glAttachShader(program, shader);
++        glLinkProgram(program);
++        glGetProgramiv(program, GL_LINK_STATUS, &ok);
++        if (!ok)
++            return false;
++        rangeLocation = glGetUniformLocation(program, "fullRange");
++        return rangeLocation >= 0;
++    }
++
++    bool setup(const QSize size)
++    {
++        if (!buildShader())
++            return false;
++        glGenTextures(1, &output);
++        glBindTexture(GL_TEXTURE_2D, output);
++        glTexStorage2D(GL_TEXTURE_2D, 1, GL_R8UI, size.width(), size.height() * 3 / 2);
++        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
++        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
++        return glGetError() == GL_NO_ERROR && check(reg(&resource, output, GL_TEXTURE_2D, CU_GRAPHICS_REGISTER_FLAGS_READ_ONLY), "GL register");
++    }
++
++public:
++    NvencGpu(DmaBufHandler &h, int ordinal) : handler(h), cudaDevice(QByteArray::number(ordinal)) {}
++    ~NvencGpu()
++    {
++        auto release = qScopeGuard([&] { av_buffer_unref(&device); });
++        if (!output && !program)
++            return;
++        if (!handler.makeCurrentForConversion())
++            return;
++        if (resource && push(context) == CUDA_SUCCESS) {
++            unreg(resource);
++            CUcontext old;
++            pop(&old);
++        }
++        glUseProgram(0);
++        glDeleteTextures(1, &staging);
++        glDeleteTextures(1, &output);
++        glDeleteProgram(program);
++    }
++
++    bool prepare()
++    {
++        if (device)
++            return true;
++#define LOAD(member, symbol) member = reinterpret_cast<decltype(member)>(driver.resolve(symbol)); if (!member) return false
++        LOAD(push, "cuCtxPushCurrent_v2");
++        LOAD(pop, "cuCtxPopCurrent_v2");
++        LOAD(reg, "cuGraphicsGLRegisterImage");
++        LOAD(unreg, "cuGraphicsUnregisterResource");
++        LOAD(map, "cuGraphicsMapResources");
++        LOAD(unmap, "cuGraphicsUnmapResources");
++        LOAD(array, "cuGraphicsSubResourceGetMappedArray");
++        LOAD(copy, "cuMemcpy2D_v2");
++#undef LOAD
++        return av_hwdevice_ctx_create(&device, AV_HWDEVICE_TYPE_CUDA, cudaDevice.constData(), nullptr, 0) >= 0;
++    }
++
++    bool warmDevice()
++    {
++        return prepare() && handler.makeCurrentForConversion() && buildShader();
++    }
++
++    bool init(AVCodecContext *ctx)
++    {
++        if (!prepare())
++            return false;
++        ctx->hw_frames_ctx = av_hwframe_ctx_alloc(device);
++        if (!ctx->hw_frames_ctx)
++            return false;
++        auto *pool = reinterpret_cast<AVHWFramesContext *>(ctx->hw_frames_ctx->data);
++        pool->format = AV_PIX_FMT_CUDA;
++        pool->sw_format = AV_PIX_FMT_NV12;
++        pool->width = ctx->width;
++        pool->height = ctx->height;
++        if (av_hwframe_ctx_init(ctx->hw_frames_ctx) < 0)
++            return false;
++        context = static_cast<AVCUDADeviceContext *>(pool->device_ctx->hwctx)->cuda_ctx;
++        ctx->pix_fmt = AV_PIX_FMT_CUDA;
++        return true;
++    }
++
++    bool warmSurface(AVCodecContext *ctx)
++    {
++        AVFrame *frame = av_frame_alloc();
++        auto cleanup = qScopeGuard([&] { av_frame_free(&frame); });
++        if (!frame || av_hwframe_get_buffer(ctx->hw_frames_ctx, frame, 0) < 0)
++            return false;
++        // Run the real conversion and CUDA map once, but never queue the
++        // scratch frame. Neither the recording epoch nor the muxer is touched.
++        return convert(PipeWireFrame{}, frame, ctx->color_range == AVCOL_RANGE_JPEG, true);
++    }
++
++    bool convert(const PipeWireFrame &frame, AVFrame *dest, bool full, bool warm = false)
++    {
++        const QSize size(dest->width, dest->height);
++        if (!handler.makeCurrentForConversion() || !check(push(context), "push"))
++            return false;
++        auto leave = qScopeGuard([&] { glUseProgram(0); CUcontext old; pop(&old); });
++        glActiveTexture(GL_TEXTURE0);
++        if (!resource && !setup(size))
++            return false;
++        const EGLDisplay display = eglGetCurrentDisplay();
++        EGLImageKHR image = EGL_NO_IMAGE_KHR;
++        GLuint input = 0;
++        auto cleanup = qScopeGuard([&] {
++            glDeleteTextures(1, &input);
++            if (image != EGL_NO_IMAGE_KHR)
++                eglDestroyImageKHR(display, image);
++        });
++        if (warm) {
++            glGenTextures(1, &input);
++            glBindTexture(GL_TEXTURE_2D, input);
++            glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, size.width(), size.height());
++            if (epoxy_gl_version() >= 44)
++                glClearTexImage(input, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
++        } else if (frame.dmabuf) {
++            if (frame.dmabuf->width != size.width() || frame.dmabuf->height != size.height())
++                return false;
++            image = GLHelpers::createImage(display, *frame.dmabuf, PipeWireSourceStream::spaVideoFormatToDrmFormat(frame.format), size, nullptr);
++            if (image == EGL_NO_IMAGE_KHR)
++                return false;
++            glGenTextures(1, &input);
++            glBindTexture(GL_TEXTURE_2D, input);
++            glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, image);
++        } else if (frame.dataFrame) {
++            // Shared-memory sources still benefit from shader conversion.
++            const QImage src = frame.dataFrame->toImage();
++            if (src.isNull() || src.size() != size || src.bytesPerLine() % 4)
++                return false;
++            GLenum format;
++            switch (src.format()) {
++            case QImage::Format_ARGB32:
++            case QImage::Format_RGB32:
++            case QImage::Format_ARGB32_Premultiplied:
++                format = GL_BGRA;
++                break;
++            case QImage::Format_RGBA8888:
++            case QImage::Format_RGBX8888:
++            case QImage::Format_RGBA8888_Premultiplied:
++                format = GL_RGBA;
++                break;
++            default:
++                return false;
++            }
++            if (!staging) {
++                glGenTextures(1, &staging);
++                glBindTexture(GL_TEXTURE_2D, staging);
++                glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, size.width(), size.height());
++            }
++            glBindTexture(GL_TEXTURE_2D, staging);
++            glPixelStorei(GL_UNPACK_ROW_LENGTH, src.bytesPerLine()/4);
++            glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, size.width(), size.height(), format, GL_UNSIGNED_BYTE, src.constBits());
++            glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
++        } else {
++            return false;
++        }
++        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
++        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
++        glUseProgram(program);
++        glUniform1i(rangeLocation, full);
++        glBindImageTexture(1, output, 0, GL_FALSE, 0, GL_WRITE_ONLY, GL_R8UI);
++        glDispatchCompute((size.width()+31)/32, (size.height()+31)/32, 1);
++        glMemoryBarrier(GL_SHADER_IMAGE_ACCESS_BARRIER_BIT | GL_TEXTURE_UPDATE_BARRIER_BIT);
++        if (glGetError() != GL_NO_ERROR || !check(map(1, &resource, nullptr), "map"))
++            return false;
++        CUDA_MEMCPY2D region{};
++        region.srcMemoryType = CU_MEMORYTYPE_ARRAY;
++        region.dstMemoryType = CU_MEMORYTYPE_DEVICE;
++        region.WidthInBytes = size.width();
++        bool ok = check(array(&region.srcArray, resource, 0, 0), "array");
++        // Copy both planes into an FFmpeg-owned CUDA frame. The producer
++        // can then recycle its DMA-BUF while NVENC still owns this frame.
++        for (int plane = 0; ok && plane < 2; ++plane) {
++            region.srcY = plane ? size.height() : 0;
++            region.Height = plane ? size.height()/2 : size.height();
++            region.dstDevice = reinterpret_cast<CUdeviceptr>(dest->data[plane]);
++            region.dstPitch = dest->linesize[plane];
++            ok = check(copy(&region), "device copy");
++        }
++        return check(unmap(1, &resource, nullptr), "unmap") && ok;
++    }
++};
+diff -urN orig/src/nvencpace_p.h mod4/src/nvencpace_p.h
+--- orig/src/nvencpace_p.h	1970-01-01 02:00:00.000000000 +0200
++++ mod4/src/nvencpace_p.h	2026-12-31 16:12:35.697809924 +0200
+@@ -0,0 +1,33 @@
++// SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only
++#pragma once
++#include <algorithm>
++#include <cstdint>
++
++// Track the remaining fractional millisecond in units of 1/n ms.
++// Floor only the deadline, never the frame rate. Rebase after idle gaps.
++struct NvencPace {
++    int64_t due = -1;
++    uint64_t remainder = 0;
++    bool early(int64_t pts, int64_t previous, unsigned n, unsigned d) const
++    {
++        if (previous < 0)
++            return false;
++        if (pts <= previous)
++            return true;
++        if (!n || !d)
++            return false;
++        return pts < due || uint64_t(pts - previous) < (1000ULL * d) / n;
++    }
++    void accepted(int64_t pts, unsigned n, unsigned d)
++    {
++        if (!n || !d) {
++            *this = {};
++            return;
++        }
++        if (pts > due)
++            remainder = 0;
++        const uint64_t ticks = 1000ULL * d + remainder;
++        due = pts + int64_t(ticks / n);
++        remainder = ticks % n;
++    }
++};
+diff -urN orig/src/pipewireproduce.cpp mod4/src/pipewireproduce.cpp
+--- orig/src/pipewireproduce.cpp	2026-12-01 09:42:31.000000000 +0200
++++ mod4/src/pipewireproduce.cpp	2026-12-31 16:42:55.878518041 +0200
+@@ -28,6 +28,7 @@
+ #include "libvpxvp9encoder_p.h"
+ #include "libwebpencoder_p.h"
+ #include "libx264encoder_p.h"
++#include "nvencencoder_p.h"
+ #include "pipewireaudiosourcestream_p.h"
+ 
+ #include "logging_frame_statistics.h"
+@@ -100,7 +101,24 @@
+     // parameters that require the correct usage hint to be set. So use the
+     // insufficient check to set the hint, assuming that we still get a working
+     // stream when we use the wrong hint with software encoding.
+-    m_stream->setUsageHint(Encoder::supportsHardwareEncoding() ? PipeWireSourceStream::UsageHint::EncodeHardware
++    // NVENC imports sampleable EGL textures. Do not restrict the modifier
++    // list to VA-API, which can be decode-only on NVIDIA.
++    const auto forced = qEnvironmentVariable("KPIPEWIRE_FORCE_ENCODER");
++    const bool h264 = m_encoderType == PipeWireBaseEncodedStream::H264Main || m_encoderType == PipeWireBaseEncodedStream::H264Baseline;
++    // Resolve only the active EGL session device. A dormant NVIDIA dGPU
++    // must not change the default on a hybrid Intel/AMD session.
++    const bool autoNv = forced.isNull() && qEnvironmentVariable("KPIPEWIRE_NVENC_AUTO") != u"0";
++    if (h264 && (autoNv || forced == u"h264_nvenc"))
++        m_nvOrdinal = NvencEncoder::sessionDevice();
++    const bool glInput = h264 && qEnvironmentVariable("KPIPEWIRE_NVENC_GPU") != u"0"
++        && (forced == u"h264_nvenc" || (autoNv && m_nvOrdinal >= 0));
++    if (glInput && qEnvironmentVariable("KPIPEWIRE_NVENC_WARMUP") != u"0") {
++        const auto profile = m_encoderType == PipeWireBaseEncodedStream::H264Baseline ? Encoder::H264Profile::Baseline : Encoder::H264Profile::Main;
++        auto candidate = std::make_unique<NvencEncoder>(profile, this, true, std::max(0, m_nvOrdinal));
++        if (candidate->prepareDevice())
++            m_warmEncoder = std::move(candidate);
++    }
++    m_stream->setUsageHint(!glInput && Encoder::supportsHardwareEncoding() ? PipeWireSourceStream::UsageHint::EncodeHardware
+                                                                : PipeWireSourceStream::UsageHint::EncodeSoftware);
+     bool created = false;
+     if (m_objectSerial != quint64(-1)) {
+@@ -136,6 +154,8 @@
+ void PipeWireProduce::setMaxFramerate(const Fraction &framerate)
+ {
+     m_maxFramerate = framerate;
++    m_frameRate = framerate;
++    m_nvPace = {};
+ 
+     if (m_stream) {
+         m_stream->setMaxFramerate(framerate);
+@@ -716,7 +736,10 @@
+     auto pts = framePts(frame.presentationTimestamp);
+     // Always accept the first frame: it carries the initial screen content
+     // and, for a static screen, may be the only frame ever delivered.
+-    if (m_previousPts >= 0) {
++    if (m_useNvPace) {
++        if (m_nvPace.early(pts, m_previousPts, m_maxFramerate.numerator, m_maxFramerate.denominator))
++            return;
++    } else if (m_previousPts >= 0) {
+         if (pts <= m_previousPts) {
+             return;
+         }
+@@ -752,6 +775,8 @@
+ 
+     m_pendingFilterFrames++;
+     m_previousPts = pts;
++    if (m_useNvPace)
++        m_nvPace.accepted(pts, m_maxFramerate.numerator, m_maxFramerate.denominator);
+ 
+     m_passthroughCondition.notify_all();
+ }
+@@ -808,6 +833,8 @@
+ 
+ std::unique_ptr<Encoder> PipeWireProduce::makeEncoder()
+ {
++    m_useNvPace = false;
++    m_nvPace = {};
+     auto forcedEncoder = qEnvironmentVariable("KPIPEWIRE_FORCE_ENCODER");
+     if (!forcedEncoder.isNull()) {
+         qCWarning(PIPEWIRERECORD_LOGGING) << "Forcing encoder to" << forcedEncoder;
+@@ -820,6 +847,34 @@
+     case PipeWireBaseEncodedStream::H264Main: {
+         auto profile = m_encoderType == PipeWireBaseEncodedStream::H264Baseline ? Encoder::H264Profile::Baseline : Encoder::H264Profile::Main;
+ 
++        // Preserve strict explicit overrides. Automatic mode can fall back.
++        const bool automatic = forcedEncoder.isNull() && m_nvOrdinal >= 0
++            && qEnvironmentVariable("KPIPEWIRE_NVENC_AUTO") != u"0";
++        if (automatic || forcedEncoder == u"h264_nvenc") {
++            for (bool gpu : {true, false}) {
++                if (gpu && (size.width() % 2 || size.height() % 2 || qEnvironmentVariable("KPIPEWIRE_NVENC_GPU") == u"0"))
++                    continue;
++                std::unique_ptr<Encoder> encoder;
++                if (gpu && m_warmEncoder)
++                    encoder = std::move(m_warmEncoder);
++                else
++                    encoder = std::make_unique<NvencEncoder>(profile, this, gpu, std::max(0, m_nvOrdinal));
++                if (setupEncoder(encoder.get(), size)) {
++                    m_useNvPace = qEnvironmentVariable("KPIPEWIRE_NVENC_PACING") != u"0";
++                    if (m_useNvPace && m_frameRate.numerator && m_frameRate.denominator)
++                        m_maxFramerate = m_frameRate;
++                    qCInfo(PIPEWIRERECORD_LOGGING) << "NVENC fractional pacing" << m_useNvPace << m_maxFramerate.numerator << "/" << m_maxFramerate.denominator;
++                    return encoder;
++                }
++                if (gpu)
++                    qCWarning(PIPEWIRERECORD_LOGGING) << "CUDA init failed; retrying NVENC with CPU conversion";
++            }
++            if (!automatic) {
++                return nullptr;
++            }
++            qCWarning(PIPEWIRERECORD_LOGGING) << "NVENC initialization failed; trying standard KPipeWire encoders";
++        }
++
+         if (forcedEncoder.isNull() || forcedEncoder == u"h264_vaapi") {
+             auto encoder = std::make_unique<H264VAAPIEncoder>(profile, this);
+             if (setupEncoder(encoder.get(), size)) {
+diff -urN orig/src/pipewireproduce_p.h mod4/src/pipewireproduce_p.h
+--- orig/src/pipewireproduce_p.h	2026-12-01 09:42:31.000000000 +0200
++++ mod4/src/pipewireproduce_p.h	2026-12-31 16:42:55.874743307 +0200
+@@ -7,6 +7,7 @@
+ #pragma once
+ 
+ #include <QObject>
++#include "nvencpace_p.h"
+ #include <epoxy/egl.h>
+ 
+ extern "C" {
+@@ -171,6 +172,10 @@
+     PipeWireBaseEncodedStream::Encoder m_encoderType;
+     QByteArray m_encoderName;
+     std::unique_ptr<Encoder> m_encoder;
++    std::unique_ptr<Encoder> m_warmEncoder;
++    NvencPace m_nvPace;
++    bool m_useNvPace = false;
++    int m_nvOrdinal = -1;
+     // The source size the current encoder was created for, used to detect
+     // mid-stream resizes that require rebuilding the encoder.
+     QSize m_encoderSize;

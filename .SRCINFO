@@ -1,0 +1,31 @@
+pkgbase = kpipewire-nvenc
+	pkgdesc = KPipeWire with automatic NVIDIA H.264 NVENC, GPU color conversion and fractional frame pacing
+	pkgver = 6.8.4
+	pkgrel = 4
+	url = https://invent.kde.org/plasma/kpipewire
+	arch = x86_64
+	license = LGPL-2.0-or-later
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = ffnvcodec-headers
+	depends = ffmpeg
+	depends = glibc
+	depends = kcoreaddons
+	depends = ki18n
+	depends = libdrm
+	depends = libepoxy
+	depends = libpipewire
+	depends = libstdc++
+	depends = libva
+	depends = mesa
+	depends = qt6-base
+	depends = qt6-declarative
+	optdepends = nvidia-utils: NVIDIA NVENC runtime
+	provides = kpipewire=6.8.4-4
+	conflicts = kpipewire
+	source = https://download.kde.org/stable/plasma/6.8.4/kpipewire-6.8.4.tar.xz
+	source = nvenc.patch
+	sha256sums = 46ac2f7ddb4e2b4ea7580174cc52341b0702904a4e40edfc6e3aad5d859f52ce
+	sha256sums = 95e37c4c7448183b7952d72fff85727ce211849f1fd3874f45d7042aac040f1a
+
+pkgname = kpipewire-nvenc
