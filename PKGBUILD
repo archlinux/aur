@@ -8,6 +8,7 @@ _pkgname=linutil
 pkgname="$_pkgname-git"
 pkgver=2026.11.14+rc20db8be
 pkgrel=1
+epoch=1
 pkgdesc="Distro-agnostic toolbox designed to simplify everyday Linux tasks"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ChrisTitusTech/$_pkgname"
@@ -15,7 +16,7 @@ license=('MIT')
 source=("git+$url")
 sha256sums=('SKIP')
 makedepends=('cargo')
-depends=('git' 'pacman' 'gcc-libs' 'glibc')
+depends=('git' 'pacman' 'libgcc' 'glibc')
 optdepends=('ttf-nerd-fonts-symbols: symbols and icons')
 options=('!lto')
 conflicts=("$_pkgname")
@@ -23,7 +24,7 @@ provides=("$_pkgname")
 
 pkgver() {
   cd "$_pkgname"
-  echo "$(git describe --tags --abbrev=0)+r$(git rev-parse --short HEAD)"
+  git describe --long --tags --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
