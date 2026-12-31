@@ -2,12 +2,12 @@
 
 _pkgname=renovate
 pkgname="${_pkgname}-git"
-pkgver=44.244.2.r3.gb005ee4
+pkgver=45.60.4.r1.g613ae14
 pkgrel=1
 pkgdesc="Automated dependency update tool (git-latest)"
 arch=('any')
 depends=('nodejs>=24.11.0' 'nodejs<27')
-makedepends=('git' 'pnpm' 'semver')
+makedepends=('git' 'libatomic' 'pnpm' 'semver')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 url="https://github.com/renovatebot/renovate"
