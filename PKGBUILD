@@ -1,5 +1,5 @@
 pkgname=ww-manager
-pkgver=2.5.7
+pkgver=2.5.8
 pkgrel=1
 pkgdesc="ww-manager (A Wuthering Waves CLI Manager)"
 arch=('any')
@@ -13,8 +13,8 @@ depends=(
   'python-prompt_toolkit'
 )
 makedepends=('python-build' 'python-installer' 'python-hatchling')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/timetetng/wutheringwaves-cli-manager/archive/refs/tags/v2.5.7.tar.gz")
-sha256sums=('f375a70736c2c2a0af8af171bee69c6fa6c550da7c97bb3798b8aac5b25a2a3f')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/timetetng/wutheringwaves-cli-manager/archive/refs/tags/v2.5.8.tar.gz")
+sha256sums=('13f60c1eec2c68aab4bff4fe11ae6818ba821811610c83162e68aa53d0d54fb7')
 
 build() {
   cd "${srcdir}/wutheringwaves-cli-manager-$pkgver"
