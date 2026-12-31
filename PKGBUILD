@@ -2,7 +2,7 @@
 
 pkgname=vercel-node
 _pkgname=vercel
-pkgver=69.11.0
+pkgver=69.12.0
 pkgrel=1
 pkgdesc='Command-line interface for Vercel'
 # Native payloads are available for x86_64 and aarch64. Add architectures
@@ -18,7 +18,7 @@ conflicts=('vercel')
 options=('!strip' '!debug')
 source=("${_pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_pkgname}/-/${_pkgname}-${pkgver}.tgz")
 noextract=("${_pkgname}-${pkgver}.tgz")
-sha256sums=('a14e00981f1bed94438b721678d7a4b16486b7399cc3383ca22335200b6b33c3')
+sha256sums=('340aca05e4ebd671f7c5c23054a18bc7b1e2ff28051fd4f6871ca68fea438106')
 
 package() {
     local _stagedir="${srcdir}/${_pkgname}-${pkgver}-stage"

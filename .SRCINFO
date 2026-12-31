@@ -1,6 +1,6 @@
 pkgbase = vercel-node
 	pkgdesc = Command-line interface for Vercel
-	pkgver = 69.11.0
+	pkgver = 69.12.0
 	pkgrel = 1
 	url = https://vercel.com
 	arch = x86_64
@@ -11,12 +11,12 @@ pkgbase = vercel-node
 	depends = glibc
 	depends = gcc-libs
 	optdepends = python: local runtime emulation for @vercel/python and @vercel/fun
-	provides = vercel=69.11.0
+	provides = vercel=69.12.0
 	conflicts = vercel
-	noextract = vercel-69.11.0.tgz
+	noextract = vercel-69.12.0.tgz
 	options = !strip
 	options = !debug
-	source = vercel-69.11.0.tgz::https://registry.npmjs.org/vercel/-/vercel-69.11.0.tgz
-	sha256sums = a14e00981f1bed94438b721678d7a4b16486b7399cc3383ca22335200b6b33c3
+	source = vercel-69.12.0.tgz::https://registry.npmjs.org/vercel/-/vercel-69.12.0.tgz
+	sha256sums = 340aca05e4ebd671f7c5c23054a18bc7b1e2ff28051fd4f6871ca68fea438106
 
 pkgname = vercel-node
