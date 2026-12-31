@@ -2,7 +2,7 @@
 _pkgname=backend.ai-desktop
 pkgname="${_pkgname//./-}-bin"
 _appname='Backend.AI Desktop'
-pkgver=26.10.5
+pkgver=26.10.6
 _electronversion=44
 pkgrel=1
 pkgdesc="Provides a convenient environment for users, while allowing various commands to be executed without CLI. It also provides some visual features that are not provided by the CLI, such as dashboards and statistics."
@@ -30,8 +30,8 @@ source=(
 )
 sha256sums=('6f8669417f05944feb8fec340e66e6bef82c13fd85c24fbeb8edb937379bce18'
 			'4a62f997517b2b81c28749c9a7d54442d66fb11de1aebe80af0880851d9b012f')
-sha256sums_aarch64=('82224ef995ec418d0a19b6252a27c1bcf836d796cac6ce8987f36e46807a7b5b')
-sha256sums_x86_64=('af83113377bd4589dfdddefd55a015695406396576c27f261dd8feb7dc023110')
+sha256sums_aarch64=('d3e507922f64dd7cb4cbfaa656252861b9c368b0e682ecc556168d273a0edfd5')
+sha256sums_x86_64=('db55352488a848b52e9d7187aa067e6ef68bc913c678150888a3c287c66d9e37')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
