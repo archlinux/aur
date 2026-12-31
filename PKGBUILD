@@ -2,7 +2,7 @@
 
 _name=tree-sitter-swift
 pkgname=python-tree-sitter-swift
-pkgver=0.7.6
+pkgver=0.7.8
 pkgrel=1
 pkgdesc="Swift grammar for tree-sitter"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ makedepends=(
     'python-setuptools'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-${pkgver}.tar.gz")
-sha256sums=('8a72fdfbd14fc39beb9fa14af2a922c56671ceb0814c8beedcc9f54d38d8dc14')
+sha256sums=('ff1d7f46cb0d3218bbad18b1d33f162d621de7e0857e4579c33461198b8f3989')
 
 build() {
     cd "${_name//-/_}-${pkgver}"

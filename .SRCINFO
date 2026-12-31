@@ -1,6 +1,6 @@
 pkgbase = python-tree-sitter-swift
 	pkgdesc = Swift grammar for tree-sitter
-	pkgver = 0.7.6
+	pkgver = 0.7.8
 	pkgrel = 1
 	url = https://github.com/alex-pinkus/tree-sitter-swift
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = python-tree-sitter-swift
 	makedepends = python-setuptools
 	depends = python
 	depends = python-tree-sitter>=0.25
-	source = python-tree-sitter-swift-0.7.6.tar.gz::https://files.pythonhosted.org/packages/source/t/tree_sitter_swift/tree_sitter_swift-0.7.6.tar.gz
-	sha256sums = 8a72fdfbd14fc39beb9fa14af2a922c56671ceb0814c8beedcc9f54d38d8dc14
+	source = python-tree-sitter-swift-0.7.8.tar.gz::https://files.pythonhosted.org/packages/source/t/tree_sitter_swift/tree_sitter_swift-0.7.8.tar.gz
+	sha256sums = ff1d7f46cb0d3218bbad18b1d33f162d621de7e0857e4579c33461198b8f3989
 
 pkgname = python-tree-sitter-swift
