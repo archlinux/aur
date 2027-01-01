@@ -1,0 +1,24 @@
+pkgbase = meridian-tally
+	pkgdesc = Desktop calculator with exact base-10 arithmetic
+	pkgver = 0.2.2
+	pkgrel = 1
+	url = https://github.com/hexmoss-dev/tally
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = just
+	depends = meridian-desktop
+	depends = fontconfig
+	depends = wayland
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = glibc
+	provides = tally
+	conflicts = tally
+	source = tally-0.2.2.tar.gz::https://github.com/hexmoss-dev/tally/archive/v0.2.2/tally-0.2.2.tar.gz
+	sha256sums = ab3089261b9dbc65bde6a058c52632876e3e4109be2a4fd5f9f899c23c2d4162
+
+pkgname = meridian-tally
