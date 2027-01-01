@@ -13,7 +13,7 @@ arch=('x86_64')
 
 provides=("${_appname}")
 conflicts=("${_appname}")
-depends=('glibc' 'gcc-libs' 'openssl')
+depends=('glibc' 'libgcc' 'openssl')
 
 source_x86_64=("${pkgname}-${pkgver}.tar.xz::https://github.com/frectonz/"${_appname}"/releases/download/${pkgver}/"${_appname}"-${arch[0]}-unknown-linux-gnu.tar.xz"
                "${pkgname}-${pkgver}.tar.xz.sha256::https://github.com/frectonz/"${_appname}"/releases/download/${pkgver}/"${_appname}"-${arch[0]}-unknown-linux-gnu.tar.xz.sha256")
