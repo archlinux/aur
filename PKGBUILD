@@ -2,7 +2,7 @@
 # Keywords: aws cloudformation testing iac
 
 pkgname=taskcat
-pkgver=0.9.58
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Test AWS CloudFormation templates by deploying them in multiple regions'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('docker: build Lambda packages for templates')
 # pathspec 0.10.3, unpackaged dataclasses-jsonschema), so it gets a private virtualenv.
 source=("https://files.pythonhosted.org/packages/py3/t/$pkgname/$pkgname-$pkgver-py3-none-any.whl")
 noextract=("$pkgname-$pkgver-py3-none-any.whl")
-sha256sums=('b6da1fa0e394a5cec55f119dd378666c1e0a7d5b925e5f4bbb6a154c1bbdadfe')
+sha256sums=('19cd089a5e8a87bad9856e0bf4b559200f9aaf17c19c41fe7a142f4d6a312e0b')
 
 _venv=/usr/lib/$pkgname
 

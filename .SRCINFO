@@ -1,6 +1,6 @@
 pkgbase = taskcat
 	pkgdesc = Test AWS CloudFormation templates by deploying them in multiple regions
-	pkgver = 0.9.58
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/aws-ia/taskcat
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = taskcat
 	depends = python<3.15
 	depends = git
 	optdepends = docker: build Lambda packages for templates
-	noextract = taskcat-0.9.58-py3-none-any.whl
-	source = https://files.pythonhosted.org/packages/py3/t/taskcat/taskcat-0.9.58-py3-none-any.whl
-	sha256sums = b6da1fa0e394a5cec55f119dd378666c1e0a7d5b925e5f4bbb6a154c1bbdadfe
+	noextract = taskcat-0.10.0-py3-none-any.whl
+	source = https://files.pythonhosted.org/packages/py3/t/taskcat/taskcat-0.10.0-py3-none-any.whl
+	sha256sums = 19cd089a5e8a87bad9856e0bf4b559200f9aaf17c19c41fe7a142f4d6a312e0b
 
 pkgname = taskcat
