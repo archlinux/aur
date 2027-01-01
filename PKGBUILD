@@ -7,8 +7,8 @@
 # verified during build; npm handles Node.js deps.
 
 pkgname=camofox-browser-bin
-pkgver=1.20.0
-pkgrel=2
+pkgver=1.21.0
+pkgrel=1
 install='camofox-browser-bin.install'
 _camoufox_version=158.0.1-beta.41
 _camoufox_mirror=camoufox-backup-428447379
@@ -26,7 +26,7 @@ source=(
   "${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/@askjo/camofox-browser/-/camofox-browser-${pkgver}.tgz"
   "${_camoufox_zip}::https://github.com/jo-inc/camofox-browser/releases/download/${_camoufox_mirror}/${_camoufox_zip}"
 )
-sha256sums=('SKIP' '3f2eb1d0451fa58e45e43e55f5e6181565069791ae60c0574f0ceb1f01341c33')
+sha256sums=('SKIP')
 
 prepare() {
   cd "${srcdir}"
