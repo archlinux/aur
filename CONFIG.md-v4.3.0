@@ -1,0 +1,650 @@
+# Hotkey Hub config
+
+Types of every function hotkey-hub gives to a config.
+
+Rules used everywhere:
+* required arguments go first, in order; everything optional goes to the last `opts` table
+* the PC is always the first argument of a remote command
+* a call returns when the PC has answered, so the next line runs after it
+* a failed call throws. Use `try(func)` to continue after an error. Stopping a shortcut (pausable / restart) can't be caught: the script just doesn't run any further
+* wrong types are reported by the editor and at run time. A misspelled key in `opts` only fails at run time, the editor can't detect it
+* commands outside of shortcuts run once, each time the config loads, also when it's saved. A config without shortcuts is a script: the app runs it and exits
+* all times are in milliseconds, all deviations are fractions 0..1 (0.2 = ±20%)
+* standard Lua is available too, but `print(...)` goes to the log of the app
+
+## Setup: called while the config is loading
+
+### Pc
+
+Name of a PC: one of the keys of `ips` in `config{}`. Or its address: "192.168.1.2", "192.168.1.2:5001", "host.name".
+
+`string`
+
+### RgbConfig
+
+Keyboard lights showing which shortcuts are running. Needs a running OpenRGB server
+
+| Name | Type | Description |
+|---|---|---|
+| `deviceName` | `string` | Name of the keyboard, see `openrgb --list-devices` |
+| `clientName?` | `string` | Name of this app in OpenRGB. Default "RPC" |
+| `onLed?` | `string` | Color while the shortcut is running. Default "#00FF00" |
+| `offLed?` | `string` | Color while it's not running. Default "#000000" |
+| `errorLed?` | `string` | Color after it failed. Default "#FF0000" |
+| `serverAddr?` | `string` | Default "localhost" |
+| `serverPort?` | `integer` | Default 6742 |
+| `keyMapFn?` | `fun(ledName: string): string` | Turns an OpenRGB key name into our `Key`. The default works for HyperX |
+
+### HubConfig
+
+| Name | Type | Description |
+|---|---|---|
+| `ips?` | `table<Pc, string>` | PC name to its address ("192.168.1.2", "host.name" or "192.168.1.2:5001") or its ID ("K7QM-2XRD", works from other networks too). PCs that aren't paired yet are paired when the config loads. All of them are checked when the config loads |
+| `name?` | `string` | Name of this config in logs and in the window title |
+| `logLevel?` | `"fatal" \| "error" \| "warn" \| "log" \| "debug" \| "verbose"` | How much this app logs, --log-level wins over it. Default "log" |
+| `autoReload?` | `boolean` | Loads the config again when its file is saved, or a file that it loads with `require`. Default true |
+| `clientPort?` | `integer` | Port of addresses without a port. Default 5525 |
+| `httpRequest?` | `integer` | Timeout of a request to a PC. Default 6000 |
+| `httpRequestInit?` | `integer` | Timeout of the first request that checks every PC. Default 3000 |
+| `rgb?` | `RgbConfig` |  |
+
+### config(settings)
+
+Describes the PCs and the app settings. Can be left out if commands use addresses instead of PC names.  
+Goes before all commands, and only once.
+
+| Name | Type | Description |
+|---|---|---|
+| `settings` | `HubConfig` |  |
+
+### ShortcutOpts
+
+| Name | Type | Description |
+|---|---|---|
+| `behaviour?` | `"stacking" \| "pausable" \| "restart"` | What to do when it's pressed again while still running. "stacking" (default): run one more. "pausable": stop it. "restart": stop it and start again |
+| `groupWith?` | `string` | Shortcuts with the same group stop / restart each other. Only for "pausable" and "restart" |
+
+### shortcut(keys, name, func, opts)
+
+Runs `func` when the keys are pressed on this PC.  
+Needs 1 to 3 modifiers and a key: "Alt+1", "Ctrl+Shift+F5". The same keys twice is an error.
+
+| Name | Type | Description |
+|---|---|---|
+| `keys` | `string` |  |
+| `name` | `string` | Shown in logs |
+| `func` | `fun()` |  |
+| `opts?` | `ShortcutOpts` |  |
+
+## Flow
+
+### DelayOpts
+
+| Name | Type | Description |
+|---|---|---|
+| `deviation?` | `number` | Randomness of `ms`: 0.2 turns 1000 into 800..1200 |
+| `hugeDelay?` | `number` | Extra time added from time to time |
+| `hugeDelayChance?` | `number` | How often `hugeDelay` is added, 0..1 |
+| `hugeDelayDeviation?` | `number` | Randomness of `hugeDelay` |
+
+### delay(ms, opts)
+
+Waits. It's the only function that waits, nothing else adds delays on its own.
+
+| Name | Type | Description |
+|---|---|---|
+| `ms` | `number` |  |
+| `opts?` | `DelayOpts` |  |
+
+### TransactionOpts
+
+| Name | Type | Description |
+|---|---|---|
+| `priority?` | `integer` | Lower runs sooner among the waiting ones, same priority is first come first served. Default 0 |
+
+### transaction(name, func, opts)
+
+Runs `func` while holding the lock `name`. Other transactions with this name wait until it's done, including its delays.  
+Name it after a PC to keep that PC busy. A nested transaction with the same name doesn't wait for itself.  
+The lock is always released, also when `func` fails or the shortcut is stopped.
+
+| Name | Type | Description |
+|---|---|---|
+| `name` | `string` |  |
+| `func` | `fun()` |  |
+| `opts?` | `TransactionOpts` |  |
+
+### threads(...)
+
+Runs all functions at the same time and waits for all of them.  
+If one fails, `threads` throws right away. The others keep running until the shortcut ends.
+
+| Name | Type | Description |
+|---|---|---|
+| `...` | `fun()` |  |
+
+### shuffle(policy, ...)
+
+Runs functions one after another in the given order:  
+"random": a new random order every time. "reverse": the last one goes first, the next call goes from first to last, and so on.  
+The direction of "reverse" is remembered per line of the config that calls it.
+
+| Name | Type | Description |
+|---|---|---|
+| `policy` | `"random" \| "reverse"` |  |
+| `...` | `fun()` |  |
+
+### try(func, catch)
+
+Runs `func`. If something in it fails, the rest of `func` is skipped, the error is logged and the script goes on.  
+Stopping the shortcut isn't an error: `catch` isn't called and nothing after it runs.
+
+| Name | Type | Description |
+|---|---|---|
+| `func` | `fun()` |  |
+| `catch?` | `fun(message: string)` | Called with the error |
+
+Returns: `boolean` ok - false if it failed
+
+## Remote: keyboard, mouse, windows and processes
+
+### ModifierKey
+
+Keys that can be held in a shortcut.
+
+`"control"`, `"right_control"`, `"alt"`, `"right_alt"`, `"shift"`, `"right_shift"`, `"meta"`, `"right_meta"`, `"win"`, `"right_win"`, `"cmd"`, `"right_cmd"`, `"fn"`
+
+### Key
+
+Any key that can be pressed on a remote PC.
+
+`ModifierKey`, `"a"`, `"b"`, `"c"`, `"d"`, `"e"`, `"f"`, `"g"`, `"h"`, `"i"`, `"j"`, `"k"`, `"l"`, `"m"`, `"n"`, `"o"`, `"p"`, `"q"`, `"r"`, `"s"`, `"t"`, `"u"`, `"v"`, `"w"`, `"x"`, `"y"`, `"z"`, `"0"`, `"1"`, `"2"`, `"3"`, `"4"`, `"5"`, `"6"`, `"7"`, `"8"`, `"9"`, `"f1"`, `"f2"`, `"f3"`, `"f4"`, `"f5"`, `"f6"`, `"f7"`, `"f8"`, `"f9"`, `"f10"`, `"f11"`, `"f12"`, `"f13"`, `"f14"`, `"f15"`, `"f16"`, `"f17"`, `"f18"`, `"f19"`, `"f20"`, `"f21"`, `"f22"`, `"f23"`, `"f24"`, `"backspace"`, `"delete"`, `"return"`, `"enter"`, `"tab"`, `"escape"`, `"space"`, `"insert"`, `"print_screen"`, `"home"`, `"end"`, `"page_up"`, `"page_down"`, `"up"`, `"down"`, `"left"`, `"right"`, `"caps_lock"`, `"num_lock"`, `"scroll_lock"`, `"add"`, `"subtract"`, `"multiply"`, `"divide"`, `"clear"`, `"numpad_0"`, `"numpad_1"`, `"numpad_2"`, `"numpad_3"`, `"numpad_4"`, `"numpad_5"`, `"numpad_6"`, `"numpad_7"`, `"numpad_8"`, `"numpad_9"`, `"numpad_decimal"`, `","`, `"."`, `"/"`, `";"`, `"'"`, `"["`, `"]"`, `"\\"`, `"-"`, `"="`, `` "`" ``, `"audio_mute"`, `"audio_vol_down"`, `"audio_vol_up"`, `"audio_play"`, `"audio_stop"`, `"audio_pause"`, `"audio_prev"`, `"audio_next"`, `"audio_rewind"`, `"audio_forward"`, `"audio_repeat"`, `"audio_random"`, `"lights_mon_up"`, `"lights_mon_down"`, `"lights_kbd_toggle"`, `"lights_kbd_up"`, `"lights_kbd_down"`, `"menu"`, `"pause"`
+
+### KeyPressOpts
+
+| Name | Type | Description |
+|---|---|---|
+| `holdKeys?` | `Key \| Key[]` | Keys held meanwhile, e.g. "alt" or {"alt", "control"} |
+| `duration?` | `integer` | How long the key is down. At least 50 |
+| `durationDeviation?` | `number` | Randomness of `duration` |
+
+### keyPress(pc, key, opts)
+
+Presses a key, or several keys at once.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `key` | `Key \| Key[]` |  |
+| `opts?` | `KeyPressOpts` |  |
+
+### TypeTextOpts
+
+| Name | Type | Description |
+|---|---|---|
+| `keyDelay?` | `integer` | Time between characters. Default 100 |
+| `keyDelayDeviation?` | `number` | Randomness of `keyDelay`. Default 0.1 |
+
+### typeText(pc, text, opts)
+
+Types the text character by character.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `text` | `string` |  |
+| `opts?` | `TypeTextOpts` |  |
+
+### setKeyboardLayout(pc, layout)
+
+Switches the keyboard layout.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `layout` | `string` | Two letter code: "us", "ua", "de"... |
+
+### MouseClickOpts
+
+| Name | Type | Description |
+|---|---|---|
+| `button?` | `"LEFT" \| "RIGHT" \| "MIDDLE"` | Default "LEFT" |
+
+### mouseClick(pc, opts)
+
+Clicks where the cursor is now.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `opts?` | `MouseClickOpts` |  |
+
+### MouseMoveOpts
+
+| Name | Type | Description |
+|---|---|---|
+| `pixelsPerIteration?` | `number` | Default 20 |
+| `delayBetweenIterations?` | `number` | Higher is slower |
+| `destinationRandomX?` | `number` | Maximum random offset from x in pixels |
+| `destinationRandomY?` | `number` | Maximum random offset from y in pixels |
+| `curveIntensity?` | `number` | How much the path bends |
+| `curveIntensityDeviation?` | `number` | Makes every path different |
+
+### mouseMove(pc, x, y, opts)
+
+Moves the cursor like a human: small steps along a curve.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `x` | `number` |  |
+| `y` | `number` |  |
+| `opts?` | `MouseMoveOpts` |  |
+
+### mouseMoveLeftClick(pc, x, y)
+
+Jumps to the point and left-clicks, without a human-like movement.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `x` | `number` |  |
+| `y` | `number` |  |
+
+### focusWindow(pc, wid)
+
+Brings the window to the front.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `wid` | `integer` | Window id |
+
+### focusProcessWindow(pc, pid)
+
+Focuses the first window of a process.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `pid` | `integer` | Process id |
+
+### Bounds
+
+Window or monitor position and size in pixels
+
+| Name | Type | Description |
+|---|---|---|
+| `x` | `integer` |  |
+| `y` | `integer` |  |
+| `width` | `integer` |  |
+| `height` | `integer` |  |
+
+### setWindowBounds(pc, wid, bounds)
+
+Moves and resizes the window.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `wid` | `integer` |  |
+| `bounds` | `Bounds` |  |
+
+### LaunchExeOpts
+
+| Name | Type | Description |
+|---|---|---|
+| `arguments?` | `string[]` |  |
+| `waitTillFinish?` | `boolean` | Wait until the program exits. Fails if it takes longer than `waitTimeout` |
+| `waitTimeout?` | `integer` | Default 300 |
+
+### launchExe(pc, path, opts)
+
+Starts a program.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `path` | `string` | Full path of the program |
+| `opts?` | `LaunchExeOpts` |  |
+
+Returns: `integer` pid
+
+### killExeByName(pc, name)
+
+Kills every process with this name.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `name` | `string` |  |
+
+### killExeByPid(pc, pid)
+
+Kills the process.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `pid` | `integer` |  |
+
+### FileToUpload
+
+Needs exactly one of `srcPath`, `srcBin` and `srcB64`
+
+| Name | Type | Description |
+|---|---|---|
+| `srcPath?` | `string` | File or folder on this PC. A relative path starts at the folder of the config |
+| `srcBin?` | `string` | Content of the file, any Lua string |
+| `srcB64?` | `string` | Content of the file in base64 |
+| `destPath?` | `string` | Full path on the remote PC, or a path inside of its Downloads folder: "a.txt", "maps/a.txt". If it ends with / the file keeps its name and goes into this folder. Default is the name from `srcPath` |
+| `user?` | `string` | Who will own the file. On Linux only root can choose another user |
+| `permissions?` | `string` | Like in chmod, e.g. "755". Only for Linux PCs. For a folder it's set on all files in it |
+
+### UploadFileOpts
+
+| Name | Type | Description |
+|---|---|---|
+| `overwrite?` | `boolean` | Replace files that exist. Default false, then they are an error |
+
+### UploadedFile
+
+Saved file or created folder
+
+| Name | Type | Description |
+|---|---|---|
+| `path` | `string` | Full path on the remote PC |
+| `size` | `integer` | In bytes |
+
+### uploadFile(pc, files, opts)
+
+Copies files and folders to the PC. Missing folders are created there.  
+If one file fails, the files before it stay. Needs http-remote-pc-control written in Rust.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `files` | `FileToUpload \| FileToUpload[]` | One or several |
+| `opts?` | `UploadFileOpts` |  |
+
+Returns: `UploadedFile[]` saved - Where the files are now
+
+## Info: these return a value
+
+### ping(pc)
+
+Checks whether the PC answers. Doesn't throw if it's unreachable.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+
+Returns: `boolean`
+
+### WindowInfo
+
+| Name | Type | Description |
+|---|---|---|
+| `wid` | `integer` |  |
+| `title` | `string` |  |
+| `bounds` | `Bounds` |  |
+| `parentWid` | `integer` |  |
+| `opacity` | `number` |  |
+| `pid?` | `integer` |  |
+| `path?` | `string` |  |
+
+### getActiveWindow(pc)
+
+The window that has the focus.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+
+Returns: `WindowInfo`
+
+### getWindow(pc, wid)
+
+Title, position and process of a window.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `wid` | `integer` |  |
+
+Returns: `WindowInfo`
+
+### getPidsByName(pc, name)
+
+Ids of all processes with this name.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `name` | `string` | "L2" on Windows, "l2.exe" on Linux |
+
+Returns: `integer[]` pids
+
+### getWindowsIdByPid(pc, pid)
+
+Windows of one process.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `pid` | `integer` |  |
+
+Returns: `integer[]` wids
+
+### getWindowsIdByMultiplePids(pc, pids)
+
+Windows of several processes: the first item is a list of windows of the first pid, and so on.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `pids` | `integer[]` |  |
+
+Returns: `integer[][]` wids
+
+### ProcessMemory
+
+In bytes
+
+| Name | Type | Description |
+|---|---|---|
+| `workingSetSize` | `integer` |  |
+| `peakWorkingSetSize` | `integer` |  |
+| `privateUsage` | `integer` |  |
+| `pageFileUsage` | `integer` |  |
+
+### ProcessTimes
+
+In 100ns units, `creationTime` is counted from 1601-01-01
+
+| Name | Type | Description |
+|---|---|---|
+| `creationTime` | `integer` |  |
+| `kernelTime` | `integer` |  |
+| `userTime` | `integer` |  |
+
+### ProcessInfo
+
+| Name | Type | Description |
+|---|---|---|
+| `pid` | `integer` |  |
+| `parentPid` | `integer` |  |
+| `path` | `string` |  |
+| `isElevated` | `boolean` |  |
+| `threadCount` | `integer` |  |
+| `memory` | `ProcessMemory` |  |
+| `times` | `ProcessTimes` |  |
+| `wids` | `integer[]` |  |
+
+### getProcessInfo(pc, pid)
+
+Path, memory, windows and more of a process.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `pid` | `integer` |  |
+
+Returns: `ProcessInfo`
+
+### getMonitors(pc)
+
+Ids of all monitors.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+
+Returns: `integer[]` mids
+
+### MonitorInfo
+
+| Name | Type | Description |
+|---|---|---|
+| `bounds` | `Bounds` |  |
+| `workArea` | `Bounds` |  |
+| `scale` | `number` |  |
+| `isPrimary` | `boolean` |  |
+
+### getMonitorInfo(pc, mid)
+
+Position and scale of a monitor.
+
+| Name | Type | Description |
+|---|---|---|
+| `pc` | `Pc` |  |
+| `mid` | `integer` |  |
+
+Returns: `MonitorInfo`
+
+## Prompts: ask the user in the terminal of this app
+
+One prompt at a time: asking while another one is open is an error. Esc and Ctrl+C are errors too.
+
+### promptSelect(message, choices)
+
+Pick one: `local pc = promptSelect("Which PC?", {"msi", "asus"})`
+
+| Name | Type | Description |
+|---|---|---|
+| `message` | `string` |  |
+| `choices` | `string[]` |  |
+
+Returns: `string` selected
+
+### promptMultiselect(message, choices)
+
+Pick any number of items.
+
+| Name | Type | Description |
+|---|---|---|
+| `message` | `string` |  |
+| `choices` | `string[]` |  |
+
+Returns: `string[]` selected
+
+### promptText(message, initial)
+
+Asks for a line of text.
+
+| Name | Type | Description |
+|---|---|---|
+| `message` | `string` |  |
+| `initial?` | `string` |  |
+
+Returns: `string`
+
+### promptPassword(message)
+
+Asks for a line of text and shows `*` instead of it.
+
+| Name | Type | Description |
+|---|---|---|
+| `message` | `string` |  |
+
+Returns: `string`
+
+### promptNumber(message, initial)
+
+Asks for a number.
+
+| Name | Type | Description |
+|---|---|---|
+| `message` | `string` |  |
+| `initial?` | `number` |  |
+
+Returns: `number`
+
+### promptConfirm(message, initial)
+
+Asks for yes or no.
+
+| Name | Type | Description |
+|---|---|---|
+| `message` | `string` |  |
+| `initial?` | `boolean` |  |
+
+Returns: `boolean`
+
+## App
+
+### persistVariable(name, value)
+
+Sets the global variable `name` and saves it to variables.json.  
+Saved variables are already set as globals when any config starts, so they survive restarts and config switches.  
+Other globals are lost on reload.
+
+| Name | Type | Description |
+|---|---|---|
+| `name` | `string` |  |
+| `value` | `string \| number \| boolean \| table \| nil` | nil removes it |
+
+### reloadConfig(path)
+
+Loads another config. Without a path reloads the current one. A relative path starts at the current config.  
+The shortcut that called it finishes with the old config. A config without shortcuts only runs, the current one stays.
+
+| Name | Type | Description |
+|---|---|---|
+| `path?` | `string` |  |
+
+### reloadVariables(path)
+
+Loads another variables file. Without a path reloads the current one.
+
+| Name | Type | Description |
+|---|---|---|
+| `path?` | `string` |  |
+
+### promptConfig(message)
+
+Shows the configs loaded before and loads the selected one.
+
+| Name | Type | Description |
+|---|---|---|
+| `message?` | `string` | Default "Select config file" |
+
+### now()
+
+Current time in milliseconds.
+
+Returns: `integer`
+
+### platform
+
+OS of this PC, not of the remote one.
+
+Value: `"win32" | "linux" | "darwin"`
+
+### print(...)
+
+Writes to the log of the app.
+
+| Name | Type | Description |
+|---|---|---|
+| `...` | `any` |  |
