@@ -1,8 +1,8 @@
 # Maintainer: Timo Sarawinski <timo@it-kraut.net>
 
 pkgname=mysqltuner
-pkgver=2.9.4
-_tag='552935cda9543b206fbe44a02b25b513e9f9ed0e'
+pkgver=2.9.5
+_tag='fe33ceecc9cd9e979a5370c2022940c6174f9583'
 pkgrel=1
 pkgdesc='MySQLTuner - review configuration quickly and make adjustments to increase performance and stability'
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('git' 'discount' )
 depends=('perl')
 source=("mysqltuner::git+https://github.com/rackerhacker/MySQLTuner-perl.git#tag=${_tag}"
 	"mariadb-versions.patch")
-sha256sums=('231d98bda3ac357bfbe840731179458e049a3feae30801a3c531999ceb1df0d2'
+sha256sums=('4c510d25f5e3105347c0e2783c0d2ce5774b02016eb9cc9561356ee923c78f20'
             'df825b040b27556cf1ad3e798e6be84311f8ad363743ce8402a8270fa44c14b2')
 
 
