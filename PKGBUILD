@@ -1,6 +1,6 @@
 # Maintainer: Teez <dmedoro13@gmail.com>
 pkgname=crux-shell
-pkgver=0.5.4
+pkgver=0.5.5
 pkgrel=1
 pkgdesc="A personal QuickShell desktop shell for Hyprland"
 arch=('any')
@@ -42,7 +42,7 @@ optdepends=(
 conflicts=('crux-shell-git')
 backup=('etc/sudoers.d/crux-dns')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2bff0996b0e7b7016e65a5d5bb8d9cbec41ecfcd7987be54b48cadb8747e9d3e')
+sha256sums=('75eb7b78fb5b31dc2b965edc4e8278ad87d760bd3e60137e835cb5abd46d2845')
 
 package() {
   cd "$pkgname-$pkgver"
