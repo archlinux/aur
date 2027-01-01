@@ -1,5 +1,5 @@
 pkgname=x86sim-bin
-pkgver=0.24.0
+pkgver=0.24.1
 pkgrel=1
 pkgdesc="iPhone, iPad, Mac, Apple TV, Apple Watch and Vision Pro on your Linux PC (binary release)"
 arch=('x86_64')
@@ -35,7 +35,7 @@ provides=("x86sim=${pkgver}")
 conflicts=(x86sim x86sim-git)
 options=(!strip !debug)
 source=("${url}/releases/download/v${pkgver}/x86sim-${pkgver}-x86_64.AppImage")
-sha256sums=('b26abb39f6f03b6f86ea29991b01cdf2d96ba82349e6f49e809df2f8a67a379a')
+sha256sums=('af630793186f63154dcaecf20f6cba1058d834e96844fc50ca736ade6128a292')
 
 prepare() {
   chmod +x "x86sim-${pkgver}-x86_64.AppImage"
