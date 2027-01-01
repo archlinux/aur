@@ -1,6 +1,6 @@
 pkgbase = jieqiao-git
 	pkgdesc = Simple Proton wrapper for running Windows executables
-	pkgver = 1.4.0.r166.g6c6baa9
+	pkgver = 1.4.0.r169.g2fc972d
 	pkgrel = 1
 	url = https://github.com/Shorin-Linux/jieqiao
 	arch = x86_64

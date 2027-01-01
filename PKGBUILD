@@ -1,6 +1,6 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 pkgname=jieqiao-git
-pkgver=1.4.0.r166.g6c6baa9
+pkgver=1.4.0.r169.g2fc972d
 pkgrel=1
 pkgdesc="Simple Proton wrapper for running Windows executables"
 arch=('x86_64' 'aarch64')
