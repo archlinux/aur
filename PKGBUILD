@@ -2,7 +2,7 @@
 # Contributor: Rowan <rowan@zeusteam.dev>
 pkgname=ferron-bin
 pkgver=2.8.1
-pkgrel=14
+pkgrel=15
 pkgdesc='A fast, modern web server written in Rust (prebuilt binaries)'
 arch=('x86_64' 'i686' 'armv7h' 'aarch64' 'riscv64')
 url='https://ferron.sh'
@@ -13,25 +13,16 @@ conflicts=('ferron' 'ferron-git' 'ferron-rc' 'ferronweb-git')
 install=ferron-bin.install
 options=('!strip')
 
-case "$CARCH" in
-    x86_64) _arch='x86_64' ; _abi='' ;;
-    i686) _arch='i686' ; _abi='' ;;
-    armv7h) _arch='armv7' ; _abi='eabihf' ;;
-    aarch64) _arch='aarch64' ; _abi='' ;;
-    riscv64) _arch='riscv64gc' ; _abi='' ;;
-    *) error "Unsupported architecture: $CARCH"; exit 1 ;;
-esac
-
 _commit=8ac3f138f1a37c2c18bb74338d718e06946dcb83
 source=("LICENSE::https://raw.githubusercontent.com/ferronweb/ferron/$_commit/LICENSE")
 sha256sums=('c1db5c351e357ea68362c01faff8dc046c59e1d7466317f64482c2a6d3e6a695')
 
-_archive="ferron-$pkgver-$_arch-unknown-linux-gnu${_abi}.zip"
-source_x86_64=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
-source_i686=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
-source_armv7h=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
-source_aarch64=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
-source_riscv64=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
+_base="https://dl.ferron.sh/$pkgver/ferron-$pkgver"
+source_x86_64=("$_base-x86_64-unknown-linux-gnu.zip")
+source_i686=("$_base-i686-unknown-linux-gnu.zip")
+source_armv7h=("$_base-armv7-unknown-linux-gnueabihf.zip")
+source_aarch64=("$_base-aarch64-unknown-linux-gnu.zip")
+source_riscv64=("$_base-riscv64gc-unknown-linux-gnu.zip")
 sha256sums_x86_64=('3cf41cb1758c9fc653354a7fa5be2ca88a10a03a764cd82df67545216a3c5302')
 sha256sums_i686=('f6143583f9b78c3e9fb75c09844fb87eca2f1173c91230f87ee63f950d3432d4')
 sha256sums_armv7h=('d704a2148eb3c6b4e340534b4de02a4ef396969474fe347a1d075daa62cb410d')
@@ -59,7 +50,7 @@ package() {
     install -Dm755 ferron "$pkgdir/usr/bin/ferron"
     for binary in ferron-passwd ferron-yaml2kdl ferron-precompress; do
         if [ ! -f "$binary" ]; then
-            echo "ERROR: $binary missing from $_archive"
+            echo "ERROR: $binary missing from the $CARCH archive"
             exit 1
         fi
         install -Dm755 "$binary" "$pkgdir/usr/bin/$binary"
