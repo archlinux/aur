@@ -4,7 +4,7 @@
 # which sets pkgver, the release service's linux-x64 file URL, and the
 # checksums for each release.
 pkgname=switchblade-bin
-pkgver=0.1.36
+pkgver=0.1.37
 pkgrel=1
 pkgdesc='Keyboard launcher for apps, files, and clipboard history'
 arch=('x86_64')
@@ -36,13 +36,13 @@ source=(
   'switchblade-512.png'
   'switchblade-1024.png'
 )
-source_x86_64=("switchblade-${pkgver}-linux-x64::https://anoma.ly/release/switchblade/files/95d491f779c78e4fb0b606e48551730bd7c6400a847d956a8063be76c6363a44/switchblade-0.1.36-linux-x64")
+source_x86_64=("switchblade-${pkgver}-linux-x64::https://anoma.ly/release/switchblade/files/652944d5964c962e221ee585428792763b9dd2450a0a26c64571f60ca088e5b9/switchblade-0.1.37-linux-x64")
 sha256sums=('93f2be5b684ec92fd4e2e8c6cc26db06e03352281092d33d93d65158c5382d33'
             'b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021'
             '4994c24b5bbb85529407e8cd0211efcf819236899d2c911cbdb18c00f231273a'
             'e91c896360207956863e262766bfe4cfff27ad5670b62380b67ff84f66b7afab'
             '1bd171b78dffb38dd3ad600e99bdc09bc9bce418f4aaa1411f76fabd28402aa4')
-sha256sums_x86_64=('95d491f779c78e4fb0b606e48551730bd7c6400a847d956a8063be76c6363a44')
+sha256sums_x86_64=('652944d5964c962e221ee585428792763b9dd2450a0a26c64571f60ca088e5b9')
 
 package() {
   install -Dm755 "switchblade-${pkgver}-linux-x64" "$pkgdir/usr/bin/switchblade"
