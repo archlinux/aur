@@ -3,7 +3,7 @@
 # under resources/bin, so it doesn't depend on the upmix-core-bin package.
 
 pkgname=upmix-desktop-bin
-pkgver=2.0.8
+pkgver=2.0.9
 pkgrel=1
 pkgdesc="Stereo to 5.1 upmixer: Electron + Chromium GUI with liquid/frosted glass, Material You, Monet (prebuilt)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/gensui-fuga/upmix-core/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'cc64ac51bdef8b1ebf0bd4c8eb9a3f120a644bcad4b9482f0c848250575834b6'
+  '9ed447d9401bdcfae1132686329a81e46cf4dcb8c2f1e29231712105b6c47787'
   '55aadbacf89b539c4f086c608a0f21129a0ce0c09285447e2eb356d37017bf0d'
 )
 
