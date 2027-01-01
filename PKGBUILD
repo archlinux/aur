@@ -4,7 +4,7 @@
 
 pkgname=ams-lv2-git
 pkgver=176
-pkgrel=2
+pkgrel=3
 pkgdesc="Alsa Modular modules in LV2 form (MOD fork, no GTK UI)"
 arch=('i686' 'x86_64')
 url="https://github.com/moddevices/ams-lv2"
