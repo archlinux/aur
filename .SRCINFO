@@ -1,6 +1,6 @@
 pkgbase = quickbuds-bin
 	pkgdesc = Control OnePlus, OPPO and realme earbuds
-	pkgver = 7.0.1
+	pkgver = 7.1.1
 	pkgrel = 1
 	url = https://github.com/spizganed/QuickBuds
 	arch = x86_64
@@ -32,15 +32,15 @@ pkgbase = quickbuds-bin
 	depends = hicolor-icon-theme
 	optdepends = bluez-utils: pair earbuds with bluetoothctl
 	optdepends = gnome-shell-extension-appindicator: tray icon on GNOME
-	provides = quickbuds=7.0.1
+	provides = quickbuds=7.1.1
 	conflicts = quickbuds
-	noextract = QuickBuds7.0.1-linux-x64.AppImage
+	noextract = QuickBuds7.1.1-linux-x64.AppImage
 	options = !strip
 	options = !debug
-	source = QuickBuds7.0.1-linux-x64.AppImage::https://github.com/spizganed/QuickBuds/releases/download/v7.0.1/QuickBuds-linux-x64.AppImage
+	source = QuickBuds7.1.1-linux-x64.AppImage::https://github.com/spizganed/QuickBuds/releases/download/v7.1.1/QuickBuds-linux-x64.AppImage
 	source = quickbuds.desktop
 	source = quickbuds.sh
-	sha256sums = 526b6560c751f8e8ead3540242a037eb93ef6f79a238a0a6805e00b09c441e1c
+	sha256sums = 2875b18899fd6235849a01b68deccc1059ddf52466cfa6460835d2a2ac8eb238
 	sha256sums = c065211db030fd71da97b54b0187acb60fd4dc0dd31098ffeda058fe895cf06f
 	sha256sums = f57528a9358958c2a1ba8d767098ee310a36792c4a3054dcfedfc7c1397c5679
 

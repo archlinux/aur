@@ -1,7 +1,7 @@
 # Maintainer: Sergio Conde <skgsergio at gmail dot com>
 
 pkgname=quickbuds-bin
-pkgver=7.0.1
+pkgver=7.1.1
 pkgrel=1
 pkgdesc="Control OnePlus, OPPO and realme earbuds"
 arch=('x86_64')
@@ -31,7 +31,7 @@ source=("$_appimage::$url/releases/download/v$pkgver/QuickBuds-linux-x64.AppImag
         'quickbuds.desktop'
         'quickbuds.sh')
 noextract=("$_appimage")
-sha256sums=('526b6560c751f8e8ead3540242a037eb93ef6f79a238a0a6805e00b09c441e1c'
+sha256sums=('2875b18899fd6235849a01b68deccc1059ddf52466cfa6460835d2a2ac8eb238'
             'c065211db030fd71da97b54b0187acb60fd4dc0dd31098ffeda058fe895cf06f'
             'f57528a9358958c2a1ba8d767098ee310a36792c4a3054dcfedfc7c1397c5679')
 
