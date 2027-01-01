@@ -4,7 +4,7 @@ pkgname=opentubex-git
 _pkgname=OpenTubeX
 _ghurl="https://github.com/OpenTubeX/OpenTubeX"
 pkgver=0.37.4.r15.g02d0717ed
-pkgrel=2
+pkgrel=3
 pkgdesc='A highly customizable, privacy-focused desktop YouTube client'
 arch=('x86_64' 'aarch64')
 url="https://opentubex.org"
@@ -19,7 +19,7 @@ source=("git+$_ghurl"
         opentubex.desktop
         opentubex.sh)
 sha256sums=('SKIP'
-            '70ef7749ceb85a37945e69eef29933cc48114e420f795f682d0031e74455dba2'
+            '780f4c2103f741820ac94038dd62cd8da2a4e357a37851d1c11c5ee513173597'
             '208ba840c7f7db9921a509c4d9b8d9b98336038f3ad1f341386f7ba2b3971139')
 
 pkgver() {

@@ -6,7 +6,8 @@ Exec=opentubex %U
 Terminal=false
 Type=Application
 Icon=opentubex
-MimeType=x-scheme-handler/opentubex;
+# The media types match mimeTypes in _scripts/build/ebuilder.config.mjs of OpenTubeX
+MimeType=x-scheme-handler/opentubex;audio/aac;audio/flac;audio/mp4;audio/mpeg;audio/ogg;audio/wav;video/mp4;video/x-matroska;video/quicktime;video/webm;audio/x-matroska;video/ogg;audio/webm;audio/matroska;audio/vnd.wave;audio/x-m4b;audio/x-opus+ogg;audio/x-vorbis+ogg;audio/x-wav;video/matroska;video/x-theora+ogg;
 Categories=AudioVideo;Video;Player;
 Keywords=YouTube;YT;Video;Privacy;Invidious;
 StartupNotify=true
