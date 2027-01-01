@@ -1,0 +1,23 @@
+pkgbase = gps-gpd
+	pkgdesc = Terminal map of the position of a GPS receiver: a daemon reading it and its client
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/goabonga/gps-gpd
+	install = gps-gpd.install
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = pkgconf
+	makedepends = toml11
+	depends = ctui>=0.2.0
+	depends = ncurses
+	depends = json-c
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	conflicts = gpsd
+	options = !debug
+	source = gps-gpd-0.2.0.tar.gz::https://github.com/goabonga/gps-gpd/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = c9b67fd4ed3ca66598d1dd0da174e2a26c14e472c31533c7411ed367c4bdae7c
+
+pkgname = gps-gpd
