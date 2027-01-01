@@ -1,9 +1,9 @@
 # Maintainer: OpenMoka Contributors
 pkgname=openmoka
-pkgver=1.6.2
+pkgver=1.8.1
 pkgrel=1
 pkgdesc="Open-source desktop focus cat companion and distraction guard"
-arch=('x86_64' 'aarch64')
+arch=('x86_64')
 url="https://github.com/rebizzz/openmoka"
 license=('AGPL-3.0-only')
 depends=(
@@ -27,33 +27,29 @@ optdepends=(
   'ydotool: compositor-agnostic uinput tab closing'
   'kdotool: KDE Plasma Wayland active window detection'
 )
-makedepends=('bun' 'cargo' 'rust' 'pkgconf')
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/rebizzz/openmoka/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bcc26bfa90ba223584c1b288b7c2b5ae75adc8bae9ae26ed86506e18b96af21a')
-
-prepare() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  bun install --frozen-lockfile
-  cd src-tauri
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
-}
-
-build() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  bun run build
-  cd src-tauri
-  cargo build --release --frozen
-}
+makedepends=('zstd')
+source=("openmoka-1.8.1-linux-x86_64.tar.zst::https://github.com/rebizzz/openmoka/releases/download/v1.8.1/openmoka-1.8.1-linux-x86_64.tar.zst")
+noextract=("openmoka-1.8.1-linux-x86_64.tar.zst")
+# Replaced with the pinned release asset's SHA-256 by .github/workflows/aur-publish.yml.
+sha256sums=('961ce88dee1f469476863b1df2bd9849d00479931c41aad9903334dd8fc3fdbc')
 
 package() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  install -Dm755 src-tauri/target/release/openmoka "${pkgdir}/usr/bin/openmoka"
-  install -Dm644 packaging/openmoka.desktop "${pkgdir}/usr/share/applications/openmoka.desktop"
-  install -Dm644 packaging/org.openmoka.app.metainfo.xml "${pkgdir}/usr/share/metainfo/org.openmoka.app.metainfo.xml"
-  install -Dm644 src-tauri/icons/openmoka.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/openmoka.svg"
-  install -Dm644 src-tauri/icons/128x128.png "${pkgdir}/usr/share/icons/hicolor/128x128/apps/openmoka.png"
-  install -Dm644 src-tauri/icons/128x128@2x.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/openmoka.png"
-  install -Dm644 src-tauri/icons/icon.png "${pkgdir}/usr/share/icons/hicolor/512x512/apps/openmoka.png"
-  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 NOTICE "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
+  local archive="${srcdir}/openmoka-${pkgver}-linux-x86_64.tar.zst"
+  local work="${srcdir}/pkgroot"
+  rm -rf "$work"
+  mkdir -p "$work"
+  zstd -dc "$archive" | tar -xf - -C "$work"
+  local bundle
+  bundle="$(find "$work" -maxdepth 1 -type d -name 'openmoka-*-linux-*' | head -n1)"
+  if [ -z "$bundle" ]; then
+    echo "error: prebuilt archive did not contain an OpenMoka bundle" >&2
+    exit 1
+  fi
+  install -Dm755 "$bundle/openmoka" "${pkgdir}/usr/bin/openmoka"
+  install -Dm644 "$bundle/openmoka.desktop" "${pkgdir}/usr/share/applications/openmoka.desktop"
+  install -Dm644 "$bundle/org.openmoka.desktop.metainfo.xml" "${pkgdir}/usr/share/metainfo/org.openmoka.desktop.metainfo.xml"
+  install -Dm644 "$bundle/openmoka.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/openmoka.svg"
+  install -Dm644 "$bundle/openmoka.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/openmoka.png"
+  install -Dm644 "$bundle/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "$bundle/NOTICE" "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
 }
