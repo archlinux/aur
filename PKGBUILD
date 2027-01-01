@@ -1,6 +1,6 @@
 # Maintainer: wayscriber maintainers <hyprarcher@proton.me>
 pkgname=wayscriber-configurator
-pkgver=0.9.33
+pkgver=0.9.34
 pkgrel=1
 pkgdesc='GUI configurator for wayscriber (GTK4/libadwaita)'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=(
     'pango'
     'gtk4'
     'libadwaita>=1.4'
-    'gcc-libs'
+    'libgcc'
     'glibc'
     'libxkbcommon'
 )
@@ -23,7 +23,7 @@ optdepends=(
     'wayscriber: integrate with the running daemon and CLI'
 )
 source=("wayscriber-$pkgver.tar.gz::https://github.com/devmobasa/wayscriber/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0e608587703f781c9074eca361b8b415c311d55690801f63f2847eec8a0623c0')
+sha256sums=('b9d1ff7ca46ecb373afcfe019ffe4c9192e6f810bfdfe2e9517d02eb03bd540a')
 
 prepare() {
     cd "wayscriber-$pkgver"
