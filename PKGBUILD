@@ -1,6 +1,6 @@
 # Maintainer: ethermawe
 pkgname=ymusic-bin
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Нативный клиент Яндекс Музыки на Rust и Qt Quick"
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=('ymusic')
 conflicts=('ymusic' 'ymusic-git')
 options=('!strip' '!debug')
 source=("ymusic-${pkgver}-1-x86_64.pkg.tar.zst::https://github.com/ethermawe/ymusic/releases/download/v${pkgver}/ymusic-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums=('c436e4408287e6085da8072ea287e9736aafc16051b1e529c26236d6773b5e4a')
+sha256sums=('dfa8ac433403aac44f56547a28c681b8126a4b805777b8d328ea9a01c987dd2c')
 
 package() {
     cp -a "$srcdir/usr" "$pkgdir/"
