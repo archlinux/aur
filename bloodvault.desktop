@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=BloodVault
+GenericName=Markdown Notes
+Comment=Open and edit folders of Markdown notes
+Exec=bloodvault %f
+Icon=bloodvault
+Terminal=false
+Categories=Office;TextEditor;
+MimeType=text/markdown;
+Keywords=markdown;notes;obsidian;vault;

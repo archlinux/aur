@@ -1,0 +1,32 @@
+pkgbase = bloodvault-git
+	pkgdesc = Native app for folders of Markdown notes, opens Obsidian vaults
+	pkgver = 0.7.8.r1.ge23a6f7
+	pkgrel = 1
+	url = https://github.com/DevModee/BloodVault
+	arch = x86_64
+	license = MIT
+	makedepends = blood-lang
+	makedepends = clang
+	makedepends = git
+	depends = curl
+	depends = fontconfig
+	depends = freetype2
+	depends = glibc
+	depends = harfbuzz
+	depends = hicolor-icon-theme
+	depends = libxcb
+	depends = libxkbcommon
+	depends = wayland
+	depends = wgpu-native>=29
+	optdepends = wl-clipboard: paste images on Wayland
+	optdepends = xclip: paste images on X11
+	provides = bloodvault
+	conflicts = bloodvault
+	options = !lto
+	options = !debug
+	source = git+https://github.com/DevModee/BloodVault.git
+	source = bloodvault.desktop
+	sha256sums = SKIP
+	sha256sums = 64501026c78236a5c7817417ceabcc482648bfccb7a7954bb1c3b54577df0360
+
+pkgname = bloodvault-git
