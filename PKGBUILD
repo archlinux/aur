@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=rubylight-bin
-pkgver=8.3.0
+pkgver=8.3.1
 pkgrel=1
 pkgdesc="Game streaming host for Nightjar, Moonlight and web browsers (upstream binary)"
 arch=('x86_64')
@@ -39,7 +39,7 @@ install="${pkgname}.install"
 # tag and is run by our .install file.
 source=("${url}/releases/download/v${pkgver}/rubylight-${pkgver}-linux-x86_64.pkg.tar.zst"
         "postinstall-${pkgver}.sh::https://raw.githubusercontent.com/RamazanKara/Rubylight/v${pkgver}/packaging/linux/postinstall.sh")
-sha256sums=('f069da4cde364653b738da0fcb71604417d8dd694c6728baec9e4b662d990f2a' '54713be7bc365b79570b03cb2640ef1ad08adacdde6502af5b3971163565ce91')
+sha256sums=('5549c311c3d3b88a30991e43318995df560a83e1dbe64dfb02a43a3bf982b34d' '54713be7bc365b79570b03cb2640ef1ad08adacdde6502af5b3971163565ce91')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"

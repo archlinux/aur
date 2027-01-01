@@ -1,5 +1,6 @@
-# These functions do what upstream's install.sh does after "pacman -U". pacman
-# runs as root, so they reach into the systemd of the user.
+# These functions run the scripts of upstream's package and do what upstream's
+# install.sh does after "pacman -U". pacman runs as root, so they reach into
+# the systemd of the user.
 
 # _user_systemctl <user> <arguments>
 _user_systemctl() {
@@ -60,6 +61,43 @@ _restart_hosts() {
     done
 }
 
+# Upstream's pre-install and post-remove scripts (packaging/linux/preinstall.sh
+# and postremove.sh), word for word. pacman runs them before the files are
+# there and after they are gone, so they live here. pkg.sh checks that they
+# still match. The ( ) keeps their "exit" inside.
+_upstream_preinstall() (
+#!/bin/sh
+# The group for controllers before sign-in comes before the files: udev reads its number together
+# with the rule that names it, and a rule read too early gives nobody access until a restart. It
+# stays empty until the user joins it.
+PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
+echo 'g rubylight-input -' | systemd-sysusers - 2>/dev/null || groupadd --system --force rubylight-input 2>/dev/null
+exit 0
+)
+
+_upstream_postremove() (
+#!/bin/sh
+# Removing the package takes its udev rules, but the devices keep the group they got from them until
+# a restart: its members could still type into the session of whoever sits at the PC. An upgrade
+# leaves everything as it is. dpkg says "remove" or "purge", rpm how many versions stay (0), and
+# pacman, which asks only when removing, the version.
+case "$1" in remove | purge | 0 | [0-9]*.*) ;; *) exit 0 ;; esac
+PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
+for device in uinput uhid; do
+	[ "$(stat -c %G /dev/$device 2>/dev/null)" = rubylight-input ] || continue
+	chown root:root /dev/$device
+	chmod 0600 /dev/$device
+	# What another package's rules give is back at once.
+	udevadm control --reload 2>/dev/null
+	udevadm trigger --settle --action=add --name-match=$device 2>/dev/null
+done
+exit 0
+)
+
+pre_install() {
+  _upstream_preinstall
+}
+
 post_install() {
   local user
   sh /usr/lib/rubylight/postinstall
@@ -83,12 +121,17 @@ post_install() {
   echo "    own user. Its console opens in your browser: https://localhost:47990"
 }
 
+pre_upgrade() {
+  _upstream_preinstall
+}
+
 post_upgrade() {
   sh /usr/lib/rubylight/postinstall
   [ ! -d /run/systemd/system ] || _restart_hosts
 }
 
 post_remove() {
+  _upstream_postremove "$1"
   cat <<'MSG'
 
   Rubylight keeps running until you stop it, as your own user:
