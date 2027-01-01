@@ -1,6 +1,6 @@
 pkgbase = conflux-teams
 	pkgdesc = Unofficial Microsoft Teams client for GNOME
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/wolfanger/conflux
 	arch = x86_64
@@ -39,9 +39,9 @@ pkgbase = conflux-teams
 	conflicts = conflux
 	conflicts = conflux-rust
 	options = !lto
-	source = conflux-teams-0.3.0.tar.gz::https://github.com/wolfanger/conflux/archive/refs/tags/v0.3.0.tar.gz
+	source = conflux-teams-0.4.0.tar.gz::https://github.com/wolfanger/conflux/archive/refs/tags/v0.4.0.tar.gz
 	source = webrtc-89d790b-linux-x64.zip::https://github.com/livekit/rust-sdks/releases/download/webrtc-89d790b/webrtc-linux-x64-release.zip
-	sha256sums = e0e1a430450a14e835d0cd8496a587ef28607f16c6c9746b7935e3583f83eac8
+	sha256sums = 3c4bfd91d3dbc7a9f042c900324c9ffd51d432f7388c448b74a46ccac552988f
 	sha256sums = b167adad5291cea0e4d66a0454d9d52d2ad714e6b0ed70f4410317d3ebde70c5
 
 pkgname = conflux-teams
