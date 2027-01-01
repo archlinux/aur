@@ -4,7 +4,7 @@
 _pkgname=rustingstrata
 pkgname="${_pkgname}-bin"
 pkgver=1.9.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Pure-Rust inference engine for Qwen GGUF models. Precompiled binaries"
 url="https://github.com/RustingStudio/RustingStrata"
 arch=("x86_64")
@@ -14,8 +14,8 @@ provides=("rustingstrata=$pkgver")
 conflicts=("rustingstrata")
 depends=('glibc' 'vulkan-driver')
 source=(
-  "README.md::https://raw.githubusercontent.com/RustingStudio/RustingStrata/refs/heads/main/README.md"
-  "LICENSE.md::https://raw.githubusercontent.com/RustingStudio/RustingStrata/refs/heads/main/LICENSE.md"
+  "${pkgver}_README.md::https://raw.githubusercontent.com/RustingStudio/RustingStrata/refs/tags/v${pkgver}/README.md"
+  "${pkgver}_LICENSE.md::https://raw.githubusercontent.com/RustingStudio/RustingStrata/refs/tags/v${pkgver}/LICENSE.md"
 )
 source_x86_64=("${_pkgname%}-${pkgver}-${pkgrel}"::"${url}/releases/download/v${pkgver}/rustingstrata-linux-$CARCH")
 sha256sums=('3f7f5bc1ff93e8727034b34b24da22ae840ee9b1713765ee45372ae9a288b3fd'
@@ -30,6 +30,6 @@ package() {
   install -dm755 "$pkgdir/usr/share/licenses/$_pkgname"
 
   # Install documentation and licenses
-  install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
-  install -Dm644 "LICENSE.md" "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE.md"
+  install -Dm644 "${pkgver}_README.md" "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
+  install -Dm644 "${pkgver}_LICENSE.md" "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE.md"
 }
