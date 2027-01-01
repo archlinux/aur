@@ -5,7 +5,7 @@
 # MOSS Mission Control, moss-frontier CLI REPL, and MOSS Studio GUI.
 
 pkgname=moss-ai
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="MOSS-AI — MOSS-Frontier-v7.0 neuro-symbolic AI, moss-frontier REPL, AgentEngineV5 bwrap workspace, Mission Control, and MOSS Studio desktop workbench."
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("$url/-/archive/v${pkgver}/moss-ai-v${pkgver}.tar.gz")
-sha256sums=('afbbc49d2ed8dd3740b3115252f46e1d89d8bec89ea11375f2b7ff8e57ad89ed')
+sha256sums=('e81f367cba62f9747d5769098d4fbc547229c4c6b1f6457dd428a025cc98c34b')
 
 build() {
   cd "moss-ai-v${pkgver}"
