@@ -18,7 +18,7 @@ license=('BSD-3-Clause')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('glibc' 'gcc-libs' 'curl' 'openssl')
+depends=('glibc' 'libgcc' 'curl' 'openssl')
 
 source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
         "README-${pkgver}.md::${_urlraw}/README.md")
