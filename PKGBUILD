@@ -2,11 +2,11 @@
 
 pkgname=sculta
 pkgver=0.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Pure-Rust headless 3D polyhedral modeling engine, CLI and MCP server for AI agents"
 arch=('x86_64' 'aarch64')
 url="https://github.com/wrong-nebula/sculta"
-license=('GPL-3.0-or-later')
+license=('MIT')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 conflicts=('sculta-bin')
@@ -74,6 +74,7 @@ package() {
     install -Dm755 "${mcp}" "${pkgdir}/usr/bin/sculta-mcp"
     install -Dm644 skills/sculta/SKILL.md "${pkgdir}/usr/share/sculta/SKILL.md"
     install -Dm644 llms.txt "${pkgdir}/usr/share/sculta/llms.txt"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
     install -d "${pkgdir}/usr/share/sculta/grammar"
     install -m644 grammar/*.gbnf "${pkgdir}/usr/share/sculta/grammar/"
 }

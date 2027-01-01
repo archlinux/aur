@@ -1,11 +1,11 @@
 pkgbase = sculta
 	pkgdesc = Pure-Rust headless 3D polyhedral modeling engine, CLI and MCP server for AI agents
 	pkgver = 0.6.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/wrong-nebula/sculta
 	arch = x86_64
 	arch = aarch64
-	license = GPL-3.0-or-later
+	license = MIT
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
