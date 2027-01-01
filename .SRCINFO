@@ -1,6 +1,6 @@
 pkgbase = transgui-fyne
 	pkgdesc = Go + Fyne rewrite of Transmission Remote GUI
-	pkgver = 0.2.7
+	pkgver = 0.2.8
 	pkgrel = 1
 	url = https://github.com/rioky/transgui-fyne
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = transgui-fyne
 	depends = libxxf86vm
 	depends = dbus
 	depends = hicolor-icon-theme
-	source = transgui-fyne-0.2.7.tar.gz::https://github.com/rioky/transgui-fyne/archive/refs/tags/v0.2.7.tar.gz
-	sha256sums = 7fd6895488bc12e98137fb1707b3d0638b9c5eaa19918df5099977fb0a93b157
+	source = transgui-fyne-0.2.8.tar.gz::https://github.com/rioky/transgui-fyne/archive/refs/tags/v0.2.8.tar.gz
+	sha256sums = e2cc0ff8b317e53c9d604cf1288bdc1dcdf6edeac752096e88bf50cd77625bb0
 
 pkgname = transgui-fyne

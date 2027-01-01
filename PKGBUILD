@@ -1,6 +1,6 @@
 # Maintainer: Reki <reki@nekolayer.net>
 pkgname=transgui-fyne
-pkgver=0.2.7
+pkgver=0.2.8
 pkgrel=1
 pkgdesc="Go + Fyne rewrite of Transmission Remote GUI"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'gcc-libs' 'mesa' 'wayland' 'libx11' 'libxcursor' 'libxrandr'
          'hicolor-icon-theme')
 makedepends=('go' 'gcc' 'pkgconf' 'wayland' 'libxxf86vm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7fd6895488bc12e98137fb1707b3d0638b9c5eaa19918df5099977fb0a93b157')
+sha256sums=('e2cc0ff8b317e53c9d604cf1288bdc1dcdf6edeac752096e88bf50cd77625bb0')
 
 # Build from source (CGO/GLFW). The upstream go.mod uses a
 # replace directive pointing at the module root, so build in place.
