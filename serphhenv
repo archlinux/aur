@@ -37,15 +37,17 @@ set -u
 # ---------------------------------------------------------------------------
 if [ "${1:-}" = "--init" ]; then
     SELF_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+    printf -v SELF_QUOTED '%q' "$SELF_PATH"
     cat <<EOF
 serphhenv() {
-    local script_path="$SELF_PATH"
-    local action_file="/tmp/serphhenv_action_\$\$"
+    local script_path=$SELF_QUOTED
+    local action_file
+    action_file=\$(mktemp) || return 1
 
     SERPHHENV_ACTION_FILE="\$action_file" bash "\$script_path" "\$@"
     local serphhenv_ret=\$?
 
-    if [ -f "\$action_file" ]; then
+    if [ -s "\$action_file" ]; then
         local action_payload
         action_payload=\$(cat "\$action_file")
         rm -f "\$action_file"
@@ -61,8 +63,11 @@ serphhenv() {
             # shellcheck disable=SC1090
             source "\$action_payload"
             echo "Activated: \${VIRTUAL_ENV:-\$action_payload}"
+        else
+            echo "Cannot activate: \$action_payload does not exist." >&2
         fi
     fi
+    rm -f "\$action_file"
     return \$serphhenv_ret
 }
 EOF
@@ -85,21 +90,33 @@ if [ "${1:-}" = "--setup" ]; then
             ;;
     esac
 
-    init_cmd='eval "$(/usr/bin/serphhenv --init)"'
+    # Point at wherever this file really is, not a fixed /usr/bin path.
+    self_path="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+    printf -v self_quoted '%q' "$self_path"
+    init_cmd="eval \"\$(bash $self_quoted --init)\""
 
-    # Check if it's already there to prevent duplicates
-    if grep -q "serphhenv --init" "$rc_file" 2>/dev/null; then
+    if grep -qxF "$init_cmd" "$rc_file" 2>/dev/null; then
         echo -e "\e[1;33mSerphhEnv is already configured in $rc_file\e[0m"
     else
-        echo -e "\n# SerphhEnv Initialization\n$init_cmd" >> "$rc_file"
-        echo -e "\e[1;32mSuccessfully added SerphhEnv to $rc_file!\e[0m"
-        echo -e "Please restart your terminal or run: \e[1;36msource $rc_file\e[0m"
+        # Drop any older (possibly broken) hook line. Writing back with cat
+        # keeps a symlinked rc file a symlink.
+        if [ -f "$rc_file" ]; then
+            tmp_rc=$(mktemp) || exit 1
+            grep -vE 'serphhenv(\.sh)?.* --init|^# SerphhEnv Initialization$' "$rc_file" > "$tmp_rc"
+            cp "$rc_file" "$rc_file.serphhenv.bak" && cat "$tmp_rc" > "$rc_file"
+            rm -f "$tmp_rc"
+        fi
+        printf '\n# SerphhEnv Initialization\n%s\n' "$init_cmd" >> "$rc_file" || exit 1
+        echo -e "\e[1;32mAdded SerphhEnv to $rc_file\e[0m"
+        echo -e "Restart your terminal or run: \e[1;36msource $rc_file\e[0m"
     fi
     exit 0
 fi
 
 if ! command -v dialog &> /dev/null; then
     echo "Error: 'dialog' is not installed." >&2
+    echo "  Ubuntu/Debian/WSL: sudo apt install dialog" >&2
+    echo "  Arch: sudo pacman -S dialog" >&2
     exit 1
 fi
 
@@ -126,6 +143,18 @@ BACKTITLE=""
 # ones like .venv. nullglob means an empty match list expands to nothing
 # instead of a literal unmatched pattern.
 shopt -s nullglob dotglob
+
+term_size=$(stty size 2>/dev/null </dev/tty) || term_size=""
+if [ -n "$term_size" ]; then
+    read -r term_rows term_cols <<< "$term_size"
+    if [ "$term_rows" -lt 16 ] || [ "$term_cols" -lt 60 ]; then
+        echo "Terminal is ${term_cols}x${term_rows}; SerphhEnv needs at least 60x16." >&2
+        exit 1
+    fi
+fi
+
+IS_WSL=0
+if [ -r /proc/version ] && [[ "$(</proc/version)" == *[Mm]icrosoft* ]]; then IS_WSL=1; fi
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -154,32 +183,44 @@ env_python_bin() {
     fi
 }
 
-# Scans $PWD for virtualenvs. Sets globals: existing_envs (display string),
+# Scans $PWD for virtualenvs. Sets globals: ENV_COUNT and
 # ENV_OPTIONS (tag/description pairs for dialog --menu / --checklist).
 scan_envs() {
-    existing_envs=""
     ENV_OPTIONS=()
-    local d env_py_ver
-    for d in */; do
-        if [ "$d" = "./" ] || [ "$d" = "../" ]; then continue; fi
-        if [ -f "${d}pyvenv.cfg" ]; then
-            env_py_ver=$(grep -E "^version( )?=" "${d}pyvenv.cfg" | cut -d'=' -f2 | xargs)
-            if [ -z "$env_py_ver" ]; then
-                env_py_ver=$(grep -E "^version_info( )?=" "${d}pyvenv.cfg" | cut -d'=' -f2 | xargs)
+    ENV_COUNT=0
+    local cfg name line ver
+    for cfg in */pyvenv.cfg; do
+        name="${cfg%/pyvenv.cfg}"
+        ver=""
+        # Read in pure bash: spawning grep/cut/xargs per env is slow on WSL.
+        while IFS= read -r line || [ -n "$line" ]; do
+            if [[ "$line" =~ ^version(_info)?[[:space:]]*=[[:space:]]*([0-9A-Za-z.]+) ]]; then
+                ver="${BASH_REMATCH[2]}"
+                break
             fi
-            existing_envs="${existing_envs}[${d%/}] (v${env_py_ver})  "
-            ENV_OPTIONS+=("${d%/}" "Python ${env_py_ver}")
+        done < "$cfg"
+        if is_windows_env "$name"; then
+            ENV_OPTIONS+=("$name" "Python ${ver} (Windows venv)")
+        else
+            ENV_OPTIONS+=("$name" "Python ${ver}")
         fi
+        ENV_COUNT=$((ENV_COUNT + 1))
     done
-    if [ -z "$existing_envs" ]; then
-        existing_envs="None detected"
-    fi
+}
+
+# A venv made by Windows Python has Scripts/ instead of bin/. It cannot run
+# here, but it is not broken and must not be offered for cleanup.
+is_windows_env() {
+    [ -d "$1/Scripts" ] && [ ! -d "$1/bin" ]
 }
 
 refresh_backtitle() {
-    local curr_ver
-    curr_ver=$(get_py_ver "$SELECTED_PYTHON")
-    BACKTITLE="Target: $SELECTED_PYTHON (v${curr_ver:-Unknown})  |  Envs in $(pwd): $existing_envs"
+    # Only start Python again when the target changes.
+    if [ "$SELECTED_PYTHON" != "${VER_FOR:-}" ]; then
+        VER_FOR="$SELECTED_PYTHON"
+        TARGET_VER=$(get_py_ver "$SELECTED_PYTHON")
+    fi
+    BACKTITLE="Target: $SELECTED_PYTHON (v${TARGET_VER:-Unknown})  |  ${ENV_COUNT:-0} env(s) in $PWD"
 }
 
 # Presents a menu of detected envs. On success sets global PICKED_ENV and
@@ -199,7 +240,7 @@ pick_env() {
     fi
     exec 3>&1
     PICKED_ENV=$(dialog --clear --backtitle "$BACKTITLE" --title " $title " \
-        --menu "Select an environment:" 15 55 6 "${ENV_OPTIONS[@]}" 2>&1 1>&3)
+        --menu "Select an environment:" 0 0 0 "${ENV_OPTIONS[@]}" 2>&1 1>&3)
     local st=$?
     exec 3>&-
     if [ $st -ne 0 ] || [ -z "$PICKED_ENV" ]; then
@@ -213,16 +254,14 @@ pick_env() {
 # directory $3. Used to fix absolute paths baked into activate scripts and
 # shebang lines after a rename/move.
 fixup_venv_paths() {
-    local old="$1" new="$2" dir="$3" f content
-    while IFS= read -r -d '' f; do
-        if grep -Iq . "$f" 2>/dev/null; then
-            content=$(<"$f")
-            if [[ "$content" == *"$old"* ]]; then
-                content="${content//$old/$new}"
-                printf '%s' "$content" > "$f"
-            fi
-        fi
-    done < <(find "$dir" -type f -print0 2>/dev/null)
+    local old="$1" new="$2" dir="$3" f old_re new_re
+    old_re=$(printf '%s' "$old" | sed 's/[][\.*^$|]/\\&/g')
+    new_re=$(printf '%s' "$new" | sed 's/[\&|]/\\&/g')
+    for f in "$dir"/bin/* "$dir"/pyvenv.cfg; do
+        [ -f "$f" ] && [ ! -L "$f" ] || continue
+        grep -IqF -- "$old" "$f" || continue
+        sed -i "s|$old_re|$new_re|g" "$f"
+    done
 }
 
 # ---------------------------------------------------------------------------
@@ -240,7 +279,7 @@ delete_env_action() {
         return
     fi
 
-    dialog --backtitle "$BACKTITLE" --title " Confirm Delete " \
+    dialog --backtitle "$BACKTITLE" --title " Confirm Delete " --defaultno \
         --yesno "Permanently delete '$sel'?\n\nThis cannot be undone." 8 50
     if [ $? -eq 0 ]; then
         rm -rf "./$sel"
@@ -280,7 +319,10 @@ rename_env_action() {
         return
     fi
 
-    mv "./$sel" "./$newname"
+    if ! mv -- "./$sel" "./$newname"; then
+        dialog --backtitle "$BACKTITLE" --title " Error " --msgbox "Could not rename '$sel'." 6 50
+        return
+    fi
     # venv activation scripts and shebang lines bake in the absolute path;
     # fix them up so the moved env still works.
     fixup_venv_paths "$old_abs" "$new_abs" "./$newname"
@@ -318,7 +360,7 @@ show_env_details_action() {
             echo "WARNING: no python interpreter found in this environment (it may be broken)."
         fi
     } > "$tmpfile"
-    dialog --clear --backtitle "$BACKTITLE" --title " Details: $sel " --textbox "$tmpfile" 24 75
+    dialog --clear --backtitle "$BACKTITLE" --title " Details: $sel " --textbox "$tmpfile" 0 0
     rm -f "$tmpfile"
 }
 
@@ -350,7 +392,7 @@ install_requirements_action() {
         for f in "${req_files[@]}"; do rf_options+=("$f" ""); done
         exec 3>&1
         req_choice=$(dialog --clear --backtitle "$BACKTITLE" --title " Select Requirements File " \
-            --menu "Multiple files found:" 15 55 6 "${rf_options[@]}" 2>&1 1>&3)
+            --menu "Multiple files found:" 0 0 0 "${rf_options[@]}" 2>&1 1>&3)
         local st=$?
         exec 3>&-
         if [ $st -ne 0 ] || [ -z "$req_choice" ]; then return; fi
@@ -358,8 +400,11 @@ install_requirements_action() {
 
     clear
     echo -e "\e[1;36mInstalling from $req_choice into $sel...\e[0m\n"
-    "$pybin" -m pip install -r "$req_choice"
-    echo "$(date '+%Y-%m-%d %H:%M:%S') | $envdir | INSTALLED from $req_choice" >> "$LOG_FILE"
+    if "$pybin" -m pip install -r "$req_choice"; then
+        echo "$(date '+%Y-%m-%d %H:%M:%S') | $envdir | INSTALLED from $req_choice" >> "$LOG_FILE"
+    else
+        echo -e "\n\e[1;31mInstall FAILED. See the pip errors above.\e[0m"
+    fi
     echo -e "\n\e[1;33mPress Enter to return...\e[0m"
     read -r
 }
@@ -383,7 +428,16 @@ export_requirements_action() {
     exec 3>&-
     if [ $st -ne 0 ] || [ -z "$outname" ]; then return; fi
 
-    "$pybin" -m pip freeze > "$outname" 2>/dev/null
+    if [ -e "$outname" ]; then
+        dialog --backtitle "$BACKTITLE" --title " Overwrite? " --defaultno \
+            --yesno "'$outname' already exists. Overwrite it?" 7 55 || return
+    fi
+    local frozen
+    if ! frozen=$("$pybin" -m pip freeze 2>/dev/null) ||
+       ! printf '%s\n' "$frozen" > "$outname"; then
+        dialog --backtitle "$BACKTITLE" --title " Error " --msgbox "Export failed." 6 40
+        return
+    fi
     echo "$(date '+%Y-%m-%d %H:%M:%S') | $envdir | EXPORTED to $outname" >> "$LOG_FILE"
     dialog --backtitle "$BACKTITLE" --title " Exported " --msgbox "Package list saved to '$outname'." 6 50
 }
@@ -401,7 +455,7 @@ detect_broken_envs_action() {
         name="${ENV_OPTIONS[$i]}"
         envdir="$PWD/$name"
         pybin=$(env_python_bin "$envdir")
-        if [ -z "$pybin" ]; then
+        if [ -z "$pybin" ] && ! is_windows_env "$name"; then
             broken+=("$name" "missing/broken python interpreter" "off")
         fi
         i=$((i + 2))
@@ -415,16 +469,16 @@ detect_broken_envs_action() {
     exec 3>&1
     local selected
     selected=$(dialog --clear --backtitle "$BACKTITLE" --title " Broken Environments " \
-        --checklist "Select environments to delete:" 15 60 6 "${broken[@]}" 2>&1 1>&3)
+        --separate-output --checklist "Select environments to delete:" 0 0 0 "${broken[@]}" 2>&1 1>&3)
     local st=$?
     exec 3>&-
     if [ $st -ne 0 ] || [ -z "$selected" ]; then return; fi
 
-    dialog --backtitle "$BACKTITLE" --title " Confirm " \
+    dialog --backtitle "$BACKTITLE" --title " Confirm " --defaultno \
         --yesno "Delete the selected broken environment(s)?\n\nThis cannot be undone." 7 55
     if [ $? -eq 0 ]; then
         local selected_arr
-        eval "selected_arr=($selected)"
+        mapfile -t selected_arr <<< "$selected"
         local n
         for n in "${selected_arr[@]}"; do
             rm -rf "./$n"
@@ -440,7 +494,7 @@ manage_environments_menu() {
         refresh_backtitle
         exec 3>&1
         MCHOICE=$(dialog --clear --backtitle "$BACKTITLE" --title " Manage Environments " --cancel-label "Back" \
-            --menu "Select an action:" 18 65 6 \
+            --menu "Select an action:" 0 0 0 \
             "1" "Delete an environment" \
             "2" "Rename / Move an environment" \
             "3" "Show details & installed packages" \
@@ -485,7 +539,7 @@ while true; do
     CHOICE=$(dialog --clear --backtitle "$BACKTITLE" \
         --title " SerphhEnv - VENV Manager " \
         --cancel-label "Exit" \
-        --menu "Select an action:" 18 70 7 \
+        --menu "Select an action:" 0 0 0 \
         "${MENU_OPTIONS[@]}" 2>&1 1>&3)
     exit_status=$?
     exec 3>&-
@@ -498,6 +552,11 @@ while true; do
     case $CHOICE in
         1)
             pick_env "Select Environment to Activate" || continue
+            if [ ! -f "$PWD/$PICKED_ENV/bin/activate" ]; then
+                dialog --backtitle "$BACKTITLE" --title " Cannot Activate " \
+                    --msgbox "'$PICKED_ENV' has no bin/activate.\n\nIt is broken or was created by Windows Python. Re-create it here." 9 55
+                continue
+            fi
             dialog --clear --backtitle "$BACKTITLE" --title " Confirm Activation " \
                 --yesno "Activate the environment '$PICKED_ENV'?\n\nChoose Yes to confirm and exit, or No to go back." 8 50
             if [ $? -eq 0 ]; then
@@ -521,18 +580,36 @@ while true; do
                     continue
                 fi
 
-                if [ -d "$ENV_NAME" ]; then
-                    dialog --clear --backtitle "$BACKTITLE" --title " Directory Exists " \
-                        --yesno "Directory '$ENV_NAME' already exists.\n\nDo you want to DELETE and re-create it with $SELECTED_PYTHON?" 8 55
-                    if [ $? -eq 0 ]; then
-                        rm -rf "./$ENV_NAME"
-                    else
-                        continue
-                    fi
+                # Check before deleting anything: Debian/Ubuntu (incl. WSL)
+                # ship venv support as a separate package.
+                if ! "$SELECTED_PYTHON" -c 'import venv, ensurepip' >/dev/null 2>&1; then
+                    dialog --backtitle "$BACKTITLE" --title " venv Not Available " \
+                        --msgbox "$SELECTED_PYTHON cannot create environments.\n\nUbuntu/Debian/WSL:\n  sudo apt install python${TARGET_VER%.*}-venv" 10 60
+                    continue
                 fi
 
-                dialog --backtitle "$BACKTITLE" --infobox "Creating environment '$ENV_NAME' using $SELECTED_PYTHON...\n\nPlease wait." 5 50
-                if "$SELECTED_PYTHON" -m venv "./$ENV_NAME" > /dev/null 2>&1; then
+                if [ -e "$ENV_NAME" ]; then
+                    if [ ! -f "$ENV_NAME/pyvenv.cfg" ]; then
+                        dialog --backtitle "$BACKTITLE" --title " Not an Environment " \
+                            --msgbox "'$ENV_NAME' exists and is not a virtualenv.\nIt will not be deleted." 8 55
+                        continue
+                    fi
+                    if [ "${VIRTUAL_ENV:-}" = "$PWD/$ENV_NAME" ]; then
+                        dialog --backtitle "$BACKTITLE" --title " Cannot Re-create " \
+                            --msgbox "'$ENV_NAME' is active. Deactivate it first." 7 55
+                        continue
+                    fi
+                    dialog --clear --backtitle "$BACKTITLE" --title " Environment Exists " --defaultno \
+                        --yesno "'$ENV_NAME' already exists.\n\nDELETE and re-create it with $SELECTED_PYTHON?" 9 55 || continue
+                    rm -rf "./$ENV_NAME"
+                fi
+
+                note=""
+                if [ "$IS_WSL" -eq 1 ] && [[ "$(pwd -P)" == /mnt/* ]]; then
+                    note="\n\nThis is a Windows drive, so it will be slow."
+                fi
+                dialog --backtitle "$BACKTITLE" --infobox "Creating '$ENV_NAME' using $SELECTED_PYTHON...\n\nPlease wait.$note" 9 55
+                if err=$("$SELECTED_PYTHON" -m venv "./$ENV_NAME" 2>&1); then
                     echo "$(date '+%Y-%m-%d %H:%M:%S') | $PWD/$ENV_NAME | $("$SELECTED_PYTHON" --version 2>&1)" >> "$LOG_FILE"
 
                     dialog --clear --backtitle "$BACKTITLE" --title " Success & Activate " \
@@ -545,7 +622,9 @@ while true; do
                         continue
                     fi
                 else
-                    dialog --backtitle "$BACKTITLE" --title " Error " --msgbox "Failed to create environment." 6 40
+                    # Safe to remove: the name did not exist just before this.
+                    rm -rf "./$ENV_NAME"
+                    dialog --backtitle "$BACKTITLE" --title " Error " --msgbox "Failed to create environment:\n\n${err: -600}" 0 0
                 fi
             fi
             ;;
@@ -555,22 +634,29 @@ while true; do
         4)
             declare -A seen_py_paths=()
             py_options=()
-            py_options+=("python3" "System Default (v$(get_py_ver 'python3'))")
-            seen_py_paths["$(command -v python3 2>/dev/null)"]=1
+            sys_py=$(command -v python3)
+            if [ -n "$sys_py" ]; then
+                py_options+=("python3" "System Default (v$(get_py_ver python3))")
+                seen_py_paths["$(readlink -f "$sys_py")"]=1
+            fi
 
-            for py in /usr/bin/python3.[0-9]*; do
-                [ -x "$py" ] || continue
-                # skip duplicates (e.g. python3.12 that's just a symlink to python3)
+            # Fixed directories rather than a $PATH search: on WSL, $PATH
+            # includes slow Windows folders.
+            for py in /usr/bin/python3.* /usr/local/bin/python3.* \
+                      "$HOME"/.local/bin/python3.* "$HOME"/.pyenv/versions/*/bin/python3.*; do
+                # skips python3.12-config and similar helper scripts
+                [[ "${py##*/}" =~ ^python3\.[0-9]+t?$ ]] && [ -x "$py" ] || continue
                 resolved="$(readlink -f "$py" 2>/dev/null || echo "$py")"
                 if [ -n "${seen_py_paths[$resolved]:-}" ]; then continue; fi
-                seen_py_paths[$resolved]=1
-                py_options+=("$py" "v$(get_py_ver "$py")")
+                seen_py_paths["$resolved"]=1
+                ver=$(get_py_ver "$py")
+                [ -n "$ver" ] && py_options+=("$py" "v$ver")
             done
 
             exec 3>&1
             NEW_PY=$(dialog --clear --backtitle "$BACKTITLE" \
                 --title " Select Target Python " \
-                --menu "Choose the Python version to use for new envs:" 15 60 8 \
+                --menu "Choose the Python version to use for new envs:" 0 0 0 \
                 "${py_options[@]}" 2>&1 1>&3)
             exit_status=$?
             exec 3>&-
@@ -584,7 +670,7 @@ while true; do
             exec 3>&1
             AUR_TARGET=$(dialog --clear --backtitle "$BACKTITLE" \
                 --title " Install from AUR " \
-                --menu "Select Python version to install:" 12 50 3 \
+                --menu "Select Python version to install:" 0 0 0 \
                 "python310" "Python 3.10" \
                 "python311" "Python 3.11" \
                 "python312" "Python 3.12" 2>&1 1>&3)
@@ -611,7 +697,7 @@ while true; do
             ;;
         6)
             if [ -s "$LOG_FILE" ]; then
-                dialog --clear --backtitle "$BACKTITLE" --title " SerphhEnv Logbook " --textbox "$LOG_FILE" 20 75
+                dialog --clear --backtitle "$BACKTITLE" --title " SerphhEnv Logbook " --textbox "$LOG_FILE" 0 0
             else
                 dialog --clear --backtitle "$BACKTITLE" --title " Logbook " --msgbox "No environments have been created yet." 6 45
             fi
