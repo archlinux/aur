@@ -1,6 +1,6 @@
 pkgbase = hoarder-git
 	pkgdesc = Pixel-exact screenshots and clipboard history for Wayland, in one Rust binary that replaces grim and cliphist (latest commit)
-	pkgver = 1.0.7.r0.g36d08f0
+	pkgver = 1.0.8.r0.g4cc92ea
 	pkgrel = 1
 	url = https://github.com/CPT-Dawn/Hoarder
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = hoarder-git
 	depends = libxkbcommon
 	optdepends = xdg-utils: open a Capture from its notification
 	optdepends = hoarder-wl-compat: wl-copy and wl-paste served by Hoarder
-	provides = hoarder=1.0.7
+	provides = hoarder=1.0.8
 	conflicts = hoarder
 	options = !debug
 	options = !lto
