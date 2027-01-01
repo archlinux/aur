@@ -1,7 +1,7 @@
 # Maintainer: Jonatan Jonasson <notes@madeingotland.com> https://aur.archlinux.org/account/Notes
 
 pkgname=ghf-bin
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Counts a repository's code, tests, comments and docs, and finds its useless tests"
 arch=('x86_64' 'aarch64')
@@ -28,5 +28,5 @@ package() {
   install -Dm644 completions/_ghf "$pkgdir/usr/share/zsh/site-functions/_ghf"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE THIRD-PARTY-NOTICES.md
 }
-sha256sums_x86_64=('db6721a6870c9f4a8f9e1898fd6b8107e659b26ed8aa24029a687dd8c3fdfa53')
-sha256sums_aarch64=('d3a62ede4458332139d0581daddc24f3a5345c779af90de2706fc155bd0c855d')
+sha256sums_x86_64=('ad5296285e920b7e9541b53a40f6a42591c53f128b760eaa8ddfec057ca8b28a')
+sha256sums_aarch64=('7258d962b97f55c4a0ec29a09ca9a610485d4e022098abf39045afcdf4d3f790')
