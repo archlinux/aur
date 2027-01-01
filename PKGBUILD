@@ -15,7 +15,7 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/${_pkgauthor}/${pkgname}"
 _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/v${pkgver}"
 
-depends=('glibc' 'gcc-libs' 'ftxui' 'mysql' 'libssh2' 'yaml-cpp' 'tbb' 'ffmpeg' 'libx11')
+depends=('glibc' 'libgcc' 'ftxui' 'mysql' 'libssh2' 'yaml-cpp' 'tbb' 'ffmpeg' 'libx11')
 makedepends=('gcc' 'cmake')
 provides=("${_appname}")
 
