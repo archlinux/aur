@@ -1,5 +1,5 @@
 pkgname=nekokolpa2
-pkgver=3.0.2+619
+pkgver=3.0.3+620
 pkgrel=1
 _flutter_version=3.47.2
 pkgdesc='Cross-platform eSIM management app for working with local eUICCs, external readers, and remote reader endpoints'
@@ -10,13 +10,16 @@ depends=(gtk3 ccid pcsclite)
 options=(!debug)
 makedepends=(imagemagick)
 
+source=('https://raw.githubusercontent.com/iebb/NekokoLPA2/0fdb49d04ca846e930b99f7b5c9d2d012e22baec/ohos/AppScope/resources/base/media/app_icon.png')
+sha256sums=('11e9d42969ddc4505ead19502ba7f8689b559a3bac270453fe558fdf1b881bba')
+
 if [[ $CARCH == x86_64 ]]; then
-    source=("https://github.com/iebb/NekokoLPA2/releases/download/v${pkgver}/ee.nekoko.nlpa2.linux-${pkgver/+/-}-x64.tar.gz")
-    sha256sums=('a2d05f54141f57a9a3dadf28155c827b0601a6d2b9bb81858bd7d1d83ea2429b')
+    source+=("https://github.com/iebb/NekokoLPA2/releases/download/v${pkgver}/ee.nekoko.nlpa2.linux-${pkgver/+/-}-x64.tar.gz")
+    sha256sums+=('0711679659eca417001d885f8fc054da55db53b1a295a410f15b7444ea13469a')
 else
-    source=("https://github.com/iebb/NekokoLPA2/archive/refs/tags/v${pkgver}.tar.gz"
+    source+=("https://github.com/iebb/NekokoLPA2/archive/refs/tags/v${pkgver}.tar.gz"
             "git+https://github.com/flutter/flutter.git#tag=${_flutter_version}")
-    sha256sums=('e3baba85ae6eb8c091b70a78222f3e252601f31463a3c5db1f1d3d0835f9859f'
+    sha256sums+=('88e345f1178f65a27a542f7878ee0d819889affd4c9067150325fc08c39609e5'
                 'SKIP')
     makedepends+=(git)
 fi
@@ -35,6 +38,8 @@ prepare() {
     flutter doctor # init??
 }
 
+_icon_sizes=(16 24 32 48 64 128 256 512 1024)
+
 build() {
     if [[ $CARCH == x86_64 ]]; then
         export bundledir="${srcdir}"
@@ -44,12 +49,21 @@ build() {
         flutter build linux --release --dart-define=APP_VARIANT=std --dart-define=GM_PSK_URL="${_GM_PSK_URL}"
         export bundledir=$(printf '%s' ${builddir}/build/linux/*/release/bundle)
     fi
-    magick mogrify \
-           -resize "128x128" \
-           -background none \
-           -gravity center \
-           -extent "128x128" \
-           "${bundledir}/data/flutter_assets/assets/logo.png"
+
+    export iconsdir="${bundledir}/icons/hicolor"
+    mkdir -p ${iconsdir}
+
+    magick "${startdir}/app_icon.png" -alpha off -fuzz 20% -fill black \
+           -draw "color 0,0 floodfill" -threshold 0 "${iconsdir}/mask.png"
+    magick mogrify -morphology Erode Diamond:1 "${iconsdir}/mask.png"
+    for size in "${_icon_sizes[@]}"; do
+        magick "${startdir}/app_icon.png" "${iconsdir}/mask.png" \
+               -alpha off \
+               -compose CopyOpacity -composite \
+               -resize "${size}x${size}" \
+               "${iconsdir}/${size}x${size}.png"
+    done
+    rm "${iconsdir}/mask.png"
 }
 
 package() {
@@ -58,8 +72,11 @@ package() {
     install -Dm644 "${startdir}/ee.nekoko.nlpa2.desktop" "${pkgdir}/usr/share/applications/ee.nekoko.nlpa2.desktop"
     install -Dm755 "${bundledir}/nlpa2" "${pkgdir}/usr/share/nlpa2/nlpa2"
     cp -rp "${bundledir}"/{data,lib} "${pkgdir}/usr/share/nlpa2/"
-    install -Dm644 "${bundledir}/data/flutter_assets/assets/logo.png" "${pkgdir}/usr/share/icons/hicolor/128x128/apps/ee.nekoko.nlpa2.png"
     install -Dm644 "${bundledir}/data/flutter_assets/assets/logo-community.png" "${pkgdir}/usr/share/icons/hicolor/128x128/apps/ee.nekoko.nlpa2-community.png"
+    for size in "${_icon_sizes[@]}"; do
+        install -Dm644 "${iconsdir}/${size}x${size}.png" \
+                "${pkgdir}/usr/share/icons/hicolor/${size}x${size}/apps/ee.nekoko.nlpa2.png"
+    done
 
     if [[ $CARCH != x86_64 ]]; then
         trap 'rm -rf -- "${builddir}"' EXIT
