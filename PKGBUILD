@@ -12,7 +12,7 @@ license=('MIT')
 url="https://github.com/sminez/${pkgname}"
 
 makedepends=('cargo' 'tree-sitter-python' 'tree-sitter-rust')
-depends=('gcc-libs' 'tree-sitter')
+depends=('libgcc' 'tree-sitter')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
 sha256sums=('e35cf1030bc24bf336066fcd367e8a022d097357b896cb316183993951d4ffb8')
