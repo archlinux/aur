@@ -1,6 +1,6 @@
 # Maintainer: Gilbert Gilb's <gilbsgilbert@gmail.com>
 pkgname=riscv64-gnu-toolchain-elf-llvm-bin
-pkgver=2026.12.31
+pkgver=2027.01.01
 pkgrel=1
 pkgdesc="GNU toolchain for riscv64 ELF, including GCC and clang."
 arch=('x86_64')
@@ -16,10 +16,10 @@ optdepends=()
 makedepends=()
 options=(!strip)
 source=(
-  "riscv64-gnu-toolchain-elf-llvm-bin-2026.12.31-riscv64-elf-ubuntu-24.04-llvm.tar.xz::https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/2026.12.31/riscv64-elf-ubuntu-24.04-llvm.tar.xz"
+  "riscv64-gnu-toolchain-elf-llvm-bin-2027.01.01-riscv64-elf-ubuntu-24.04-llvm.tar.xz::https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/2027.01.01/riscv64-elf-ubuntu-24.04-llvm.tar.xz"
 )
 sha512sums=(
-  "f4508a74aff087074ef35ace0d6fc8251245eddd00f87d6a3abe96ee7819cc3774fbcbea18654f4fef966ef2fbf495cce76aaabee04bb2ff7e388bcd79e686c0"
+  "61bbfa749ff3d0fc6d2acc6304c4eac99dcdf3c19533738f2ea20bb7e715a7394d244dc55ed0b8e7e9c8427db99d0b9639a13f72121d572a122eadbf450d750c"
 )
 
 package() {
