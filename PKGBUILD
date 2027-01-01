@@ -4,14 +4,15 @@ pkgbase=monado
 pkgname=(
     'monado'
     'monado-doc')
-pkgver=25.1.0
-pkgrel=3
+pkgver=26.0.0
+pkgrel=1
 pkgdesc='An open source OpenXR runtime'
 arch=('x86_64')
 url='https://monado.dev/'
 license=('BSL-1.0')
 makedepends=(
     'bluez-libs'
+    'ceres-solver'
     'cjson'
     'cmake'
     'doxygen'
@@ -21,6 +22,7 @@ makedepends=(
     'git'
     'glib2'
     'glslang'
+    'google-glog'
     'graphviz'
     'gst-plugins-base-libs'
     'gstreamer'
@@ -36,6 +38,7 @@ makedepends=(
     'libx11'
     'libxcb'
     'libxrandr'
+    'onnxruntime'
     'opencv'
     'openhmd'
     'openvr'
@@ -51,16 +54,24 @@ makedepends=(
     'wayland-protocols'
     'zlib')
 source=("https://gitlab.freedesktop.org/monado/monado/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.bz2")
-sha256sums=('40291e8fa779f083658e7d813ef61c0c845d4f419cea73593d62b359cd781faa')
+sha256sums=('6874daa9093b5287cc5d6634a763a8827e67008ed3c1b4573f2f18b75edd1af1')
 
 build() {
+    export CFLAGS+=' -DNDEBUG'
+    export CXXFLAGS+=' -DNDEBUG'
     cmake -B build -S "${pkgname}-v${pkgver}" \
         -G 'Unix Makefiles' \
         -DBUILD_DOC:BOOL='ON' \
         -DCMAKE_BUILD_TYPE:STRING='None' \
         -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
+        -DXRT_BUILD_DRIVER_DEPTHAI:BOOL='OFF' \
+        -DXRT_BUILD_DRIVER_ULV2:BOOL='OFF' \
+        -DXRT_BUILD_DRIVER_ULV5:BOOL='OFF' \
+        -DXRT_FEATURE_RERUN:BOOL='OFF' \
+        -DXRT_HAVE_PERCETTO:BOOL='OFF' \
         -DXRT_HAVE_SYSTEM_CJSON:BOOL='ON' \
-        -Wno-dev
+        -DXRT_HAVE_TRACY:BOOL='OFF' \
+        -Wno-author
     cmake --build build
 }
 
@@ -71,10 +82,12 @@ check() {
 package_monado() {
     depends=(
         'bluez-libs'
+        'ceres-solver'
         'cjson'
         'dbus'
         'glib2'
         'glibc'
+        'google-glog'
         'gst-plugins-base-libs'
         'gstreamer'
         'hidapi'
@@ -90,6 +103,7 @@ package_monado() {
         'libuvc'
         'libx11'
         'libxcb'
+        'onnxruntime'
         'opencv'
         'openhmd'
         'openvr'
