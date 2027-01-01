@@ -1,0 +1,18 @@
+pkgbase = otop-bin
+	pkgdesc = Terminal system monitor with pixel graphics, for terminals with the Kitty graphics protocol
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/nhumrich/otop
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = otop
+	conflicts = otop
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/nhumrich/otop/releases/download/v0.2.0/otop-v0.2.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = debdd68459a20139c637b169a39a60fdb62d4952dbf1fa01720f11c7558cac41
+	source_aarch64 = https://github.com/nhumrich/otop/releases/download/v0.2.0/otop-v0.2.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = d4f7bfb68a999fb2a01ae5743b2e5632d972f0f761205aa271048174eb576d9e
+
+pkgname = otop-bin
