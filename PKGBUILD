@@ -16,7 +16,7 @@ license=('GPL-3.0')
 provides=("${_pkgname}")
 
 makedepends=('rust')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 
 source=(${pkgname}-${pkgver}.tar.gz::https://github.com/epilys/${_pkgname}/archive/v${pkgver}.tar.gz)
 b2sums=('cc40490abef8badbfa613ae009f6fb1e44ddd6058baf72a4676271fe26665573f670a7ae9e617c0d2ea9b81c1dacb70bf65e97aadfeb9dc6f6f6cd522badda95')
