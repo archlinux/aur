@@ -1,69 +1,86 @@
 # Maintainer: Finn Künstner <finn dot kuenstner at gmail dot com>
 
 pkgname=plasma-tokamak-bin
-pkgver=202612270254
+pkgver=202612312110
 pkgrel=1
-pkgdesc="Experimental Tokamak session for KDE Plasma, installed side by side in /opt (from the Tokamak ISO)"
+pkgdesc="Experimental Tokamak session for KDE Plasma, installed side by side in /opt"
 arch=('x86_64')
-url="https://nicco.love/tokamak/"
-license=('GPL-2.0-or-later' 'GPL-3.0-or-later' 'LGPL-2.1-or-later' 'LGPL-3.0-or-later')
+url="https://tokam.ac/"
+license=('GPL-2.0-or-later' 'GPL-3.0-or-later' 'LGPL-2.1-or-later' 'LGPL-3.0-or-later' 'MPL-2.0')
 depends=(
   'dolphin'
+  'flatpak'
+  'kcalendarcore'
+  'kcontacts'
   'kwin'
+  'libatomic'
+  'libgit2'
   'libkdcraw'
   'libmpc'
+  'libnm'
   'plasma-desktop'
   'plasma-integration'
   'plasma-workspace'
   'purpose'
   'qt6-base'
   'qt6-declarative'
+  'qt6-graphs'
+  'qt6-networkauth'
+  'qt6-quick3d'
   'qt6-webview'
+  'qtkeychain-qt6'
+  'spectacle'
   'systemsettings'
   'threadweaver'
   'union'
 )
-makedepends=('erofs-utils')
+makedepends=(
+  'cmake'
+  'erofs-utils'
+  'extra-cmake-modules'
+)
 optdepends=(
+  'bup: versioned backups with Kup'
+  'hunspell-en_us: English spell checking in Tokamak Office'
+  'hyphen-en: English hyphenation in Tokamak Office'
   'libappimage: AppImage thumbnails in the bundled Dolphin'
+  'mythes-en: English thesaurus in Tokamak Office'
+  'plasma-nm: network widget and settings'
+  'rsync: synchronized backups with Kup'
 )
 provides=('plasma-tokamak')
 conflicts=('plasma-tokamak')
 options=('!strip' '!debug' 'emptydirs' 'staticlibs' 'libtool')
 install="$pkgname.install"
-_iso="tokamak-kde-linux_$pkgver.iso"
-source=("https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/$_iso"
+_image=202612310254
+_kitemmodels=539ca32ea9b0c99b22247d9631e75f1ab0785493
+_kconfigwidgets=955cc39e191ba2d3d5dcfa63ecd58bb8ff044692
+source=("$pkgname-$pkgver.raw::https://download.tokam.ac/updates/v1/files/$pkgver/tokamak-$_image.raw"
+        "https://invent.kde.org/frameworks/kitemmodels/-/archive/$_kitemmodels/kitemmodels-$_kitemmodels.tar.gz"
+        "https://invent.kde.org/frameworks/kconfigwidgets/-/archive/$_kconfigwidgets/kconfigwidgets-$_kconfigwidgets.tar.gz"
         'plasma-tokamak-qt.hook'
         'plasma-tokamak-qt-check')
-noextract=("$_iso")
-sha256sums=('acd24db14d88531b5c8efc8baf75631edd00131dce49175aff8c1595c3fd3fb1'
+sha256sums=('4dfa3d1efcd1f90a8f3268651cc84f9ab865927a3b24cf2554944c652e85f660'
+            '8b3cc14062a2d83eddb448661d8677d5c46d88d6c64e9cb25e4babd2cdd0ee6d'
+            '2f1f324c0e9471ca353250c3b67c2aaf132e179ed865428baf26725436ab1c2e'
             '106cc0d0dbda83c6e06a0280171b99117d986d05a7a8cd08e315d3e0322ad618'
             'a2d935871479247145c228414e4446150243f841030df14eb6e090fcaaf0df20')
 
-_partition_offset() {
-  local start label
-  while read -r start label; do
-    [[ $label == *"$1"* ]] || continue
-    [[ -n ${2:-} && $label == *"$2"* ]] && continue
-    echo $((start * 512))
-    return 0
-  done < <(partx --raw --noheadings --output START,NAME "$_iso")
-  error "Partition '%s' not found in %s" "$1" "$_iso"
-  return 1
-}
-
 prepare() {
-  local base ext iso_qt host_qt
+  local kwin=root/opt/tokamak/lib/libkwin.so.6 built_qt host_qt
 
-  base=$(_partition_offset KDELinuxLive KDELinuxLiveExt)
-  ext=$(_partition_offset KDELinuxLiveExt)
+  msg2 "Extracting the Tokamak image..."
+  [[ ! -d root ]] || chmod -R u+w root
+  rm -rf root
+  fsck.erofs --extract=root --no-preserve-owner --preserve-perms "$pkgname-$pkgver.raw"
+  chmod -R u+w root
 
-  iso_qt=$(dump.erofs --offset="$base" --ls --path=/usr/lib "$_iso" |
-    grep -oP 'libQt6Core\.so\.\K6\.\d+\.\d+' | head -n1)
+  built_qt=$(strings "$kwin" | grep -oP '^Qt_\K6\.\d+$' | head -n1)
+  built_qt=$(strings -el "$kwin" | grep -xP "$built_qt\.\d+" | head -n1)
   host_qt=$(pacman -Q qt6-base | grep -oP ' \K\d+\.\d+\.\d+')
-  [[ -n $iso_qt ]] || { error "Could not read the Qt version of the ISO"; return 1; }
-  msg2 "Qt version: ISO %s, system %s" "$iso_qt" "$host_qt"
-  if [[ $iso_qt != "$host_qt" ]]; then
+  [[ -n $built_qt ]] || { error "Could not read the Qt version of Tokamak"; return 1; }
+  msg2 "Qt version: Tokamak %s, system %s" "$built_qt" "$host_qt"
+  if [[ $built_qt != "$host_qt" ]]; then
     if [[ -z ${TOKAMAK_IGNORE_QT:-} ]]; then
       error "Qt mismatch, the session would probably not start."
       plainerr "Set TOKAMAK_IGNORE_QT=1 to build anyway."
@@ -71,25 +88,33 @@ prepare() {
     fi
     warning "Qt mismatch ignored (TOKAMAK_IGNORE_QT is set)."
   fi
-  echo "$iso_qt" > qt-version
+  echo "$built_qt" > qt-version
+}
 
-  msg2 "Extracting the Tokamak image..."
-  dump.erofs --offset="$ext" --cat --path=/usr/share/tokamak/tokamak.raw \
-    "$_iso" > tokamak.raw
-  [[ ! -d root ]] || chmod -R u+w root
-  rm -rf root
-  fsck.erofs --extract=root --no-preserve-owner --preserve-perms tokamak.raw
-  chmod -R u+w root
-  rm tokamak.raw
+build() {
+  local lib
+
+  for lib in "kitemmodels-$_kitemmodels" "kconfigwidgets-$_kconfigwidgets"; do
+    cmake -B "build-${lib%-*}" -S "$lib" \
+      -DCMAKE_BUILD_TYPE=None \
+      -DCMAKE_INSTALL_PREFIX=/opt/tokamak \
+      -DBUILD_DESIGNERPLUGIN=OFF \
+      -DBUILD_PYTHON_BINDINGS=OFF \
+      -DBUILD_TESTING=OFF \
+      -Wno-dev
+    cmake --build "build-${lib%-*}"
+    DESTDIR="$srcdir/root" cmake --install "build-${lib%-*}"
+  done
 }
 
 check() {
   local f out bad=0 prefix="$srcdir/root/opt/tokamak"
 
   for f in "$prefix"/bin/{kwin_wayland,plasmashell,startplasma-wayland,systemsettings,dolphin,krunner,kded6} \
+           "$prefix"/bin/{plasma-systemmonitor,spectacle,merkuro-calendar,plasmastudio,tokamak-office} \
            "$prefix"/lib/lib{kwin,Union}.so.6; do
     [[ -e $f ]] || continue
-    out=$(LD_LIBRARY_PATH="$prefix/lib" ldd -r "$f" 2>&1 |
+    out=$(LD_LIBRARY_PATH="$prefix/lib:/usr/lib" ldd -r "$f" 2>&1 |
       grep -E 'not found|undefined symbol' || true)
     [[ -z $out ]] && continue
     bad=1
@@ -106,6 +131,8 @@ package() {
 
   install -Dm644 root/usr/share/wayland-sessions/tokamak.desktop \
     -t "$pkgdir/usr/share/wayland-sessions/"
+  install -Dm644 root/usr/lib/extension-release.d/extension-release.tokamak \
+    -t "$pkgdir/usr/lib/extension-release.d/"
 
   install -Dm644 qt-version -t "$pkgdir/usr/share/plasma-tokamak/"
   install -Dm644 plasma-tokamak-qt.hook -t "$pkgdir/usr/share/libalpm/hooks/"
