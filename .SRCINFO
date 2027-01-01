@@ -1,6 +1,6 @@
 pkgbase = vproxy-bin
 	pkgdesc = Cross-platform proxy workstation: subscription collection, node probing and multi-core driving (Mihomo/sing-box/VP-Core/Xray)
-	pkgver = 1.17.21
+	pkgver = 1.17.23
 	pkgrel = 1
 	url = https://github.com/mateo-ki/vproxy
 	arch = x86_64
@@ -18,10 +18,10 @@ pkgbase = vproxy-bin
 	provides = vpn-parser
 	conflicts = vproxy
 	conflicts = vpn-parser
-	noextract = vproxy_1.17.21-1_amd64.deb
+	noextract = vproxy_1.17.23-1_amd64.deb
 	options = !strip
 	options = !debug
-	source = vproxy_1.17.21-1_amd64.deb::https://github.com/mateo-ki/vproxy/releases/download/v1.17.21/vproxy_1.17.21-1_amd64.deb
-	sha256sums = ef062b64df4c1ed8fde75d796416d2ac8b6cf29315f3b9ea6bc1e519e1b2576e
+	source = vproxy_1.17.23-1_amd64.deb::https://github.com/mateo-ki/vproxy/releases/download/v1.17.23/vproxy_1.17.23-1_amd64.deb
+	sha256sums = ae89f800d88d2ae6ac2994a83ce5fe3b046ea41b8cf22ebe3cb89525e2ea20de
 
 pkgname = vproxy-bin
