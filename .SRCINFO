@@ -1,6 +1,6 @@
 pkgbase = helcanium
 	pkgdesc = Helium Browser with native Wayland Vulkan rendering and Vulkan Video decoding/encoding
-	pkgver = 159.0.8154.58
+	pkgver = 160.0.8195.44
 	pkgrel = 1
 	url = https://github.com/lumexren/vulcanium
 	arch = x86_64
@@ -91,15 +91,13 @@ pkgbase = helcanium
 	conflicts = helium-browser-beta-bin
 	conflicts = helcanium-bin
 	options = !lto
-	source = https://tarballs.imput.net/chromium-159.0.8154.58/chromium-159.0.8154.58-base.tar.zst
-	source = https://tarballs.imput.net/chromium-159.0.8154.58/chromium-159.0.8154.58-linux-x64.tar.zst
-	source = git+https://chromium.googlesource.com/external/github.com/google/crubit.git#commit=6cdbd6b427cbaf539e32c84d8df42a4830981304
-	source = git+https://github.com/imputnet/helium-linux.git#commit=12e3641b8c26b51e582add9662eb242234bf4dd3
-	source = git+https://github.com/imputnet/helium.git#commit=1d1ed343e9a278d56ed97aba1d46b1ab3d6220a9
+	source = https://commondatastorage.googleapis.com/chromium-browser-official/chromium-160.0.8195.44-lite.tar.xz
+	source = git+https://chromium.googlesource.com/external/github.com/google/crubit.git#commit=eb002c31665fa41c640479d29dc5655919900c72
+	source = git+https://github.com/imputnet/helium-linux.git#commit=fa684bfd1018451d79761fd04dcdf79e9ca08bc9
+	source = git+https://github.com/imputnet/helium.git#commit=d5e3197cd15fc2b38fc7793b5ab66ae451646971
 	source = https://github.com/foutrelis/chromium-launcher/archive/v8/chromium-launcher-8.tar.gz
 	source = git+https://github.com/lumexren/vulcanium.git
-	sha256sums = 1b881c99b388a7c2022bdc526be227fffeff4e98e2841c2a61ca346a4ff47d35
-	sha256sums = 00ec32c8dd38e7b7f138f7dbe085ef246953ca1173a1670f0137cca4b59c473f
+	sha256sums = db4cd0da9a1f281394ba4571ba3874601f50f731f6dc4ca712f20f994c9767a8
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
