@@ -1,6 +1,6 @@
 pkgbase = aero-sync-git
 	pkgdesc = Low-latency Wayland screen-to-keyboard RGB synchronization for ASUS Aura laptops
-	pkgver = 2.0.0.r14.g41c6e6d
+	pkgver = 2.0.0.r17.g5cbe230
 	pkgrel = 1
 	url = https://github.com/sathwik4444/aerosync
 	arch = x86_64

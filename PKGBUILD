@@ -1,6 +1,6 @@
 # Maintainer: aero <sathwik4444@gmail.com>
 pkgname=aero-sync-git
-pkgver=2.0.0.r14.g41c6e6d
+pkgver=2.0.0.r17.g5cbe230
 pkgrel=1
 pkgdesc="Low-latency Wayland screen-to-keyboard RGB synchronization for ASUS Aura laptops"
 arch=('x86_64')
