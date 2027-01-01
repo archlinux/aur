@@ -10,7 +10,7 @@
 # AUR rule for prebuilt binaries; provides makes it the joyint-app package.
 
 pkgname=joyint-app-bin
-pkgver=0.9.7
+pkgver=0.9.8
 pkgrel=1
 pkgdesc='Joyint App, the Joyint desktop app'
 arch=('x86_64')
@@ -21,13 +21,13 @@ depends=('cairo' 'dbus' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3'
 provides=('joyint-app')
 conflicts=('joyint-app')
 options=('!strip' '!debug')
-source=("joyint-app_0.9.7_amd64.deb::https://github.com/joyint/app-releases/releases/download/v0.9.7/joyint-app_0.9.7_amd64.deb"
+source=("joyint-app_0.9.8_amd64.deb::https://github.com/joyint/app-releases/releases/download/v0.9.8/joyint-app_0.9.8_amd64.deb"
         'LICENSE')
-sha256sums=('d4bb7d5bbe3ef3408602bed60de52255c59e953edfc30325067c37e93f60802c'
+sha256sums=('072192e095827c2132e0c35d339a07683fe5eff0c12f485a143290c1c474ce5c'
             '9782c4c756f5ca8377020a36c6f26634746eea57c1219fb657ee48f4ac58898e')
-noextract=("joyint-app_0.9.7_amd64.deb")
+noextract=("joyint-app_0.9.8_amd64.deb")
 
 package() {
-  bsdtar -xOf "joyint-app_0.9.7_amd64.deb" 'data.tar.*' | bsdtar -xf - -C "$pkgdir"
+  bsdtar -xOf "joyint-app_0.9.8_amd64.deb" 'data.tar.*' | bsdtar -xf - -C "$pkgdir"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
