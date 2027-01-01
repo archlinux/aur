@@ -12,7 +12,7 @@ _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${pkgver}"
 arch=('x86_64' 'aarch64')
 license=('MIT')
 
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 conflicts=("${_pkgname}")
 provides=("${_pkgname}")
 
