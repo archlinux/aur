@@ -9,12 +9,12 @@
 
 _pkgname=Flexget
 pkgname=${_pkgname,,}
-pkgver=3.25.1
+pkgver=3.25.2
 pkgrel=1
-pkgdesc="A program aimed to automate downloading or processing content (torrents, podcasts, etc.) from different sources like RSS-feeds, html-pages, various sites and more."
+pkgdesc="Automate downloading and processing RSS feeds and web content"
 arch=(any)
 url="https://github.com/${_pkgname}/${_pkgname}"
-license=(MIT)
+license=("MIT")
 depends=(
     "python-aniso8601"
     "python-annotated-doc"
@@ -117,7 +117,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         "${pkgname}.user.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('b9880177ccee69d5bb69d5514b4cd7d93dcf6e8f55feff22223729a16ec90f3c'
+sha256sums=('747aaed5d83a68d49fb503c20e4c9cbf4276ff7f021f43136d3671a9a054952d'
             '40d126a9177f7f2938987dbf84bc51f166a21346cd9ae9b93288a73a85490116'
             'a79330c58603e606511164d9f033fc3b5758144b8df072aead87b70fe510d28d'
             'f9564d79e62b9e4d078e2695ebe062772c89b3f135b25abc6c73bdcd5124fdee'
