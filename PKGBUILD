@@ -1,7 +1,7 @@
 # Maintainer: Simpson474
 
 pkgname=evcc-bin
-pkgver=0.321.1
+pkgver=0.322.0
 pkgrel=1
 pkgdesc="evcc is an extensible EV Charge Controller and home energy management system"
 arch=(x86_64 armv7h aarch64)
@@ -13,9 +13,9 @@ source_x86_64=("https://github.com/evcc-io/evcc/releases/download/${pkgver}/evcc
 source_armv7h=("https://github.com/evcc-io/evcc/releases/download/${pkgver}/evcc_${pkgver}_armhf.deb")
 source_aarch64=("https://github.com/evcc-io/evcc/releases/download/${pkgver}/evcc_${pkgver}_arm64.deb")
 sha256sums=('c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194')
-sha256sums_x86_64=('c34a17cd15959d6a1a2ef09d020b9e1214ec9181c27b1786cc8af78736bc0638')
-sha256sums_armv7h=('0c6fd65dac2569c18288363bdbe9356429637b4b35ee04f792a9a39b9c61963f')
-sha256sums_aarch64=('e55fe2e4f92783dba8d9ab009324a0e04c2945026117920864992933d0069ea3')
+sha256sums_x86_64=('e97949c9dd7712ab2a3d253b451a1055f44391bc564de07e94d53b0f7e238fe1')
+sha256sums_armv7h=('4e09823edb43fca982937567beed5536f279ad9892fec1db19e57e8a00214012')
+sha256sums_aarch64=('f4fcf891bfc021b28147dcfd1135e66e2c8db5457984548011542bde3e710d2f')
 
 package() {
   cd "$srcdir"
