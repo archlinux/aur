@@ -8,7 +8,7 @@
 # only thing that needs refreshing.
 
 pkgname=risuko-bin
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='Multi-protocol download manager built in Rust'
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ makedepends=('libarchive')
 
 source_x86_64=("risuko_${pkgver}_amd64.deb::https://dl.risuko.app/apt/pool/main/r/risuko/risuko_${pkgver}_amd64.deb")
 source_aarch64=("risuko_${pkgver}_arm64.deb::https://dl.risuko.app/apt/pool/main/r/risuko/risuko_${pkgver}_arm64.deb")
-sha256sums_x86_64=('aeac363336fba0cd7fb2848bcae7f7dba5e73dffacaebd74576d2c7394d1a67c')
-sha256sums_aarch64=('afa54d4b4593ce04fbf558e9b68324d2f51a9077a6224cb1a23b3deb1c259d4b')
+sha256sums_x86_64=('b57e7d0db0be823509dcf42db5dd7d14d1ac2c4c7f45c922ea74e84662e9894b')
+sha256sums_aarch64=('68e476292c31e16a20db14538a4f72ba428279cfc89282886ba6fe49b4fdb4d1')
 
 package() {
   local debarch deb member
