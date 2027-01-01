@@ -1,6 +1,6 @@
 pkgbase = kimi-work-intl-bin
 	pkgdesc = Kimi Work desktop client, international build pinned to the overseas region
-	pkgver = 3.2.33
+	pkgver = 3.2.36
 	pkgrel = 1
 	url = https://www.kimi.ai/products/kimi-work
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = kimi-work-intl-bin
 	depends = uv
 	conflicts = kimi-work-bin
 	conflicts = kimi-bin
-	noextract = kimi_3.2.33.exe
+	noextract = kimi_3.2.36.exe
 	options = !strip
 	source = daimon.sh
 	source = node.sh
@@ -46,7 +46,7 @@ pkgbase = kimi-work-intl-bin
 	sha256sums = 6d80d53a7962e27b734943923b9bd51edafd00a84fde1317aae1b8f8bf5eb38d
 	sha256sums = 317f79a6ea7124990e5928939ecf45500148fae4c5c317b1e124a32dd5411b7a
 	sha256sums = ae094700d6af97371ff4f5cb091916fea866a959092e05e714b694cf341a4a14
-	source_x86_64 = kimi_3.2.33.exe::https://kimi-img.moonshot.cn/app/download/windows/kimi_3.2.33.exe
-	sha256sums_x86_64 = 070190f6f56500153f622f033f52b217248db4fab84d37aa6077749d41ec481f
+	source_x86_64 = kimi_3.2.36.exe::https://kimi-img.moonshot.cn/app/download/windows/kimi_3.2.36.exe
+	sha256sums_x86_64 = 4ecd5cf2e7dae31656068b7e08cfc48e75454671f0b9f5c1d304d7f6ddb44ca7
 
 pkgname = kimi-work-intl-bin
