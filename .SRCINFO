@@ -1,8 +1,8 @@
 pkgbase = runc-git
 	pkgdesc = CLI tool for managing OCI compliant containers
-	pkgver = 1.5.0rc.1.r4.g496b68a30
+	pkgver = 1.6.0.r58.g9432a4471
 	pkgrel = 1
-	url = https://runc.io/
+	url = https://github.com/opencontainers/runc
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = git
