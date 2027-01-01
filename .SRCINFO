@@ -1,6 +1,6 @@
 pkgbase = http-remote-pc-control
 	pkgdesc = HTTP remote PC control tool
-	pkgver = 4.1.0
+	pkgver = 4.1.1
 	pkgrel = 1
 	url = https://github.com/akoidan/http-remote-pc-control
 	install = http-remote-pc-control.install
@@ -9,12 +9,12 @@ pkgbase = http-remote-pc-control
 	depends = gcc-libs
 	depends = glibc
 	options = !strip
-	source = http-remote-pc-control-v4.1.0::https://github.com/akoidan/http-remote-pc-control/releases/download/v4.1.0/http-remote-pc-control.elf
-	source = openapi.json-v4.1.0::https://github.com/akoidan/http-remote-pc-control/releases/download/v4.1.0/openapi.json
+	source = http-remote-pc-control-v4.1.1::https://github.com/akoidan/http-remote-pc-control/releases/download/v4.1.1/http-remote-pc-control.elf
+	source = openapi.json-v4.1.1::https://github.com/akoidan/http-remote-pc-control/releases/download/v4.1.1/openapi.json
 	source = http-remote-pc-control.service
 	source = http-remote-pc-control.install
-	sha256sums = 11600f3ef8d08e8d7d804263262c88e9de68ba6f86e2d319250c4231902d136f
-	sha256sums = b966cd9de82ef294d18d18ee05ec7a9758884dfb1bd9ba392b2bba86ebd3774e
+	sha256sums = 5b26aff2f68fb3c76639b17b5acf7532ea8f8540bc2e2c5e0bd1cf1520f3d337
+	sha256sums = 5349b8ad3764a97c51b8d193b5fc3b39282f3ed7cb0d60d0d83c39f97015ef69
 	sha256sums = cf200a5773c510b195ec3622b39d34dae0f1b946d13de3ddd1afc307216d4340
 	sha256sums = fe380234712d34fa60ee8dcfad9d3d43aa9e10fe57df088403b31777c714f4b9
 
