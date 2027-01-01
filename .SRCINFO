@@ -1,6 +1,6 @@
 pkgbase = proofread
 	pkgdesc = Local-first desktop proofreader with linters, local LLM and analytics
-	pkgver = 0.3.6
+	pkgver = 0.3.7
 	pkgrel = 1
 	url = https://github.com/matey-0/proofread
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = proofread
 	depends = librsvg
 	depends = hicolor-icon-theme
 	optdepends = vale: extra UK English style rules
-	source = proofread-0.3.6.tar.gz::https://github.com/matey-0/proofread/archive/refs/tags/v0.3.6.tar.gz
-	sha256sums = 4fdaa2001daaac72b7072e738f3a8e80432b955b7f4aab25797e299e68a124f7
+	source = proofread-0.3.7.tar.gz::https://github.com/matey-0/proofread/archive/refs/tags/v0.3.7.tar.gz
+	sha256sums = 88791dcdee76e07ec91fa52e0eeabc901c9ade5888d8d5ed90e6e39873875ac6
 
 pkgname = proofread
