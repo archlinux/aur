@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="🔌 What's really using your ports? htop-style TUI, one keypress to kill it"
 
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ac7130a5b63451ddfabe62e7f6fecb14121c15b2878410a6e232a6f14bc6ad3d')
-sha256sums_aarch64=('4d6a9b9aaadd94b27698ee5f3879d5c0e15de704acf56b06b38ffb36d20bf67a')
+sha256sums_x86_64=('28e24a49a6a9102c35fcb8e946dc1abb9ed0f4351744526ef4eca97537bd56c3')
+sha256sums_aarch64=('23e6beb37ccc6db87f4aa1cca7a1536dc4e5e04953f034c387cc4d91590c74e5')
 
 
 package() {
