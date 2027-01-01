@@ -1,6 +1,6 @@
 pkgbase = iso-commander
 	pkgdesc = The Fastest ISO Manager on the Planet, written in C++
-	pkgver = 8.0.153
+	pkgver = 8.0.154
 	pkgrel = 1
 	url = https://github.com/siyia2/iso-commander
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = iso-commander
 	optdepends = parted: GPT partition layout for Windows live USB creation
 	conflicts = iso-commander-bin
 	options = !debug
-	source = iso-commander-8.0.153.tar.gz::https://github.com/siyia2/iso-commander/archive/v8.0.153.tar.gz
-	md5sums = cfb8468a588440c8c4936207861b034d
+	source = iso-commander-8.0.154.tar.gz::https://github.com/siyia2/iso-commander/archive/v8.0.154.tar.gz
+	md5sums = d4515ba3c3e3592d5a5341874d7f00e1
 
 pkgname = iso-commander
