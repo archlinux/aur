@@ -2,7 +2,7 @@
 
 pkgname=opencode-desktop-bin
 pkgver=2.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="OpenCode desktop client"
 arch=('x86_64' 'aarch64')
 url="https://opencode.ai"
@@ -42,10 +42,15 @@ package() {
   # The deb installs the desktop shell at /usr/bin/opencode, a path the official
   # opencode CLI package owns; shipping it would conflict with that package and
   # shadow its CLI. The shell takes its own name, and the bundled CLI stays at
-  # upstream's /usr/share/opencode/opencode-cli, which is where the shell looks
-  # for it.
+  # upstream's /usr/share/opencode/opencode-cli.
   mv "${pkgdir}/usr/bin/opencode" "${pkgdir}/usr/bin/opencode-desktop"
   ln -sfn ../../usr/bin/opencode-desktop "${pkgdir}/opt/OpenCode/ai.opencode"
+
+  # The shell derives its data directory from its own filename
+  # (<prefix>/share/<basename>), so under the renamed binary it looks in
+  # /usr/share/opencode-desktop and, finding no i18n catalogs there, falls back
+  # to English. Point that name at the upstream tree.
+  ln -sfn opencode "${pkgdir}/usr/share/opencode-desktop"
 
   sed -i 's|^Exec=/usr/bin/opencode |Exec=opencode-desktop |' \
     "${pkgdir}"/usr/share/applications/*.desktop
