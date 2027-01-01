@@ -1,0 +1,19 @@
+pkgbase = bmd-bin
+	pkgdesc = Markdown and GFM renderer for terminals and HTML5, written in Blood
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://blood-lang.org
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = bmd
+	conflicts = bmd
+	options = !debug
+	options = !strip
+	source_x86_64 = bmd-0.1.0-linux-x64-baseline.tar.gz::https://anoma.ly/release/bmd/files/ed236e2498e015be371955402225fcad744a9130c862f5d0f9c1e2a738da5d3a/bmd-0.1.0-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = ed236e2498e015be371955402225fcad744a9130c862f5d0f9c1e2a738da5d3a
+	source_aarch64 = bmd-0.1.0-linux-arm64.tar.gz::https://anoma.ly/release/bmd/files/0b6f6af0b5fb9a59ddfd6506602b051837282dc9413a6587736156e3e936c4b1/bmd-0.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 0b6f6af0b5fb9a59ddfd6506602b051837282dc9413a6587736156e3e936c4b1
+
+pkgname = bmd-bin
