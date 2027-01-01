@@ -9,7 +9,7 @@ arch=('x86_64')
 url="https://github.com/${_pkgauthor}/${pkgname}"
 license=('Apache-2.0')
 
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 provides=("${pkgname}")
 makedepends=('make' 'rust')
 
