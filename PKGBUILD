@@ -1,5 +1,5 @@
 pkgname=iphone-control-bin
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc="Controls iPhones and iPads over USB or Wi-Fi (binary release)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("iphone-control=${pkgver}")
 conflicts=('iphone-control' 'iphone-control-git')
 options=('!strip' '!debug')
 source=("${url}/releases/download/v${pkgver}/iphone-control-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('51163c25d2a052bb6d15fd561ee9848487378acd1a4b3f338f0824ac7cea0984')
+sha256sums=('bd06b5e43e32866ab085400b73653c360638df6d357836ec4864681f9beb229b')
 
 prepare() {
   cd "iphone-control-v${pkgver}-linux-x86_64"
