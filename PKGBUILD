@@ -3,19 +3,18 @@
 # Generator  : CPANPLUS::Dist::Arch 1.32
 
 pkgname='perl-sereal-decoder'
-pkgver='5.004'
+pkgver='7.013'
 pkgrel='1'
 pkgdesc="Perl/CPAN Module Sereal::Decoder: Fast, compact, powerful binary deserialization"
 arch=('i686' 'x86_64')
 license=('PerlArtistic' 'GPL')
 options=('!emptydirs')
-depends=('perl>=5.008' 'zstd>=1.5.5')
+depends=('perl>=5.014' 'zstd>=1.6.0')
 makedepends=()
-checkdepends=('perl-test-deep' 'perl-test-differences' 'perl-test-longstring' 'perl-test-warn')
 url='https://metacpan.org/release/Sereal-Decoder'
 source=("http://search.cpan.org/CPAN/authors/id/Y/YV/YVES/Sereal-Decoder-$pkgver.tar.gz")
-md5sums=('87f2a3bb8e04609670b496a7bf952ff6')
-sha512sums=('8125abc3bf1834b6c3c2e7404810150408f71d98658078b622b9234d25ff907208d2532055928752c7956434139cd837b38e05a8867bebdbd722cd5be197fa49')
+md5sums=('9f33a042542e0a9e2ab76b69023fa3ca')
+sha512sums=('bda5d17c9349c89b44a334a85a79db17e938c1bb98ab670d4dac02affb8e7e0297551e04fd8d20b96c108d3df27bce046859b10e16b953f53c67f9f9b2254cde')
 _distdir="Sereal-Decoder-$pkgver"
 
 build() {
