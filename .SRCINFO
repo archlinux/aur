@@ -1,6 +1,6 @@
 pkgbase = pgbot-bin
 	pkgdesc = Postgres intelligence for ai agents & apps
-	pkgver = 0.13.0
+	pkgver = 0.13.1
 	pkgrel = 1
 	url = https://github.com/pgrundev/pgbot
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = pgbot-bin
 	conflicts = pgbot
 	options = !strip
 	options = !debug
-	source = pgbot-bin-0.13.0.tar.gz::https://github.com/pgrundev/pgbot/releases/download/v0.13.0/pgbot_0.13.0_linux_amd64.tar.gz
-	sha256sums = 356afba9b6e095c932c62428339cc2ae692fb598f67a0f5e959c01fe1920d030
+	source = pgbot-bin-0.13.1.tar.gz::https://github.com/pgrundev/pgbot/releases/download/v0.13.1/pgbot_0.13.1_linux_amd64.tar.gz
+	sha256sums = 633cf008dd0ae929cebff07047182aa43fd38225d5d79437bfe86501c36c46db
 
 pkgname = pgbot-bin
