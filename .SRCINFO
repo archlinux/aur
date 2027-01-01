@@ -1,6 +1,6 @@
 pkgbase = wayscriber
 	pkgdesc = Screen annotation tool for Wayland compositors
-	pkgver = 0.9.33
+	pkgver = 0.9.34
 	pkgrel = 1
 	url = https://wayscriber.com
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = wayscriber
 	depends = wayland
 	depends = pango
 	depends = libxkbcommon
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = gtk4
 	depends = gtk4-layer-shell
@@ -21,7 +21,7 @@ pkgbase = wayscriber
 	optdepends = wayscriber-configurator: GUI configurator (F11)
 	conflicts = wayscriber-debug<0.8.6
 	replaces = wayscriber-debug
-	source = wayscriber-0.9.33.tar.gz::https://github.com/devmobasa/wayscriber/archive/refs/tags/v0.9.33.tar.gz
-	sha256sums = 0e608587703f781c9074eca361b8b415c311d55690801f63f2847eec8a0623c0
+	source = wayscriber-0.9.34.tar.gz::https://github.com/devmobasa/wayscriber/archive/refs/tags/v0.9.34.tar.gz
+	sha256sums = b9d1ff7ca46ecb373afcfe019ffe4c9192e6f810bfdfe2e9517d02eb03bd540a
 
 pkgname = wayscriber

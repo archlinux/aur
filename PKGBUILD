@@ -1,6 +1,6 @@
 # Maintainer: hyprarcher <hyprarcher@proton.me>
 pkgname=wayscriber
-pkgver=0.9.33
+pkgver=0.9.34
 pkgrel=1
 pkgdesc='Screen annotation tool for Wayland compositors'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=(
     'wayland'
     'pango'
     'libxkbcommon'
-    'gcc-libs'
+    'libgcc'
     'glibc'
     'gtk4'
     'gtk4-layer-shell'
@@ -28,7 +28,7 @@ optdepends=(
 conflicts=('wayscriber-debug<0.8.6')
 replaces=('wayscriber-debug')
 source=("wayscriber-$pkgver.tar.gz::https://github.com/devmobasa/wayscriber/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0e608587703f781c9074eca361b8b415c311d55690801f63f2847eec8a0623c0')
+sha256sums=('b9d1ff7ca46ecb373afcfe019ffe4c9192e6f810bfdfe2e9517d02eb03bd540a')
 
 prepare() {
     cd "$pkgname-$pkgver"
