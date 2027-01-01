@@ -1,4 +1,4 @@
-pkgbase = calibre-plugin-crosspoint
+pkgbase = calibre-plugin-crosspoint-git
 	pkgdesc = Calibre Plugin to Sync CrossPoint Devices with Library- Calibre Plugin
 	pkgver = 0.2.10
 	pkgrel = 1
@@ -6,8 +6,9 @@ pkgbase = calibre-plugin-crosspoint
 	arch = any
 	license = MIT
 	depends = calibre>=2.0.0
+	conflicts = calibre-plugin-crosspoint
 	noextract = crosspoint-0.2.10.zip
 	source = https://github.com/crosspoint-reader/calibre-plugins/releases/download/v0.2.10/crosspoint_reader-v0.2.10.zip
 	sha256sums = 6e5588d71fbcbb1300691fb56c6b108a3f29ab59feb34b85b4e3f0e8021a7fb7
 
-pkgname = calibre-plugin-crosspoint
+pkgname = calibre-plugin-crosspoint-git

@@ -1,7 +1,8 @@
-# Maintainer: Vincent Dahmen <wahrwolf@archlinux.org>
-pkgname=calibre-plugin-crosspoint
+# Maintainer: Rishay Raghav <rishay.raghav00@gmail.com>
+pkgname=calibre-plugin-crosspoint-git
 pkgver=0.2.10
 pkgrel=1
+conflicts=('calibre-plugin-crosspoint')
 pkgdesc="Calibre Plugin to Sync CrossPoint Devices with Library- Calibre Plugin"
 arch=('any')
 url="https://github.com/crosspoint-reader/calibre-plugins/"
