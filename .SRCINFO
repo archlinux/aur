@@ -1,0 +1,21 @@
+pkgbase = gannitto-world-git
+	pkgdesc = Pixel-art indie sandbox game (latest version from Git)
+	pkgver = r432.507a4da
+	pkgrel = 1
+	url = https://github.com
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = python
+	depends = python-numpy
+	depends = python-pillow
+	depends = python-pygame
+	depends = python-pyperclip
+	depends = python-upnpclient
+	depends = python-vnoise
+	provides = gannitto-world
+	conflicts = gannitto-world
+	source = git+https://github.com/Gannitto/Gannitto-World/
+	sha256sums = SKIP
+
+pkgname = gannitto-world-git
