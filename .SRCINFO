@@ -1,15 +1,20 @@
 pkgbase = rusk
-	pkgdesc = A minimal cross-platform terminal task manager written in Rust
-	pkgver = 0.7.3
+	pkgdesc = A cross-platform terminal task/prompt manager with a minimalist interface
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/tagirov/rusk
 	install = rusk.install
 	arch = x86_64
-	license = GPL-3.0-or-later
-	makedepends = rust
-	depends = gcc-libs
+	license = GPL-3.0-only
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = sqlite
+	optdepends = curl: a database or sync over http(s)
+	optdepends = git: a commit for every save
+	optdepends = openssh: a database or sync over ssh
 	options = !debug
-	source = rusk-0.7.3.tar.gz::https://github.com/tagirov/rusk/archive/refs/tags/0.7.3.tar.gz
-	sha256sums = b8d10e8ff4b8e3002d13d6e2b2e79baaa2e42ce8721b4e31f70361c968f930a5
+	source = rusk-1.0.0.tar.gz::https://github.com/tagirov/rusk/archive/refs/tags/1.0.0.tar.gz
+	sha256sums = 436b2f37e873281a9f8ef518f6bcea535859c76d54dc08676ebd373c1173dfee
 
 pkgname = rusk

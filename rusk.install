@@ -21,6 +21,8 @@ _update_completions() {
   [[ -f "$home/.config/fish/completions/rusk.fish" ]] && shells+=(fish)
   [[ -f "$home/.config/nushell/completions/rusk.nu" ]] && shells+=(nu)
   [[ -f "$home/.config/powershell/rusk-completions.ps1" ]] && shells+=(powershell)
+  [[ -f "$home/.config/elvish/lib/rusk.elv" ]] && shells+=(elvish)
+  [[ -f "$home/.config/xonsh/rc.d/rusk.xsh" ]] && shells+=(xonsh)
 
   (( ${#shells[@]} > 0 )) || return 0
 
