@@ -9,15 +9,16 @@ pkgbase = xf86-video-qxl-git
 	license = MIT
 	makedepends = git
 	makedepends = xorg-server-devel
-	makedepends = X-ABI-VIDEODRV_VERSION=25.2
+	makedepends = X-ABI-VIDEODRV_VERSION=28.0
 	makedepends = spice-protocol-git
 	makedepends = libcacard
 	depends = spice-git
+	depends = libxfont2
 	optdepends = python: Xspice server
 	provides = xf86-video-qxl
 	conflicts = xf86-video-qxl
-	conflicts = X-ABI-VIDEODRV_VERSION<25
-	conflicts = X-ABI-VIDEODRV_VERSION>=26
+	conflicts = X-ABI-VIDEODRV_VERSION<28
+	conflicts = X-ABI-VIDEODRV_VERSION>=29
 	source = git+https://gitlab.freedesktop.org/xorg/driver/xf86-video-qxl.git
 	sha256sums = SKIP
 
