@@ -15,7 +15,7 @@ license=('Apache-2.0' 'MIT')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 
 changelog='CHANGELOG.md'
 
