@@ -1,7 +1,7 @@
 # Maintainer: Nick Nizovtsev <nizovtsevnv@gmail.com>
 
 pkgname=termide-bin
-pkgver=0.54.0
+pkgver=0.55.0
 pkgrel=1
 pkgdesc="All-in-one terminal workspace: editor, file manager, terminal, git and coding agent (binary release)"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ provides=('termide')
 conflicts=('termide')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::https://github.com/termide/termide/releases/download/$pkgver/termide-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/termide/termide/releases/download/$pkgver/termide-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('a79ca485ce96186fa4469e297486f291a34be0cc7d3544303ababf0141b980d9')
-sha256sums_aarch64=('12f906e599aaaed24444e3928ac9b74204d83471d1912c68950cb4d550ab32c4')
+sha256sums_x86_64=('c0b63c26387ab0a8aaaddb2e918a38d54ba51978530629dc4462f316934ac76c')
+sha256sums_aarch64=('7183e5310a83628aef35fdaeced69f0a8d912c222672fb90b004ca862a1de71b')
 
 package() {
     # Install binary
