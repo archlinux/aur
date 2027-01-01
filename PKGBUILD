@@ -1,6 +1,6 @@
 # Maintainer: hyprarcher <hyprarcher@proton.me>
 pkgname=wayscriber-bin
-pkgver=0.9.33
+pkgver=0.9.34
 pkgrel=1
 pkgdesc='Screen annotation tool for Wayland compositors (prebuilt binaries)'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=(
     'wayland'
     'pango'
     'libxkbcommon'
-    'gcc-libs'
+    'libgcc'
     'glibc'
     'gtk4'
     'wl-clipboard'
@@ -25,8 +25,8 @@ backup=('usr/lib/systemd/user/wayscriber.service')
 provides=('wayscriber')
 conflicts=('wayscriber' 'wayscriber-debug')
 replaces=('wayscriber-debug')
-source_x86_64=("wayscriber-v0.9.33-linux-x86_64.tar.gz::https://github.com/devmobasa/wayscriber/releases/download/v0.9.33/wayscriber-v0.9.33-linux-x86_64.tar.gz")
-sha256sums_x86_64=('cc9fe08bc8986d50f8516aa2f5c02cdb29160c5d80b750bf65b199e2d24fa9eb')
+source_x86_64=("wayscriber-v0.9.34-linux-x86_64.tar.gz::https://github.com/devmobasa/wayscriber/releases/download/v0.9.34/wayscriber-v0.9.34-linux-x86_64.tar.gz")
+sha256sums_x86_64=('af1bd6fd2b067a5f3aee70646df5be51e6b18e00e7839a8342cac87b858418df')
 
 _tarball="wayscriber-v${pkgver}-linux-${CARCH}.tar.gz"
 
