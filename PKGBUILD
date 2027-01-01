@@ -2,7 +2,7 @@
 
 pkgname=mocktail
 pkgver=1.0.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Android x86-64 Roblox compatibility runtime for Linux'
 arch=('x86_64')
 url='https://github.com/komaruworld/mocktail'
@@ -11,7 +11,8 @@ depends=(
   'capstone'
   'curl'
   'fontconfig'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
   'glib2'
   'glibc'
   'gtk4'
