@@ -2,7 +2,7 @@
 
 pkgname=notecraft-bin
 _pkgname=notecraft
-pkgver=0.0.46
+pkgver=0.0.47
 pkgrel=1
 pkgdesc='Open-source native note-taking app, OneNote alternative (binary release)'
 arch=('x86_64' 'aarch64')
@@ -35,7 +35,8 @@ license=(
   # Crates with no choice: MIT only, or Apache-2.0 only (cpal,
   # ab_glyph_rasterizer, codespan-reporting, flatbuffers,
   # unicode-general-category, ring); hayro (PDF printouts), used under
-  # MIT; Fluent UI icons; whisper.cpp and the Whisper base model (MIT)
+  # MIT; Microsoft's Fluent UI icons and Fluent emoji (stickers);
+  # whisper.cpp and the Whisper base model (MIT)
   'MIT'
   'Apache-2.0'
   # tiny-skia, encoding_rs (WHATWG data), subtle, alloc-no-stdlib and
@@ -159,8 +160,8 @@ source_x86_64=("$_repo/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64
 source_aarch64=("$_repo/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
 sha256sums=('cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19'
             '7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297')
-sha256sums_x86_64=('6a6ae289e38df72975825e5bf91b8b66dc298121dff9ccf822807df7c924b0d2')
-sha256sums_aarch64=('5798b10bbcecf1161d0421440eb3a9626d13b3e3719ddfb645354e00eb60adab')
+sha256sums_x86_64=('9733c590a8becc84c21d5f53cf340e77300c4a2df2f3976145c734419e5277af')
+sha256sums_aarch64=('ef65b27bac5735caddeefd92e2effef0fea5686cd73d5a3499f4d190a39b1a45')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
