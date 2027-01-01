@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=ivaldimaps
+GenericName=Offline Map Maker
+GenericName[cs]=Tvorba offline map
+Comment=Make offline hiking maps and look at them, in the browser
+Comment[cs]=Tvorba a prohlížení offline turistických map v prohlížeči
+Exec=ivaldi
+Icon=ivaldimaps
+Terminal=false
+StartupNotify=false
+Categories=Education;Geography;Maps;
+Keywords=map;OpenStreetMap;hiking;PMTiles;Garmin;Meshtastic;
+Keywords[cs]=mapa;mapy;turistika;OpenStreetMap;Garmin;Meshtastic;
