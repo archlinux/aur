@@ -1,5 +1,5 @@
 pkgname=aurestia-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Customizable music player for local, OpenSubsonic and Jellyfin libraries'
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=("aurestia=$pkgver")
 conflicts=('aurestia')
 options=('!strip')
 source=("$url/releases/download/v$pkgver/aurestia-$pkgver-linux-x86_64.tar.gz" 'aurestia.desktop')
-sha256sums=('55c0bb8d61316dadb74e12bbc61a98327bf7d299f1cca6f3f660416298a64890' 'b95250bfea923d6f2b40f39f404a6cef7804004b4ff43ce06af37c42d4f02eeb')
+sha256sums=('3f5940919e38e290191c81212290166b667a4af2cafb64194f9cc4e01c151122' 'b95250bfea923d6f2b40f39f404a6cef7804004b4ff43ce06af37c42d4f02eeb')
 
 package() {
     install -Dm755 aurestia/aurestia-desktop "$pkgdir/usr/bin/aurestia"
