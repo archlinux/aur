@@ -3,7 +3,7 @@
 pkgname=fcitx5-latexinput
 pkgver=1.0.1
 pkgrel=1
-pkgdesc="Global LaTeX math symbol input mode for Fcitx5 (Ctrl+Shift+L)"
+pkgdesc="Global LaTeX math symbol input mode for Fcitx5 (Ctrl+Shift+L, L+ preedit)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/missercatos/fcitx5-latexinput"
 license=('GPL-3.0-or-later')

@@ -1,5 +1,5 @@
 pkgbase = fcitx5-latexinput
-	pkgdesc = Global LaTeX math symbol input mode for Fcitx5 (Ctrl+Shift+L)
+	pkgdesc = Global LaTeX math symbol input mode for Fcitx5 (Ctrl+Shift+L, L+ preedit)
 	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/missercatos/fcitx5-latexinput
