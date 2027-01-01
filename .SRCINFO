@@ -1,12 +1,12 @@
 pkgbase = vapoursynth-plugin-cranexpr-git
 	pkgdesc = Plugin for Vapoursynth: cranexpr (GIT version)
 	pkgver = 0.7.0.12.g687effd
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sgt0/cranexpr
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
-	depends = vapoursynth>=75
+	depends = vapoursynth
 	provides = vapoursynth-plugin-cranexpr
 	conflicts = vapoursynth-plugin-cranexpr
 	options = debug

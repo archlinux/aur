@@ -3,13 +3,13 @@
 _plug=cranexpr
 pkgname=vapoursynth-plugin-${_plug}-git
 pkgver=0.7.0.12.g687effd
-pkgrel=1
+pkgrel=2
 pkgdesc="Plugin for Vapoursynth: ${_plug} (GIT version)"
 arch=('x86_64')
 url="https://github.com/sgt0/cranexpr"
 license=('MIT')
 depends=(
-    'vapoursynth>=75'
+    'vapoursynth'
 )
 makedepends=(
     'cargo'
