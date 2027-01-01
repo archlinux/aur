@@ -1,0 +1,25 @@
+pkgbase = meridian-locus
+	pkgdesc = System monitor of the Meridian desktop
+	pkgver = 0.6.2
+	pkgrel = 1
+	url = https://github.com/hexmoss-dev/locus
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = just
+	depends = meridian-desktop
+	depends = fontconfig
+	depends = wayland
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = glibc
+	provides = locus
+	conflicts = locus
+	conflicts = locus-system-monitor
+	source = locus-0.6.2.tar.gz::https://github.com/hexmoss-dev/locus/archive/v0.6.2/locus-0.6.2.tar.gz
+	sha256sums = 081ceac894bf5010bc497adf5f67a4fad4af4f9f682e0e6be89fbf879d4015a5
+
+pkgname = meridian-locus
