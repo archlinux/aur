@@ -1,6 +1,6 @@
 pkgbase = okr
 	pkgdesc = Reproducible R source context for coding agents
-	pkgver = 0.1.13
+	pkgver = 0.1.15
 	pkgrel = 1
 	url = https://github.com/nanxstats/okr
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = okr
 	conflicts = okr-bin
 	options = !lto
 	options = !debug
-	source = okr-0.1.13.tar.gz::https://github.com/nanxstats/okr/archive/v0.1.13.tar.gz
-	sha512sums = 245a4fc6eb9ef68bacec288817e301c3e92eaf0751aa502031fdee1ac2164ef8f01e65b76dee0c598509f7e700ad827b4f55f78b542a6265f88b2f53517e7f8c
+	source = okr-0.1.15.tar.gz::https://github.com/nanxstats/okr/archive/v0.1.15.tar.gz
+	sha512sums = bef8f5eba8558d117bd750e610055cb2c2975acb165ba0195c2df1dacfddd70d5362c4e5e0afa81a9caa1615aadcbef6272822d233c66928aab1c465a67b068c
 
 pkgname = okr

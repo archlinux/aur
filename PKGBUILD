@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=okr
-pkgver=0.1.13 # renovate: datasource=github-releases depName=nanxstats/okr
+pkgver=0.1.15 # renovate: datasource=github-releases depName=nanxstats/okr
 pkgrel=1
 pkgdesc="Reproducible R source context for coding agents"
 url="https://github.com/nanxstats/okr"
@@ -33,4 +33,4 @@ package() {
   install -Dm644 "${srcdir}/${pkgname}-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('245a4fc6eb9ef68bacec288817e301c3e92eaf0751aa502031fdee1ac2164ef8f01e65b76dee0c598509f7e700ad827b4f55f78b542a6265f88b2f53517e7f8c')
+sha512sums=('bef8f5eba8558d117bd750e610055cb2c2975acb165ba0195c2df1dacfddd70d5362c4e5e0afa81a9caa1615aadcbef6272822d233c66928aab1c465a67b068c')
