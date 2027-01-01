@@ -5,7 +5,7 @@
 
 _pkgname=openSeaChest
 pkgname=openseachest
-pkgver=26.03.2
+pkgver=26.12.0
 pkgrel=1
 pkgdesc='Seagate utilities useful for performing various operations on SATA, SAS, NVMe, and USB storage devices.'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ license=('MPL-2.0')
 depends=('json-c')
 makedepends=('meson' 'ninja')
 source=("$pkgname-$pkgver.tar.xz::${url}/releases/download/v${pkgver}/SourceCode_With_Submodules.tar.xz")
-b2sums=('57522f95a7a66eb82634bf8f2effb09b9a874fe1a26b7ce960589d6b04dc8fe61ef616c6b851ecaf9e003de731b1847fe15934139a0f0a765b0810274efe9f9f')
+b2sums=('ba57d0a8e83eb9dd8f68b01eef8d265985e5d9f535e1d81c91e726c11f401d9b8df1dd3cf65790df48db73d2723d3bc76c22b2f15e9063b573459b9b82497fdd')
 
 build() {
 	cd "${_pkgname}-v${pkgver}"
