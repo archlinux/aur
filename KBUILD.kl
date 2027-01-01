@@ -17,7 +17,7 @@
 
 meta {
   name          = "maur"
-  version       = "0.2.2"
+  version       = "0.2.3"
   release       = 1
   kline_version = "0.2.1"
   maintainer    = "s-k <aur at kzhrv most-common gtld>"
@@ -48,11 +48,11 @@ meta {
   ]
   options       = ["!debug", "!strip"]
   sources       = [
-    "maur-0.2.2.tar.gz::https://github.com/kzhrv/maur/archive/refs/tags/v0.2.2.tar.gz",
+    "maur-0.2.3.tar.gz::https://github.com/kzhrv/maur/archive/refs/tags/v0.2.3.tar.gz",
     "kline-0.2.1.tar.gz::https://github.com/kzhrv/kline/archive/refs/tags/v0.2.1.tar.gz"
   ]
   sha256sums    = [
-    "2e52134a6a490af3be289cc4da875bcf81641f5266ebe454281197f886a32f67",
+    "b54d744fbdddc10669828f31ec7d137fae970b3efa14b2f470d2fcade8c67b4f",
     "998a881fef52d90b7ca9292962d7b55a255c6da335cbb8006a994f8f7409e558"
   ]
   feedback_title = "package-feedback"

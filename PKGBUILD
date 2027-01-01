@@ -1,7 +1,7 @@
 # Generated from KBUILD.kl by maur; do not edit by hand.
 # Maintainer: s-k <aur at kzhrv most-common gtld>
 pkgname=maur
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Sandboxed Arch Linux multi-forge package orchestrator powered by kline'
 arch=('x86_64')
@@ -37,7 +37,7 @@ source=(
   'kline-0.2.1.tar.gz::https://github.com/kzhrv/kline/archive/refs/tags/v0.2.1.tar.gz'
 )
 sha256sums=(
-  '2e52134a6a490af3be289cc4da875bcf81641f5266ebe454281197f886a32f67'
+  'b54d744fbdddc10669828f31ec7d137fae970b3efa14b2f470d2fcade8c67b4f'
   '998a881fef52d90b7ca9292962d7b55a255c6da335cbb8006a994f8f7409e558'
 )
 xdata=(
