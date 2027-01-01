@@ -1,9 +1,9 @@
 # Maintainer: Kirikaze Chiyuki <me@chyk.ink>
 # Maintainer: sukanka
 
-_base_pkgver=3.2.36-55723
-_nt_ver=9.9.38
-_md5=1f13231a
+_base_pkgver=3.2.38-56224
+_nt_ver=9.9.39
+_md5=0e69ce66
 _update_pkgver=${_base_pkgver}
 pkgname=linuxqq-nt-bwrap
 pkgver="${_update_pkgver//-/_}"
@@ -39,9 +39,9 @@ sha256sums=('2748a351259d378ab9773000cbf1ea0448de5ae92f28bb9e366fa795e1715739'
             'bb2ec0f104da4da7422d9b0f51c71d0ab38ed2a21764a7a643ab42689e098e4b'
             'cc002ee0eb2e8702c97d16f4ce628841cd5fe10195875a075432e92248741424'
             'f1c778b5a8b23bc77fd8e5e89056fea07309794c9a44ec38134a176cf1f7b675')
-sha256sums_x86_64=('68da7d61a0798f79e65788fb8c07497e1800954c3b7110e510a576d21312f48c')
-sha256sums_aarch64=('d523b00a52fb8cc81cf40700943fa51dd57b925c2210fda80de5ebdfa364d167')
-sha256sums_loong64=('e32d16be1a17d99b965253818d0be8958cf8449bd2698464ef447117674cc139')
+sha256sums_x86_64=('97a0aca48eeedd461453534e1be94af4ac49f848c0e53a336e3d0fab6b46cc48')
+sha256sums_aarch64=('ac7ced31381a560298bd3c8895c18c4bce0c26748892137816fdd69ee11010f2')
+sha256sums_loong64=('e6f92f2be21d6a8a3b056ed4fdeb08edbc60ed771a94c06b3085ec96d995cbba')
 
 prepare() {
     local base_ver=${_base_pkgver}
