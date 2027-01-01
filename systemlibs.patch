@@ -1,0 +1,300 @@
+--- a/cmake/GridlinePlugins.cmake
++++ b/cmake/GridlinePlugins.cmake
+@@ -26,7 +26,13 @@
+   foreach(t gridline_core gridline_ui imgui_core rtmidi gridline_icons gridline_wordmarks gridline_nanosvg gridline_lua gridline_rubberband
+             gridline_stbimage gridline_juice gridline_plum gridline_monocypher gridline_ara_host)
+     if(TARGET ${t})
+-      target_compile_options(${t} PRIVATE -ffunction-sections -fdata-sections)
++      get_target_property(target_type ${t} TYPE)
++
++      if(target_type STREQUAL "INTERFACE_LIBRARY")
++        target_compile_options(${t} INTERFACE -ffunction-sections -fdata-sections)
++      else()
++        target_compile_options(${t} PRIVATE -ffunction-sections -fdata-sections)
++      endif()
+     endif()
+   endforeach()
+   set(GRIDLINE_SECTION_FLAGS -ffunction-sections -fdata-sections)
+@@ -48,14 +54,7 @@
+ # back ends would make every plugin file need libasound and libjack: it would not load on a system
+ # without JACK. RtMidi's own dummy back end there (k484_singles_alone checks every file).
+ set(GRIDLINE_SINGLE_RTMIDI rtmidi)
+-if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+-  add_library(gridline_rtmidi_none STATIC EXCLUDE_FROM_ALL third_party/rtmidi/RtMidi.cpp)
+-  set_target_properties(gridline_rtmidi_none PROPERTIES POSITION_INDEPENDENT_CODE ON)
+-  target_include_directories(gridline_rtmidi_none SYSTEM PUBLIC third_party/rtmidi)
+-  target_compile_options(gridline_rtmidi_none PRIVATE ${GL_NOWARN} ${GRIDLINE_SECTION_FLAGS})  # vendored code
+-  target_compile_definitions(gridline_rtmidi_none PRIVATE __RTMIDI_DUMMY__)
+-  set(GRIDLINE_SINGLE_RTMIDI gridline_rtmidi_none)
+-endif()
++
+ 
+ add_library(gridline_plugin_common OBJECT src/plugin/PluginCore.cpp src/plugin/PluginSingle.cpp src/plugin/PluginFrame.cpp src/plugin/HostedWindows.cpp)
+ target_link_libraries(gridline_plugin_common PRIVATE gridline_core imgui_core rtmidi gridline_sdl_headers)
+--- a/src/app/icons/NanoSvgImpl.cpp
++++ b/src/app/icons/NanoSvgImpl.cpp
+@@ -10,6 +10,6 @@
+ // mode, so name the C++ overloads here.
+ using std::isnan;
+ #define NANOSVG_IMPLEMENTATION
+-#include "../../../third_party/nanosvg/nanosvg.h"
++#include <nanosvg/nanosvg.h>
+ #define NANOSVGRAST_IMPLEMENTATION
+-#include "../../../third_party/nanosvg/nanosvgrast.h"
++#include <nanosvg/nanosvgrast.h>
+--- a/src/app/icons/NanoSvg.h
++++ b/src/app/icons/NanoSvg.h
+@@ -9,8 +9,8 @@
+ #pragma GCC diagnostic push
+ #pragma GCC diagnostic ignored "-Wpedantic"
+ #endif
+-#include "../../../third_party/nanosvg/nanosvg.h"
+-#include "../../../third_party/nanosvg/nanosvgrast.h"
++#include <nanosvg/nanosvg.h>
++#include <nanosvg/nanosvgrast.h>
+ #if defined(__clang__)
+ #pragma clang diagnostic pop
+ #elif defined(__GNUC__)
+--- a/src/app/Midi.cpp
++++ b/src/app/Midi.cpp
+@@ -9,7 +9,7 @@
+ #include <exception>
+ #include <fstream>
+ #include <sstream>
+-#include "../../third_party/rtmidi/RtMidi.h"
++#include <rtmidi/RtMidi.h>
+ #include "MidiBackend.h"
+ #include "UiWake.h"
+ #include "../core/Json.h"
+--- a/src/app/MidiBackend.cpp
++++ b/src/app/MidiBackend.cpp
+@@ -4,7 +4,7 @@
+ #include "../core/ThreadJoin.h"
+ #include "../core/ThreadName.h"
+ #include "UiWake.h"
+-#include "../../third_party/rtmidi/RtMidi.h"
++#include <rtmidi/RtMidi.h>
+ #include <algorithm>
+ #include <atomic>
+ #include <chrono>
+--- a/src/collab/JuiceLink.cpp
++++ b/src/collab/JuiceLink.cpp
+@@ -264,7 +264,7 @@
+   // address server, this one asks the fallback server.
+   // K-839: not while names are looked up: ending the agent waits for that. The hub asks again.
+   bool restart() override {
+-    if (!agent_ || juice_is_resolving(agent_)) return false;
++    if (!agent_ || juice_get_state(agent_) == JUICE_STATE_GATHERING) return false;
+     const bool hadPublic = hasCandidateType("srflx");
+     if (!hadPublic && stuns_.size() > 1) stunIndex_ = (stunIndex_ + 1) % stuns_.size();  // K-312: the next address server
+     stunTries_ = 0;
+@@ -432,7 +432,7 @@
+   // (10 to 20 s without internet), under the hub's lock, and the interface stood still as long. The
+   // server's time to answer counts from the end of the lookup.
+   bool tick() override {
+-    if (agent_ && juice_is_resolving(agent_)) {
++    if (agent_ && juice_get_state(agent_) == JUICE_STATE_GATHERING) {
+       gatherAt_ = std::chrono::steady_clock::now();
+       return false;
+     }
+--- a/src/engine/AudioCodecsAac.cpp
++++ b/src/engine/AudioCodecsAac.cpp
+@@ -22,7 +22,7 @@
+ #include "../core/Platform.h"
+ #include "ChannelLayout.h"
+ #include "WavPack.h"
+-#include "../../third_party/dr_libs/dr_wav.h"  // (implemented in Sample.cpp)
++#include <dr_libs/dr_wav.h>  // (implemented in Sample.cpp)
+ 
+ #if defined(__APPLE__)
+ #include <AudioToolbox/AudioToolbox.h>
+--- a/src/engine/Sample.cpp
++++ b/src/engine/Sample.cpp
+@@ -25,9 +25,9 @@
+ #define DR_WAV_IMPLEMENTATION
+ #define DR_FLAC_IMPLEMENTATION
+ #define DR_MP3_IMPLEMENTATION
+-#include "../../third_party/dr_libs/dr_flac.h"
+-#include "../../third_party/dr_libs/dr_mp3.h"
+-#include "../../third_party/dr_libs/dr_wav.h"
++#include <dr_libs/dr_flac.h>
++#include <dr_libs/dr_mp3.h>
++#include <dr_libs/dr_wav.h>
+ 
+ namespace gl {
+ 
+--- a/tests/packs/test_k480_filefold.cpp
++++ b/tests/packs/test_k480_filefold.cpp
+@@ -16,7 +16,7 @@
+ #include <string>
+ #include <vector>
+ #include "../Check.h"
+-#include "../../third_party/dr_libs/dr_flac.h"
++#include <dr_libs/dr_flac.h>
+ #include "engine/ChannelLayout.h"
+ #include "engine/Export.h"
+ #include "engine/Sample.h"
+--- a/tests/packs/test_k480_export.cpp
++++ b/tests/packs/test_k480_export.cpp
+@@ -12,7 +12,7 @@
+ #include <string>
+ #include <vector>
+ #include "../Check.h"
+-#include "../../third_party/dr_libs/dr_flac.h"
++#include <dr_libs/dr_flac.h>
+ #include "core/Project.h"
+ #include "core/Song.h"
+ #include "core/flp/FlpExport.h"
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -233,13 +233,29 @@
+   endif()
+   list(APPEND GRIDLINE_CORE_SRC ${GRIDLINE_CORE_MM})
+ endif()
+-# Steinberg VST 3 SDK interfaces (MIT, vendored unmodified): the two sources that
+-# define FUnknown helpers and the core interface ids. Built without our warnings.
+-add_library(vst3_pluginterfaces STATIC third_party/vst3/pluginterfaces/base/funknown.cpp
+-                                       third_party/vst3/pluginterfaces/base/coreiids.cpp)
+-target_include_directories(vst3_pluginterfaces SYSTEM PUBLIC third_party/vst3)
+-target_compile_options(vst3_pluginterfaces PRIVATE ${GL_NOWARN})
+-set_target_properties(vst3_pluginterfaces PROPERTIES POSITION_INDEPENDENT_CODE ON)
++# System Steinberg VST3 SDK
++set(VST3_SDK_ROOT "/usr/src/vst3sdk")
++
++if(NOT EXISTS "${VST3_SDK_ROOT}/CMakeLists.txt")
++    message(FATAL_ERROR "System VST3 SDK not found: ${VST3_SDK_ROOT}")
++endif()
++
++set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE BOOL "" FORCE)
++set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)
++set(SMTG_ENABLE_VSTGUI_SUPPORT OFF CACHE BOOL "" FORCE)
++
++add_subdirectory(
++    "${VST3_SDK_ROOT}"
++    "${CMAKE_BINARY_DIR}/vst3sdk"
++    EXCLUDE_FROM_ALL
++)
++
++if(NOT TARGET pluginterfaces)
++    message(FATAL_ERROR "VST3 SDK did not create pluginterfaces target")
++endif()
++
++add_library(vst3_pluginterfaces INTERFACE)
++target_link_libraries(vst3_pluginterfaces INTERFACE pluginterfaces)
+ if(APPLE)
+   target_link_libraries(vst3_pluginterfaces PUBLIC "-framework CoreFoundation")
+ endif()
+@@ -299,31 +315,21 @@
+ add_library(gridline_stbimage STATIC third_party/stb/gridline_stb_image.c third_party/stb/gridline_stb_pictures.c)  # J-184: + Pixel Tone pictures
+ target_compile_options(gridline_stbimage PRIVATE ${GL_NOWARN})
+ set_target_properties(gridline_stbimage PROPERTIES POSITION_INDEPENDENT_CODE ON)
+-# J-157: Rubber Band Library 4.0.0 (GPL-2.0-or-later, vendored unmodified; see
+-# third_party/rubberband/README.gridline.md), the Rubber Band stretch choice. Upstream's
+-# single-file build: built-in FFT and resampler, no threads, no system libraries (vDSP from
+-# Accelerate on macOS).
+-add_library(gridline_rubberband STATIC third_party/rubberband/single/RubberBandSingle.cpp)
+-target_include_directories(gridline_rubberband SYSTEM PUBLIC third_party/rubberband)
+-target_compile_options(gridline_rubberband PRIVATE ${GL_NOWARN})
+-set_target_properties(gridline_rubberband PROPERTIES POSITION_INDEPENDENT_CODE ON)
++# System Rubber Band Library 4.0.0
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(RUBBERBAND REQUIRED IMPORTED_TARGET rubberband)
++add_library(gridline_rubberband INTERFACE)
++target_link_libraries(gridline_rubberband INTERFACE
++    PkgConfig::RUBBERBAND
++)
+ if(APPLE)
+   target_link_libraries(gridline_rubberband PUBLIC "-framework Accelerate")
+ endif()
+ find_package(Threads REQUIRED)
+ if(GRIDLINE_COLLAB)
+-  file(GLOB GRIDLINE_JUICE_SRC CONFIGURE_DEPENDS third_party/libjuice/src/*.c)
+-  add_library(gridline_juice STATIC ${GRIDLINE_JUICE_SRC})
+-  target_include_directories(gridline_juice SYSTEM PUBLIC third_party/libjuice/include)
+-  target_include_directories(gridline_juice PRIVATE third_party/libjuice/include/juice third_party/libjuice/src)
+-  target_compile_definitions(gridline_juice PUBLIC JUICE_STATIC PRIVATE JUICE_EXPORTS USE_NETTLE=0 JUICE_ENABLE_LOCALHOST_ADDRESS=1 $<$<CONFIG:Release>:RELEASE=1>)
+-  target_compile_options(gridline_juice PRIVATE ${GL_NOWARN})
+-  # K-535 A14: picohash (hash.c, hmac.c) calls its functions through pointers of another type; clang's function-type
+-  # check (-fsanitize=function, part of undefined) stopped every sanitizer collaboration run there. The vendored library
+-  # is built without that one check (no effect without sanitizers; GCC has no such check).
+-  target_compile_options(gridline_juice PRIVATE $<$<C_COMPILER_ID:Clang,AppleClang>:-fno-sanitize=function>)
+-  set_target_properties(gridline_juice PROPERTIES POSITION_INDEPENDENT_CODE ON C_STANDARD 11)
+-  target_link_libraries(gridline_juice PRIVATE Threads::Threads)
++  find_package(LibJuice CONFIG REQUIRED)
++  add_library(gridline_juice INTERFACE)
++  target_link_libraries(gridline_juice INTERFACE LibJuice::LibJuice)
+   if(WIN32)
+     target_link_libraries(gridline_juice PUBLIC ws2_32 bcrypt)
+   endif()
+@@ -3537,12 +3543,7 @@
+ target_compile_options(gridline_tests_k535_scribe_drop_badge PRIVATE ${GL_WARN})
+ add_test(NAME k535_scribe_drop_badge COMMAND gridline_tests_k535_scribe_drop_badge)
+ # K-535 A14: libjuice's SHA-256 under a clang sanitizer build (and its digest in every build).
+-if(GRIDLINE_COLLAB)
+-  add_executable(gridline_tests_a14_juice_hash tests/test_a14_juice_hash.c)
+-  target_link_libraries(gridline_tests_a14_juice_hash PRIVATE gridline_juice)
+-  target_include_directories(gridline_tests_a14_juice_hash PRIVATE third_party/libjuice/src)
+-  add_test(NAME a14_juice_hash COMMAND gridline_tests_a14_juice_hash)
+-endif()
++
+ 
+ # K-472 V5: versions in a shared project: own stores, the admin's restore one shared step (digests, undo), local fields kept.
+ add_executable(gridline_tests_k538_collab_versions tests/test_k538_collab_versions.cpp)
+@@ -4320,49 +4321,13 @@
+     add_test(NAME test_wayland_scale COMMAND gridline_tests_wayland_scale WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
+   endif()
+ 
+-  # MIDI I/O (RtMidi): CoreMIDI on macOS, ALSA (+JACK if present) on Linux.
+-  add_library(rtmidi STATIC third_party/rtmidi/RtMidi.cpp)
+-  set_target_properties(rtmidi PROPERTIES POSITION_INDEPENDENT_CODE ON)
+-  target_include_directories(rtmidi SYSTEM PUBLIC third_party/rtmidi)
+-  target_compile_options(rtmidi PRIVATE ${GL_NOWARN})  # vendored code
+-  if(APPLE)
+-    target_compile_definitions(rtmidi PUBLIC __MACOSX_CORE__)
+-    target_link_libraries(rtmidi PUBLIC "-framework CoreMIDI" "-framework CoreAudio" "-framework CoreFoundation")
+-  elseif(WIN32)
+-    target_compile_definitions(rtmidi PUBLIC __WINDOWS_MM__)
+-    target_link_libraries(rtmidi PUBLIC winmm)
+-  elseif(CMAKE_SYSTEM_NAME MATCHES "BSD|DragonFly")
+-    # RtMidi has no BSD back end: sndio (src/app/MidiBackend.cpp) behind RtMidi's dummy API.
+-    find_path(GRIDLINE_SNDIO_INCLUDE sndio.h PATHS /usr/local/include /usr/pkg/include)
+-    find_library(GRIDLINE_SNDIO_LIB sndio PATHS /usr/local/lib /usr/pkg/lib)
+-    target_compile_definitions(rtmidi PUBLIC __RTMIDI_DUMMY__)
+-    if(GRIDLINE_SNDIO_INCLUDE AND GRIDLINE_SNDIO_LIB)
+-      target_compile_definitions(rtmidi PUBLIC GRIDLINE_MIDI_SNDIO)
+-      target_include_directories(rtmidi SYSTEM PUBLIC ${GRIDLINE_SNDIO_INCLUDE})
+-      target_link_libraries(rtmidi PUBLIC ${GRIDLINE_SNDIO_LIB} Threads::Threads)
+-      message(STATUS "MIDI devices: sndio")
+-    else()
+-      message(WARNING "sndio not found: MIDI devices disabled (install the sndio package)")
+-    endif()
+-  elseif(UNIX)
+-    find_package(PkgConfig QUIET)
+-    if(PKG_CONFIG_FOUND)
+-      pkg_check_modules(ALSA QUIET IMPORTED_TARGET alsa)
+-      pkg_check_modules(JACK QUIET IMPORTED_TARGET jack)
+-    endif()
+-    if(ALSA_FOUND)
+-      target_compile_definitions(rtmidi PUBLIC __LINUX_ALSA__)
+-      target_link_libraries(rtmidi PUBLIC PkgConfig::ALSA Threads::Threads)
+-    endif()
+-    if(JACK_FOUND)
+-      target_compile_definitions(rtmidi PUBLIC __UNIX_JACK__)
+-      target_link_libraries(rtmidi PUBLIC PkgConfig::JACK)
+-    endif()
+-    if(NOT ALSA_FOUND AND NOT JACK_FOUND)
+-      message(WARNING "Neither ALSA nor JACK development files found: MIDI devices disabled (install libasound2-dev)")
+-      target_compile_definitions(rtmidi PUBLIC __RTMIDI_DUMMY__)
+-    endif()
+-  endif()
++  # MIDI I/O (system RtMidi): ALSA (+ JACK if enabled) on Linux.
++  find_package(PkgConfig REQUIRED)
++  pkg_check_modules(RTMIDI REQUIRED IMPORTED_TARGET rtmidi)
++  add_library(rtmidi INTERFACE)
++  target_link_libraries(rtmidi INTERFACE
++    PkgConfig::RTMIDI
++  )
+ 
+   # Q-13: interface icons. assets/icons/ui/*.svg (Lucide ISC / Tabler MIT geometry) are embedded at
+   # build time and rasterised by nanosvg (zlib, vendored in third_party/nanosvg, one local guard: see VERSION.txt) into an
+
