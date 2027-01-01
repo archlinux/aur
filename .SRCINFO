@@ -1,6 +1,6 @@
 pkgbase = switchblade-bin
 	pkgdesc = Keyboard launcher for apps, files, and clipboard history
-	pkgver = 0.1.35
+	pkgver = 0.1.36
 	pkgrel = 1
 	url = https://github.com/anomalyco/switchblade
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = switchblade-bin
 	sha256sums = 4994c24b5bbb85529407e8cd0211efcf819236899d2c911cbdb18c00f231273a
 	sha256sums = e91c896360207956863e262766bfe4cfff27ad5670b62380b67ff84f66b7afab
 	sha256sums = 1bd171b78dffb38dd3ad600e99bdc09bc9bce418f4aaa1411f76fabd28402aa4
-	source_x86_64 = switchblade-0.1.35-linux-x64::https://anoma.ly/release/switchblade/files/30d4e4f90cd67a095afc7fde5cdba846876466725f9bf745a492e6bd9b8d2630/switchblade-0.1.35-linux-x64
-	sha256sums_x86_64 = 30d4e4f90cd67a095afc7fde5cdba846876466725f9bf745a492e6bd9b8d2630
+	source_x86_64 = switchblade-0.1.36-linux-x64::https://anoma.ly/release/switchblade/files/95d491f779c78e4fb0b606e48551730bd7c6400a847d956a8063be76c6363a44/switchblade-0.1.36-linux-x64
+	sha256sums_x86_64 = 95d491f779c78e4fb0b606e48551730bd7c6400a847d956a8063be76c6363a44
 
 pkgname = switchblade-bin
