@@ -1,7 +1,7 @@
 # Maintainer: Aleksandr Ryzhkov <nietonchique@users.noreply.github.com>
 
 pkgname=open-audioctl
-pkgver=1.1.2
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Vendor-agnostic audio device control daemon and CLI'
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=(
   'open-audioctl-driver-soundcore: Soundcore audio device driver'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/open-audioctl/daemon/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('d059ca1f3946bd35dbb1d142056de698b6ea8584e2a1b31dc2080d48b18d4b60')
+sha256sums=('137f652003f3fc6355481841f2a38324336c78e96fda8432e15184b7c5ba017c')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
