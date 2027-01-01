@@ -1,7 +1,7 @@
 # Maintainer: Mateo Grgic <mateo.grgic@gmail.com>
 
 pkgname=proofread
-pkgver=0.3.7
+pkgver=0.3.8
 pkgrel=1
 pkgdesc="Local-first desktop proofreader with linters, local LLM and analytics"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('gtk3' 'webkit2gtk-4.1' 'librsvg' 'hicolor-icon-theme')
 optdepends=('vale: extra UK English style rules')
 makedepends=('cargo' 'nodejs' 'pnpm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('88791dcdee76e07ec91fa52e0eeabc901c9ade5888d8d5ed90e6e39873875ac6')
+sha256sums=('223252dab62ab7383ffa6c69d9bb7452d911755aa55eb1467582c9470a999628')
 
 prepare() {
   cd "$pkgname-$pkgver"
