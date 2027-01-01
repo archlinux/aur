@@ -1,6 +1,6 @@
 pkgbase = r-singlecelltk
 	pkgdesc = Comprehensive and Interactive Analysis of Single Cell RNA-Seq Data
-	pkgver = 2.24.1
+	pkgver = 2.24.3
 	pkgrel = 1
 	url = https://bioconductor.org/packages/singleCellTK
 	arch = any
@@ -107,7 +107,7 @@ pkgbase = r-singlecelltk
 	optdepends = r-shinywidgets
 	optdepends = r-spelling
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/singleCellTK_2.24.1.tar.gz
-	sha256sums = da4b729190999cf7bb66b38f5f46fc0a5897bdc6778ca0a78ac5540d66f4ffd6
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/singleCellTK_2.24.3.tar.gz
+	sha256sums = 44c96ec8771ec46f6195d96e1af635fea0e304eb1cacc8b4bed38580a8023fc2
 
 pkgname = r-singlecelltk
