@@ -1,7 +1,7 @@
 #Maintainer: Simon Eriksson <simon.eriksson.1187+aur AT gmail.com>
 
 pkgname=('tiny3d-n64-git' 'tiny3d-n64-gltf-importer-git')
-pkgver=r250.63aebea
+pkgver=r312.62e0695
 pkgrel=1
 url="https://github.com/HailToDodongo/tiny3d"
 arch=('x86_64')
@@ -21,9 +21,10 @@ build(){
 
   # Always clean to make sure that we build against installed version of libdragon
   make clean
+  make -C tools/gltf_importer clean
 
   CFLAGS="" CXXFLAGS="" LDFLAGS="" ASFLAGS="" N64_INST=/usr make
-  N64_INST=/usr make -C tools/gltf_importer
+  LINKFLAGS="${LDFLAGS}" N64_INST=/usr make -C tools/gltf_importer
 }
 
 package_tiny3d-n64-git(){
@@ -49,7 +50,7 @@ package_tiny3d-n64-gltf-importer-git() {
   provides=('tiny3d-n64-gltf-importer')
   conflicts=('tiny3d-n64-gltf-importer')
   arch=('x86_64')
-  depends=('gcc-libs')
+  depends=("glibc" "libgcc" "libstdc++")
 
   cd tiny3d
   mkdir -p "${pkgdir}/usr/bin"

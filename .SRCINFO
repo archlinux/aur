@@ -1,5 +1,5 @@
 pkgbase = tiny3d-n64-git
-	pkgver = r250.63aebea
+	pkgver = r312.62e0695
 	pkgrel = 1
 	url = https://github.com/HailToDodongo/tiny3d
 	arch = x86_64
@@ -22,7 +22,9 @@ pkgname = tiny3d-n64-git
 pkgname = tiny3d-n64-gltf-importer-git
 	pkgdesc = glTF model importer for the N64 and Tiny3D library
 	arch = x86_64
-	depends = gcc-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = tiny3d-n64-gltf-importer
 	conflicts = tiny3d-n64-gltf-importer
 	options = 
