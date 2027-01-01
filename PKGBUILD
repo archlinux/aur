@@ -2,7 +2,7 @@
 
 _pkgname=spice
 pkgname="${_pkgname}"-git
-pkgver=0.16.0.r111.g20cd2c19
+pkgver=0.16.0.r117.g3c863c1e
 pkgrel=1
 pkgdesc='SPICE server'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ url='https://www.spice-space.org'
 license=('LGPL-2.1-only')
 depends=('pixman' 'gst-plugins-base-libs' 'opus' 'libjpeg-turbo')
 makedepends=('git' 'meson' 'python-pyparsing' 'glib2-devel' 'libcacard' 'spice-protocol-git')
-provides=("${_pkgname}")
+provides=("${_pkgname}" 'libspice-server.so=1-64')
 conflicts=("${_pkgname}")
 source=("git+https://gitlab.freedesktop.org/spice/${_pkgname}.git"
         "git+https://gitlab.freedesktop.org/spice/spice-common.git")
