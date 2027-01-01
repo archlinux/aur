@@ -3,7 +3,7 @@
 
 pkgauthor=vimma-browser
 pkgname=vimma-bin
-pkgver=0.1.36
+pkgver=0.1.37
 pkgrel=1
 pkgdesc="Keyboard-first web browser built on Firefox, with Neovim-style modes and a tmux-style prefix keymap"
 
@@ -22,7 +22,7 @@ conflicts=('vimma')
 options=('!strip' '!debug')
 
 source_x86_64=("vimma-${pkgver}-linux-${arch[0]}.tar.xz::https://github.com/vimma-browser/vimma/releases/download/v${pkgver}/vimma-${pkgver}-linux-${arch[0]}.tar.xz")
-sha256sums_x86_64=('bd23bd994d361b492e26e4733bbfeaca4fb56c818f460f51463fd92a780894cf')
+sha256sums_x86_64=('ec6ba0b0e06d5e150f3d5914156a2aa6dd47fa76b332bcfd205a7799807403f0')
 
 package() {
   install -d "$pkgdir/opt" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications"
