@@ -1,14 +1,15 @@
 # Maintainer: <gfrank227 [at] gmail [dot] com>
 pkgname=monopoly-retro-git
 _pkgname=Monopoly-Retro
-pkgver=v0.9.1.r2.gdb9739b
+pkgver=v0.9.1.r4.g915261f
 pkgrel=1
 pkgdesc='Native Monopoly-style game with SDL3 graphical application'
 arch=('x86_64')
 url='https://github.com/username227/Monopoly-Retro'
+license=('GPL-3.0-only')
 depends=('glibc' 'libgcc'  'libstdc++' 'sdl3')
 makedepends=('git' 'cmake' 'ninja' 'catch2')
-conflicts=('property-trading-git')
+conflicts=('monopoly-retro')
 source=("git+https://github.com/username227/Monopoly-Retro.git")
 sha256sums=('SKIP')
 options=(!debug)
