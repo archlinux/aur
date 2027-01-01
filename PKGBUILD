@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=flutterdec-bin
-pkgver=0.1.0_alpha.6
+pkgver=0.1.0_beta.1
 pkgrel=1
 pkgdesc='Static Flutter AOT decompiler — emits pseudo-Dart from libapp.so (ARM64)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip' '!debug')
 _tag="v${pkgver//_/-}"
 source=("flutterdec-${pkgver}-Linux-X64.tar.gz::https://github.com/caverav/flutterdec/releases/download/${_tag}/flutterdec-${_tag}-Linux-X64.tar.gz"
         "LICENSE::https://raw.githubusercontent.com/caverav/flutterdec/${_tag}/LICENSE")
-sha256sums=('65df251dac2e493adaa2ad3135c04ec5fd5e5dd14dfedda3d4c77bc9d8e93675'
+sha256sums=('edba3135883ea121ebf37e58540f7120ed9fc7e21366285b6d35ec5664f69066'
             'ecbfc79ff871cb1044de5dadf508288fbfabe92d25670f4a176117c20889150d')
 
 latestver() {
