@@ -1,0 +1,23 @@
+[Unit]
+Description=Aether Proxy Service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=aether
+Group=aether
+EnvironmentFile=/etc/aether/aether.env
+ExecStart=/usr/lib/aether/aether
+Restart=on-failure
+RestartSec=5
+UMask=0077
+StateDirectory=aether
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

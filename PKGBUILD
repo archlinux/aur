@@ -1,51 +1,53 @@
 # Maintainer: Keyaruga <keyaruga333@gmail.com>
+# Co-Maintainer: Mohammadreza Abdollahzadeh Mashizi <morealaz at gmail dot com>
 
 pkgname=aether-proxy-bin
-pkgver=1.3.0
+pkgver=2.5.0
 pkgrel=1
-pkgdesc="User-space proxy client for tunneling traffic through filtered networks via a local SOCKS5 proxy"
+pkgdesc="User-space proxy client with a local SOCKS5 listener and systemd service"
 arch=('x86_64' 'aarch64' 'armv7h')
-
 url="https://github.com/CluvexStudio/Aether"
 license=('AGPL-3.0-only')
-
-case "$CARCH" in
-    x86_64)
-        _aether_arch="x86_64"
-        _sha256='45a239526267690c4c3345d50a0eef9ba7ded99cc40a3c05cea713ec9ae18c57'
-        ;;
-    aarch64)
-        _aether_arch="arm64"
-        _sha256='344552f1b5ade7124ae09e4181546b35ac346af31d82629a39e1de7e59b90cfd'
-        ;;
-    armv7h)
-        _aether_arch="armv7"
-        _sha256='d0d52de3676000871939a9635b9bb262d7d43789703d19ba014a3097e034f744'
-        ;;
-esac
+depends=('gcc-libs')
+conflicts=('aether-proxy')
+backup=('etc/aether/aether.env')
 
 source=(
-    "aether-linux-${_aether_arch}.tar.gz::https://github.com/CluvexStudio/Aether/releases/download/v${pkgver}/aether-linux-${_aether_arch}.tar.gz"
-    "aether-wrapper"
-    "LICENSE::https://raw.githubusercontent.com/CluvexStudio/Aether/v${pkgver}/LICENSE"
+    'aether.service'
+    'aether.sysusers'
+    'aether.env'
+)
+source_x86_64=(
+    "aether-linux-x86_64.tar.gz::https://github.com/CluvexStudio/Aether/releases/download/v${pkgver}/aether-linux-x86_64.tar.gz"
+)
+source_aarch64=(
+    "aether-linux-arm64.tar.gz::https://github.com/CluvexStudio/Aether/releases/download/v${pkgver}/aether-linux-arm64.tar.gz"
+)
+source_armv7h=(
+    "aether-linux-armv7.tar.gz::https://github.com/CluvexStudio/Aether/releases/download/v${pkgver}/aether-linux-armv7.tar.gz"
 )
 
 sha256sums=(
-    "$_sha256"
-    'SKIP'
-    '8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef'
+    'f33b962666744134d9135fca4a6094e0c0b01defd4bb0a61268a8973c98849a9'
+    '7d1f44f479489394d6ad364e6fd946ca608d9560777b8dbe20ead12d1fe09d2a'
+    '024cd6243bc735b15d44c5f5285da0a8b4d590250048ac4e08740efa72b55c64'
 )
+sha256sums_x86_64=('9568f2a608bc8807edd8e9730199905748b45cf4751d460570fa99045db74ca3')
+sha256sums_aarch64=('5ec83bc752b77d5413e6699ec1e4b734d6ceeded238be911a2dbd08f314cb679')
+sha256sums_armv7h=('4145bca3e4d439b8698f6055cabb43f60d44006fb9c3ee90f5068bd641075bb6')
 
 package() {
-    install -Dm755 \
-        "$srcdir/aether" \
-        "$pkgdir/usr/lib/aether/aether"
+    install -Dm755 "${srcdir}/aether" "${pkgdir}/usr/lib/aether/aether"
+    install -d "${pkgdir}/usr/lib/aether/pt"
+    cp -a "${srcdir}/pt/." "${pkgdir}/usr/lib/aether/pt/"
 
-    install -Dm755 \
-        "$srcdir/aether-wrapper" \
-        "$pkgdir/usr/bin/aether"
+    install -Dm644 "${srcdir}/aether.service" "${pkgdir}/usr/lib/systemd/system/aether.service"
+    install -Dm644 "${srcdir}/aether.sysusers" "${pkgdir}/usr/lib/sysusers.d/aether.conf"
+    install -Dm644 "${srcdir}/aether.env" "${pkgdir}/etc/aether/aether.env"
 
-    install -Dm644 \
-        "$srcdir/LICENSE" \
-        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -d "${pkgdir}/usr/bin"
+    ln -s /usr/lib/aether/aether "${pkgdir}/usr/bin/aether"
+
+    install -d "${pkgdir}/usr/share/licenses/${pkgname}"
+    cp -a "${srcdir}/LICENSES/." "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
