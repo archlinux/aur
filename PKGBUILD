@@ -2,7 +2,7 @@
 
 _pkgname=quaver-astra
 pkgname=${_pkgname}-appimage
-pkgver=14.0
+pkgver=14.1
 pkgrel=1
 pkgdesc="Lightweight native-like Quaver Music client built with Go/GTK (AppImage)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ options=('!strip' '!debug')
 
 _asset="Quaver-Astra-${pkgver}-linux-amd64.AppImage"
 source=("${_asset}::${url}/releases/download/v${pkgver}/${_asset}")
-sha256sums=('a3387c09358140cb993e37acf866ea3127d8d4fb63ed91e0204a25fe4d06fee4')
+sha256sums=('fa2437c5f9a5ee7983cb311781e270e5317e39c4a1ba084fdd4d5cc167a176c3')
 
 prepare() {
   cd "$srcdir"
