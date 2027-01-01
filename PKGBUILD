@@ -1,6 +1,6 @@
 pkgname=openvector
 # renovate: datasource=github-releases depName=Microck/openvector
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Raster-to-vector converter CLI: traces PNG, JPEG, GIF, BMP and TIFF into SVG, PDF, EPS, AI, DXF and EMF"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ provides=('openvector')
 makedepends=('cargo' 'git' 'python')
 options=(!lto !debug)
 source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('6ccca6662bfe54eb20313cb85ae239e8a8f13f58dc7d1486acf36ccfecce02ee')
+sha256sums=('74af85f67eeee46210875280c097c3bde24f66daa970daac9b775f57ff3c3cb4')
 
 build() {
     cd "$pkgname/rust"
