@@ -11,7 +11,7 @@ license=('WTFPL')
 conflicts=("${_basename}")
 provides=("${_basename}")
 makedepends=('tar')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/${_basename}_${pkgver}-${pkgrel}_amd64.deb")
 sha256sums_x86_64=('a9455519a6a48d02b0ed754b8843576711d726b8916c29154e59e264239c4e4a')
