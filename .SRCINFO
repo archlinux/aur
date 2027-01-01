@@ -1,7 +1,7 @@
 pkgbase = ddns-go
 	pkgdesc = A simple, easy-to-use ddns service
 	pkgver = 7.0.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jeessy2/ddns-go
 	install = ddns-go.install
 	arch = i686
