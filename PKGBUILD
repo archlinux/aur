@@ -1,7 +1,7 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
 # Created with assistance from DeepSeek V4.1 Flash.
 pkgname=vkbasalt-overlay
-pkgver=0.4.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Vulkan post-processing layer with in-game ImGui overlay"
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('lib32-vkbasalt-overlay: 32-bit library for native 32-bit Vulkan app
 options=('!libtool')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Boux/vkBasalt_overlay/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9c89c8305194b398242f6123e7f60705aeb4f054ddd225aa504e8f80f9c58ccd')
+sha256sums=('7e47efc29ae76823491f6c20a098fcadd69834db11d4bf8c8320033b65abfdd9')
 
 build() {
     cd "vkBasalt_overlay-${pkgver}"
