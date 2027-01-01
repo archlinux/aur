@@ -1,7 +1,7 @@
 # Maintainer: PumpkinCheshire <me at pumpkincheshire dot com>
 # Contributor: Kyle Laker <kyle+aur at laker dot email>
 pkgname=marp-cli
-pkgver=4.5.1
+pkgver=4.5.2
 pkgrel=1
 pkgdesc="A CLI interface for Marp and Marpit based converters"
 url="https://github.com/marp-team/${pkgname}"
@@ -15,7 +15,7 @@ conflicts=(marp-cli-bin)
 replaces=(marp)
 options=('!strip')
 source=(https://registry.npmjs.org/@marp-team/${pkgname}/-/${pkgname}-${pkgver}.tgz)
-b2sums=('f24e497d6c7c784ad26a7ddae8b62c72ff8df752f7af34d6b7e6ff5ff02b8a660a7d376c35ecd5aba01d5fe0ff5aac4a0d77a6010f05c9806c58924e8a8c8998')
+b2sums=('73beb68e97eddc3ed0c3eddac5468a3edd0f596b53b3259c2cc0943e30577c00390785881bc7925369278d9a1a2cd4232cab30120d67ea00191420ad60c14fb3')
 # I may need to extract it for installing license.
 #noextract=("${pkgname}-${pkgver}.tgz")
 
