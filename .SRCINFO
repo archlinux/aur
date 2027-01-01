@@ -1,6 +1,6 @@
 pkgbase = gefach-dockapp-gfsystemtray
 	pkgdesc = Window Maker-style system tray dockapp (wrapping hex-offset gradient) for Gefach
-	pkgver = 1.0.25
+	pkgver = 1.0.26
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/Gefach
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gefach-dockapp-gfsystemtray
 	makedepends = rust
 	depends = gefach
 	options = !lto
-	source = gefach-dockapp-gfsystemtray-1.0.25.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.25.tar.gz
-	sha256sums = b3ea4997ea15807f390ba7c7405e4c3a39f25f8f0ecdb9a81209dfbe0737586d
+	source = gefach-dockapp-gfsystemtray-1.0.26.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.26.tar.gz
+	sha256sums = 2f1164c156d8bd5279b76dbdbc1eff1c7b29a5685a30ca830aeae22320b19c8f
 
 pkgname = gefach-dockapp-gfsystemtray
