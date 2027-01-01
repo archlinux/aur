@@ -1,6 +1,6 @@
 pkgbase = shimmy
 	pkgdesc = Drop-in OpenAI API Replacement for Local LLMs
-	pkgver = 2.7.0
+	pkgver = 2.7.1
 	pkgrel = 1
 	url = https://github.com/Michael-A-Kuykendall/shimmy
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = shimmy
 	provides = shimmy
 	conflicts = shimmy-cpu
 	conflicts = shimmy-gpu
-	source = shimmy-2.7.0.tgz::https://github.com/Michael-A-Kuykendall/shimmy/archive/v2.7.0.tar.gz
-	sha256sums = f353b785c16562c22f7b12149abead640feed48493cb173d5ab2d4f9e46b2704
+	source = shimmy-2.7.1.tgz::https://github.com/Michael-A-Kuykendall/shimmy/archive/v2.7.1.tar.gz
+	sha256sums = 344de523798b7a904e937cb36e70bfb180eeb4c495f66bffa54523b29f33bae2
 
 pkgname = shimmy
