@@ -8,28 +8,29 @@
 
 pkgname=prismlauncher-git
 _pkgname=${pkgname%-git}
-pkgver=11.0.0.pre2.r2.g194b72f18
+pkgver=12.0.0.pre1.r230.g40dc36e34
 pkgrel=1
 pkgdesc='Minecraft launcher with ability to manage multiple instances'
 arch=(i686 x86_64 aarch64)
 url='https://prismlauncher.org'
 license=('GPL-3.0-only AND LGPL-3.0-or-later AND LGPL-2.0-or-later AND Apache-2.0 AND MIT AND LicenseRef-Batch AND OFL-1.1')
 depends=(
-  cmark
-  gcc-libs
-  glibc
   hicolor-icon-theme
   java-runtime=17
-  libarchive
   libgl
-  qrencode
-  qt6-base
   qt6-imageformats
-  qt6-networkauth
   qt6-svg
   qt6-wayland
-  tomlplusplus
-  zlib
+  cmark           # libcmark.so.0.31.2
+  glibc           # libc.so.6, libm.so.6
+  libarchive      # libarchive.so.13
+  libgcc          # libgcc_s.so.1
+  libstdc++       # libstdc++.so.6
+  qrencode        # libqrencode.so.4
+  qt6-base        # libQt6Core.so.6, libQt6Gui.so.6, libQt6Widgets.so.6, libQt6DBus.so.6, libQt6Network.so.6, libQt6OpenGL.so.6, libQt6Xml.so.6
+  qt6-networkauth # libQt6NetworkAuth.so.6
+  tomlplusplus    # libtomlplusplus.so.3
+  zlib            # libz.so.1
 )
 provides=('prismlauncher')
 conflicts=('prismlauncher')
@@ -40,14 +41,17 @@ makedepends=(
   git
   jdk17-openjdk
   scdoc
+  strip-nondeterminism
   vulkan-headers
 )
 optdepends=(
   'glfw: to use system GLFW libraries'
   'openal: to use system OpenAL libraries'
+  'sdl3: to use system SDL libraries'
   'visualvm: Profiling support'
   'xorg-xrandr: for older minecraft versions'
   'java-runtime=8: for older minecraft versions'
+  'orca: minecraft screen reader'
   'flite: minecraft voice narration'
   'gamemode: to optimize gameplay'
 )
@@ -71,6 +75,9 @@ pkgver() {
 prepare() {
   cd "PrismLauncher"
 
+  # on makepkg's branch the About dialog reports "makepkg" as release channel
+  git checkout -q --detach
+
   git submodule init
   git config submodule.libraries/libnbtplusplus.url "${srcdir}/libnbtplusplus"
   git config submodule.flatpak/shared-modules.active false
@@ -83,13 +90,15 @@ build() {
   cmake -S PrismLauncher -B build \
     -DCMAKE_BUILD_TYPE='None' \
     -DCMAKE_INSTALL_PREFIX='/usr' \
+    -D CMAKE_SYSTEM_VERSION= \
     -DLauncher_BUILD_PLATFORM="archlinux" \
     -DLauncher_APP_BINARY_NAME="${_pkgname}" \
     -DLauncher_QT_VERSION_MAJOR="6" \
     -DLauncher_ENABLE_JAVA_DOWNLOADER=ON \
+    -DLauncher_ENABLE_GAMEMODE=ON \
     -DCMAKE_C_FLAGS="$CFLAGS -DNDEBUG" \
     -DCMAKE_CXX_FLAGS="$CXXFLAGS -DNDEBUG" \
-    -Wno-dev
+    -Wno-author
   cmake --build build
 }
 
@@ -99,6 +108,9 @@ check() {
 
 package() {
   DESTDIR="${pkgdir}" cmake --install build
+
+  # jar(1) stamps entries with the build time
+  /usr/bin/vendor_perl/strip-nondeterminism -T "$SOURCE_DATE_EPOCH" "$pkgdir"/usr/share/PrismLauncher/*.jar
 
   # licenses
   install -Dm644 lionshead.license -t "$pkgdir"/usr/share/licenses/$pkgname/
