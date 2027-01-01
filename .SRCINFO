@@ -1,6 +1,6 @@
 pkgbase = bloodmail-bin
 	pkgdesc = Local-first desktop email and calendar client (official Linux binary)
-	pkgver = 1.0.5
+	pkgver = 1.0.6
 	pkgrel = 1
 	url = https://bloodmail.dipxsy.app/
 	arch = x86_64
@@ -21,11 +21,11 @@ pkgbase = bloodmail-bin
 	optdepends = gnome-keyring: Secret Service provider for credential storage
 	optdepends = xorg-xwayland: run on Wayland
 	optdepends = libpulse: audio feedback
-	provides = bloodmail=1.0.5
+	provides = bloodmail=1.0.6
 	conflicts = bloodmail
 	options = !strip
 	options = !debug
-	source = Bloodmail-1.0.5.zip::https://github.com/DeepanshuMishraa/bloodmail/releases/download/v1.0.5/Bloodmail-linux-x86_64.zip
-	sha256sums = 91bc59d7ecc76cc38444315bc4fa804dca89cd9f0b9b10400aa12553f6a3f35f
+	source = Bloodmail-1.0.6.zip::https://github.com/DeepanshuMishraa/bloodmail/releases/download/v1.0.6/Bloodmail-linux-x86_64.zip
+	sha256sums = d5ccd3e9e31e332fef399456e6c30aee355e0311c222c2abbae5c369382ca1e7
 
 pkgname = bloodmail-bin

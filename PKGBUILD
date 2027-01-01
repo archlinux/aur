@@ -1,6 +1,6 @@
 # Maintainer: Tom Davenport <1926694+tomdavenport@users.noreply.github.com>
 pkgname=bloodmail-bin
-pkgver=1.0.5
+pkgver=1.0.6
 pkgrel=1
 pkgdesc='Local-first desktop email and calendar client (official Linux binary)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("bloodmail=$pkgver")
 conflicts=('bloodmail')
 options=('!strip' '!debug')
 source=("Bloodmail-$pkgver.zip::https://github.com/DeepanshuMishraa/bloodmail/releases/download/v$pkgver/Bloodmail-linux-x86_64.zip")
-sha256sums=('91bc59d7ecc76cc38444315bc4fa804dca89cd9f0b9b10400aa12553f6a3f35f')
+sha256sums=('d5ccd3e9e31e332fef399456e6c30aee355e0311c222c2abbae5c369382ca1e7')
 
 package() {
   cd Bloodmail
