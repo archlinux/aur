@@ -2,39 +2,38 @@
 
 pkgname=lastwave-bin
 _pkgname=lastwave
-pkgver=2.0.1
+pkgver=3.3.1
 pkgrel=1
-pkgdesc='Next-Gen Lossless Music player with Algorithmic Smart Playlist Generator, Real-Time Synced Lyrics & Last.fm Scrobbler for Desktop.'
+pkgdesc='Desktop YouTube Music client with lossless addons, synced lyrics and scrobbling'
 arch=('x86_64')
 url='https://github.com/Clash-Projects/LastWave-Desktop'
-license=('LicenseRef-unknown')
+license=('GPL-3.0-only')
 depends=(
-  'ayatana-ido'
+  'cairo'
+  'dbus'
+  'gdk-pixbuf2'
+  'glib2'
+  'glibc'
+  'gstreamer'
   'gtk3'
   'libayatana-appindicator'
-  'libayatana-indicator'
-  'libkeybinder3'
-  'libsecret'
+  'libgcc'
+  'libsoup3'
   'mpv'
   'webkit2gtk-4.1'
 )
-makedepends=('patchelf')
+optdepends=(
+  'libpulse: system volume control via pactl'
+  'xdg-utils: open links in the browser'
+)
 provides=("$_pkgname")
 conflicts=("$_pkgname" 'lastwave-desktop')
 options=('!strip' '!debug')
 _deb="$_pkgname-$pkgver-$CARCH.deb"
-source=("$_deb::$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_amd64.deb")
+source=("$_deb::$url/releases/download/v$pkgver/LastWave_${pkgver}_amd64.deb")
 noextract=("$_deb")
-sha256sums=('833369c06a343d45e0db0cd3070d665c01ac30f0cc215dfeeae5e4330d382ac4')
+sha256sums=('3bd06756d3dec312c66b6dc0743ae741ad3b1ed4e231fdd118218230239d04ed')
 
 package() {
   bsdtar -xOf "$_deb" data.tar.gz | bsdtar -xf - -C "$pkgdir"
-
-  chmod 644 "$pkgdir/usr/share/icons/hicolor/512x512/apps/$_pkgname.png"
-
-  for f in "$pkgdir"/opt/lastwave/lib/*.so; do
-    if readelf -d "$f" 2>/dev/null | grep -q '/home/runner'; then
-      patchelf --set-rpath '$ORIGIN' "$f"
-    fi
-  done
 }
