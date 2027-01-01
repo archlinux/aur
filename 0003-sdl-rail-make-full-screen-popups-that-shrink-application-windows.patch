@@ -1,0 +1,120 @@
+From: Colin Keenan
+Date: Tue, 29 Dec 2026 05:12:26 -0600
+Subject: [client,sdl] rail: turn fullscreen popups that shrink into app windows
+Upstream: https://github.com/FreeRDP/FreeRDP/pull/14810
+
+On Wayland a popup that covers the display is shown as a fullscreen
+toplevel, and whether a window is a popup is decided once, from its
+first style.
+
+UWP applications hosted by ApplicationFrameHost that start in full
+screen mode (seen with Microsoft Treasure Hunt on Windows 11 build
+26300, on a cold session start) create their main window as a
+tool-window popup and only give it its real style afterwards. When the
+user then leaves full screen mode in the application, the server
+shrinks the window, but locally it stays a fullscreen toplevel: the
+compositor neither moves nor resizes a fullscreen window, also not by
+keyboard shortcut, and beginLocalMove() refuses the local move requests
+of the server because the window still counts as a popup.
+
+When a popup shown as a fullscreen toplevel no longer covers the
+display, treat it as an application window from then on and release its
+SDL window, so that the next pass creates it again in that role. SDL
+windows parented to it lose their SDL window with it and are created
+again as well; their entries stay.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+---
+ client/SDL/SDL3/sdl_rail.cpp        | 15 ++++++++++++++-
+ client/SDL/SDL3/sdl_rail_window.cpp | 19 +++++++++++++++++++
+ client/SDL/SDL3/sdl_rail_window.hpp |  4 ++++
+ 3 files changed, 37 insertions(+), 1 deletion(-)
+
+diff --git a/client/SDL/SDL3/sdl_rail.cpp b/client/SDL/SDL3/sdl_rail.cpp
+index 3dde75431..071e6894b 100644
+--- a/client/SDL/SDL3/sdl_rail.cpp
++++ b/client/SDL/SDL3/sdl_rail.cpp
+@@ -713,6 +713,16 @@ bool SdlRail::paint(SDL_Surface* primary, SDL_PixelFormat fallbackFormat,
+ 	 * lose its SDL window (deleted, displaced, or under one of those) releases it here, deepest
+ 	 * child first, before any entry is destroyed below. */
+ 	std::vector<std::pair<size_t, SdlRailWindow*>> release;
++	/* Fullscreen popups that became application windows get a new SDL window in that role. The
++	 * SDL windows below them go with it, but their entries stay: the next pass re-creates them. */
++	std::vector<const SdlRailWindow*> recreate;
++	for (auto& [wid, win] : _windows)
++	{
++		if (win.window() && win.takeLeftFullscreen())
++			recreate.push_back(&win);
++	}
++	const auto recreated = [&recreate](const SdlRailWindow* w)
++	{ return std::find(recreate.begin(), recreate.end(), w) != recreate.end(); };
+ 	for (auto& [wid, win] : _windows)
+ 	{
+ 		if (!win.window())
+@@ -720,6 +730,7 @@ bool SdlRail::paint(SDL_Surface* primary, SDL_PixelFormat fallbackFormat,
+ 		size_t depth = 0;
+ 		bool orphan = false;
+ 		bool ownerDeleted = false;
++		bool reparent = recreated(&win);
+ 		for (SDL_Window* p = SDL_GetWindowParent(win.window()); p; p = SDL_GetWindowParent(p))
+ 		{
+ 			depth++;
+@@ -732,10 +743,12 @@ bool SdlRail::paint(SDL_Surface* primary, SDL_PixelFormat fallbackFormat,
+ 				if (owner->id() == win.owner())
+ 					ownerDeleted = true;
+ 			}
++			else if (recreated(owner))
++				reparent = true;
+ 		}
+ 		if (orphan && !win.isDeleted() && (ownerDeleted || !win.isPopup()))
+ 			win.markDeleted();
+-		if (orphan || win.isDeleted())
++		if (orphan || win.isDeleted() || reparent)
+ 			release.emplace_back(depth, &win);
+ 	}
+ 	for (auto& [wid, win] : _deadWindows)
+diff --git a/client/SDL/SDL3/sdl_rail_window.cpp b/client/SDL/SDL3/sdl_rail_window.cpp
+index 20914f2f1..c3daa3c99 100644
+--- a/client/SDL/SDL3/sdl_rail_window.cpp
++++ b/client/SDL/SDL3/sdl_rail_window.cpp
+@@ -673,6 +673,25 @@ bool SdlRailWindow::isFullscreen() const
+ 	return _fullscreen;
+ }
+ 
++/* UWP applications starting in full screen mode create their main window as a tool-window popup
++ * covering the display and only later give it its real style. The popup classification is made
++ * once, so such a window would stay a fullscreen toplevel after the application left full
++ * screen: the compositor neither moves nor resizes it and local moves are refused for popups. */
++bool SdlRailWindow::takeLeftFullscreen()
++{
++	std::unique_lock lock(_gfxLock);
++	if (!_win || !_fullscreen || !_isPopup || _deleted || isFullDisplaySize())
++		return false;
++	WLog_DBG(TAG,
++	         "id=0x%08" PRIx32 " left full screen (%dx%d style=0x%08" PRIx32 " ex=0x%08" PRIx32
++	         "), app window from now on",
++	         static_cast<uint32_t>(_id), _windowRect.w, _windowRect.h, _style, _exStyle);
++	_isPopup = false;
++	_layered = false;
++	_overlay = false;
++	return true;
++}
++
+ bool SdlRailWindow::activatable() const
+ {
+ 	std::unique_lock lock(_gfxLock);
+diff --git a/client/SDL/SDL3/sdl_rail_window.hpp b/client/SDL/SDL3/sdl_rail_window.hpp
+index 63dad741d..8568891f1 100644
+--- a/client/SDL/SDL3/sdl_rail_window.hpp
++++ b/client/SDL/SDL3/sdl_rail_window.hpp
+@@ -187,6 +187,10 @@ class SdlRailWindow
+ 	[[nodiscard]] bool hasSizingBorder() const;
+ 	/* Full-screen popup treated as a top-level window. */
+ 	[[nodiscard]] bool isFullscreen() const;
++	/* True once when a full-display popup shown as a fullscreen toplevel no longer covers the
++	 * display (the application left its full screen mode). It is an application window from
++	 * then on; the caller releases its SDL window so that it is created again as one. */
++	[[nodiscard]] bool takeLeftFullscreen();
+ 	/* App window or fullscreen popup without WS_EX_NOACTIVATE (e.g. on-screen keyboards). */
+ 	[[nodiscard]] bool activatable() const;
+ 	/* Layered decoration (drop shadow); realized only while anchored to a visible popup. */

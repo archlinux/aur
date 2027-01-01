@@ -1,0 +1,49 @@
+From: Colin Keenan
+Date: Sat, 26 Dec 2026 13:14:28 -0600
+Subject: [client,x11] rail: accept size updates that grow the window
+Upstream: https://github.com/FreeRDP/FreeRDP/pull/14784
+
+The coalescing of server side RemoteApp window size updates introduced
+in ab3bee555 keeps the first update of a burst and drops every update
+that follows within one second. That stops the feedback loop it was
+written for, which only ever shrinks a window, but it also drops
+legitimate updates.
+
+UWP applications hosted by ApplicationFrameHost (seen with Microsoft
+Treasure Hunt on Windows 11 build 26300) create their window at a
+placeholder size of 122x32 and resize it to the real size, e.g.
+2326x1309, about half a second later. The second update is dropped,
+logged as "coalescing RAIL window size 2326x1309 (burst=1
+degenerate=0)", and the window stays a 122x32 rectangle while the
+application runs normally on the server.
+
+Keep ignoring updates of a burst that shrink the window and accept
+those that grow it.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+---
+ client/X11/xf_rail.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/client/X11/xf_rail.c b/client/X11/xf_rail.c
+index 0f14df65a..7cc940b5d 100644
+--- a/client/X11/xf_rail.c
++++ b/client/X11/xf_rail.c
+@@ -668,8 +668,15 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 		const UINT32 newH = windowState->windowHeight;
+ 		const BOOL degenerate = (newW < 32) || (newH < 32);
+ 		const BOOL hadSane = (appWindow->windowWidth >= 32) && (appWindow->windowHeight >= 32);
+-
+-		if ((degenerate && hadSane) || burst)
++		/* The feedback loop described above only ever shrinks the window. Some
++		 * applications (e.g. UWP apps hosted by ApplicationFrameHost) create
++		 * their window at a tiny placeholder size and resize it to the real
++		 * size a few hundred ms later. Dropping that second update leaves the
++		 * window stuck at the placeholder size, so still accept updates of a
++		 * burst that grow the window. */
++		const BOOL grows = (newW > appWindow->windowWidth) || (newH > appWindow->windowHeight);
++
++		if ((degenerate && hadSane) || (burst && !grows))
+ 		{
+ 			WLog_Print(xfc->log, WLOG_DEBUG,
+ 			           "coalescing RAIL window size %" PRIu32 "x%" PRIu32

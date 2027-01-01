@@ -1,0 +1,120 @@
+From: Colin Keenan
+Date: Sat, 26 Dec 2026 13:14:38 -0600
+Subject: [client,x11] rail: remap windows that stop being override-redirect
+Upstream: https://github.com/FreeRDP/FreeRDP/pull/14784
+
+xf_SetWindowStyle() makes a RemoteApp window override-redirect when its
+style is a bare WS_POPUP, which is right for menus and tooltips. Some
+applications create their main window with such a style and only give
+it its real style afterwards, for example UWP applications hosted by
+ApplicationFrameHost (seen with Microsoft Treasure Hunt on Windows 11
+build 26300, on a cold session start).
+
+A window manager decides whether to manage a window when it is mapped.
+Clearing override-redirect on a window that is already mapped therefore
+changes nothing: the window stays unmanaged, is missing from the task
+bar and window switcher and cannot be moved, resized or tiled by the
+window manager. When the style changes while the window is still
+unmapped, the skip-taskbar and skip-pager hints written by
+xf_SetWindowUnlisted() stay in _NET_WM_STATE, because the client
+message that should remove them is ignored for a window the window
+manager does not manage. The window is then managed but not listed.
+
+Remember in MapNotify whether the window was override-redirect when it
+was mapped. When such a window stops being override-redirect, unmap it
+and map it again so that the window manager takes it over. Remove the
+stale hints from the property itself whenever the window manager cannot
+be asked to do so.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+---
+ client/X11/xf_event.c  |  3 +++
+ client/X11/xf_rail.h   |  3 +++
+ client/X11/xf_window.c | 29 +++++++++++++++++++++++++++++
+ 3 files changed, 35 insertions(+)
+
+diff --git a/client/X11/xf_event.c b/client/X11/xf_event.c
+index 0f4a9f13f..c80fd02b1 100644
+--- a/client/X11/xf_event.c
++++ b/client/X11/xf_event.c
+@@ -961,6 +961,9 @@ static BOOL xf_event_MapNotify(xfContext* xfc, const XMapEvent* event, BOOL app)
+ 			 */
+ 			// xf_rail_send_client_system_command(xfc, appWindow->windowId, SC_RESTORE);
+ 			appWindow->is_mapped = TRUE;
++			/* This is what the window manager saw when deciding whether to
++			 * manage the window. */
++			appWindow->mappedOverrideRedirect = event->override_redirect ? TRUE : FALSE;
+ 			if (appWindow->surfaceStale)
+ 			{
+ 				const UINT64 windowId = appWindow->windowId;
+diff --git a/client/X11/xf_rail.h b/client/X11/xf_rail.h
+index c130b9af6..b670e6b66 100644
+--- a/client/X11/xf_rail.h
++++ b/client/X11/xf_rail.h
+@@ -118,6 +118,9 @@ struct xf_app_window
+ 	BOOL surfaceStale;
+ 	/* Timestamp of the last accepted WINDOW_ORDER_FIELD_WND_SIZE update. */
+ 	UINT64 lastWndSizeUpdate;
++	/* TRUE if the window was override-redirect (unmanaged) at the time it was
++	 * mapped, see xf_SetWindowStyle(). */
++	BOOL mappedOverrideRedirect;
+ 
+ 	Pixmap pixmap;
+ 	UINT32 pixmapWidth;
+diff --git a/client/X11/xf_window.c b/client/X11/xf_window.c
+index 0cb85d2d3..248c42750 100644
+--- a/client/X11/xf_window.c
++++ b/client/X11/xf_window.c
+@@ -936,9 +936,29 @@ void xf_SetWindowStyle(xfContext* xfc, xfAppWindow* appWindow, UINT32 style, UIN
+ 		}
+ 	}
+ 
++	/* Some applications (e.g. UWP apps hosted by ApplicationFrameHost) create
++	 * their main window with a bare WS_POPUP style and only give it its real
++	 * style afterwards. Such a window gets mapped as override-redirect, and a
++	 * window manager only decides whether to manage a window when it is
++	 * mapped: clearing the attribute later changes nothing, so the window
++	 * never shows up in the task bar and ignores window manager shortcuts.
++	 * Withdraw it here and map it again below so the window manager picks it
++	 * up. */
++	const BOOL remap = appWindow->is_mapped && appWindow->mappedOverrideRedirect && !redirect;
++	if (remap)
++		LogDynAndXUnmapWindow(xfc->log, xfc->display, appWindow->handle);
++
+ 	if (wasTransient && !appWindow->is_transient)
++	{
++		/* A window manager ignores state requests for windows it does not
++		 * manage (unmanaged or not yet mapped), so the skip-taskbar/pager hints
++		 * set by xf_SetWindowUnlisted() have to be removed from the property
++		 * itself, otherwise they are applied when the window is mapped. */
++		if (remap || !appWindow->is_mapped)
++			LogDynAndXDeleteProperty(xfc->log, xfc->display, appWindow->handle, xfc->NET_WM_STATE);
+ 		xf_SendClientEvent(xfc, appWindow->handle, xfc->NET_WM_STATE, 4, NET_WM_STATE_REMOVE,
+ 		                   xfc->NET_WM_STATE_SKIP_PAGER, xfc->NET_WM_STATE_SKIP_TASKBAR, 0);
++	}
+ 
+ 	if (!(style == 0 && ex_style == 0))
+ 	{
+@@ -972,6 +992,14 @@ void xf_SetWindowStyle(xfContext* xfc, xfAppWindow* appWindow, UINT32 style, UIN
+ 		xf_XSetTransientForHint(
+ 		    xfc, appWindow); // xf_XSetTransientForHint only sets the hint if there is a parent
+ 
++	if (remap)
++	{
++		/* See above. Clear the flag right away so that further style updates
++		 * do not remap again before the MapNotify arrives. */
++		appWindow->mappedOverrideRedirect = FALSE;
++		LogDynAndXMapWindow(xfc->log, xfc->display, appWindow->handle);
++	}
++
+ 	xf_SendClientEvent(xfc, appWindow->handle, xfc->NET_WM_STATE, 4,
+ 	                   above ? NET_WM_STATE_ADD : NET_WM_STATE_REMOVE, xfc->NET_WM_STATE_ABOVE, 0,
+ 	                   0);
+@@ -1128,6 +1156,7 @@ BOOL xf_AppWindowCreate(xfContext* xfc, xfAppWindow* appWindow)
+ 	appWindow->rail_ignore_configure = FALSE;
+ 	appWindow->rail_fullscreen_normalizing = FALSE;
+ 	appWindow->lastWndSizeUpdate = 0;
++	appWindow->mappedOverrideRedirect = FALSE;
+ 
+ 	WINPR_ASSERT(xfc->depth != 0);
+ 	appWindow->handle = LogDynAndXCreateWindow(
