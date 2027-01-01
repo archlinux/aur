@@ -1,3 +1,9 @@
 *.tar.*
 src/
 pkg/
+
+# makepkg downloaded sources
+dist.zip
+dist-*.zip
+LICENSE
+LICENSE-*

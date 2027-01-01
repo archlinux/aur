@@ -10,8 +10,8 @@ depends=()
 makedepends=()
 provides=('sub-store-front-end')
 conflicts=('sub-store-front-end' 'sub-store-front-end-git')
-source=("$url/releases/download/$pkgver/dist.zip"
-        "$url/raw/$pkgver/LICENSE")
+source=("dist-$pkgver.zip::$url/releases/download/$pkgver/dist.zip"
+        "LICENSE-$pkgver::$url/raw/$pkgver/LICENSE")
 sha256sums=('c0b842533c716e1af39185a536c8c2977f1b96a811b8e99ee9aac3103e033e32'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
@@ -21,7 +21,7 @@ package() {
     cp -r "$srcdir/dist"/* "$pkgdir/usr/share/sub-store-front-end/"
 
     # Install LICENSE
-    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
 post_install() {
