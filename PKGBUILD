@@ -1,7 +1,7 @@
 # Maintainer: Simon Eriksson <simon.eriksson.1187+aur AT gmail.com>
 
 pkgname=armips-git
-pkgver=0.11.0.r79.g2c803b6
+pkgver=0.11.0.r219.g62adab4
 pkgrel=1
 epoch=1
 pkgdesc='An assembler for various ARM and MIPS platforms'
@@ -9,7 +9,7 @@ arch=('x86_64')
 url='https://github.com/Kingcom/armips'
 license=('MIT')
 makedepends=('git' 'cmake')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 provides=('armips')
 conflicts=('armips')
 source=('git+https://github.com/Kingcom/armips')
