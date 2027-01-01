@@ -1,7 +1,7 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=t1000-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Browser for AI agents over MCP that people can watch and take over'
 arch=('x86_64')
@@ -27,7 +27,7 @@ options=('!strip' '!debug')
 install="${pkgname}.install"
 _dir="t1000-${pkgver}-linux-x64"
 source=("${url}/releases/download/v${pkgver}/${_dir}.tar.zst")
-sha256sums=('e1138f57d35ff844b5d4ceea945d9e81ca2f1ec0e626c977cdb3a248526979dc')
+sha256sums=('a1f43a70cacc2c744ebe2f851f71cc87144c2cf3d69a8e1fafa6e323b899dfca')
 
 package() {
     cd "${_dir}"
