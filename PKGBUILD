@@ -5,15 +5,15 @@
 
 pkgname=droidloom-full-bin
 pkgver=0.1.0
-pkgrel=75
+pkgrel=76
 arch=(x86_64)
 url='https://github.com/denialwm/droidloom'
 pkgdesc='An unofficial repackaged droidloom runtime, android image, base and gapps.'
 license=(GPL-3.0-or-later LicenseRef-Android LicenseRef-Mesa LicenseRef-Google MIT Apache-2.0)
 options=(!strip !debug !lto !purge)
 
-_runtime_version='0.1.0-75'
-_image_version='0.1.0-75'
+_runtime_version='0.1.0-76'
+_image_version='0.1.0-76'
 _base_version='0.1.0-75'
 _gapps_version='4.9.20260513-75'
 _release='https://github.com/denialwm/droidloom/releases/download/packages'
@@ -44,8 +44,8 @@ sha256sums=(
   '1b388fda64771cdc2b02695b1d418d354d5afe6bc001d69816f1c4ec43bc4b9c'
   'SKIP'
   'SKIP'
-  '1afee6436d06725dff5b28e26e3e706ac1ed962dd14f0f418af5fab11f26da54'
-  'd1bcf707f093c5a41f7cc9c800768d64e259a2411ef6ad9673ba06ae55f82a8a'
+  '8100e7af530cb9741a1694f66c5e384ac038dbd07dde3c4de20069f9bbcaea15'
+  'ce2d9555c809e4cd217fc429bc0c6e986e92f364d8a15982104054d1d1d83024'
   '73fd84c179105442bb2cb19e29bbf15751926e290b03b20bdf67f2be031d2e98'
   '4811573aba665f32e6e32a69e507012f7a68aff2ba0843cfa435021d9ec5f378'
 )
