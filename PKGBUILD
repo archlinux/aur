@@ -3,28 +3,28 @@
 # Contributor: Jordy van Wolferen <jordy at kluisip dot nl>
 
 _pkgname=xf86-video-qxl
-pkgname=$_pkgname-git
+pkgname="${_pkgname}"-git
 pkgver=0.1.5.19.g4e1963a
 pkgrel=1
 pkgdesc='X Window System QXL driver including Xspice server'
-arch=('i686' 'x86_64')
+arch=('i686' 'x86_64' 'aarch64')
 url='https://www.spice-space.org'
 license=('MIT')
 depends=('spice')
 optdepends=('python: Xspice server')
 makedepends=('git' 'xorg-server-devel' 'X-ABI-VIDEODRV_VERSION=25.2' 'spice-protocol' 'libcacard')
-provides=('xf86-video-qxl')
-conflicts=('xf86-video-qxl' 'X-ABI-VIDEODRV_VERSION<25' 'X-ABI-VIDEODRV_VERSION>=26')
-source=("git+https://gitlab.freedesktop.org/xorg/driver/$_pkgname.git")
+provides=("${_pkgname}")
+conflicts=("${_pkgname}" 'X-ABI-VIDEODRV_VERSION<25' 'X-ABI-VIDEODRV_VERSION>=26')
+source=("git+https://gitlab.freedesktop.org/xorg/driver/${_pkgname}.git")
 sha256sums=('SKIP')
 
 pkgver() {
-    cd $_pkgname
+    cd ${_pkgname}
     git describe --always | sed 's/xf86-video-qxl.//;s/-/./g'
 }
 
 build() {
-    cd $_pkgname
+    cd ${_pkgname}
 
     # Since pacman 5.0.2-2, hardened flags are now enabled in makepkg.conf
     # With them, module fail to load with undefined symbol.
@@ -38,8 +38,8 @@ build() {
 }
 
 package() {
-    cd $_pkgname
-    make DESTDIR=$pkgdir install
-    install -D -m644 $srcdir/$_pkgname/COPYING \
-      $pkgdir/usr/share/licenses/$pkgname/LICENSE
+    cd ${_pkgname}
+    make DESTDIR="${pkgdir}" install
+    install -D -m644 "${srcdir}"/${_pkgname}/COPYING \
+      "${pkgdir}"/usr/share/licenses/${pkgname}/LICENSE
 }

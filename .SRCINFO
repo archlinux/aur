@@ -5,6 +5,7 @@ pkgbase = xf86-video-qxl-git
 	url = https://www.spice-space.org
 	arch = i686
 	arch = x86_64
+	arch = aarch64
 	license = MIT
 	makedepends = git
 	makedepends = xorg-server-devel
