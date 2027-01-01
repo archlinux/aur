@@ -1,6 +1,6 @@
 pkgbase = wlr-utils
 	pkgdesc = Native screen tools for wlroots compositors: pick, switch, capture, inspect and annotate — one capture engine
-	pkgver = 1.12.3
+	pkgver = 1.13.0
 	pkgrel = 1
 	url = https://github.com/sjourdois/wlr-utils
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = wlr-utils
 	optdepends = tesseract-data-fra: French OCR for `wlr-peek ocr`
 	optdepends = xdg-desktop-portal-wlr: screencast portal that drives wlr-chooser
 	options = !lto
-	source = wlr-utils-1.12.3.tar.gz::https://github.com/sjourdois/wlr-utils/archive/refs/tags/v1.12.3.tar.gz
-	sha256sums = 12cdad95e57aa511f2935e201b148351f5def5217ca6030b11365fc9242e2053
+	source = wlr-utils-1.13.0.tar.gz::https://github.com/sjourdois/wlr-utils/archive/refs/tags/v1.13.0.tar.gz
+	sha256sums = dc7e868a62980aefb6fed375e21a58beea0e250d16287c33e37cc6cb573e6a74
 
 pkgname = wlr-utils
