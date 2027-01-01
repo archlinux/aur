@@ -2,7 +2,7 @@
 # scripts/prepare-aur.py sets the release source fields for AUR builds.
 
 pkgname=omarchy-flux
-pkgver='0.22.0'
+pkgver='0.23.0'
 pkgrel=1
 pkgdesc='Connect an Omarchy computer to your phone with Flux for Android'
 arch=('x86_64' 'aarch64')
@@ -22,9 +22,9 @@ optdepends=(
 makedepends=('go>=1.27.1' 'cmake' 'ninja' 'git')
 install=omarchy-flux.install
 
-_source_url='https://github.com/bjarneo/flux/archive/refs/tags/v0.22.0.tar.gz'
-_source_sha256='66990a5495ed357e6313f31194c71e4d5b64e54f3c7e75bbac120658bde92d47'
-_source_dir='flux-0.22.0'
+_source_url='https://github.com/bjarneo/flux/archive/refs/tags/v0.23.0.tar.gz'
+_source_sha256='e548269c42f709ccf5e2cd655941796332a65c330f46cd0ce83543921c67efdf'
+_source_dir='flux-0.23.0'
 
 if [[ -n $_source_url ]]; then
 	source=("${pkgname}-${pkgver}.tar.gz::${_source_url}")
