@@ -2,7 +2,7 @@
 
 pkgname=g0v0-robin-bin
 _pkgname=${pkgname%-bin}
-pkgver=2026.1231.1
+pkgver=2027.101.0
 _pkgtag=v${pkgver}-g0v0
 pkgrel=1
 pkgdesc="g0v0! -- free and open rhythm experience! (Robin pre-release channel)"
@@ -37,8 +37,8 @@ sha256sums=('c93f6981c6c528e717d5215eeed775cf4926fe61476d95163b3ecd5770f40dda'
             '26ecc3e357b03798cd8cc4ada4348d9e8eef1f3c725f8176e3b9533185c0bd0a'
             'dfbe774cb090a23f4000859dd9bb6c79717e20d091737893b915a55db5b4965a'
             '437545915242c3284ed8da47e125d37f63b416e3edff8c9bf4ce7d79a007bd59')
-sha256sums_x86_64=('54d0d302e82615cb7984e8632b56a1ee8d627e8512e268229e1dd6d7cbc8fa91')
-sha256sums_aarch64=('91e9da0c1c62d33a0e8df4c1debbca553e797fbbf6721ef5efc53f23adbf5fcf')
+sha256sums_x86_64=('6915775f0e71aefd06d4f25652a0957367cc8faa075fe65cdec18b23b7716d08')
+sha256sums_aarch64=('21abf2781b6d977ab2d612aedb22a0809d3a57eb635a2e73092f3217b99c2522')
 
 package() {
   cd "$srcdir"
