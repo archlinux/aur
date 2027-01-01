@@ -1,7 +1,7 @@
 # Maintainer: Sintan Santorum <c1scu0hh at anonaddy dot me>
 pkgname="topgrade-bin"
 _pkgname="topgrade"
-pkgver=18.0.0
+pkgver=18.1.1
 pkgrel=1
 pkgdesc="Upgrade all the things"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -12,9 +12,9 @@ conflicts=('topgrade')
 source_x86_64=("topgrade_x86_64-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("topgrade_aarch64-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-aarch64-unknown-linux-musl.tar.gz")
 source_armv7h=("topgrade_armv7h-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-armv7-unknown-linux-gnueabihf.tar.gz")
-b2sums_x86_64=('0447bb8122d12f69f65a8d7c195bf79aef4450c0b3b5233678e933471c8287879b667f83bbbcb1a79f4c5cab969e10e75ca31946d72d6abffe805a8b02660be6')
-b2sums_aarch64=('e1f4662ce40ccfccbb795a6de672117c8f6ff9e172dfd505804ad6de16cc9bd9376e4f5d56a2bf8185ab4a8085aa953fcba038ed7124ea2b74a46859c75d5b1b')
-b2sums_armv7h=('3a3cb959eccb436269879d90e512f0f5ee848aa4effe3b227e7ad86f589e4f2c6a2ce69da9f6776674da14b8b158ca17d34be33a0785c8ef9a04e3e78529bfa6')
+b2sums_x86_64=('cf634ab8652b3fb8536c0ca277acd397f4fc92775dcd5bfd31b63317f8186adf8d6b77e380d87740ddb8a0e87cdf24f8a4eaf37432ee22b0fd4dc6002bdb3c63')
+b2sums_aarch64=('d8f641958f7cc636cc8d6e3abfc9c774afa6fdec12e2c9cab2c786486fef0268da005b4eaf7f0c8fa57e4fa1673f2048ef392eacf50530df7e899fa813c641b0')
+b2sums_armv7h=('77e8f2e1bd3816aa36430b8c75ba127edb6b41a8dd602aa215dd5a21c0edf27a54d364f1d4ad09c4e432b06416ea589c7f9a934943db2a6298fa35eede93658a')
 package() {
 	# install binary
 	install -Dm755 ./topgrade "$pkgdir/usr/bin/topgrade"
