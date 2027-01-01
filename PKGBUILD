@@ -1,6 +1,6 @@
 pkgname=aocl-blis
 pkgver=6.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="BLAS-like Library Instantiation Software Framework, AOCL branding"
 arch=('x86_64')
 url="https://github.com/amd/blis"
