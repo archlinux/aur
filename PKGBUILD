@@ -40,7 +40,9 @@ build() {
 
 check() {
   cd "cli-${pkgver}"
-  go test ./...
+  # KEEP THIS! otherwise upstream tests run against real keyring and can fail
+  DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null XDG_CONFIG_HOME="${srcdir}/config" \
+    go test ./...
 }
 
 package() {
