@@ -1,11 +1,11 @@
 # Maintainer: Felipe BF <fprgw32 at gmail dot com>
-# Contributorr: clove3am (aka: Caltlgin) <clove.dev.mailbox.org>
+# Contributor: clove3am (aka: Caltlgin) <clove.dev.mailbox.org>
 
 pkgname='netsleuth'
-pkgver=1.1.5
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Simple utility for calculating and analyzing IP subnet values'
-arch=('any')
+arch=('x86_64')
 url='https://github.com/vmkspv/netsleuth'
 license=('GPL-3.0-or-later')
 depends=(
@@ -19,13 +19,17 @@ depends=(
 makedepends=(
   'blueprint-compiler'
   'meson'
+  'cargo'
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('6788922a3e58a355b002fc6128f4ed2361cf99d381ec3db38fabcfee57b615b5')
+sha256sums=('e13a7e26bdc685005133ed90b57181240dab6759a40628666932215e1108dee8')
 
 build() {
   cd "${pkgname}-${pkgver}"
+
+  export RUSTUP_TOOLCHAIN=stable
+
   arch-meson build
   meson compile -C build
 }
