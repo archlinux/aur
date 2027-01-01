@@ -13,8 +13,8 @@ pkgname=genoffice-electron
 _pkgname=genoffice
 _dist_name="GenOffice"
 _electronversion=43
-pkgver=0.15.893
-pkgrel=2
+pkgver=0.15.1296
+pkgrel=1
 pkgdesc="Free, open-source AI office suite by Genspark — docs, sheets, slides, PDF and Markdown (system Electron)"
 arch=('x86_64')
 url="https://github.com/genspark-ai/genoffice"
@@ -29,7 +29,7 @@ source_x86_64=("https://github.com/genspark-ai/genoffice/releases/download/v${pk
 source=("${_pkgname}.sh")
 
 sha256sums=('bffa2b6d0873567ad1a911e775e9a7edc062de4f7caa9e5ef6593976aeec858f')
-sha256sums_x86_64=('e69cba40708fe14dda991ae8f6a89bb95442ebc568d3342501acf9fe02493baf')
+sha256sums_x86_64=('7569db8b70c184487caaf0068ce667d938b8b12cbcf621d5e997e8f262fcdf40')
 
 prepare() {
     # 解压 deb 数据归档
