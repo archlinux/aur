@@ -1,6 +1,6 @@
 # Maintainer: Mimogu <https://github.com/Mimogu>
 pkgname=nautix
-pkgver=0.1.0
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Fast, lightweight, keyboard-first native Linux GUI file manager written in Rust"
 arch=('x86_64' 'aarch64')
@@ -9,16 +9,19 @@ license=('MIT')
 depends=(
   'gcc-libs'
   'glibc'
-  'glib2'
   'libglvnd'
   'libxkbcommon'
-  'udisks2'
 )
 makedepends=(
   'cargo'
   'rust'
 )
 optdepends=(
+  'wayland: native Wayland display backend (not needed on X11-only systems)'
+  'libx11: native X11 display backend (not needed on Wayland-only systems)'
+  'glib2: gio MIME detection, default apps, and desktop app launching'
+  'udisks2: removable drive detection, mount, unmount, and safe eject'
+  'xdg-desktop-portal: XDG Desktop Portal OpenFile and Trash integration'
   'ffmpegthumbnailer: fast video thumbnails'
   'ffmpeg: video thumbnail fallback, duration badges, and media metadata'
   'poppler: PDF thumbnails and multi-page PDF Quick Look'
@@ -35,7 +38,7 @@ optdepends=(
   'git: repository branch pill and file status badges'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('718d1e6eb8e773e8ae7d039c641d7ba5196a6b8e71e74f3e608c14cf0d1e4661')
+sha256sums=('d585b4820d6362e5e92cf06c2dfe69e10ccd64633bae55c6f3672293f2464830')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
