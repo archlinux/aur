@@ -2,11 +2,11 @@
 
 pkgname=chrome-devtools-mcp
 pkgver=1.17.0
-pkgrel=1
+pkgrel=2
 pkgdesc="MCP server for Chrome DevTools"
 arch=('any')
 url="https://github.com/ChromeDevTools/chrome-devtools-mcp"
-license=('Apache-2.0')
+license=('BSD-3-Clause')
 depends=('nodejs')
 optdepends=(
   'ffmpeg: experimental screencast support'
