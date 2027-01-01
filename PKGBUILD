@@ -4,15 +4,30 @@
 
 pkgbase=openxcom-extended-git
 pkgname=('openxcom-extended-git' 'openxcom-extended-docs-git')
-pkgver=8.1.5_r12882.a1288c6cc
+pkgver=8.7.2_r13237.b98e252da
 pkgrel=1
 pkgdesc="An extended version of the open-source reimplementation of X-COM (OXCE) (git-version)"
 arch=('i686' 'x86_64')
 url="https://openxcom.org/forum/index.php/topic,5251.0.html"
 license=('GPL-3.0-or-later')
-makedepends=('boost' 'cmake' 'docbook-xml' 'docbook-xsl' 'doxygen' 'gcc-libs' 'git'
-             'glu' 'hicolor-icon-theme' 'libgl' 'sdl' 'sdl_gfx' 'sdl_image' 'sdl_mixer'
-             'xmlto' 'xorgproto' 'yaml-cpp')
+makedepends=(
+  'boost'
+  'cmake'
+  'docbook-xml'
+  'docbook-xsl'
+  'doxygen'
+  'git'
+  'glu'
+  'hicolor-icon-theme'
+  'libgl'
+  'sdl'
+  'sdl_gfx'
+  'sdl_image'
+  'sdl_mixer'
+  'xmlto'
+  'xorgproto'
+  'yaml-cpp'
+)
 source=(openxcom-extended::git+"https://github.com/MeridianOXC/OpenXcom.git")
 sha256sums=('SKIP')
 
@@ -43,11 +58,26 @@ build() {
 
 package_openxcom-extended-git() {
   pkgdesc="An extended version of the open-source reimplementation of X-COM (OXCE) (git-version)"
-  depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libgl' 'sdl' 'sdl_gfx'
-           'sdl_image' 'sdl_mixer' 'yaml-cpp')
-  optdepends=('openxcom-data-steam: pacman-tracked X-COM data files from Steam'
-              'openxcom-tftd-data-steam: pacman-tracked Terror From The Deep data files from Steam')
-  provides=('openxcom' 'openxcom-git')
+  depends=(
+    'glibc'
+    'hicolor-icon-theme'
+    'libgcc'
+    'libgl'
+    'libstdc++'
+    'sdl'
+    'sdl_gfx'
+    'sdl_image'
+    'sdl_mixer'
+    'yaml-cpp'
+  )
+  optdepends=(
+    'openxcom-data-steam: pacman-tracked X-COM data files from Steam'
+    'openxcom-tftd-data-steam: pacman-tracked Terror From The Deep data files from Steam'
+  )
+  provides=(
+    'openxcom'
+    'openxcom-git'
+  )
   conflicts=('openxcom')
   install="${pkgname}.install"
 
