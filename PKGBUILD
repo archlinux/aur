@@ -22,7 +22,7 @@ license=('GPL-3.0')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('glibc' 'gcc-libs' 'glib2' 'gtk4' 'gtk4-layer-shell' 'poppler-glib' 'cairo' 'elephant')
+depends=('glibc' 'libgcc' 'glib2' 'gtk4' 'gtk4-layer-shell' 'poppler-glib' 'cairo' 'elephant')
 optdepends=('elephant-all: elephant + all official elephant providers')
 
 backup=("etc/xdg/${_pkgname}/config.toml")
