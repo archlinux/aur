@@ -1,0 +1,20 @@
+pkgbase = arman-vpn-client-bin
+	pkgdesc = Unofficial desktop client for a free VPN through Mozilla's servers
+	pkgver = 1.0.24
+	pkgrel = 1
+	url = https://github.com/armanlife/arman-vpn-client
+	install = arman-vpn-client-bin.install
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = polkit
+	optdepends = libayatana-appindicator: system tray icon support
+	provides = arman-vpn=1.0.24
+	conflicts = arman-vpn
+	noextract = arman-vpn-client-bin-1.0.24.deb
+	options = !strip
+	source = arman-vpn-client-bin-1.0.24.deb::https://github.com/armanlife/arman-vpn-client/releases/download/v1.0.24/Arman-VPN-Linux-amd64.deb
+	sha256sums = adaba1545ad992f9bcbe9b7adaa1b4468609bd0170c09187e9ed6f9a40f111d4
+
+pkgname = arman-vpn-client-bin

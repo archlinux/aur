@@ -1,0 +1,6 @@
+pre_remove() {
+	# Remove the privileged TUN helper/service installed at runtime by the app.
+	if [[ -x /opt/arman-vpn-tun/arman-vpn-tun ]]; then
+		/opt/arman-vpn-tun/arman-vpn-tun uninstall || true
+	fi
+}
