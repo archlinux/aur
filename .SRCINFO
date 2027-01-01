@@ -1,6 +1,6 @@
 pkgbase = rea-agents-git
 	pkgdesc = Reverse engineer anything from your terminal or agent with one CLI and MCP server (git version)
-	pkgver = 7.0.0.r14255.22f3292724
+	pkgver = 7.1.0.r21005.ec47190da0
 	pkgrel = 1
 	url = https://github.com/morluto/rea
 	arch = x86_64
@@ -20,8 +20,8 @@ pkgbase = rea-agents-git
 	provides = rea-agents
 	conflicts = rea-agents
 	source = rea-agents-git::git+https://github.com/morluto/rea.git
-	source = node-v24.22.1-linux-x64.tar.xz::https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz
+	source = node-v24.24.0-linux-x64.tar.xz::https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz
 	sha256sums = SKIP
-	sha256sums = 6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6
+	sha256sums = e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
 
 pkgname = rea-agents-git

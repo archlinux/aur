@@ -1,5 +1,5 @@
 pkgname=rea-agents-git
-pkgver=7.0.0.r14255.22f3292724
+pkgver=7.1.0.r21005.ec47190da0
 pkgrel=1
 pkgdesc="Reverse engineer anything from your terminal or agent with one CLI and MCP server (git version)"
 arch=('x86_64')
@@ -22,11 +22,11 @@ optdepends=(
 )
 # Upstream source builds refuse to run unless Node matches .nvmrc exactly,
 # so the pinned Node release is vendored for build time only.
-_nodever=24.22.1
+_nodever=24.24.0
 source=("${pkgname}::git+https://github.com/morluto/rea.git"
         "node-v${_nodever}-linux-x64.tar.xz::https://nodejs.org/dist/v${_nodever}/node-v${_nodever}-linux-x64.tar.xz")
 sha256sums=('SKIP'
-            '6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6')
+            'e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17')
 
 pkgver() {
   cd "${srcdir}/${pkgname}"
