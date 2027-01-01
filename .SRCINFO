@@ -1,6 +1,6 @@
 pkgbase = mcp-toolbox-git
 	pkgdesc = MCP server for databases (git version)
-	pkgver = r2635.5ac28f0
+	pkgver = r2688.83db5e3
 	pkgrel = 1
 	url = https://github.com/googleapis/mcp-toolbox
 	arch = x86_64
