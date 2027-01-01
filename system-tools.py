@@ -1,6 +1,6 @@
 """Build a pm store whose tools are the system's own binaries.
 
-Usage: python system-tools.py <hermes tree> <store dir> <extra,...>
+Usage: python system-tools.py <hermes tree> <store dir> <extra,...> <hermes-asr archive>
 
 Hermes resolves node, npm, ffmpeg, ripgrep, python and uv through pm, which
 never counts a copy on PATH. Lazy installs are off here, so each tool in
@@ -8,6 +8,9 @@ TOOLS gets a store entry of symlinks into /usr/bin, recorded in facts.json
 under the pin of pm/lock.json. A manifest.json beside the store selects pm's
 bundled layout. Optional tools (the browser and others) still go to the
 user's ~/.hermes/tools.
+
+hermes-asr (local speech-to-text) is the exception: Arch has no package of it,
+so the store holds pm's pinned archive, unpacked as pm does it.
 
 python and uv serve uvx MCP servers. keep-venv-interpreter.patch keeps
 Hermes itself on the venv.
@@ -19,9 +22,9 @@ commands.
 
 facts.json also records the venv's extras as pm's selection. A plugin without
 Python dependencies then keeps the venv in use. A plugin with them gets an
-environment with these extras and its own dependencies. pm builds python-olm
-(matrix-e2ee) there, which needs base-devel.
+environment with these extras and its own dependencies.
 """
+import hashlib
 import json
 import os
 import sys
@@ -29,6 +32,7 @@ from pathlib import Path
 
 tree, store = Path(sys.argv[1]), Path(sys.argv[2])
 extras = sorted(sys.argv[3].split(","))
+asr_archive = Path(sys.argv[4])
 # Resolved: the symlinks store this path as written.
 sysbin = Path("/usr/bin").resolve()
 sys.path.insert(0, str(tree))
@@ -92,6 +96,18 @@ for name, commands in TOOLS.items():
                  target=target, artifacts=[a["sha256"] for a in lockfile.artifacts(name, target)],
                  digest=tree_digest(entry))
     print(f"system-tools: {name} {version} -> {', '.join(commands)}")
+name = "hermes-asr"
+package, version = get_package(name), lockfile.version(name)
+pinned = [a["sha256"] for a in lockfile.artifacts(name, target)]
+if [hashlib.sha256(asr_archive.read_bytes()).hexdigest()] != pinned:
+    sys.exit(f"system-tools: pm pins {name} {version} ({', '.join(pinned)}), PKGBUILD ships "
+             f"{asr_archive.name}: move _asrver and its checksum")
+entry = store / package.store_entry(version, target)
+package.unpack(asr_archive, entry, target)
+if reason := package.verify(entry, target):
+    sys.exit(f"system-tools: {name}: {reason}")
+facts.record(name, version, entry.name, {}, store, target=target, artifacts=pinned, digest=tree_digest(entry))
+print(f"system-tools: {name} {version}")
 # The stamp depends on uv.lock, the packaging files, the extras and the Python
 # pin, not on the tree's path: the installed tree computes the same one.
 facts.record_state("venv", Venv(tree.resolve()).expected_stamp(extras, plugin_dirs=[]), extras)

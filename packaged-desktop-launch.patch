@@ -4,7 +4,7 @@ starts a bundled one. Upstream would build the app inside the root-owned tree.
 
 --- a/hermes_cli/main_desktop.py
 +++ b/hermes_cli/main_desktop.py
-@@ -1694,6 +1694,37 @@
+@@ -1714,6 +1714,37 @@
          sys.exit(0 if exe is not None and install_profile(exe) else 1)
  
  
@@ -42,7 +42,7 @@ starts a bundled one. Upstream would build the app inside the root-owned tree.
  def cmd_gui(args: argparse.Namespace):
      """Build and launch the native Electron desktop GUI."""
      from hermes_cli.main import PROJECT_ROOT
-@@ -1703,7 +1734,7 @@
+@@ -1723,7 +1754,7 @@
      # launcher is a sibling of this payload rather than something we
      # produce. Every rung below assembles a checkout build, so the sealed
      # shape leaves here with the env it just built.
@@ -51,12 +51,12 @@ starts a bundled one. Upstream would build the app inside the root-owned tree.
  
      bundled = is_bundled_payload(PROJECT_ROOT)
      if not bundled and not (desktop_dir / "package.json").exists():
-@@ -1738,6 +1769,8 @@
+@@ -1758,6 +1789,8 @@
  
      if bundled:
          _launch_bundled_desktop(args, env, config_electron_flags)
 +    if sealed_steward(PROJECT_ROOT) == "pacman":
 +        _launch_packaged_desktop(args, env, config_electron_flags)
  
-     packaged_executable = _desktop_packaged_executable(desktop_dir)
- 
+     # The mutable preflight (freshness check → pnpm install → pack) mutates
+     # checkout-scoped node_modules and apps/desktop/release. Serialize it

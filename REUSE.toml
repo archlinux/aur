@@ -7,7 +7,6 @@ path = [
     "LICENSE",
     "REUSE.toml",
     "keep-venv-interpreter.patch",
-    "release-date-from-stamp.patch",
     "system-browser-fallback.patch",
     "packaged-desktop-launch.patch",
     "gateway-unit-identity.patch",

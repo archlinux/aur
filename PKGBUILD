@@ -4,23 +4,23 @@
 # Builds Hermes Agent from the upstream release tag into /opt/hermes-agent.
 # Upstream pins a large, partly native Python dependency set. uv's relocatable
 # venv keeps it usable after makepkg moves it under /opt. The local files
-# (keep-venv-interpreter.patch, release-date-from-stamp.patch,
-# system-browser-fallback.patch, packaged-desktop-launch.patch,
-# gateway-unit-identity.patch, system-tools.py, hermes_agent_env.py,
-# hermes-agent-gateway.hook, hermes-agent-gateway-restart) are the same files
-# as in hermes-agent-bin, whose CI builds this PKGBUILD under that name
-# (https://github.com/jabla/hermes-agent-bin).
+# (keep-venv-interpreter.patch, system-browser-fallback.patch,
+# packaged-desktop-launch.patch, gateway-unit-identity.patch, system-tools.py,
+# hermes_agent_env.py, hermes-agent-gateway.hook, hermes-agent-gateway-restart)
+# are the same files as in hermes-agent-bin, whose CI builds this PKGBUILD
+# under that name (https://github.com/jabla/hermes-agent-bin).
 pkgname=hermes-agent
-_pkgver_tag=v1.1.2
-_commit=d8778557d325ba4ad5c7da02ec9717c7e7b72e66
+_pkgver_tag=v1.1.3
+_commit=2973acab88a1580343b65a9811748f0c3e14840f
 _tagver=${_pkgver_tag#v}           # tag without the leading v: GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches source pkg)
 _pyver=3.14                        # Arch's python minor. Keep depends=() in step.
 _uvmin=0.13.5                      # pm's uv pin (pm/lock.json). check() stops when it moves.
 _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json). prepare() stops when it moves.
+_asrver=0.1.0                      # pm's hermes-asr pin (pm/lock.json). system-tools.py stops when it moves.
 # The venv's extras (see build()). system-tools.py records them for pm.
 _extras=all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain,feishu,matrix,matrix-e2ee,teams,google-chat
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')
@@ -41,13 +41,14 @@ optdepends=(
   'brave-bin: system browser for browser_exec (browser.executable_path, AUR)'
   'hermes-agent-desktop-bin: Hermes Desktop for `hermes desktop` (AUR)'
 )
-makedepends=('rsync' 'cmake')   # cmake: python-olm (matrix-e2ee extra)
+makedepends=('rsync')
 conflicts=('hermes-agent-bin')
 options=('!debug' '!strip')   # package() strips the native libraries itself
 source=(
   "hermes-agent-${_tagver}.tar.gz::${url}/archive/refs/tags/${_pkgver_tag}.tar.gz"
+  # Local speech-to-text, the static executable pm installs.
+  "hermes-asr-${_asrver}.tar.gz::https://github.com/NousResearch/hermes-asr/releases/download/v${_asrver}/hermes-asr-${_asrver}-x86_64-unknown-linux-musl.tar.gz"
   'keep-venv-interpreter.patch'
-  'release-date-from-stamp.patch'
   'system-browser-fallback.patch'
   'packaged-desktop-launch.patch'
   'gateway-unit-identity.patch'
@@ -56,13 +57,13 @@ source=(
   'hermes-agent-gateway.hook'
   'hermes-agent-gateway-restart'
 )
-sha256sums=('286541abb2def8b508cc7b0e795efe30412b5e907cb4fb608f2a2d6c79ec908e'
+sha256sums=('25c3f3da5e763a0a825aeac10a0d29e1af77e8dea3b805bcd2371da10a0749b3'
+            'f7efdb6136d393e7aa10c6644c199c22484115dd0a5b0828a808db9f4137208c'
             'af26cfa7fddc297385485b8a804c7f0766a80ea7502461ce99814f9b48770fa4'
-            '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
-            '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
-            'ed4f7711730a63328ab7bdf27fa1aa62d0576b8231189076e4a82737fa4d9652'
-            '699a48bd8ca361b86c2f25b6be65cea214f5a9f1c8e22180dc3cafba3a71afb2'
-            '5d7430a688676e05989cb5c8f6ac5a6321309777a7c023b2ddeb2f4da2ccc726'
+            'd92802620025d1392b6419e82178ea8c043a03c100e58913ca634e2c96458e67'
+            '60a327bb010e9b83b8814073763cbe79fba48d59a7217faa6c10bbbffe56a1e0'
+            '87d2de9abc6c3db5f4ad424a305dfa843d2a4d7b415b13c471549057a38a8667'
+            'aa00ec87856a7ebd44c515ad10973dbedd8cd046d1ea843a8badc97f6d9437dc'
             'fc51d76f7d4845e28ef9f84edf6571a9abfbac66413a226cdc1c07e586403b96'
             '0e8b4aecdd406c3943215d93b3fb0c84b20bab36f767f8fd8ae20fac24c8e324'
             '686e47f54fc3278e979db8d65b1c11a19dfc85e6aca9cd2e1a5ee0ddec8927ae')
@@ -73,8 +74,9 @@ source_x86_64=(
   "pnpm-exe-${_pnpmver}.tgz::https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-${_pnpmver}.tgz"
   "pnpm-${_pnpmver}.tgz::https://registry.npmjs.org/pnpm/-/pnpm-${_pnpmver}.tgz"
 )
-# Both archives wrap their files in package/. prepare() unpacks them.
-noextract=("pnpm-exe-${_pnpmver}.tgz" "pnpm-${_pnpmver}.tgz")
+# The pnpm archives wrap their files in package/. prepare() unpacks them,
+# system-tools.py hermes-asr.
+noextract=("pnpm-exe-${_pnpmver}.tgz" "pnpm-${_pnpmver}.tgz" "hermes-asr-${_asrver}.tar.gz")
 sha256sums_x86_64=('402f7045b1e0587acb1542f18d38afbccb6babf3c7451394e6fb3d9f0160c6ca'
                    'f5173f6127cc505cdb36ec17719fe54a8511c6fd8560c7ceb4bf7c73e3b4458b')
 
@@ -130,8 +132,6 @@ prepare() {
   # --fuzz=0: a hunk whose context drifted must fail loudly instead of being
   # applied at a guessed location (offsets are still accepted).
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/keep-venv-interpreter.patch"
-  # Drop once upstream #135223 ships.
-  patch --batch --fuzz=0 -Np1 -i "${srcdir}/release-date-from-stamp.patch"
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/system-browser-fallback.patch"
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/packaged-desktop-launch.patch"
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/gateway-unit-identity.patch"
@@ -185,11 +185,8 @@ build() {
   # TTS), ddgs (free web search), doc-extract, keychain (`hermes vault key
   # migrate --to keychain`), matrix-e2ee (Matrix encryption) and the gateways
   # beyond messaging. The documents extras stay out: skills build their own
-  # side environment (`hermes pm environment documents`). python-olm
-  # (matrix-e2ee) builds a vendored libolm whose cmake_minimum_required CMake
-  # >= 4 rejects unless the policy minimum is raised.
-  _run CMAKE_POLICY_VERSION_MINIMUM=3.5 \
-    UV_PYTHON_DOWNLOADS=never \
+  # side environment (`hermes pm environment documents`).
+  _run UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT="$PWD/venv" \
     uv sync --locked --no-dev --no-install-project --extra "${_extras}"
 }
@@ -201,7 +198,7 @@ check() {
   test -s ui-tui/dist/entry.js
   test -s apps/desktop/dist-webapp/index.html
   _run PYTHONPATH="$PWD" venv/bin/python -c \
-    'import hermes_cli.main, anthropic, edge_tts, ddgs, keyring, lark_oapi, mautrix, olm'
+    'import hermes_cli.main, anthropic, edge_tts, ddgs, keyring, lark_oapi, mautrix, vodozemac'
 
   # pm runs the system uv from the system-tools store. Plugins with Python
   # dependencies make it re-resolve uv.lock, which an older uv than pm's pin
@@ -268,8 +265,10 @@ with open(path, "w", encoding="utf-8") as f:
 PY
 
   # pm's store of the tools depends=() provides: symlinks into /usr/bin under
-  # the pins of pm/lock.json, plus the venv's extras (see system-tools.py).
-  _run venv/bin/python -B "$srcdir/system-tools.py" "$_optdir" "$_optdir/system-store/tools" "${_extras}"
+  # the pins of pm/lock.json, hermes-asr and the venv's extras (see
+  # system-tools.py).
+  _run venv/bin/python -B "$srcdir/system-tools.py" "$_optdir" "$_optdir/system-store/tools" "${_extras}" \
+    "$srcdir/hermes-asr-${_asrver}.tar.gz"
 
   # The prebuilt TUI where hermes looks first. Without it hermes would try a
   # pnpm build in the root-owned tree.

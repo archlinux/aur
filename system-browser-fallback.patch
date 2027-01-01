@@ -5,7 +5,7 @@ browser.executable_path and pm's installed Chromium still win.
 
 --- a/hermes_cli/browser_runtime.py
 +++ b/hermes_cli/browser_runtime.py
-@@ -19,6 +19,9 @@
+@@ -21,6 +21,9 @@
  # Distribution command names for a system Chromium, used only where pm builds none for this target
  # (Termux: `pkg install chromium` from x11-repo).
  _SYSTEM_CHROMIUM_COMMANDS = ("chromium", "chromium-browser")
@@ -15,7 +15,7 @@ browser.executable_path and pm's installed Chromium still win.
  
  
  def _configured_executable() -> str | None:
-@@ -48,10 +51,15 @@
+@@ -57,10 +60,15 @@
      return pm.get_package("chromium").missing_reason(pm.current_target()) is not None
  
  
@@ -33,7 +33,7 @@ browser.executable_path and pm's installed Chromium still win.
          found = locate_command(name).command
          if found:
              return found[0]
-@@ -63,13 +71,16 @@
+@@ -72,13 +80,16 @@
  
      Order: ``browser.executable_path`` (skipped with ``allow_override=False``, for callers that need
      pm's own build) -> pm's installed ``chromium`` -> the Docker image's baked path -> a system
@@ -51,8 +51,8 @@ browser.executable_path and pm's installed Chromium still win.
 +    return _system_executable(_PACKAGED_SYSTEM_COMMANDS) if _lazy_installs_off() else None
  
  
- def chromium_missing_hint() -> str:
-@@ -88,4 +99,7 @@
+ def resolved_chromium_executable() -> str | None:
+@@ -109,4 +120,7 @@
      if _pm_has_no_chromium():
          return ("No Chromium found: pm builds none for this platform. Install your distribution's "
                  "chromium package, or set browser.executable_path.")
