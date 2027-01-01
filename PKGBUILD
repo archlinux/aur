@@ -3,7 +3,7 @@
 
 pkgbase=kicad-library-nightly
 pkgname=('kicad-library-nightly' 'kicad-library-3d-nightly')
-pkgver=11.0.0_rc1_731_g5adb47aaef
+pkgver=11.0.0_rc1_759_g23efe0d233
 pkgrel=1
 pkgdesc='KiCAD component and footprint libraries'
 arch=('any')
@@ -13,9 +13,9 @@ depends=('kicad-nightly')
 makedepends=('git' 'cmake' 'make')
 options=('!strip')
 source=(
-	'git+https://gitlab.com/kicad/libraries/kicad-symbols.git'#commit=1fccf1992
-	'git+https://gitlab.com/kicad/libraries/kicad-footprints.git'#commit=f07f8f2694
-	'git+https://gitlab.com/kicad/libraries/kicad-packages3D.git'#commit=4a6e8abd
+	'git+https://gitlab.com/kicad/libraries/kicad-symbols.git'#commit=0d88a2662
+	'git+https://gitlab.com/kicad/libraries/kicad-footprints.git'#commit=9c6ed57e87
+	'git+https://gitlab.com/kicad/libraries/kicad-packages3D.git'#commit=0e962461
 )
 sha256sums=('SKIP' 'SKIP' 'SKIP')
 
