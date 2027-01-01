@@ -6,7 +6,7 @@
 # .github/scripts/generate_aur_files.sh --package zenith-bar-bin.
 pkgname=zenith-bar-bin
 _pkgname=zenith-bar
-pkgver=2.6.1
+pkgver=2.6.2
 pkgrel=1
 pkgdesc="The lightest beautiful status bar for Wayland: GTK4 glass themes at zero idle CPU, for Hyprland, Sway, niri and river (prebuilt binary)"
 arch=('x86_64')
@@ -30,7 +30,7 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 install="${_pkgname}.install"
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
-sha256sums_x86_64=('28c7d45311807dfb19f49218018665079eafc754c0f4fdcd290dfd79cabe14eb')
+sha256sums_x86_64=('7e5219afaedfbe67b93e50d8414dcfad658ab3ba928b3dc3ad2d4a8170266248')
 
 package() {
   cd "${_pkgname}-${pkgver}-x86_64"
