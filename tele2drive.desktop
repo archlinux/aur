@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.5
+Name=Tele2Drive
+Type=Application
+Icon=tele2drive
+Exec=/opt/tele2drive/tele2drive
+GenericName=Use Telegram as an unlimited drive
+Terminal=false
+Categories=Utility;

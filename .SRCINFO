@@ -1,0 +1,21 @@
+pkgbase = tele2drive-git
+	pkgdesc = Use Telegram as an unlimited drive
+	pkgver = 0.11.3.r31.g1fb4367
+	pkgrel = 1
+	url = https://github.com/dimzfrantic/Tele2Drive
+	arch = x86_64
+	license = custom
+	makedepends = nodejs
+	makedepends = npm
+	depends = rclone
+	depends = fuse3
+	provides = tele2drive
+	conflicts = tele2drive
+	source = tele2drive::git+https://github.com/dimzfrantic/Tele2Drive.git
+	source = tele2drive.desktop
+	source = tele2drive.png
+	sha256sums = SKIP
+	sha256sums = 118571d399a9f99927b8dbc268b46ca21d9a7dbc93236fcc92ce9d07992d77b3
+	sha256sums = 1b316d3484908a3ee4a3001d1e112a5a10f74ea716db1b04cd17448dd7148156
+
+pkgname = tele2drive-git
