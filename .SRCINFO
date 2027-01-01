@@ -1,6 +1,6 @@
 pkgbase = numa-git
 	pkgdesc = Portable DNS resolver in Rust — .numa local domains, ad blocking, developer overrides, DNS-over-HTTPS
-	pkgver = 0.26.0.r19.g1cf506d
+	pkgver = 0.26.0.r20.gb9260ac
 	pkgrel = 1
 	url = https://github.com/razvandimescu/numa
 	arch = x86_64
