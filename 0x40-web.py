@@ -4,16 +4,20 @@
 Chromium refuses to start the audio worker of a page opened from file://, hence
 the web server. The page pings it for as long as it is open, and the server
 quits once it has heard nothing for ten minutes.
+
+With --public, other devices can connect too and the server runs until stopped.
 """
 
+import argparse
 import errno
 import http.server
 import io
+import json
+import subprocess
 import sys
 import webbrowser
 
 ROOT = "/usr/share/webapps/0x40-web"
-HOST = "127.0.0.1"
 PORT = 0x4040  # Fixed, because browsers keep the Hues settings per host and port
 IDLE_TIMEOUT = 600
 PING = b'<script>setInterval(() => fetch("/", {method: "HEAD"}), 60000)</script>'
@@ -49,16 +53,53 @@ class Server(http.server.ThreadingHTTPServer):
     def handle_timeout(self):
         sys.exit()
 
+    def handle_error(self, request, client_address):
+        # A tab that is closed while it's still loading is no error
+        if not isinstance(sys.exception(), ConnectionError):
+            super().handle_error(request, client_address)
+
+
+def ip(*args):
+    return json.loads(subprocess.check_output(["ip", "-json", "-4", *args]))
+
+
+def network_addresses():
+    """Return the addresses of this PC that other devices are likely to reach.
+
+    Those are on the interfaces that lead to a router, unlike Docker's or a VM's.
+    """
+    return {
+        address["local"]
+        for route in ip("route", "show", "default")
+        for link in ip("address", "show", "dev", route["dev"])
+        for address in link.get("addr_info", [])
+    }
+
+
+parser = argparse.ArgumentParser(description="Open 0x40 Hues in the default browser.")
+parser.add_argument(
+    "--public",
+    action="store_true",
+    help="accept connections from other devices too, and run until stopped",
+)
+public = parser.parse_args().public
 
 try:
-    server = Server((HOST, PORT), Handler)
+    server = Server(("0.0.0.0" if public else "127.0.0.1", PORT), Handler)
 except OSError as error:
     if error.errno != errno.EADDRINUSE:
         raise
+    if public:
+        sys.exit("0x40 Hues is already running. Stop it first: pkill 0x40-web")
     server = None  # Already running, so it only needs another tab
 
-url = f"http://{HOST}:{PORT}/"
+url = f"http://127.0.0.1:{PORT}/"
 print("0x40 Hues is at", url)
+if public:
+    server.timeout = None  # Someone could connect at any time
+    for address in network_addresses() or ["<address of this PC>"]:
+        print(f"Other devices can open http://{address}:{PORT}/")
+    print("Press Ctrl+C to stop")
 webbrowser.open(url)
 
 try:
