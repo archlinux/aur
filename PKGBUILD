@@ -1,11 +1,10 @@
 # Maintainer: federico.cerruti
 
-# Named glider-tg because "glider" is an unrelated proxy tool in [extra]
 pkgname=glider-tg-bin
 _name=glider
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
-_tdcommit=6d509061574d684117f74133056aa43df89022fc
+_tdcommit=efc8bd090f5e26358dab9019714202c79ce5723e
 _rlottiecommit=1dd47cec7eb8e1f657f02dce9c497ae60f7cf8c5
 pkgdesc='Telegram client for the GNOME desktop, fork of Paper Plane (prebuilt)'
 arch=('x86_64')
@@ -50,37 +49,31 @@ depends=(
   'zlib'
 )
 provides=("glider-tg=$pkgver")
-# glider=$pkgver is upstream's own package, not the proxy tool
-conflicts=('glider-tg' 'glider-telegram-bin' "glider=$pkgver")
+# glider<0.3.1 is upstream's own package before its rename, not the proxy tool in [extra]
+conflicts=('glider-tg' 'glider-telegram-bin' 'glider<0.3.1')
 replaces=('glider-telegram-bin') # former name of this package
 options=('!strip' '!debug')
 _rlottie="https://raw.githubusercontent.com/taiwbi/rlottie/$_rlottiecommit/licenses"
 source=(
-  "$url/releases/download/v$pkgver/$_name-$pkgver-1-x86_64.pkg.tar.zst"
+  "$url/releases/download/v$pkgver/$_name-tg-$pkgver-1-x86_64.pkg.tar.zst"
   "LICENSE.tdlib-$_tdcommit::https://raw.githubusercontent.com/tdlib/td/$_tdcommit/LICENSE_1_0.txt"
   "$_rlottie/COPYING.FTL"
   "$_rlottie/COPYING.PIX"
   "$_rlottie/COPYING.RPD"
   "$_rlottie/COPYING.STB"
 )
-sha256sums=('6daaaf231137c62617090b00c984d95e29bd4fbeaa1ef783149481aafaa70d17'
+sha256sums=('f1bfa0912c698686de9e38d0bff7520b527ca3d3627b6da09f1fee6273969129'
             'c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566'
             'e60d07dfb2c5264f9f405fa52bf0d4f85429dd9ae1bc2ffcff8af1924ef720d1'
             'c18a4f313d1642d1d58a5684c0a9eb043029b5a72187cefd058b13068467496b'
             'a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32'
             'f4af1b4500330b85966a7919d3fcc10289fb8b4f49de65c59c40f3d832eaabaf')
 
-prepare() {
-  # Do not clash with /usr/bin/glider from the proxy tool
-  sed -i "s/^Exec=$_name\b/Exec=glider-tg/" usr/share/applications/ir.taiwbi.Glider.desktop
-}
-
 package() {
   cp -a usr "$pkgdir/"
 
   # The binary has a runpath to its private libraries, so upstream's wrapper is not needed
-  rm "$pkgdir/usr/bin/$_name"
-  ln -s "/usr/lib/$_name/$_name" "$pkgdir/usr/bin/glider-tg"
+  ln -sf "/usr/lib/$_name/$_name-tg" "$pkgdir/usr/bin/$_name-tg"
 
   # Leftovers: an empty build directory, a duplicate library and a development symlink
   rmdir "$pkgdir/usr/lib/$_name/"libgtk-4.so.*.p
