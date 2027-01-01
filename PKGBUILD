@@ -3,7 +3,7 @@
 # Made from packaging/linux/aur/PKGBUILD.in of
 # https://github.com/rsevero/mapiah by make_aur_package.sh: change it there.
 pkgname=mapiah-bin
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='User friendly graphical interface for cave mapping with Therion'
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('mapiah')
 # libapp.so is Dart code, not an ordinary library: stripping can break it.
 options=('!strip' '!debug')
 source=("https://github.com/rsevero/mapiah/releases/download/v$pkgver/Mapiah-$pkgver-linux-amd64.deb")
-sha256sums=('81c5f3e2e0eae0c4bd58d2d4224e8b0276cc92b1928f158b387de151efcde95c')
+sha256sums=('c79c6dd33118c45713ff042f113dc083ba7939a7000dc5079a2b7ddc0c200881')
 
 package() {
   bsdtar -xf data.tar.xz -C "$pkgdir"
