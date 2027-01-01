@@ -4,7 +4,7 @@
 # pkgver, pkgrel and sha256sums with .github/scripts/generate_aur_files.sh.
 pkgname=zenith-bar
 _reponame=Zenith
-pkgver=2.6.1
+pkgver=2.6.2
 pkgrel=1
 pkgdesc="The lightest beautiful status bar for Wayland: GTK4 glass themes at zero idle CPU, for Hyprland, Sway, niri and river"
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=('ttf-inter: the recommended UI font'
 options=('!lto')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9ecc55c27875654dc7c4f8ee982d38b77bb6bff7187bca22671503435cd820ab')
+sha256sums=('ebbe828035c8fdba4f387c138a218120fe2b413c040a7e40fc2d8389ec7cf62d')
 
 prepare() {
   cd "${_reponame}-${pkgver}"
