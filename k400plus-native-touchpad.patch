@@ -1,44 +1,5 @@
-From 39228711f600ddad8c5eb269dc65b9f9b5143a8a Mon Sep 17 00:00:00 2001
-From: Dmitriy Geels <dmitriy.geels@gmail.com>
-Date: Mon, 24 Aug 2026 00:40:19 +0200
-Subject: [PATCH v4] HID: logitech-hidpp: add native touchpad support for K400
- Plus
-
-The Logitech K400 Plus (WPID 0x404d) exposes its touchpad through the
-HID++ TouchpadRawXY feature, but currently operates as an emulated mouse.
-
-Add support for the native raw touchpad reports by creating a separate
-multitouch input device while leaving the keyboard and physical button
-reports on the existing HID input device.
-
-The K400 Plus reports an area range of zero. Do not expose
-ABS_MT_PRESSURE when the TouchpadRawXY feature reports no contact area,
-as a permanently zero pressure value causes userspace to treat contacts
-as hovering rather than touching.
-
-This enables native touchpad handling, including multitouch gestures and
-two-finger scrolling.
-
-This is an AI-assisted patch.
-
-Signed-off-by: Dmitriy Geels <dmitriy.geels@gmail.com>
----
-Changes in v4:
-- Rebase onto the current HID for-next branch.
-- Do not advertise clickpad buttons on the separate K400 Plus touchpad
-  device; physical button events remain on the existing HID input.
-- Use a stable K400 Plus touchpad name, independent of receiver naming
-  and the longer HID++ firmware product name.
-- Publish the touchpad input pointer only after successful registration and
-  use READ_ONCE() in the raw event path.
-- Keep the existing WTP input pointer path unchanged and clean up allocation
-  failures. The touchpad name no longer needs a separate allocation.
-
- drivers/hid/hid-logitech-hidpp.c | 211 ++++++++++++++++++++++---------
- 1 file changed, 153 insertions(+), 58 deletions(-)
-
 diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index 27d83b8bbaaf..7b52c88506a1 100644
+index 27d83b8bbaaf..6cb984f0eede 100644
 --- a/drivers/hid/hid-logitech-hidpp.c
 +++ b/drivers/hid/hid-logitech-hidpp.c
 @@ -64,6 +64,7 @@ MODULE_PARM_DESC(disable_tap_to_click,
@@ -49,10 +10,23 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  
  /* bits 2..20 are reserved for classes */
  /* #define HIDPP_QUIRK_CONNECT_EVENTS		BIT(21) disabled */
-@@ -2931,11 +2932,13 @@ static int hidpp_ff_init(struct hidpp_device *hidpp,
+@@ -2300,8 +2301,8 @@ static int hidpp_touchpad_get_raw_info(struct hidpp_device *hidpp,
+ 	raw_info->area_range = params[5];
+ 	raw_info->maxcontacts = params[7];
+ 	raw_info->origin = params[8];
+-	/* res is given in unit per inch */
+-	raw_info->res = get_unaligned_be16(&params[13]) * 2 / 51;
++	/* Convert dots per inch to the nearest integer units per mm. */
++	raw_info->res = DIV_ROUND_CLOSEST(get_unaligned_be16(&params[13]) * 10, 254);
+ 
+ 	return ret;
+ }
+@@ -2931,11 +2932,15 @@ static int hidpp_ff_init(struct hidpp_device *hidpp,
  #define WTP_MANUAL_RESOLUTION				39
  
  struct wtp_data {
++	/* Serialize complete touch frames with disconnect handling. */
++	spinlock_t frame_lock;
 +	struct input_dev *input;
  	u16 x_size, y_size;
  	u8 finger_count;
@@ -63,7 +37,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  	bool flip_y;
  	unsigned int resolution;
  };
-@@ -2947,8 +2950,8 @@ static int wtp_input_mapping(struct hid_device *hdev, struct hid_input *hi,
+@@ -2947,8 +2952,8 @@ static int wtp_input_mapping(struct hid_device *hdev, struct hid_input *hi,
  	return -1;
  }
  
@@ -74,7 +48,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  {
  	struct wtp_data *wd = hidpp->private_data;
  
-@@ -2962,22 +2965,31 @@ static void wtp_populate_input(struct hidpp_device *hidpp,
+@@ -2962,22 +2967,31 @@ static void wtp_populate_input(struct hidpp_device *hidpp,
  	input_set_abs_params(input_dev, ABS_MT_POSITION_Y, 0, wd->y_size, 0, 0);
  	input_abs_set_res(input_dev, ABS_MT_POSITION_Y, wd->resolution);
  
@@ -116,12 +90,14 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  {
  	struct wtp_data *wd = hidpp->private_data;
  	int slot;
-@@ -2986,41 +2998,47 @@ static void wtp_touch_event(struct hidpp_device *hidpp,
+@@ -2986,41 +3000,49 @@ static void wtp_touch_event(struct hidpp_device *hidpp,
  		/* no actual data */
  		return;
  
 -	slot = input_mt_get_slot_by_key(hidpp->input, touch_report->finger_id);
 +	slot = input_mt_get_slot_by_key(input, touch_report->finger_id);
++	if (slot < 0)
++		return;
  
 -	input_mt_slot(hidpp->input, slot);
 -	input_mt_report_slot_state(hidpp->input, MT_TOOL_FINGER,
@@ -181,7 +157,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  {
  	struct wtp_data *wd = hidpp->private_data;
  	u8 c1_area = ((data[7] & 0xf) * (data[7] & 0xf) +
-@@ -3054,7 +3072,7 @@ static int wtp_mouse_raw_xy_event(struct hidpp_device *hidpp, u8 *data)
+@@ -3054,7 +3076,7 @@ static int wtp_mouse_raw_xy_event(struct hidpp_device *hidpp, u8 *data)
  		.button = data[0] & 0x01,
  	};
  
@@ -190,7 +166,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  
  	return 1;
  }
-@@ -3065,8 +3083,16 @@ static int wtp_raw_event(struct hid_device *hdev, u8 *data, int size)
+@@ -3065,8 +3087,16 @@ static int wtp_raw_event(struct hid_device *hdev, u8 *data, int size)
  	struct wtp_data *wd = hidpp->private_data;
  	struct hidpp_report *report = (struct hidpp_report *)data;
  	struct hidpp_touchpad_raw_xy raw;
@@ -208,7 +184,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  		return 1;
  
  	switch (data[0]) {
-@@ -3077,16 +3103,16 @@ static int wtp_raw_event(struct hid_device *hdev, u8 *data, int size)
+@@ -3077,16 +3107,16 @@ static int wtp_raw_event(struct hid_device *hdev, u8 *data, int size)
  			return 1;
  		}
  		if (hidpp->quirks & HIDPP_QUIRK_WTP_PHYSICAL_BUTTONS) {
@@ -231,16 +207,25 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  		}
  	case REPORT_ID_HIDPP_LONG:
  		/* size is already checked in hidpp_raw_event. */
-@@ -3095,7 +3121,7 @@ static int wtp_raw_event(struct hid_device *hdev, u8 *data, int size)
+@@ -3095,7 +3125,16 @@ static int wtp_raw_event(struct hid_device *hdev, u8 *data, int size)
  			return 1;
  		hidpp_touchpad_raw_xy_event(hidpp, data + 4, &raw);
  
 -		wtp_send_raw_xy_event(hidpp, &raw);
-+		wtp_send_raw_xy_event(hidpp, input, &raw);
++		if (hidpp->quirks & HIDPP_QUIRK_CLASS_KBD_WTP) {
++			/* Keep empty frames so the last contact can be released. */
++			if (raw.spurious_flag && raw.finger_count)
++				return 0;
++
++			guard(spinlock_irqsave)(&wd->frame_lock);
++			wtp_send_raw_xy_event(hidpp, input, &raw);
++		} else {
++			wtp_send_raw_xy_event(hidpp, input, &raw);
++		}
  		return 0;
  	}
  
-@@ -3108,6 +3134,9 @@ static int wtp_get_config(struct hidpp_device *hidpp)
+@@ -3108,6 +3147,9 @@ static int wtp_get_config(struct hidpp_device *hidpp)
  	struct hidpp_touchpad_raw_info raw_info = {0};
  	int ret;
  
@@ -250,7 +235,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  	ret = hidpp_root_get_feature(hidpp, HIDPP_PAGE_TOUCHPAD_RAW_XY,
  		&wd->mt_feature_index);
  	if (ret)
-@@ -3122,6 +3151,7 @@ static int wtp_get_config(struct hidpp_device *hidpp)
+@@ -3122,6 +3164,7 @@ static int wtp_get_config(struct hidpp_device *hidpp)
  	wd->x_size = raw_info.x_size;
  	wd->y_size = raw_info.y_size;
  	wd->maxcontacts = raw_info.maxcontacts;
@@ -258,7 +243,13 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  	wd->flip_y = raw_info.origin == TOUCHPAD_RAW_XY_ORIGIN_LOWER_LEFT;
  	wd->resolution = raw_info.res;
  	if (!wd->resolution)
-@@ -3145,22 +3175,27 @@ static int wtp_allocate(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -3140,27 +3183,33 @@ static int wtp_allocate(struct hid_device *hdev, const struct hid_device_id *id)
+ 	if (!wd)
+ 		return -ENOMEM;
+ 
++	spin_lock_init(&wd->frame_lock);
+ 	hidpp->private_data = wd;
+ 
  	return 0;
  };
  
@@ -295,7 +286,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  }
  
  /* ------------------------------------------------------------------------- */
-@@ -4063,15 +4098,20 @@ static int hidpp_input_mapped(struct hid_device *hdev, struct hid_input *hi,
+@@ -4063,15 +4112,20 @@ static int hidpp_input_mapped(struct hid_device *hdev, struct hid_input *hi,
  }
  
  
@@ -321,7 +312,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  
  	if (hidpp->quirks & HIDPP_QUIRK_HIDPP_WHEELS)
  		hidpp10_wheel_populate_input(hidpp, input);
-@@ -4081,6 +4121,8 @@ static void hidpp_populate_input(struct hidpp_device *hidpp,
+@@ -4081,6 +4135,8 @@ static void hidpp_populate_input(struct hidpp_device *hidpp,
  
  	if (hidpp->quirks & HIDPP_QUIRK_HIDPP_REPROG_CONTROLS_BTNS)
  		hidpp20_reprog_controls_populate_input(hidpp, input);
@@ -330,7 +321,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  }
  
  static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hidinput)
-@@ -4109,9 +4151,7 @@ static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hid
+@@ -4109,9 +4165,7 @@ static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hid
  		}
  	}
  
@@ -341,7 +332,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  }
  
  static int hidpp_raw_hidpp_event(struct hidpp_device *hidpp, u8 *data,
-@@ -4273,6 +4313,9 @@ static int hidpp_raw_event(struct hid_device *hdev, struct hid_report *report,
+@@ -4273,6 +4327,9 @@ static int hidpp_raw_event(struct hid_device *hdev, struct hid_report *report,
  
  	if (hidpp->quirks & HIDPP_QUIRK_CLASS_WTP)
  		return wtp_raw_event(hdev, data, size);
@@ -351,7 +342,25 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_M560)
  		return m560_raw_event(hdev, data, size);
  
-@@ -4481,7 +4524,50 @@ static void hidpp_connect_event(struct work_struct *work)
+@@ -4472,6 +4529,17 @@ static void hidpp_connect_event(struct work_struct *work)
+ 	ret = hidpp_root_get_protocol_version(hidpp);
+ 	if (ret) {
+ 		hid_dbg(hidpp->hid_dev, "Disconnected\n");
++		if (hidpp->quirks & HIDPP_QUIRK_CLASS_KBD_WTP) {
++			struct wtp_data *wd = hidpp->private_data;
++
++			if (wd->input) {
++				guard(spinlock_irqsave)(&wd->frame_lock);
++				/* An empty frame releases all unused slots. */
++				input_mt_sync_frame(wd->input);
++				input_sync(wd->input);
++			}
++		}
++
+ 		if (hidpp->battery.ps) {
+ 			hidpp->battery.online = false;
+ 			hidpp->battery.status = POWER_SUPPLY_STATUS_UNKNOWN;
+@@ -4481,7 +4549,50 @@ static void hidpp_connect_event(struct work_struct *work)
  		return;
  	}
  
@@ -403,7 +412,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  		ret = wtp_connect(hdev);
  		if (ret)
  			return;
-@@ -4572,7 +4658,12 @@ static void hidpp_connect_event(struct work_struct *work)
+@@ -4572,7 +4683,12 @@ static void hidpp_connect_event(struct work_struct *work)
  		return;
  	}
  
@@ -417,7 +426,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  
  	ret = input_register_device(input);
  	if (ret) {
-@@ -4712,7 +4803,8 @@ static int hidpp_probe(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -4712,7 +4828,8 @@ static int hidpp_probe(struct hid_device *hdev, const struct hid_device_id *id)
  	    hidpp_application_equals(hdev, HID_GD_KEYBOARD))
  		hidpp->quirks |= HIDPP_QUIRK_HIDPP_CONSUMER_VENDOR_KEYS;
  
@@ -427,7 +436,7 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  		ret = wtp_allocate(hdev, id);
  		if (ret)
  			return ret;
-@@ -4843,6 +4935,9 @@ static const struct hid_device_id hidpp_devices[] = {
+@@ -4843,6 +4960,9 @@ static const struct hid_device_id hidpp_devices[] = {
  	{ /* Keyboard logitech K400 */
  	  LDJ_DEVICE(0x4024),
  	  .driver_data = HIDPP_QUIRK_CLASS_K400 },
@@ -437,6 +446,4 @@ index 27d83b8bbaaf..7b52c88506a1 100644
  	{ /* Solar Keyboard Logitech K750 */
  	  LDJ_DEVICE(0x4002),
  	  .driver_data = HIDPP_QUIRK_CLASS_K750 },
--- 
-2.56.1
 
