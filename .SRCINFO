@@ -1,7 +1,7 @@
 pkgbase = neko-cloud-music
 	pkgdesc = NekoMusic: Free High-Quality Cloud Music
 	pkgver = 2026.1228.79
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/FantasyNetworkCN/NekoMusicForPc
 	arch = x86_64
 	arch = aarch64
@@ -16,7 +16,7 @@ pkgbase = neko-cloud-music
 	depends = qt6-websockets
 	depends = openssl
 	optdepends = vulkan-icd-loader: Vulkan 液态玻璃
-	source = neko-cloud-music-34e8f48f3209c1be8253c30431717fcb5fcf1d32.tar.gz::https://github.com/FantasyNetworkCN/NekoMusicForPc/archive/34e8f48f3209c1be8253c30431717fcb5fcf1d32.tar.gz
+	source = neko-cloud-music-601247ecfcb49528db433859ab844dc374a515cc.tar.gz::https://github.com/FantasyNetworkCN/NekoMusicForPc/archive/601247ecfcb49528db433859ab844dc374a515cc.tar.gz
 	sha256sums = SKIP
 
 pkgname = neko-cloud-music
