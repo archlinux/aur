@@ -25,8 +25,10 @@ prepare() {
 }
 
 package() {
-    mkdir -p "$pkgdir/usr/share"
+    mkdir -p "$pkgdir/usr/share"/{,doc}
     cp -r 'KEI' "$pkgdir/usr/share/$_pkgname"
+    mv "$pkgdir/usr/share/$_pkgname/DOCS" "$pkgdir/usr/share/doc/$_pkgname"
+
     install -Dm755 "$_pkgname" -t "$pkgdir/usr/bin"
     install -Dm644 "$_pkgname.png" -t "$pkgdir/usr/share/pixmaps"
     install -Dm644 "$_pkgname.desktop" -t "$pkgdir/usr/share/applications"
