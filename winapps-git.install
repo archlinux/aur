@@ -19,6 +19,9 @@ post_install() {
     the X11 client instead, set FREERDP_COMMAND="xfreerdp3" in winapps.conf.
     Windows is drawn pixel for pixel; if applications look too small on a
     scaled display, set RDP_SCALE in winapps.conf to your display scale.
+    With Store (UWP) applications, a window can stay at a tiny size, be
+    missing from the task bar or stay full screen. The AUR package
+    'freerdp-winapps' replaces 'freerdp' with fixes for that.
 
     A WinApps copy installed by hand (~/.local/bin/winapps and
     ~/.local/bin/winapps-src) takes priority over this package. Remove it
