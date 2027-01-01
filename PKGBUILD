@@ -2,13 +2,13 @@
 # Contributor: Cole Deck <cole at deck dot sh>
 pkgname=fw-ectool-git
 _gitname=ectool
-pkgver=r2763.0ac6155
-pkgrel=1
+pkgver=r2768.71fe831
+pkgrel=2
 pkgdesc='ectool for the Framework laptop'
 arch=('x86_64')
 url='https://github.com/DHowett/ectool'
 provides=('ectool')
-depends=('glibc' 'gcc-libs' 'libftdi' 'libusb')
+depends=('libftdi' 'libusb')
 makedepends=('inetutils' 'git' 'cmake')
 license=('BSD-3-Clause')
 source=("git+${url}")

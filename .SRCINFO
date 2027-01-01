@@ -1,15 +1,13 @@
 pkgbase = fw-ectool-git
 	pkgdesc = ectool for the Framework laptop
-	pkgver = r2763.0ac6155
-	pkgrel = 1
+	pkgver = r2768.71fe831
+	pkgrel = 2
 	url = https://github.com/DHowett/ectool
 	arch = x86_64
 	license = BSD-3-Clause
 	makedepends = inetutils
 	makedepends = git
 	makedepends = cmake
-	depends = glibc
-	depends = gcc-libs
 	depends = libftdi
 	depends = libusb
 	provides = ectool
