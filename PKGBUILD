@@ -34,8 +34,8 @@ prepare() {
   g++ -shared -fPIC -Iinclude -I. src/plugin.cpp -o liblvtk-1.so
   # Install to a temporary prefix for ams-lv2 to find
   install -Dm755 liblvtk-1.so "${srcdir}/lvtk-prefix/usr/lib/liblvtk-1.so"
-  mkdir -p "${srcdir}/lvtk-prefix/usr/include/lvtk-1"
-  cp -a lvtk/* "${srcdir}/lvtk-prefix/usr/include/lvtk-1/"
+  mkdir -p "${srcdir}/lvtk-prefix/usr/include/lvtk-1/lvtk"
+  cp -a lvtk/* "${srcdir}/lvtk-prefix/usr/include/lvtk-1/lvtk/"
   install -Dm644 "${srcdir}/lvtk-plugin-1.pc" "${srcdir}/lvtk-prefix/usr/lib/pkgconfig/lvtk-plugin-1.pc"
 
   # Build ams-lv2 (MOD fork)
@@ -62,6 +62,7 @@ build() {
 
 package() {
   cd "${srcdir}/ams-lv2"
+  install -dm755 "$pkgdir/usr/lib/lv2/mod-ams.lv2"
   ./waf install --destdir="$pkgdir/"
 }
 
