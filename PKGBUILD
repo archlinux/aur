@@ -2,6 +2,8 @@
 
 pkgname=duckstation-git
 _pkgname=duckstation
+_shaderc_commit=0465ccb0128d8493dffb566fa8e30b3754b31ab4
+_libpng_version=1.6.59
 pkgver=0.1.r13512.g743facc61
 pkgdesc='A Sony PlayStation (PSX) emulator, focusing on playability, speed, and long-term maintainability (git version)'
 pkgrel=1
@@ -69,18 +71,18 @@ provides=(duckstation)
 conflicts=(duckstation)
 source=(
     git+"$url".git
-    shaderc::git+https://github.com/stenzek/shaderc.git#commit=4984f691acbbb22d5b11b786330c4b6e6c4a9820
-    https://downloads.sourceforge.net/project/libpng/libpng16/1.6.58/libpng-1.6.58.tar.gz
-    libpng-apng.patch::https://raw.githubusercontent.com/stenzek/duckstation/19b618d44b08f8b2239de060bd022de374795252/scripts/deps/libpng-1.6.54-apng.patch
+    "shaderc-${_shaderc_commit}.tar.gz::https://github.com/stenzek/shaderc/archive/${_shaderc_commit}.tar.gz"
+    "https://downloads.sourceforge.net/project/libpng/libpng16/${_libpng_version}/libpng-${_libpng_version}.tar.gz"
+    libpng-apng.patch::https://raw.githubusercontent.com/duckstation/dependencies/faab7386a6142db02f7c317ab78d3f8ed95e7d4d/patches/libpng-1.6.56-apng.patch
     https://github.com/duckstation/chtdb/releases/download/latest/cheats.zip
     https://github.com/duckstation/chtdb/releases/download/latest/patches.zip
     duckstation-qt.desktop
     duckstation-qt.sh
     DuckStationSystemDependencies.cmake)
 sha256sums=('SKIP'
-            'db1118358fe4fe893f79b7b289e53a5ae8b0cdb66556533aea44bb4e27c1097c'
-            '8c9b05b675ca7301a458df2c2e46f26e1d41ff36b8863f8c33530bc58c2e6225'
-            '6eb79c8b12b1c9961c9f05a11b66a5fd020d66d5f540f27c11f91b542a97a7ca'
+            'e7df46e05471cf17c90fbd871eec7da980287eac2ea3dc4c9fb40a0ae85e5257'
+            '86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad'
+            'f11c17546fb4655b59060bb7bf839798399563e025a8a6bafd8146b332649d25'
             'SKIP'
             'SKIP'
             'ec2d7358f81598390a8ceca2d1974be3e5f7c45602b550c89a1e9323ab45474b'
@@ -97,7 +99,7 @@ pkgver() {
 }
 
 prepare() {
-    patch -d "$srcdir/libpng-1.6.58" -Np1 -i "$srcdir/libpng-apng.patch"
+    patch -d "$srcdir/libpng-${_libpng_version}" -Np1 -i "$srcdir/libpng-apng.patch"
 
     # bundle additional resources
     cp "$srcdir/cheats.zip" "$srcdir/patches.zip" "$srcdir/duckstation/data/resources"
@@ -116,7 +118,7 @@ prepare() {
     # libpng lacks. Give the dynamically loaded APNG library a private SONAME
     # and bind its internal calls locally so Qt keeps using system libpng.
     sed -i 's/set(PNG_SHARED_OUTPUT_NAME "png${PNGLIB_ABI_VERSION}")/set(PNG_SHARED_OUTPUT_NAME "duckstation-png${PNGLIB_ABI_VERSION}")/' \
-        "$srcdir/libpng-1.6.58/CMakeLists.txt"
+        "$srcdir/libpng-${_libpng_version}/CMakeLists.txt"
     sed -i 's/LoadDynLib("libpng16",/LoadDynLib("duckstation-png16",/' \
         "$srcdir/duckstation/src/util/dyn_libs.cpp"
 
@@ -124,22 +126,17 @@ prepare() {
     sed -i '/bool DynLibJPEG::Open/,/^}/s/major_version = 62/major_version = 8/' \
         "$srcdir/duckstation/src/util/dyn_libs.cpp"
 
+    # The system SQLite library uses SONAME libsqlite3.so.0.
+    sed -i 's/SQLITE_MAJOR_VERSION = 3;/SQLITE_MAJOR_VERSION = 0;/' \
+        "$srcdir/duckstation/src/util/dyn_libs.cpp"
+    grep -q 'SQLITE_MAJOR_VERSION = 0;' "$srcdir/duckstation/src/util/dyn_libs.cpp"
+
     # Arch supplies Discord RPC and maps SoundTouchDLL to the system SoundTouch
     # library. Neither is an upstream bundled target for this helper.
     sed -i \
         -e '/add_runtime_libraries/s/DiscordRPC::discord-rpc[[:space:]]*//' \
         -e '/add_runtime_libraries/s/SoundTouch::SoundTouchDLL[[:space:]]*//' \
         "$srcdir/duckstation/src/core/CMakeLists.txt"
-
-    # This DuckStation revision calls a shaderc API that is not present in
-    # upstream shaderc. Omit the optional stage-interface preservation calls.
-    sed -i \
-        -e '/X(shaderc_compile_options_set_preserve_stage_interface)/d' \
-        "$srcdir/duckstation/src/util/dyn_shaderc.h"
-    sed -i \
-        -e '/if (preserve_stage_interface)/,+1d' \
-        -e '/if (optimization && preserve_stage_interface)/,+1d' \
-        "$srcdir/duckstation/src/util/gpu_device.cpp"
 
     # Arch's soundtouch package builds only the C++ SoundTouch library, not the
     # SoundTouchDLL C wrapper DuckStation includes. Generate a header-only shim
@@ -242,7 +239,7 @@ build() {
         -DBUILD_SHARED_LIBS=ON
     )
 
-    cmake -B build-libpng -S libpng-1.6.58 \
+    cmake -B build-libpng -S "libpng-${_libpng_version}" \
         "${common_cmake_options[@]}" \
         -DPNG_TESTS=OFF \
         -DPNG_STATIC=OFF \
@@ -253,7 +250,7 @@ build() {
     ninja -C build-libpng
     DESTDIR="$srcdir/deps" ninja -C build-libpng install
 
-    cmake -B build-shaderc -S shaderc \
+    cmake -B build-shaderc -S "shaderc-${_shaderc_commit}" \
         "${common_cmake_options[@]}" \
         -DBUILD_SHARED_LIBS=OFF \
         -DSPIRV_TOOLS_BUILD_SHARED=ON \
