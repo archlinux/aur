@@ -14,7 +14,7 @@ license=('Apache-2.0')
 
 provides=("${_pkgname}")
 
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 conflicts=("${_pkgname}" "whyq" "whyq-bin")
 
 source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
