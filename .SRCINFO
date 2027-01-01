@@ -1,11 +1,10 @@
 pkgbase = mi-agent
-	pkgdesc = Extremely lightweight TUI agent harness, currently named LiteMiyu, with the mi command.
-	pkgver = 2026.12.3
+	pkgdesc = Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.
+	pkgver = 2027.1.0
 	pkgrel = 1
-	url = https://github.com/miyu-agent/litemiyu
+	url = https://github.com/miyu-agent/mi
 	arch = any
 	license = AGPL-3.0-or-later
-	depends = litemiyu>=2026.12.3
-	conflicts = python-model-index
+	depends = mi-agent-bin>=2027.1.0
 
 pkgname = mi-agent
