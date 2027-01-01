@@ -1,6 +1,6 @@
 # Maintainer: Alex Forencich <alex@alexforencich.com>
 pkgname=python-cocotbext-axi
-pkgver=0.1.28
+pkgver=0.1.30
 pkgrel=1
 pkgdesc="AXI, AXI lite, and AXI stream modules for cocotb"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('python-cocotb' 'python-cocotb-bus')
 makedepends=('python-setuptools')
 
 source=("cocotbext-axi-$pkgver.tar.gz::https://github.com/alexforencich/cocotbext-axi/archive/v$pkgver.tar.gz")
-sha256sums=('0572f8e445551000d5e232be3d1ee2fb696610297f5504f83bb71784e48d0c95')
+sha256sums=('7dea2ef79159c849fe681937703263d30696ac5ac17e2657aab415923e7e89f2')
 
 build() {
     cd "$srcdir/cocotbext-axi-$pkgver"
