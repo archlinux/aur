@@ -1,6 +1,6 @@
 pkgbase = steam-library-mover-bin
 	pkgdesc = Move installed Steam games between Steam libraries safely (prebuilt)
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/NasirA1991/steam-library-mover
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = steam-library-mover-bin
 	depends = hicolor-icon-theme
 	optdepends = steam: native Steam client
 	optdepends = flatpak: Flatpak Steam client
-	provides = steam-library-mover=0.3.1
+	provides = steam-library-mover=0.3.2
 	conflicts = steam-library-mover
-	noextract = steam-library-mover-0.3.1-1-x86_64.pkg.tar.zst
+	noextract = steam-library-mover-0.3.2-1-x86_64.pkg.tar.zst
 	options = !debug
-	source = steam-library-mover-0.3.1-1-x86_64.pkg.tar.zst::https://github.com/NasirA1991/steam-library-mover/releases/download/v0.3.1/steam-library-mover-0.3.1-1-x86_64.pkg.tar.zst
-	sha256sums = b82462830392b0148d08aed281c1f1635781118d23e7c4cd28ee0174f0feeef8
+	source = steam-library-mover-0.3.2-1-x86_64.pkg.tar.zst::https://github.com/NasirA1991/steam-library-mover/releases/download/v0.3.2/steam-library-mover-0.3.2-1-x86_64.pkg.tar.zst
+	sha256sums = 91d06bf56f6019133fb7d8c7653aa762db6eafaf2f8b34b342c6dde9da88a5cf
 
 pkgname = steam-library-mover-bin

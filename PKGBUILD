@@ -2,7 +2,7 @@
 
 pkgname=steam-library-mover-bin
 # Pin a published binary. The release workflow updates the version and checksum together.
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Move installed Steam games between Steam libraries safely (prebuilt)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("steam-library-mover=$pkgver")
 conflicts=('steam-library-mover')
 options=('!debug')
 source=("steam-library-mover-$pkgver-1-x86_64.pkg.tar.zst::https://github.com/NasirA1991/steam-library-mover/releases/download/v$pkgver/steam-library-mover-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('b82462830392b0148d08aed281c1f1635781118d23e7c4cd28ee0174f0feeef8')
+sha256sums=('91d06bf56f6019133fb7d8c7653aa762db6eafaf2f8b34b342c6dde9da88a5cf')
 noextract=("steam-library-mover-$pkgver-1-x86_64.pkg.tar.zst")
 
 package() {
