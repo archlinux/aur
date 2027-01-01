@@ -2,7 +2,7 @@
 
 pkgname=codeg-bin
 _pkgname=codeg
-pkgver=0.62.0
+pkgver=0.62.1
 pkgrel=1
 pkgdesc='Collaborative multi-agent AI coding workspace (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_x86_64=("${_pkgname}_${pkgver}_amd64.deb::https://github.com/spacering-ne
 source_aarch64=("${_pkgname}_${pkgver}_arm64.deb::https://github.com/spacering-net/codeg/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
 noextract=("${_pkgname}_${pkgver}_amd64.deb" "${_pkgname}_${pkgver}_arm64.deb")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('9dc3735d09d1b1e6f4edf3f78e8db774af0ea97bb96b8173392ea137491c143a')
-sha256sums_aarch64=('7e819c696828723f4afeb45c24e184385ae8def3387d28ac15fc1dea22e0e93b')
+sha256sums_x86_64=('3fbe77a32a422d08cf6530dfead0bf49f031802ac37b0382c9a789a4b6292854')
+sha256sums_aarch64=('3cf82869389faf8dd25df020e05a5096debce5f69aea0fa354a783f60d40532c')
 
 package() {
   local deb_arch
