@@ -2,7 +2,7 @@
 
 _pkgname='archlinux'
 pkgname="libvirt-iso-${_pkgname}-bin"
-pkgver=2026.12.01
+pkgver=2027.01.01
 pkgrel=1
 pkgdesc='Official Arch Linux installation ISO for libvirt'
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
 )
 noextract=("${_pkgname}-${pkgver}-${CARCH}.iso")
 sha256sums=(
-	'f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468'
+	'547b948ae235907e03254296f60d44e6f5ffc06ce029b0f902d688c4828d9496'
 	'SKIP'
 	'cb5f1ca3b96864dcbf26ef4792510c79eabd25a8988fd57e24fef4c02b278d4c'
 )
