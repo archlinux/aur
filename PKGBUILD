@@ -1,7 +1,7 @@
 # Maintainer: Thai „RPGReki“ Chung <rpgreki@reki.wtf>
 pkgname=obs-aitum-stream-suite
-pkgver=1.2.5
-pkgrel=2
+pkgver=1.2.7
+pkgrel=1
 pkgdesc="Plugin for OBS Studio to add Aitum"
 url="https://aitum.tv/products/stream-suite"
 license=('GPL-2.0')
@@ -14,7 +14,7 @@ makedepends=(
 )
 
 source=("git+https://github.com/Aitum/${pkgname}.git#tag=${pkgver}")
-sha256sums=('SKIP')
+sha256sums=('d6409e88480334418f8651ec3af61501e6038bd5e6d9b8bc8f7bad56c1ba7dca')
 
 prepare() {
   cmake -B pkg -S ${srcdir}/${pkgname} \
@@ -28,12 +28,4 @@ build() {
 
 package() {
   DESTDIR="${pkgdir}" cmake --install pkg
-
-  # Copy to OBS 33 locations, if needed
-  [ -f ${pkgdir}/usr/lib/obs-modules/plugins/aitum-stream-suite.so ] && echo 'Plugin present at OBS 33+ Plugin Location; tell RPGReki to remove code'
-
-  [ -d ${pkgdir}/usr/lib/obs-modules/plugins ] || mkdir -p ${pkgdir}/usr/lib/obs-modules/plugins
-  [ -f ${pkgdir}/usr/lib/obs-modules/plugins/aitum-stream-suite.so ] || cp ${pkgdir}/usr/lib/obs-plugins/aitum-stream-suite.so ${pkgdir}/usr/lib/obs-modules/plugins/aitum-stream-suite.so
-  [ -d ${pkgdir}/usr/share/obs/obs-modules/plugins ] || mkdir -p ${pkgdir}/usr/share/obs/obs-modules/plugins
-  [ -d ${pkgdir}/usr/share/obs/obs-modules/plugins/aitum-stream-suite ] || cp -r ${pkgdir}/usr/share/obs/obs-plugins/aitum-stream-suite ${pkgdir}/usr/share/obs/obs-modules/plugins/
 }
