@@ -1,8 +1,8 @@
 # Maintainer: Anomaly <releases@anoma.ly>
 pkgname=bawk-bin
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Fast POSIX awk written in safe Blood"
+pkgdesc="Awk interpreter, written in Blood"
 arch=('x86_64' 'aarch64')
 url="https://blood-lang.org/bawk"
 license=('MIT')
@@ -10,15 +10,18 @@ provides=('bawk')
 conflicts=('bawk')
 depends=('glibc')
 options=('!debug' '!strip')
-source_x86_64=("bawk-0.1.3-linux-x64-baseline.tar.gz::https://anoma.ly/release/bawk/files/86f0f145f60b89e52e1d0966df0d0439e5c5c9cbc2c9e2ad56c6351d865d8b3e/bawk-0.1.3-linux-x64-baseline.tar.gz")
-sha256sums_x86_64=('86f0f145f60b89e52e1d0966df0d0439e5c5c9cbc2c9e2ad56c6351d865d8b3e')
-source_aarch64=("bawk-0.1.3-linux-arm64.tar.gz::https://anoma.ly/release/bawk/files/b20df5db23c656d6409e9eab7cb9ab3db809fa422fefafe131801a725b668d73/bawk-0.1.3-linux-arm64.tar.gz")
-sha256sums_aarch64=('b20df5db23c656d6409e9eab7cb9ab3db809fa422fefafe131801a725b668d73')
+source_x86_64=("bawk-0.2.0-linux-x64-baseline.tar.gz::https://anoma.ly/release/bawk/files/33fa1511df439dbde200cfcdb2ebb811fd362862dd00234c6f094c888d90c859/bawk-0.2.0-linux-x64-baseline.tar.gz")
+sha256sums_x86_64=('33fa1511df439dbde200cfcdb2ebb811fd362862dd00234c6f094c888d90c859')
+source_aarch64=("bawk-0.2.0-linux-arm64.tar.gz::https://anoma.ly/release/bawk/files/17b84c396d558678a93fb6530f3c2c36af961973917dd29a9267b147007fb714/bawk-0.2.0-linux-arm64.tar.gz")
+sha256sums_aarch64=('17b84c396d558678a93fb6530f3c2c36af961973917dd29a9267b147007fb714')
 
 package() {
   install -Dm755 "$srcdir/bawk" "$pkgdir/usr/bin/bawk"
   install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   if [ -f "$srcdir/UNICODE-LICENSE.txt" ]; then
     install -Dm644 "$srcdir/UNICODE-LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/UNICODE-LICENSE.txt"
+  fi
+  if [ -f "$srcdir/THIRD-PARTY-NOTICES.md" ]; then
+    install -Dm644 "$srcdir/THIRD-PARTY-NOTICES.md" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES.md"
   fi
 }
