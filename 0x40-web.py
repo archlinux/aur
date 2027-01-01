@@ -6,6 +6,7 @@ the web server. The page pings it for as long as it is open, and the server
 quits once it has heard nothing for ten minutes.
 
 With --public, other devices can connect too and the server runs until stopped.
+It replaces a running server that isn't public.
 """
 
 import argparse
@@ -13,6 +14,10 @@ import errno
 import http.server
 import io
 import json
+import os
+import re
+import select
+import signal
 import subprocess
 import sys
 import webbrowser
@@ -59,6 +64,31 @@ class Server(http.server.ThreadingHTTPServer):
             super().handle_error(request, client_address)
 
 
+def start_server(public):
+    """Return a new server, or None if the one that is running already will do."""
+    address = ("0.0.0.0" if public else "127.0.0.1", PORT)
+    try:
+        return Server(address, Handler)
+    except OSError as error:
+        if error.errno != errno.EADDRINUSE:
+            raise
+    if not public:
+        return None
+
+    sockets = subprocess.check_output(["ss", "-ltnp", f"sport = :{PORT}"], text=True)
+    running = re.search(r'(\S+):\d+ .*"0x40-web",pid=(\d+)', sockets)
+    if not running:
+        sys.exit(f"Port {PORT} is in use by another program or user")
+    if running[1] == "0.0.0.0":
+        return None
+
+    process = os.pidfd_open(int(running[2]))
+    signal.pidfd_send_signal(process, signal.SIGCONT)  # In case it's suspended
+    signal.pidfd_send_signal(process, signal.SIGTERM)
+    select.select([process], [], [])  # Wait until it has quit
+    return Server(address, Handler)
+
+
 def ip(*args):
     return json.loads(subprocess.check_output(["ip", "-json", "-4", *args]))
 
@@ -84,22 +114,15 @@ parser.add_argument(
 )
 public = parser.parse_args().public
 
-try:
-    server = Server(("0.0.0.0" if public else "127.0.0.1", PORT), Handler)
-except OSError as error:
-    if error.errno != errno.EADDRINUSE:
-        raise
-    if public:
-        sys.exit("0x40 Hues is already running. Stop it first: pkill 0x40-web")
-    server = None  # Already running, so it only needs another tab
-
+server = start_server(public)
 url = f"http://127.0.0.1:{PORT}/"
 print("0x40 Hues is at", url)
 if public:
-    server.timeout = None  # Someone could connect at any time
     for address in network_addresses() or ["<address of this PC>"]:
         print(f"Other devices can open http://{address}:{PORT}/")
-    print("Press Ctrl+C to stop")
+    if server:
+        server.timeout = None  # Someone could connect at any time
+        print("Press Ctrl+C to stop")
 webbrowser.open(url)
 
 try:
