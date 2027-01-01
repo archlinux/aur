@@ -1,7 +1,7 @@
 # Maintainer: Pika Kolendo <pikakolendo02[a]gmail.c0m>
 pkgname='multiwfn-dev-bin'
 _pkgname='Multiwfn'
-pkgver=2026.12.28
+pkgver=2026.12.31
 pkgrel=1
 pkgdesc="A program for realizing electronic wavefunction analysis, dev binary version"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('multiwfn-bin')
 install="${pkgname}.install"
 backup=('etc/Multiwfn/settings.ini')
 source=("${url}/misc/${_pkgname}_${pkgver}_bin_Linux.zip")
-sha256sums=('91ebeb2974922058d99dc5c7d02adf1dc84116e5af378070cab1fec783f0ee26')
+sha256sums=('4e2baefbae58e5c13a89715d8df72784542970e6f93a3f875984aa45780a006a')
 
 package() {
     export LC_ALL="zh_CN.UTF-8"

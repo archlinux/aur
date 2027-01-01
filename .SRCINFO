@@ -1,6 +1,6 @@
 pkgbase = multiwfn-dev-bin
 	pkgdesc = A program for realizing electronic wavefunction analysis, dev binary version
-	pkgver = 2026.12.28
+	pkgver = 2026.12.31
 	pkgrel = 1
 	url = http://sobereva.com/multiwfn
 	install = multiwfn-dev-bin.install
@@ -11,7 +11,7 @@ pkgbase = multiwfn-dev-bin
 	provides = multiwfn
 	conflicts = multiwfn-bin
 	backup = etc/Multiwfn/settings.ini
-	source = http://sobereva.com/multiwfn/misc/Multiwfn_2026.12.28_bin_Linux.zip
-	sha256sums = 91ebeb2974922058d99dc5c7d02adf1dc84116e5af378070cab1fec783f0ee26
+	source = http://sobereva.com/multiwfn/misc/Multiwfn_2026.12.31_bin_Linux.zip
+	sha256sums = 4e2baefbae58e5c13a89715d8df72784542970e6f93a3f875984aa45780a006a
 
 pkgname = multiwfn-dev-bin
