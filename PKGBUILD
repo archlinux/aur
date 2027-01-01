@@ -4,7 +4,7 @@
 
 _pkgname=xf86-video-qxl
 pkgname="${_pkgname}"-git
-pkgver=0.1.5.19.g4e1963a
+pkgver=0.1.6.r11.g4588d93
 pkgrel=1
 pkgdesc='X Window System QXL driver including Xspice server'
 arch=('i686' 'x86_64' 'aarch64')
@@ -20,7 +20,7 @@ sha256sums=('SKIP')
 
 pkgver() {
     cd ${_pkgname}
-    git describe --always | sed 's/xf86-video-qxl.//;s/-/./g'
+    git describe --always | sed 's/xf86-video-qxl.//;s/-/.r/;s/-/./'
 }
 
 build() {
