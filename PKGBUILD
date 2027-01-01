@@ -4,11 +4,11 @@
 
 pkgname=v2ray-domain-list-custom
 pkgver=202612312203
-pkgrel=1
+pkgrel=2
 pkgdesc="A list of domains to be used as geosites for routing purpose in Project V (Loyalsoldier's rules)"
 arch=('any')
 url="https://github.com/Loyalsoldier/v2ray-rules-dat"
-license=('GPL3')
+license=('GPL-3.0-only')
 provides=('v2ray-domain-list-community')
 conflicts=('v2ray-domain-list-community')
 
