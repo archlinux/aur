@@ -1,16 +1,17 @@
 # Maintainer: Lucas Gabriel <g at 11xx dot org>
 pkgname=muzaiten-bin
 # PEP 440 version, matching the release tag and artifact.
-# Bump this, _release_tag, and sha256sums for every published release, and set
-# license to the components that release artifact ships.
-pkgver=2026.10.11
-_release_tag=2026.10.11
+# Bump this, _release_tag, and sha256sums for every published release. Set
+# license to the components that release artifact ships and depends to the
+# libraries its programs load.
+pkgver=2027.1.1
+_release_tag=2027.1.1
 pkgrel=1
 pkgdesc="Native music player for local libraries, with ratings and scrobbling"
 arch=('x86_64')
 url="https://github.com/11xx/muzaiten"
 license=('Unlicense' 'Unicode-3.0' 'OGDL-Taiwan-1.0' 'Apache-2.0')
-depends=('qt6-base' 'qt6-multimedia' 'taglib' 'chromaprint' 'gstreamer' 'gst-plugins-base-libs' 'glib2' 'zstd' 'python')
+depends=('taglib' 'chromaprint' 'gstreamer' 'gst-plugins-base-libs' 'glib2' 'libsecret' 'libsodium' 'zstd' 'zlib' 'sqlite' 'curl' 'json-c' 'libutf8proc' 'systemd-libs' 'ffmpeg' 'libpipewire' 'mimalloc' 'libpng' 'libjpeg-turbo' 'libwebp' 'libtiff' 'giflib' 'libjxl' 'sdl3' 'freetype2' 'harfbuzz' 'fontconfig' 'python')
 optdepends=('gst-plugins-good: extra audio decoders and sinks'
             'gst-plugin-pipewire: PipeWire audio output'
             'gst-plugins-bad: additional codecs and native DSF DSD playback'
@@ -22,7 +23,7 @@ provides=('muzaiten')
 conflicts=('muzaiten' 'muzaiten-git')
 options=('!strip')  # build-release.sh already strips the native executables
 source=("muzaiten-${pkgver}-${CARCH}.tar.zst::https://github.com/11xx/muzaiten/releases/download/${_release_tag}/muzaiten-${pkgver}-${CARCH}.tar.zst")
-sha256sums=('2ee6dae252417d53aa565964cbea971e011a96f63443d2574ff774b2ab26a8d0')
+sha256sums=('4286a55da8c628e0a7546925725b3abadf6c2314346a2a917f306c0064d0e8b0')
 
 package() {
     # The tarball is a prefixed tree (usr/bin, usr/share/...) staged by
