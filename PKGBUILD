@@ -4,7 +4,7 @@
 # SHA-256 checksum from the GitHub Release and regenerate .SRCINFO.
 
 pkgname=folio-agent-bin
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Privacy-first, offline document intelligence and local AI agent"
 arch=('x86_64')
@@ -27,7 +27,7 @@ conflicts=('folio-agent' 'folio-agent-git')
 # Flutter AOT (libapp.so) and prebuilt native libraries break if stripped by makepkg.
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/FolioAgent-v${pkgver}-linux-x64.tar.gz")
-sha256sums=('4c8cb92133a305055360ec0a6a46e6983f5f730cb12ff99d7bce631927dee78a')
+sha256sums=('caf788416f78092e805683dee810c512aa7c296926792965ad401e2a224fd5fb')
 
 package() {
   local src_dir="${srcdir}/FolioAgent"

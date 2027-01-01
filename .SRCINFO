@@ -1,6 +1,6 @@
 pkgbase = folio-agent-bin
 	pkgdesc = Privacy-first, offline document intelligence and local AI agent
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/agapa-co/FolioAgent
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = folio-agent-bin
 	conflicts = folio-agent-git
 	options = !strip
 	options = !debug
-	source = folio-agent-bin-1.0.1.tar.gz::https://github.com/agapa-co/FolioAgent/releases/download/v1.0.1/FolioAgent-v1.0.1-linux-x64.tar.gz
-	sha256sums = 4c8cb92133a305055360ec0a6a46e6983f5f730cb12ff99d7bce631927dee78a
+	source = folio-agent-bin-1.0.2.tar.gz::https://github.com/agapa-co/FolioAgent/releases/download/v1.0.2/FolioAgent-v1.0.2-linux-x64.tar.gz
+	sha256sums = caf788416f78092e805683dee810c512aa7c296926792965ad401e2a224fd5fb
 
 pkgname = folio-agent-bin
