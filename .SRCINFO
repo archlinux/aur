@@ -1,0 +1,40 @@
+pkgbase = mi-agent-desktop
+	pkgdesc = mi agent: native desktop app for mi, an AI agent. Opens instantly, light and fast
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/miyu-agent/mi-agent-desktop
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	makedepends = lld
+	depends = glibc
+	depends = libgcc
+	depends = wayland
+	depends = fontconfig
+	depends = freetype2
+	depends = harfbuzz
+	depends = libxkbcommon
+	depends = hicolor-icon-theme
+	optdepends = mi-agent: required to talk to models, unless mi is in ~/.local/bin
+	optdepends = git: show what each turn changed, and the Git page
+	optdepends = vulkan-driver: draw with the GPU
+	optdepends = google-chrome: web pages beside the conversation
+	optdepends = chromium: the same
+	optdepends = libjpeg-turbo: show those pages
+	optdepends = xdg-desktop-portal: choose files and folders
+	optdepends = xdg-utils: open links and folders
+	optdepends = librsvg: show SVG pictures, formulas and diagrams
+	optdepends = gdk-pixbuf2: show other pictures
+	optdepends = curl: titles and icons of links, and pictures on the web
+	optdepends = imagemagick: attach pictures that are too large, or of a kind models cannot read
+	optdepends = ttf-nerd-fonts-symbols: the same icons for steps as in the terminal
+	provides = litemiyu-desktop=0.0.1
+	conflicts = litemiyu-desktop
+	replaces = litemiyu-desktop
+	options = !debug
+	options = !lto
+	source = git+https://github.com/miyu-agent/mi-agent-desktop.git#tag=v0.0.1
+	sha256sums = d93a64f5683366e8808c9c6df691a920a6fec299c6920893cc5799b66f0f64a3
+
+pkgname = mi-agent-desktop
