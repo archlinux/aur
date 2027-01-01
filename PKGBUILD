@@ -1,11 +1,12 @@
 # Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=fortune-mod-blue-cliff
 pkgver=1.0.11
-pkgrel=1
+pkgrel=2
 pkgdesc="The Blue Cliff Record (Hekiganroku / Biyan Lu) kōans and commentary reader for fortune-mod"
 arch=('any')
 url="https://gitlab.com/bodhi.zazen/blue-cliff-record"
 license=('GPL-3.0-or-later')
+install=fortune-mod-blue-cliff.install
 depends=('fortune-mod' 'gawk' 'python' 'tk' 'poppler')
 optdepends=(
     'zenity: alternative plain-text dialog frontend'

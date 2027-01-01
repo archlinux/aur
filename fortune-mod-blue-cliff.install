@@ -1,0 +1,48 @@
+_build_user_fortunes() {
+    local TARGET_USER="${SUDO_USER:-$(loginctl list-sessions --no-legend 2>/dev/null | awk '$3 != "root" && $3 != "" {print $3; exit}')}"
+
+    if [ -n "$TARGET_USER" ] && [ "$TARGET_USER" != "root" ]; then
+        local USER_UID USER_HOME RUNTIME_DIR WAYLAND_SOCK OUT_DIR
+        USER_UID=$(id -u "$TARGET_USER" 2>/dev/null)
+        USER_HOME=$(getent passwd "$TARGET_USER" | cut -d: -f6)
+        RUNTIME_DIR="/run/user/${USER_UID}"
+        WAYLAND_SOCK=$(ls "${RUNTIME_DIR}"/wayland-* 2>/dev/null | head -n 1 | xargs -r basename)
+        OUT_DIR="${USER_HOME}/.local/share/fortunes"
+
+        if [ ! -s "${OUT_DIR}/bluecliff" ] || [ ! -s "${OUT_DIR}/bluecliff.dat" ] || \
+           [ ! -s "${OUT_DIR}/bluecliff-full" ] || [ ! -s "${OUT_DIR}/bluecliff-full.dat" ]; then
+            if [ -n "$WAYLAND_SOCK" ] && command -v zenity >/dev/null 2>&1; then
+                runuser -u "$TARGET_USER" -- env \
+                    HOME="$USER_HOME" \
+                    XDG_RUNTIME_DIR="$RUNTIME_DIR" \
+                    WAYLAND_DISPLAY="$WAYLAND_SOCK" \
+                    bash -c '
+                        zenity --info --width=460 \
+                            --title="Blue Cliff Record" \
+                            --ok-label="OK" \
+                            --text="The Blue Cliff Record fortune databases are stored per-user in:\n\n$1\n\nClick OK to download and build the database files." 2>/dev/null || exit 0
+                        ERR_LOG=$(mktemp)
+                        if ! /usr/bin/build_bluecliff.py --zenity -o "$1" 2>|"$ERR_LOG" | \
+                            zenity --progress --auto-close --width=460 \
+                                --title="Blue Cliff Record" \
+                                --text="Checking Blue Cliff Record databases..."; then
+                            zenity --error --title="Blue Cliff Record" --text="Failed to build database:\n$(tail -n 10 "$ERR_LOG")" 2>/dev/null || true
+                        fi
+                        rm -f "$ERR_LOG"
+                    ' _ "$OUT_DIR" || :
+            else
+                runuser -u "$TARGET_USER" -- env \
+                    HOME="$USER_HOME" \
+                    /usr/bin/build_bluecliff.py -o "$OUT_DIR" || :
+            fi
+        fi
+    fi
+}
+
+post_install() {
+    _build_user_fortunes
+}
+
+post_upgrade() {
+    _build_user_fortunes
+}

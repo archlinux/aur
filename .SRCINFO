@@ -1,8 +1,9 @@
 pkgbase = fortune-mod-blue-cliff
 	pkgdesc = The Blue Cliff Record (Hekiganroku / Biyan Lu) kōans and commentary reader for fortune-mod
 	pkgver = 1.0.11
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/bodhi.zazen/blue-cliff-record
+	install = fortune-mod-blue-cliff.install
 	arch = any
 	license = GPL-3.0-or-later
 	depends = fortune-mod
