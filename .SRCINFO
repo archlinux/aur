@@ -1,6 +1,6 @@
 pkgbase = open-audioctl-driver-sony
 	pkgdesc = Sony audio devices (MDR v2 / FOTA) driver for open-audioctl
-	pkgver = 1.1.2
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/open-audioctl/driver-sony
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = open-audioctl-driver-sony
 	depends = open-audioctl
 	depends = bluez-utils
 	depends = openssl
-	source = open-audioctl-driver-sony-1.1.2.tar.gz::https://github.com/open-audioctl/driver-sony/releases/download/v1.1.2/open-audioctl-driver-sony-1.1.2.tar.gz
-	sha256sums = a79fed46d97e88a8c654aad8b935446207239827599fb9a954e8efd2f398ad19
+	source = open-audioctl-driver-sony-1.2.0.tar.gz::https://github.com/open-audioctl/driver-sony/releases/download/v1.2.0/open-audioctl-driver-sony-1.2.0.tar.gz
+	sha256sums = 47ee1d217b587a92ab5b1ae926ccf9929142afd2643d98a22027ef693e48619c
 
 pkgname = open-audioctl-driver-sony

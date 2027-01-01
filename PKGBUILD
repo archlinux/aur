@@ -1,7 +1,7 @@
 # Maintainer: Aleksandr Ryzhkov <nietonchique@users.noreply.github.com>
 
 pkgname=open-audioctl-driver-sony
-pkgver=1.1.2
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Sony audio devices (MDR v2 / FOTA) driver for open-audioctl'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('LicenseRef-MITNC-1.1')
 depends=('open-audioctl' 'bluez-utils' 'openssl')
 makedepends=('cargo' 'pkgconf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/open-audioctl/driver-sony/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('a79fed46d97e88a8c654aad8b935446207239827599fb9a954e8efd2f398ad19')
+sha256sums=('47ee1d217b587a92ab5b1ae926ccf9929142afd2643d98a22027ef693e48619c')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
