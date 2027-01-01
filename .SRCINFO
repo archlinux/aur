@@ -1,6 +1,6 @@
 pkgbase = basalt-ampere-inference
 	pkgdesc = Local LLM inference engine for NVIDIA Ampere (sm_86 or sm_80)
-	pkgver = 0.12.0.ampere.3
+	pkgver = 0.12.0.ampere.4
 	pkgrel = 1
 	url = https://github.com/dunkman/Basalt-Ampere
 	install = basalt-inference.install
@@ -16,7 +16,7 @@ pkgbase = basalt-ampere-inference
 	provides = basalt-inference=0.12.0
 	conflicts = basalt-inference
 	conflicts = basalt-inference-git
-	source = Basalt-Ampere::git+https://github.com/dunkman/Basalt-Ampere.git#commit=bb67667a24b4371414affd692acf5a866ddfaa8f
+	source = Basalt-Ampere::git+https://github.com/dunkman/Basalt-Ampere.git#commit=223fe496f08d28cb158a58f96ab6112185616886
 	source = basalt-inference.service
 	sha256sums = SKIP
 	sha256sums = c786a9609be24695b4a33dac172b4249f87cd80fca403ddd1160e29a95b5ff19

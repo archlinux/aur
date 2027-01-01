@@ -4,10 +4,10 @@
 # Based on aur/basalt-inference. Keep its CLI and systemd unit names.
 
 pkgname=basalt-ampere-inference
-pkgver=0.12.0.ampere.3
+pkgver=0.12.0.ampere.4
 pkgrel=1
-# v0.12.0-ampere.3
-_commit=bb67667a24b4371414affd692acf5a866ddfaa8f
+# v0.12.0-ampere.4
+_commit=223fe496f08d28cb158a58f96ab6112185616886
 pkgdesc='Local LLM inference engine for NVIDIA Ampere (sm_86 or sm_80)'
 arch=(x86_64)
 url='https://github.com/dunkman/Basalt-Ampere'
