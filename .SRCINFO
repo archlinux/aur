@@ -1,0 +1,22 @@
+pkgbase = gnome-multimedia
+	pkgdesc = Easily find live radio programs based on geographical location of radio broadcasters on the Internet
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://www.gnomemedia.org
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = intltool
+	makedepends = itstool
+	makedepends = python
+	depends = libchamplain
+	depends = geoclue
+	depends = gst-plugins-base
+	depends = gst-plugins-bad
+	depends = geocode-glib-2
+	depends = goocanvas2
+	conflicts = gnome-internet-radio-locator
+	replaces = gnome-internet-radio-locator
+	source = http://www.gnomemedia.org/src/gnome-multimedia-0.4.0.tar.xz
+	sha256sums = b895314527e862bd7714fa7a8e439c253aa40c28e3726fe1cbf1cf2def259e51
+
+pkgname = gnome-multimedia
