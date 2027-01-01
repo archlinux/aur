@@ -1,0 +1,19 @@
+pkgbase = blood-loc-bin
+	pkgdesc = Fast parallel code line counter, written in Blood
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://blood-lang.org
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = blood-loc
+	conflicts = blood-loc
+	options = !debug
+	options = !strip
+	source_x86_64 = blood-loc-0.1.0-linux-x64-baseline.tar.gz::https://anoma.ly/release/blood-loc/files/81deef3fecc5b0fc7b1be2b17671e3f8b966546c2571bec058fab9747e9fbe2f/blood-loc-0.1.0-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = 81deef3fecc5b0fc7b1be2b17671e3f8b966546c2571bec058fab9747e9fbe2f
+	source_aarch64 = blood-loc-0.1.0-linux-arm64.tar.gz::https://anoma.ly/release/blood-loc/files/924ac1dfd5cb9f3c9d4f4773688d8edeb90b99ef896ebbae77438765ede87147/blood-loc-0.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 924ac1dfd5cb9f3c9d4f4773688d8edeb90b99ef896ebbae77438765ede87147
+
+pkgname = blood-loc-bin
