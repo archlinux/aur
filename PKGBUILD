@@ -5,7 +5,7 @@
 # this file and on ../vgshell/PKGBUILD. makepkg rewrites pkgver from pkgver().
 
 pkgname=vgshell-git
-pkgver=0.1.4.r1305.g8e0a36f
+pkgver=0.1.4.r1343.gaabb5da
 pkgrel=1
 pkgdesc='Desktop shell for Hyprland, built on Quickshell (development version)'
 arch=('any')
@@ -76,6 +76,7 @@ optdepends=(
   'gcc: install layer glass in the Windows plugin'
   'chromium: browser features in the bar and Jarvis'
   'uv: Jarvis local voice model setup'
+  'ollama-cuda: a local AI model for Jarvis'
   'agent-browser-bin: Jarvis browser actions'
   'wlrctl: Jarvis desktop input'
   'ttfx: animates the Screensaver text art'
