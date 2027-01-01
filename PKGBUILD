@@ -2,15 +2,15 @@
 
 pkgname=rgd
 pkgver=1.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Installed game detection utility for Linux"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rolv-apneseth/rgd"
 license=('AGPL3')
 depends=(
-    gcc-libs # libgcc_s.so.1
-    glibc    # libc.so.6 libm.so.6
-    sqlite   # libsqlite3.so.0
+    libgcc # libgcc_s.so.1
+    glibc  # libc.so.6 libm.so.6
+    sqlite # libsqlite3.so.0
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
