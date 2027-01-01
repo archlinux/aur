@@ -1,6 +1,6 @@
 pkgbase = witty-bin
 	pkgdesc = Fast, native terminal built for humans and AI agents, written in V (prebuilt binary)
-	pkgver = 0.0.15
+	pkgver = 0.0.16
 	pkgrel = 1
 	url = https://witty-terminal.github.io/
 	arch = x86_64
@@ -25,9 +25,9 @@ pkgbase = witty-bin
 	conflicts = witty
 	options = !debug
 	options = !strip
-	source_x86_64 = witty-0.0.15-linux-x86_64.tar.gz::https://github.com/witty-terminal/witty/releases/download/0.0.15/witty-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 441e8351fecd7a97477ddd39b8e7f091dda217a7dbba5fd316b32037573975a0
-	source_aarch64 = witty-0.0.15-linux-aarch64.tar.gz::https://github.com/witty-terminal/witty/releases/download/0.0.15/witty-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 2c9cffef07a4193cbef1629694406207589a24686a5d7694de1bad02d715cc10
+	source_x86_64 = witty-0.0.16-linux-x86_64.tar.gz::https://github.com/witty-terminal/witty/releases/download/0.0.16/witty-linux-x86_64.tar.gz
+	sha256sums_x86_64 = c8bafb57c507138a94693cb287d9d886de4354e182181557f5e7fa9e79b4167a
+	source_aarch64 = witty-0.0.16-linux-aarch64.tar.gz::https://github.com/witty-terminal/witty/releases/download/0.0.16/witty-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 7a705d5888076c170e5829fd28e460904d3d28a2dd22c6ef6cf73463020b094f
 
 pkgname = witty-bin
