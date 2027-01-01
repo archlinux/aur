@@ -1,6 +1,6 @@
 pkgbase = gefach-bin
 	pkgdesc = Lightweight pure-Rust Wayland stacking compositor (custom DRM/GBM/EGL/GLES2 stack, zero libxkbcommon) (prebuilt binary)
-	pkgver = 1.0.20
+	pkgver = 1.0.21
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/Gefach
 	arch = x86_64
@@ -24,13 +24,13 @@ pkgbase = gefach-bin
 	optdepends = gefach-dockapp-gfeyes: Window Maker-style cursor-tracking eyes dockapp module
 	optdepends = gefach-dockapp-gfscreensaver: Window Maker-style mini screensaver dockapp module
 	optdepends = gefach-dockapp-gfmix: Window Maker-style audio mixer dockapp module
-	provides = gefach=1.0.20
+	provides = gefach=1.0.21
 	conflicts = gefach
 	options = !strip
 	backup = etc/xdg/gefach/rc.xml
 	backup = etc/xdg/gefach/menu.xml
 	backup = etc/xdg/gefach/themerc-override
-	source = gefach-1.0.20-linux-x86_64.tar.gz::https://github.com/BlucherSKK/Gefach/releases/download/1.0.20/gefach-1.0.20-linux-x86_64.tar.gz
-	sha256sums = ff999802261e051249b5217551438b1625cbce47d3d44908ef86fa841ae3572e
+	source = gefach-1.0.21-linux-x86_64.tar.gz::https://github.com/BlucherSKK/Gefach/releases/download/1.0.21/gefach-1.0.21-linux-x86_64.tar.gz
+	sha256sums = e81773c9edcd920f2791398bdad1b15ef4a844dd89a5a0cd081924a68b0853cc
 
 pkgname = gefach-bin
