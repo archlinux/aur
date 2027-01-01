@@ -21,7 +21,7 @@ conflicts=("${_pkgname}")
 depends=('expat'
          'fontconfig'
          'freetype2'
-         'gcc-libs'
+         'libgcc'
          'glibc'
          'gtk3'
          'libglvnd'
