@@ -21,12 +21,9 @@ source=(
     "redemption.svg::https://raw.githubusercontent.com/CT-66/Redemption/refs/heads/master/redemption.svg"
 )
 
-sha256sums=(
-    '7ae03e49c081e5282dc6d0ee2fa8639ddd20f791e68beffcc7a14a041ece8c74'
-    '9e285f03e539876b8866ef913077695d2f4a49acde61f1cadd254d776a68c1f4'
-    '5b41f3af1bf42ae234c469e7369d05a6fceb2c6889572ebe1a3f9a3aff422605'
-
-)
+sha256sums=('7ae03e49c081e5282dc6d0ee2fa8639ddd20f791e68beffcc7a14a041ece8c74'
+            '9e285f03e539876b8866ef913077695d2f4a49acde61f1cadd254d776a68c1f4'
+            '5b41f3af1bf42ae234c469e7369d05a6fceb2c6889572ebe1a3f9a3aff422605')
 
 package() {
     install -Dm755 "$srcdir/Redemption" "$pkgdir/usr/bin/Redemption"
