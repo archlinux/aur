@@ -7,7 +7,7 @@ _obs_studio=obs-studio
 pkgbase=obs-rust-nightly
 _pkgbase=obs-rust
 pkgname=("$_obs_studio-rust-nightly" "$_obs_studio-rust-plugin-browser-nightly")
-pkgver=1.1.3beta.20261230
+pkgver=1.1.3beta.20261231
 pkgrel=1
 pkgdesc="Free, open source software for live streaming and recording"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=(
   "$_pkgbase-obs-browser::git+$url/obs-browser.git"
   "$_pkgbase-obs-websocket::git+$url/obs-websocket.git"
 )
-sha256sums=('ae03a73706eb8f097907fbcdbbc8040396ebf42e9d96fc03ea08d67f3ae6503f'
+sha256sums=('d863a914ca5726e6569509ca4df9bf9d366bd92de6775e9f559e8a47cf2d4680'
             'SKIP'
             'SKIP'
             'SKIP')
