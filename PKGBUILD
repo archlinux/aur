@@ -2,10 +2,10 @@
 
 _name0=livekit-agents
 _name1=livekit-plugins
-_plugins=(openai aircaps anam anthropic assemblyai asyncai atmee avatario avatartalk aws azure baseten bey bithuman bland boson-ai boson-avatar cambai cartesia cerebras clova deepgram did elevenlabs fal finesse fireworksai fishaudio fonadalabs gladia gnani google gradium groq hamming hume inworld kalpa keyframe langchain lemonslice liveavatar lmnt lokutor meta microsoft-ai minimal minimax mistralai murf nabrah neuphonic nltk nvidia perplexity phonic plivo polyai protoface resemble reson8 respeecher rime rtzr runway sarvam silero silma simli simplismart smallestai soniox speechify speechmatics spitch stepfun synthesia tavus telnyx thunderphone turn-detector typecast typesafe ultravox upliftai vakyam vlmrun xai zoom-ai)
+_plugins=(openai aircaps anam anthropic assemblyai asyncai atmee avatario avatartalk aws azure baseten bey bithuman bland boson-ai boson-avatar breezeblue cambai cartesia cerebras clova deepgram did elevenlabs fal finesse fireworksai fishaudio fonadalabs gladia gnani google gradium groq hamming hume inworld kalpa keyframe langchain lemonslice liveavatar lmnt lokutor meta microsoft-ai minimal minimax mistralai murf nabrah neuphonic nltk nvidia perplexity phonic plivo polyai protoface resemble reson8 respeecher rime rtzr runway sarvam silero silma simli simplismart smallestai soniox speechify speechmatics spitch stepfun synthesia tavus telnyx thunderphone turn-detector typecast typesafe ultravox upliftai vakyam vlmrun xai zoom-ai)
 pkgbase=python-$_name0
 pkgname=(python-$_name0 ${_plugins[@]/#/python-$_name1-})
-pkgver=1.9.7
+pkgver=1.9.8
 pkgrel=1
 _plugins_pkgdesc=('Agent Framework plugin for services from OpenAI.'
                   'Agent Framework plugin for AirCaps AI speech-to-text.'
@@ -24,6 +24,7 @@ _plugins_pkgdesc=('Agent Framework plugin for services from OpenAI.'
                   'LiveKit Agents Plugin for Bland.'
                   'Agent Framework plugin for Boson realtime models.'
                   'Agent Framework plugin for Boson Higgs Audio-Driven Avatar.'
+                  'LiveKit Agents plugin for BreezeBlue text-to-speech.'
                   'LiveKit Agents plugin for Camb.ai TTS.'
                   'LiveKit Agents Plugin for Cartesia.'
                   'Cerebras inference plugin for LiveKit Agents.'
@@ -100,8 +101,6 @@ arch=('x86_64' 'aarch64')
 _repo='https://github.com/livekit/agents'
 license=('Apache-2.0')
 depends=('python'
-         'python-typer'
-         'python-click'
          'python-certifi'
          'python-livekit'
          'python-livekit-api'
@@ -110,11 +109,9 @@ depends=('python'
          'python-livekit-blingfire'
          'python-protobuf'
          'python-pyjwt'
-         'python-watchfiles'
          'python-psutil'
          'python-aiohttp'
          'python-typing_extensions'
-         'python-sounddevice'
          'python-docstring-parser'
          'python-colorama'
          'python-av'
@@ -131,6 +128,10 @@ depends=('python'
          'python-aiofiles'
          'python-json_repair'
          'python-pyyaml'
+         'python-typer'
+         'python-click'
+         'python-sounddevice'
+         'python-watchfiles'
          'python-anthropic'
          'python-aiobotocore'
          'python-aws_sdk_transcribe_streaming'
@@ -176,13 +177,14 @@ atmee=('python-livekit-agents')
 avatario=('python-livekit-agents')
 avatartalk=('python-livekit-agents')
 aws=('python-livekit-agents' 'python-aiobotocore' 'python-aws_sdk_transcribe_streaming' 'python-smithy-http' 'python-awscrt' 'python-aws-sdk-bedrock-runtime: realtime' 'python-aws-sdk-signers: realtime' 'python-boto3: realtime')
-azure=('python-livekit-agents' 'python-livekit-plugins-openai' 'python-azure-cognitiveservices-speech' 'python-httpx2' 'python-azure-ai-voicelive: realtime' 'python-azure-identity: realtime')
+azure=('python-livekit-agents' 'python-livekit-plugins-openai' 'python-azure-cognitiveservices-speech' 'python-httpx2' 'python-azure-ai-voicelive: realtime' 'python-aiohttp: realtime' 'python-azure-identity: realtime')
 baseten=('python-livekit-agents' 'python-livekit-plugins-openai' 'python-aiohttp' 'python-livekit' 'python-httpx2')
 bey=('python-livekit-agents')
 bithuman=('python-livekit-agents' 'python-bithuman' 'python-pillow')
 bland=('python-livekit-agents')
 boson_ai=('python-livekit-agents' 'python-livekit-plugins-openai')
 boson_avatar=('python-livekit-agents' 'python-aiohttp')
+breezeblue=('python-livekit-agents' 'python-aiohttp')
 cambai=('python-livekit-agents' 'python-google-auth: vertex')
 cartesia=('python-livekit-agents')
 cerebras=('python-livekit-agents' 'python-numpy' 'python-livekit-plugins-openai' 'python-openai' 'python-httpx2' 'python-msgpack')
@@ -219,8 +221,8 @@ murf=('python-livekit-agents')
 nabrah=('python-livekit-agents' 'python-aiohttp')
 neuphonic=('python-livekit-agents')
 nltk=('python-livekit-agents' 'python-nltk' 'nltk-data')
-nvidia=('python-livekit-agents' 'python-grpcio' 'python-nvidia-riva-client' 'python-numpy: personaplex' 'python-sphn: personaplex')
-openai=('python-livekit-agents' 'python-numpy' 'python-pillow' 'python-openai' 'python-httpx2' 'python-google-auth: vertex')
+nvidia=('python-grpcio' 'python-livekit-agents' 'python-nvidia-riva-client' 'python-numpy: personaplex' 'python-sphn: personaplex')
+openai=('python-livekit-agents' 'python-numpy' 'python-pillow' 'python-openai' 'python-websockets' 'python-httpx2' 'python-google-auth: vertex')
 perplexity=('python-livekit-agents' 'python-livekit-plugins-openai' 'python-httpx2')
 phonic=('python-livekit-agents' 'python-websockets' 'python-aiohttp' 'python-phonic')
 plivo=('python-livekit-agents')
@@ -257,10 +259,10 @@ vlmrun=('python-livekit-agents' 'python-pillow' 'python-livekit-plugins-openai')
 xai=('python-livekit-agents' 'python-livekit-plugins-openai' 'python-httpx2')
 zoom_ai=('python-livekit-agents')
 makedepends=('python-hatchling'
+             'python-setuptools'
              'python-build'
              'python-installer'
-             'python-wheel'
-             'python-setuptools')
+             'python-wheel')
 checkdepends=('python-rimelabs-sdk'
               'python-dotenv'
               'python-scikit-learn'
@@ -298,7 +300,7 @@ source=("$_repo/archive/refs/tags/$_name0@$pkgver.tar.gz"
         "$_name2-$_name2ver.tar.gz::https://github.com/livekit/$_name2/archive/refs/tags/v$_name2ver.tar.gz")
 source_x86_64=("https://github.com/livekit/$_name2/releases/download/v$_name2ver/build-x86_64-unknown-linux-gnu.zip")
 source_aarch64=("https://github.com/livekit/$_name2/releases/download/v$_name2ver/build-aarch64-unknown-linux-gnu.zip")
-sha256sums=('968e22cf8da5faebecec7d1eae02fbfed29e9fc194a607b0d52343fe278f1499'
+sha256sums=('ab2203c98b02d71113922ad6a08c082b5e5d7dabca4ff84eb5b9d848f7249232'
             '1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3'
             'a420326dbf4f37675bf14ae260fff776aee428ced887fc97e0936c36b96589f6'
             '7a2eb5667dc35714b4cb70324d3722f89580885ee5e51be5f2c793e7893d9a24'
@@ -342,12 +344,12 @@ prepare(){
   sed -i '/^    lookup.__annotations__\["query"\] = query_type$/a\    lookup.__annotate__ = lambda _format=1: {"query": query_type, "return": str}' tests/test_plugin_google_realtime.py
   # Let the decoder's waiters, scheduled on the virtual-time event loop, run before the test checks their effect
   sed -i '/^async def test_a_tool_turn_ended_by_generation_complete_alone_closes_once_quiet(/,/^async def /s/^        await decoder.aclose()  .*/&\n        await asyncio.sleep(0)/' tests/test_plugin_google_realtime.py
+  # Replace async-timeout with the standard library's asyncio.timeout
+  sed -i 's/^from async_timeout import timeout as /from asyncio import timeout as /' $_name1/$_name1-breezeblue/${_name1//-//}/breezeblue/_realtime.py
   # Remove the plugins that aren't packaged and their tests
   rm -rf $_name1/$_name1-{krisp,palabra,spatialreal-ai,spatius} tests/test_krisp_*.py tests/test_plugin_{palabra,spatialreal_ai}.py
   # Remove tests that need docker
   rm -f tests/test_token_mode_e2e.py
-  # Use the setuptools version shipped by Arch
-  sed -i '/^requires = /s/"setuptools[<>=!~][^"]*"/"setuptools"/' "$srcdir"/$_name2-$_name2ver/pyproject.toml
   cp -f "$srcdir"/libplugins_ai_coustics_uniffi.so "$srcdir"/$_name2-$_name2ver/src/livekit/plugins/ai_coustics/libplugins_ai_coustics_uniffi.so
 }
 
@@ -390,8 +392,6 @@ package_python-livekit-agents() {
   pkgdesc='A powerful framework for building realtime voice AI agents.'
   url='https://github.com/livekit/agents/tree/main/livekit-agents'
   depends=('python'
-           'python-typer'
-           'python-click'
            'python-certifi'
            'python-livekit'
            'python-livekit-api'
@@ -400,11 +400,9 @@ package_python-livekit-agents() {
            'python-livekit-blingfire'
            'python-protobuf'
            'python-pyjwt'
-           'python-watchfiles'
            'python-psutil'
            'python-aiohttp'
            'python-typing_extensions'
-           'python-sounddevice'
            'python-docstring-parser'
            'python-colorama'
            'python-av'
@@ -420,7 +418,11 @@ package_python-livekit-agents() {
            'python-httpx2'
            'python-aiofiles'
            'python-json_repair'
-           'python-pyyaml')
+           'python-pyyaml'
+           'python-typer'
+           'python-click'
+           'python-sounddevice'
+           'python-watchfiles')
   optdepends=('python-mcp: mcp'
               'python-numpy: codecs'
               'python-pillow: images'
@@ -440,22 +442,20 @@ package_python-livekit-agents() {
               'python-livekit-plugins-bland: bland'
               'python-livekit-plugins-boson-ai: boson-ai'
               'python-livekit-plugins-boson-avatar: boson-avatar'
+              'python-livekit-plugins-breezeblue: breezeblue'
               'python-livekit-plugins-cambai: cambai'
               'python-livekit-plugins-cartesia: cartesia'
               'python-livekit-plugins-cerebras: cerebras'
               'python-livekit-plugins-clova: clova'
               'python-livekit-plugins-deepgram: deepgram'
-              'python-livekit-plugins-did: did'
               'python-livekit-plugins-elevenlabs: elevenlabs'
               'python-livekit-plugins-fal: fal'
               'python-livekit-plugins-finesse: finesse'
-              'python-livekit-plugins-fireworksai: fireworksai'
               'python-livekit-plugins-fishaudio: fishaudio'
-              'python-livekit-plugins-fonadalabs: fonadalabs'
+              'python-livekit-plugins-fireworksai: fireworksai'
               'python-livekit-plugins-gladia: gladia'
               'python-livekit-plugins-gnani: gnani'
               'python-livekit-plugins-google: google'
-              'python-livekit-plugins-gradium: gradium'
               'python-livekit-plugins-groq: groq'
               'python-livekit-plugins-hamming: hamming'
               'python-livekit-plugins-hume: hume'
@@ -478,26 +478,27 @@ package_python-livekit-agents() {
               'python-livekit-plugins-nltk: nltk'
               'python-livekit-plugins-nvidia: nvidia'
               'python-livekit-plugins-openai: openai'
+              'python-livekit-plugins-palabra: palabra'
               'python-livekit-plugins-perplexity: perplexity'
-              'python-livekit-plugins-phonic: phonic'
               'python-livekit-plugins-plivo: plivo'
-              'python-livekit-plugins-polyai: polyai'
               'python-livekit-plugins-protoface: protoface'
               'python-livekit-plugins-resemble: resemble'
               'python-livekit-plugins-reson8: reson8'
               'python-livekit-plugins-respeecher: respeecher'
               'python-livekit-plugins-rime: rime'
-              'python-livekit-plugins-rtzr: rtzr'
               'python-livekit-plugins-runway: runway'
+              'python-livekit-plugins-rtzr: rtzr'
               'python-livekit-plugins-sarvam: sarvam'
               'python-livekit-plugins-silero: silero'
               'python-livekit-plugins-silma: silma'
               'python-livekit-plugins-simli: simli'
-              'python-livekit-plugins-simplismart: simplismart'
               'python-livekit-plugins-smallestai: smallestai'
+              'python-livekit-plugins-simplismart: simplismart'
               'python-livekit-plugins-soniox: soniox'
               'python-livekit-plugins-speechify: speechify'
               'python-livekit-plugins-speechmatics: speechmatics'
+              'python-livekit-plugins-spatialreal-ai: spatialreal-ai'
+              'python-livekit-plugins-spatius: spatius'
               'python-livekit-plugins-spitch: spitch'
               'python-livekit-plugins-stepfun: stepfun'
               'python-livekit-plugins-synthesia: synthesia'
@@ -511,8 +512,13 @@ package_python-livekit-agents() {
               'python-livekit-plugins-upliftai: upliftai'
               'python-livekit-plugins-vakyam: vakyam'
               'python-livekit-plugins-vlmrun: vlmrun'
+              'python-livekit-plugins-gradium: gradium'
               'python-livekit-plugins-xai: xai'
-              'python-livekit-plugins-zoom-ai: zoom-ai')
+              'python-livekit-plugins-zoom-ai: zoom-ai'
+              'python-livekit-plugins-phonic: phonic'
+              'python-livekit-plugins-polyai: polyai'
+              'python-livekit-plugins-did: did'
+              'python-livekit-plugins-fonadalabs: fonadalabs')
   cd "${_name0//livekit-/}-$_name0-$pkgver"
   python -m installer --destdir="$pkgdir" $_name0/dist/*.whl
 }
