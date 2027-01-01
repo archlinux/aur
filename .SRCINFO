@@ -1,6 +1,6 @@
 pkgbase = moss-suite
 	pkgdesc = Complete MOSS ecosystem meta-package — MahoragaOS, MOSS v0.8.1+ compiler, Moss Roots, MOSS-AI Frontier v7.0 & Studio, moss-ai TUI & moss-mini, Workstation, and Web Cockpit.
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://gitlab.com/Bingusfan360
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = moss-suite
 	depends = moss>=0.7.3
 	depends = moss-language>=0.8.1
 	depends = moss-roots>=0.2.0
-	depends = moss-ai>=0.5.1
+	depends = moss-ai>=0.5.2
 	depends = moss-ai-cli>=1.1.0
 	depends = moss-workstation>=0.3.0
 	depends = moss-app>=0.1.0
