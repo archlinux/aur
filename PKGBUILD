@@ -2,16 +2,18 @@
 # Contributor: Guillermo Pérez García <gperezgar@tutanota.com>
 
 pkgname=ttf-manrope
-pkgver=5.3.2
+pkgver=6.0.0
 pkgrel=1
 pkgdesc="An open-source modern sans-serif font family with comprehensive language support"
 arch=('any')
 url="https://fontsource.org/fonts/manrope"
 license=('OFL-1.1-RFN')
-# The fontsource download API is the only live distribution channel (the
-# author's GitHub repo is gone). Version-pinned zip is deterministic.
-source=("${pkgname}-${pkgver}.zip::https://api.fontsource.org/v1/download/manrope?version=${pkgver}")
-sha256sums=('396e5de129db6767e7f6d5998baf23c7bcfba52eafc4f8248a3af20b3445edcc')
+# The fontsource download API is the only live distribution channel for
+# the packaged desktop zip. Version-pinned zips are deterministic. Since
+# the v6 API the package versions are passed as static/variable; the old
+# ?version= parameter is ignored and returns an async build status JSON.
+source=("${pkgname}-${pkgver}.zip::https://api.fontsource.org/v1/download/manrope?static=${pkgver}&variable=${pkgver}")
+sha256sums=('6159806f6bb8dde2cc5abd6361c8ff80c4db38c40babde1d258cfd273e29f077')
 
 package() {
   # Create font directory
