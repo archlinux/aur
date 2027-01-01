@@ -1,0 +1,10 @@
+*
+!.SRCINFO
+!.gitignore
+!LICENSE
+!LICENSES
+!LICENSES/*
+!PKGBUILD
+!REUSE.toml
+!dmc
+!dmc.desktop

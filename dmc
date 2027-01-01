@@ -1,0 +1,2 @@
+#!/bin/sh
+wine /usr/share/dmc/DMC.exe

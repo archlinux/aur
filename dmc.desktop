@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DMC
+Icon=dmc
+Comment=NES/Famicom-style delta sample encoding and decoding
+Keywords=FERROJACK
+Categories=AudioVideo;Audio;Utility;
+Exec=dmc

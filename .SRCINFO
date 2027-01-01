@@ -1,0 +1,22 @@
+pkgbase = ferrojack-dmc
+	pkgdesc = NES/Famicom-style delta sample encoding and decoding
+	pkgver = 0.9.46
+	pkgrel = 1
+	url = https://ferrojack.com/more.html
+	arch = i686
+	arch = pentium4
+	arch = x86_64
+	license = LicenseRef-custom
+	makedepends = icoutils
+	makedepends = imagemagick
+	depends = hicolor-icon-theme
+	depends = sh
+	depends = wine
+	source = dmc-0.9.46.zip::https://ferrojack.com/files/dmc.zip
+	source = dmc
+	source = dmc.desktop
+	b2sums = 54af69efbc759295685dab0baef227244c39ccea20731c0b8c48ed0e7b2b22fee949df52e088003677d44180f68656636510ef0808a998298354aa7bbc22532a
+	b2sums = 721ffcfaf352dab264e96ecef4afd66b8530eb5197197a4fc927cb7614039687eeaf09ee1f30a67366a9cf16ac5399d2f0c980354fc376be7dc529594954c7e4
+	b2sums = 31a5748e585f4253ee2d7ee4aec431e148f4fb3ed2eed1eb3a796d5d226517e2869795ab2f7a37f66563525381a8fe88adab7358f3e283f1bf8af99b171078d8
+
+pkgname = ferrojack-dmc
