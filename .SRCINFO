@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-openimageio
 	pkgdesc = A library for reading and writing images, including classes, utilities, and applications (mingw-w64)
-	pkgver = 3.2.3.0
+	pkgver = 3.2.4.0
 	pkgrel = 1
 	url = http://www.openimageio.org/
 	arch = any
@@ -30,7 +30,7 @@ pkgbase = mingw-w64-openimageio
 	options = !strip
 	options = !buildflags
 	options = staticlibs
-	source = openimageio-3.2.3.0.tar.gz::https://github.com/OpenImageIO/oiio/archive/v3.2.3.0.tar.gz
-	sha256sums = c6d1211d3869852032eaaffe9a22f964ff2fe0feeee6b93b115dfb57c50a816e
+	source = openimageio-3.2.4.0.tar.gz::https://github.com/OpenImageIO/oiio/archive/v3.2.4.0.tar.gz
+	sha256sums = 0ee2230a820671d15e566fd3d2d62b5a4d271dbbaec56218a6a1374bfedfd217
 
 pkgname = mingw-w64-openimageio
