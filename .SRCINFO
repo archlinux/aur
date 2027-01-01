@@ -1,7 +1,7 @@
 pkgbase = echo-music-player-bin
 	pkgdesc = Just a music player.
 	pkgver = 1.1.1
-	pkgrel = 2
+	pkgrel = 4
 	url = https://github.com/brahmkshatriya/echo
 	arch = x86_64
 	license = GPL-3.0

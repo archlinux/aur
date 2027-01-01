@@ -11,7 +11,7 @@ appname="Echo"
 pkgdesc="Just a music player."
 license=('GPL-3.0')
 url="https://github.com/brahmkshatriya/echo"
-pkgrel=2
+pkgrel=4
 pkgver=1.1.1
 arch=('x86_64')
 sha256sums=(
@@ -52,7 +52,9 @@ package() {
 
     # fix desktop entry's Exec prop
     cat "${imageroot}/${pkgid}.desktop" | \
-        sed -Ee 's|^((Try)?Exec=).*$|\1/usr/bin/'$_pkgname'|g' | \
+        sed -Ee 's|^((Try)?Exec=).*$|\1/usr/bin/'$_pkgname'|g' \
+            -e 's|^(Icon=.*)|\1.png|g'
+            -e 'S|^(StartupWMClass=)|\1echoapp|g' | \
         tee "${imageroot}/${pkgid}.desktop" > /dev/null
 
     # install AppImage
@@ -64,5 +66,6 @@ package() {
     # install icon (and links to alternative names)
     install -Dm 644 "${imageroot}/${pkgid}.png" "${pkgdir}/usr/share/icons/hicolor/512x512/${pkgid}.png" # reverse dns
     ln -s "/usr/share/icons/hicolor/512x512/${pkgid}.png" "${pkgdir}/usr/share/icons/hicolor/512x512/${appname,,}.png" # lowercase "echo"
+    ln -s "/usr/share/icons/hicolor/512x512/${pkgid}.png" "${pkgdir}/usr/share/icons/hicolor/512x512/${appname,,}app.png" # "echoapp"
     ln -s "/usr/share/icons/hicolor/512x512/${pkgid}.png" "${pkgdir}/usr/share/icons/hicolor/512x512/${_pkgname}.png" # "echo-music-player"
 }
