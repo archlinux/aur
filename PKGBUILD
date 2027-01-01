@@ -6,7 +6,7 @@ _appname=${_gitname//-/}
 pkgname=${_appname}
 pkgdesc="Lightweight cross-platform memory visualizer tool"
 
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -24,7 +24,7 @@ depends=('glibc' 'libgcc')
 makedepends=('rust' 'cargo')
 
 source_x86_64=("${pkgname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums_x86_64=('9e4bc899c3c5e21d53969a51f95322c3287a652760944360fad726feab0bbc91')
+sha256sums_x86_64=('45d688168814b11ba30a1041f2dd01690f6b0c50b6a58b7e3570bb53af81ce7e')
 
 prepare() {
 	cd "${srcdir}/${_gitname}-${_gitversion//v/}" || exit
