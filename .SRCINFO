@@ -1,6 +1,6 @@
 pkgbase = localsr-bin
 	pkgdesc = Offline AI image and video upscaling, denoising and restoration desktop app
-	pkgver = 0.8.3beta
+	pkgver = 0.8.4beta
 	pkgrel = 1
 	url = https://localsr.com
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = localsr-bin
 	provides = localsr
 	conflicts = localsr
 	options = !debug
-	source = LocalSR-v0.8.3-beta-Linux-CPU-amd64.deb::https://github.com/HerRei/local-upscale/releases/download/v0.8.3-beta/LocalSR-v0.8.3-beta-Linux-CPU-amd64.deb
-	sha256sums = b5c134057130f06893c36a9919679e4abb8ef4cebdf54b7907ca099e34903f67
+	source = LocalSR-v0.8.4-beta-Linux-CPU-amd64.deb::https://github.com/HerRei/local-upscale/releases/download/v0.8.4-beta/LocalSR-v0.8.4-beta-Linux-CPU-amd64.deb
+	sha256sums = a5577a5f75380e863a1494653ea7b255db658d893e2c0f3b998024caf397af0d
 
 pkgname = localsr-bin
