@@ -1,6 +1,6 @@
 pkgbase = open-audioctl
 	pkgdesc = Vendor-agnostic audio device control daemon and CLI
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://github.com/open-audioctl/daemon
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = open-audioctl
 	optdepends = open-audioctl-driver-technics: Technics audio device driver
 	optdepends = open-audioctl-driver-razer: Razer audio device driver
 	optdepends = open-audioctl-driver-soundcore: Soundcore audio device driver
-	source = open-audioctl-1.2.0.tar.gz::https://github.com/open-audioctl/daemon/releases/download/v1.2.0/open-audioctl-1.2.0.tar.gz
-	sha256sums = 137f652003f3fc6355481841f2a38324336c78e96fda8432e15184b7c5ba017c
+	source = open-audioctl-1.2.1.tar.gz::https://github.com/open-audioctl/daemon/releases/download/v1.2.1/open-audioctl-1.2.1.tar.gz
+	sha256sums = 0faefaf45eb736ef53a82ed635e71f1de48a024c47a3931cc3c3c82af9bcf991
 
 pkgname = open-audioctl
