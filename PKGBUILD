@@ -10,7 +10,7 @@
 # Both versions must match the ones in the tag's top-level CMakeLists.txt.
 
 pkgname=kaon
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 _vdfver=1.1.1
 _openvrver=2.15.6
@@ -61,7 +61,7 @@ for _f in "${_openvr_files[@]}"; do
   source+=("openvr-$_openvrver-${_f//\//_}::https://raw.githubusercontent.com/ValveSoftware/openvr/v$_openvrver/$_f")
 done
 unset _f
-sha256sums=('8d5218d8da0abeb960b98aaf81c6a572d1a74c1c6f1291fe2c1116db62d3c5dd'
+sha256sums=('7100b3a09130f35988c11cfcf556de77b08873fdbdc3bab2d9b30c20b55a9873'
             'de16a199c535c3b49f2aa0bd17e3154e02b32fa7b0949053ba6d981f8c32197f'
             'f56ff606104d4ef18e617921a75c73ad73b5a1a1d70c69590c29de16919e04ad'
             '1e6ed57199896cc1f7c5484e50fa18955e97be15be690beb28d998c877ead7fd'
