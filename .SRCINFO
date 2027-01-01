@@ -1,6 +1,6 @@
 pkgbase = qt-style-globalqss
 	pkgdesc = GlobalQSS style engine for Qt
-	pkgver = 1.2.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/luigifab/globalqss
 	arch = x86_64
@@ -8,13 +8,15 @@ pkgbase = qt-style-globalqss
 	makedepends = cmake
 	makedepends = qt5-base>=5.10.0
 	makedepends = qt6-base
-	source = https://github.com/luigifab/globalqss/archive/v1.2.0/globalqss-1.2.0.tar.gz
-	sha256sums = 263c6bd1f86eac889492e26fa9212329c38d3d695d3b31dd5ea529ce2e214aaa
+	source = https://github.com/luigifab/globalqss/archive/v2.0.0/globalqss-2.0.0.tar.gz
+	sha256sums = bd592fd4c6a7f2430bd7d2b1beb914138dff48178d270a46da534d8ab5554e54
 
 pkgname = qt5-style-globalqss
 	pkgdesc = GlobalQSS style engine for Qt 5
 	depends = qt5-base>=5.10.0
+	optdepends = qt5-svg: for svg images
 
 pkgname = qt6-style-globalqss
 	pkgdesc = GlobalQSS style engine for Qt 6
 	depends = qt6-base
+	optdepends = qt6-svg: for svg images
