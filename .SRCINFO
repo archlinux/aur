@@ -1,6 +1,6 @@
 pkgbase = x86sim-bin
 	pkgdesc = iPhone, iPad, Mac, Apple TV, Apple Watch and Vision Pro on your Linux PC (binary release)
-	pkgver = 0.24.1
+	pkgver = 0.24.2
 	pkgrel = 1
 	url = https://github.com/x86sim/x86sim
 	arch = x86_64
@@ -47,12 +47,12 @@ pkgbase = x86sim-bin
 	optdepends = usbmuxd: connect physical devices
 	optdepends = xz: build xtool
 	optdepends = zip: build xtool and app archives
-	provides = x86sim=0.24.1
+	provides = x86sim=0.24.2
 	conflicts = x86sim
 	conflicts = x86sim-git
 	options = !strip
 	options = !debug
-	source = https://github.com/x86sim/x86sim/releases/download/v0.24.1/x86sim-0.24.1-x86_64.AppImage
-	sha256sums = af630793186f63154dcaecf20f6cba1058d834e96844fc50ca736ade6128a292
+	source = https://github.com/x86sim/x86sim/releases/download/v0.24.2/x86sim-0.24.2-x86_64.AppImage
+	sha256sums = 61708206addceaf5a007de1eb27ca502e73093a80e0609c5761c31068d283e39
 
 pkgname = x86sim-bin
