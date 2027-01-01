@@ -20,7 +20,7 @@ url="${_url_github}"
 
 provides=("${pkgname}")
 
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('rust')
 
 # source=("${pkgname}-${pkgver}.crate::https://crates.io/api/v1/crates/${_cratesio_package}/${pkgver}/download")
