@@ -1,7 +1,10 @@
-# Maintainer: xuezhajv <liaozecheng123@163.com>  qq群：293748695
-# Contributor: github.com/FPSZ <
+# Maintainer: xuezhajv <liaozecheng123@163.com>
+# Contributor: SeaLantern Studio
+# 该文件是 AUR 发布与 Release Arch 安装包共用的 PKGBUILD 模板，
+# 由 scripts/ci/arch-package.sh 渲染后使用，请勿直接 makepkg。
+
 pkgname=sealantern
-pkgver=1.3.0
+pkgver=1.3.2
 pkgrel=1
 _debarch=amd64
 pkgdesc="A lightweight Minecraft server management tool based on Tauri 2 + Rust + Vue 3"
@@ -31,7 +34,7 @@ options=('!strip' '!emptydirs')
 install=sealantern.install
 
 source=(
-    "${pkgname}-${pkgver}-${_debarch}.deb::https://github.com/SeaLantern-Studio/SeaLantern/releases/download/v1.3.0/Sea.Lantern_${pkgver}_${_debarch}.deb"
+    "sealantern-${pkgver}-${_debarch}.deb::https://github.com/SeaLantern-Studio/SeaLantern/releases/download/v1.3.2/Sea.Lantern_1.3.2_${_debarch}.deb"
     'sealantern.desktop'
 )
 sha256sums=(
@@ -40,7 +43,7 @@ sha256sums=(
 )
 
 package() {
-    local deb="${srcdir}/${pkgname}-${pkgver}-${_debarch}.deb"
+    local deb="${srcdir}/sealantern-${pkgver}-${_debarch}.deb"
 
     bsdtar --no-same-owner -xf "${deb}" -C "${srcdir}" data.tar.*
     bsdtar --no-same-owner -xpf "${srcdir}"/data.tar.* -C "${pkgdir}"
