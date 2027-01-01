@@ -1,5 +1,4 @@
 #!/bin/bash
-# Bump PKGBUILD to the newest client in Amazon's signed apt repository.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -16,12 +15,10 @@ curl -fsS "$key_url" -o "$tmp/key.asc"
 curl -fsS "$repo/InRelease" -o "$tmp/InRelease"
 curl -fsS "$repo/main/binary-amd64/Packages" -o "$tmp/Packages"
 
-# InRelease must be signed by the pinned key; read only the signed text
 gpg --quiet --import "$tmp/key.asc"
 gpg --quiet --status-file "$tmp/status" --output "$tmp/Release" --decrypt "$tmp/InRelease"
 grep -q "^\[GNUPG:\] VALIDSIG .* $key_fpr\$" "$tmp/status"
 
-# Release (signed) -> Packages -> deb
 sum=$(awk '/^SHA256:/ {s=1; next} /^[^ ]/ {s=0} s && $3 == "main/binary-amd64/Packages" {print $1}' "$tmp/Release")
 echo "$sum  $tmp/Packages" | sha256sum --check --quiet
 

@@ -1,7 +1,7 @@
 pkgbase = amazon-workspaces-bin
 	pkgdesc = Amazon WorkSpaces client (DCV only)
 	pkgver = 2026.1.5766
-	pkgrel = 1
+	pkgrel = 2
 	url = https://clients.amazonworkspaces.com/
 	arch = x86_64
 	license = LicenseRef-Amazon-WorkSpaces

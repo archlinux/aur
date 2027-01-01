@@ -5,7 +5,7 @@
 pkgname=amazon-workspaces-bin
 pkgver=2026.1.5766
 _debrel=1
-pkgrel=1
+pkgrel=2
 pkgdesc='Amazon WorkSpaces client (DCV only)'
 arch=('x86_64')
 url='https://clients.amazonworkspaces.com/'
@@ -31,13 +31,9 @@ package() {
   local libdir="$pkgdir/usr/lib/x86_64-linux-gnu/workspacesclient"
   local datadir="$pkgdir/usr/share/workspacesclient"
 
-  # Built against Ubuntu-only sonames (libselinux, libjbig, libicu74, libxml2.so.2);
-  # use the Arch libraries instead. pcre2 has to match the system glib, and the
-  # bundled fontconfig is too old for the system font configuration.
   rm "$libdir"/lib{glib,gio,gobject,gmodule,gthread}-2.0.so.0 \
-     "$libdir"/lib{fontconfig.so.1,harfbuzz-icu.so.0,pcre2-8.so.0,rsvg-2.so.2,tiff.so.6}
+     "$libdir"/lib{expat.so.1,fontconfig.so.1,harfbuzz-icu.so.0,pcre2-8.so.0,rsvg-2.so.2,tiff.so.6}
 
-  # What the deb does in postinst
   LD_LIBRARY_PATH="$libdir:$LD_LIBRARY_PATH" "$libdir/gdk-pixbuf-query-loaders" \
     "$libdir"/gdk-pixbuf-2.0/2.10.0/loaders/*.so \
     | sed "s|$pkgdir||g" > "$libdir/gdk-pixbuf-2.0/2.10.0/loaders.cache"
