@@ -16,7 +16,7 @@ license=('MIT')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('gcc-libs' 'glibc' 'zlib')
+depends=('libgcc' 'glibc' 'zlib')
 
 options=(!strip)
 
