@@ -1,6 +1,6 @@
 # Maintainer: Ron Brand <ronb1964@gmail.com>
 pkgname=tuxtalk-appimage
-pkgver=0.29.0
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="Voice dictation for Linux: hold a key, talk, and your words are typed for you"
 arch=('x86_64')
@@ -29,7 +29,7 @@ options=('!strip')
 install=tuxtalk-appimage.install
 source=("TuxTalk-v${pkgver}-x86_64.AppImage::https://github.com/ronb1964/TuxTalk/releases/download/v${pkgver}/TuxTalk-v${pkgver}-x86_64.AppImage"
         "tuxtalk.desktop")
-sha256sums=('a80eb613b0a364bc5b41b7ea61b52620238182bd5339fec8e7208c78073416a6'
+sha256sums=('18dc9517828a8e205c4660bbafcb357ded6572fa034ef20349df55551a9c0b57'
             'SKIP')
 noextract=("TuxTalk-v${pkgver}-x86_64.AppImage")
 
