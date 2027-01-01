@@ -1,8 +1,8 @@
 # Maintainer: simonlinuxcraft <simonlinuxcraft at users dot noreply dot github dot com>
 # Contributor: Yilmaz4 <https://github.com/Yilmaz4>
 pkgname=kyber-launcher-unofficial-appimage
-pkgver=7.0.12_beta10.3
-_appver=7.0.12-beta10.3
+pkgver=7.0.13_beta10.3
+_appver=7.0.13-beta10.3
 pkgrel=1
 pkgdesc="Native binary build of the Kyber V2 mod launcher for Star Wars Battlefront II (2017). Not endorsed by the Kyber team."
 arch=('x86_64')
@@ -14,7 +14,7 @@ replaces=(kyber-launcher-inofficial-appimage)
 options=(!debug)
 install="${pkgname}.install"
 source=("$pkgname-$pkgver.tar.xz::$url/releases/download/v${_appver}/${pkgver}.tar.xz")
-sha256sums=("dc6637b9dc9bee162beb7f0c3d3582427a3c1e470ef90b4785ce81e24bb0d7ec")
+sha256sums=("ea2173c77b01429dd18ed7dbbfd39c991e38267677c02b77641aaf655d06544d")
 
 package() {
 	cd "$srcdir/"
