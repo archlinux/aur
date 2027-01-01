@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty
-pkgver=0.0.15
+pkgver=0.0.16
 pkgrel=1
 pkgdesc="Fast, native terminal built for humans and AI agents, written in V (source build)"
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ depends=(
   'wayland'
   'zlib'
 )
-# Bootstrap the exact V and vc commits recorded in the 0.0.15 release SBOM
-# because AUR vlang (0.5.2-1) fails to compile witty 0.0.15.
+# Bootstrap the exact V and vc commits recorded in the 0.0.16 release SBOM
+# because AUR vlang (0.5.2-1) fails to compile witty 0.0.16.
 makedepends=(
   'clang'
   'gettext'
@@ -42,17 +42,17 @@ optdepends=(
   'zsh: Zsh shell integration and completions'
 )
 conflicts=('witty-bin')
-_vcommit=afb71cba36032c14a5aaa2193d12c7b1b9099a35
-_vccommit=2fe3b09a2b0a06426771be95423ad4223d20f01b
-_uicommit=ff934e46656379ee41b37729865597fbbf00c8fe
+_vcommit=95c608d888b5b08f69ef3d575587d2693f80eee4
+_vccommit=c178114792930a3b6445692fe56c1232dda9a074
+_uicommit=c7b05b6dc2dea4757959e42176e2e79536e3d31d
 source=("witty-${pkgver}.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/${pkgver}.tar.gz"
         "v-${_vcommit}.tar.gz::https://github.com/vlang/v/archive/${_vcommit}.tar.gz"
         "vc-${_vccommit}.tar.gz::https://github.com/vlang/vc/archive/${_vccommit}.tar.gz"
         "ui-${_uicommit}.tar.gz::https://github.com/vlang/ui/archive/${_uicommit}.tar.gz")
-sha256sums=('8359328eb6e0ebf4a1c8f7ef40654afda3146135c988f7841fcb415420a32382'
-            '2f660866ff4bb6b70b205da5607319657cc2455272b2b10c58fddb0dbecf2a8b'
-            'd95ebe675ae717b51452188f34ce968281402ef639ad869377a91f207e83d893'
-            'b75c49f029c270a6d8a5db1c3a8f2c876eeee41220f732d58a44f07f0e94cade')
+sha256sums=('f60a195708214a658b8cf7c91e460e4ec05a155173acc1dc4f25b863490a7493'
+            'b408ee72879ec09b67b1e622d29ed4daf85ebc996348334be35472c667a46035'
+            '27579b14f84be04a3fffb7618785b73bb3e7a47fd7cb95ed047b89de1b2074f0'
+            '04605690588835fab1759d57425c620ff9ac65c89e08947359407d3990d46cc0')
 
 prepare() {
   local v_dir="${srcdir}/v-${_vcommit}"
