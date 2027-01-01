@@ -1,13 +1,24 @@
 pkgbase = mi-agent-bin
-	pkgdesc = Extremely lightweight TUI agent harness, currently named LiteMiyu, with the mi command.
-	pkgver = 2026.12.3
+	pkgdesc = Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.
+	pkgver = 2027.1.0
 	pkgrel = 1
-	url = https://github.com/miyu-agent/litemiyu
-	arch = any
+	url = https://github.com/miyu-agent/mi
+	install = mi-agent-bin.install
+	arch = x86_64
+	arch = aarch64
 	license = AGPL-3.0-or-later
-	depends = litemiyu>=2026.12.3
-	provides = mi-agent=2026.12.3
-	conflicts = mi-agent
+	provides = mi-agent=2027.1.0
+	provides = litemiyu=2027.1.0
+	conflicts = litemiyu
+	conflicts = mi-agent<2026.12.4
 	conflicts = python-model-index
+	replaces = litemiyu
+	replaces = litemiyu-bin
+	options = !strip
+	options = !debug
+	source_x86_64 = mi-agent-2027.1.0-linux-x86_64.tar.gz::https://github.com/miyu-agent/mi/releases/download/v2027.1.0/mi-agent-2027.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = f5a1219ee22b6455586d4776b982bbd10c1eb9318f8e28f82d25f1beeaf9a31a
+	source_aarch64 = mi-agent-2027.1.0-linux-aarch64.tar.gz::https://github.com/miyu-agent/mi/releases/download/v2027.1.0/mi-agent-2027.1.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = e464f0748ab7eefb824bca6d85797a8cd3e9ac65185eefabc0744f618deae9e4
 
 pkgname = mi-agent-bin

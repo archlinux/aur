@@ -1,0 +1,69 @@
+# PATH 里通常排在 /usr/bin 前面的几处如果也有 mi、litemiyu，会盖住刚装好的这一份：说出来，不替人删。
+_shadowed() {
+  local home='' at shown=''
+  # 用 sudo 装的，看那个用户的家目录，它不一定在 /home 下面。
+  [ -z "${SUDO_USER:-}" ] || home=$(getent passwd "$SUDO_USER" 2>/dev/null | cut -d: -f6)
+  for at in "${home:-/root}" /home/*; do
+    case $shown in *"|$at|"*) continue ;; esac
+    shown="$shown|$at|"
+    _look "$at/.local/bin"
+  done
+  _look /usr/local/bin
+}
+
+# 断了的链接也算：它指的东西以后可能又有了。
+_look() {
+  local name to
+  for name in mi litemiyu; do
+    [ -e "$1/$name" ] || [ -L "$1/$name" ] || continue
+    # 链接是别人写的，里面的控制字符会改动终端上的字。
+    to=
+    [ ! -L "$1/$name" ] || to=$(readlink "$1/$name" | LC_ALL=C tr -d '\000-\037\177')
+    # 安装脚本装的：命令是指到 …/lib/mi-agent/current、…/lib/litemiyu/current 里的链接。卸载会把几个命令一起去掉，说一次。
+    case $to in */lib/mi-agent/current/* | */lib/litemiyu/current/*) _say "$1/$name" "$to" script; return ;; esac
+    _say "$1/$name" "$to" "$name"
+  done
+}
+
+# _say <位置> <链接指到哪里> <script|mi|litemiyu>
+_say() {
+  local to=$2 who old n=1 sudo='' name=${1##*/}
+  who=$(stat -c %U "$1" 2>/dev/null) || who=
+  case $1 in /home/*/.local/*) [ -n "$who" ] && [ "$who" != root ] || { who=${1#/home/}; who=${who%%/*}; } ;; /usr/local/*) who='' sudo='sudo ' ;; esac
+  # 改到一个还没有的名字。
+  old=$1.old
+  while [ -e "$old" ] || [ -L "$old" ]; do n=$((n + 1)); old=$1.old$n; done
+  case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in
+  zh*)
+    [ -z "$to" ] && to=' ' || to="（指向 $to）"
+    echo "==> 注意：$1${to}可能会盖住刚装好的 /usr/bin/$name。"
+    case $3 in
+    script)
+      echo "    它是用安装脚本安装的。请${who:+由用户 $who }运行以下命令卸载它，配置和数据会保留："
+      echo "      curl -fsSL https://shorin.xyz/misetup | ${sudo}sh -s -- uninstall" ;;
+    mi)
+      # 别的程序也叫 mi：多半还要用。
+      echo "    如果它是别的程序，请用 litemiyu 启动刚装好的这一份，两个命令的作用相同。"; return ;;
+    *)
+      echo "    不再需要它时，请${who:+由用户 $who }运行以下命令给它改名："
+      echo "      ${sudo}mv -n '$1' '$old'" ;;
+    esac
+    echo "    然后打开新的终端，运行 command -v $name，应当显示 /usr/bin/$name。" ;;
+  *)
+    echo "==> Note: $1${to:+ (a link to $to)} may hide the newly installed /usr/bin/$name."
+    case $3 in
+    script)
+      echo "    It was installed by the install script. To remove it and keep your configuration and data, run this${who:+ as $who}:"
+      echo "      curl -fsSL https://shorin.xyz/misetup | ${sudo}sh -s -- uninstall" ;;
+    mi)
+      echo "    If it is another program, start the one just installed with litemiyu; both commands do the same."; return ;;
+    *)
+      echo "    If you no longer need it, rename it by running this${who:+ as $who}:"
+      echo "      ${sudo}mv -n '$1' '$old'" ;;
+    esac
+    echo "    Then open a new terminal and run command -v $name; it should print /usr/bin/$name." ;;
+  esac
+}
+
+post_install() { _shadowed; }
+post_upgrade() { _shadowed; }
