@@ -14,7 +14,7 @@ _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/v${pkgver}"
 arch=('x86_64' 'i686' 'aarch64')
 license=('Apache' 'MIT')
 
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('help2man')
 conflicts=("${_pkgname}")
 provides=("${_pkgname}")
