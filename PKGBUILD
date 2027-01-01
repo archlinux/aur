@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=ramcleaner
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Find processes holding unused memory, attribute them to their owner, and stop them only after approval'
 arch=('any')
@@ -38,7 +38,9 @@ package() {
     cd "$srcdir/$pkgname" || return 1
     local project_root src_root
     IFS= read -r -d '' project_root < <(realpath -ez .) || return 1
+    wait "$!" 2>/dev/null || :
     IFS= read -r -d '' src_root < <(realpath -ez -- "$srcdir") || return 1
+    wait "$!" 2>/dev/null || :
     if [[ "$project_root" != "$src_root" && "$project_root" != "${src_root%/}/"* ]]; then
         printf 'Source root %s resolves outside srcdir %s\n' "$project_root" "$src_root" >&2
         return 1
