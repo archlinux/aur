@@ -5,7 +5,7 @@ pkgname=(
     'monado'
     'monado-doc')
 pkgver=26.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='An open source OpenXR runtime'
 arch=('x86_64')
 url='https://monado.dev/'
@@ -22,7 +22,6 @@ makedepends=(
     'git'
     'glib2'
     'glslang'
-    'google-glog'
     'graphviz'
     'gst-plugins-base-libs'
     'gstreamer'
@@ -71,6 +70,7 @@ build() {
         -DXRT_HAVE_PERCETTO:BOOL='OFF' \
         -DXRT_HAVE_SYSTEM_CJSON:BOOL='ON' \
         -DXRT_HAVE_TRACY:BOOL='OFF' \
+        -DXRT_OPENVR_STATE_TRACKER_INSTALL_DIR:STRING='lib' \
         -Wno-author
     cmake --build build
 }
@@ -87,7 +87,6 @@ package_monado() {
         'dbus'
         'glib2'
         'glibc'
-        'google-glog'
         'gst-plugins-base-libs'
         'gstreamer'
         'hidapi'
