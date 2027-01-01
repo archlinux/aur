@@ -4,7 +4,7 @@ pkgname=strata-app
 _pkgname=strata
 _binaryname=strata-desktop
 pkgdesc="Strata Desktop - Local inference engine and GUI for frontier AI models"
-pkgver=0.2.48
+pkgver=0.2.49
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/Niko1221/Strata"
@@ -58,7 +58,7 @@ _node_version=24.24.0
 _node_sha256=dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937
 # makepkg's checksums (a git archive of the ref) of the two git sources, which
 # have no upstream digest; they make a moved tag fail the build
-_src_sha256=e8068f1adf338e523ef499a11f4cb871d60897ad2f519fb84f3c470d3b9172a3
+_src_sha256=cf12cd3fad0529ad825e4ac6645e2f9854611764d1a961d0e0b0c7ce796a0302
 _harness_sha256=0828e92122ddbae364d23b85b76ca24dd83de726734d43845a4c1b2c42f399c2
 
 _pbs_file="cpython-${_python_version}_${_pbs_release}-x86_64-unknown-linux-gnu-install_only.tar.gz"
