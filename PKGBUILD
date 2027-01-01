@@ -1,7 +1,7 @@
 # Maintainer: tangeorange <orz@orgu.cc>
 pkgname=sozoro-bin
-pkgver=1.251.0
-_build=435
+pkgver=1.262.0
+_build=448
 pkgrel=1
 pkgdesc="Desktop client for driving Codex, Claude and Antigravity agents"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('patchelf')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/K9i-0/sozoro/releases/download/linux%2Fv$pkgver%2B$_build/CC-Pocket-linux-x64-v$pkgver.tar.gz"
         "com.k9i.ccpocket.desktop"
         "LICENSE::https://raw.githubusercontent.com/K9i-0/sozoro/linux%2Fv$pkgver%2B$_build/LICENSE")
-sha256sums=('87a113aef0285f689f51747dad5577743f3e6b196dc97a88b56b8f6aeda5beac'
+sha256sums=('0823a22d6072336313f8f8b477fd60731e4369ce3be1ff3b6c4d17bcb1a848a7'
             'SKIP'
             '738b2c95e9933f9c75149e12f3d4a258e6ec996ac64bf39b1adbf426055ff57c')
 
