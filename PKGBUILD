@@ -1,6 +1,6 @@
 # Maintainer: Nauris Steins <me@naurissteins.com>
 pkgname=sweets-bin
-_release=0.16.0-beta.7
+_release=0.17.0-beta.8
 pkgver=${_release//-/}
 pkgrel=1
 pkgdesc='Dynamic Wayland compositor with Lua configuration'
@@ -18,8 +18,8 @@ conflicts=('sweets' 'sweets-git')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$_release/sweets-$_release-x86_64-linux.tar.xz")
 source_aarch64=("$url/releases/download/v$_release/sweets-$_release-aarch64-linux.tar.xz")
-sha256sums_x86_64=('864850cae954d5773064b53a46a9d97bfd537ee1cf07bb50a5f8f488cf487656')
-sha256sums_aarch64=('f4b3d112740c6cf48e9968fdf7fe5b8e0d2305b6e9c10f6f3be7cc5583cbdc9b')
+sha256sums_x86_64=('b920422aeadd7474301d4941c0fe09fca07485d337d45d3959b6775bd94f1963')
+sha256sums_aarch64=('8d1b6269f224de0a0420cfff6d40985fb269e81c9e17fc707b92ca606ff9962a')
 
 package() {
   cp -a --no-preserve=ownership "$srcdir/usr" "$pkgdir/"

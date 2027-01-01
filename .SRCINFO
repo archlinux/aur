@@ -1,6 +1,6 @@
 pkgbase = sweets-bin
 	pkgdesc = Dynamic Wayland compositor with Lua configuration
-	pkgver = 0.16.0beta.7
+	pkgver = 0.17.0beta.8
 	pkgrel = 1
 	url = https://github.com/sweetwm/Sweets
 	arch = x86_64
@@ -22,14 +22,14 @@ pkgbase = sweets-bin
 	optdepends = xorg-xwayland: run X11 applications
 	optdepends = xdg-desktop-portal-gtk: file chooser and other desktop portals
 	optdepends = xdg-desktop-portal-wlr: screenshot and screen sharing portals
-	provides = sweets=0.16.0beta.7
+	provides = sweets=0.17.0beta.8
 	conflicts = sweets
 	conflicts = sweets-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/sweetwm/Sweets/releases/download/v0.16.0-beta.7/sweets-0.16.0-beta.7-x86_64-linux.tar.xz
-	sha256sums_x86_64 = 864850cae954d5773064b53a46a9d97bfd537ee1cf07bb50a5f8f488cf487656
-	source_aarch64 = https://github.com/sweetwm/Sweets/releases/download/v0.16.0-beta.7/sweets-0.16.0-beta.7-aarch64-linux.tar.xz
-	sha256sums_aarch64 = f4b3d112740c6cf48e9968fdf7fe5b8e0d2305b6e9c10f6f3be7cc5583cbdc9b
+	source_x86_64 = https://github.com/sweetwm/Sweets/releases/download/v0.17.0-beta.8/sweets-0.17.0-beta.8-x86_64-linux.tar.xz
+	sha256sums_x86_64 = b920422aeadd7474301d4941c0fe09fca07485d337d45d3959b6775bd94f1963
+	source_aarch64 = https://github.com/sweetwm/Sweets/releases/download/v0.17.0-beta.8/sweets-0.17.0-beta.8-aarch64-linux.tar.xz
+	sha256sums_aarch64 = 8d1b6269f224de0a0420cfff6d40985fb269e81c9e17fc707b92ca606ff9962a
 
 pkgname = sweets-bin
