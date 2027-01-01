@@ -1,6 +1,6 @@
 # Maintainer: Joidy App <https://github.com/Axel-DaMage/joidy>
 pkgname=joidy
-pkgver=2.6.1
+pkgver=2.7.0
 _tag=${pkgver//_/-}
 pkgrel=1
 pkgdesc="Personal knowledge management with gamification"
@@ -12,7 +12,7 @@ makedepends=('python-build' 'python-installer' 'python-hatchling')
 install=joidy.install
 source=("https://github.com/Axel-DaMage/joidy/archive/v${_tag}.tar.gz"
         "joidy.install")
-sha256sums=('a520feea0f256cf38214a14202068705287e5844277dc80413092c052c573185' '06bb52685ba83d76def31afc9b906720833ec4119a87fe18ff7edd0e9b419f66')
+sha256sums=('5e77aae9ad812ab4b01870dac55d5bd4b01da25682d1f306b49273497325d82b' 'f129ef507b073ed264973a40cbe3d79e48988da7556f4f095100f912d1de951e')
 
 build() {
   cd "${srcdir}/joidy-${_tag}/cli"
@@ -44,6 +44,15 @@ package() {
   # release (pinned d4mag3/joidy-* image tags for release installs).
   install -Dm644 docker-compose.power.yml "${pkgdir}/usr/share/joidy/docker-compose.power.yml"
   install -Dm644 docker-compose.release.yml "${pkgdir}/usr/share/joidy/docker-compose.release.yml"
+  # Share-tunnel overlay (#2572, #2641): always part of the stack — the
+  # tunnel is toggled at runtime in Settings → Servicios. The share-tunnel
+  # image is built locally (Dockerfile under share-tunnel/) and share-proxy
+  # mounts share-proxy/nginx.conf read-only — ship the build context and
+  # config too.
+  install -Dm644 docker-compose.share-tunnel.yml "${pkgdir}/usr/share/joidy/docker-compose.share-tunnel.yml"
+  install -Dm644 share-proxy/nginx.conf "${pkgdir}/usr/share/joidy/share-proxy/nginx.conf"
+  install -Dm644 share-tunnel/Dockerfile "${pkgdir}/usr/share/joidy/share-tunnel/Dockerfile"
+  install -Dm755 share-tunnel/entrypoint.sh "${pkgdir}/usr/share/joidy/share-tunnel/entrypoint.sh"
   install -Dm644 .env.example "${pkgdir}/usr/share/joidy/.env.example"
   # Backup sidecar scripts — docker-compose.yml bind-mounts ./scripts read-only
   # into the `backup` service.
