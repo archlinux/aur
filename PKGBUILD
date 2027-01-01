@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=convey
-pkgver=51.0
+pkgver=51.1
 pkgrel=1
 pkgdesc="Email application built around conversations for the GNOME desktop."
 arch=('x86_64')
@@ -57,8 +57,8 @@ checkdepends=(
   # 'xorg-server-xvfb'
 )
 conflicts=('geary')
-source=("git+https://gitlab.gnome.org/donnybeelo/convey.git#tag=$pkgver")
-sha256sums=('18db9ec6912241f505c7ca1a06680a696147a3750bb79917c618013a38a2917a')
+source=("git+https://gitlab.gnome.org/donnybeelo/convey.git#tag=${pkgver}-1")
+sha256sums=('5edf3fd89400cca5101d4097301facafe7489ab8579890458041151382cce525')
 
 build() {
   arch-meson "$pkgname" build -Dprofile=release
