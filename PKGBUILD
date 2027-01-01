@@ -3,7 +3,7 @@
 _pkgauthor=pvolok
 _upstream=dekit
 pkgname=mprocs
-pkgver=0.11.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="Run multiple commands in parallel (now dekit; installs both dekit and mprocs)"
 arch=('x86_64' 'aarch64')
@@ -13,9 +13,11 @@ license=('MIT')
 provides=("${pkgname}" "${_upstream}")
 conflicts=("${_upstream}" "${_upstream}-bin")
 makedepends=('rust')
+# GCC LTO objects of the bundled QuickJS do not link into the Rust proc macro
+options=('!lto')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/${_pkgauthor}/${_upstream}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('43f61dbc58ae923395f4b1d832a60e68a7118b03b7b524190a89c5159d5ded84')
+sha256sums=('b2ee76d7d0f1deedec7be9b08381def818996617398813f8fa3be8cfc7983190')
 
 build() {
 	cd ${_upstream}-${pkgver} || exit 1
