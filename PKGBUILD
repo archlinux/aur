@@ -1,6 +1,6 @@
 # Maintainer: Alfonso² Peterssen <a2peterssen+aur ÅT gmail DÖT com>
 pkgname=('jbang')
-pkgver=0.144.0
+pkgver=0.145.0
 pkgrel=1
 pkgdesc="Unleash the (scripting) power of Java"
 url="https://www.jbang.dev"
@@ -25,7 +25,7 @@ fi
 
 source=("${_archive_file}::https://github.com/jbangdev/jbang/releases/download/v${pkgver}/${_archive}"
         "https://raw.githubusercontent.com/jbangdev/jbang/v${pkgver}/LICENSE")
-sha256sums=('c9a5dcbba0f00f63111c915ac3f6d14fd7fca9ba7f95dc04d236311c850737c5'
+sha256sums=('8e6a9b6c74e7483e46fb85338e1e6f8fe7129b3e300316b323454b780d628e13'
             '7c1797962764ae89b1774c44b7ad449e6eaaa83a8e4e4804d965978fe7231d9c')
 
 package() {

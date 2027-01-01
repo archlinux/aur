@@ -1,6 +1,6 @@
 pkgbase = jbang
 	pkgdesc = Unleash the (scripting) power of Java
-	pkgver = 0.144.0
+	pkgver = 0.145.0
 	pkgrel = 1
 	url = https://www.jbang.dev
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = jbang
 	depends = bash
 	depends = java-environment>=8
 	optdepends = java-environment>=9: jshell support
-	source = jbang-0.144.0-linux-x64.zip::https://github.com/jbangdev/jbang/releases/download/v0.144.0/jbang-0.144.0-linux-x64.zip
-	source = https://raw.githubusercontent.com/jbangdev/jbang/v0.144.0/LICENSE
-	sha256sums = c9a5dcbba0f00f63111c915ac3f6d14fd7fca9ba7f95dc04d236311c850737c5
+	source = jbang-0.145.0-linux-x64.zip::https://github.com/jbangdev/jbang/releases/download/v0.145.0/jbang-0.145.0-linux-x64.zip
+	source = https://raw.githubusercontent.com/jbangdev/jbang/v0.145.0/LICENSE
+	sha256sums = 8e6a9b6c74e7483e46fb85338e1e6f8fe7129b3e300316b323454b780d628e13
 	sha256sums = 7c1797962764ae89b1774c44b7ad449e6eaaa83a8e4e4804d965978fe7231d9c
 
 pkgname = jbang
