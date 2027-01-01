@@ -2,7 +2,7 @@
 # Maintainer:  Josh Ellithorpe <quest@mac.com>
 
 pkgname=plank-reloaded
-pkgver=0.11.180
+pkgver=0.11.181
 pkgrel=1
 pkgdesc='Fork of the original Plank project, providing a simple dock for X11 desktop environments'
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('gnome-common' 'git' 'intltool' 'vala' 'meson' 'ninja')
 provides=('plank')
 conflicts=('plank')
 source=("https://github.com/zquestz/plank-reloaded/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('bf0de6c4308965c3cdc894d5cd2eee3f695a7ffc16c6995aa0ac9cfa6b918075')
+sha256sums=('34f76f006581d8dabbf90766f2009ac977346924ba2dbd4c7079c5559450c517')
 
 build() {
   cd plank-reloaded-${pkgver}

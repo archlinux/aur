@@ -1,6 +1,6 @@
 pkgbase = plank-reloaded
 	pkgdesc = Fork of the original Plank project, providing a simple dock for X11 desktop environments
-	pkgver = 0.11.180
+	pkgver = 0.11.181
 	pkgrel = 1
 	url = https://github.com/zquestz/plank-reloaded
 	arch = x86_64
@@ -31,7 +31,7 @@ pkgbase = plank-reloaded
 	depends = libxtst
 	provides = plank
 	conflicts = plank
-	source = https://github.com/zquestz/plank-reloaded/archive/refs/tags/0.11.180.tar.gz
-	sha256sums = bf0de6c4308965c3cdc894d5cd2eee3f695a7ffc16c6995aa0ac9cfa6b918075
+	source = https://github.com/zquestz/plank-reloaded/archive/refs/tags/0.11.181.tar.gz
+	sha256sums = 34f76f006581d8dabbf90766f2009ac977346924ba2dbd4c7079c5559450c517
 
 pkgname = plank-reloaded
