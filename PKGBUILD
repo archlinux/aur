@@ -294,7 +294,7 @@ package_systemd-liberated-git() {
 
 package_systemd-liberated-libs-git() {
   pkgdesc='systemd client libraries — liberated fork (git version)'
-  depends=('glibc' 'gcc-libs' 'libcap' 'libgcrypt' 'lz4' 'xz' 'zstd')
+  depends=('glibc' 'libgcc' 'libstdc++' 'libcap' 'libgcrypt' 'lz4' 'xz' 'zstd')
   license+=(
     'CC0-1.0' # siphash
     'GPL-2.0-or-later WITH Linux-syscall-note' # src/basic/linux/*
