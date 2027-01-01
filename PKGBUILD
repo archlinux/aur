@@ -23,7 +23,7 @@ url="https://crates.io/crates/${_cratename}"
 license=('MIT')
 
 makedepends=('rust')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 
 provides=("${_appname}")
 conflicts=("${_pkgname}")
