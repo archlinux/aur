@@ -3,7 +3,7 @@
 pkgname=perl-text-jscalendar
 _dist=Text-JSCalendar
 pkgver=0.13
-pkgrel=1
+pkgrel=2
 pkgdesc='convert between iCalendar and JSCalendar'
 license=('Artistic-1.0-Perl OR GPL-1.0-or-later')
 
@@ -21,7 +21,7 @@ depends=(
   perl-datetime-format-iso8601
   perl-datetime-format-ical
   perl-text-levenshteinxs
-  perl-text-vcardfast
+  'perl-text-vcardfast>=0.13'
   perl-json
   perl-json-xs
   perl-mime-types

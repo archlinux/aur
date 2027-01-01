@@ -1,7 +1,7 @@
 pkgbase = perl-text-jscalendar
 	pkgdesc = convert between iCalendar and JSCalendar
 	pkgver = 0.13
-	pkgrel = 1
+	pkgrel = 2
 	url = https://metacpan.org/dist/Text-JSCalendar
 	arch = any
 	license = Artistic-1.0-Perl OR GPL-1.0-or-later
@@ -12,7 +12,7 @@ pkgbase = perl-text-jscalendar
 	depends = perl-datetime-format-iso8601
 	depends = perl-datetime-format-ical
 	depends = perl-text-levenshteinxs
-	depends = perl-text-vcardfast
+	depends = perl-text-vcardfast>=0.13
 	depends = perl-json
 	depends = perl-json-xs
 	depends = perl-mime-types
