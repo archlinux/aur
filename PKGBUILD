@@ -1,5 +1,5 @@
 pkgname=x86sim
-pkgver=0.23.0
+pkgver=0.24.1
 pkgrel=1
 pkgdesc="iPhone, iPad, Mac, Apple TV, Apple Watch and Vision Pro on your Linux PC"
 arch=('x86_64')
@@ -38,7 +38,7 @@ conflicts=(x86sim-bin x86sim-git)
 # Darling reads the symbols that remain after upstream strips the binaries.
 options=(!strip !debug !lto)
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('2175b5de8ff895d6cfd13f7835efc504c1fe84ec9a02cf88c9942ad40226b4c4')
+sha256sums=('ab17f4a758fb02994f91317dc5a76a6488f5a0913c85986659f71d0b135e1051')
 
 prepare() {
   cd x86sim
@@ -60,7 +60,7 @@ prepare() {
 
 build() {
   cd x86sim
-  export CARGO_HOME="$srcdir/cargo" X86SIM_SCRATCH="$srcdir/scratch"
+  export CARGO_HOME="${CARGO_HOME:-$srcdir/cargo}" X86SIM_SCRATCH="$srcdir/scratch"
   export OUT="$srcdir/out" VERSION="$pkgver-$pkgrel"
   build/release/build.sh
   build/release/appimage.sh
