@@ -10,9 +10,9 @@ pkgdesc='X Window System QXL driver including Xspice server'
 arch=('i686' 'x86_64' 'aarch64')
 url='https://www.spice-space.org'
 license=('MIT')
-depends=('spice')
+depends=('spice-git')
 optdepends=('python: Xspice server')
-makedepends=('git' 'xorg-server-devel' 'X-ABI-VIDEODRV_VERSION=25.2' 'spice-protocol' 'libcacard')
+makedepends=('git' 'xorg-server-devel' 'X-ABI-VIDEODRV_VERSION=25.2' 'spice-protocol-git' 'libcacard')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" 'X-ABI-VIDEODRV_VERSION<25' 'X-ABI-VIDEODRV_VERSION>=26')
 source=("git+https://gitlab.freedesktop.org/xorg/driver/${_pkgname}.git")

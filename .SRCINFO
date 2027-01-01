@@ -10,9 +10,9 @@ pkgbase = xf86-video-qxl-git
 	makedepends = git
 	makedepends = xorg-server-devel
 	makedepends = X-ABI-VIDEODRV_VERSION=25.2
-	makedepends = spice-protocol
+	makedepends = spice-protocol-git
 	makedepends = libcacard
-	depends = spice
+	depends = spice-git
 	optdepends = python: Xspice server
 	provides = xf86-video-qxl
 	conflicts = xf86-video-qxl
