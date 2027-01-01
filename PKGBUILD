@@ -3,13 +3,13 @@
 _plug=fftspectrum-rs
 pkgname=vapoursynth-plugin-${_plug}-git
 pkgver=1.0.13.2.gdae5257
-pkgrel=1
+pkgrel=2
 pkgdesc="Plugin for Vapoursynth: ${_plug} (GIT version)"
 arch=('x86_64')
 url="https://github.com/sgt0/vapoursynth-fftspectrum-rs"
 license=('MIT')
 depends=(
-    'vapoursynth>=75'
+    'vapoursynth'
 )
 makedepends=(
     'cargo'
