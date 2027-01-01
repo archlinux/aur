@@ -18,8 +18,8 @@
 # QoderWake service (https://qoder.com/).
 
 pkgname=qoderwake-bin
-_upstreamver=1.3.6
-pkgver=1.3.6
+_upstreamver=1.3.8
+pkgver=1.3.8
 pkgrel=1
 pkgdesc="QoderWake local CLI and daemon (official prebuilt Linux runtime)"
 arch=('x86_64' 'aarch64')
@@ -60,8 +60,8 @@ source_x86_64=(
 source_aarch64=(
   "qoderwake-${_upstreamver}-linux-arm64.tar.gz::https://download.qoder.com/qoderwake/releases/${_upstreamver}/qoderwake_${_upstreamver}_linux_arm64.tar.gz"
 )
-sha256sums_x86_64=('8650b2ef2ee667be4c377ffc7becfc34c1d581683af68ec87cdf22b86fcd6fa6')
-sha256sums_aarch64=('726a54144ddd63c87f901187f746ded8e71c5e4fc5c1b30dc99be0c43c21e21a')
+sha256sums_x86_64=('ba512d3ed6a640090ce913aca03c82fb8f36969e0fd53cdffcd99a7400d3172f')
+sha256sums_aarch64=('77c0494cb27dde9f6f2f1815f4db207d219384cffc518636a57d322570f573d7')
 
 # 区域不是由登录账号决定，而是二进制内的构建期常量：上游把区域占位符替换成
 # global/cn，再由它选择域名表（qoder.com / qoder.com.cn）、homeDir 和 binaryName。
