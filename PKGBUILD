@@ -19,7 +19,7 @@ license=('MIT')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 
 source=("hello.cae" "fibonacci.cae"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE"
