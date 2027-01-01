@@ -1,7 +1,7 @@
 #!/bin/sh
 # Maintainer: Aidan Timson (Timmo) <aidan@timmo.dev>
 pkgname=context-git
-pkgver=2.0.0.r765.g3ba6194
+pkgver=2.0.0.r776.g8a0b06b
 pkgrel=2
 pkgdesc="Standalone CLI and MCP server for deterministic repository context (git version)"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ provides=('context')
 conflicts=('context' 'context-bin')
 options=('!debug')
 # The same release as mise.toml and blood/package.lock.
-_bloodver=0.0.19
+_bloodver=0.0.30
 _bloodurl="https://github.com/anomalyco/blood/releases/download/v$_bloodver"
 source=("$pkgname::git+https://github.com/timmo001/context.git")
 # ${arch[0]} is x86_64 on every host, unlike $CARCH; namcap rejects the literal.
@@ -23,8 +23,8 @@ source_aarch64=("$_bloodurl/blood-$_bloodver-linux-arm64.tar.gz")
 # Extracted in prepare(), so the toolchain's files don't spill into $srcdir.
 noextract=("blood-$_bloodver-linux-${arch[0]}.tar.gz" "blood-$_bloodver-linux-arm64.tar.gz")
 sha256sums=('SKIP')
-sha256sums_x86_64=('1ed9c1a22f26a5de04901a0cd2ac4e5dc86fc74dc1151231d30cc01f88a1b9c8')
-sha256sums_aarch64=('248d179c4d42c238a05ab8508b5de2c9ee32782290532274e8056393e46d1e90')
+sha256sums_x86_64=('634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab')
+sha256sums_aarch64=('db755c912a1de54152ba1cb7bebcc0cf7266356416df4f29e650df3bae96a387')
 
 pkgver() {
   cd "$pkgname"
