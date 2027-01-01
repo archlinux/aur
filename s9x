@@ -1,0 +1,2 @@
+#!/bin/sh
+wine /usr/share/s9x/S9X.exe

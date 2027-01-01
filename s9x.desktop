@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=S9X
+Icon=s9x
+Comment=Two-grain time stretching and pitch shifting
+Keywords=FERROJACK
+Categories=AudioVideo;Audio;Utility;
+Exec=s9x

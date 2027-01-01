@@ -1,0 +1,22 @@
+pkgbase = ferrojack-s9x
+	pkgdesc = Two-grain time stretching and pitch shifting
+	pkgver = 0.9.55
+	pkgrel = 1
+	url = https://ferrojack.com/more.html
+	arch = i686
+	arch = pentium4
+	arch = x86_64
+	license = LicenseRef-custom
+	makedepends = icoutils
+	makedepends = imagemagick
+	depends = hicolor-icon-theme
+	depends = sh
+	depends = wine
+	source = s9x-0.9.55.zip::https://ferrojack.com/files/s9x.zip
+	source = s9x
+	source = s9x.desktop
+	b2sums = b0ecb1e90542944adb5ff68e7b9acf8f325684c2aefc67d49496cee64716fb3501c887bbe4b21fa1ee9dd9e9e01ebe4aac1d205239c5f6c0c15176da49866287
+	b2sums = eb550c6f037fe08699acc0d749a3ad35675050486f63018b7b808187ac6e440a27f5503767354f81652740d9b501b1136ae779fab7bd27fc974cfda0dcf12b13
+	b2sums = f32f8f7e5b24cfbb5c61beed7bfceb4e109a4bd61108a6c38424cdef94b607003816b84d1887d0e2a0b16b05c9bfd9670d47d69e5a5395371431b56c930b54dd
+
+pkgname = ferrojack-s9x
