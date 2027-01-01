@@ -1,6 +1,6 @@
 pkgbase = python-k3d
 	pkgdesc = 3D visualization library
-	pkgver = 3.4.1
+	pkgver = 3.4.2
 	pkgrel = 1
 	url = https://github.com/K3D-tools/K3D-jupyter
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = python-k3d
 	depends = python-ipywidgets
 	depends = python-deepcomparer
 	optdepends = jupyterlab: for notebook support
-	source = K3D-jupyter-3.4.1.tar.gz::https://github.com/K3D-tools/K3D-jupyter/archive/v3.4.1.tar.gz
-	sha512sums = 930685cad55a29eb401250161c66dcfae8b5ecae82a1a5c1e39795004b9ec1c6c084bf7c62e8fbaa62d155f2366626bbbe799d4eaf69cd947050c220c2e99de7
+	source = K3D-jupyter-3.4.2.tar.gz::https://github.com/K3D-tools/K3D-jupyter/archive/v3.4.2.tar.gz
+	sha512sums = 1806b631638804f959d64b11e98f5a6de5ca398441887dbd13851e2a0311f5ad5f110a6dcbf5a47412e19158d4146c51ea8cc16ddf18a715f7f796e55727251e
 
 pkgname = python-k3d
