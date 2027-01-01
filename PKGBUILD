@@ -1,7 +1,7 @@
 # Maintainer: Margot Prego <mopigames@proton.me>
 
 pkgname=spotify-soloist-bin
-pkgver=2.1.1.27
+pkgver=2.1.1.30
 pkgrel=1
 pkgdesc='Official headless Spotify Connect client for Linux and Raspberry Pi'
 arch=('x86_64' 'aarch64' 'armv7h')
