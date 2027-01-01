@@ -1,6 +1,6 @@
 pkgbase = greetd-drmgreet-git
 	pkgdesc = DRM/KMS greeter for greetd
-	pkgver = r162.g9c0994eef667
+	pkgver = r164.gd3823d14364b
 	pkgrel = 1
 	url = https://github.com/McbeEringi/drmgreet
 	arch = x86_64
@@ -17,6 +17,7 @@ pkgbase = greetd-drmgreet-git
 	depends = libinput
 	depends = libxkbcommon
 	depends = mesa
+	depends = seatd
 	depends = systemd-libs
 	depends = ttf-font
 	depends = xkeyboard-config
