@@ -102,14 +102,23 @@ post_upgrade() {
     # release too, recorded by a marker so a later deliberate disable is
     # respected. post_install enables the timer and writes no marker, so the
     # version check keeps the first upgrade of a newer install from taking
-    # the missing marker for an old install and undoing a disable.
+    # the missing marker for an old install and undoing a disable. Only create
+    # the marker when enablement actually succeeds, preserve masks, and report
+    # a failed migration once without aborting the upgrade.
     if [ "$(vercmp "$2" 0.7.0)" -lt 0 ] &&
         [ ! -e /var/lib/irlume/.reconcile-timer-armed ]; then
-        # /var/lib is system-owned and already exists; only the leaf is ours.
-        # shellcheck disable=SC2174
-        mkdir -p -m 0700 /var/lib/irlume
-        systemctl enable --now irlume-reconcile.timer 2>/dev/null || true
-        : > /var/lib/irlume/.reconcile-timer-armed
+        if systemctl enable --now irlume-reconcile.timer 2>/dev/null; then
+            # /var/lib is system-owned and already exists; only the leaf is ours.
+            # shellcheck disable=SC2174
+            if mkdir -p -m 0700 /var/lib/irlume 2>/dev/null &&
+                touch /var/lib/irlume/.reconcile-timer-armed 2>/dev/null; then
+                :
+            else
+                echo "irlume: WARNING: enabled irlume-reconcile.timer, but could not record timer migration marker" >&2
+            fi
+        else
+            echo "irlume: WARNING: could not enable irlume-reconcile.timer during upgrade; run 'sudo systemctl enable --now irlume-reconcile.timer' if desired (leave masked if intentional)" >&2
+        fi
     fi
     # 0.1.x -> 0.2.0 removed the IR adapter; IR templates enrolled before 0.2.0
     # no longer match. Bright-light (RGB) login still works; the password is
@@ -124,6 +133,13 @@ EOF
 }
 
 pre_remove() {
+    # These are pulled in by LightDM, not enabled independently. Stop the
+    # triggers before their worker, but never stop the preparation unit:
+    # LightDM Requires it, so stopping it would take the greeter down too.
+    if [ -d /run/systemd/system ]; then
+        systemctl stop irlume-lightdm-refresh.path irlume-lightdm-refresh.timer 2>/dev/null || true
+        systemctl stop irlume-lightdm-refresh.service 2>/dev/null || true
+    fi
     systemctl disable --now irlumed.socket irlumed.service 2>/dev/null || true
     systemctl disable --now irlume-reconcile.path 2>/dev/null || true
     systemctl disable --now irlume-reconcile.timer 2>/dev/null || true
