@@ -1,0 +1,19 @@
+pkgbase = xvcd-pico-git
+	pkgdesc = Xilinx Virtual Cable (XVC) server for using a Raspberry Pi Pico as a JTAG adapter.
+	pkgver = r8.eeac7d0
+	pkgrel = 1
+	url = https://github.com/kholia/xvc-pico
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0 AND CC0-1.0
+	makedepends = cmake
+	makedepends = git
+	depends = glibc
+	depends = libusb
+	optdepends = openfpgaloader: Program FPGAs without Vivado
+	provides = xvcd-pico=r8.eeac7d0
+	conflicts = xvcd-pico
+	source = git+https://github.com/kholia/xvc-pico.git
+	sha256sums = SKIP
+
+pkgname = xvcd-pico-git
