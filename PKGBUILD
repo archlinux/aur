@@ -1,7 +1,7 @@
 # Maintainer: Adrian Petrescu <adrian@apetre.sc>
 
 pkgname=mainichigo
-pkgver=1.2.0
+pkgver=1.2.2
 pkgrel=1
 pkgdesc='A wallpaper that plays out one game of Go a day, stone by stone'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'mainichigo.service')
-sha256sums=('5480bf105bbc1d3452e6d22799b29eee2ba97c1dabd4c1ecee9524f55855d5f8'
+sha256sums=('f6924a525c5eeca2cce8daa8a5b3b212d2274fdedec86c0fa0ca62c9babd4a09'
             'b1d4584e2e29bddbfcfd49b7eaa8b547d2d87a6e33d117eff43cc1141312f3dd')
 
 prepare() {
@@ -38,8 +38,7 @@ check() {
   cd "$pkgname-$pkgver"
 
   export GOPATH="$srcdir"/gopath
-  # One test pretends to be LXQt on X11, and fails if run from a Wayland session
-  env -u WAYLAND_DISPLAY go test -modcacherw ./...
+  go test -modcacherw ./...
 }
 
 package() {
