@@ -1,0 +1,21 @@
+pkgbase = tune-player
+	pkgdesc = The Tune desktop app for browsing and listening on this computer
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://mozaiklabs.fr/
+	arch = x86_64
+	arch = aarch64
+	license = custom
+	depends = gtk3
+	depends = webkitgtk-6.0
+	depends = alsa-lib
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = libayatana-appindicator
+	optdepends = gst-plugins-bad
+	optdepends = gst-libav
+	optdepends = gst-plugin-pipewire
+	source = https://download.tune.audio/1.0.1/tune-player-v1.0.1-linux-x86_64.deb
+	sha256sums = ade8b99caf658ed891546981031e364925243b7cb297d89424d1111bdfaaaf0b
+
+pkgname = tune-player
