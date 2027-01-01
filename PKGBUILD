@@ -2,7 +2,7 @@
 # Maintainer: Stanislav (Stas) Katkov <aur@poshtui.com>
 
 pkgname='poshtui-bin'
-pkgver=0.46.1
+pkgver=0.47.0
 pkgrel=1
 pkgdesc='Gems documentation browser for Ruby developers'
 url='https://poshtui.com'
@@ -12,13 +12,13 @@ provides=('posh')
 conflicts=('posh')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/skatkov/homebrew-tap/releases/download/${pkgver}/homebrew-tap_Linux_arm64.tar.gz")
-sha256sums_aarch64=('7ff1b8be884a449e8abefbb4890914bf7414f139165e0535d05be78ebfcc793f')
+sha256sums_aarch64=('eb8fde891b1dbd4f658cbf145ba800a5c8e3ffc35a479d225260dc5e70d96182')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/skatkov/homebrew-tap/releases/download/${pkgver}/homebrew-tap_Linux_i386.tar.gz")
-sha256sums_i686=('d31dd3477a89c94f9d9a181af041aea28192ead47be2980d7600157ed32fd520')
+sha256sums_i686=('68c78e695cef8ac3d0fd2a9bb9a4ef9a4a2e184cd1f678629f00b8f6d6f23e5f')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/skatkov/homebrew-tap/releases/download/${pkgver}/homebrew-tap_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('8f2a517da0c75bf81b143a28a1cd841a1e51ec3adf632328123d0fdedf2a1f48')
+sha256sums_x86_64=('fa8f64f5d4e9c3af2f96304f98c83ce0717c40ee879fac3c38a028af6741516d')
 
 package() {
   install -Dm755 "./posh" "${pkgdir}/usr/bin/posh"
