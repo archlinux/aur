@@ -7,7 +7,7 @@ pkgver=1.0
 pkgrel=1
 pkgdesc="MPRIS xesam:asText 歌词的 Wayland 悬浮显示端（layer-shell 悬浮歌词）"
 arch=("any")
-url="https://github.com/aura-deak/$_pkgname"
+url="https://github.com/aura-deak/lyrics-overlay-xesam-asText"
 license=("GPL-2.0-or-later")
 depends=(
     "python"
