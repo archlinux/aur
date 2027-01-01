@@ -1,30 +1,31 @@
 # Maintainer: MegalithOfficial
 
 pkgname='lettuceai-cuda-bin'
-pkgver='3.0.2'
+pkgver='3.0.3'
 pkgrel=1
 pkgdesc='AI character chat and roleplay (NVIDIA CUDA, prebuilt binary)'
 arch=('x86_64')
 url='https://www.lettuceai.app'
 license=('AGPL-3.0-only')
-depends=('glibc>=2.39' 'gcc-libs' 'gtk3' 'webkit2gtk-4.1' 'libsoup3' 'dbus' 'alsa-lib' 'wayland' 'libx11' 'xdg-utils' 'nvidia-utils')
-optdepends=('xdg-desktop-portal: file dialogs (requires a desktop portal backend)' 'gnome-keyring: system keyring for API keys' )
-provides=('lettuceai=3.0.2')
+depends=('glibc>=2.39' 'gcc-libs' 'gtk3' 'webkit2gtk-4.1' 'libsoup3' 'gst-plugins-base' 'gst-plugins-good' 'dbus' 'alsa-lib' 'wayland' 'libx11' 'xdg-utils' 'nvidia-utils')
+optdepends=('xdg-desktop-portal: file dialogs (requires a desktop portal backend)' 'gnome-keyring: system keyring for API keys' 'gst-libav: playback of AAC audio' )
+provides=('lettuceai=3.0.3')
 conflicts=('lettuceai' 'lettuceai-bin' 'lettuceai-vulkan-bin')
 options=('!strip' '!debug')
-source=('LettuceAI_3.0.2_linux-x64-cuda.tar.gz::https://github.com/LettuceAI/app/releases/download/v3.0.2/LettuceAI_3.0.2_linux-x64-cuda.tar.gz')
-sha256sums=('6ccfb9f9fc8011c8c84a79e55040721e5f6a9173cc55cce2f5b0b8f388633505')
+source=('LettuceAI_3.0.3_linux-x64-cuda.deb::https://github.com/LettuceAI/app/releases/download/v3.0.3/LettuceAI_3.0.3_linux-x64-cuda.deb')
+sha256sums=('89c9fcf85a77994b5765b3d786e4571067913f9ce299385754cdd4818ecd6d5c')
 
 _appname='lettuceai'
-_archive_dir='LettuceAI_3.0.2_linux-x64-cuda'
 
 package() {
-  install -dm755 "$pkgdir/opt/$_appname" "$pkgdir/usr/bin"
-  cp -a --no-preserve=ownership "$srcdir/$_archive_dir/." "$pkgdir/opt/$_appname/"
-  printf '#!/bin/sh\nexec /opt/%s/AppRun "$@"\n' "$_appname" > "$pkgdir/usr/bin/$_appname"
-  chmod 755 "$pkgdir/usr/bin/$_appname"
-  install -Dm644 "$srcdir/$_archive_dir/.DirIcon" "$pkgdir/usr/share/pixmaps/$_appname.png"
-  install -Dm644 "$srcdir/$_archive_dir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -dm755 "$srcdir/deb" "$pkgdir/usr/bin" "$pkgdir/usr/lib/$_appname"
+  bsdtar -xf "$srcdir"/data.tar.* -C "$srcdir/deb"
+  install -Dm755 "$srcdir/deb/usr/bin/lettuceai" "$pkgdir/usr/lib/$_appname/bin/lettuceai"
+  if [[ -d "$srcdir/deb/usr/lib/lettuceai-cuda" ]]; then
+    install -Dm644 -t "$pkgdir/usr/lib/$_appname/lib/lettuceai-cuda" "$srcdir"/deb/usr/lib/lettuceai-cuda/*
+  fi
+  ln -s "/usr/lib/$_appname/bin/lettuceai" "$pkgdir/usr/bin/$_appname"
+  install -Dm644 "$srcdir/deb/usr/share/icons/hicolor/256x256@2/apps/lettuceai.png" "$pkgdir/usr/share/pixmaps/$_appname.png"
   install -dm755 "$pkgdir/usr/share/applications"
   printf '%s\n' \
     '[Desktop Entry]' \
