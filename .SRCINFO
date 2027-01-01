@@ -1,0 +1,17 @@
+pkgbase = awf-qt4
+	pkgdesc = Theme preview application for Qt 4
+	pkgver = 4.3.0
+	pkgrel = 1
+	url = https://github.com/luigifab/awf-extended
+	arch = x86_64
+	license = GPL3
+	license = MIT
+	makedepends = desktop-file-utils
+	makedepends = librsvg
+	makedepends = ttf-dejavu
+	depends = qt4>=4.8.0
+	depends = hicolor-icon-theme
+	source = https://github.com/luigifab/awf-extended/archive/v4.3.0/awf-extended-4.3.0.tar.gz
+	sha256sums = 45388011fd9f968a20fe49e5ab21c8c5240ce66c1f2b77bff96e8a0e956c57e9
+
+pkgname = awf-qt4
