@@ -1,17 +1,17 @@
 pkgbase = omaro
 	pkgdesc = TUI for lobste.rs. Browse posts and comments from the comfort of your terminal
-	pkgver = 0.1.6
-	pkgrel = 2
+	pkgver = 0.1.7
+	pkgrel = 1
 	url = https://github.com/rolv-apneseth/omaro
 	arch = x86_64
 	license = AGPL-3.0-only
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = openssl
 	options = !debug
 	options = !lto
-	source = omaro-0.1.6.tar.gz::https://github.com/rolv-apneseth/omaro/archive/v0.1.6.tar.gz
-	sha512sums = d40c1de40e3d95f5951131f58054c670d0232e0631be264de1b631b674c937950ca609d6d910bddd3667a9af26894535f57893cb3aedc39be904e56ce70f3bc4
+	source = omaro-0.1.7.tar.gz::https://github.com/rolv-apneseth/omaro/archive/v0.1.7.tar.gz
+	sha512sums = 76b541a98e9758775c4a672fc3d78190d14194c5b3728e4bda9d1093ffd80096ff0ac605db4bb06bce70fc487f822baf9353eea6e06e20135364a221c594efb8
 
 pkgname = omaro
