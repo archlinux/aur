@@ -2,7 +2,7 @@
 # Contributor: Chih-Hsuan Yen <yan12125@archlinux.org>
 
 pkgname=python-evalidate
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc='Safe and fast evaluation of untrusted user-supplied Python expressions'
 arch=(any)
@@ -12,7 +12,7 @@ depends=(python python-faker)
 makedepends=(git python-build python-installer python-hatchling python-wheel)
 checkdepends=(python-pytest)
 source=("$pkgname::git+$url#tag=v$pkgver")
-sha256sums=('6f2ca3c9e01305624842783396783c32172148e0a8ddeda433dca1491c8d3e33')
+sha256sums=('8c2fea9282a6a2382f4b68219dda30e821ef0a290bcd2d3e0948325977074c44')
 
 build() {
     cd "$pkgname"
@@ -21,7 +21,7 @@ build() {
 
 check() {
     cd "$pkgname"
-    pytest tests -k 'not test_parser_errors_wrapped'
+    pytest tests -x
 }
 
 package() {
