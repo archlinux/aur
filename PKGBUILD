@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=rbitcoin-bin
-pkgver=0.10.5
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Bitcoin full node with a relational archive, pure-Rust consensus and Electrum (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -16,10 +16,10 @@ source_x86_64=("rbitcoin-node-${pkgver}-x86_64::${_release}/rbitcoin-node-x86_64
 source_aarch64=("rbitcoin-node-${pkgver}-aarch64::${_release}/rbitcoin-node-aarch64-linux"
                 "rbitcoin-cli-${pkgver}-aarch64::${_release}/rbitcoin-cli-aarch64-linux")
 sha256sums=('5271ec10e88487a5637dd41fd3d18dd4969eec4f90f77fd44169772bdcfa6215')
-sha256sums_x86_64=('561f811c99df411641d5caf33b13609b1605e3d885f015abaf131d5b472e0cd9'
-                   '74e0fec74ff7871e299a54899ea5935e6c4f75fe525f6990e699b2a6fa893ae1')
-sha256sums_aarch64=('2cd26f5f05632d597aaaf9a19aa64972ab239d01870cab517dfe95e88e43249e'
-                    'cbd6ad230798c31257bbcf8dc332ac1d789cd023072f8270ffa233701a970651')
+sha256sums_x86_64=('bf5cab4a32f8a9de794828555e8d8f16df1afdd8108db2245e687ae41ca4f525'
+                   '59fe601538c3eb01488f7fa64a420e6ed32af598fbb598b3852ee5e29f2b5b13')
+sha256sums_aarch64=('3e69a2b1161975317e61a39f5cc3072a098c9344ab4bb93d9199a749493caac8'
+                    '81d1b4a814d93c94475907db7e5e924436c7e2ad6d62ee4e5eae5b47773d9613')
 
 package() {
   install -Dm755 "rbitcoin-node-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/rbitcoin-node"
