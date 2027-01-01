@@ -2,7 +2,7 @@
 
 _pkgname=hiddify-desktop
 pkgname=${_pkgname}-bin
-pkgver=6.2.1
+pkgver=6.4.0
 pkgrel=1
 pkgdesc="Multi-platform auto-proxy client supporting Sing-box, X-ray, TUIC, Hysteria, Reality, Trojan, SSH, and more. Open-source, secure, and ad-free."
 arch=('x86_64')
@@ -66,7 +66,7 @@ source=(
     "${_pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/Hiddify-Debian-x64.deb"
     "${pkgname}.install"
 )
-sha256sums=('61d6e5a65fe1e60a822a1ecddfdd4163be57e42b098df326dc191760d36d0871'
+sha256sums=('3b0c412422f2bcbf0d4ba1d56b277bbcc9ac5b30cc361ec90871f30f02e69c22'
             'e7b5e75683e0a50b98471c8acb6ed5fc641428475aba9e3c2a80ec54f11b196d')
 
 # Install prefix.
