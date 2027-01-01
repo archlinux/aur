@@ -1,6 +1,6 @@
 pkgbase = sonic-breeze-sddm
 	pkgdesc = Sonic Breeze SDDM Theme
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-breeze-sddm
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = sonic-breeze-sddm
 	makedepends = sonic-frameworks-cmake-modules
 	depends = sonic-workspace
 	options = !debug
-	source = sonic-breeze-sddm-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-breeze-sddm/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = 3d65892246d009bebb33059f12217bb36101cb91f79371496330ddb98e913cd6
+	source = sonic-breeze-sddm-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-breeze-sddm/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = 7208a93a32fd174348c3b382f62c8b70f2b62c280549a3b040e4b38f39db00f9
 
 pkgname = sonic-breeze-sddm

@@ -1,7 +1,7 @@
 # Maintainer: callmetango
 
 pkgname=sonic-breeze-sddm
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc="Sonic Breeze SDDM Theme"
 arch=(x86_64)
@@ -12,7 +12,7 @@ makedepends=(sonic-frameworks-cmake-modules)
 options=('!debug')
 groups=(sonicde)
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('3d65892246d009bebb33059f12217bb36101cb91f79371496330ddb98e913cd6')
+sha256sums=('7208a93a32fd174348c3b382f62c8b70f2b62c280549a3b040e4b38f39db00f9')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
