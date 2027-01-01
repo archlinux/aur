@@ -1,15 +1,15 @@
 pkgbase = workflowy
 	pkgdesc = Desktop app for workflowy.com, a note taking tool based on lists
-	pkgver = 4.3.2612241227
+	pkgver = 4.3.2612291407
 	pkgrel = 1
 	url = https://workflowy.com
 	arch = x86_64
 	license = custom
 	depends = fuse2
-	noextract = workflowy-4.3.2612241227.AppImage
+	noextract = workflowy-4.3.2612291407.AppImage
 	options = !strip
 	options = !debug
-	source = workflowy-4.3.2612241227.AppImage::https://github.com/workflowy/desktop/releases/download/v4.3.2612241227/WorkFlowy-x86_64.AppImage
-	sha256sums = 0e6620657a3b57a36c45a22788879e2e9cb0ae84bebac5e2329a10ba59d224c1
+	source = workflowy-4.3.2612291407.AppImage::https://github.com/workflowy/desktop/releases/download/v4.3.2612291407/WorkFlowy-x86_64.AppImage
+	sha256sums = 1e2d94991e366465224f9a414ca1c6e9bc503279fe29646b3e6df49686a56b6a
 
 pkgname = workflowy
