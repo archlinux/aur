@@ -1,23 +1,23 @@
 pkgbase = vmchamp-bin
 	pkgdesc = Simple and fast sandboxed VMs and containers for your projects, quick tests or AI agents. Single static binary, no dependencies.
-	pkgver = 0.1.0beta.5
+	pkgver = 0.1.0beta.6
 	pkgrel = 1
 	url = https://github.com/wubbl0rz/VmChamp
 	arch = x86_64
 	license = GPL-3.0-only
 	optdepends = docker: container machines
 	optdepends = podman: container machines (rootless)
-	provides = vmchamp=0.1.0beta.5
+	provides = vmchamp=0.1.0beta.6
 	conflicts = vmchamp
 	options = !strip
 	options = !debug
-	source = vmchamp-0.1.0beta.5::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.5/vmchamp-linux-amd64
-	source = LICENSE-0.1.0beta.5::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.5/LICENSE
-	source = THIRD-PARTY.md-0.1.0beta.5::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.5/THIRD-PARTY.md
-	source = THIRD-PARTY-GO.txt-0.1.0beta.5::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.5/THIRD-PARTY-GO.txt
-	sha256sums = 86c81ed4c89414e19744cfd1252b8324cde2ac9a44e0353ad28a68681a7f6466
+	source = vmchamp-0.1.0beta.6::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.6/vmchamp-linux-amd64
+	source = LICENSE-0.1.0beta.6::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.6/LICENSE
+	source = THIRD-PARTY.md-0.1.0beta.6::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.6/THIRD-PARTY.md
+	source = THIRD-PARTY-GO.txt-0.1.0beta.6::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.6/THIRD-PARTY-GO.txt
+	sha256sums = 85ba38c7a6be9a3d626e81620ce40489f8be4d537a0516da0dd21e65f0723150
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	sha256sums = 99023cfcac8f68bd71cc7ed174fcae69bbfe65c2040c6a729ca27fa7bfe139c2
-	sha256sums = 00e12e0ab342d3adcb85ddaa01c1411059e9293348a76e03e8021c3f875d5b35
+	sha256sums = a1ad93bc6febca709864280333af4cddbf13ca8cbedb2e527fc1cada586cf977
+	sha256sums = 62f758dabbb48a29d3f5f68ebff641dee66e5e7d5d65b0b49cbfd4b17d365bd3
 
 pkgname = vmchamp-bin
