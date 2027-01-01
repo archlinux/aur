@@ -3,20 +3,20 @@
 pkgname=python-vsremote
 _origpkgname=vsremote
 pkgver=0.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Remote execution and frame proxy for VapourSynth'
 arch=('x86_64')
 url='https://github.com/Ichunjo/vs-remote'
 license=('MIT')
 depends=(
     'python'
-    'vapoursynth>=79'
-    'python-vsjetengine>=2.0.0'
-    'python-pyzmq>=27.1.0'
-    'python-msgspec>=0.21.1'
-    'python-cyclopts>=5.2.0'
-    'python-rich>=15.0.0'
-    'python-psutil>=7.0.0'
+    'vapoursynth'
+    'python-vsjetengine'
+    'python-pyzmq'
+    'python-msgspec'
+    'python-cyclopts'
+    'python-rich'
+    'python-psutil'
     # backports-zstd is only required for Python <= 3.13.
 )
 makedepends=(

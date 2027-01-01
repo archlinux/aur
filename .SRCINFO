@@ -1,7 +1,7 @@
 pkgbase = python-vsremote
 	pkgdesc = Remote execution and frame proxy for VapourSynth
 	pkgver = 0.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Ichunjo/vs-remote
 	arch = x86_64
 	license = MIT
@@ -13,13 +13,13 @@ pkgbase = python-vsremote
 	makedepends = python-uv-dynamic-versioning
 	makedepends = rust
 	depends = python
-	depends = vapoursynth>=79
-	depends = python-vsjetengine>=2.0.0
-	depends = python-pyzmq>=27.1.0
-	depends = python-msgspec>=0.21.1
-	depends = python-cyclopts>=5.2.0
-	depends = python-rich>=15.0.0
-	depends = python-psutil>=7.0.0
+	depends = vapoursynth
+	depends = python-vsjetengine
+	depends = python-pyzmq
+	depends = python-msgspec
+	depends = python-cyclopts
+	depends = python-rich
+	depends = python-psutil
 	source = https://files.pythonhosted.org/packages/e8/c6/47730001f37c457b50f62ddd6c03072d8def3a342f902317e2a129563c4a/vsremote-0.7.0.tar.gz
 	sha256sums = 260087f14dc86bea13fe211c47657a419987552acc61df42524f5ef00360cc7c
 
