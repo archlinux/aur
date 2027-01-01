@@ -1,0 +1,26 @@
+pkgbase = uwsm-rs-git
+	pkgdesc = Universal Wayland Session Manager, native Rust port
+	pkgver = r52.18a4a95
+	pkgrel = 1
+	url = https://github.com/ARKye03/uwsm-rs
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = scdoc
+	depends = glibc
+	depends = gcc-libs
+	depends = systemd
+	depends = util-linux
+	optdepends = libnewt: whiptail dialogs
+	optdepends = libnotify: desktop notifications
+	optdepends = fuzzel: uuctl menu
+	optdepends = bemenu: uuctl menu
+	optdepends = wofi: uuctl menu
+	optdepends = tofi: uuctl menu
+	provides = uwsm
+	conflicts = uwsm
+	source = git+https://github.com/ARKye03/uwsm-rs
+	sha256sums = SKIP
+
+pkgname = uwsm-rs-git
