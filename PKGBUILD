@@ -12,7 +12,7 @@ license=('MIT')
 arch=('x86_64' 'aarch64')
 url="https://github.com/${_pkgauthor}/${pkgname}"
 
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 provides=("${_pkgname}")
 makedepends=('rust')
 
