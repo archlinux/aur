@@ -11,7 +11,7 @@ appname="Echo"
 pkgdesc="Just a music player."
 license=('GPL-3.0')
 url="https://github.com/brahmkshatriya/echo"
-pkgrel=1
+pkgrel=2
 pkgver=1.1.1
 arch=('x86_64')
 sha256sums=(
@@ -28,11 +28,7 @@ source=(
     "${appname}-${pkgver}.zip::https://nightly.link/brahmkshatriya/echo/workflows/nightly/main/echo-linux-x64.zip"
     "echo-music-player"
 )
-makedepends=(
-    'git'
-    'bun'
-    'jq'
-)
+makedepends=()
 depends=(
     'sdl3'
 )

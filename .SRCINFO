@@ -1,13 +1,10 @@
 pkgbase = echo-music-player-bin
 	pkgdesc = Just a music player.
 	pkgver = 1.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/brahmkshatriya/echo
 	arch = x86_64
 	license = GPL-3.0
-	makedepends = git
-	makedepends = bun
-	makedepends = jq
 	depends = sdl3
 	provides = echo-music-player
 	conflicts = echo-music-player-git
