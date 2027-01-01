@@ -1,7 +1,7 @@
 # Maintainer: Mahfuz Shaikh <mah3uz@gmail.com>
 
 pkgname=sysman
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='System monitor for Linux: a metrics collector daemon with crash log and history, and a GPUI app'
 arch=('x86_64')
@@ -23,7 +23,7 @@ install=sysman.install
 # makepkg's LTO turns the bundled SQLite into GCC bitcode that Rust's linker cannot read
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('81729f90203b91d46bc427810dc754e099423ff84997b8a823070d76350bf86a')
+sha256sums=('e330ba540457b17115b0dc3b7a02db00c4d7ff8b537c67b30099de88431b8da9')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -34,7 +34,9 @@ prepare() {
 build() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
-  cargo build --frozen --release -p sysmand -p sysman -p sysman-helper
+  cargo build --frozen --release --workspace
+  # the tests in check() leave a sysmanctl with made-up data in target/release
+  install -Dm755 target/release/{sysman,sysmand,sysman-helper,sysmanctl} -t built/
 }
 
 check() {
@@ -45,5 +47,5 @@ check() {
 
 package() {
   cd "$pkgname-$pkgver"
-  dist/stage.sh target/release "$pkgdir" "$pkgname"
+  dist/stage.sh built "$pkgdir" "$pkgname"
 }

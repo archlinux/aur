@@ -1,6 +1,6 @@
 pkgbase = sysman
 	pkgdesc = System monitor for Linux: a metrics collector daemon with crash log and history, and a GPUI app
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/mah3uz/sysman
 	install = sysman.install
@@ -26,7 +26,7 @@ pkgbase = sysman
 	optdepends = nvidia-utils: NVIDIA GPU metrics through NVML
 	optdepends = smartmontools: SATA drive health
 	options = !lto
-	source = sysman-0.3.0.tar.gz::https://github.com/mah3uz/sysman/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 81729f90203b91d46bc427810dc754e099423ff84997b8a823070d76350bf86a
+	source = sysman-0.4.0.tar.gz::https://github.com/mah3uz/sysman/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = e330ba540457b17115b0dc3b7a02db00c4d7ff8b537c67b30099de88431b8da9
 
 pkgname = sysman
