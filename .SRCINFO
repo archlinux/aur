@@ -10,8 +10,8 @@ pkgbase = megazeux
 	depends = libvorbis
 	depends = libpng
 	depends = sdl3
-	source = mzx293dsrc.tar.xz::https://www.digitalmzx.com/download/2975/81478545b5b4b712200648dbd725575aade0876a7b721e85dba0f3d5967f38f6/
-	sha256sums = 81478545b5b4b712200648dbd725575aade0876a7b721e85dba0f3d5967f38f6
+	source = mzx293dsrc.tar.xz::https://www.digitalmzx.com/download/2975/5bbe474fe22e8c70a7da5d3f913d073b57a3d4197ddc3cb8ae76f7cbd5e546ec/
+	sha256sums = 5bbe474fe22e8c70a7da5d3f913d073b57a3d4197ddc3cb8ae76f7cbd5e546ec
 
 pkgname = megazeux
 

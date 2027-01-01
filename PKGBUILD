@@ -21,7 +21,7 @@ _rid=2975
 
 # To get the _sha256sum from upstream, open the link from the table in the step
 # above, and look at the target of the download link in the sidebar on the left.
-_sha256sum=81478545b5b4b712200648dbd725575aade0876a7b721e85dba0f3d5967f38f6
+_sha256sum=5bbe474fe22e8c70a7da5d3f913d073b57a3d4197ddc3cb8ae76f7cbd5e546ec
 # download.php URL: Identifies the download using the Megazeux version.
 #source=("${_filename}::https://www.digitalmzx.com/download.php?latest=src&ver=${pkgver}")
 
