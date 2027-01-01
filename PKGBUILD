@@ -3,7 +3,7 @@
 _name=mktestdocs
 pkgname=python-$_name
 pkgver=0.2.5
-pkgrel=1
+pkgrel=2
 pkgdesc="A tool for testing markdown documentation."
 arch=('any')
 url="https://github.com/koaning/mktestdocs"
@@ -16,12 +16,6 @@ makedepends=('python-setuptools'
 checkdepends=('python-pytest')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 sha256sums=('d2ea054fcfb040cbdc3c2fbbdc8de7acc1c495bc7599ced928e0b5cedffbbe19')
-
-prepare() {
-  cd "$_name-$pkgver"
-  # Use the setuptools version shipped by Arch
-  sed -i '/^requires = /s/"setuptools[<>=!~][^"]*"/"setuptools"/' pyproject.toml
-}
 
 build() {
   cd "$_name-$pkgver"
@@ -36,7 +30,7 @@ check() {
   cd "$_name-$pkgver"
   python -m venv --system-site-packages test-env
   test-env/bin/python -m installer dist/*.whl
-  test-env/bin/python -P -m pytest "${pytest_options[@]}" tests
+  env -u DISPLAY test-env/bin/python -P -m pytest "${pytest_options[@]}" tests
 }
 
 package() {

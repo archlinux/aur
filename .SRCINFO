@@ -1,7 +1,7 @@
 pkgbase = python-mktestdocs
 	pkgdesc = A tool for testing markdown documentation.
 	pkgver = 0.2.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/koaning/mktestdocs
 	arch = any
 	license = MIT
