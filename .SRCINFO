@@ -1,6 +1,6 @@
 pkgbase = ears-llm-bin
 	pkgdesc = OpenAI-compatible transcript clean-up server for ears, backed by llama.cpp
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/dvjn/ears
 	install = ears-llm-bin.install
@@ -9,13 +9,14 @@ pkgbase = ears-llm-bin
 	depends = vulkan-icd-loader
 	depends = gcc-libs
 	depends = glibc
+	depends = ca-certificates
 	optdepends = nvidia-utils: Vulkan driver for NVIDIA GPUs
 	optdepends = vulkan-radeon: Vulkan driver for AMD GPUs
 	optdepends = vulkan-intel: Vulkan driver for Intel GPUs
 	provides = ears-llm
 	conflicts = ears-llm
 	options = !debug
-	source = https://github.com/dvjn/ears/releases/download/v0.7.0/ears-llm-0.7.0-x86_64.tar.gz
-	sha256sums = 5ddbeca23b8c51f10bedf93e00816b32294961437fbc99f60c53e2b52eafd296
+	source = https://github.com/dvjn/ears/releases/download/v0.7.1/ears-llm-0.7.1-x86_64.tar.gz
+	sha256sums = bad47dd43ff6475f548fc36264734f0792ee4a7dd37f1c73236ea9452451f6e4
 
 pkgname = ears-llm-bin
