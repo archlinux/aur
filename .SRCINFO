@@ -1,6 +1,6 @@
 pkgbase = isocast
 	pkgdesc = OBS alternative that records every source as its own file
-	pkgver = 0.0.18
+	pkgver = 0.0.19
 	pkgrel = 1
 	url = https://isocast.xyz
 	arch = x86_64
@@ -36,8 +36,8 @@ pkgbase = isocast
 	depends = vulkan-icd-loader
 	depends = wayland
 	depends = webkitgtk-6.0
-	source = https://github.com/R44VC0RP/isocast/archive/refs/tags/v0.0.18/isocast-0.0.18.tar.gz
-	sha256sums = 3f06d6f69df417c7accb97f2c29af18000e91bf1b5fb08f77fc86f3a6b7456bf
+	source = https://github.com/R44VC0RP/isocast/archive/refs/tags/v0.0.19/isocast-0.0.19.tar.gz
+	sha256sums = c814e65d63ed1f930e76923683fae71c126c800f8bc62ac77791552dc2a4b12e
 
 pkgname = isocast
 	depends = alsa-lib
