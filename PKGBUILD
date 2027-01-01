@@ -2,7 +2,7 @@
 # Maintainer: Bastien 'neitsab' Traverse <neitsab@archlinux.org>
 
 pkgname=incus-compose-bin
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc="Bring the familiar Docker Compose workflow to Incus containers (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -17,10 +17,10 @@ provides=('incus-compose')
 conflicts=('incus-compose' 'incus-compose-git')
 
 source_x86_64=("https://github.com/lxc/incus-compose/releases/download/v$pkgver/incus-compose_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('cf15af8f294ba348c6187fc8423015bd9989dcf926fcdcf61d3010d1794012f7')
+sha256sums_x86_64=('bb8c1e1ac7af41663aec6136b55167c5f824883316c46cbdfd7222fed28412d7')
 
 source_aarch64=("https://github.com/lxc/incus-compose/releases/download/v$pkgver/incus-compose_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('96c4fe3fcaca1c79644e8a5e7e40a1b2fc6894f66595ed1f6e6c185972740a86')
+sha256sums_aarch64=('6329574e0827714ca7b6e4337dbbc2b5d367f95289b5b8d990115ebd513b1767')
 
 package() {
   install -Dm755 "$srcdir/incus-compose" "$pkgdir/usr/bin/incus-compose"
