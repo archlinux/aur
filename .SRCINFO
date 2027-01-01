@@ -1,6 +1,6 @@
 pkgbase = conflux-teams-bin
 	pkgdesc = Unofficial Microsoft Teams client for GNOME (ready-made program)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/wolfanger/conflux
 	arch = x86_64
@@ -27,13 +27,13 @@ pkgbase = conflux-teams-bin
 	optdepends = libpipewire: cameras and screen sharing on Wayland
 	optdepends = libva: hardware video in calls (Intel, AMD; for NVIDIA use conflux-teams)
 	optdepends = xdg-desktop-portal: screen sharing on Wayland
-	provides = conflux-teams=0.3.0
+	provides = conflux-teams=0.4.0
 	conflicts = conflux-teams
 	conflicts = conflux
 	conflicts = conflux-rust
 	options = !strip
 	options = !debug
-	source = https://github.com/wolfanger/conflux/releases/download/v0.3.0/conflux-0.3.0-linux-x86_64.tar.zst
-	sha256sums = eee6476551bd58f589e8d63a8caf71c63958a4f3d5c56e4909b416479f123ac4
+	source = https://github.com/wolfanger/conflux/releases/download/v0.4.0/conflux-0.4.0-linux-x86_64.tar.zst
+	sha256sums = 1f3aaeb35e57ae414ed5f3278725baf40f818fde4628e7d6b682343cede59976
 
 pkgname = conflux-teams-bin
