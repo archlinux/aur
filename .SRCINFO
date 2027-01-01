@@ -1,0 +1,16 @@
+pkgbase = uplink1030-bin
+	pkgdesc = Receive and decode Mode S interrogations on 1030 MHz
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/xoolive/uplink1030
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = uplink1030
+	conflicts = uplink1030
+	source_x86_64 = uplink1030-0.1.0-x86_64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/uplink1030/releases/download/v0.1.0/uplink1030-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = f98c3a8091dbe18b5cc124b1b0c876f9b76e30851f26d37153c60cf7381eb874
+	source_aarch64 = uplink1030-0.1.0-aarch64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/uplink1030/releases/download/v0.1.0/uplink1030-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 40302cb83880687fd9ebdf08e78a1f6dbd65b7046c557efa1951a238e5af201e
+
+pkgname = uplink1030-bin
