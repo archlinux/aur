@@ -1,6 +1,6 @@
 pkgbase = nexus-nm-bin
 	pkgdesc = Keyboard-first TUI and CLI for NetworkManager on Wayland: Wi-Fi, Ethernet, VPN, hotspot and tethering, never as root (prebuilt)
-	pkgver = 2.0.3
+	pkgver = 2.0.4
 	pkgrel = 1
 	url = https://github.com/CPT-Dawn/Nexus
 	arch = x86_64
@@ -14,12 +14,12 @@ pkgbase = nexus-nm-bin
 	optdepends = xdg-utils: open a Portal login page in the browser (xdg-open)
 	optdepends = xdg-terminal-exec: open a terminal from notification actions (else $TERMINAL is used)
 	provides = nexus
-	provides = nexus-nm=2.0.3
+	provides = nexus-nm=2.0.4
 	conflicts = nexus
 	conflicts = nexus-nm
-	source_x86_64 = nexus-2.0.3-x86_64.tar.gz::https://github.com/CPT-Dawn/Nexus/releases/download/v2.0.3/nexus-2.0.3-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 77b3aa3c73760a4c24eb039b4ba2c16069d50410b4d3635e8ff6fe256f6e9d00
-	source_aarch64 = nexus-2.0.3-aarch64.tar.gz::https://github.com/CPT-Dawn/Nexus/releases/download/v2.0.3/nexus-2.0.3-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 177931d04ded3d23a2fe861c50ae3e9cdd1bb00bb245bd0946ec2e067eb25d0d
+	source_x86_64 = nexus-2.0.4-x86_64.tar.gz::https://github.com/CPT-Dawn/Nexus/releases/download/v2.0.4/nexus-2.0.4-x86_64-linux.tar.gz
+	sha256sums_x86_64 = d659aff6adbd869848a304ece9f814c90d80ee387d409a166aa232ce5063d4a9
+	source_aarch64 = nexus-2.0.4-aarch64.tar.gz::https://github.com/CPT-Dawn/Nexus/releases/download/v2.0.4/nexus-2.0.4-aarch64-linux.tar.gz
+	sha256sums_aarch64 = dbdf9d230a9d8e55d8c211a05f8ec8c634630fc922081b61c66ec0664c163c44
 
 pkgname = nexus-nm-bin

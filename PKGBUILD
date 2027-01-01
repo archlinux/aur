@@ -1,6 +1,6 @@
 # Maintainer: CPT Dawn <ping@cptdawn.dev>
 pkgname=nexus-nm-bin
-pkgver=2.0.3
+pkgver=2.0.4
 pkgrel=1
 pkgdesc='Keyboard-first TUI and CLI for NetworkManager on Wayland: Wi-Fi, Ethernet, VPN, hotspot and tethering, never as root (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ provides=('nexus' "nexus-nm=$pkgver")
 conflicts=('nexus' 'nexus-nm')
 source_x86_64=("nexus-$pkgver-x86_64.tar.gz::https://github.com/CPT-Dawn/Nexus/releases/download/v$pkgver/nexus-$pkgver-x86_64-linux.tar.gz")
 source_aarch64=("nexus-$pkgver-aarch64.tar.gz::https://github.com/CPT-Dawn/Nexus/releases/download/v$pkgver/nexus-$pkgver-aarch64-linux.tar.gz")
-sha256sums_x86_64=('77b3aa3c73760a4c24eb039b4ba2c16069d50410b4d3635e8ff6fe256f6e9d00')
-sha256sums_aarch64=('177931d04ded3d23a2fe861c50ae3e9cdd1bb00bb245bd0946ec2e067eb25d0d')
+sha256sums_x86_64=('d659aff6adbd869848a304ece9f814c90d80ee387d409a166aa232ce5063d4a9')
+sha256sums_aarch64=('dbdf9d230a9d8e55d8c211a05f8ec8c634630fc922081b61c66ec0664c163c44')
 
 package() {
   cd "nexus-$pkgver-$CARCH-linux"
