@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-gallery
-pkgver=0.11.4
+pkgver=0.11.5
 pkgrel=1
 pkgdesc="Unofficial Proton Photos and Drive gallery with a native photo and video viewer"
 arch=('x86_64')
@@ -22,7 +22,7 @@ conflicts=('proton-gallery-bin' 'proton-gallery-git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz"
         "basemap-v1.pmtiles::https://github.com/narrrl/proton-rs/releases/download/basemap-v1/basemap-v1.pmtiles")
-sha256sums=('5aba6fe637664f020a3506aeb5c8d812ddb560ec8ec32279845770d17e85b071'
+sha256sums=('4fa0921fcdba91f742bb382a2680b92ea540e48d0c75f8788868d7c171606e50'
             'ce9acab1b7ed7f15b23e2365b1b6a580db79f4bc4421851ee673eff4c920d280')
 _srcname="proton-gallery-$pkgver"
 
