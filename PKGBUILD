@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=BiocHubsShiny
-_pkgver=1.14.0
+_pkgver=1.14.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -33,8 +33,8 @@ optdepends=(
   r-shinytest2
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('74b460b18cdf732dda22112c55aa9ece')
-b2sums=('a1cd9f4236317093214cc316ae97d1250c319aeb99895e2c622c1e016c6d35073373fd9a58f859bf602ec0bc1f54be39e3846daacc5d83527cb1233f8f7cb100')
+md5sums=('15b8cc333aef3a15660361a71ea0f316')
+b2sums=('0ed5b3215f28811f3baa01cc67caa62458c2160719ab09344a318e2bb6cf484ad024a9b4fa56ce5d56c6a421431af55c4cd89f83638a06103a79021d980c1e3e')
 
 build() {
   mkdir build
