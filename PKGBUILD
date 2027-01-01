@@ -2,7 +2,7 @@
 # Contributor: Gyara <laxect39@gmail.com>
 
 pkgname=electron-shogi
-pkgver=1.30.0
+pkgver=1.31.0
 pkgrel=1
 pkgdesc="将棋の GUI アプリです。 コンピューターとの対局や棋譜の編集・検討ができます。"
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('nodejs' 'npm' 'libxcrypt-compat')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/sunfish-shogi/shogihome/archive/v${pkgver//_/-}.tar.gz"
     "ShogiHome.desktop")
 
-sha512sums=('0842810e60bf2882de68f3e38d634dd129a5bdf307372ddb201467bc102f2b2205eb6a8f63a6ba71d85c561557448c06bf939cc6379d8d51405bae881ab6ae76'
+sha512sums=('59d7223110edc234135c493d0a04086c87730f47c41cdc1b41c4ecbfa0eaf3d48eab045acb32eb5e2bb707c58a3752f584e50f6d39265d88c64bf4f6fa7eb82a'
             '42b29819d71c7fc1a67819fb8d1e32652dabb445ba1ae1759584d338383e7fe2ef0c5b934b83c4c0bd0401df0dcba20919b5d2430e52cbfbdafd9a429dffa278')
 
 build() {
