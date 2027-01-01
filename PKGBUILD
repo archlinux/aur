@@ -5,7 +5,7 @@
 _author=RURBAN
 _dist=Net-Ping
 pkgname=perl-${_dist@L}
-pkgver=2.77
+pkgver=2.78
 pkgrel=1
 pkgdesc='check a remote host for reachability'
 arch=('any')
@@ -24,7 +24,7 @@ checkdepends=(
 )
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('280ac87370f553e5fa5dd60e3b5433108b471064a7ee0df784b909a5f2b862c7')
+sha256sums=('71eac637a50a0f0be957694f043526de672083fc63e9c834bd095ef5969cfec6')
 
 build()
 {
