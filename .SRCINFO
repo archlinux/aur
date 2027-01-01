@@ -1,6 +1,6 @@
 pkgbase = amazingmarvin-appimage
 	pkgdesc = Personal productivity app that incorporates principles from behavioral psychology to help you beat procrastination, feel in control and finish your to-do list
-	pkgver = 1.72.1
+	pkgver = 1.73.0
 	pkgrel = 1
 	url = https://amazingmarvin.com/
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = amazingmarvin-appimage
 	depends = zlib
 	depends = hicolor-icon-theme
 	depends = fuse2
-	noextract = amazingmarvin-appimage-1.72.1.AppImage
+	noextract = amazingmarvin-appimage-1.73.0.AppImage
 	options = !strip
-	source_x86_64 = amazingmarvin-appimage-1.72.1.AppImage::https://amazingmarvin.s3.amazonaws.com/Marvin-1.72.1.AppImage
-	sha256sums_x86_64 = 7848af8d945ba4c9746275c0d9bae8e73e76434dcd5dafbba3186cf47ed402d4
+	source_x86_64 = amazingmarvin-appimage-1.73.0.AppImage::https://amazingmarvin.s3.amazonaws.com/Marvin-1.73.0.AppImage
+	sha256sums_x86_64 = 7b1cbf4dbb05e8e1eec619e06b087141f5ff2addb61e27e0cd9bb02deae0f928
 
 pkgname = amazingmarvin-appimage

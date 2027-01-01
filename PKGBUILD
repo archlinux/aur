@@ -4,7 +4,7 @@
 _pkgname=amazingmarvin
 
 pkgname="${_pkgname}"-appimage
-pkgver=1.72.1
+pkgver=1.73.0
 pkgrel=1
 pkgdesc="Personal productivity app that incorporates principles from behavioral psychology to help you beat procrastination, feel in control and finish your to-do list"
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=(!strip)
 _appimage="${pkgname}-${pkgver}.AppImage"
 source_x86_64=("${_appimage}::https://amazingmarvin.s3.amazonaws.com/Marvin-${pkgver}.AppImage")
 noextract=("${_appimage}")
-sha256sums_x86_64=('7848af8d945ba4c9746275c0d9bae8e73e76434dcd5dafbba3186cf47ed402d4')
+sha256sums_x86_64=('7b1cbf4dbb05e8e1eec619e06b087141f5ff2addb61e27e0cd9bb02deae0f928')
 
 prepare() {
     chmod +x "${_appimage}"
