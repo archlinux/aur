@@ -18,7 +18,7 @@ license=('MIT')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${pkgver}-linux-${arch[0]}.tar.gz")
 sha256sums_x86_64=('8e70bef40c519da78ea948e8b41d2229d7ffb385deff926b55bf1f09d2874007')
