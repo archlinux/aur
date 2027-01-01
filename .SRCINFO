@@ -1,6 +1,6 @@
 pkgbase = backintime-gnome
 	pkgdesc = Native GNOME (GTK4 + libadwaita) frontend for Back In Time
-	pkgver = 0.7.1
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/gnacho/backintime-gnome
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = backintime-gnome
 	optdepends = backintime: D-Bus service helper for udev-based schedules
 	optdepends = cronie: cron-based automatic backups
 	optdepends = gocryptfs: encrypted profiles, where the engine supports them
-	source = backintime-gnome-ba5faceb6d6aa598c983f486146826e3ed982ad3.tar.gz::https://github.com/gnacho/backintime-gnome/archive/ba5faceb6d6aa598c983f486146826e3ed982ad3.tar.gz
-	sha256sums = 6a5861af969ad212253dd47138497d601ffb6079371a2fa5fb2719bafa01ed0c
+	source = backintime-gnome-bd39a43d12ef61c79375c421c24b6d8b5226d8df.tar.gz::https://github.com/gnacho/backintime-gnome/archive/bd39a43d12ef61c79375c421c24b6d8b5226d8df.tar.gz
+	sha256sums = 310fb1d981034480bc0c2b4b2767c812ca75f15d3d69f1f81de75e956b3949a4
 
 pkgname = backintime-gnome
