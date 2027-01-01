@@ -1,8 +1,8 @@
 # Maintainer: Ichi-Kawaii <https://github.com/Ichi-Kawaii>
 # Made from packaging/aur/PKGBUILD.in in the esseFiN repository for each release.
 pkgname=essefin-bin
-pkgver=0.1.2beta
-_version=0.1.2-beta
+pkgver=0.1.3beta
+_version=0.1.3-beta
 pkgrel=1
 pkgdesc='A native Jellyfin client in Material style, playing with mpv'
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('essefin')
 # It comes stripped, and there is nothing to make a debug package from.
 options=('!strip' '!debug')
 source=("$url/releases/download/v$_version/essefin-$_version-linux-x86_64.tar.gz")
-sha256sums=('ea0614eb805712b158de2526845cf6abdf99c7bb7997a85d0b6d09a7a063e4f4')
+sha256sums=('383183fe9dfd6948b64d3018a3b754f761f7f099c64e1111d1a9b04185d9dc79')
 
 package() {
   cd "essefin-$_version-linux-x86_64"
