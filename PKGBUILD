@@ -27,7 +27,7 @@ _zig_build() {
 
 pkgver() {
   cd trapezist
-  git describe --long --tags --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
+  _zig_build version | sed 's/-//g'
 }
 
 prepare() {
