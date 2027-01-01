@@ -2,7 +2,7 @@
 
 pkgname=duckstation-git
 _pkgname=duckstation
-pkgver=0.1.r13473.g7bb58f6f2
+pkgver=0.1.r13512.g743facc61
 pkgdesc='A Sony PlayStation (PSX) emulator, focusing on playability, speed, and long-term maintainability (git version)'
 pkgrel=1
 arch=(x86_64 aarch64)
@@ -143,8 +143,8 @@ prepare() {
 
     # Arch's soundtouch package builds only the C++ SoundTouch library, not the
     # SoundTouchDLL C wrapper DuckStation includes. Generate a header-only shim
-    # that maps the soundtouch_* C API onto the C++ class; the replacement
-    # header belongs under src/util, which the upstream target already includes.
+    # that maps the soundtouch_* C API onto the C++ class. The same definitions
+    # are compiled into a private shared library for DuckStation's runtime loader.
     install -d "$srcdir/duckstation/src/soundtouch"
     cat > "$srcdir/duckstation/src/soundtouch/SoundTouchDLL.h" <<'EOF'
 // Compatibility shim mapping the SoundTouchDLL C API onto the C++ SoundTouch
@@ -280,6 +280,13 @@ build() {
         -DCMAKE_PREFIX_PATH="$srcdir/deps/usr" \
         -Wno-dev
     ninja -C build
+
+    # DuckStation resolves the C wrapper with dlopen(), so inline definitions
+    # alone cannot provide its symbols. Export them from a private library that
+    # links to Arch's C++ SoundTouch library.
+    sed -e '/^#pragma once$/d' -e 's/^static inline /extern "C" /' duckstation/src/soundtouch/SoundTouchDLL.h |
+        clang++ ${CPPFLAGS} ${CXXFLAGS} ${LDFLAGS} -fuse-ld=lld -x c++ -fPIC -shared - \
+            -Wl,-soname,libsoundtouch.so.2 -lSoundTouch -o build/bin/libsoundtouch.so.2
 }
 
 package() {
