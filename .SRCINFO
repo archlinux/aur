@@ -1,6 +1,6 @@
 pkgbase = git-wipe
 	pkgdesc = Wipe out merged local branches and worktrees
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/noirbizarre/git-wipe
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = git-wipe
 	replaces = git-synchronizer
 	options = !lto
 	options = !debug
-	source = git-wipe-0.11.0.tar.gz::https://github.com/noirbizarre/git-wipe/releases/download/0.11.0/git-wipe-0.11.0.tar.gz
-	sha256sums = 522d782f6ab7b9534db7d39b649935f402616061a5d43b1d5680f09d3d066ba0
+	source = git-wipe-0.12.0.tar.gz::https://github.com/noirbizarre/git-wipe/releases/download/0.12.0/git-wipe-0.12.0.tar.gz
+	sha256sums = f65b33fbfba07812e9ca2913ce3313b30b389b290854138700dbcb642b5e22ef
 
 pkgname = git-wipe

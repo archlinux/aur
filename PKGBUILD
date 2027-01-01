@@ -1,10 +1,10 @@
 # Maintainer: Axel Haustant <noirbizarre@gmail.com>
 #
-# Source package. `0.11.0` and `522d782f6ab7b9534db7d39b649935f402616061a5d43b1d5680f09d3d066ba0` are substituted by
+# Source package. `0.12.0` and `f65b33fbfba07812e9ca2913ce3313b30b389b290854138700dbcb642b5e22ef` are substituted by
 # .github/workflows/aur.yaml from the published release assets.
 
 pkgname=git-wipe
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Wipe out merged local branches and worktrees"
 arch=('x86_64' 'aarch64')
@@ -30,7 +30,7 @@ conflicts=('git-synchronizer')
 replaces=('git-synchronizer')
 # The project tags without a `v` prefix, so the tag in the URL is `$pkgver`.
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('522d782f6ab7b9534db7d39b649935f402616061a5d43b1d5680f09d3d066ba0')
+sha256sums=('f65b33fbfba07812e9ca2913ce3313b30b389b290854138700dbcb642b5e22ef')
 
 prepare() {
 	cd "$pkgname-$pkgver"
