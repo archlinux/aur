@@ -1,7 +1,7 @@
 # Maintainer: AlphaJack <alphajack at tuta dot io>
 
 pkgname="webtrees"
-pkgver=2.2.8
+pkgver=2.2.9
 pkgrel=1
 pkgdesc="The web’s leading online collaborative genealogy application"
 url="https://webtrees.net/"
@@ -10,7 +10,7 @@ arch=("any")
 depends=("php" "php-gd" "php-intl")
 optdepends=("php-sqlite: sqlite3 database support")
 source=("$pkgname-$pkgver.zip::https://github.com/fisharebest/webtrees/releases/download/$pkgver/$pkgname-$pkgver.zip")
-b2sums=('7f0d73586550fd9d119a4013b8dba4bdb0a6de1ece48fafa0b64bb18392722b339f57b43f16b2d248a403d830d46e52a5920dae3aac30bd8c658456fe983f5d4')
+b2sums=('2a5aa433726e4710b4310b0c1489ae2467db46087ffd28a500b2589070652fa61793bf9f7e9ee70ea581e34d34f592130966f10e8ccd95c0c6c2a93e08067775')
 options=("!strip")
 
 package(){
