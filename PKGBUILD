@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=celda
-_pkgver=1.30.1
+_pkgver=1.30.3
 pkgname=r-${_pkgname,,}
-pkgver=1.30.1
+pkgver=1.30.3
 pkgrel=1
 pkgdesc='CEllular Latent Dirichlet Allocation'
 arch=('x86_64')
@@ -59,7 +59,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('fec581b57d4bb82a974ea8ba163b7d7a936ac3e94a0b21b2d0483011c50d804a')
+sha256sums=('b4738bb3e7666fe180000048279004e7ebbdc19d2bd8879c27e36c374a672d40')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
