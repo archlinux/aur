@@ -1,9 +1,9 @@
 pkgbase = osgrep
 	pkgdesc = Local grep-like semantic search tool for your codebase
 	pkgver = 0.5.16
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/Ryandonofrio3/osgrep
-	arch = any
+	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
