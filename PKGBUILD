@@ -4,7 +4,7 @@ pkgname=pollen-git
 _repo=pollen
 pkgver=0.1.0.r1102.g6e0cd62d3
 pkgrel=1
-pkgdesc='A Wayland desktop for Linux'
+pkgdesc="A Linux desktop that's easy to learn and yours to shape"
 arch=('x86_64' 'aarch64')
 url='https://github.com/noctalia-dev/pollen'
 license=('MIT')
@@ -18,7 +18,7 @@ depends=(
   'libwireplumber' 'libxcb' 'libxcrypt' 'libxcursor' 'libxkbcommon' 'libxml2' 'md4c' 'mesa'
   'pam' 'pango' 'pipewire' 'pixman' 'polkit' 'sdbus-cpp' 'shared-mime-info' 'systemd-libs'
   'tomlplusplus' 'ttf-font' 'udisks2' 'wayland' 'wireplumber' 'wlroots0.20' 'xcb-util-wm'
-  'xdg-desktop-portal' 'xorg-xwayland' 'xz'
+  'xdg-desktop-portal' 'xdg-desktop-portal-gtk' 'xorg-xwayland' 'xz'
 )
 makedepends=('git' 'meson' 'nlohmann-json' 'stb' 'wayland-protocols')
 optdepends=(

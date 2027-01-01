@@ -1,5 +1,5 @@
 pkgbase = pollen-git
-	pkgdesc = A Wayland desktop for Linux
+	pkgdesc = A Linux desktop that's easy to learn and yours to shape
 	pkgver = 0.1.0.r1102.g6e0cd62d3
 	pkgrel = 1
 	url = https://github.com/noctalia-dev/pollen
@@ -72,6 +72,7 @@ pkgbase = pollen-git
 	depends = wlroots0.20
 	depends = xcb-util-wm
 	depends = xdg-desktop-portal
+	depends = xdg-desktop-portal-gtk
 	depends = xorg-xwayland
 	depends = xz
 	optdepends = kitty: terminal opened by the default shortcut
