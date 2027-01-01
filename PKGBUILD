@@ -5,7 +5,7 @@ _pkgname=sqd
 pkgname=${_pkgname}-bin
 pkgdesc="A SQL-like document editor"
 
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,9 +25,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[1]}.tar.gz")
 sha256sums=('ba79e97fd7bbdfb2c0bb81aa55cb9965ae264f417bd7048605f3ce4437b9d3ff'
-            'bdb0922061a3c17daa947c18315053202401c007ddffbe2f57f565d1ba42aa93')
-sha256sums_x86_64=('4a463c0f6fb58dafd7f7ec4ad80e50320f463e196e3d19a09c42ffecc8ba0147')
-sha256sums_aarch64=('4d19ac627b38212166f48689bb7e18938ab2cc2266f78c357338210500fc3994')
+            'fe37241e4453aab0393b1a35d11ee8f91f310de28fc2adc204e121d41552d565')
+sha256sums_x86_64=('5779abe7f131efa5fd1a5b9f89426a488a2d00ef94379aefc49e348e977bbae4')
+sha256sums_aarch64=('df7123b9723b6d1fe3a9259d176a10eabd946685768cd82116b3ea06e3d4bb90')
 
 
 package() {
