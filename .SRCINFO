@@ -1,6 +1,6 @@
 pkgbase = xdg-desktop-portal-gtk4-bin
 	pkgdesc = GTK4 backend for xdg-desktop-portal (prebuilt release binary)
-	pkgver = 1.7.1
+	pkgver = 1.7.2
 	pkgrel = 1
 	url = https://github.com/JohnRTitor/xdg-desktop-portal-gtk4
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = xdg-desktop-portal-gtk4-bin
 	conflicts = xdg-desktop-portal-gtk4-printfix
 	options = !strip
 	options = !debug
-	source = xdg-desktop-portal-gtk4-bin-1.7.1.tar.gz::https://github.com/JohnRTitor/xdg-desktop-portal-gtk4/releases/download/v1.7.1/xdg-desktop-portal-gtk4-linux-x86_64.tar.gz
-	source = xdg-desktop-portal-gtk4-1.7.1.tar.gz::https://github.com/JohnRTitor/xdg-desktop-portal-gtk4/releases/download/v1.7.1/xdg-desktop-portal-gtk4-1.7.1.tar.gz
-	sha256sums = 6577b79ff3067ba1c427de34f47c05752fe34978134c61f820b6ecde7ced4369
-	sha256sums = 4af3ff01656be97919f05c116fb40dcb791fee5e2699e2a7ddd64739eb021aaa
+	source = xdg-desktop-portal-gtk4-bin-1.7.2.tar.gz::https://github.com/JohnRTitor/xdg-desktop-portal-gtk4/releases/download/v1.7.2/xdg-desktop-portal-gtk4-linux-x86_64.tar.gz
+	source = xdg-desktop-portal-gtk4-1.7.2.tar.gz::https://github.com/JohnRTitor/xdg-desktop-portal-gtk4/releases/download/v1.7.2/xdg-desktop-portal-gtk4-1.7.2.tar.gz
+	sha256sums = d8c9795709339e97aafc7bd5869d8a7ceca3ff4b473e08975ef980bd27f61883
+	sha256sums = bf750d067b23cf1b167bf6d8a1c520bfe442a2c2ebf8e899c19c96dd7024f1cf
 
 pkgname = xdg-desktop-portal-gtk4-bin
