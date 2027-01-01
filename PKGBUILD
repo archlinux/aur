@@ -3,7 +3,7 @@ maintaner="Milkii Brewster <milkii on Freenode IRC>"
 _pkgname=poly.lv2
 pkgname=$_pkgname-git
 pkgdesc="A collection of LV2 plugins designed for modular / eurorack style use."
-pkgver=r22.6f3ae80
+pkgver=r23.54ddc06
 pkgrel=1
 arch=(x86_64)
 url="https://github.com/polyeffects/PolyLV2"
@@ -31,19 +31,18 @@ prepare() {
 build() {
   cd "$pkgname"
   for d in */; do
-    cd "$d" && make && cd ..
+    [[ -f "$d/Makefile" ]] || continue
+    (cd "$d" && make)
   done
 }
 
 package() {
   cd "$pkgname"
-  for d in */; do
-    cd "$d"
-    find . -type 'f' | grep -v "build" | xargs rm
-    cp -r build/* .
-    rm -rf build
-    cd ..
-  done
   mkdir -p "$pkgdir/usr/lib/lv2/"
-  cp -r * "$pkgdir/usr/lib/lv2/"
+  for d in */; do
+    [[ -d "$d/build" ]] || continue
+    local bundle="${d%/}"
+    install -dm755 "$pkgdir/usr/lib/lv2/$bundle"
+    cp -a "$d/build/." "$pkgdir/usr/lib/lv2/$bundle/"
+  done
 }
