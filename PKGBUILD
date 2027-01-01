@@ -2,7 +2,7 @@
 # Maintainer: Snowdream Tech <snowdreamtech@qq.com>
 
 pkgname='unipkg-bin'
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='UniPkg is a fast, flexible, and enterprise-grade Golang CLI application and foundational template.'
 url='https://github.com/snowdreamtech/unipkg'
@@ -12,16 +12,16 @@ provides=('unipkg')
 conflicts=('unipkg')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/snowdreamtech/unipkg/releases/download/v${pkgver}/unipkg_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('e03122cba589416be5f7f7ed9c55ea10e57034eefc76a8eb6c4e036608fd8d0a')
+sha256sums_aarch64=('f75d5c86c6ac4f43dc3a87735af10cc052c2141ce1991123a40756b29bd88787')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/snowdreamtech/unipkg/releases/download/v${pkgver}/unipkg_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('5bbcad253a4e2e232e670b42d10f13d704264db323ebdfbb16d74be75833c3e6')
+sha256sums_armv7h=('7d1b9cbd23e295af5ff9007aea7e5f854934aed8bdc9289cc3fe32eef230caa6')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/snowdreamtech/unipkg/releases/download/v${pkgver}/unipkg_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('435654f5f1fdc44e3d59b5c81c7aaa0672b439ab9c36c50b094ed8944b5bdc61')
+sha256sums_i686=('4c046f365c0ce0353b4dd3e1b2dd2ef4528e8fc00bc0eac61fb565ca4b50b37e')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/snowdreamtech/unipkg/releases/download/v${pkgver}/unipkg_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('8b8cc3df44a2122d339c177fd5b3a2a02966d3f615b82517d7bcfe8e91490724')
+sha256sums_x86_64=('a2f5b74aa6f55d78ceb982330de9e22ea6cde22514835ca10d72b3f95da0283d')
 
 package() {
   # bin
