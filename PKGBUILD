@@ -2,7 +2,7 @@
 # Contributor: 糯米狐 <nuomihu@archlinux>
 
 pkgname=upmix-core-bin
-pkgver=2.0.8
+pkgver=2.0.9
 pkgrel=1
 pkgdesc="Stereo to 5.1 upmixer: Electron GUI (liquid glass, Material You) + CLI/TUI, HTDemucs (prebuilt)"
 arch=('x86_64')
@@ -70,8 +70,8 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/gensui-fuga/upmix-core/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  '9bddfbe53fe844163967d583ca4130c711718498d5c85cfac87ba2c6ee1c2a5d'
-  'cc64ac51bdef8b1ebf0bd4c8eb9a3f120a644bcad4b9482f0c848250575834b6'
+  'ee4959e7a463bf0b807c5050dc9064f9905a76bcce5317d514115dd202ed1b8b'
+  '9ed447d9401bdcfae1132686329a81e46cf4dcb8c2f1e29231712105b6c47787'
   '55aadbacf89b539c4f086c608a0f21129a0ce0c09285447e2eb356d37017bf0d'
 )
 
