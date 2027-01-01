@@ -1,7 +1,7 @@
 # Maintainer: KlapkiSzatana
 pkgname=budget-app-bin
 _pkgname=budget-app
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="Zarządzanie Budżetem Domowym"
 arch=('x86_64')
@@ -13,7 +13,7 @@ replaces=("${_pkgname}")
 options=('!strip' '!debug')
 
 source=("https://github.com/KlapkiSzatana/budget-app/releases/download/v${pkgver}/BudgetApp_linux.tar.gz")
-sha256sums=('8c6d30d9eeec75d231cbc0066e1504a875a8b6e4b4f812aed743db646cb491e5')
+sha256sums=('d0c4fd8076432e1262483b1ec55bc0fa098b2a09c29fb2eb8195dcb70e69c2d7')
 
 package() {
     cd "$srcdir/linux-package"
