@@ -3,12 +3,12 @@
 pkgname=elio-bin
 _pkgname=elio
 pkgver=1.16.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Snappy, batteries-included terminal file manager with rich previews, inline images, bulk actions, and trash support (prebuilt binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/elio-fm/elio'
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'hicolor-icon-theme')
+depends=('libgcc' 'glibc' 'hicolor-icon-theme')
 provides=("${_pkgname}=${pkgver}")
 conflicts=('elio')
 optdepends=(
