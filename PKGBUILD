@@ -2,7 +2,7 @@
 
 pkgname=conflux-teams
 _name=conflux
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 _webrtc=webrtc-89d790b
 pkgdesc='Unofficial Microsoft Teams client for GNOME'
@@ -56,7 +56,7 @@ conflicts=('conflux' 'conflux-rust')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$_webrtc-linux-x64.zip::https://github.com/livekit/rust-sdks/releases/download/$_webrtc/webrtc-linux-x64-release.zip")
-sha256sums=('e78771922bb739b2bd79b0dabd90d12ae54986a587a4b31af3073ff0ee793513'
+sha256sums=('e0e1a430450a14e835d0cd8496a587ef28607f16c6c9746b7935e3583f83eac8'
             'b167adad5291cea0e4d66a0454d9d52d2ad714e6b0ed70f4410317d3ebde70c5')
 
 # The folder of CUDA, if it is installed
