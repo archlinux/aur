@@ -1,7 +1,7 @@
 # Generated from KBUILD.kl by maur; do not edit by hand.
 # Maintainer: s-k <aur at kzhrv most-common gtld>
 pkgname=maur-bin
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Sandboxed Arch Linux multi-forge package orchestrator powered by kline (prebuilt binary)'
 arch=('x86_64')
@@ -28,7 +28,7 @@ options=(
   '!strip'
 )
 source=("maur-${pkgver}-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v${pkgver}/maur-${pkgver}-x86_64-linux.tar.zst")
-sha256sums=('5026e37ceff914085652b6942c33a4d4f061d9bdaaa1ad2b89de78af493e6052')
+sha256sums=('ef4797110cafa58c5044c3bf0cf1812124214ec71e823027b49727d73c3684e0')
 xdata=(
   'tangled.feedback.title=package-feedback'
   'tangled.feedback.uri=at://did:plc:3tcizpueamveln3ehzpy77s3/org.tangled.track.ticket/1'

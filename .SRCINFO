@@ -1,6 +1,6 @@
 pkgbase = maur-bin
 	pkgdesc = Sandboxed Arch Linux multi-forge package orchestrator powered by kline (prebuilt binary)
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://tangled.org/kzhrv.tngl.sh/maur
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = maur-bin
 	optdepends = kline: standalone CLI for static plan verification (kline check/verify/diff) and authoring KBUILD.kl recipes
 	optdepends = maur-tangled: decentralized Tangled discovery, provenance, and publishing
 	optdepends = aur-diff-check: AI-assisted Jev/OpenRouter diff triage during maur review
-	provides = maur=0.2.2
+	provides = maur=0.2.3
 	conflicts = maur
 	options = !debug
 	options = !strip
-	source = maur-0.2.2-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v0.2.2/maur-0.2.2-x86_64-linux.tar.zst
-	sha256sums = 5026e37ceff914085652b6942c33a4d4f061d9bdaaa1ad2b89de78af493e6052
+	source = maur-0.2.3-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v0.2.3/maur-0.2.3-x86_64-linux.tar.zst
+	sha256sums = ef4797110cafa58c5044c3bf0cf1812124214ec71e823027b49727d73c3684e0
 
 pkgname = maur-bin

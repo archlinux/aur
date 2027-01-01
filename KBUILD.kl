@@ -11,7 +11,7 @@
 
 meta {
   name        = "maur-bin"
-  version     = "0.2.2"
+  version     = "0.2.3"
   release     = 1
   maintainer  = "s-k <aur at kzhrv most-common gtld>"
   description = "Sandboxed Arch Linux multi-forge package orchestrator powered by kline (prebuilt binary)"
@@ -32,13 +32,13 @@ meta {
     "maur-tangled: decentralized Tangled discovery, provenance, and publishing",
     "aur-diff-check: AI-assisted Jev/OpenRouter diff triage during maur review"
   ]
-  provides    = ["maur=0.2.2"]
+  provides    = ["maur=0.2.3"]
   conflicts   = ["maur"]
   options     = ["!debug", "!strip"]
   sources     = [
-    "maur-0.2.2-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v0.2.2/maur-0.2.2-x86_64-linux.tar.zst"
+    "maur-0.2.3-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v0.2.3/maur-0.2.3-x86_64-linux.tar.zst"
   ]
-  sha256sums  = ["5026e37ceff914085652b6942c33a4d4f061d9bdaaa1ad2b89de78af493e6052"]
+  sha256sums  = ["ef4797110cafa58c5044c3bf0cf1812124214ec71e823027b49727d73c3684e0"]
   feedback_title = "package-feedback"
   feedback_uri = "at://did:plc:3tcizpueamveln3ehzpy77s3/org.tangled.track.ticket/1"
 }
