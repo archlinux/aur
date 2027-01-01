@@ -3,7 +3,7 @@
 # Maintainer: Daniele Fucini <dfucini [at] gmail [dot] com>
 
 pkgname=update-notify
-pkgver=3.14
+pkgver=3.15
 pkgrel=1
 pkgdesc='Desktop notifications for pending repo and AUR updates'
 arch=('any')
@@ -20,7 +20,7 @@ optdepends=('aurutils: to check AUR packages in the local repo for updates'
             'git-monitor: to check git repos for updates')
 source=("git+$url?signed#tag=$pkgver")
 validpgpkeys=('7E12BC1FF3B6EDB2CD8053EB981A2B2A3BBF5514')
-sha256sums=('7aac1487f4f9cd3c353962fc350a032f393f3eb89c06a2aedeb9ec269d06caa6')
+sha256sums=('6e4a7aed4491215fd52d8865ff62f833c43e4727a58e3d48213e3e2efb4044c9')
 
 check()
 {
