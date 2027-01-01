@@ -17,7 +17,7 @@ license=('MIT')
 provides=("ollama")
 conflicts=("ollama")
 
-depends=("glibc" "gcc-libs")
+depends=("glibc" "libgcc")
 optdepends=("ollama-cuda12: NVIDIA GPU Support"
             "ollama-cuda13: NVIDIA GPU Support"
             "ollama-vulkan: GPU Support")
