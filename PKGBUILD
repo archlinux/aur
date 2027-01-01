@@ -2,7 +2,7 @@
 
 pkgname=freq
 pkgver=0.9.2
-pkgrel=1
+pkgrel=2
 pkgdesc='A tool for counting frequency of items and showing related statistics, like `sort | uniq -c | sort -rn` but better'
 url='https://github.com/ryancdotorg/freq'
 license=(
@@ -15,8 +15,9 @@ makedepends=(
     'cargo'
 )
 depends=(
-    'gcc-libs'
     'glibc'
+    'libgcc'
+    'xz'
 )
 arch=(
     'x86_64'
