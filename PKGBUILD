@@ -3,7 +3,7 @@
 _pkgauthor=jdx
 _pkgname=hk
 pkgname=${_pkgname}-bin
-pkgver=2.19.0
+pkgver=2.20.0
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="Git hooks and project lints"
@@ -22,9 +22,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}-unknown-linux-gnu.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}-unknown-linux-gnu.tar.gz")
 sha256sums=('4580e1e27578e6fb28a76385413b4504b3b57d88b75f634a87d3b42c4eb6a459'
-            '16c02924c85fd39b7830995695af389bf494b1060e207a737b63d7717c176851')
-sha256sums_x86_64=('3ce40379a3889c7b8459dc68d6f266619c92367c277564543511fe1ae0dc7e07')
-sha256sums_aarch64=('5b16a2f265e81d4e14646822481cda86762af649575f4686dd056d0c1db96d9a')
+            '25cdd034252d2e533a730a816c4ce628311f4e4e8b70b209c26ea0d87d5e061d')
+sha256sums_x86_64=('cb725f60196130667a3345a16ecbb9fbfe2c0cac0d1febf5dfc5c6cfaf8eaef2')
+sha256sums_aarch64=('b2495e12a4cd8d163d1b98f3b6f530e2a3829fbfddf110aea0d2345f661bb93e')
 
 
 package() {
