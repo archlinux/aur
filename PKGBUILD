@@ -13,7 +13,7 @@
 #   ENABLE_AVX=1 makepkg -si
 
 pkgname=lightpanda
-pkgver=1.0.11
+pkgver=1.0.12
 pkgrel=1
 pkgdesc="Headless browser designed for AI and automation - 11x faster than Chrome, 9x less memory"
 arch=('x86_64' 'aarch64')
@@ -24,14 +24,14 @@ makedepends=('zig>=0.17.0' 'rust' 'git')
 options=(!debug !lto)
 
 # Versions from .github/actions/install/action.yml at the ${pkgver} tag.
-_zig_v8=v0.6.6
+_zig_v8=v0.6.7
 _v8=15.5.35.13
 _v8_from_source=${LIGHTPANDA_V8_FROM_SOURCE:-0}
 
 source=("lightpanda_${pkgver}.tar.gz::https://github.com/lightpanda-io/browser/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('098e6eb0f8df07c4eefe4f65bd48b08a0c82f7bc3708170eb2cbd4f3dcd109a3')
-sha256sums_x86_64=('14f2791ac63005c1343e302c3bce0b04a5c70f00d1652f7b536c1accb8ed4e84')
-sha256sums_aarch64=('f194e6c7815ec3377857dc90c95382b1c34628c18eec4738ccb386d3e747b79f')
+sha256sums=('972e328d63b56fcc24fb6569d60193b179743e94d1c40e4e0995a29af0f44bd6')
+sha256sums_x86_64=('0a7f8df1a48d36dc5e2c24dcd5dc03c099f56114f689572efcb53f724eb480bc')
+sha256sums_aarch64=('fe6b68fc979474821a83ab4863d01624aef50b9c797d85e888067756d79fba90')
 
 if [[ $_v8_from_source == 1 ]]; then
 	makedepends+=('python')
