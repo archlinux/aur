@@ -1,4 +1,55 @@
+# These hooks run as root inside pacman, never by hand and never in a session of their own.
+# They do little on purpose: stop, clear a failed state, restart. They delete nothing, and
+# change no enable link, because pacman also runs the removal hooks when `friday` and
+# `friday-git` replace each other. Everything that touches a user's session is best effort:
+# no logind or no user manager (a chroot, a container) means there is nothing to do, and a
+# miss must never fail an install, an upgrade or a removal.
+_friday_units="friday-linux-daemon.service friday-local-ai.service friday-llama.service friday-recall.service friday-clips.service friday-wake.service friday-session-save.service friday-session-save.timer"
+
+# <command...>: run it once for every logged-in user, in that user's own session.
+_friday_each_user() {
+  local uid user
+  command -v loginctl >/dev/null 2>&1 && command -v runuser >/dev/null 2>&1 || return 0
+  for uid in $(loginctl list-users --no-legend 2>/dev/null | awk '{print $1}'); do
+    [ "$uid" -ge 1000 ] 2>/dev/null || continue
+    user=$(id -nu "$uid" 2>/dev/null) || continue
+    [ -S "/run/user/$uid/bus" ] || continue
+    timeout -k 5 30 runuser -u "$user" -- env XDG_RUNTIME_DIR="/run/user/$uid" \
+      DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$@" >/dev/null 2>&1 || true
+  done
+}
+
+# <restart|keep>: clear a failed daemon for every logged-in user, and with "restart" also
+# restart it when it is enabled or running (an install; an upgrade restarts itself when idle).
+_friday_revive() {
+  _friday_each_user sh -c 'systemctl --user reset-failed friday-linux-daemon.service
+    if [ "$1" = restart ] && { systemctl --user is-enabled --quiet friday-linux-daemon.service \
+        || systemctl --user is-active --quiet friday-linux-daemon.service; }; then
+      systemctl --user restart friday-linux-daemon.service
+    fi' sh "$1"
+}
+
+# Start FRIDAY Shell again for every logged-in user whose shell pre_remove stopped (a package
+# that replaces this one runs the removal hook first). The marker is a file in the user's own
+# runtime dir (gone at logout), emptied here rather than deleted; the shell starts as that user,
+# with the session variables Hyprland imported into the user manager, and no marker means a
+# shell that was not running, which stays off.
+_friday_restart_shell() {
+  _friday_each_user sh -c 'flag="$XDG_RUNTIME_DIR/friday-shell-restart"
+    [ -s "$flag" ] || exit 0
+    : >"$flag"
+    for v in $(systemctl --user show-environment | grep -E "^(WAYLAND_DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|NIRI_SOCKET|XDG_CURRENT_DESKTOP|XDG_SESSION_TYPE)=[A-Za-z0-9_./:@-]*$"); do
+      export "$v"
+    done
+    [ -n "${WAYLAND_DISPLAY:-}${NIRI_SOCKET:-}" ] || exit 0
+    setsid -f friday shell start </dev/null'
+}
+
 post_install() {
+  # A daemon left over from an earlier removal, or one that failed, comes back cleanly now
+  # instead of staying "failed" until `friday doctor --fix`.
+  _friday_revive restart
+  _friday_restart_shell
   cat <<'MSG'
 ==> FRIDAY is installed. As your desktop user (not root):
       systemctl --user enable --now friday-linux-daemon
@@ -15,9 +66,27 @@ MSG
 }
 
 post_upgrade() {
+  # The daemon restarts itself when idle; a failed one may start again by its own Restart policy.
+  _friday_revive keep
+  _friday_restart_shell
   echo "==> FRIDAY restarts itself within a minute when idle (or: systemctl --user restart friday-linux-daemon)"
 }
 
+# Before the files go: stop FRIDAY for whoever is logged in (the daemon and its units, then
+# FRIDAY Shell), so nothing runs from files that are gone. A package that replaces this one
+# restarts the daemon if it is still enabled, and the shell if it was running (the marker below).
+pre_remove() {
+  # shellcheck disable=SC2086
+  _friday_each_user sh -c 'pidfile="$XDG_RUNTIME_DIR/friday-shell-$(id -u).pid"
+    if [ -f "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null; then echo 1 >"$XDG_RUNTIME_DIR/friday-shell-restart"; fi
+    systemctl --user stop "$@"; friday shell stop' sh $_friday_units
+}
+
 post_remove() {
-  echo "==> Your settings and answers stay in ~/.config/friday and ~/.local/state/friday."
+  echo "==> FRIDAY is removed. Your settings and answers stay in ~/.config/friday and ~/.local/state/friday."
+  echo "    Left in place, because FRIDAY OS's installer wrote them and no package owns them (delete by hand if you want them gone):"
+  echo "      /etc/sysctl.d/90-friday-file-watchers.conf  /etc/sysctl.d/99-friday-sysctl.conf"
+  echo "      /etc/ssh/sshd_config.d/10-friday.conf (the debug-access ssh drop-in, if present)"
+  echo "      /usr/share/plymouth/themes/friday  /usr/share/friday/dots-hyprland"
+  echo "    The daemon's enable link /etc/systemd/user/default.target.wants/friday-linux-daemon.service may dangle; it is harmless."
 }
