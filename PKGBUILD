@@ -1,7 +1,7 @@
 # Maintainer: mdmrk <mariodavo.20@gmail.com>
 
 pkgname=cineo-bin
-pkgver=1.13.7
+pkgver=1.13.8
 pkgrel=1
 pkgdesc="Native media center for Stremio-protocol addons (prebuilt release)"
 arch=('x86_64')
@@ -31,9 +31,9 @@ source=(
   'cineo.desktop'
 )
 sha256sums=(
-  'b804c1a4eb937b482e7b58835067b8a6afbeeea6f4edaab25ef74a289b9481c5'
+  'a6bba2bf96751a73f7745438a82c6b5f2af9eef6ae040daa154e05e778c0cf4e'
   '9a06cfd88c63d0a4e19406806f9edf568bac413e01f8206d4a5cfaa520562ea9'
-  '57f1d39c6e44cc10489f0c4e32783bc6f481fd994b8a98a652fc292bd52e0a54'
+  '1adbcebaacdbedb3e934158bdee7084fbbc64ad84932537bc482cc1259af6750'
   '43c5ee6450e42cc7b7d79dece751bbc8400b7720b7fb8a7537ee8e01c370b460'
 )
 
