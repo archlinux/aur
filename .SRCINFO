@@ -1,0 +1,26 @@
+pkgbase = sdr-gpd
+	pkgdesc = Terminal receiver for RTL-SDR and bladeRF radios: a daemon that detects, tunes and captures, and its client
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/goabonga/sdr-gpd
+	install = sdr-gpd.install
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = pkgconf
+	makedepends = toml11
+	depends = ctui>=0.2.0
+	depends = ncurses
+	depends = json-c
+	depends = rtl-sdr
+	depends = bladerf
+	depends = systemd-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = ttf-nerd-fonts-symbols: Powerline glyphs of the tab and status bars
+	options = !debug
+	source = sdr-gpd-0.2.0.tar.gz::https://github.com/goabonga/sdr-gpd/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 54959f0a5fe3ee168b72e0ca63bf83e70ce335d9799bfe9511ce7627b4b42828
+
+pkgname = sdr-gpd

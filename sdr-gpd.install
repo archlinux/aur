@@ -1,0 +1,36 @@
+# Package hooks run as root: never choose or impersonate a session user.
+# The service, its account (sysusers.d) and the udev rules of the bladeRF
+# boards are installed under /usr/lib and picked up by the systemd hooks;
+# nothing is enabled or started here.
+post_install() {
+  cat <<'MSG'
+==> sdr-gpd installed. The daemon runs as the sdr-gpd account that the
+    package creates, which may open the RTL-SDR dongles (group rtlsdr) and
+    the bladeRF boards (group sdr-gpd). As root, start it:
+      systemctl enable --now sdr-daemon
+    and for each user of sdr, so that it may use the daemon's socket in
+    /run/sdr-gpd and read the captures in /var/lib/sdr-gpd/captures:
+      usermod -aG sdr-gpd <user>
+    then log in again and run: sdr
+    A receiver that was plugged in before the installation must be
+    unplugged and plugged in again. sdr-gpd only receives.
+MSG
+}
+
+post_upgrade() {
+  cat <<'MSG'
+==> A running daemon keeps the previous version until it is restarted:
+      systemctl try-restart sdr-daemon
+MSG
+}
+
+pre_remove() {
+  systemctl disable --now sdr-daemon.service 2>/dev/null || true
+}
+
+post_remove() {
+  cat <<'MSG'
+==> The user and group sdr-gpd and the captures in /var/lib/sdr-gpd are
+    kept: remove them by hand if you do not need them.
+MSG
+}
