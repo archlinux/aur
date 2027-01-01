@@ -1,6 +1,6 @@
 pkgbase = ossec-hids-local
 	pkgdesc = Open Source Host-based Intrusion Detection System - Standalone
-	pkgver = 4.6.0
+	pkgver = 4.6.1
 	pkgrel = 1
 	url = https://www.ossec.net/
 	install = ossec-hids-local.install
@@ -31,9 +31,9 @@ pkgbase = ossec-hids-local
 	backup = var/lib/ossec-hids/rules/local_rules.xml
 	source = ossec-hids.config
 	source = ossec-hids.logrotate
-	source = https://github.com/ossec/ossec-hids/archive/refs/tags/4.6.0.tar.gz
+	source = https://github.com/ossec/ossec-hids/archive/refs/tags/4.6.1.tar.gz
 	sha256sums = 0bec7dcff9c899f075d9cc5ad158ca2cb3776ee39bbd52767feba9f73e0d42e6
 	sha256sums = 077a1382f5b1b07854007dd8525011c30566ac8d52db421d3723218ab747d34b
-	sha256sums = 02920b473e9be35dd65a3218678a08766f0cd67bddfc748d94dacd75aae3d44b
+	sha256sums = 28ebd73ffd7ee571585d2bf3fe77dcea214d8c930bd253247072898b9f83b5ab
 
 pkgname = ossec-hids-local
