@@ -1,6 +1,6 @@
 pkgbase = perl-dancer2
 	pkgdesc = Lightweight yet powerful web application framework
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://metacpan.org/dist/Dancer2
 	arch = any
@@ -77,7 +77,7 @@ pkgbase = perl-dancer2
 	optdepends = perl-url-encode-xs
 	optdepends = perl-yaml-libyaml
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/C/CR/CROMEDOME/Dancer2-2.3.0.tar.gz
-	sha256sums = 4764563277d667a757070483ec69aa2241555d405e6308252e3ffefe11645e7b
+	source = https://cpan.metacpan.org/authors/id/B/BI/BIGPRESH/Dancer2-2.3.1.tar.gz
+	sha256sums = 7c445e7f8eff768846c50d8a471e64da66a757b29dfb7138626b29cb90574c9b
 
 pkgname = perl-dancer2

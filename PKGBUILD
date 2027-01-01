@@ -2,10 +2,10 @@
 # Contributor: Kars Wang <jaklsy AT gmail.com>
 # Contributor: camb
 
-_author=CROMEDOME
+_author=BIGPRESH
 _dist=Dancer2
 pkgname=perl-${_dist@L}
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 pkgdesc='Lightweight yet powerful web application framework'
 arch=('any')
@@ -95,7 +95,7 @@ optdepends=(
 )
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('4764563277d667a757070483ec69aa2241555d405e6308252e3ffefe11645e7b')
+sha256sums=('7c445e7f8eff768846c50d8a471e64da66a757b29dfb7138626b29cb90574c9b')
 
 build()
 {
