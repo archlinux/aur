@@ -1,6 +1,6 @@
 pkgbase = open-audioctl-driver-razer
 	pkgdesc = Razer audio devices (V4 HID/BLE, FOTA) driver for open-audioctl
-	pkgver = 1.1.2
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/open-audioctl/driver-razer
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = open-audioctl-driver-razer
 	depends = open-audioctl
 	depends = hidapi
 	depends = openssl
-	source = open-audioctl-driver-razer-1.1.2.tar.gz::https://github.com/open-audioctl/driver-razer/releases/download/v1.1.2/open-audioctl-driver-razer-1.1.2.tar.gz
-	sha256sums = 27617a4d5aaa8c0fba3e15325baf88214bca0c459f31c7500772f3ade6f89522
+	source = open-audioctl-driver-razer-1.2.0.tar.gz::https://github.com/open-audioctl/driver-razer/releases/download/v1.2.0/open-audioctl-driver-razer-1.2.0.tar.gz
+	sha256sums = da4a208f045b34843979516a5a2f1642c292ed5e7f7be7bedd9f7d72776eea98
 
 pkgname = open-audioctl-driver-razer
