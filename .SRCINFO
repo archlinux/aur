@@ -1,12 +1,12 @@
 pkgbase = runapp
 	pkgdesc = Application runner for Linux desktop environments that integrate with systemd
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/c4rlo/runapp
 	arch = x86_64
 	license = MIT
 	depends = systemd-libs
-	source = https://github.com/c4rlo/runapp/archive/0.5.1.tar.gz
-	sha256sums = 516175aabfa660750ffac166a08d9be5db1577240e04f06faac836564041d3fc
+	source = https://github.com/c4rlo/runapp/archive/0.6.0.tar.gz
+	sha256sums = debe4fa0f87c548cee8cf593135d7d5074d473ed952d82cf5110b2da14cf05ba
 
 pkgname = runapp
