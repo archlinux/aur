@@ -1,7 +1,7 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 # Contributor: jooch <jooch at gmx dot com>
 pkgname=universal-gcode-sender
-pkgver=2.1.30
+pkgver=2.1.31
 pkgrel=1
 pkgdesc="Java based GRBL compatible cross-platform G-Code sender"
 arch=(x86_64 aarch64 i686 riscv64)
@@ -15,7 +15,7 @@ options=(!debug)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/winder/Universal-G-Code-Sender/archive/v${pkgver}.tar.gz"
 	"universal-gcode-sender.desktop"
 	"ugs_logo_square.svg")
-sha256sums=('497c6da4f7f95be876eb272daa5a52cd8ac92d2f01db6bbdd33358d746888062'
+sha256sums=('c1f70065cca71125d3a19b22d6250a8b8b04658d2b03d24ecb6814e39f7ca859'
             'ed983858d354d707b0df5985dc75a5099241575bb76f44ad51574d062189af1e'
             '821f25d7fb74e6fc831a05d3220e1a70561833f725cd43b8566854ca05290d9a')
 
