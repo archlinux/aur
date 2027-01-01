@@ -17,8 +17,8 @@
 # 里已提示用 pacman 升级。
 
 pkgname=facadecode-bin
-pkgver=0.1.1
-pkgrel=2
+pkgver=0.1.2
+pkgrel=1
 pkgdesc='High-performance agent collaboration framework: CLI plus MCP server for running and coordinating coding agents'
 arch=('x86_64' 'aarch64')
 url='https://github.com/y5ez3g/facadecode'
@@ -33,8 +33,8 @@ optdepends=(
 source_x86_64=("facade-framework-${pkgver}-linux-x64.tar.gz::${url}/releases/download/framework/${pkgver}/facade-framework-linux-x64.tar.gz")
 source_aarch64=("facade-framework-${pkgver}-linux-arm64.tar.gz::${url}/releases/download/framework/${pkgver}/facade-framework-linux-arm64.tar.gz")
 # 两个架构的 sha256 与 release 附件 SHA256SUMS 中对应行一致。
-sha256sums_x86_64=('ce66361cdbed8d240c579d19ff93cdf25fc6b37313c8c669eb88f48ba55994e5')
-sha256sums_aarch64=('7dc629fe865c44b414ebe04feca7a25179f65991355c920ac7c3f6b1b2dd51c8')
+sha256sums_x86_64=('daba52fe37894185aa9143b5b216d15e6c5040edf50956c1ffef4b49b61f6c3c')
+sha256sums_aarch64=('11355ac810c1769cedfe5fce4df65a557b484532060ce7db387a07de90db1800')
 
 prepare() {
   local _version
