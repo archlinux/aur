@@ -17,7 +17,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/planetscale/cli/archive
 sha256sums=('7d5ee0fdd77a0157219f8b490cd57cf1617bf2e073cf010c5a1249c0001f51e3')
 
 build() {
-  local _commit _date
+  local _commit _date _shell
   # Extracts commit id and commit time from source tarball
   _commit=$(gzip -cd "${pkgname}-${pkgver}.tar.gz" | git get-tar-commit-id)
   _date=$(TZ=UTC tar -tvzf "${pkgname}-${pkgver}.tar.gz" --full-time |
@@ -32,6 +32,10 @@ build() {
     -ldflags "-X main.version=${pkgver} -X main.commit=${_commit::8} -X main.date=${_date} \
       -linkmode external -extldflags \"${LDFLAGS}\"" \
     .
+
+  for _shell in bash zsh fish; do
+    ./pscale completion "${_shell}" > "pscale.${_shell}"
+  done
 }
 
 check() {
@@ -41,5 +45,8 @@ check() {
 
 package() {
   cd "cli-${pkgver}/cmd/pscale"
-  install -Dm755 pscale -t ${pkgdir}/usr/bin/
+  install -Dm755 pscale -t "${pkgdir}/usr/bin/"
+  install -Dm644 pscale.bash "${pkgdir}/usr/share/bash-completion/completions/pscale"
+  install -Dm644 pscale.zsh "${pkgdir}/usr/share/zsh/site-functions/_pscale"
+  install -Dm644 pscale.fish -t "${pkgdir}/usr/share/fish/vendor_completions.d/"
 }
