@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <aur@esd.cc>
 
 pkgname=vigil-bin
-pkgver=1.29.1
+pkgver=1.29.2
 pkgrel=1
 pkgdesc="an open-source Status Page you can host on your infrastructure, used to monitor all your servers and apps, and visible to your users"
 arch=("x86_64")
@@ -15,7 +15,7 @@ source=('vigil.service'
         "${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/v${pkgver}-x86_64.tar.gz")
 b2sums=('3b41259b10286d3fb0374378a9cbae0a55f215b34014e9b0376850f92f675ef24a5d7b61ae166d5d9d88cec5d7dd7c2c0fad9b24f3fbd5f1a2ec9652bddf2f2b'
         '7f55d74bc16d49529e463b6c95a3e741a3aa4795918e1f3da30b3d9ca37d9312634394182563760361389d8b0af31e5aac5220193124767719ab2e5c6929abeb'
-        '1fd7db83da730badfe13697dfe8a8cb4057c948a82d43ca5558afad685cb0f6f71ad4c0aa186fcb4ee60e04b9fb93cd971d84cd7c37ef633498ecc26ecc6557a')
+        'dc4788e8b9c54cca2d4f2802db9affa17c15996d1996249e06af5223720d1a242e9b51442ca9e8d8464ee84b36784d28853f981b1eaea150375a438fcc39eb22')
 install=vigil-bin.install
 
 prepare() {
