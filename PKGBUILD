@@ -31,7 +31,7 @@ pkgname=(
   nephrite-vmsr-helper
   nephrite-{base,desktop,emulators-full,full}
 )
-pkgver=0.7.3
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="A fork of QEMU, the generic and open source machine emulator and virtualizer"
 arch=(x86_64)
@@ -140,11 +140,11 @@ source=(
   nephrite-ga.conf
   99-nephrite-guest-agent.rules
 )
-sha512sums=('be522d16f2b50bc63ffe736189d84b3bdd3c86f738037dcf817e4762d6624e2f1ae3507369d70272fb66062a3060ea29017844ca5eed956284884d3325d324f4'
+sha512sums=('b3f1c548724e374a04eaa908261cce769fcf61e4fb602d0052f5afa0a3540a5b1ce282cdf26aa5196ec7b601f48deb0521cbf055d2b0a1c2dedbe7ac8b59d140'
             '7b412ffa5dcda47b0a4ec9e2c5e5e1d9eaaaf0a087b7ea3ead3e706ba4c9cafb919beadd088a0299b6f7aab753b81a5eafb545b4842ee5f26646d16544dd02a7'
             '2f05da2f8f4a0b4ba2af2b1b191b6ac09d05a998dabc849805334ec0d7e479656a778c4e30fb840484d0f66d5ac87cdba09b7d0fab2f2eee29f0a4b3b4c52181'
             'b9baac812dbe9b9154b6123e5d69f5d82c572e714255694ef0ead990e08ebe2c5721102b29bce9ab2fc6e126465c3a887a94e58fcb708c993e9bbcb1a3fb7924')
-b2sums=('d3f6173b12c189a97b35399bf1a016214d4bf1a3ecd64eab013cef313e268ff8bd7c42226adcca2ea4c3b9a0ab33341d65777df5aba9f4d78c4adbfbc76d71b6'
+b2sums=('4e529775ce704913c62b7bfc3c2aae6fe89ea4cef8f613d3cb8140d2f0685baba2b201a043d3424bfa9f10b8ce977564ea853bde2aad1f4def39d3e5b30833f7'
         'b1eca364aa60f130ff5e649f5d004d3fcb75356d3421a4542efdfc410d39b40d9434d15e1dd7bbdbd315cb72b5290d3ea5f77f9c41961a5601cd28ef7bbe72e8'
         'dccdcf35b9636802aa136414e96c16a110f25586539d0f7432f4d1135654e81c525d8e6975ea3cb43d0a5865118699fc2861acc10f7edb7a06be91e95b6ade88'
         '6200f483136aaa27a3ddefde1e8122a512ad1047127a97ba4b76cc6faee086a4cdb0de0e7d37ca85990950c1dfdafd460af8898e1815bdf0212bc2b05bd91433')
@@ -181,7 +181,7 @@ _nephrite_system_deps=(
 )
 
 _nephrite_full_optdepends=(
-  'nephrite-user-static: for static user mode emulation of QEMU targets'
+  'nephrite-user-static: for static user mode emulation of Nephrite targets'
   'samba: for SMB/CIFS server support'
 )
 
@@ -214,7 +214,7 @@ _nephrite_desktop_optdepends=(
   'nephrite-system-xtensa: for Xtensa system emulator'
   'nephrite-tests: for Nephrite tests'
   'nephrite-tools: for Nephrite tools'
-  'nephrite-user: for user mode emulation of QEMU targets'
+  'nephrite-user: for user mode emulation of Nephrite targets'
 )
 
 _nephrite_base_optdepends=(
@@ -255,7 +255,7 @@ _nephrite_base_optdepends=(
   'nephrite-ui-sdl: for SDL UI driver'
   'nephrite-ui-spice-app: for spice app UI driver'
   'nephrite-ui-spice-core: for spice core UI driver'
-  'nephrite-user: for user mode emulation of QEMU targets'
+  'nephrite-user: for user mode emulation of Nephrite targets'
   'nephrite-vhost-user-gpu: for vhost-user-gpu display device'
 )
 
@@ -387,7 +387,7 @@ package_nephrite-common() {
   # install static binaries
   meson install -C build-static --destdir "$pkgdir"
   install -vdm 755 "$pkgdir/usr/lib/binfmt.d/"
-  $pkgbase-$pkgver/scripts/qemu-binfmt-conf.sh "${binfmt_conf_options[@]}"
+  $pkgbase-$pkgver/scripts/nephrite-binfmt-conf.sh "${binfmt_conf_options[@]}"
 
   # rename static binaries to prevent name conflicts
   for _src in "$pkgdir/usr/bin/$pkgbase-"*; do
@@ -402,7 +402,7 @@ package_nephrite-common() {
   meson install -C build --destdir "$pkgdir"
 
   install -vdm 755 "$pkgdir/usr/lib/binfmt.d/"
-  $pkgbase-$pkgver/scripts/qemu-binfmt-conf.sh "${binfmt_conf_options[@]}"
+  $pkgbase-$pkgver/scripts/nephrite-binfmt-conf.sh "${binfmt_conf_options[@]}"
 
   install -vDm 644 bridge.conf -t "$pkgdir/etc/$pkgbase/"
   install -vDm 644 $pkgbase-$pkgver/$pkgbase.sasl "$pkgdir/etc/sasl2/$pkgbase.conf"
@@ -596,7 +596,7 @@ package_nephrite-common() {
     _pick nephrite-user-binfmt usr/lib/binfmt.d/*.conf
 
     _pick nephrite-vhost-user-gpu usr/lib/nephrite/nephrite-vhost-user-gpu
-    _pick nephrite-vhost-user-gpu usr/share/nephrite/vhost-user/50-qemu-gpu.json
+    _pick nephrite-vhost-user-gpu usr/share/nephrite/vhost-user/50-nephrite-gpu.json
 
     if [[ -e usr/bin/nephrite-vmsr-helper ]]; then
       _pick nephrite-vmsr-helper usr/bin/nephrite-vmsr-helper
@@ -731,7 +731,7 @@ package_nephrite-guest-agent() {
   install -vDm 644 $pkgbase-$pkgver/contrib/systemd/$pkgname.service -t "$pkgdir/usr/lib/systemd/system/"
   install -vDm 644 99-$pkgname.rules -t "$pkgdir/usr/lib/udev/rules.d/"
   install -vDm 644 $pkgbase-ga.conf -t "$pkgdir/etc/$pkgbase/"
-  install -vDm 755 $pkgbase-$pkgver/scripts/qemu-guest-agent/fsfreeze-hook -t "$pkgdir/etc/$pkgbase/"
+  install -vDm 755 $pkgbase-$pkgver/scripts/nephrite-guest-agent/fsfreeze-hook -t "$pkgdir/etc/$pkgbase/"
   install -vdm 755 "$pkgdir/etc/$pkgbase/fsfreeze-hook.d"
   _install_licenses
 }

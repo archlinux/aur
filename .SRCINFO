@@ -1,6 +1,6 @@
 pkgbase = nephrite
 	pkgdesc = A fork of QEMU, the generic and open source machine emulator and virtualizer
-	pkgver = 0.7.3
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/Nephrite-Project/Nephrite
 	arch = x86_64
@@ -93,15 +93,15 @@ pkgbase = nephrite
 	makedepends = zlib
 	makedepends = zlib-static
 	makedepends = zstd
-	source = https://github.com/Nephrite-Project/Nephrite/releases/download/v0.7.3/nephrite-0.7.3.tar.xz
+	source = https://github.com/Nephrite-Project/Nephrite/releases/download/v0.8.0/nephrite-0.8.0.tar.xz
 	source = bridge.conf
 	source = nephrite-ga.conf
 	source = 99-nephrite-guest-agent.rules
-	sha512sums = be522d16f2b50bc63ffe736189d84b3bdd3c86f738037dcf817e4762d6624e2f1ae3507369d70272fb66062a3060ea29017844ca5eed956284884d3325d324f4
+	sha512sums = b3f1c548724e374a04eaa908261cce769fcf61e4fb602d0052f5afa0a3540a5b1ce282cdf26aa5196ec7b601f48deb0521cbf055d2b0a1c2dedbe7ac8b59d140
 	sha512sums = 7b412ffa5dcda47b0a4ec9e2c5e5e1d9eaaaf0a087b7ea3ead3e706ba4c9cafb919beadd088a0299b6f7aab753b81a5eafb545b4842ee5f26646d16544dd02a7
 	sha512sums = 2f05da2f8f4a0b4ba2af2b1b191b6ac09d05a998dabc849805334ec0d7e479656a778c4e30fb840484d0f66d5ac87cdba09b7d0fab2f2eee29f0a4b3b4c52181
 	sha512sums = b9baac812dbe9b9154b6123e5d69f5d82c572e714255694ef0ead990e08ebe2c5721102b29bce9ab2fc6e126465c3a887a94e58fcb708c993e9bbcb1a3fb7924
-	b2sums = d3f6173b12c189a97b35399bf1a016214d4bf1a3ecd64eab013cef313e268ff8bd7c42226adcca2ea4c3b9a0ab33341d65777df5aba9f4d78c4adbfbc76d71b6
+	b2sums = 4e529775ce704913c62b7bfc3c2aae6fe89ea4cef8f613d3cb8140d2f0685baba2b201a043d3424bfa9f10b8ce977564ea853bde2aad1f4def39d3e5b30833f7
 	b2sums = b1eca364aa60f130ff5e649f5d004d3fcb75356d3421a4542efdfc410d39b40d9434d15e1dd7bbdbd315cb72b5290d3ea5f77f9c41961a5601cd28ef7bbe72e8
 	b2sums = dccdcf35b9636802aa136414e96c16a110f25586539d0f7432f4d1135654e81c525d8e6975ea3cb43d0a5865118699fc2861acc10f7edb7a06be91e95b6ade88
 	b2sums = 6200f483136aaa27a3ddefde1e8122a512ad1047127a97ba4b76cc6faee086a4cdb0de0e7d37ca85990950c1dfdafd460af8898e1815bdf0212bc2b05bd91433
@@ -123,7 +123,7 @@ pkgname = nephrite-audio-alsa
 	depends = alsa-lib
 	depends = libasound.so
 	depends = glibc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-audio-dbus
 	pkgdesc = Nephrite D-Bus audio driver
@@ -133,7 +133,7 @@ pkgname = nephrite-audio-dbus
 	depends = libgobject-2.0.so
 	depends = libglib-2.0.so
 	depends = glibc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-audio-jack
 	pkgdesc = Nephrite JACK audio driver
@@ -141,12 +141,12 @@ pkgname = nephrite-audio-jack
 	depends = jack
 	depends = libgcc
 	depends = libjack.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-audio-oss
 	pkgdesc = Nephrite OSS audio driver
 	depends = glibc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-audio-pa
 	pkgdesc = Nephrite PulseAudio audio driver
@@ -154,26 +154,26 @@ pkgname = nephrite-audio-pa
 	depends = libgcc
 	depends = libpulse
 	depends = libpulse.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-audio-pipewire
 	pkgdesc = Nephrite PipeWire audio driver
 	depends = glibc
 	depends = libpipewire
 	depends = libpipewire-0.3.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-audio-sdl
 	pkgdesc = Nephrite SDL audio driver
 	depends = glibc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = sdl2
 
 pkgname = nephrite-audio-spice
 	pkgdesc = Nephrite spice audio driver
 	depends = glibc
-	depends = nephrite-common=0.7.3-1
-	depends = nephrite-ui-spice-core=0.7.3-1
+	depends = nephrite-common=0.8.0-1
+	depends = nephrite-ui-spice-core=0.8.0-1
 	depends = spice
 	depends = libspice-server.so
 
@@ -183,28 +183,28 @@ pkgname = nephrite-block-curl
 	depends = libcurl.so
 	depends = glibc
 	depends = libgcc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-block-dmg
 	pkgdesc = Nephrite DMG block driver
 	depends = bzip2
 	depends = libbz2.so
 	depends = glibc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-block-iscsi
 	pkgdesc = Nephrite iSCSI block driver
 	depends = glibc
 	depends = libgcc
 	depends = libiscsi
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-block-nfs
 	pkgdesc = Nephrite NFS block driver
 	depends = glibc
 	depends = libgcc
 	depends = libnfs
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-block-ssh
 	pkgdesc = Nephrite SSH block driver
@@ -212,7 +212,7 @@ pkgname = nephrite-block-ssh
 	depends = libgcc
 	depends = libssh
 	depends = libssh.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-chardev-baum
 	pkgdesc = Nephrite Baum chardev driver
@@ -220,13 +220,13 @@ pkgname = nephrite-chardev-baum
 	depends = libbrlapi.so
 	depends = glibc
 	depends = libgcc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-chardev-spice
 	pkgdesc = Nephrite spice chardev driver
 	depends = glibc
-	depends = nephrite-common=0.7.3-1
-	depends = nephrite-ui-spice-core=0.7.3-1
+	depends = nephrite-common=0.8.0-1
+	depends = nephrite-ui-spice-core=0.8.0-1
 	depends = spice
 	depends = libspice-server.so
 
@@ -256,8 +256,8 @@ pkgname = nephrite-hw-display-qxl
 	depends = pixman
 	depends = libgcc
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
-	depends = nephrite-ui-spice-core=0.7.3-1
+	depends = nephrite-common=0.8.0-1
+	depends = nephrite-ui-spice-core=0.8.0-1
 	depends = spice
 	depends = libspice-server.so
 
@@ -267,13 +267,13 @@ pkgname = nephrite-hw-display-virtio-gpu
 	depends = libgcc
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-display-virtio-gpu-gl
 	pkgdesc = Nephrite virtio-gpu-gl display device
 	depends = glibc
 	depends = libgcc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = virglrenderer
 
 pkgname = nephrite-hw-display-virtio-gpu-rutabaga
@@ -282,43 +282,43 @@ pkgname = nephrite-hw-display-virtio-gpu-rutabaga
 	depends = pixman
 	depends = libgcc
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rutabaga-ffi
 
 pkgname = nephrite-hw-display-virtio-gpu-pci
 	pkgdesc = Nephrite virtio-gpu-pci display device
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-display-virtio-gpu-pci-gl
 	pkgdesc = Nephrite virtio-gpu-pci-gl display device
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-display-virtio-gpu-pci-rutabaga
 	pkgdesc = Nephrite virtio-gpu-pci-rutabaga display device
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-display-virtio-vga
 	pkgdesc = Nephrite virtio-vga display device
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-display-virtio-vga-gl
 	pkgdesc = Nephrite virtio-vga-gl display device
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-display-virtio-vga-rutabaga
 	pkgdesc = Nephrite virtio-vga-rutabaga display device
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-s390x-virtio-gpu-ccw
 	pkgdesc = Nephrite s390x-virtio-gpu-ccw display device
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-uefi-vars
 	pkgdesc = Nephrite UEFI vars handling
 	depends = glibc
 	depends = gnutls
 	depends = libgcc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-usb-host
 	pkgdesc = Nephrite USB host device
@@ -326,13 +326,13 @@ pkgname = nephrite-hw-usb-host
 	depends = libgcc
 	depends = libusb
 	depends = libusb-1.0.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-hw-usb-redirect
 	pkgdesc = Nephrite usbredir device
 	depends = glibc
 	depends = libgcc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = usbredir
 
 pkgname = nephrite-hw-usb-smartcard
@@ -342,7 +342,7 @@ pkgname = nephrite-hw-usb-smartcard
 	depends = libgcc
 	depends = libglib-2.0.so
 	depends = glibc
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-img
 	pkgdesc = Nephrite tooling for manipulating disk images
@@ -381,7 +381,7 @@ pkgname = nephrite-pr-helper
 	depends = libnuma.so
 	depends = pam
 	depends = libpam.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = systemd-libs
 
 pkgname = nephrite-system-aarch64
@@ -420,7 +420,7 @@ pkgname = nephrite-system-aarch64
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -468,14 +468,14 @@ pkgname = nephrite-system-alpha
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
 	depends = zlib
 	depends = zstd
 	depends = libzstd.so
-	depends = nephrite-system-alpha-firmware=0.7.3-1
+	depends = nephrite-system-alpha-firmware=0.8.0-1
 	depends = systemd-libs
 	depends = libudev.so
 
@@ -515,7 +515,7 @@ pkgname = nephrite-system-arm
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -523,7 +523,7 @@ pkgname = nephrite-system-arm
 	depends = zstd
 	depends = libzstd.so
 	depends = dtc
-	depends = nephrite-system-arm-firmware=0.7.3-1
+	depends = nephrite-system-arm-firmware=0.8.0-1
 	depends = systemd-libs
 	depends = libudev.so
 
@@ -563,7 +563,7 @@ pkgname = nephrite-system-avr
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -607,7 +607,7 @@ pkgname = nephrite-system-hexagon
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -652,14 +652,14 @@ pkgname = nephrite-system-hppa
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
 	depends = zlib
 	depends = zstd
 	depends = libzstd.so
-	depends = nephrite-system-hppa-firmware=0.7.3-1
+	depends = nephrite-system-hppa-firmware=0.8.0-1
 	depends = systemd-libs
 	depends = libudev.so
 
@@ -699,7 +699,7 @@ pkgname = nephrite-system-loongarch64
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -745,7 +745,7 @@ pkgname = nephrite-system-m68k
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -789,7 +789,7 @@ pkgname = nephrite-system-microblaze
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -797,7 +797,7 @@ pkgname = nephrite-system-microblaze
 	depends = zstd
 	depends = libzstd.so
 	depends = dtc
-	depends = nephrite-system-microblaze-firmware=0.7.3-1
+	depends = nephrite-system-microblaze-firmware=0.8.0-1
 
 pkgname = nephrite-system-mips
 	pkgdesc = Nephrite system emulator for MIPS
@@ -835,7 +835,7 @@ pkgname = nephrite-system-mips
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -882,7 +882,7 @@ pkgname = nephrite-system-or1k
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -928,7 +928,7 @@ pkgname = nephrite-system-ppc
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -936,7 +936,7 @@ pkgname = nephrite-system-ppc
 	depends = zstd
 	depends = libzstd.so
 	depends = dtc
-	depends = nephrite-system-ppc-firmware=0.7.3-1
+	depends = nephrite-system-ppc-firmware=0.8.0-1
 	depends = systemd-libs
 	depends = libudev.so
 
@@ -976,7 +976,7 @@ pkgname = nephrite-system-riscv
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -985,7 +985,7 @@ pkgname = nephrite-system-riscv
 	depends = libzstd.so
 	depends = dtc
 	depends = edk2-riscv64
-	depends = nephrite-system-riscv-firmware=0.7.3-1
+	depends = nephrite-system-riscv-firmware=0.8.0-1
 	depends = systemd-libs
 	depends = libudev.so
 
@@ -1025,7 +1025,7 @@ pkgname = nephrite-system-rx
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -1070,14 +1070,14 @@ pkgname = nephrite-system-s390x
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
 	depends = zlib
 	depends = zstd
 	depends = libzstd.so
-	depends = nephrite-system-s390x-firmware=0.7.3-1
+	depends = nephrite-system-s390x-firmware=0.8.0-1
 	depends = systemd-libs
 	depends = libudev.so
 
@@ -1117,7 +1117,7 @@ pkgname = nephrite-system-sh4
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -1163,14 +1163,14 @@ pkgname = nephrite-system-sparc
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
 	depends = zlib
 	depends = zstd
 	depends = libzstd.so
-	depends = nephrite-system-sparc-firmware=0.7.3-1
+	depends = nephrite-system-sparc-firmware=0.8.0-1
 	depends = systemd-libs
 	depends = libudev.so
 
@@ -1210,7 +1210,7 @@ pkgname = nephrite-system-tricore
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -1254,7 +1254,7 @@ pkgname = nephrite-system-x86
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -1265,7 +1265,7 @@ pkgname = nephrite-system-x86
 	depends = edk2-ovmf
 	depends = libcbor
 	depends = libcbor.so
-	depends = nephrite-system-x86-firmware=0.7.3-1
+	depends = nephrite-system-x86-firmware=0.8.0-1
 	depends = systemd-libs
 	depends = libudev.so
 
@@ -1305,7 +1305,7 @@ pkgname = nephrite-system-xtensa
 	depends = libpam.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = rdma-core
 	depends = snappy
 	depends = vde2
@@ -1354,7 +1354,7 @@ pkgname = nephrite-system-x86-firmware
 
 pkgname = nephrite-tests
 	pkgdesc = Nephrite tests
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-tools
 	pkgdesc = Nephrite tools
@@ -1368,7 +1368,7 @@ pkgname = nephrite-tools
 	depends = libxkbcommon
 	depends = libxkbcommon.so
 	depends = python
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-ui-curses
 	pkgdesc = Nephrite curses UI driver
@@ -1378,7 +1378,7 @@ pkgname = nephrite-ui-curses
 	depends = glibc
 	depends = ncurses
 	depends = libncursesw.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-ui-dbus
 	pkgdesc = Nephrite D-Bus UI driver
@@ -1391,7 +1391,7 @@ pkgname = nephrite-ui-dbus
 	depends = libepoxy
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-ui-egl-headless
 	pkgdesc = Nephrite EGL headless UI driver
@@ -1400,8 +1400,8 @@ pkgname = nephrite-ui-egl-headless
 	depends = libepoxy.so
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
-	depends = nephrite-ui-opengl=0.7.3-1
+	depends = nephrite-common=0.8.0-1
+	depends = nephrite-ui-opengl=0.8.0-1
 
 pkgname = nephrite-ui-gtk
 	pkgdesc = Nephrite GTK UI driver
@@ -1420,7 +1420,7 @@ pkgname = nephrite-ui-gtk
 	depends = libx11
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = nephrite-ui-opengl
 	depends = vte3
 	depends = libvte-2.91.so
@@ -1435,7 +1435,7 @@ pkgname = nephrite-ui-opengl
 	depends = mesa
 	depends = pixman
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-ui-sdl
 	pkgdesc = Nephrite SDL UI driver
@@ -1446,7 +1446,7 @@ pkgname = nephrite-ui-sdl
 	depends = pixman
 	depends = libepoxy
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = sdl2_image
 	depends = sdl2
 
@@ -1456,9 +1456,9 @@ pkgname = nephrite-ui-spice-app
 	depends = libgio-2.0.so
 	depends = libglib-2.0.so
 	depends = glibc
-	depends = nephrite-common=0.7.3-1
-	depends = nephrite-chardev-spice=0.7.3-1
-	depends = nephrite-ui-spice-core=0.7.3-1
+	depends = nephrite-common=0.8.0-1
+	depends = nephrite-chardev-spice=0.8.0-1
+	depends = nephrite-ui-spice-core=0.8.0-1
 
 pkgname = nephrite-ui-spice-core
 	pkgdesc = Nephrite spice core UI driver
@@ -1466,8 +1466,8 @@ pkgname = nephrite-ui-spice-core
 	depends = pixman
 	depends = libgcc
 	depends = libpixman-1.so
-	depends = nephrite-common=0.7.3-1
-	depends = nephrite-ui-opengl=0.7.3-1
+	depends = nephrite-common=0.8.0-1
+	depends = nephrite-ui-opengl=0.8.0-1
 	depends = spice
 	depends = libspice-server.so
 
@@ -1485,13 +1485,13 @@ pkgname = nephrite-user
 	depends = liburing.so
 	depends = numactl
 	depends = libnuma.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = zlib
 	optdepends = nephrite-user-binfmt: for binary format rules
 
 pkgname = nephrite-user-binfmt
 	pkgdesc = Binary format rules for Nephrite user mode emulation
-	depends = nephrite-user=0.7.3-1
+	depends = nephrite-user=0.8.0-1
 	provides = qemu-user-binfmt-provider
 	conflicts = qemu-user-binfmt-provider
 
@@ -1501,7 +1501,7 @@ pkgname = nephrite-user-static
 
 pkgname = nephrite-user-static-binfmt
 	pkgdesc = Binary format rules for Nephrite static user mode emulation
-	depends = nephrite-user-static=0.7.3-1
+	depends = nephrite-user-static=0.8.0-1
 	provides = qemu-user-binfmt-provider
 	conflicts = qemu-user-binfmt-provider
 
@@ -1518,7 +1518,7 @@ pkgname = nephrite-vhost-user-gpu
 	depends = mesa
 	depends = numactl
 	depends = libnuma.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 	depends = virglrenderer
 
 pkgname = nephrite-vmsr-helper
@@ -1538,15 +1538,15 @@ pkgname = nephrite-vmsr-helper
 	depends = libnuma.so
 	depends = pam
 	depends = libpam.so
-	depends = nephrite-common=0.7.3-1
+	depends = nephrite-common=0.8.0-1
 
 pkgname = nephrite-base
 	pkgdesc = A basic Nephrite setup for headless environments
-	depends = nephrite-common=0.7.3-1
-	depends = nephrite-img=0.7.3-1
-	depends = nephrite-system-x86=0.7.3-1
+	depends = nephrite-common=0.8.0-1
+	depends = nephrite-img=0.8.0-1
+	depends = nephrite-system-x86=0.8.0-1
 	depends = virtiofsd
-	optdepends = nephrite-user-static: for static user mode emulation of QEMU targets
+	optdepends = nephrite-user-static: for static user mode emulation of Nephrite targets
 	optdepends = samba: for SMB/CIFS server support
 	optdepends = nephrite-block-iscsi: for iSCSI block driver
 	optdepends = nephrite-chardev-baum: for Baum chardev driver
@@ -1575,7 +1575,7 @@ pkgname = nephrite-base
 	optdepends = nephrite-system-xtensa: for Xtensa system emulator
 	optdepends = nephrite-tests: for Nephrite tests
 	optdepends = nephrite-tools: for Nephrite tools
-	optdepends = nephrite-user: for user mode emulation of QEMU targets
+	optdepends = nephrite-user: for user mode emulation of Nephrite targets
 	optdepends = nephrite-audio-alsa: for ALSA audio driver
 	optdepends = nephrite-audio-dbus: for D-Bus audio driver
 	optdepends = nephrite-audio-jack: for JACK audio driver
@@ -1612,51 +1612,51 @@ pkgname = nephrite-base
 	optdepends = nephrite-ui-sdl: for SDL UI driver
 	optdepends = nephrite-ui-spice-app: for spice app UI driver
 	optdepends = nephrite-ui-spice-core: for spice core UI driver
-	optdepends = nephrite-user: for user mode emulation of QEMU targets
+	optdepends = nephrite-user: for user mode emulation of Nephrite targets
 	optdepends = nephrite-vhost-user-gpu: for vhost-user-gpu display device
-	provides = nephrite=0.7.3
+	provides = nephrite=0.8.0
 	optdepends_x86_64 = nephrite-vmsr-helper: for accessing the Running Average Power Limit (RAPL) MSR
 
 pkgname = nephrite-desktop
 	pkgdesc = A Nephrite setup for desktop environments
-	depends = nephrite-base=0.7.3-1
-	depends = nephrite-audio-alsa=0.7.3-1
-	depends = nephrite-audio-dbus=0.7.3-1
-	depends = nephrite-audio-jack=0.7.3-1
-	depends = nephrite-audio-oss=0.7.3-1
-	depends = nephrite-audio-pa=0.7.3-1
-	depends = nephrite-audio-pipewire=0.7.3-1
-	depends = nephrite-audio-sdl=0.7.3-1
-	depends = nephrite-audio-spice=0.7.3-1
-	depends = nephrite-block-curl=0.7.3-1
-	depends = nephrite-block-dmg=0.7.3-1
-	depends = nephrite-block-nfs=0.7.3-1
-	depends = nephrite-block-ssh=0.7.3-1
-	depends = nephrite-chardev-spice=0.7.3-1
-	depends = nephrite-hw-display-qxl=0.7.3-1
-	depends = nephrite-hw-display-virtio-gpu=0.7.3-1
-	depends = nephrite-hw-display-virtio-gpu-gl=0.7.3-1
-	depends = nephrite-hw-display-virtio-gpu-rutabaga=0.7.3-1
-	depends = nephrite-hw-display-virtio-gpu-pci=0.7.3-1
-	depends = nephrite-hw-display-virtio-gpu-pci-gl=0.7.3-1
-	depends = nephrite-hw-display-virtio-gpu-pci-rutabaga=0.7.3-1
-	depends = nephrite-hw-display-virtio-vga=0.7.3-1
-	depends = nephrite-hw-display-virtio-vga-gl=0.7.3-1
-	depends = nephrite-hw-display-virtio-vga-rutabaga=0.7.3-1
-	depends = nephrite-hw-uefi-vars=0.7.3-1
-	depends = nephrite-hw-usb-host=0.7.3-1
-	depends = nephrite-hw-usb-redirect=0.7.3-1
-	depends = nephrite-hw-usb-smartcard=0.7.3-1
-	depends = nephrite-ui-curses=0.7.3-1
-	depends = nephrite-ui-dbus=0.7.3-1
-	depends = nephrite-ui-egl-headless=0.7.3-1
-	depends = nephrite-ui-gtk=0.7.3-1
-	depends = nephrite-ui-opengl=0.7.3-1
-	depends = nephrite-ui-sdl=0.7.3-1
-	depends = nephrite-ui-spice-app=0.7.3-1
-	depends = nephrite-ui-spice-core=0.7.3-1
-	depends = nephrite-vhost-user-gpu=0.7.3-1
-	optdepends = nephrite-user-static: for static user mode emulation of QEMU targets
+	depends = nephrite-base=0.8.0-1
+	depends = nephrite-audio-alsa=0.8.0-1
+	depends = nephrite-audio-dbus=0.8.0-1
+	depends = nephrite-audio-jack=0.8.0-1
+	depends = nephrite-audio-oss=0.8.0-1
+	depends = nephrite-audio-pa=0.8.0-1
+	depends = nephrite-audio-pipewire=0.8.0-1
+	depends = nephrite-audio-sdl=0.8.0-1
+	depends = nephrite-audio-spice=0.8.0-1
+	depends = nephrite-block-curl=0.8.0-1
+	depends = nephrite-block-dmg=0.8.0-1
+	depends = nephrite-block-nfs=0.8.0-1
+	depends = nephrite-block-ssh=0.8.0-1
+	depends = nephrite-chardev-spice=0.8.0-1
+	depends = nephrite-hw-display-qxl=0.8.0-1
+	depends = nephrite-hw-display-virtio-gpu=0.8.0-1
+	depends = nephrite-hw-display-virtio-gpu-gl=0.8.0-1
+	depends = nephrite-hw-display-virtio-gpu-rutabaga=0.8.0-1
+	depends = nephrite-hw-display-virtio-gpu-pci=0.8.0-1
+	depends = nephrite-hw-display-virtio-gpu-pci-gl=0.8.0-1
+	depends = nephrite-hw-display-virtio-gpu-pci-rutabaga=0.8.0-1
+	depends = nephrite-hw-display-virtio-vga=0.8.0-1
+	depends = nephrite-hw-display-virtio-vga-gl=0.8.0-1
+	depends = nephrite-hw-display-virtio-vga-rutabaga=0.8.0-1
+	depends = nephrite-hw-uefi-vars=0.8.0-1
+	depends = nephrite-hw-usb-host=0.8.0-1
+	depends = nephrite-hw-usb-redirect=0.8.0-1
+	depends = nephrite-hw-usb-smartcard=0.8.0-1
+	depends = nephrite-ui-curses=0.8.0-1
+	depends = nephrite-ui-dbus=0.8.0-1
+	depends = nephrite-ui-egl-headless=0.8.0-1
+	depends = nephrite-ui-gtk=0.8.0-1
+	depends = nephrite-ui-opengl=0.8.0-1
+	depends = nephrite-ui-sdl=0.8.0-1
+	depends = nephrite-ui-spice-app=0.8.0-1
+	depends = nephrite-ui-spice-core=0.8.0-1
+	depends = nephrite-vhost-user-gpu=0.8.0-1
+	optdepends = nephrite-user-static: for static user mode emulation of Nephrite targets
 	optdepends = samba: for SMB/CIFS server support
 	optdepends = nephrite-block-iscsi: for iSCSI block driver
 	optdepends = nephrite-chardev-baum: for Baum chardev driver
@@ -1685,54 +1685,54 @@ pkgname = nephrite-desktop
 	optdepends = nephrite-system-xtensa: for Xtensa system emulator
 	optdepends = nephrite-tests: for Nephrite tests
 	optdepends = nephrite-tools: for Nephrite tools
-	optdepends = nephrite-user: for user mode emulation of QEMU targets
-	provides = nephrite=0.7.3
+	optdepends = nephrite-user: for user mode emulation of Nephrite targets
+	provides = nephrite=0.8.0
 	optdepends_x86_64 = nephrite-vmsr-helper: for accessing the Running Average Power Limit (RAPL) MSR
 
 pkgname = nephrite-emulators-full
 	pkgdesc = All Nephrite user mode and system emulators
-	depends = nephrite-system-aarch64=0.7.3-1
-	depends = nephrite-system-alpha=0.7.3-1
-	depends = nephrite-system-arm=0.7.3-1
-	depends = nephrite-system-avr=0.7.3-1
-	depends = nephrite-system-hexagon=0.7.3-1
-	depends = nephrite-system-hppa=0.7.3-1
-	depends = nephrite-system-loongarch64=0.7.3-1
-	depends = nephrite-system-m68k=0.7.3-1
-	depends = nephrite-system-microblaze=0.7.3-1
-	depends = nephrite-system-mips=0.7.3-1
-	depends = nephrite-system-or1k=0.7.3-1
-	depends = nephrite-system-ppc=0.7.3-1
-	depends = nephrite-system-riscv=0.7.3-1
-	depends = nephrite-system-rx=0.7.3-1
-	depends = nephrite-system-s390x=0.7.3-1
-	depends = nephrite-system-sh4=0.7.3-1
-	depends = nephrite-system-sparc=0.7.3-1
-	depends = nephrite-system-tricore=0.7.3-1
-	depends = nephrite-system-x86=0.7.3-1
-	depends = nephrite-system-xtensa=0.7.3-1
-	depends = nephrite-user=0.7.3-1
+	depends = nephrite-system-aarch64=0.8.0-1
+	depends = nephrite-system-alpha=0.8.0-1
+	depends = nephrite-system-arm=0.8.0-1
+	depends = nephrite-system-avr=0.8.0-1
+	depends = nephrite-system-hexagon=0.8.0-1
+	depends = nephrite-system-hppa=0.8.0-1
+	depends = nephrite-system-loongarch64=0.8.0-1
+	depends = nephrite-system-m68k=0.8.0-1
+	depends = nephrite-system-microblaze=0.8.0-1
+	depends = nephrite-system-mips=0.8.0-1
+	depends = nephrite-system-or1k=0.8.0-1
+	depends = nephrite-system-ppc=0.8.0-1
+	depends = nephrite-system-riscv=0.8.0-1
+	depends = nephrite-system-rx=0.8.0-1
+	depends = nephrite-system-s390x=0.8.0-1
+	depends = nephrite-system-sh4=0.8.0-1
+	depends = nephrite-system-sparc=0.8.0-1
+	depends = nephrite-system-tricore=0.8.0-1
+	depends = nephrite-system-x86=0.8.0-1
+	depends = nephrite-system-xtensa=0.8.0-1
+	depends = nephrite-user=0.8.0-1
 
 pkgname = nephrite-full
 	pkgdesc = A full Nephrite setup
-	depends = nephrite-audio-alsa=0.7.3-1
-	depends = nephrite-audio-dbus=0.7.3-1
-	depends = nephrite-audio-jack=0.7.3-1
-	depends = nephrite-audio-oss=0.7.3-1
-	depends = nephrite-audio-pa=0.7.3-1
-	depends = nephrite-audio-sdl=0.7.3-1
-	depends = nephrite-audio-spice=0.7.3-1
-	depends = nephrite-block-iscsi=0.7.3-1
-	depends = nephrite-chardev-baum=0.7.3-1
-	depends = nephrite-desktop=0.7.3-1
-	depends = nephrite-docs=0.7.3-1
-	depends = nephrite-emulators-full=0.7.3-1
-	depends = nephrite-hw-s390x-virtio-gpu-ccw=0.7.3-1
-	depends = nephrite-pr-helper=0.7.3-1
-	depends = nephrite-tests=0.7.3-1
-	depends = nephrite-tools=0.7.3-1
-	depends = nephrite-user=0.7.3-1
-	optdepends = nephrite-user-static: for static user mode emulation of QEMU targets
+	depends = nephrite-audio-alsa=0.8.0-1
+	depends = nephrite-audio-dbus=0.8.0-1
+	depends = nephrite-audio-jack=0.8.0-1
+	depends = nephrite-audio-oss=0.8.0-1
+	depends = nephrite-audio-pa=0.8.0-1
+	depends = nephrite-audio-sdl=0.8.0-1
+	depends = nephrite-audio-spice=0.8.0-1
+	depends = nephrite-block-iscsi=0.8.0-1
+	depends = nephrite-chardev-baum=0.8.0-1
+	depends = nephrite-desktop=0.8.0-1
+	depends = nephrite-docs=0.8.0-1
+	depends = nephrite-emulators-full=0.8.0-1
+	depends = nephrite-hw-s390x-virtio-gpu-ccw=0.8.0-1
+	depends = nephrite-pr-helper=0.8.0-1
+	depends = nephrite-tests=0.8.0-1
+	depends = nephrite-tools=0.8.0-1
+	depends = nephrite-user=0.8.0-1
+	optdepends = nephrite-user-static: for static user mode emulation of Nephrite targets
 	optdepends = samba: for SMB/CIFS server support
-	provides = nephrite=0.7.3
-	depends_x86_64 = nephrite-vmsr-helper=0.7.3-1
+	provides = nephrite=0.8.0
+	depends_x86_64 = nephrite-vmsr-helper=0.8.0-1
