@@ -7,7 +7,7 @@ _pkgname=gojq
 pkgname=${_pkgname}-bin
 pkgdesc="Pure Go implementation of jq"
 
-pkgver=0.12.21
+pkgver=0.12.22
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,8 +25,8 @@ depends=('glibc' 'libgcc')
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${_pkgvername}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${_pkgvername}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('065ba52401a5fdc1f3e475ba392c55783c5752a4779c0a1e8359fc94a7b53e5f')
-sha256sums_aarch64=('5744531e1a09dfad12547c6a828d4e132753a45a97485b9ea61e1caa88743ba0')
+sha256sums_x86_64=('5975d84a24810d1f91d0a1dac7f636c481e711b2553117068cd68880d2e1dfb8')
+sha256sums_aarch64=('e1e6224213a1e666862172ebfb0e64c3d14d411e6b0c50b138fcdf5056527254')
 
 
 case ${CARCH} in
