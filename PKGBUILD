@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach-dockapp-gfinfo
-pkgver=1.0.25
+pkgver=1.0.26
 pkgrel=1
-_tag=1.0.25
+_tag=1.0.26
 pkgdesc='Window Maker-style network interface monitor dockapp for Gefach'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -12,7 +12,7 @@ depends=('gefach')
 makedepends=('rust')
 options=('!lto')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('b3ea4997ea15807f390ba7c7405e4c3a39f25f8f0ecdb9a81209dfbe0737586d')
+sha256sums=('2f1164c156d8bd5279b76dbdbc1eff1c7b29a5685a30ca830aeae22320b19c8f')
 
 prepare() {
   cd "Gefach-${_tag#v}"
