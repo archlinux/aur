@@ -2,7 +2,7 @@
 # This file is .github/aur/metastore-rs-bin/PKGBUILD in the repository of
 # metastore-rs. Each release replaces the one on AUR.
 pkgname=metastore-rs-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Save, compare and restore file permissions, owners, ACLs and xattrs, with or without Git'
 arch=(x86_64 aarch64)
@@ -16,8 +16,8 @@ options=(!strip !debug)
 _download="$url/releases/download/v$pkgver/metastore-rs-linux"
 source_x86_64=("metastore-rs-$pkgver-linux-x86_64.tar.gz::$_download-x86_64.tar.gz")
 source_aarch64=("metastore-rs-$pkgver-linux-aarch64.tar.gz::$_download-aarch64.tar.gz")
-sha256sums_x86_64=('b03b213b2206d20c2bea00d2472f4917806d1e4ded5a915fd2ed6d57973590e8')
-sha256sums_aarch64=('0d4298e8541f217b53da9826a65c545db73d05b9189e044520a47666187f4f05')
+sha256sums_x86_64=('847e1336a82d98c02a6ce603baefb5523532b427e3b523bbdea4b4809390fa88')
+sha256sums_aarch64=('489e73c0c29627e847ee7d1f39e1863b5756e3d4d3850d1f905234ab7531f035')
 
 package() {
   cd "metastore-rs-linux-$CARCH"
