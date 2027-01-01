@@ -16,7 +16,7 @@ license=('GPL-3.0')
 
 provides=("${_pkgexec}")
 conflicts=("${_pkgname}")
-depends=('glibc' 'gcc-libs' 'readline')
+depends=('glibc' 'libgcc' 'readline')
 
 install=leizi-shell.install
 
