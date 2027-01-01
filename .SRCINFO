@@ -1,0 +1,27 @@
+pkgbase = aella-git
+	pkgdesc = Offline English grammar checker, desktop app and CLI
+	pkgver = r53.b943397
+	pkgrel = 1
+	url = https://github.com/ARKye03/aella
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	depends = vulkan-icd-loader
+	depends = wayland
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = hicolor-icon-theme
+	provides = aella
+	conflicts = aella
+	options = !lto
+	options = !debug
+	source = git+https://github.com/ARKye03/aella
+	sha256sums = SKIP
+
+pkgname = aella-git
