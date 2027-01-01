@@ -1,6 +1,6 @@
 pkgbase = git-tpl-bin
 	pkgdesc = Git-native project templates (prebuilt binary)
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/noirbizarre/git-tpl
 	arch = x86_64
@@ -9,15 +9,15 @@ pkgbase = git-tpl-bin
 	depends = gcc-libs
 	depends = glibc
 	depends = zlib
-	provides = git-tpl=0.21.0
+	provides = git-tpl=0.22.0
 	conflicts = git-tpl
 	options = !strip
 	options = !debug
-	source = LICENSE-0.21.0::https://github.com/noirbizarre/git-tpl/raw/0.21.0/LICENSE
+	source = LICENSE-0.22.0::https://github.com/noirbizarre/git-tpl/raw/0.22.0/LICENSE
 	sha256sums = 579ef5ffa922ce743ad6dd7ec4538389c7f66a2b945b7d6284e5b3ec04da156e
-	source_x86_64 = git-tpl-bin-0.21.0-x86_64.tar.gz::https://github.com/noirbizarre/git-tpl/releases/download/0.21.0/git-tpl_0.21.0_linux-amd64.tar.gz
-	sha256sums_x86_64 = ccd5af553f3bb744abb501f6ddb643e441f38ca7f9233a58870d57d905ce96bb
-	source_aarch64 = git-tpl-bin-0.21.0-aarch64.tar.gz::https://github.com/noirbizarre/git-tpl/releases/download/0.21.0/git-tpl_0.21.0_linux-arm64.tar.gz
-	sha256sums_aarch64 = 915be3f506655f1fc42465ffe8b6178628ba06d2a399fdd685c07e787cffdd35
+	source_x86_64 = git-tpl-bin-0.22.0-x86_64.tar.gz::https://github.com/noirbizarre/git-tpl/releases/download/0.22.0/git-tpl_0.22.0_linux-amd64.tar.gz
+	sha256sums_x86_64 = 7ffaaed9e50389d152e52a1dc7a16ac91569d538e9312e1cbf713b9aa19185a9
+	source_aarch64 = git-tpl-bin-0.22.0-aarch64.tar.gz::https://github.com/noirbizarre/git-tpl/releases/download/0.22.0/git-tpl_0.22.0_linux-arm64.tar.gz
+	sha256sums_aarch64 = 9ed1d37d7d598f63c71fe4dcbb7c9b35b690cb90619ba229bbddd020e8d106cf
 
 pkgname = git-tpl-bin
