@@ -1,6 +1,6 @@
 pkgbase = slibc
 	pkgdesc = Simple C library with useful routines, handy to have ready for use in personal projects
-	pkgver = 0.1
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://git.seppia.net/seppia/slibc.git
 	arch = i686
@@ -10,7 +10,7 @@ pkgbase = slibc
 	license = GPLv3
 	provides = slibc
 	conflicts = slibc-git
-	source = https://git.seppia.net/seppia/slibc.git/snapshot/slibc-0.1.tar.gz
-	sha512sums = 0e7dc101b2c44b92270aab61f1dd305cab6a4089fcf4d7a3c1814d888a33b70bb3cca2262155dc029c6745cd8e22554fd2097858648ff0189f89788561982ca9
+	source = https://git.seppia.net/seppia/slibc.git/snapshot/slibc-0.1.1.tar.gz
+	sha512sums = ad5d142022aee1af247fb7fec1436941a5a38f5fb39f5d3c6b3fc53bd24ddeb4174da87804c41b675609a8dbab954b2af6422c62bd190fe4b48efa7cf8f685de
 
 pkgname = slibc
