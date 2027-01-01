@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-time binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-time-bin
 _app=soroi-time
-pkgver=0.7.3
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Time: a timer for your hours in the tray or menu bar, saved on this computer, with optional Soroi Time sync (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-time')
 conflicts=('soroi-time')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('87c69e802c58f02cd85f0fe546a9b4f94a35312fa2279b2ded014eb02a4fb1c4')
+sha256sums_x86_64=('f469e07b980645c6ce065e7c793d51033cd3a25756d78f24c327cc6f64652cd6')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
