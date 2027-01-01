@@ -2,7 +2,7 @@
 # This file is .github/aur/metastore-rs/PKGBUILD in the repository of metastore-rs.
 # Each release replaces the one on AUR.
 pkgname=metastore-rs
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Save, compare and restore file permissions, owners, ACLs and xattrs, with or without Git'
 arch=(x86_64 aarch64)
@@ -14,7 +14,7 @@ checkdepends=(git)
 optdepends=('git: use the hooks')
 conflicts=(metastore) # another program with the same command
 source=("https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('8d646b05b13244e55f72c6ce22edbade0872e4b181bcb235fcabb054b13a5d0f')
+sha256sums=('8a42bd4627e48a9f37b6c880223bca4f07a536b3d17aa5bc5a52dadbbf1e75bc')
 
 # Not the version that rust-toolchain.toml pins, for those who use rustup.
 export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
