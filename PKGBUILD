@@ -14,7 +14,7 @@ license=('GPL-3.0')
 provides=("${_pkgname}")
 
 makedepends=('rust')
-depends=('glibc' 'gcc-libs' 'glib2' 'gtk3' 'gdk-pixbuf2' 'cairo')
+depends=('glibc' 'libgcc' 'glib2' 'gtk3' 'gdk-pixbuf2' 'cairo')
 
 install=rlr.install
 
