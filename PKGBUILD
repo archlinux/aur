@@ -3,17 +3,17 @@
 _plugin=editor
 pkgname=vsview-${_plugin}
 pkgver=0.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Monaco-based code editor workspace for VSView'
 arch=('x86_64')
 url='https://github.com/Jaded-Encoding-Thaumaturgy/vs-view'
 license=('EUPL-1.2')
 depends=(
-    'vsview>=0.15.0'
-    'python-platformdirs>=4.11.0'
-    'pyrefly>=1.4.1'
-    'ruff>=0.16.0'
-    'python-vsstubs>=2.2.0'
+    'vsview'
+    'python-platformdirs'
+    'pyrefly'
+    'ruff'
+    'python-vsstubs'
 )
 makedepends=(
     'git'

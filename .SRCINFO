@@ -1,7 +1,7 @@
 pkgbase = vsview-editor
 	pkgdesc = Monaco-based code editor workspace for VSView
 	pkgver = 0.6.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Jaded-Encoding-Thaumaturgy/vs-view
 	arch = x86_64
 	license = EUPL-1.2
@@ -14,11 +14,11 @@ pkgbase = vsview-editor
 	makedepends = python-hatchling
 	makedepends = python-hatch-js
 	makedepends = python-versioningit
-	depends = vsview>=0.15.0
-	depends = python-platformdirs>=4.11.0
-	depends = pyrefly>=1.4.1
-	depends = ruff>=0.16.0
-	depends = python-vsstubs>=2.2.0
+	depends = vsview
+	depends = python-platformdirs
+	depends = pyrefly
+	depends = ruff
+	depends = python-vsstubs
 	source = vsview-editor::git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-view.git#tag=editor/v0.6.0
 	source = ruff-fallback.patch
 	sha256sums = e85a159771f54e10d919655682499890a703ae42afa7029ab00bec9bd0ea1d32
