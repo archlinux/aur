@@ -1,0 +1,34 @@
+pkgbase = onioninator-git
+	pkgdesc = Simple VPN client based on the Tor network with a KDE Plasma 6 Kirigami UI (git)
+	pkgver = 0.1.0.r0.g0000000
+	pkgrel = 1
+	url = https://github.com/ActuallyFlamey/Onioninator
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = kirigami
+	depends = kirigami-addons
+	depends = qqc2-desktop-style
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-websockets
+	depends = sqlite
+	depends = xz
+	optdepends = iproute2: system-wide Tor routing table setup
+	optdepends = libplasma: KDE Plasma 6 system tray applet
+	optdepends = lyrebird: obfs4 and WebTunnel pluggable transport bridges
+	optdepends = nftables: system-wide Tor routing and kill switch
+	optdepends = plasma5support: KDE Plasma 6 system tray applet daemon commands
+	optdepends = polkit: system-wide Tor routing elevation
+	provides = onioninator
+	conflicts = onioninator
+	options = !lto
+	source = Onioninator::git+https://github.com/ActuallyFlamey/Onioninator.git#branch=main
+	sha256sums = SKIP
+
+pkgname = onioninator-git
