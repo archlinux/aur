@@ -1,6 +1,6 @@
 pkgbase = freecode-desktop-bin
 	pkgdesc = Freecode desktop coding workspace (prebuilt Arch package from upstream)
-	pkgver = 0.1.0.rc2046
+	pkgver = 0.1.0.rc2049
 	pkgrel = 1
 	url = https://freecode.sh/
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = freecode-desktop-bin
 	conflicts = freecode-desktop
 	options = !strip
 	options = !debug
-	source_x86_64 = freecode-desktop-0.1.0-rc.2046-linux-x64.pkg.tar.zst::https://releases.freecode.sh/native/desktop-linux/releases/v0.1.0-rc.2046/freecode-desktop-0.1.0-rc.2046-linux-x64.pkg.tar.zst
-	sha256sums_x86_64 = 436b9a86be6ee8203c59aafd36391718c3363ed8158d05d2cb92aacddf23a5bc
+	source_x86_64 = freecode-desktop-0.1.0-rc.2049-linux-x64.pkg.tar.zst::https://releases.freecode.sh/native/desktop-linux/releases/v0.1.0-rc.2049/freecode-desktop-0.1.0-rc.2049-linux-x64.pkg.tar.zst
+	sha256sums_x86_64 = faf6b8c6cac907638fb2fa7bd915a23c6766ec42f56f382fc02d250b7041a70e
 
 pkgname = freecode-desktop-bin
