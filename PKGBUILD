@@ -10,7 +10,7 @@ pkgname='dns_tools'
 pkgdesc='DNSSEC Tools (aka dnssec made easy)'
 _gitname='dns_tools'
 
-pkgver="6.0.0"
+pkgver="6.0.1"
 pkgrel=1
 url="https://github.com/gene-git/dns_tools"
 
@@ -67,7 +67,7 @@ validpgpkeys=( '7CCA1BA66669F3273DB52678E5B81343AB9809E1')   # Gene C
 
 #source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}?signed")
 source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}")
-sha512sums=('dee7176de8c3c8557e9b9503363a27f13afe97d9c91bc2ddfbaa5653f003ef96da785ea2b04f5190aba81bc056de0b98e222ddb72fc7477e8fe013be0cad698b')
+sha512sums=('ba5385da48270a80eb536b964ccb75d6cd0b34435c630c048db0542e4e2b4f48f6f3f9453399c2efea830d37d690c24781d4777e516bf668b5a538951ac29211')
 
 build() {
     cd "${_gitname}"

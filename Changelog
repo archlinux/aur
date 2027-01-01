@@ -1,11 +1,16 @@
 -------------------------------------------------------
  Changelog    : dns_tools
- Tags         : 5.3.2 ➙ 6.0.0
+ Tags         : 5.3.3 ➙ 6.0.1
               : 2026-10-08 ➙ 2027-01-01
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2027-01-01   : 6.0.0
+ 2027-01-01   : 6.0.1
+              - add ruff.toml for devel
+              - **6.0.1**
+                * Reduce font size in html output
+
+ 2027-01-01   : 6.0.0, origin/master
               - **6.0.0**
             
                 This version is pretty much a ground up re-write and significantly better than earlier versions.
@@ -26,7 +31,7 @@
                 * Before signing, check any zone which uses *$INCLUDE file origin*. The origin is no longer ignored,
                   so relative names in that file, and the published records, will change.
 
- 2026-10-26   : 5.4.1, origin/master
+ 2026-10-26   : 5.4.1
               - 5.4.1 Update package dependency for lockmgr
 
  2026-10-26   : 5.4.0
@@ -35,6 +40,3 @@
 
  2026-10-08   : 5.3.3
               - 5.3.3 Readme update
-
- 2026-10-08   : 5.3.2
-              - 5.3.2 Documentation available on `readthedocs <https://dns-tools.readthedocs.io>`
