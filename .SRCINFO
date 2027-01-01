@@ -1,7 +1,7 @@
 pkgbase = python-shortuuid
 	pkgdesc = library that generates concise, unambiguous, URL-safe UUIDs
-	pkgver = 1.0.13
-	pkgrel = 4
+	pkgver = 1.1.0
+	pkgrel = 1
 	url = https://github.com/skorokithakis/shortuuid
 	arch = any
 	license = BSD-3-Clause
@@ -13,7 +13,7 @@ pkgbase = python-shortuuid
 	makedepends = python-poetry-core
 	depends = python
 	options = !emptydirs
-	source = https://github.com/skorokithakis/shortuuid/archive/v1.0.13/shortuuid-1.0.13.tar.gz
-	sha256sums = 2ac98d9ff16cac764d1f2e98cde146bce436714e6a6c74ec42c24a63c210ce1d
+	source = https://github.com/skorokithakis/shortuuid/archive/v1.1.0/shortuuid-1.1.0.tar.gz
+	sha256sums = 67cb5b5b181b6cf53e7879b22b8c06dc6a80927cfe47c45e34af3184aa6313e0
 
 pkgname = python-shortuuid

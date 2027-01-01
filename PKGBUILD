@@ -4,8 +4,8 @@
 
 pkgname=python-shortuuid
 _pkgname=${pkgname#python-}
-pkgver=1.0.13
-pkgrel=4
+pkgver=1.1.0
+pkgrel=1
 pkgdesc='library that generates concise, unambiguous, URL-safe UUIDs'
 arch=(any)
 url="https://github.com/skorokithakis/$_pkgname"
@@ -18,7 +18,7 @@ checkdepends=(python-django
               python-pytest)
 _archive="$_pkgname-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('2ac98d9ff16cac764d1f2e98cde146bce436714e6a6c74ec42c24a63c210ce1d')
+sha256sums=('67cb5b5b181b6cf53e7879b22b8c06dc6a80927cfe47c45e34af3184aa6313e0')
 
 build() {
 	cd "$_archive"
