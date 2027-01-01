@@ -11,7 +11,7 @@ url="https://www.npmjs.com/package/cline"
 license=("Apache-2.0")
 
 makedepends=("npm" "jq")
-depends=("glibc" "gcc-libs" "bash" "nodejs")
+depends=("glibc" "libgcc" "bash" "nodejs")
 
 provides=("${_appname}")
 replaces=("nodejs-${_appname}")
