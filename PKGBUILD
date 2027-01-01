@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach-dockapp-gfclock
-pkgver=1.0.24
+pkgver=1.0.25
 pkgrel=1
-_tag=1.0.24
+_tag=1.0.25
 pkgdesc='Window Maker-style clock and calendar dockapp for Gefach'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -12,7 +12,7 @@ depends=('gefach')
 makedepends=('rust')
 options=('!lto')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('19d862f4a92e0504b83bd70cccc59fe63dd0dc9b6829113989dd8fd9959f38ca')
+sha256sums=('b3ea4997ea15807f390ba7c7405e4c3a39f25f8f0ecdb9a81209dfbe0737586d')
 
 prepare() {
   cd "Gefach-${_tag#v}"
