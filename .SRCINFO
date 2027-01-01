@@ -1,22 +1,18 @@
 pkgbase = perl-sereal-encoder
 	pkgdesc = Perl/CPAN Module Sereal::Encoder: Fast, compact, powerful binary serialization
-	pkgver = 5.004
+	pkgver = 7.013
 	pkgrel = 1
 	url = https://metacpan.org/release/Sereal-Encoder
 	arch = i686
 	arch = x86_64
 	license = PerlArtistic
 	license = GPL
-	checkdepends = perl-test-deep
-	checkdepends = perl-test-differences
-	checkdepends = perl-test-longstring
-	checkdepends = perl-test-warn
-	depends = perl>=5.008
-	depends = perl-sereal-decoder>=5.004
-	depends = zstd>=1.5.5
+	depends = perl>=5.014
+	depends = perl-sereal-decoder>=7.013
+	depends = zstd>=1.6.0
 	options = !emptydirs
-	source = http://search.cpan.org/CPAN/authors/id/Y/YV/YVES/Sereal-Encoder-5.004.tar.gz
-	md5sums = 893cb6672cee5505b897f3361487c158
-	sha512sums = 6ad25a4a3cdc3e7de7b7f47b7511154b5e6eca90a54b305a8d50f59dd1352000f054255912c4eeb6d37991813844068b1a0e2f544be27ac9bcea08fb6c0fc6d5
+	source = http://search.cpan.org/CPAN/authors/id/Y/YV/YVES/Sereal-Encoder-7.013.tar.gz
+	md5sums = 2d24c3cf70241691c04ea5bb8f3f0ef9
+	sha512sums = 3ecf9934f6a8ad34b5bfc8d6830fc14f62e8d06be707c49f94eaffc7e742bd616c1f82d6963b723c152d348cabea1c159fad818ab6a817d635394bb645d345fe
 
 pkgname = perl-sereal-encoder
