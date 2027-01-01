@@ -6,7 +6,7 @@
 # A metapackage: no files, only Pila (pila-git, or any package that provides
 # pila) and the standard tools its default configuration runs. Installing
 # pila-git alone gives the compositor alone; the defaults that aren't installed
-# are skipped. The same list is in packaging/nfpm-desktop.yaml, flake.nix and
+# are skipped. The same tools are in packaging/nfpm-desktop.yaml, flake.nix and
 # docs/INSTALL.md. Its version is pila-git's, set with it at each release
 # (epoch 1 in all three: this one's versions were 1 to 3 before, which pacman
 # takes as newer than 0.x). A change to the list between releases goes out
@@ -15,7 +15,7 @@
 pkgname=pila-desktop
 epoch=1
 pkgver=1.0.0beta.1.r2080.g3e9af00
-pkgrel=1
+pkgrel=2
 pkgdesc='Pila with a desktop: its settings app, default wallpaper, bar, launcher, notifications, lock and keys'
 arch=(any)
 url='https://github.com/igalmarino/pila'
@@ -43,4 +43,13 @@ depends=(
     grim
     slurp
     wl-clipboard
+    # What apps expect of a session: X11, portals (screen sharing and the file
+    # chooser), and xdg-open. Optional dependencies of pila-git, which pacman
+    # doesn't install; the .deb and .rpm of pila recommend them, and apt and
+    # dnf do.
+    xorg-xwayland
+    xdg-desktop-portal
+    xdg-desktop-portal-gtk
+    pipewire
+    xdg-utils
 )

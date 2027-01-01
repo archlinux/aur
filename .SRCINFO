@@ -1,7 +1,7 @@
 pkgbase = pila-desktop
 	pkgdesc = Pila with a desktop: its settings app, default wallpaper, bar, launcher, notifications, lock and keys
 	pkgver = 1.0.0beta.1.r2080.g3e9af00
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/igalmarino/pila
 	arch = any
@@ -22,5 +22,10 @@ pkgbase = pila-desktop
 	depends = grim
 	depends = slurp
 	depends = wl-clipboard
+	depends = xorg-xwayland
+	depends = xdg-desktop-portal
+	depends = xdg-desktop-portal-gtk
+	depends = pipewire
+	depends = xdg-utils
 
 pkgname = pila-desktop
