@@ -1,10 +1,10 @@
 # Maintainer: bash000000 <m2588953@outlook.com>
 
 pkgname=tsrs
-# Upstream 7.1.0 bundles TypeScript 7.1.2.
+# Upstream 7.1.2 bundles TypeScript 7.1.2.
 # _tsver is the TypeScript version stamped into the binary and npm metadata.
 _tsver=7.1.2
-pkgver=7.1.0
+pkgver=7.1.2
 pkgrel=1
 pkgdesc='TypeScript compiler and language server written in Rust, with the Node.js API'
 arch=(x86_64 aarch64)
@@ -14,7 +14,7 @@ depends=(nodejs glibc gcc-libs)
 makedepends=(rust pnpm)
 optdepends=('oxlint: type-aware linting through tsrs-lint')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0af12acc0eef1c48799b087c0f168be6222dd1e952a06981838033156e5f8c77')
+sha256sums=('ad7445306b9e5f688bd68187aaf9ab28e04e96f88a44f5399dd3f129aaeb0685')
 # profile.release already uses fat LTO; do not add makepkg's C LTO on top.
 options=(!lto)
 
