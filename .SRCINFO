@@ -1,6 +1,6 @@
 pkgbase = ucsim
 	pkgdesc = Software simulator for microcontrollers
-	pkgver = 0.9.12
+	pkgver = 0.9.13
 	pkgrel = 1
 	url = http://mazsola.iit.uni-miskolc.hu/~drdani/embedded/ucsim/
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = ucsim
 	depends = ncurses
 	depends = libstdc++
 	depends = glibc
-	source = git+https://github.com/danieldrotos/ucsim.git#tag=ucsim-0.9.12
-	sha256sums = SKIP
+	source = git+https://github.com/danieldrotos/ucsim.git#tag=ucsim-0.9.13
+	sha256sums = b18ca49029db04a15f1c6f13ad04bb30c9fdb411a82d108ec288f184cba24aa5
 
 pkgname = ucsim
