@@ -3,13 +3,13 @@
 pkgname=python-typed-ffmpeg-v9
 _origpkgname=typed_ffmpeg_v9
 pkgver=4.6.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Typed FFmpeg bindings for FFmpeg 9.x."
 arch=("x86_64")
 url='https://pypi.org/project/typed-ffmpeg-v9'
 license=("MIT")
 depends=(
-	"ffmpeg>=9"
+	"ffmpeg"
 	"python-ffmpeg-core"
 )
 makedepends=(

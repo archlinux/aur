@@ -1,7 +1,7 @@
 pkgbase = python-typed-ffmpeg-v9
 	pkgdesc = Typed FFmpeg bindings for FFmpeg 9.x.
 	pkgver = 4.6.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://pypi.org/project/typed-ffmpeg-v9
 	arch = x86_64
 	license = MIT
@@ -11,7 +11,7 @@ pkgbase = python-typed-ffmpeg-v9
 	makedepends = python-setuptools
 	makedepends = python-setuptools-scm
 	makedepends = python-hatchling
-	depends = ffmpeg>=9
+	depends = ffmpeg
 	depends = python-ffmpeg-core
 	conflicts = python-typed-ffmpeg-v8
 	source = https://files.pythonhosted.org/packages/source/t/typed_ffmpeg_v9/typed_ffmpeg_v9-4.6.2.tar.gz
