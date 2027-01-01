@@ -1,13 +1,13 @@
 pkgbase = perl-text-jscontact
 	pkgdesc = Convert between vCard and JSContact (RFC 9553/9555)
 	pkgver = 0.08
-	pkgrel = 1
+	pkgrel = 2
 	url = https://metacpan.org/dist/Text-JSContact
 	arch = any
 	license = Artistic-1.0-Perl OR GPL-1.0-or-later
 	depends = perl
 	depends = perl-json
-	depends = perl-text-vcardfast
+	depends = perl-text-vcardfast>=0.13
 	options = !emptydirs
 	source = perl-text-jscontact-0.08.tar.gz::https://cpan.metacpan.org/authors/id/B/BR/BRONG/Text-JSContact-0.08.tar.gz
 	sha256sums = 6b4de87a95e58a4423d85a7fae975afc40835ba4868b6a16e77b33ffe23572d8

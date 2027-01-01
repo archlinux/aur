@@ -3,7 +3,7 @@
 pkgname=perl-text-jscontact
 _dist=Text-JSContact
 pkgver=0.08
-pkgrel=1
+pkgrel=2
 pkgdesc='Convert between vCard and JSContact (RFC 9553/9555)'
 license=('Artistic-1.0-Perl OR GPL-1.0-or-later')
 
@@ -16,7 +16,7 @@ arch=(any)
 depends=(
   perl
   perl-json
-  perl-text-vcardfast
+  'perl-text-vcardfast>=0.13'
 )
 options=('!emptydirs')
 
