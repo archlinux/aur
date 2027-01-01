@@ -1,8 +1,8 @@
 pkgbase = noodle
 	pkgdesc = A delicious REST client for your terminal
-	pkgver = 1.1.3
+	pkgver = 1.2.0
 	pkgrel = 1
-	url = https://github.com/wilfredinni/noodle
+	url = https://github.com/noodle-rest/noodle
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
@@ -11,7 +11,7 @@ pkgbase = noodle
 	depends = icu
 	options = !strip
 	options = !debug
-	source = noodle-1.1.3.tar.gz::https://github.com/wilfredinni/noodle/archive/v1.1.3.tar.gz
-	sha256sums = 0c652a1ed0dfc17706815ac861ced5209987b367112a0135475d50cede301d00
+	source = noodle-1.2.0.tar.gz::https://github.com/noodle-rest/noodle/archive/v1.2.0.tar.gz
+	sha256sums = fa4862cda53ee7dbc41ea8dfe21b658c1249aff9d6cb6acd07980a4737ba67b3
 
 pkgname = noodle
