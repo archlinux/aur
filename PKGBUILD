@@ -1,8 +1,9 @@
+
 # Maintainer: Ante Laurijssen <va2bbw@gmail.com>
 
 pkgname=allai-chat-appimage
 pkgver=2.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc="All your AI chats in one app: vertical tabs, isolated sessions per service, local history search"
 arch=('x86_64')
 url="https://github.com/sotger/allai-chat"
@@ -32,6 +33,14 @@ source_x86_64=(
 )
 
 noextract=("${_appimage}")
+
+sha256sums=(
+    '973e412e82d38cbfdd2e6b3b60ef121edb2c875f4115ba7347f9739577a3909c'
+)
+
+sha256sums_x86_64=(
+    '46643fe304430e4018b20ef380532a22c6d53f6b76a5ea0905426d4bd042f82a'
+)
 
 prepare() {
     cd "${srcdir}"
@@ -83,10 +92,10 @@ package() {
         return 1
     }
 
-    # Install application icon.
+    # Install application icon in standard pixmaps directory.
     install -Dm644 \
         "${srcdir}/squashfs-root/usr/share/icons/hicolor/1024x1024/apps/allai-chat.png" \
-        "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/allai-chat.png"
+        "${pkgdir}/usr/share/pixmaps/allai-chat.png"
 
     # Install upstream license.
     install -Dm644 \
@@ -101,5 +110,3 @@ export ALLAI_DISABLE_AUTO_UPDATE=1
 exec /opt/${pkgname}/${_appimage} "\$@"
 EOF
 }
-sha256sums=('973e412e82d38cbfdd2e6b3b60ef121edb2c875f4115ba7347f9739577a3909c')
-sha256sums_x86_64=('46643fe304430e4018b20ef380532a22c6d53f6b76a5ea0905426d4bd042f82a')
