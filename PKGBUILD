@@ -17,7 +17,7 @@ license=('LGPL-3-0')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-qt5")
-depends=('glibc' 'libglvnd' 'gcc-libs' 'efivar' 'qt6-base' 'zlib')
+depends=('glibc' 'libglvnd' 'libgcc' 'efivar' 'qt6-base' 'zlib')
 makedepends=('tar')
 
 source=("LICENSE-${pkgver}::${_urlraw}/LICENSE.txt"
