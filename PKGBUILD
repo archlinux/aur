@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="HTTP Client done right"
 
-pkgver=1.19.0
+pkgver=1.19.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,7 +28,7 @@ depends=('glibc' 'libgcc' 'libstdc++' 'glib2' 'mpv' 'fontconfig' 'wayland' 'gtk3
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.AppImage::${_ghurl}/releases/download/${_gitversion}/${_gitname,,}-${_gitversion}-${_barch[0]}.AppImage")
-sha256sums_x86_64=('be3751f1ec2e75357781b36686c0ef58fd8e0044438d3d790be30e75d68740c8')
+sha256sums_x86_64=('8e848939cb6a4c5706e876e084b8da94d27380d7697ce476681f2e761f81a6d4')
 
 _appimagefile="${_appname}-${CARCH}-${pkgver}.AppImage"
 _root='squashfs-root'
