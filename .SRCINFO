@@ -1,0 +1,20 @@
+pkgbase = proofread
+	pkgdesc = Local-first desktop proofreader with linters, local LLM and analytics
+	pkgver = 0.3.5
+	pkgrel = 1
+	url = https://github.com/matey-0/proofread
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = pnpm
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = librsvg
+	depends = hicolor-icon-theme
+	optdepends = vale: extra UK English style rules
+	source = proofread-0.3.5.tar.gz::https://github.com/matey-0/proofread/archive/refs/tags/v0.3.5.tar.gz
+	sha256sums = 0fa2c2ba567f48b41a0d7893d25a8a97666cec1812822825aa10da8c54d45154
+
+pkgname = proofread
