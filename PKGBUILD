@@ -4,7 +4,7 @@ pkgname=mandara-bin
 _pkgname="${pkgname%-bin}"
 _appid=org.mandara.studio
 # renovate: datasource=github-releases depName=theHamdiz/mandara
-pkgver=0.85.1
+pkgver=0.86.0
 pkgrel=1
 pkgdesc="GPU-accelerated, design-first Wayland desktop shell for MangoWM, Niri and Hyprland (binary release)"
 arch=(x86_64 aarch64)
@@ -55,14 +55,14 @@ source_aarch64=(
   "${url}/releases/download/v${pkgver}/mandara-wallgen-${pkgver}-aarch64-linux-gnu.tar.zst"
   "${url}/releases/download/v${pkgver}/mandara-boot-look-${pkgver}-aarch64-linux-gnu.tar.zst"
 )
-sha256sums_x86_64=('1e30ba474f680fd76d856132a5152c01ecf6d30202deac3b3e0949986a838306'
-                   'b52d5f1548b7a3f98e65c7a15409da434300e35feeb220d5f7ea3cd6baf03ee1'
-                   '61d211749e1e6a1babbe4a05f01355da0d724a17048c707ea0573e18c2c69c63'
-                   '9f4182ebbfcfd0f5ea8a2931d1744fa696df224c125ba312dd48d39bd4f12e85')
-sha256sums_aarch64=('76925524ab38734c37d611ae6d623532179773807200473f29199a0091bf24b4'
-                    'f14098fe9b6afac89088733bd57ee45fb16b0308673e66fca4b101a7a1a1e803'
-                    'dd34b24f44ed643ffac7085ccca1ca117dd8ce418ca08ae280f4faed5b7ee731'
-                    '94bf641c069c81b4dd1fe85e7841b33e96c830ee70927b77a64f1de706333b10')
+sha256sums_x86_64=('f2c453f948ca0724843d35095ded140dfbe40841630dfc0f51c9c162a50875fe'
+                   '82d1ece378a4929dd9f34bbbb185c511e13bde0e4f4ac7102dc88707cfb3256d'
+                   '8a4816a5b94405ed6db95908ffdf58862ae9f1af30ffbdfe218904ed379e81f0'
+                   'eb367bf9f2466c6df86f7f31c0cee051a687e7b74c96b612364c03ca08693f03')
+sha256sums_aarch64=('d90114601d99a6e26c8ade106f4a4c8b7e91eee798fa335dbffcf43d78f480d6'
+                    '25397a63f1899033a85a16622efe1f6a1820ceef49bfe29ce0b881a141150c27'
+                    '7bb394ea82cf62d09d1ccac3baf797e6830a9f7679a1f2f80fe771d59af8fe87'
+                    '1a8d7d6302f6c410f2c900808bfbe2596a161c1f8375c75674d18e924299ccf0')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}-linux-gnu"
