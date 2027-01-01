@@ -481,7 +481,7 @@ if [[ $FFMPEG_OBS_FULL == 'ON' ]]; then
 fi
 
 if [[ $_add_gcc_libs_as_deps == 'ON' ]]; then
-  depends+=(gcc-libs)
+  depends+=(libstdc++ libgomp)
 fi
 
 ## Check if nonfree licence is enabled
