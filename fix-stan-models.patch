@@ -1,0 +1,123 @@
+--- a/R/model_fitting.R
++++ b/R/model_fitting.R
+@@ -82,8 +82,10 @@
+         matrix(0, data_for_model$ncol_X_random_eff[k], data_for_model$M)
+       init_list[[paste0("random_effect_sigma_raw_", k)]] =
+         matrix(0, data_for_model$M, K)
+-      init_list[[paste0("sigma_correlation_factor_", k)]] =
+-        array(0, dim = c(data_for_model$M, K, K))
++      # An all-zero matrix is not a valid Cholesky factor: start at the identity
++      sigma_correlation_init = array(0, dim = c(data_for_model$M, K, K))
++      for (i in seq_len(K)) sigma_correlation_init[, i, i] = 1
++      init_list[[paste0("sigma_correlation_factor_", k)]] = sigma_correlation_init
+     }
+   }
+ 
+@@ -254,18 +256,13 @@
+   message("Precompiled model not found. Compiling the model...")
+ 
+   # Compile the Stan model using cmdstanr with threading support enabled
+-  instantiate::stan_package_compile(
+-    stan_model_path,
+-    cpp_options = list(stan_threads = TRUE),
+-    force_recompile = TRUE,
+-    threads = threads,
+-    dir = system.file("stan", package = "sccomp")
+-  )
+-  mod = instantiate::stan_package_model(
++  mod <- instantiate::stan_package_model(
+     name = name,
+     package = "sccomp",
+     compile = TRUE,
+-    cpp_options = list(stan_threads = TRUE)
++    force_recompile = TRUE,
++    cpp_options = list(stan_threads = TRUE),
++    dir = cache_dir
+   ) |> suppressWarnings()
+ 
+   # Save the compiled model object to cache. Re-assert the directory: a
+@@ -389,7 +386,7 @@
+             seed = seed+i,
+             # init = init,
+             num_paths=50,
+-            num_threads = cores,
++            threads = cores,
+             single_path_draws = output_samples / 50 ,
+             max_lbfgs_iters=100,
+             history_size = 100,
+@@ -404,7 +401,7 @@
+           sample_safe(
+             variational_fx,
+             data = data,
+-            output_samples = output_samples,
++            draws = output_samples,
+             iter = iter,
+             tol_rel_obj = tol_rel_obj,
+             output_dir = output_dir,
+--- a/R/sccomp_test.R
++++ b/R/sccomp_test.R
+@@ -116,7 +116,7 @@
+ 
+   
+   factor_parameter_dictionary =
+-    model_input$factor_parameter_dictionary |>
++    attr(model_input, "factor_parameter_dictionary") |>
+     select(`factor`, design_matrix_col)
+   
+   # Merge and parse
+@@ -388,7 +388,7 @@
+     dplyr::rename(v_lower = v_upper, v_upper = v_lower)
+ 
+   factor_parameter_dictionary <-
+-    model_input$factor_parameter_dictionary |>
++    attr(model_input, "factor_parameter_dictionary") |>
+     dplyr::select(`factor`, design_matrix_col)
+ 
+   result <-
+--- a/R/utilities.R
++++ b/R/utilities.R
+@@ -32,6 +32,11 @@
+ #' @export
+ sccomp_stan_models_cache_dir = file.path(path.expand("~"), ".sccomp_models")
+ 
++# Set again at load: the package may have been built on another machine
++.onLoad <- function(libname, pkgname) {
++  sccomp_stan_models_cache_dir <<- file.path(path.expand("~"), ".sccomp_models")
++}
++
+ #' Number of random-effect slots in the Stan models
+ #'
+ #' The Stan models declare a fixed number of uniform random-effect "slots".
+@@ -330,7 +335,7 @@
+   } else {
+     # Fits produced before the design terms were recorded still report their
+     # matrices, just without the originating formula clause.
+-    recorded <- model_input$random_effect_design_terms
++    recorded <- attr(model_input, "random_effect_design_terms")
+     slot_terms <- rep(NA_character_, length(model_input$ncol_X_random_eff))
+     if (!is.null(recorded)) slot_terms[recorded$slot] <- recorded$term
+     slot_terms[is.na(slot_terms)] <- sprintf("slot %d", which(is.na(slot_terms)))
+@@ -1620,6 +1625,12 @@
+       )
+     }
+     
++    # Used by R only: keep these out of the data given to Stan
++    for (table in c("random_effect_design_terms", "factor_parameter_dictionary")) {
++      attr(data_for_model, table) <- data_for_model[[table]]
++      data_for_model[[table]] <- NULL
++    }
++
+     # Return
+     data_for_model
+   }
+--- a/tests/testthat/test-design-matrix-messages.R
++++ b/tests/testthat/test-design-matrix-messages.R
+@@ -58,7 +58,7 @@
+       )
+     )
+   )
+-  model_input$random_effect_design_terms <- tibble::tibble(
++  attr(model_input, "random_effect_design_terms") <- tibble::tibble(
+     slot = c(1L, 2L),
+     term = c("(1 + age | donor)", "smooth s(age, k = 5)")
+   )

@@ -1,61 +1,75 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=sccomp
-_pkgver=1.8.0
+_pkgver=2.6.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=1
-pkgdesc="Robust Outlier-aware Estimation of Composition and Heterogeneity for Single-cell Data"
-arch=(x86_64)
+pkgrel=2
+pkgdesc="Differential Composition and Variability Analysis for Single-Cell Data"
+arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('GPL-3.0-only')
 depends=(
-  onetbb
+  cmdstan
+  r-cli
+  r-cmdstanr
+  r-crayon
   r-dplyr
+  r-fansi
   r-forcats
   r-ggplot2
   r-ggrepel
+  r-ggside
   r-glue
+  r-instantiate
   r-lifecycle
   r-magrittr
   r-patchwork
+  r-posterior
   r-purrr
-  r-rcpp
-  r-rcppparallel
   r-readr
   r-rlang
-  r-rstan
-  r-rstantools
   r-scales
-  r-seuratobject
   r-singlecellexperiment
   r-stringr
   r-tibble
   r-tidyr
   r-tidyselect
+  onetbb
 )
 makedepends=(
-  r-bh
-  r-rcppeigen
-  r-stanheaders
 )
 checkdepends=(
+  r-loo
   r-testthat
   r-tidyseurat
 )
 optdepends=(
+  r-bayesplot
   r-biocstyle
   r-knitr
   r-loo
   r-markdown
   r-prettydoc
+  r-remotes
+  r-rmarkdown
+  r-seuratobject
   r-testthat
   r-tidyseurat
   r-tidysinglecellexperiment
 )
-source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('38fa3fb4d650ac6866ba2586deaf34e6')
-b2sums=('0d1374553310470136e97f037c7ac9d4d28768be43409ce7f76e37eba5e7851f6248cf71375078334daf77fa9d7b8249be93d6ff34e08d8bc54430139212903d')
+source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz"
+        "fix-stan-models.patch")
+md5sums=('7db4a6a591006660649eb17638ea3f18'
+         '6b3fba69d57f420e43f978253c134a9a')
+b2sums=('4f0041909af7e05859d390a0f18acd0f47a90343d1c9564e466a3e7181b998dfe198c76e2e468e46d67a7fc3db14b33be193387328a7e04a527117eec212db20'
+        '3474eb69e1c2d05e9871a7129e0fb672d4bbef97ff93f9ce97b6912c31b6d1803a3d54ef12a6fc8e40a41929c2e7130abcb70b68511fdff318e3113e46fdbce5')
+
+prepare() {
+  # https://github.com/MangiolaLaboratory/sccomp/issues/313
+  # https://github.com/MangiolaLaboratory/sccomp/pull/312
+  patch -d "$_pkgname" -Np1 < fix-stan-models.patch
+}
 
 build() {
   mkdir build
