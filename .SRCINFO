@@ -1,6 +1,6 @@
 pkgbase = human-theme-gtk
-	pkgdesc = Human theme for GTK
-	pkgver = 3.2.0
+	pkgdesc = Human theme for GTK/Qt/Firefox
+	pkgver = 3.3.0
 	pkgrel = 1
 	url = https://github.com/luigifab/human-theme
 	arch = any
@@ -9,8 +9,10 @@ pkgbase = human-theme-gtk
 	license = CCBYSA
 	optdepends = gtk-engine-murrine: for gtk2
 	optdepends = qt5-style-globalqss: for qt5
+	optdepends = qt5-svg: for qt5
 	optdepends = qt6-style-globalqss: for qt6
-	source = https://github.com/luigifab/human-theme/archive/v3.2.0/human-theme-3.2.0.tar.gz
-	sha256sums = 2b45568ac8fa95b69da65d8ec030436388227e6ea36ad3270e6144394f01d5e3
+	optdepends = qt6-svg: for qt6
+	source = https://github.com/luigifab/human-theme/archive/v3.3.0/human-theme-3.3.0.tar.gz
+	sha256sums = dac1dea81e329f3f8cce22a88d49681d663b7584485ae0a1999a1f23fb030fa0
 
 pkgname = human-theme-gtk
