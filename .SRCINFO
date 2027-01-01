@@ -1,6 +1,6 @@
 pkgbase = ivaldimaps
 	pkgdesc = Make offline hiking maps from OpenStreetMap as PMTiles, for Garmin and for Meshtastic devices
-	pkgver = 1.5.0
+	pkgver = 1.5.1
 	pkgrel = 1
 	url = https://github.com/FoxKyong/ivaldimaps
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = ivaldimaps
 	depends = hicolor-icon-theme
 	depends = xdg-utils
 	options = !debug
-	source = ivaldimaps-1.5.0.tar.gz::https://github.com/FoxKyong/ivaldimaps/archive/refs/tags/v1.5.0.tar.gz
+	source = ivaldimaps-1.5.1.tar.gz::https://github.com/FoxKyong/ivaldimaps/archive/refs/tags/v1.5.1.tar.gz
 	source = ivaldimaps.desktop
-	sha256sums = f69eb8b110ea3e51a06ec098068d465788f5094439e927125daa7ed9e471d244
+	sha256sums = 5f8771d11e5fa605ef25a5edd9ee63a24a7cc7c83116d01c5f9898c83df8cfa1
 	sha256sums = 35c93cc5ee43c0fefec4eabad0997a51dbdaf5e26007c373fa52d440fe21ef50
 
 pkgname = ivaldimaps

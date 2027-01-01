@@ -1,7 +1,7 @@
 # Maintainer: Radim Vančo (FoxKyong) <radim.vanco@jifox.cz>
 
 pkgname=ivaldimaps
-pkgver=1.5.0
+pkgver=1.5.1
 pkgrel=1
 pkgdesc='Make offline hiking maps from OpenStreetMap as PMTiles, for Garmin and for Meshtastic devices'
 arch=('x86_64' 'aarch64' 'armv7h' 'riscv64')
@@ -13,7 +13,7 @@ makedepends=('go')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'ivaldimaps.desktop')
-sha256sums=('f69eb8b110ea3e51a06ec098068d465788f5094439e927125daa7ed9e471d244'
+sha256sums=('5f8771d11e5fa605ef25a5edd9ee63a24a7cc7c83116d01c5f9898c83df8cfa1'
             '35c93cc5ee43c0fefec4eabad0997a51dbdaf5e26007c373fa52d440fe21ef50')
 
 _goenv() {
@@ -43,13 +43,7 @@ build() {
 check() {
   cd "$pkgname-$pkgver"
   _goenv
-  local skip=
-  # These round once where x86_64 rounds twice, and TestClip of 1.5.0 wants a
-  # zero and not -0.0000000000000006. The maps have whole numbers. Fixed after 1.5.0.
-  case "$CARCH" in
-    aarch64|riscv64) skip='^TestClip$' ;;
-  esac
-  go test -skip "$skip" .
+  go test .
 }
 
 package() {
