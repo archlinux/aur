@@ -23,7 +23,7 @@ url="https://github.com/${_pkgauthor}/${_pkgname}"
 license=('MIT')
 
 makedepends=('rust')
-depends=('glibc' 'gcc-libs' 'android-tools')
+depends=('glibc' 'libgcc' 'android-tools')
 
 provides=("${_appname}")
 conflicts=("${_pkgname}")
