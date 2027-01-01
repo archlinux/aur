@@ -4,7 +4,7 @@
 # sha256sums and pushes it here. Send changes there.
 
 pkgname=ibus-ngosen
-pkgver=1.15.0
+pkgver=1.16.0
 pkgrel=1
 pkgdesc="Ngó Sen, a Vietnamese input method for IBus"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('fcitx5-ngosen')
 options=('!debug')
 # The release tarball, unlike the tag archive, carries the ngosen submodule.
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::$url/releases/download/$pkgname-$pkgver-$pkgrel/$pkgname-$pkgver.tar.gz")
-sha256sums=('44d550f9d8e3764020d56dc02afc0161bfe989729335e0370ea2e136b87269d4')
+sha256sums=('8d3058a9e45d8ae9bcef13d98dfe92f68b05d4702d9148f83e97a17b79aaedbf')
 
 build() {
     # makepkg keeps the folder of an earlier version, which may use another generator.
