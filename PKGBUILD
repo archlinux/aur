@@ -1,11 +1,11 @@
 # Maintainer: Boris Brock <gabrielborisbrock@gmail.com>
 pkgname=rawpower-bin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Fast RAW photo editor that develops photos on the graphics card (prebuilt)'
 arch=('x86_64')
 url='https://github.com/BorisBrock/RawPower'
-license=('MIT' 'LGPL-2.1-only' 'BSD-3-Clause')
+license=('AGPL-3.0-only' 'MIT' 'LGPL-2.1-only' 'BSD-3-Clause')
 # The app is built with OpenSSL 3.
 depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libx11' 'libxcursor' 'libxi' 'libxkbcommon'
          'libxkbcommon-x11' 'openssl-3' 'vulkan-icd-loader' 'wayland' 'xdg-desktop-portal')
@@ -14,7 +14,7 @@ provides=('rawpower')
 conflicts=('rawpower')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/RawPower-$pkgver-linux-x64.tar.gz")
-sha256sums=('cbeba4bf6617a3ff50c3c94c26bb87dcc472bec737e921c7716ee8f06d71dc7e')
+sha256sums=('7766c737ce9f84aff80dbbf4f2442eb656ca2eb919a9a103da62ae542c1b26c8')
 
 package() {
   cd "RawPower-$pkgver-linux-x64"
