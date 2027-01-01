@@ -25,13 +25,8 @@ package() {
     # /usr/bin/froststrap, native libs in /usr/lib/froststrap)
     tar -xf froststrap-linux-${CARCH}-archlinux.pkg.tar.zst -C "$pkgdir"
 
-    # Remove pacman metadata (ours replaces it), and rename the entry out
-    # of the way of the user-level froststrap.desktop that Froststrap
-    # itself writes (NoDisplay=true) on every first launch - same-name
-    # shadowing would otherwise hide the launcher entry
+    # Remove pacman metadata (ours replaces it)
     rm -f "$pkgdir"/.PKGINFO "$pkgdir"/.MTREE "$pkgdir"/.INSTALL
-    mv "$pkgdir/usr/share/applications/froststrap.desktop" \
-       "$pkgdir/usr/share/applications/froststrap-app.desktop"
 
     # Install licenses
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/MPL-2.0"
