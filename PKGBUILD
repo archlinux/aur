@@ -22,7 +22,7 @@ url="https://github.com/${_pkgauthor}/${_pkgname}"
 license=('MIT')
 
 makedepends=('rust')
-depends=('glibc' 'gcc-libs' 'git')
+depends=('glibc' 'libgcc' 'git')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
