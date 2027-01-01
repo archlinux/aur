@@ -1,7 +1,7 @@
 pkgbase = aranym
 	pkgdesc = Atari Running on Any Machine
-	pkgver = 1.1.0
-	pkgrel = 2
+	pkgver = 2.3.0
+	pkgrel = 0
 	url = https://aranym.github.io
 	arch = i686
 	arch = x86_64
@@ -10,8 +10,7 @@ pkgbase = aranym
 	depends = bash
 	depends = sdl_image
 	depends = mpfr
-	source = http://downloads.sourceforge.net/sourceforge/aranym/aranym_1.1.0.orig.tar.gz
-	md5sums = 876eeadc81c16ee30717503a7b4f55b5
+	source = https://github.com/aranym/aranym/releases/download/ARANYM_2_3_0/aranym-2.3.0.tar.gz
+	sha256sums = d8d58a9038764fa0566b093fe63c16e90a86307cc842fdc16525739bc2e64768
 
 pkgname = aranym
-

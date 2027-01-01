@@ -3,20 +3,20 @@
 # Contributor Daniel Illgen <daniel.illgen@googlemail.com>
 # Contributor: Christer Solskogen <solskogen@carebears.mine.nu>
 # Contributor: Giovanni Condello <condellog@gmail.com>
-
 pkgname=aranym
-pkgver=1.1.0
-pkgrel=2
+pkgver=2.3.0
+pkgdir=$(echo $pkgver|sed 's/\./_/g')
+pkgrel=0
 pkgdesc="Atari Running on Any Machine"
 url="https://aranym.github.io"
 depends=('gcc-libs' 'bash' 'sdl_image' 'mpfr')
 arch=('i686' 'x86_64')
 license=('GPL')
-source=(http://downloads.sourceforge.net/sourceforge/$pkgname/"$pkgname"_"$pkgver".orig.tar.gz)
-md5sums=('876eeadc81c16ee30717503a7b4f55b5')
+source=(https://github.com/aranym/aranym/releases/download/ARANYM_${pkgdir}/aranym-${pkgver}.tar.gz)
+sha256sums=('d8d58a9038764fa0566b093fe63c16e90a86307cc842fdc16525739bc2e64768')
 
 build() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "${pkgname}-${pkgver}"
 
   ./configure --prefix=/usr --disable-sdl2 --enable-usbhost --mandir=/usr/share/man --disable-nat-debug --enable-jit-compiler --enable-nfjpeg
   make
@@ -39,7 +39,6 @@ package() {
 
   install aranym-jit "$pkgdir"/usr/bin
   install aranym-mmu "$pkgdir"/usr/bin
-  install aratapif "$pkgdir"/usr/bin
   install -D contrib/icon-32.png \
     ${pkgdir}/usr/share/pixmaps/aranym.png
   install -D contrib/aranym.desktop \
