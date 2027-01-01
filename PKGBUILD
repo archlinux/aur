@@ -1,11 +1,11 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland'
 arch=(x86_64)
 url='https://github.com/mschabhuettl/bentwire'
-license=('MIT OR Apache-2.0' 'LGPL-2.1-or-later')
+license=('MIT OR Apache-2.0' 'LGPL-2.1-or-later' 'OFL-1.1')
 depends=(alsa-lib curl glibc libgcc libxkbcommon)
 optdepends=('espeak-ng: speech output')
 makedepends=(cargo pkgconf)
@@ -13,7 +13,7 @@ checkdepends=(dbus)
 # libdeflate-sys builds C code: GCC LTO objects cannot be linked by rustc's lld
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('f309b75eeb917817378c61286fa8bbc144f2cb70dac6298d487246b00f014175')
+sha256sums=('86ea64a3768968b177d482068f230236e629091342e22823ae738c2855fa255d')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -56,6 +56,8 @@ package() {
   install -Dm644 bentwire-failure@.service -t "$pkgdir/usr/lib/systemd/user/"
   install -Dm644 docs/man/*.1 -t "$pkgdir/usr/share/man/man1/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
-  install -Dm644 LICENSE-MIT LICENSE-APACHE assets/fonts/LICENSE-LGPL-2.1.txt \
+  install -Dm644 LICENSE-MIT LICENSE-APACHE assets/fonts/LICENSE-LGPL-2.1.txt assets/fonts/LICENSE-OFL-1.1.txt \
     -t "$pkgdir/usr/share/licenses/$pkgname/"
+  # The fonts' copyright notices (OFL-1.1 section 2).
+  install -Dm644 assets/fonts/README.md "$pkgdir/usr/share/licenses/$pkgname/README-fonts.md"
 }
