@@ -1,7 +1,7 @@
 # Maintainer: SteamedFish <steamedfish@hotmail.com>
 
 pkgname=onair
-pkgver=5.8
+pkgver=5.9
 pkgrel=1
 pkgdesc="SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR"
 arch=('x86_64' 'aarch64')
@@ -59,7 +59,7 @@ optdepends=('codec2: FreeDV and M17 speech (dlopened at run time, searched in /u
             'onair-codec-tetra: TETRA voice for clear calls (plugin, notice must be accepted in GUI)')
 conflicts=('onair-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6384a8af792e0b83f79d932fd9d8abb3989cfca31aa33ac664ba3fd53f41ecec')
+sha256sums=('9fb33b64baf7314665141ffe6f5a15fe6faf70c83d45105ac5b89bfebd2a6956')
 
 prepare() {
     # 5.1 changed the GitHub archive top-level directory from

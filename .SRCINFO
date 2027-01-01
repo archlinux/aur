@@ -1,6 +1,6 @@
 pkgbase = onair
 	pkgdesc = SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR
-	pkgver = 5.8
+	pkgver = 5.9
 	pkgrel = 1
 	url = https://github.com/adswill/OnAir
 	arch = x86_64
@@ -58,7 +58,7 @@ pkgbase = onair
 	optdepends = faad2-hdc: HD Radio sound (HDC codec, patched FAAD2; dlopened at run time from /usr/lib)
 	optdepends = onair-codec-tetra: TETRA voice for clear calls (plugin, notice must be accepted in GUI)
 	conflicts = onair-bin
-	source = onair-5.8.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v5.8.tar.gz
-	sha256sums = 6384a8af792e0b83f79d932fd9d8abb3989cfca31aa33ac664ba3fd53f41ecec
+	source = onair-5.9.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v5.9.tar.gz
+	sha256sums = 9fb33b64baf7314665141ffe6f5a15fe6faf70c83d45105ac5b89bfebd2a6956
 
 pkgname = onair
