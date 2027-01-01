@@ -1,7 +1,7 @@
 pkgbase = onedev-tod
 	pkgdesc = TheOneDev CLI: OneDev issues, pull requests, builds and CI/CD jobs against local changes
-	pkgver = 4.6.1
-	pkgrel = 2
+	pkgver = 5.0.0
+	pkgrel = 1
 	url = https://code.onedev.io/onedev/tod
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = onedev-tod
 	makedepends = go
 	depends = glibc
 	conflicts = tod
-	source = tod-4.6.1.tar.gz::https://github.com/theonedev/tod/archive/refs/tags/v4.6.1.tar.gz
-	b2sums = a0e27b22b201ffea3f25f60c18f9f5e46ef0fd154bb2c7d5ef7e89d913bc2116e874cf477043986e8d3ea3c8fcdfe90e7313965d5baa387796e2ce2780417030
+	source = tod-5.0.0.tar.gz::https://github.com/theonedev/tod/archive/refs/tags/v5.0.0.tar.gz
+	b2sums = 2366c87397dd46d31be35df5c41ca41ba04799ef930ad922ccbc70309434b3940150e45149c82d243c7de0a90777c33aaf088718a1de16e181d33559736d0950
 
 pkgname = onedev-tod
