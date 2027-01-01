@@ -11,7 +11,7 @@ appname="Echo"
 pkgdesc="Just a music player."
 license=('GPL-3.0')
 url="https://github.com/brahmkshatriya/echo"
-pkgrel=4
+pkgrel=5
 pkgver=1.1.1
 arch=('x86_64')
 sha256sums=(
@@ -53,7 +53,7 @@ package() {
     # fix desktop entry's Exec prop
     cat "${imageroot}/${pkgid}.desktop" | \
         sed -Ee 's|^((Try)?Exec=).*$|\1/usr/bin/'$_pkgname'|g' \
-            -e 's|^(Icon=.*)|\1.png|g'
+            -e 's|^(Icon=.*)|\1.png|g' \
             -e 'S|^(StartupWMClass=)|\1echoapp|g' | \
         tee "${imageroot}/${pkgid}.desktop" > /dev/null
 
