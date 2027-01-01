@@ -1,20 +1,20 @@
 # Maintainer: Meron Bossin Meronbssn@gmail.com
 pkgname=mcat-bin
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Terminal image, video, and Markdown viewer"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Skardyy/mcat"
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 provides=('mcat')
 conflicts=('mcat')
 
 source_x86_64=("https://github.com/Skardyy/mcat/releases/download/v$pkgver/mcat-v$pkgver-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("https://github.com/Skardyy/mcat/releases/download/v$pkgver/mcat-v$pkgver-aarch64-unknown-linux-gnu.tar.xz")
 
-sha256sums_x86_64=('719ac345a9584475bd1f1fce5c5d131c73a63873aa7aae93c17c1c805252f32b')
-sha256sums_aarch64=('52631b48bee7351b135fd4f3b0cb9cf2b6bc9e9295ecd6ea3fecabfcbb2fab87')
+sha256sums_x86_64=('fba57534e3caf188674baf8d6d27ff09c523e333d900b26a4a65db4832a3aae4')
+sha256sums_aarch64=('af04954e0c75a6585155ada2c293558c10202f63214b3e7dd389075618e9c684')
 
 package() {
     cd "$srcdir/mcat-v$pkgver-$CARCH-unknown-linux-gnu"
