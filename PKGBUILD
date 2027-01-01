@@ -12,7 +12,7 @@ pkgdesc="A cross platform C/C++/PHP and Node.js IDE written in C++"
 arch=(x86_64)
 url="https://codelite.org/"
 license=(GPL-2.0)
-depends=(gcc-libs glibc bash python php openssl fontconfig libtiff zlib libwebp gtk3 wayland expat cairo hunspell pango libglvnd libjpeg-turbo sqlite libxkbcommon hicolor-icon-theme pcre2 libx11 libxtst glib2 libpng libsm libssh gdk-pixbuf2)
+depends=(libgcc glibc bash python php openssl fontconfig libtiff zlib libwebp gtk3 wayland expat cairo hunspell pango libglvnd libjpeg-turbo sqlite libxkbcommon hicolor-icon-theme pcre2 libx11 libxtst glib2 libpng libsm libssh gdk-pixbuf2)
 optdepends=( 'graphviz: callgraph visualization'
              'gcc: compiler'
              'gdb: debugger'
