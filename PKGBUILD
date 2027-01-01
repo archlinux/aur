@@ -14,7 +14,7 @@ url="https://$_pkgname.org"
 license=('MIT')
 
 provides=("$_pkgname")
-depends=("glibc" "gcc-libs")
+depends=("glibc" "libgcc")
 conflicts=("$_pkgname" "flow-control")
 
 source_x86_64=("$pkgname-$pkgver-x86_64.zip::https://github.com/facebook/$_pkgname/releases/download/v$pkgver/$_pkgname-linux64-v$pkgver.zip")
