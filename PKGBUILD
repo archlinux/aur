@@ -11,7 +11,7 @@ url="https://github.com/${_pkgauthor}/${_pkgname}"
 _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/v${pkgver}"
 license=('MIT')
 
-depends=('abseil-cpp' 'argon2' 'crypto++' 'fuse2' 'gcc-libs' 'glibc' 'protobuf' 'sqlite')
+depends=('abseil-cpp' 'argon2' 'crypto++' 'fuse2' 'libgcc' 'glibc' 'protobuf' 'sqlite')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
