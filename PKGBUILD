@@ -4,7 +4,7 @@
 
 pkgname=imewlconverter
 pkgver=4.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="深蓝词库转换：一款开源免费的输入法词库转换程序"
 arch=('x86_64' 'armv7h' 'aarch64')
 url="https://github.com/studyzy/${pkgname}"
