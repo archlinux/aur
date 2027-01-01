@@ -1,23 +1,43 @@
 # Maintainer: aero <sathwik4444@gmail.com>
 pkgname=aero-sync-git
-pkgver=1.1.0.r7.gd9f4532
+pkgver=2.0.0.r14.g41c6e6d
 pkgrel=1
 pkgdesc="Low-latency Wayland screen-to-keyboard RGB synchronization for ASUS Aura laptops"
 arch=('x86_64')
 url="https://github.com/sathwik4444/aerosync"
 license=('MIT')
-depends=('gstreamer' 'gst-plugins-base' 'gst-plugins-good' 'gst-plugin-pipewire' 'asusctl')
-makedepends=('cargo' 'git')
+depends=(
+  'asusctl'
+  'gstreamer'
+  'gst-plugins-base'
+  'gst-plugins-good'
+  'gst-plugin-pipewire'
+  'wayland'
+  'mesa'
+  'libdrm'
+  'libglvnd'
+)
+makedepends=(
+  'cargo'
+  'git'
+  'gcc'
+  'pkgconf'
+  'wayland-protocols'
+)
+optdepends=(
+  'gst-plugin-va: hardware-accelerated VA-API capture for Mutter/Portal backends'
+  'xdg-desktop-portal: universal Wayland screen-cast fallback backend'
+)
 provides=('aero-sync')
 conflicts=('aero-sync')
-source=("${pkgname}::git+https://github.com/sathwik4444/aerosync.git#branch=main"
-        "aero-sync.service")
-md5sums=('SKIP'
-         '1a36523651cb913315d8a43c6fc4c132')
+source=("${pkgname}::git+https://github.com/sathwik4444/aerosync.git#branch=main")
+sha256sums=('SKIP')
 
 pkgver() {
   cd "$pkgname"
-  printf "1.1.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  local ver
+  ver=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
+  printf "%s.r%s.g%s" "${ver:-2.0.0}" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 prepare() {
@@ -33,15 +53,18 @@ build() {
   cargo build --frozen --release --all-features
 }
 
+check() {
+  cd "$pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo test --frozen --release --all-features
+}
+
 package() {
   cd "$pkgname"
-  # Binary
-  install -Dm755 target/release/aero-sync "$pkgdir"/usr/bin/aero-sync
-  
-  # Service
-  install -Dm644 "$srcdir"/aero-sync.service "$pkgdir"/usr/lib/systemd/user/aero-sync.service
-  
-  # Docs & License
-  install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
-  install -Dm644 README.md "$pkgdir"/usr/share/doc/$pkgname/README.md
+  install -Dm755 target/release/aero-sync "$pkgdir/usr/bin/aero-sync"
+  install -Dm644 aero-sync.service "$pkgdir/usr/lib/systemd/user/aero-sync.service"
+  install -Dm644 contrib/99-aero-sync-leds.rules "$pkgdir/usr/share/doc/$pkgname/99-aero-sync-leds.rules"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }

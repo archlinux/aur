@@ -1,22 +1,29 @@
 pkgbase = aero-sync-git
 	pkgdesc = Low-latency Wayland screen-to-keyboard RGB synchronization for ASUS Aura laptops
-	pkgver = 1.1.0.r7.gd9f4532
+	pkgver = 2.0.0.r14.g41c6e6d
 	pkgrel = 1
 	url = https://github.com/sathwik4444/aerosync
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
+	makedepends = gcc
+	makedepends = pkgconf
+	makedepends = wayland-protocols
+	depends = asusctl
 	depends = gstreamer
 	depends = gst-plugins-base
 	depends = gst-plugins-good
 	depends = gst-plugin-pipewire
-	depends = asusctl
+	depends = wayland
+	depends = mesa
+	depends = libdrm
+	depends = libglvnd
+	optdepends = gst-plugin-va: hardware-accelerated VA-API capture for Mutter/Portal backends
+	optdepends = xdg-desktop-portal: universal Wayland screen-cast fallback backend
 	provides = aero-sync
 	conflicts = aero-sync
 	source = aero-sync-git::git+https://github.com/sathwik4444/aerosync.git#branch=main
-	source = aero-sync.service
-	md5sums = SKIP
-	md5sums = 1a36523651cb913315d8a43c6fc4c132
+	sha256sums = SKIP
 
 pkgname = aero-sync-git
