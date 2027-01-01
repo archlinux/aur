@@ -1,6 +1,6 @@
 pkgbase = kettu-appimage-bin
 	pkgdesc = Desktop workbench for terminal coding agents, side by side (official Linux AppImage)
-	pkgver = 0.1.106
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://www.kettu.sh/
 	install = kettu-appimage-bin.install
@@ -45,15 +45,15 @@ pkgbase = kettu-appimage-bin
 	optdepends = python-gobject: desktop automation (computer use) on GNOME
 	optdepends = github-cli: agent flows that drive gh
 	optdepends = pipewire: WebRTC desktop sharing under Wayland
-	provides = kettu=0.1.106
+	provides = kettu=0.2.4
 	conflicts = kettu
-	noextract = kettu-0.1.106-x86_64.AppImage
-	noextract = kettu-0.1.106-aarch64.AppImage
+	noextract = kettu-0.2.4-x86_64.AppImage
+	noextract = kettu-0.2.4-aarch64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = kettu-0.1.106-x86_64.AppImage::https://github.com/KettuAI/Kettu/releases/download/v0.1.106/Kettu-x86_64.AppImage
-	sha256sums_x86_64 = 2d9afa659a5e6e6afd121c7cb127e508cd31dbc527f0e20db31e7aa1336d938f
-	source_aarch64 = kettu-0.1.106-aarch64.AppImage::https://github.com/KettuAI/Kettu/releases/download/v0.1.106/Kettu-arm64.AppImage
-	sha256sums_aarch64 = e0a1ad60718fbfed3ec5fb6b6c335f7daa34b502d43e4bf27db1fca3923d1cf2
+	source_x86_64 = kettu-0.2.4-x86_64.AppImage::https://github.com/KettuAI/Kettu/releases/download/v0.2.4/Kettu-x86_64.AppImage
+	sha256sums_x86_64 = f31068b9e1e41c83460d6063b1391e8eb5c3a85f6e5bd10dc3e4d1d45ad61f50
+	source_aarch64 = kettu-0.2.4-aarch64.AppImage::https://github.com/KettuAI/Kettu/releases/download/v0.2.4/Kettu-arm64.AppImage
+	sha256sums_aarch64 = bfa3c95732f112e47292418f173c2d4b58d1794640412831ff6c962398f3591c
 
 pkgname = kettu-appimage-bin
