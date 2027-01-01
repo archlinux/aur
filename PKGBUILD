@@ -18,7 +18,7 @@ url="https://github.com/${_pkgauthor}/${_pkgname}"
 license=('BSD-3-Clause')
 
 makedepends=('rust')
-depends=('glibc' 'gcc-libs' 'direnv' 'sops')
+depends=('glibc' 'libgcc' 'direnv' 'sops')
 
 provides=("${_appname}")
 
