@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-sh-bin
 pkgdesc="A Linux shell with a powerful line editor and IPC socket extensibility"
 
-pkgver=0.49.4
+pkgver=0.50.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,7 +32,7 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 sha256sums=('886d8ae066c70434080f7e4793490a0d0818a77a5bbe74d2038b402368e4839a')
-sha256sums_x86_64=('27a59624edba1a6994b17c8fcca5e0205594d1c07dda48d68f30d8be09023bf5')
+sha256sums_x86_64=('768d43fba6c3948e94f40b4460b8ae3e59ea1e5c58687f85f6ac4b3d9426d652')
 
 case ${CARCH} in
   ${arch[0]})
