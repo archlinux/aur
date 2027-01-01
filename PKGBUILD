@@ -7,7 +7,7 @@
 _pkgorg=git.nerdstuff.org/mipi
 _reponame=nerdic
 pkgname=nerdic-greeter
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Login screen in the look of nerdic, based on greetd and ReGreet"
 arch=(
@@ -16,7 +16,7 @@ arch=(
 url="https://${_pkgorg}/${_reponame}/"
 license=(GPL-3.0-or-later)
 source=("${pkgname}-${pkgver}.tar.gz::https://${_pkgorg}/${_reponame}/archive/${pkgver}.tar.gz")
-sha256sums=('767879ff0886fa48a3fb2a25a56b1ee72849629f640951f202ad59ea6ce48aee')
+sha256sums=('56c23c4de9a1b0baf466f58667733bc2130d3135c762f4eac71fa4032e53a7f5')
 depends=(
   cage
   greetd
