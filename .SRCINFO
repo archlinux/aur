@@ -1,6 +1,6 @@
 pkgbase = xrat-bin
 	pkgdesc = Rust CLI/TUI proxy manager for Xray-core, V2Ray-core, and sing-box
-	pkgver = 0.38.0
+	pkgver = 0.38.1
 	pkgrel = 1
 	url = https://github.com/mhyrzt/xrat
 	install = xrat-bin.install
@@ -16,9 +16,9 @@ pkgbase = xrat-bin
 	provides = xrat
 	conflicts = xrat
 	options = !strip
-	source_x86_64 = xrat-bin-0.38.0-x86_64.tar.gz::https://github.com/mhyrzt/xrat/releases/download/v0.38.0/xrat-v0.38.0-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 7f1d8ae699c81f6644ae99e3859c6bdac8f995455be85dfdc79b746b3fc64b7b
-	source_aarch64 = xrat-bin-0.38.0-aarch64.tar.gz::https://github.com/mhyrzt/xrat/releases/download/v0.38.0/xrat-v0.38.0-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 0cc6518e9041cbd43bd98bc54d1fa061277b9ebeeb9b966d3b51e442436911a3
+	source_x86_64 = xrat-bin-0.38.1-x86_64.tar.gz::https://github.com/mhyrzt/xrat/releases/download/v0.38.1/xrat-v0.38.1-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 071ffd835825c24d454ab12875c22cbe889333be715b80e32168a5d409fa0ddd
+	source_aarch64 = xrat-bin-0.38.1-aarch64.tar.gz::https://github.com/mhyrzt/xrat/releases/download/v0.38.1/xrat-v0.38.1-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = d57462010c4af500ecccffe0a6483625b2c13a03f9926b023141a0356ed853ec
 
 pkgname = xrat-bin
