@@ -1,6 +1,6 @@
 pkgbase = open-audioctl-driver-soundcore
 	pkgdesc = Soundcore audio devices (dongle & ATT diagnostics) driver for open-audioctl
-	pkgver = 1.1.2
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/open-audioctl/driver-soundcore
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = open-audioctl-driver-soundcore
 	depends = dbus
 	depends = openssl
 	depends = systemd-libs
-	source = open-audioctl-driver-soundcore-1.1.2.tar.gz::https://github.com/open-audioctl/driver-soundcore/releases/download/v1.1.2/open-audioctl-driver-soundcore-1.1.2.tar.gz
-	sha256sums = e937d5e18a1921d39dcccaf1d5257bd80d791cfaaed5ef272ef0bb368ab934d3
+	source = open-audioctl-driver-soundcore-1.2.0.tar.gz::https://github.com/open-audioctl/driver-soundcore/releases/download/v1.2.0/open-audioctl-driver-soundcore-1.2.0.tar.gz
+	sha256sums = 2239e3a0b0eb3ad5cbb1c1bfefdd68a0b48160fa06c2f5b38d9c76564ec2cd2b
 
 pkgname = open-audioctl-driver-soundcore
