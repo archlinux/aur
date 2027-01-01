@@ -1,7 +1,7 @@
 pkgbase = sanderling-bin
 	pkgdesc = Web browser written in Rust on the Servo engine, with built-in ad blocking (preview)
-	pkgver = 0.1.0preview.25
-	pkgrel = 2
+	pkgver = 0.1.0preview.30
+	pkgrel = 1
 	url = https://sanderlingbrowser.com
 	arch = x86_64
 	license = MIT AND MPL-2.0 AND (CC-BY-SA-3.0 OR GPL-3.0-or-later)
@@ -27,7 +27,7 @@ pkgbase = sanderling-bin
 	conflicts = sanderling
 	options = !strip
 	options = !debug
-	source = https://github.com/sanderlingbrowser/sanderling/releases/download/v0.1.0-preview.25/sanderling-0.1.0-preview.25-linux-x64.tar.xz
-	sha256sums = caf26c3413da9a7a10f5637a0e47ad2d321b7e9c5ee84053a7aefe9c574f4f7e
+	source = https://github.com/sanderlingbrowser/sanderling/releases/download/v0.1.0-preview.30/sanderling-0.1.0-preview.30-linux-x64.tar.xz
+	sha256sums = a6a9902997eb767a7739d1d5a3a4f2c75cea6a7673bbad898decb43d46261960
 
 pkgname = sanderling-bin
