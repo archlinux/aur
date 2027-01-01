@@ -1,6 +1,6 @@
 pkgbase = proton-stream-bin
 	pkgdesc = Unofficial media library for Proton Drive: browse and stream public links and your own Drive folders (binaries)
-	pkgver = 2.15.2
+	pkgver = 2.16.0
 	pkgrel = 1
 	url = https://github.com/narrrl/proton-stream
 	arch = x86_64
@@ -17,17 +17,17 @@ pkgbase = proton-stream-bin
 	depends = glibc
 	optdepends = gnome-keyring: credential storage over the Secret Service API
 	optdepends = kwallet: credential storage over the Secret Service API
-	provides = proton-stream=2.15.2
+	provides = proton-stream=2.16.0
 	provides = pstr
 	conflicts = proton-stream
 	conflicts = proton-stream-git
 	options = !strip
 	options = !debug
-	source = proton-stream-2.15.2-x86_64-unknown-linux-gnu.tar.gz::https://github.com/narrrl/proton-stream/releases/download/v2.15.2/proton-stream-2.15.2-x86_64-unknown-linux-gnu.tar.gz
-	source = io.narl.proton-stream-2.15.2.desktop::https://raw.githubusercontent.com/narrrl/proton-stream/v2.15.2/packaging/io.narl.proton-stream.desktop
-	source = io.narl.proton-stream-2.15.2.metainfo.xml::https://raw.githubusercontent.com/narrrl/proton-stream/v2.15.2/packaging/io.narl.proton-stream.metainfo.xml
-	sha256sums = 65568165cf10500c9e223e82a31d0ffb577b51c7b183d12a8afeb9436c771257
+	source = proton-stream-2.16.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/narrrl/proton-stream/releases/download/v2.16.0/proton-stream-2.16.0-x86_64-unknown-linux-gnu.tar.gz
+	source = io.narl.proton-stream-2.16.0.desktop::https://raw.githubusercontent.com/narrrl/proton-stream/v2.16.0/packaging/io.narl.proton-stream.desktop
+	source = io.narl.proton-stream-2.16.0.metainfo.xml::https://raw.githubusercontent.com/narrrl/proton-stream/v2.16.0/packaging/io.narl.proton-stream.metainfo.xml
+	sha256sums = bf70e694a86afc178d424297339fc6f373938662fc4f35b1ff3110251004dbac
 	sha256sums = 5e0a6db50a728dbf3872fd022677d7a14683a20585e565c616d18bce3a3f0718
-	sha256sums = 81e4f4ff6b89f8691ab67875faaa77f276be395fea95bb1ed13549c206c746f6
+	sha256sums = ebff56f8bf7927851647e3fb366abfc2301768683db260a2f0a771dc2dd338e3
 
 pkgname = proton-stream-bin
