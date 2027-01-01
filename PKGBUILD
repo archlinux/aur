@@ -1,6 +1,6 @@
 # Maintainer: Reki <reki@nekolayer.net>
 pkgname=transmission-lt
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc="Transmission-compatible torrent server on libtorrent-rasterbar"
 arch=('x86_64' 'aarch64')
