@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=platypus-db-bin
-pkgver=0.6.14
+pkgver=0.6.15
 pkgrel=1
 pkgdesc="Fast, lightweight SQL client for PostgreSQL, MySQL, SQL Server, SQLite, DuckDB and more, with an MCP server for AI agents"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source_x86_64=("${_deb_x86_64}::https://github.com/platypus-labs/platypus-db/rel
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/platypus-labs/platypus-db/v${pkgver}/LICENSE")
 noextract=("${_deb_x86_64}")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('c0d87a8b8e75f043a747b3b5e04c92d4a6fc13d348b2369eaac9cc5205d7623b')
+sha256sums_x86_64=('830dbe8ad75127a65d3f90ccea38d87e4aedeaf27ca70ce4433396ece1ac91f2')
 
 package() {
   local _deb_var="_deb_${CARCH}"
