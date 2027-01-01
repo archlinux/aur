@@ -1,6 +1,6 @@
 # Maintainer: Prabhat Kumar <hi@prbhtkumr.xyz>
 pkgname=gaur
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="A beautiful, interactive TUI for Arch Linux package management"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=(
     'reflector: mirror list updates'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/prbhtkumr/gaur/archive/v$pkgver.tar.gz")
-sha256sums=('5c8603bece8bd543f3d3d05d6f811286bcb4399a6e014ffafd291de26b6f7e02')
+sha256sums=('03ff5a083c8ee80953e0c605c7231d5b2e69d2fdc467892b96ac7e35b8e1569c')
 
 prepare() {
     cd "$pkgname-$pkgver"
