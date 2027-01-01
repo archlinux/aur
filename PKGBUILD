@@ -2,7 +2,7 @@
 # Contributor: Brian Thompson <brianrobt@pm.me>
 
 pkgname=alist
-pkgver=3.70.0
+pkgver=3.71.0
 _web_pkgver="$pkgver"
 pkgrel=1
 pkgdesc="File list program that supports multiple storage"
@@ -19,8 +19,8 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
     alist.tmpfiles
     alist.sysusers
     config.json)
-sha256sums=('0636024a4dd275bc8b9618fbdfbebc99685f2e5b14eccc224869e033afdcb9a7'
-            'cf074b8abe5c63e2a4bc8ec516f7033f89fce525e72e707eb3e03fa4b40de8a6'
+sha256sums=('83c5a18c9606db152b873302cd951562df8c577e964a80384c9fb4c49d4c7f3e'
+            '206b6e1e94986969888d223b32edee7f5790b5ce18f76c6e5bd1a1932b74799f'
             '5712b21aebf669fe9fb5d47dd685809d4d9670b1bb1d5e6fef962b9d11ba9d72'
             'c6b62c4a750ab921c2e8f965e4baeee28855c9a969b00eddd346670f2fdf12de'
             '3658370660806f73c3d9bc5f1b6e2a013c9520d34ffc4462df99f7692473613d'
