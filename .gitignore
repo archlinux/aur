@@ -1,0 +1,8 @@
+*.whl
+*.pkg.tar
+*.pkg.tar.zst
+*.tar.xz
+.idea/*
+*.part
+pkg/*
+src/*

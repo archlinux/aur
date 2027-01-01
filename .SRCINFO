@@ -1,0 +1,23 @@
+pkgbase = vllm-sr
+	pkgdesc = CLI and local stack orchestration for vLLM Semantic Router
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/vllm-project/semantic-router
+	arch = any
+	license = Apache-2.0
+	makedepends = python-installer
+	depends = python
+	depends = python-click
+	depends = python-yaml
+	depends = python-jinja
+	depends = python-requests
+	depends = python-jsonschema
+	depends = python-pydantic
+	depends = python-typing_extensions
+	depends = python-huggingface-hub
+	optdepends = docker: run the router stack (vllm-sr serve)
+	optdepends = podman: container runtime alternative
+	source = https://github.com/vllm-project/semantic-router/releases/download/v0.5.0/vllm_sr-0.5.0-py3-none-any.whl
+	sha256sums = 9445530e644bd63b942d0ccadf31720db0dbf198a8b92d2ee89c7ba6331a43e8
+
+pkgname = vllm-sr
