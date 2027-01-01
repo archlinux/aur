@@ -2,12 +2,12 @@
 
 pkgname=aocl-libflame
 pkgver=6.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="High-performance object-based library for DLA computations, AOCL branding"
 arch=('x86_64')
 url="https://github.com/amd/libflame"
 license=('custom')
-depends=('gcc-libs' 'aocl-utils' "aocl-blis")
+depends=('libgomp' 'libgcc' 'aocl-utils' "aocl-blis")
 makedepends=('gcc-fortran' 'python' 'cmake' 'ninja' "aocl-blis=${pkgver}")
 provides=('lapack' 'lapacke')
 conflicts=('lapack' 'lapacke')
@@ -38,7 +38,7 @@ prepare() {
         -DLF_ISA_CONFIG=auto \
         -DENABLE_AOCL_BLAS=ON \
         -DENABLE_AMD_FLAGS=ON
-	# -DBUILD_TEST=ON # only needed to enable testing
+    # -DBUILD_TEST=ON # only needed to enable testing
 
 }
 
