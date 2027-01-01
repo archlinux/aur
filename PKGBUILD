@@ -2,8 +2,8 @@
 
 pkgname=releng-tool
 _pkgpyname=releng_tool
-pkgver=4.3.0
-_pkgtarget=v4.3
+pkgver=5.0.0
+_pkgtarget=v5.0
 pkgrel=1
 pkgdesc='A tool to create packages for select runtime environments
  (e.g. embedded targets)'
@@ -59,8 +59,8 @@ source=(
   $_base_url/$_pkgtarget/$_pkgpyname-$pkgver.tar.gz.asc
 )
 sha512sums=(
-  15eacd61ea4acf42a672de0371bddcc7431418bed82802909358cf25a718ffadc18f54e296d7d4d2c73fef334302a5a1d0a78a09308018f552cd522a2dc3ca9e
-  bc8febb3a0ca35bb4640b9e6904456719bc15444d54e73f7f8b90f63854ac2d44bc2cb2138fc5d31a84c6af7690e96ee7424a5384ca99861f132750e747a3d99
+  afc5e219eb0fd8cfcba7f5323c792cf0293697722400ecf373ae6d21b80b0d0592636f37a3faefa6fe7f0fbe27e75c8200437c16dd080199baab6f5f36e54361
+  522412272eb273ac409f4765db6ef7b5aa5628962c7507ba3f60320a719f8ba5616f6c3ca3d0ad85691e00588b0a6f2fd87c2f77b6aebcd96b8367b60f572172
 )
 validpgpkeys=(D04A27BA9305DBBD354E653902D3C27B922CCC13)
 
