@@ -2,14 +2,14 @@
 
 pkgname=ss14.launcher
 pkgver=0.41.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Space Station 14 launcher"
 arch=('x86_64' 'aarch64')
 url='https://spacestation14.com/'
 license=('MIT')
 _dotnetver='10'
 _RobustLoaderApiVer='5b467d11005071f420435417927901d11947d5fb'
-depends=("dotnet-runtime-${_dotnetver}.0" 'gtk3' 'openal')
+depends=("dotnet-runtime>=${_dotnetver}.0" 'gtk3' 'openal')
 makedepends=("dotnet-sdk-${_dotnetver}.0")
 optdepends=("soundfont-fluid: soundfont for in-game MIDI instuments needed for servers that don't provide their own")
 source=("${pkgname}.v${pkgver}.tar.gz::https://github.com/space-wizards/SS14.Launcher/archive/refs/tags/v${pkgver}.tar.gz"

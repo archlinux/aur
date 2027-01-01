@@ -1,13 +1,13 @@
 pkgbase = ss14.launcher
 	pkgdesc = Space Station 14 launcher
 	pkgver = 0.41.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://spacestation14.com/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = dotnet-sdk-10.0
-	depends = dotnet-runtime-10.0
+	depends = dotnet-runtime>=10.0
 	depends = gtk3
 	depends = openal
 	optdepends = soundfont-fluid: soundfont for in-game MIDI instuments needed for servers that don't provide their own
