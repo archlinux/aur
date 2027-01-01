@@ -11,7 +11,7 @@ arch=('x86_64')
 url="https://github.com/QuentiumYT/Stacer"
 license=('GPL-3.0-only')
 
-depends=('glibc' 'gcc-libs' 'libsm' 'libx11' 'e2fsprogs' 'harfbuzz' 'libglvnd' 'gmp' 'libice' 'zlib' 'freetype2' 'hicolor-icon-theme' 'fontconfig' 'libxcb' 'qt6-base' 'qt6-charts')
+depends=('glibc' 'libgcc' 'libsm' 'libx11' 'e2fsprogs' 'harfbuzz' 'libglvnd' 'gmp' 'libice' 'zlib' 'freetype2' 'hicolor-icon-theme' 'fontconfig' 'libxcb' 'qt6-base' 'qt6-charts')
 conflicts=('stacer' 'stacer-git')
 
 options=('!strip')
