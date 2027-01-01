@@ -1,6 +1,6 @@
 pkgbase = regina-app
 	pkgdesc = Regina desktop terminal for regina-core hosts (Exact build)
-	pkgver = 0.1.81
+	pkgver = 0.1.82
 	pkgrel = 1
 	url = https://github.com/patcito/regina
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = regina-app
 	noextract = regina-exact-linux-x86_64.tar.gz
 	options = !strip
 	options = !debug
-	source = regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.81/regina-exact-linux-x86_64.tar.gz
+	source = regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.82/regina-exact-linux-x86_64.tar.gz
 	source = regina.desktop
-	sha256sums = d296a1ae2471558616e31a3bf1d9b1a0355b69d3b23453b2f5ce872db6889a9d
+	sha256sums = 28250563b97a255f356cc632c5ec8e94710eda57c33134ba89e0712159e4ee6e
 	sha256sums = 9dffb67b9f974fad9afd3a297564042f5d1099605654c949565c0713dddb6811
 
 pkgname = regina-app
