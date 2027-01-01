@@ -1,0 +1,4 @@
+[moncontrol]
+source = "git"
+git = "https://github.com/oso/moncontrol.git"
+prefix = "v"
