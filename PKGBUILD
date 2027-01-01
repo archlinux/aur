@@ -3,7 +3,7 @@
 # Contributor: Lukas Grossar <lukas.grossar@gmail.com>
 
 pkgname=dyff
-pkgver=1.12.0
+pkgver=1.13.1
 pkgrel=1
 pkgdesc="Diff tool for YAML files"
 arch=(x86_64)
@@ -12,7 +12,7 @@ license=(MIT)
 depends=(glibc)
 makedepends=(go)
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha256sums=('3edeb78b3166fc7ba4cdea1c9339eacbd57d768f27a77564adf58dc8819df75f')
+sha256sums=('3ed6ae6dc2ce446d4d639e48d21598bd9ac6caf8570fea264e68433506f5431c')
 
 prepare() {
   cd ${pkgname}-${pkgver}

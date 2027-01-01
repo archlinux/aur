@@ -1,13 +1,13 @@
 pkgbase = dyff
 	pkgdesc = Diff tool for YAML files
-	pkgver = 1.12.0
+	pkgver = 1.13.1
 	pkgrel = 1
 	url = https://github.com/homeport/dyff
 	arch = x86_64
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = dyff-1.12.0.tar.gz::https://github.com/homeport/dyff/archive/v1.12.0.tar.gz
-	sha256sums = 3edeb78b3166fc7ba4cdea1c9339eacbd57d768f27a77564adf58dc8819df75f
+	source = dyff-1.13.1.tar.gz::https://github.com/homeport/dyff/archive/v1.13.1.tar.gz
+	sha256sums = 3ed6ae6dc2ce446d4d639e48d21598bd9ac6caf8570fea264e68433506f5431c
 
 pkgname = dyff
