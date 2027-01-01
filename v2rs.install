@@ -1,9 +1,11 @@
 post_install() {
-	echo "==> download xray and geo files:"
-	echo "      sudo v2rs xray sync && sudo v2rs geo sync"
+	echo "==> download xray:"
+	echo "      sudo v2rs xray sync"
 	echo "==> add configs and start:"
 	echo "      sudo v2rs cfg add <group> <subscription url | share link>"
 	echo "      sudo v2rs up <number>"
+	echo "==> download geo files (only for routing):"
+	echo "      sudo v2rs geo sync"
 	echo "==> start at boot:"
 	echo "      sudo v2rs autostart on"
 }
