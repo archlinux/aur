@@ -1,0 +1,43 @@
+pkgbase = jieqiao-bin
+	pkgdesc = Simple Proton wrapper for running Windows executables
+	pkgver = 1.4.0
+	pkgrel = 1
+	url = https://github.com/Shorin-Linux/jieqiao
+	arch = x86_64
+	license = MIT
+	depends = bash
+	depends = python
+	depends = curl
+	depends = gamescope
+	depends = glibc
+	depends = gcc-libs
+	depends = wayland
+	depends = libxkbcommon
+	depends = harfbuzz
+	depends = freetype2
+	depends = fontconfig
+	depends = hicolor-icon-theme
+	optdepends = steam: Steam runtime support
+	optdepends = lutris: Lutris runner support
+	optdepends = mangohud: performance overlay for --mangohud
+	optdepends = libnotify: desktop notifications during first run
+	optdepends = wget: alternative downloader
+	optdepends = passt: separate network namespace for game accelerators (--netns)
+	optdepends = gcc: Steam overlay for games in the separate network
+	optdepends = xdg-desktop-portal: browse for files
+	optdepends = python-gobject: type Chinese with fcitx5 in Gamescope
+	optdepends = vulkan-driver: draw the windows with the GPU
+	optdepends = lib32-cairo: 32-bit programs with PROTON_USE_WOW64=0
+	provides = jieqiao=1.4.0
+	provides = shorin-proton-wrapper
+	conflicts = jieqiao
+	conflicts = shorin-proton-wrapper
+	replaces = shorin-proton-wrapper
+	replaces = shorin-proton-wrapper-git
+	noextract = jieqiao_1.4.0_amd64.deb
+	options = !debug
+	options = !strip
+	source = https://github.com/Shorin-Linux/jieqiao/releases/download/v1.4.0/jieqiao_1.4.0_amd64.deb
+	sha256sums = 9abda9160dfef005ab261ae93638da50944dcd29d8c23869fb6b80d275203e23
+
+pkgname = jieqiao-bin
