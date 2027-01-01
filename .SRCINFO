@@ -1,6 +1,6 @@
 pkgbase = allp-manager
 	pkgdesc = A transparent package-manager orchestrator for Linux (stable source release)
-	pkgver = 0.6.12
+	pkgver = 0.6.13
 	pkgrel = 1
 	url = https://github.com/allp-manager/allp-manager
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = allp-manager
 	conflicts = allp-manager-bin
 	conflicts = allp-manager-git
 	options = !debug
-	source = allp-manager-0.6.12.tar.gz::https://github.com/allp-manager/allp-manager/archive/refs/tags/v0.6.12.tar.gz
-	sha256sums = 0075c47add6de6fc7d3fb235b640d96d15ae9a7ca1ac2ff6dce1de7aa968b666
+	source = allp-manager-0.6.13.tar.gz::https://github.com/allp-manager/allp-manager/archive/refs/tags/v0.6.13.tar.gz
+	sha256sums = 540bda4e4d63a29f1566093900253492dd60af46d8551b057ad125c5aab69f21
 
 pkgname = allp-manager
