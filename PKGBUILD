@@ -1,7 +1,7 @@
 # Maintainer: Carlos Prieto Ortiz <prietus@live.com>
 
 pkgname=hasklets
-pkgver=0.1.17.0
+pkgver=0.1.18.0
 pkgrel=1
 pkgdesc='Desktop widgets for Wayland (weather, system, media, music servers, disks, processes, calendar, journal, backups, batteries, clock) in Haskell'
 url='https://github.com/prietus/hasklets'
@@ -23,7 +23,7 @@ makedepends=('ghc' 'ghc-static' 'cabal-install' 'gobject-introspection')
 # The C parts of the libraries end up in archives that GHC links, without LTO.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('29eaa8ad88258ff086a41dce450ebe8f7df98681bd351e04ea85fa5d179f7b19')
+sha256sums=('969191e960bd7925cf71f50f62a1a21f9cfe113e61bb67ef61357e7d497617b4')
 
 # Arch's haskell-* packages (cabal-install itself depends on some) are
 # registered in GHC's global package database, so cabal would pick them

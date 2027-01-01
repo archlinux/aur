@@ -1,6 +1,6 @@
 pkgbase = hasklets
 	pkgdesc = Desktop widgets for Wayland (weather, system, media, music servers, disks, processes, calendar, journal, backups, batteries, clock) in Haskell
-	pkgver = 0.1.17.0
+	pkgver = 0.1.18.0
 	pkgrel = 1
 	url = https://github.com/prietus/hasklets
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = hasklets
 	optdepends = upower: the batteries widget
 	optdepends = bluez-utils: AirPods and Beats in the batteries widget
 	options = !lto
-	source = hasklets-0.1.17.0.tar.gz::https://github.com/prietus/hasklets/archive/v0.1.17.0.tar.gz
-	sha256sums = 29eaa8ad88258ff086a41dce450ebe8f7df98681bd351e04ea85fa5d179f7b19
+	source = hasklets-0.1.18.0.tar.gz::https://github.com/prietus/hasklets/archive/v0.1.18.0.tar.gz
+	sha256sums = 969191e960bd7925cf71f50f62a1a21f9cfe113e61bb67ef61357e7d497617b4
 
 pkgname = hasklets
