@@ -1,0 +1,18 @@
+pkgbase = exposuremap-bin
+	pkgdesc = Show how a Docker Compose change alters reachability and compromise blast radius
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/iuliandita/exposuremap
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = exposuremap=0.1.0
+	conflicts = exposuremap
+	options = !strip
+	options = !debug
+	source_x86_64 = exposuremap-0.1.0-linux-amd64.tar.gz::https://github.com/iuliandita/exposuremap/releases/download/v0.1.0/exposuremap-linux-amd64.tar.gz
+	sha256sums_x86_64 = 9ef0d22c18ce408750069ea9a447083571906c7b70dd00427fe5b63ebd614297
+	source_aarch64 = exposuremap-0.1.0-linux-arm64.tar.gz::https://github.com/iuliandita/exposuremap/releases/download/v0.1.0/exposuremap-linux-arm64.tar.gz
+	sha256sums_aarch64 = 8e41ae425475f1e3544644a537000630fffa1b5fe3ac761bfae575b4421e170f
+
+pkgname = exposuremap-bin
