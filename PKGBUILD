@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A spatial desktop IDE with an infinite canvas for code, terminals, browsers, and git"
 
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,7 +30,7 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 source_x86_64=("${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.deb")
 sha256sums=('1474942dea4fe1296d946274f5046ff4296b65982c1231ba34faecc4f5d97c7a'
             '1e585acefe712004c775251ae0146fc72ac59fc776851b0bc227130f429d585c')
-sha256sums_x86_64=('aefa009c890a36180d9cb936fd3d1ec4b7e8ec6b9a8f01f9cecd0263267be80e')
+sha256sums_x86_64=('96fc57c545dcf4bf9640fbacf0fb234bf501a9f66b47d8f8e16ea8aa017de538')
 
 
 package() {

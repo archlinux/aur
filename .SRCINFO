@@ -1,6 +1,6 @@
 pkgbase = cate-bin
 	pkgdesc = A spatial desktop IDE with an infinite canvas for code, terminals, browsers, and git
-	pkgver = 2.2.0
+	pkgver = 2.2.1
 	pkgrel = 1
 	url = https://github.com/0-AI-UG/cate
 	arch = x86_64
@@ -35,11 +35,11 @@ pkgbase = cate-bin
 	provides = cate
 	conflicts = cate
 	options = !strip
-	source = README-2.2.0.md::https://raw.githubusercontent.com/0-AI-UG/cate/v2.2.0/README.md
-	source = LICENSE-2.2.0::https://raw.githubusercontent.com/0-AI-UG/cate/v2.2.0/LICENSE
+	source = README-2.2.1.md::https://raw.githubusercontent.com/0-AI-UG/cate/v2.2.1/README.md
+	source = LICENSE-2.2.1::https://raw.githubusercontent.com/0-AI-UG/cate/v2.2.1/LICENSE
 	sha256sums = 1474942dea4fe1296d946274f5046ff4296b65982c1231ba34faecc4f5d97c7a
 	sha256sums = 1e585acefe712004c775251ae0146fc72ac59fc776851b0bc227130f429d585c
-	source_x86_64 = https://github.com/0-AI-UG/cate/releases/download/v2.2.0/cate_2.2.0_amd64.deb
-	sha256sums_x86_64 = aefa009c890a36180d9cb936fd3d1ec4b7e8ec6b9a8f01f9cecd0263267be80e
+	source_x86_64 = https://github.com/0-AI-UG/cate/releases/download/v2.2.1/cate_2.2.1_amd64.deb
+	sha256sums_x86_64 = 96fc57c545dcf4bf9640fbacf0fb234bf501a9f66b47d8f8e16ea8aa017de538
 
 pkgname = cate-bin
