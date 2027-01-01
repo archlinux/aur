@@ -1,9 +1,10 @@
 pkgbase = onlyoffice-bin
 	pkgdesc = An office suite that combines text, spreadsheet and presentation editors
 	pkgver = 10.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.onlyoffice.com/
 	arch = x86_64
+	arch = aarch64
 	license = AGPL-3.0-only
 	depends = alsa-lib
 	depends = at-spi2-core
@@ -53,13 +54,15 @@ pkgbase = onlyoffice-bin
 	optdepends = ttf-ms-fonts: for Microsoft fonts
 	provides = onlyoffice=10.0.0
 	conflicts = onlyoffice
-	noextract = onlyoffice-desktopeditors-x86_64-10.0.0.deb
+	noextract = onlyoffice-desktopeditors--10.0.0.deb
 	options = !debug
 	options = !emptydirs
 	options = !strip
-	source = onlyoffice-desktopeditors-x86_64-10.0.0.deb::https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/onlyoffice-desktopeditors_amd64.deb
 	source = 010-onlyoffice-bin-fix-document-opening.patch
-	sha256sums = 2190edb4022a2ac2f6eee0f78815520f0e4ece1e8a1097c645a6f9b225c8b59c
 	sha256sums = 670de5f8b72679a54ff41a96ba1bdba9231a93260d1a8eaf304f66c8e40efdb7
+	source_x86_64 = onlyoffice-desktopeditors-x86_64-10.0.0.deb::https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/onlyoffice-desktopeditors_amd64.deb
+	sha256sums_x86_64 = 2190edb4022a2ac2f6eee0f78815520f0e4ece1e8a1097c645a6f9b225c8b59c
+	source_aarch64 = onlyoffice-desktopeditors-aarch64-10.0.0.deb::https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/onlyoffice-desktopeditors_arm64.deb
+	sha256sums_aarch64 = e176077c17977ea2f69c93e10821386b2f42faa5b923d5f9bd3a12e19ce3b040
 
 pkgname = onlyoffice-bin
