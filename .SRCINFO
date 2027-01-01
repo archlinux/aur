@@ -1,7 +1,7 @@
 pkgbase = iloader-bin
 	pkgdesc = User friendly sideloader
-	pkgver = 2.4.8
-	pkgrel = 2
+	pkgver = 2.4.9
+	pkgrel = 1
 	url = https://github.com/nab138/iloader
 	arch = x86_64
 	license = MIT
@@ -17,9 +17,9 @@ pkgbase = iloader-bin
 	depends = libgcc
 	depends = dbus
 	conflicts = iloader-appimage
-	source = iloader-bin-2.4.8.deb::https://github.com/nab138/iloader/releases/download/v2.4.8/iloader-linux-amd64.deb
-	source = iloader-bin-2.4.8-LICENSE::https://github.com/nab138/iloader/raw/refs/heads/main/LICENSE
-	sha256sums = 67768a7a487fbf4ed785e4129bb9c8aad73dc4829fab5701e033096119188532
+	source = iloader-bin-2.4.9.deb::https://github.com/nab138/iloader/releases/download/v2.4.9/iloader-linux-amd64.deb
+	source = iloader-bin-2.4.9-LICENSE::https://github.com/nab138/iloader/raw/refs/heads/main/LICENSE
+	sha256sums = aab84bb9a059599bf913b105194dc1176362ed0d258fcfb1375726b454a13c67
 	sha256sums = c6e929e3490b6475e382b4f74aaddd068deb3bf27cca2109821591e692dfcb3b
 
 pkgname = iloader-bin
