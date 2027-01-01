@@ -6,7 +6,7 @@ pkgname=(
     'kemu-agent-git'
     'kemu-agent-bundle-git'
 )
-pkgver=r690.gfc76001
+pkgver=r700.g5723380
 pkgrel=1
 pkgdesc="A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessly into the Linux desktop -- without libvirt."
 arch=('x86_64' 'aarch64')
@@ -52,6 +52,7 @@ depends=(
 
 makedepends=(
     'cmake'
+    'docker'
     'extra-cmake-modules'
     'git'
     'wayland-protocols'

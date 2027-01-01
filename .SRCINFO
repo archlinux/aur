@@ -1,12 +1,13 @@
 pkgbase = kemu-git
 	pkgdesc = A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessly into the Linux desktop -- without libvirt.
-	pkgver = r690.gfc76001
+	pkgver = r700.g5723380
 	pkgrel = 1
 	url = https://invent.kde.org/marcon/kemu
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cmake
+	makedepends = docker
 	makedepends = extra-cmake-modules
 	makedepends = git
 	makedepends = wayland-protocols
