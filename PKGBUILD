@@ -3,7 +3,7 @@
 _pkgauthor=jdx
 _pkgname=fnox
 pkgname=${_pkgname}-bin
-pkgver=1.59.0
+pkgver=1.60.0
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="Fort Knox for your secrets"
@@ -21,10 +21,10 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
         "README-${pkgver}.md::${_urlraw}/README.md")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}-unknown-linux-gnu.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}-unknown-linux-gnu.tar.gz")
-sha256sums=('a978dbd843845fb958044bc384c1826bd9cb5e64ea540c392fa410a288de9df4'
+sha256sums=('ad66981ad37e0a3c44e01026e181aad4cb6b5cda4a3dcae2302902a879756f18'
             'f8891190c33cc0345d5d460be6c956dfe9e0efd2f7d3409b03f29f81372ce3c7')
-sha256sums_x86_64=('bed79fd1566a919a9ffb1177589a519447dc86d94b2a9eaca8c1df52598e5a15')
-sha256sums_aarch64=('5aefaca7f8e1f54e2c29b2029749ae903e683f807374d161d826158751765952')
+sha256sums_x86_64=('14a355d75be2568a8a0f4da2c51c444124951a04e58ba1c8a96f4e04aa6b836f')
+sha256sums_aarch64=('91bd081a110cc797e38f676df34e24492bc4317baeddbcddf4617f35f6099229')
 
 
 package() {
