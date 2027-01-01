@@ -1,6 +1,6 @@
 # Maintainer: timothason
 pkgname=claude-find
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Every Claude Code and Claude Desktop session on this machine in one searchable window"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('gtk3' 'sqlite' 'python' 'xclip' 'xdotool' 'xorg-xprop' 'xorg-xwininfo'
 optdepends=('claude-code: terminal sessions'
             'claude-desktop-aegix-bin: desktop sessions and projects')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('64b7816957b256255123d7b480b0142f51cc5999f752ac72992738ff51cfa8e2')
+sha256sums=('eb059222856176a5f2bc95d4a953824ffa9c5250180a041ff5a25290b7ee0281')
 
 build() {
   cd "$pkgname-$pkgver"
