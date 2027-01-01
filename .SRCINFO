@@ -1,6 +1,6 @@
 pkgbase = carinasql-bin
 	pkgdesc = Terminal SQL database client for SQLite, PostgreSQL, and MySQL
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/navia-lab/carinasql
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = carinasql-bin
 	conflicts = carinasql
 	options = !strip
 	options = !debug
-	source = carinasql-0.2.0-linux-x86_64.tar.gz::https://github.com/navia-lab/carinasql/releases/download/v0.2.0/carinasql-0.2.0-linux-x86_64.tar.gz
-	sha256sums = 5f0e2d87b793ee63d79a0cd6253c43db80bfbb92062dafa7619d7e8c386321a4
+	source = carinasql-0.3.0-linux-x86_64.tar.gz::https://github.com/navia-lab/carinasql/releases/download/v0.3.0/carinasql-0.3.0-linux-x86_64.tar.gz
+	sha256sums = 29925cb28979e51208496bcacb952d1f49b03065a80cc4e86b5944e7c7a71931
 
 pkgname = carinasql-bin
