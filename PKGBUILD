@@ -14,7 +14,7 @@
 # kimi-work-intl-bin conflicts with it because both install /usr/bin/kimi-work.
 
 pkgname=kimi-work-bin
-pkgver=3.2.33
+pkgver=3.2.36
 pkgrel=1
 pkgdesc='Kimi Work desktop client, repackaged for the system Electron runtime'
 arch=('x86_64')
@@ -45,7 +45,7 @@ sha256sums=(
   '85e9c4268a8ee267755f0f3faa4b7cd957db27d57d0c22d53cb2c691d34f0ec2'
   '817e0d47bca30dfb87aa2e9df40fb94ba1d3704305d2b6b0f2b4359e4ab7e304'
 )
-sha256sums_x86_64=('070190f6f56500153f622f033f52b217248db4fab84d37aa6077749d41ec481f')
+sha256sums_x86_64=('4ecd5cf2e7dae31656068b7e08cfc48e75454671f0b9f5c1d304d7f6ddb44ca7')
 
 prepare() {
   local _res="${srcdir}/payload/resources/resources"
