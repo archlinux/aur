@@ -15,7 +15,7 @@ pkgbase = cyberghostvpn
 	depends = resolvconf
 	source = https://www.cyberghostvpn.com/download-linux
 	source = http://crt.sectigo.com/SectigoRSAOrganizationValidationSecureServerCA.crt
-	sha256sums = c7cfd8e685f497ecc957636913bc32f8fa55b6ac0bbf19b2a4ebe64d188d03a6
+	sha256sums = 5e7f69f9714c748a094339fc2f1e75ebcf6ed13a2ad857d29dbc50577a24b30a
 	sha256sums = 72a34ac2b424aed3f6b0b04755b88cc027dccc806fddb22b4cd7c47773973ec0
 
 pkgname = cyberghostvpn
