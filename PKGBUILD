@@ -1,6 +1,6 @@
 pkgname=cly
 pkgver=7.6.3
-pkgrel=1
+pkgrel=2
 pkgdesc="A semantic AUR helper wrapper for Arch Linux written in bash"
 arch=('any')
 url="https://github.com/xmlzitos154/cly"
@@ -33,5 +33,5 @@ package() {
     install -Dm644 languages/lang_mod_en.sh "$pkgdir/usr/share/cly/languages/lang_mod_en.sh"
     install -Dm644 languages/lang_mod_es.sh "$pkgdir/usr/share/cly/languages/lang_mod_es.sh"
     install -Dm644 "components/aur_tag.sh" "$pkgdir/usr/share/cly/aur_tag.sh"
-    install -Dm644 "components/base_config" "$pkgdir/usr/share/cly/components/base_config"
+    install -Dm644 "components/base_config" "$pkgdir/usr/share/cly/components/example_config"
 }
