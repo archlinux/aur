@@ -1,0 +1,19 @@
+pkgbase = bwc-bin
+	pkgdesc = Streaming line, word, byte, and character counter, written in Blood
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://blood-lang.org
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = bwc
+	conflicts = bwc
+	options = !debug
+	options = !strip
+	source_x86_64 = bwc-0.1.0-linux-x64-baseline.tar.gz::https://anoma.ly/release/bwc/files/b5a7e301dda310afa32bf07ce8f39401151adfb10beb596538207c45639cc6ba/bwc-0.1.0-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = b5a7e301dda310afa32bf07ce8f39401151adfb10beb596538207c45639cc6ba
+	source_aarch64 = bwc-0.1.0-linux-arm64.tar.gz::https://anoma.ly/release/bwc/files/372d45c30588329d66a93c58c1dc697251a4ff277ebebbb73a0391ea73e4c5ab/bwc-0.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 372d45c30588329d66a93c58c1dc697251a4ff277ebebbb73a0391ea73e4c5ab
+
+pkgname = bwc-bin
