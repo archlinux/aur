@@ -1,6 +1,6 @@
 pkgbase = dnsglobe
 	pkgdesc = Global DNS propagation checker TUI
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/514-labs/dnsglobe
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = dnsglobe
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = dnsglobe-0.5.1.tar.gz::https://github.com/514-labs/dnsglobe/archive/refs/tags/v0.5.1.tar.gz
-	sha256sums = 07702c476d0c959cc4a925809aab021dd6706333c8c4e807b4a8eec86e0e5d41
+	source = dnsglobe-0.6.0.tar.gz::https://github.com/514-labs/dnsglobe/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 78ab8033b3d2c2e6edfd56fe772499b160ba427e829e8e8122c599144c217123
 
 pkgname = dnsglobe
