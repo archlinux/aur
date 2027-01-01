@@ -1,6 +1,6 @@
 pkgbase = accolade
 	pkgdesc = Screenplay editor for Fountain, with PDF/HTML/FDX export
-	pkgver = 0.44.2
+	pkgver = 0.45.0
 	pkgrel = 1
 	url = https://github.com/LaPingvino/accolade
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = accolade
 	depends = libxkbcommon
 	depends = wayland
 	conflicts = accolade-git
-	source = accolade-0.44.2.tar.gz::https://github.com/LaPingvino/accolade/archive/refs/tags/v0.44.2.tar.gz
-	sha256sums = 17609af381d33a0af9f3d3f46e548f0623f83215c3e1ebf11c726b23e08a344e
+	source = accolade-0.45.0.tar.gz::https://github.com/LaPingvino/accolade/archive/refs/tags/v0.45.0.tar.gz
+	sha256sums = b47ef254cfb88ed68fc9f82cfac51d25eeb56dedcbfe2f214f8e8b4f87707bb4
 
 pkgname = accolade
