@@ -1,0 +1,9 @@
+post_install() {
+	echo "Enable the daemons per user:"
+	echo "  systemctl --user enable --now marka-clip marka-wall marka-idle"
+	echo "Under uwsm, also run the bar as a service: systemctl --user enable --now marka"
+}
+
+post_upgrade() {
+	echo "Restart running daemons: systemctl --user try-restart marka marka-clip marka-wall marka-idle marka-caffeine"
+}
