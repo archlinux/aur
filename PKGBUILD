@@ -1,7 +1,7 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 _pkgname=simi
 pkgname=simi-git
-pkgver=0.2.0.r282.g59fe93d
+pkgver=0.2.0.r284.gef293ba
 pkgrel=1
 pkgdesc='Finds and manages software, and installs package files and AppImages with a double click'
 arch=('x86_64')

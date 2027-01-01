@@ -1,6 +1,6 @@
 pkgbase = simi-git
 	pkgdesc = Finds and manages software, and installs package files and AppImages with a double click
-	pkgver = 0.2.0.r282.g59fe93d
+	pkgver = 0.2.0.r284.gef293ba
 	pkgrel = 1
 	url = https://github.com/Shorin-Linux/simi
 	arch = x86_64
@@ -47,7 +47,7 @@ pkgbase = simi-git
 	optdepends = opencode: AI for pac and pacr
 	optdepends = miyu-core: AI for pac and pacr
 	optdepends = python: pac takes over the settings of LiteMiyu and Miyu
-	provides = simi=0.2.0.r282.g59fe93d
+	provides = simi=0.2.0.r284.gef293ba
 	provides = shorin-pac
 	conflicts = simi
 	conflicts = shorin-pac
