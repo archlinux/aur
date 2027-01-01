@@ -1,6 +1,6 @@
 pkgbase = bzflag
 	pkgdesc = Multiplayer 3D tank battle game
-	pkgver = 2.4.30
+	pkgver = 2.4.32
 	pkgrel = 1
 	url = https://bzflag.org/
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = bzflag
 	depends = glu
 	depends = sdl2
 	depends = c-ares
-	source = https://download.bzflag.org/bzflag/source/2.4.30/bzflag-2.4.30.tar.bz2
-	sha256sums = bb78b750e7bce7aa7c11bd35906bb08a49acc7c50bf29629af380eecd153894d
+	source = https://download.bzflag.org/bzflag/source/2.4.32/bzflag-2.4.32.tar.bz2
+	sha256sums = 2ab03d0279017784c440c87544b55dea74b0ab8c2e128671f4a0fae3f749fcbc
 
 pkgname = bzflag
