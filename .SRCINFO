@@ -1,6 +1,6 @@
 pkgbase = zonetimeline-bin
 	pkgdesc = A terminal tool for visually comparing time zones
-	pkgver = 0.4.1
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/findyourexit/zonetimeline-tui
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = zonetimeline-bin
 	provides = ztl
 	conflicts = zonetimeline
 	options = !strip
-	source_x86_64 = ztl-x86_64-0.4.1.tgz::https://github.com/findyourexit/zonetimeline-tui/releases/download/v0.4.1/ztl-0.4.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = b50d573591dd08d0825d801c693af380b0ce05b2c5107743e50f35ae05d5bcca
-	source_aarch64 = ztl-aarch64-0.4.1.tgz::https://github.com/findyourexit/zonetimeline-tui/releases/download/v0.4.1/ztl-0.4.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = e3253d148c18d9d539a2f696ff9811e2708e527bf2ac3193d0b59384b9ea32a1
+	source_x86_64 = ztl-x86_64-0.13.0.tgz::https://github.com/findyourexit/zonetimeline-tui/releases/download/v0.13.0/ztl-0.13.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 959df809df52b39b5f2ec35eef08a5f4683cc8167f0895528be5bd8a000a4cfd
+	source_aarch64 = ztl-aarch64-0.13.0.tgz::https://github.com/findyourexit/zonetimeline-tui/releases/download/v0.13.0/ztl-0.13.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = c39d5354ff5c0a7473c1ce2f8bb053ee96d4ecc1e7141588516569dd04fba582
 
 pkgname = zonetimeline-bin
