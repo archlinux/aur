@@ -1,7 +1,7 @@
 pkgbase = cyberghostvpn
 	pkgdesc = CyberGhost VPN
 	pkgver = 1.6.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.cyberghostvpn.com
 	arch = x86_64
 	license = custom:cyberghostvpn
@@ -13,7 +13,7 @@ pkgbase = cyberghostvpn
 	depends = openvpn
 	depends = wireguard-tools
 	depends = resolvconf
-	source = https://www.cyberghostvpn.com/download-linux
+	source = cyberghostvpn-linux-x86_64-1.6.0.zip::https://www.cyberghostvpn.com/download-linux
 	source = http://crt.sectigo.com/SectigoRSAOrganizationValidationSecureServerCA.crt
 	sha256sums = 5e7f69f9714c748a094339fc2f1e75ebcf6ed13a2ad857d29dbc50577a24b30a
 	sha256sums = 72a34ac2b424aed3f6b0b04755b88cc027dccc806fddb22b4cd7c47773973ec0
