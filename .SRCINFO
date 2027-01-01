@@ -1,6 +1,6 @@
 pkgbase = wsjtx-improved-widescreen
 	pkgdesc = WS - Digital Mode Suite (formerly WSJT-X Improved) by DG2YCB - Amateur Radio weak-signal communication (FT8, JT9, JT65, ...) - Widescreen Layout Version
-	pkgver = 3.2.1.261010
+	pkgver = 3.3.0.270102
 	pkgrel = 1
 	url = https://sourceforge.net/projects/wsjt-x-improved/
 	install = wsjtx-improved.install
@@ -28,8 +28,8 @@ pkgbase = wsjtx-improved-widescreen
 	provides = wsjtx
 	conflicts = wsjtx
 	options = !lto
-	source = https://downloads.sourceforge.net/project/wsjt-x-improved/WS_v3.2.1/Source%20code/ws-3.2.1_widescreen_261010.tgz
-	md5sums = 939c28ad534ca5957e03b992ea1149c2
-	sha1sums = 8dd5d673fadf6d4a9657e640e16b42fba118c70a
+	source = https://downloads.sourceforge.net/project/wsjt-x-improved/WS_v3.3.0/Source%20code/ws-3.3.0_widescreen_270102.tgz
+	md5sums = 213fc7a936f126ddd62c69e9c7f4bc8e
+	sha1sums = 01123fc43ca1598f53ff2c61df4d2c7acb4d51e9
 
 pkgname = wsjtx-improved-widescreen
