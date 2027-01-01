@@ -3,7 +3,7 @@
 _pkgauthor=tjblackheart
 _pkgname=andcli
 pkgname=${_pkgname}-bin
-pkgver=2.9.1
+pkgver=2.9.2
 pkgrel=1
 _pkgvername=v${pkgver}
 pkgdesc="A 2FA TUI for your shell"
@@ -22,9 +22,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE.md"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}_${_pkgvername}_linux_${_barch[0]}")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}_${_pkgvername}_linux_${_barch[1]}")
 sha256sums=('d45afd6fb9c249b4daef3c0362a71ff3c9cfa607c8162c29af42a5546e9b3246'
-            '668c4a2627f4dd737f0cbfe602d7a57e9184ef39a361299898524a7469ec77be')
-sha256sums_x86_64=('d40f51f481ab2a49b611a2053d4094091b6b4d69dfe9e7bd6220b0d9b1f5ede9')
-sha256sums_aarch64=('b828afde9fa56f17fd0551292555454bf6cbf5b85051f75f54fe528391c3090a')
+            '743d0a25955c69596f08c60acbe7e962791c6a37eded92258ab2eec38e38810f')
+sha256sums_x86_64=('934c4df8a538692650c2575438ca9ecc0e485e1722dbf333c4e81d234b6cb295')
+sha256sums_aarch64=('152fef0e4e4880ff3f11271cbdec5e0fdd3dfb25cf97e7c0228573e398eb823f')
 
 
 package() {
