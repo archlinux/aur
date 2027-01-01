@@ -66,8 +66,8 @@ prepare() {
   # Skip bundler/setup in tests; we use GEM_HOME/GEM_PATH instead.
   sed --in-place "/require 'bundler\/setup'/d" spec/spec_helper.rb
 
-  # Skip; bundler ignores Arch's nokogiri as its gemspec deps differ.
-  sed --in-place "s/it 'loads gems from transitive dependencies'/xit 'loads gems from transitive dependencies'/" spec/external_spec.rb
+  # Resolve fixture bundles offline using installed system gems.
+  sed --in-place "s/\`bundle install\`/\`bundle install --local\`/" spec/spec_helper.rb
 }
 
 build() {
@@ -118,9 +118,9 @@ check() {
   _gemdir="$(gem env gemdir)"
   cd "${_gemname}-${pkgver}"
 
-  # Run tests, but exclude specs that require a Bundler Gemfile.lock, bundle exec, or path-based fixture gem.
+  # Exclude specs that need Bundler lockfiles, bundle exec, or network.
   SIMPLECOV_DISABLED=1 GEM_HOME="tmp_install/${_gemdir}" GEM_PATH="tmp_install/${_gemdir}:${_gemdir}" \
-    rspec --exclude-pattern "spec/{shell,workspace/require_paths,yard_map/mapper}_spec.rb"
+    rspec --exclude-pattern "spec/{shell,workspace/require_paths,yard_map/mapper,language_server/message/extended/check_gem_version}_spec.rb"
 }
 
 package() {
