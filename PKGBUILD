@@ -1,12 +1,15 @@
 # Maintainer: Herbert Knapp Name <herbert.knapp edu.uni-graz.at>
 pkgname=exact-audio-copy
 pkgver=1.8
-pkgrel=4
+pkgrel=5
 pkgdesc='A precise CD audio grabber for creating perfect quality rips using CD and DVD drives'
 arch=('any')
 url='https://www.exactaudiocopy.de/'
-source=('eac.exe::https://www.exactaudiocopy.de/eac-1.8.exe')
-sha512sums=('89822966d57f5f89d40cb8b4bf5c1e1e169983d5b4dfdfa4559dd2b69a49dc6234e3e336452ec9220530e5ed228f656a58c346950cd2ce84d8edc200e38bad4b')
+# cdrdao.exe is 32-bit; Cygwin 3.3.6 is the last release for x86 (frozen archive)
+source=('eac.exe::https://www.exactaudiocopy.de/eac-1.8.exe'
+        'cygwin-x86-3.3.6-1.tar.xz::https://cygwin.com/pub/cygwin-archive/20221123/x86/release/cygwin/cygwin-3.3.6-1.tar.xz')
+sha512sums=('89822966d57f5f89d40cb8b4bf5c1e1e169983d5b4dfdfa4559dd2b69a49dc6234e3e336452ec9220530e5ed228f656a58c346950cd2ce84d8edc200e38bad4b'
+            '9ac078b10c98783a0161217cc80cda26990def19b0564f45a21b3cfaba7040f681fb4756f6ef37abef693cc805eb9c6ac8eacb5726ba2cd446e697e2b056e049')
 license=('unknown')
 depends=('wine' 'winetricks')
 makedepends=('imagemagick' 'p7zip')
@@ -18,10 +21,7 @@ prepare() {
   cd eac
   7z x -aoa "$srcdir/eac.exe"
   chmod -R 755 .
-  CYG_LATEST='https://web.archive.org/web/20240925225100if_/https://cygwin.com/snapshots/x86/cygwin1-20220301.dll.xz'
-  curl -s ${CYG_LATEST} > cygwin1.dll.xz
-  xz --decompress cygwin1.dll.xz
-  mv cygwin1.dll CDRDAO/
+  cp "$srcdir/usr/bin/cygwin1.dll" CDRDAO/
   cp -r * "$srcdir/eac/"
   7z x EAC.exe
   magick .rsrc/1033/ICON/29.ico -thumbnail 128x128 -alpha on -background none -flatten "$srcdir/eac/eac.ico.128.png"

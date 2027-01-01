@@ -1,7 +1,7 @@
 pkgbase = exact-audio-copy
 	pkgdesc = A precise CD audio grabber for creating perfect quality rips using CD and DVD drives
 	pkgver = 1.8
-	pkgrel = 4
+	pkgrel = 5
 	url = https://www.exactaudiocopy.de/
 	arch = any
 	license = unknown
@@ -10,6 +10,8 @@ pkgbase = exact-audio-copy
 	depends = wine
 	depends = winetricks
 	source = eac.exe::https://www.exactaudiocopy.de/eac-1.8.exe
+	source = cygwin-x86-3.3.6-1.tar.xz::https://cygwin.com/pub/cygwin-archive/20221123/x86/release/cygwin/cygwin-3.3.6-1.tar.xz
 	sha512sums = 89822966d57f5f89d40cb8b4bf5c1e1e169983d5b4dfdfa4559dd2b69a49dc6234e3e336452ec9220530e5ed228f656a58c346950cd2ce84d8edc200e38bad4b
+	sha512sums = 9ac078b10c98783a0161217cc80cda26990def19b0564f45a21b3cfaba7040f681fb4756f6ef37abef693cc805eb9c6ac8eacb5726ba2cd446e697e2b056e049
 
 pkgname = exact-audio-copy
