@@ -1,15 +1,18 @@
 pkgbase = newsraft
 	pkgdesc = Feed reader with text-based user interface
-	pkgver = 0.38
+	pkgver = 0.39
 	pkgrel = 1
 	url = https://codeberg.org/newsraft/newsraft
 	arch = x86_64
 	license = ISC
+	license = MIT
+	depends = glibc
 	depends = sqlite
 	depends = curl
 	depends = expat
 	depends = gumbo-parser
-	source = https://codeberg.org/newsraft/newsraft/archive/newsraft-0.38.tar.gz
-	sha256sums = 60da202448e104687c429a6d7b227ec7d038f7b906001dda594c78847efcc378
+	depends = hicolor-icon-theme
+	source = newsraft-0.39.tar.gz::https://codeberg.org/newsraft/newsraft/archive/newsraft-0.39.tar.gz
+	sha256sums = 6ab5b44cb4cce4fd06b5ab4633a49e3d815a4102895a1f15b68d8e8895dcdf5b
 
 pkgname = newsraft

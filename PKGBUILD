@@ -1,41 +1,39 @@
-# Maintainer: kleintux <reg-archlinux AT klein DOT tuxli DOT ch> 
+# Maintainer: kleintux <reg-archlinux AT klein DOT tuxli DOT ch>
 # Contributor: Grigory Kirillov <txgk@bk.ru>
 
 pkgname=newsraft
-pkgver=0.38
+pkgver=0.39
 pkgrel=1
 pkgdesc='Feed reader with text-based user interface'
 url='https://codeberg.org/newsraft/newsraft'
 arch=('x86_64')
-license=('ISC')
+license=('ISC' 'MIT')
 depends=(
+	'glibc'
 	'sqlite'
 	'curl'
 	'expat'
 	'gumbo-parser'
-	)
-source=("https://codeberg.org/newsraft/newsraft/archive/newsraft-${pkgver}.tar.gz")
-sha256sums=('60da202448e104687c429a6d7b227ec7d038f7b906001dda594c78847efcc378')
-
-#prepare() {
-#  cd "${srcdir}/newsraft"
-#  sed -i 's/^CFLAGS/#CFLAGS/g'   makefile
-#  sed -i 's/^LDFLAGS/#LDFLAGS/g' makefile
-#}
+	'hicolor-icon-theme'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgname}-${pkgver}.tar.gz")
+sha256sums=('6ab5b44cb4cce4fd06b5ab4633a49e3d815a4102895a1f15b68d8e8895dcdf5b')
 
 build() {
-	cd "${srcdir}"/newsraft
-	make
+	cd newsraft
+	make CFLAGS="$CFLAGS $CPPFLAGS" LDFLAGS="$LDFLAGS"
 }
 
 check() {
-	cd "${srcdir}"/newsraft
-	./newsraft -v
+	cd newsraft
+	make CFLAGS="$CFLAGS $CPPFLAGS -fPIC" check
 }
 
 package() {
-	cd "${srcdir}"/newsraft
-	make DESTDIR="${pkgdir}" PREFIX=/usr install EXAMPLES_DIR=/usr/share/doc/newsraft/example
-	make DESTDIR="${pkgdir}" PREFIX=/usr install-desktop
-	install -Dm644 doc/changes.md "${pkgdir}"/usr/share/doc/"${pkgname}"/changes.md
+	cd newsraft
+	make DESTDIR="${pkgdir}" PREFIX=/usr \
+		EXAMPLES_DIR=/usr/share/doc/newsraft/example install
+	install -Dm644 doc/changes.md README.md -t "${pkgdir}/usr/share/doc/${pkgname}/"
+	install -Dm644 doc/license.txt doc/license-termbox2.txt \
+		-t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
