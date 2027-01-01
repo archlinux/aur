@@ -3,7 +3,7 @@
 
 pkgname='python-wagtail'
 _name=${pkgname#python-}
-pkgver='8.1'
+pkgver='8.1.1'
 pkgrel=1
 pkgdesc="A Django content management system."
 url="https://wagtail.org/"
@@ -33,7 +33,7 @@ checkdepends=(
 license=('MIT')
 arch=('any')
 source=("https://github.com/${_name}/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('6e143445511c9862cf787a04f02feb50e6feda0b150628748b4ee355630c4a9f1a049ff9719ec71bcf08fb7f2221607a2fc0ce4493b4506ae3966e459642a0b3')
+sha512sums=('5cd86c95d708c1d83a5fd2c5c4a388d9d3f802f7736c5ea27eb5b0e04ba6156c5810764ccd5967a67d9c7226aa0e44393f1c89e37d9157765b35da48c017fcf4')
 
 build() {
 	cd "${srcdir}/${_name}-${pkgver}"
