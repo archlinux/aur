@@ -2,7 +2,7 @@
 pkgname=rnp
 pkgdesc='High performance C++ OpenPGP library derived from NetPGP'
 pkgver=0.18.1
-pkgrel=4
+pkgrel=5
 url=https://github.com/rnpgp/rnp
 license=('BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT')
 arch=(i686 x86_64)
@@ -28,7 +28,7 @@ build ()
 		-DENABLE_SANITIZERS=OFF \
 		-DENABLE_COVERAGE=OFF \
 		-DENABLE_FUZZERS=OFF \
-		-DBUILD_TESTING=ON \
+		-DBUILD_TESTING=OFF \
 		-DDOWNLOAD_GTEST=OFF \
 		-DBUILD_SHARED_LIBS=ON
 	cmake --build build

@@ -1,7 +1,7 @@
 pkgbase = rnp
 	pkgdesc = High performance C++ OpenPGP library derived from NetPGP
 	pkgver = 0.18.1
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/rnpgp/rnp
 	arch = i686
 	arch = x86_64
