@@ -1,16 +1,14 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 pkgname=videofm-bin
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Listen to Bilibili and YouTube videos, with playlists, favorites and a command line'
 arch=('x86_64')
 url='https://github.com/SHORiN-KiWATA/videofm'
 license=('MIT' 'MPL-2.0' 'Apache-2.0' 'BSD-3-Clause' 'ISC' 'Unicode-3.0' 'Zlib' 'LicenseRef-FDK-AAC')
-depends=('alsa-lib' 'glibc' 'libgcc' 'hicolor-icon-theme' 'fontconfig' 'wayland' 'libxkbcommon')
+depends=('alsa-lib' 'glibc' 'libgcc' 'hicolor-icon-theme' 'fontconfig' 'wayland' 'libxkbcommon'
+         'mpv' 'yt-dlp' 'ffmpeg')
 optdepends=(
-  'yt-dlp: YouTube support'
-  'mpv: watch videos'
-  'ffmpeg: download videos'
   'xdg-utils: open links in the browser'
   'xdg-desktop-portal: choose where to save files'
   'libx11: run under X11'
