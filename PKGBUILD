@@ -6,7 +6,7 @@
 # after each successful build before pushing to AUR.
 
 pkgname=polify-bin
-pkgver=1.3.5
+pkgver=1.3.6
 pkgrel=1
 pkgdesc="Cross-platform music manager with multi-source library, audio fingerprinting, and ID3 tag editing"
 arch=('x86_64')
@@ -21,8 +21,8 @@ conflicts=('polify' 'polify-git')
 validpgpkeys=('EF27591A48D4B6F7C7E55F49EC8E0E98E7C13D19')
 source=("polify-${pkgver}-linux-x86_64.tar.zst::https://hut.buildr.fun/api/apps/Polify/latest/linux/x86_64/tar.zst"
         "polify-${pkgver}-linux-x86_64.tar.zst.sig::https://hut.buildr.fun/api/apps/Polify/latest/linux/x86_64/tar.zst/signature")
-sha256sums=('b33fe2af821da278930f3cb6611e63534214eb7a03b9f44e768c23e56a6ab493' 'SKIP')
-b2sums=('9e12b365a287572f02b3c6bd329139901291ea9a53f697fda36b6839036cf1f4632ce748c021de051ae6848967d5dfbb2a6a49bbd7ea62da6f01c1b36c4ea68c' 'SKIP')
+sha256sums=('253894feaae7bf69ae8ab31d201a0b72d1860c7b5b0d93cd10b9d20c56f7165f' 'SKIP')
+b2sums=('6e3788a85328800a308c73b762f90040a76a6c93da739aa10b1333ee7cec9cd9716681bf62b7919aab8e8c29b6c8e9792a30207270979b681ac3f7f1cfb8ad60' 'SKIP')
 
 # Expected tarball layout (from make release):
 #   bundle/          — Flutter Linux release bundle contents (includes onnxruntime libs)
