@@ -3,7 +3,7 @@
 
 _pkgname=pymssql
 pkgname=python-pymssql
-pkgver=2.6.0
+pkgver=2.6.1
 pkgrel=1
 pkgdesc='DB-API (PEP-249) interface to Microsoft SQL Server'
 arch=('x86_64')
@@ -30,7 +30,7 @@ checkdepends=(
   python-sqlalchemy
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
-sha512sums=('09249570a79f86773549cc38dcf71e7e090efc1f6c10bf26f9292f0a771374f65977f4453be6fc3ac0e36ae42b2c7b98b1d33ae95a25d0c9b47772190f906c77')
+sha512sums=('2eb7fa72eec7ebf5eec6fb1c9c54b7dd10b4e6033dbb0703e9695a2239fd7a9c6bbd602e6390471e0a3e7e19688dd5130462cf9efe4f0f67fba5a467faa6731d')
 
 build() {
   cd "${_pkgname}-${pkgver}"
