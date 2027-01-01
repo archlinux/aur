@@ -6,7 +6,7 @@
 # Contributor: rodrigo21
 
 pkgname='vkpost'
-pkgver=1.5.3
+pkgver=1.6.0
 pkgrel=1
 pkgdesc='A Vulkan and OpenGL Post Processing Layer For Linux. Next Gen vkBasalt.'
 arch=('x86_64')
@@ -28,7 +28,7 @@ optdepends=('reshade-shaders-git: collection of shaders to use with vkPost'
 # GitHub's source archive of the release's tag ("Source code (tar.gz)" on the release page)
 source=("vkPost-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 # updated with updpkgsums when releasing, the release workflow does it automatically
-b2sums=('c682dac920196ed4c9f724ba71aa1ebb14093e60fd9fce9cd981ed0b6442df3cc92456ef274dfe77804af3f00b4b4018fc252b2460a2c810df6bfbcf70a36b96')
+b2sums=('7414e5301dd964d85f689a8f5ec63d0ae981c93c6c0dce7c962cb50abb86b7e15a3f68cc59b2a2823b54b7175021f2c9b2b5b99d21124131191147838ccfbf6d')
 # the default config is read from /etc/vkPost.conf; pacman keeps local changes on upgrades (new defaults go to .pacnew)
 backup=('etc/vkPost.conf')
 install=vkpost.install
