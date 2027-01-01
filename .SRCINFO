@@ -1,6 +1,6 @@
 pkgbase = soroi-sheets
 	pkgdesc = Sheets: spreadsheets with formulas and tabs on this computer, with optional Soroi sync
-	pkgver = 0.8.2
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-sheets
 	depends = libxrandr
 	optdepends = xdg-utils: open the Soroi sign-in in the browser
 	optdepends = zenity: open and save CSV files
-	source = soroi-sheets-0.8.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-sheets-v0.8.2.tar.gz
-	sha256sums = c8078e20ff4818c2e3e762c0a0d6f4819bbe211f68b17c3eaa9a2e5fb5dfd2df
+	source = soroi-sheets-0.9.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-sheets-v0.9.0.tar.gz
+	sha256sums = 516dde20dc40b1fd4383a137a42e7571f96f942ed89a577f05584e7f1060248c
 
 pkgname = soroi-sheets
