@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=linux-cleaner
-pkgver=1.12.0
+pkgver=1.12.1
 pkgrel=1
 pkgdesc='Safe, configuration-driven cleaner for caches and temporary files'
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=('pacman-contrib: paccache-based package-cache actions' 'libnotify: d
 backup=('etc/linux-cleaner/cleaner.conf')
 install='linux-cleaner.install'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('0f7a1b6c49ab537c9a4324d375c2c7b86503fde5f35d32367a4bf7dca775fad2fab82fcc5df97df33053f732312e69c82b0f9a60c53fc352e5ecb12e0563f762')
+b2sums=('c7164590b1363d0da49a932dd682e107607b3161d3cbef8ed35945c191a2c2af6a33d57389b8f842094cc2a91abe434625f23c67cd3943071784921e09730842')
 
 build() {
     cd "$srcdir/cleaner-$pkgver"
@@ -36,7 +36,9 @@ package() {
     cd "$srcdir/cleaner-$pkgver" || return 1
     local project_root src_root
     IFS= read -r -d '' project_root < <(realpath -ez .) || return 1
+    wait "$!" 2>/dev/null || :
     IFS= read -r -d '' src_root < <(realpath -ez -- "$srcdir") || return 1
+    wait "$!" 2>/dev/null || :
     if [[ "$project_root" != "$src_root" && "$project_root" != "${src_root%/}/"* ]]; then
         printf 'Source root %s resolves outside srcdir %s\n' "$project_root" "$src_root" >&2
         return 1
