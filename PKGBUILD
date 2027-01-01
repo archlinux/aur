@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="sot"
-pkgver=7.0.0
+pkgver=7.1.0
 pkgrel=1
 pkgdesc="Command-line System Obervation Tool"
 
@@ -20,7 +20,7 @@ makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer
 depends=('python' 'python-textual' 'python-distro' 'python-psutil' 'python-py-cpuinfo' 'python-rich')
 
 source=("${_pypi_package}-${_upstreamver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ead8b9473a1ab50f0a813caaa977465067c9706acc7779f3c9d0893fdcc9b542')
+sha256sums=('adc87ca7336e6c7d4a9b6792a4c6e74035b4f295e41dd78f3d047d13fa54be7b')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/"
