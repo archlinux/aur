@@ -1,6 +1,6 @@
 # Maintainer: cantti <cantti@outlook.com>
 pkgname=tagselecta-bin
-pkgver=3.2.0
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="Vim-inspired tool for managing audio file metadata"
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=('!strip' '!debug')
 provides=("tagselecta=${pkgver}")
 conflicts=('tagselecta')
 source=("${pkgname}-${pkgver}.zip::https://github.com/cantti/tagselecta/releases/download/v${pkgver}/tagselecta-linux-x64.zip")
-sha256sums=('36c4ec94e300d96187ef438038e8d56d04286f605405479fb1e50713c30bd529')
+sha256sums=('04ff07eb70eb2b69c8d859434df30e8316648998cc343b5d1289544344b128a1')
 package() {
   install -Dm755 "${srcdir}/tagselecta" "${pkgdir}/usr/bin/tagselecta"
 }
