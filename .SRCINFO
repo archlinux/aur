@@ -1,17 +1,17 @@
 pkgbase = archiso-systemd-boot
 	pkgdesc = archiso as systemd-boot loader entry
-	pkgver = 2026.12.01
+	pkgver = 2027.01.01
 	pkgrel = 1
 	url = https://archlinux.org/download/
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = systemd
-	noextract = archlinux-2026.12.01-x86_64.iso
+	noextract = archlinux-2027.01.01-x86_64.iso
 	options = !debug
 	backup = boot/loader/entries/arch-rescue.conf
-	source = https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso
+	source = https://geo.mirror.pkgbuild.com/iso/2027.01.01/archlinux-2027.01.01-x86_64.iso
 	source = arch-rescue.conf
-	b2sums = e6a394656e3dcbaa848b27200f4f57e5ce68e34bc734e1942bdc9102c6cc113ffdd7a90edcf8e5f9bda484bca369116aa2afdf17d980f93a34d13bbf2b0fc1b4
+	b2sums = f998babb438c94d0949b5d9ce93b34b881bbe74a360889a76968da6bdcc38560e04a26f4982d5a640d17187d60a5dd5aafa9fc7bebad2cf96bddbda5a49ccc3c
 	b2sums = f55abf33fbcb7d462d175c16dbe43e4f3bcb7c3ec60ad19a2d31a733c6f8948792b539c48f85dfc7ebe24e136ff74212a129c61605471ce0009c3b62f081a221
 
 pkgname = archiso-systemd-boot

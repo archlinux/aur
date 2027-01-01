@@ -1,5 +1,5 @@
 pkgname=archiso-systemd-boot
-pkgver=2026.12.01
+pkgver=2027.01.01
 pkgrel=1
 pkgdesc='archiso as systemd-boot loader entry'
 arch=('x86_64')
@@ -11,7 +11,7 @@ backup=("boot/loader/entries/arch-rescue.conf")
 source=("https://geo.mirror.pkgbuild.com/iso/${pkgver}/archlinux-${pkgver}-${arch}.iso"
         "arch-rescue.conf")
 noextract=("archlinux-${pkgver}-${arch}.iso")
-b2sums=('e6a394656e3dcbaa848b27200f4f57e5ce68e34bc734e1942bdc9102c6cc113ffdd7a90edcf8e5f9bda484bca369116aa2afdf17d980f93a34d13bbf2b0fc1b4'
+b2sums=('f998babb438c94d0949b5d9ce93b34b881bbe74a360889a76968da6bdcc38560e04a26f4982d5a640d17187d60a5dd5aafa9fc7bebad2cf96bddbda5a49ccc3c'
         'f55abf33fbcb7d462d175c16dbe43e4f3bcb7c3ec60ad19a2d31a733c6f8948792b539c48f85dfc7ebe24e136ff74212a129c61605471ce0009c3b62f081a221')
 
 prepare() {
