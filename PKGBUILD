@@ -2,7 +2,7 @@
 
 _name=signxml
 pkgname=python-signxml
-pkgver=5.6.2
+pkgver=5.6.3
 pkgrel=1
 pkgdesc="Python XML Signature and XAdES library"
 arch=(any)
@@ -13,7 +13,7 @@ makedepends=(python-build python-installer python-hatchling python-hatch-vcs)
 checkdepends=(python-pytest)
 optdepends=('python-pyinstaller: collect signxml data files when freezing apps')
 source=(${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/s/signxml/signxml-${pkgver}.tar.gz)
-sha256sums=('9100ec18dfda623ff7812b89cf9ebe35f22c61e06a98e6abd8b5b117bfeae2b5')
+sha256sums=('bbae75c8f18e67db7ae58987a271e50c2172e8bbc393a0366af25b8e3639f014')
 
 latestver() {
   curl -fsSL 'https://pypi.org/pypi/signxml/json' | jq -r '.info.version'
