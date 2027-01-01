@@ -3,7 +3,7 @@
 _pkgname='noita_proxy'
 pkgname="${_pkgname}-bin"
 pkgver=1.6.8
-pkgrel=3
+pkgrel=4
 pkgdesc='Noita Entangled Worlds mod'
 url='https://github.com/IntQuant/noita_entangled_worlds'
 _rawurl='https://raw.githubusercontent.com/IntQuant/noita_entangled_worlds'
@@ -12,14 +12,16 @@ license=(
     'MIT'
     'Apache-2.0'
 )
+provides=(${_pkgname})
+conflicts=(${_pkgname})
+
 depends=(
     'sh'
     'alsa-lib'
     'openssl-3'
 )
 checkdepends=('desktop-file-utils')
-provides=(${_pkgname})
-conflicts=(${_pkgname})
+
 source=(
     "${url}/releases/download/v${pkgver}/noita_proxy-linux.zip"
     "${_pkgname}.png::${_rawurl}/v${pkgver}/noita_proxy/assets/icon.png"
