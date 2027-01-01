@@ -1,6 +1,6 @@
 pkgbase = axion-gallery-bin
 	pkgdesc = Axion Gallery, the Proton Gallery build that also signs in to self-hosted Axion servers; not affiliated with Proton AG (binaries)
-	pkgver = 0.11.4
+	pkgver = 0.11.5
 	pkgrel = 1
 	url = https://github.com/narrrl/axion-gallery
 	arch = x86_64
@@ -32,11 +32,11 @@ pkgbase = axion-gallery-bin
 	optdepends = ttf-dejavu: fallback fonts for the desktop interface
 	optdepends = gst-plugin-va: hardware video decoding
 	optdepends = gst-plugins-ugly: older video formats
-	provides = axion-gallery=0.11.4
+	provides = axion-gallery=0.11.5
 	conflicts = axion-gallery
 	options = !strip
 	options = !debug
-	source = axion-gallery-0.11.4-x86_64-linux.tar.gz::https://github.com/narrrl/axion-gallery/releases/download/v0.11.4/axion-gallery-0.11.4-x86_64-linux.tar.gz
-	sha256sums = 8a5f3a00e6a8a3308febd40e76812abc63f6293a3f969b0260bb3db7f4b7d433
+	source = axion-gallery-0.11.5-x86_64-linux.tar.gz::https://github.com/narrrl/axion-gallery/releases/download/v0.11.5/axion-gallery-0.11.5-x86_64-linux.tar.gz
+	sha256sums = b19cf77ef4010262a6f1834b152d84f49d03782713e19e2bae815e4d69954f16
 
 pkgname = axion-gallery-bin
