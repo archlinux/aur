@@ -1,6 +1,6 @@
 pkgbase = tabularis-nightly-bin
 	pkgdesc = SQL workspace for MySQL/MariaDB, SQLite and PostgreSQL, with 30+ additional drivers via plugins (nightly build)
-	pkgver = 0.39.1.nightly2
+	pkgver = 0.39.1.nightly3
 	pkgrel = 1
 	url = https://github.com/TabularisDB/tabularis
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = tabularis-nightly-bin
 	depends = libsecret
 	provides = tabularis
 	conflicts = tabularis
-	source = tabularis_0.39.1-2_amd64.deb::https://github.com/TabularisDB/tabularis/releases/download/nightly-20261231-5e7d6c3/tabularis_0.39.1-2_amd64.deb
-	sha256sums = 864f14859f0f2e278f218f5c1f89570bd609867c572bc516f7ca1746a6b1d9d9
+	source = tabularis_0.39.1-3_amd64.deb::https://github.com/TabularisDB/tabularis/releases/download/nightly-20270101-33e2e0c/tabularis_0.39.1-3_amd64.deb
+	sha256sums = d4f630d25d955ef777b8f5585666bae0fcea6e833b93109037c717bb79c6c68a
 
 pkgname = tabularis-nightly-bin
