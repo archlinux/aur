@@ -1,19 +1,20 @@
 pkgbase = imewlconverter
 	pkgdesc = 深蓝词库转换：一款开源免费的输入法词库转换程序
-	pkgver = 3.8.0
+	pkgver = 4.0.0
 	pkgrel = 1
 	url = https://github.com/studyzy/imewlconverter
 	arch = x86_64
 	arch = armv7h
 	arch = aarch64
-	license = GPL-3.0-or-later
-	makedepends = dotnet-sdk-10.0
-	depends = dotnet-runtime-10.0
+	license = LicenseRef-PerryLink-GPLNC-1.0
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
 	provides = imewlconverter
 	conflicts = imewlconverter
 	replaces = imewlconverter-bin
 	replaces = imewlconverter-cli
-	source = imewlconverter-3.8.0.tar.gz::https://github.com/studyzy/imewlconverter/archive/refs/tags/v3.8.0.tar.gz
-	sha256sums = 8e630154ab29ea899f55949ea7928c324b9a43da76b6a27608d0512d9b0f75ef
+	source = imewlconverter-4.0.0.tar.gz::https://github.com/studyzy/imewlconverter/archive/refs/tags/v4.0.0.tar.gz
+	sha256sums = 399fd1e5f9473616abb2b4298520015e8a98f1142c01f7e55bab8a7fac40ab5a
 
 pkgname = imewlconverter

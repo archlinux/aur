@@ -2,44 +2,37 @@
 # Contributer: maz-1 <ohmygod19993@gmail.com>
 # Contributer: plokid <910576949@qq.com>
 
-_dotnet_ver=10.0
-_tgtbin="ImeWlConverterCmd"
 pkgname=imewlconverter
-pkgver=3.8.0
+pkgver=4.0.0
 pkgrel=1
 pkgdesc="深蓝词库转换：一款开源免费的输入法词库转换程序"
 arch=('x86_64' 'armv7h' 'aarch64')
 url="https://github.com/studyzy/${pkgname}"
-license=('GPL-3.0-or-later')
+license=('LicenseRef-PerryLink-GPLNC-1.0')
 provides=("${pkgname}")
 conflicts=("${pkgname}")
 replaces=("${pkgname}"{-bin,-cli})
-depends=("dotnet-runtime-${_dotnet_ver}")
-makedepends=("dotnet-sdk-${_dotnet_ver}")
+depends=('glibc' 'libgcc')
+makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8e630154ab29ea899f55949ea7928c324b9a43da76b6a27608d0512d9b0f75ef')
+sha256sums=('399fd1e5f9473616abb2b4298520015e8a98f1142c01f7e55bab8a7fac40ab5a')
+
+prepare() {
+    cd "${pkgname}-${pkgver}"
+    cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
 
 build() {
-    export PACKAGE_VERSION="${pkgver}"
+    export IMEWL_RELEASE_TAG="v${pkgver}"
 
     cd "${pkgname}-${pkgver}"
-    dotnet publish "src/${_tgtbin}" \
-        --configuration Release \
-        --framework "net${_dotnet_ver}" \
-        --self-contained false \
-        --output output \
-        -p:PublishSingleFile=false \
-        -p:DebugSymbols=false \
-        -p:DebugType=none
+    cargo build --release --frozen --locked -p imewl-app --bin imewlconverter
 }
 
 package() {
     cd "${pkgname}-${pkgver}"
+    install -Dm755 "target/release/imewlconverter" "${pkgdir}/usr/bin/imewlconverter"
+    install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 "NOTICE" "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
     install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
-
-    cd output
-    find . -type f -exec install -Dm644 {} "${pkgdir}/usr/lib/${pkgname}/{}" \;
-    chmod +x "${pkgdir}/usr/lib/${pkgname}/${_tgtbin}"
-    install -dm755 "${pkgdir}/usr/bin"
-    ln -s "../lib/${pkgname}/${_tgtbin}" "${pkgdir}/usr/bin/${pkgname}"
 }
