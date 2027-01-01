@@ -6,7 +6,7 @@ _appname=${_gitname%-tui}
 pkgname=${_appname}-bin
 pkgdesc="A fast, keyboard-driven terminal UI for browsing AWS"
 
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,8 +29,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('7329d2695aea66af18f2bd621dee41dcb103dc6a8f6c9c3a6de7e85349e37a62')
-sha256sums_aarch64=('129106b77e4a6f69ab3c6e38493c07f291af514441d59e9148f07935c9849c60')
+sha256sums_x86_64=('957fd7fd3d336e36cb585d5a12627a36fea8fdb9e309328f7c74e4fbb4043e97')
+sha256sums_aarch64=('4230557de91eaed15e3cad5c17297f37674b9d694c6470cd350f337529d8a5e3')
 
 
 package() {
