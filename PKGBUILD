@@ -6,7 +6,7 @@
 
 pkgname=moss-ai
 pkgver=0.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="MOSS-AI — MOSS-Frontier-v7.0 neuro-symbolic AI, moss-frontier REPL, AgentEngineV5 bwrap workspace, Mission Control, and MOSS Studio desktop workbench."
 arch=('any')
 url="https://gitlab.com/Bingusfan360/moss-ai"
@@ -119,6 +119,46 @@ export PYTHONPATH="/usr/lib/moss-ai/site-packages:/usr/lib/moss-ai/scripts${PYTH
 exec /usr/bin/python3 /usr/lib/moss-ai/scripts/moss_mission_control.py "$@"
 EOF
   chmod 0755 "$pkgdir/usr/bin/moss-mission-control"
+
+  # Install freedesktop/rofi desktop launchers & scalable SVG icon
+  install -d "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/scalable/apps"
+  PYTHONPATH="$priv_site" python - "$pkgdir/usr/share/icons/hicolor/scalable/apps/moss-ai-studio.svg" <<'PY'
+import sys
+from pathlib import Path
+from moss_desktop.theme import MOSS_SVG_ICON
+Path(sys.argv[1]).write_text(MOSS_SVG_ICON.rstrip() + "\n", encoding="utf-8")
+PY
+
+  cat > "$pkgdir/usr/share/applications/moss-ai-studio.desktop" <<'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=MOSS Studio
+GenericName=MOSS Frontier v7.0 Neural AI Workbench
+Comment=Local Neuro-Symbolic AI, Workspace, bwrap Scratchpad & Living-Law Workbench
+Exec=/usr/bin/moss-desktop
+Icon=moss-ai-studio
+Terminal=false
+Categories=Development;Science;ArtificialIntelligence;
+Keywords=MOSS;Frontier;v7;AI;Studio;Workspace;Scratchpad;Agent;RSI;Roots;
+StartupNotify=true
+StartupWMClass=moss-desktop
+EOF
+
+  cat > "$pkgdir/usr/share/applications/moss-frontier-chat.desktop" <<'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=MOSS Frontier Chat
+GenericName=MOSS Frontier v7.0 Terminal REPL
+Comment=Interactive MOSS-Frontier-v7.0 neuro-symbolic terminal chat (SymPy, bwrap, Living Laws, LICHEN-ZERO)
+Exec=/usr/bin/moss-frontier chat
+Icon=moss-ai-studio
+Terminal=true
+Categories=Development;Science;ConsoleOnly;
+Keywords=MOSS;Frontier;v7;Chat;REPL;TUI;AI;SymPy;Proof;
+StartupNotify=false
+EOF
 
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   if [ -f LICENSE ]; then

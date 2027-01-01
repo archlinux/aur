@@ -1,7 +1,7 @@
 pkgbase = moss-ai
 	pkgdesc = MOSS-AI — MOSS-Frontier-v7.0 neuro-symbolic AI, moss-frontier REPL, AgentEngineV5 bwrap workspace, Mission Control, and MOSS Studio desktop workbench.
 	pkgver = 0.5.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/Bingusfan360/moss-ai
 	arch = any
 	license = MIT
