@@ -1,6 +1,6 @@
 pkgbase = rustycrew-desktop-bin
 	pkgdesc = Run Claude Code, Codex and other coding agents in a desktop window
-	pkgver = 0.4.4
+	pkgver = 0.4.5
 	pkgrel = 1
 	url = https://github.com/TuroYT/rustycrew
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = rustycrew-desktop-bin
 	optdepends = github-cli: pull requests
 	optdepends = gst-libav: play H.264 and AAC
 	optdepends = gst-plugins-bad: play more formats
-	provides = rustycrew-desktop=0.4.4
+	provides = rustycrew-desktop=0.4.5
 	conflicts = rustycrew-desktop
 	options = !strip
 	options = !debug
@@ -29,9 +29,9 @@ pkgbase = rustycrew-desktop-bin
 	source = io.github.turoyt.RustyCrew.svg
 	sha256sums = 4ad2691d04040ad49820deb96c309a21b1ee2cb3dc7a911e386939ab33818d7d
 	sha256sums = c5faac8e5a3338dfa160867152c3778b496efa2a258358560b8734012c96d863
-	source_x86_64 = https://github.com/TuroYT/rustycrew/releases/download/v0.4.4/rustycrew-desktop-v0.4.4-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 7d91d9b4981b42c99d4a07cb9e3c9316d1e05c8347b4bcae8d22582f20abffec
-	source_aarch64 = https://github.com/TuroYT/rustycrew/releases/download/v0.4.4/rustycrew-desktop-v0.4.4-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 8d838b40b8d66c069942e7244e43656a93a7740ec0bb679f1fa7c9bc79154aa5
+	source_x86_64 = https://github.com/TuroYT/rustycrew/releases/download/v0.4.5/rustycrew-desktop-v0.4.5-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9819d271f45d810afa3c523cd81f3126ea689cc85ea7fe6f5b1be6f35ac2708a
+	source_aarch64 = https://github.com/TuroYT/rustycrew/releases/download/v0.4.5/rustycrew-desktop-v0.4.5-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 1c4a9c0183835fdfe8a2a60feddf78869de1e8e7035f675ea29048016ae36afc
 
 pkgname = rustycrew-desktop-bin
