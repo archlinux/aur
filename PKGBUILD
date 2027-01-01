@@ -13,7 +13,7 @@ url="https://github.com/${_pkgauthor}/${_pkgname}"
 _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${_pkgvername}"
 license=('Apache-2.0')
 
-depends=('gcc-libs' 'glibc' 'zlib')
+depends=('libgcc' 'glibc' 'zlib')
 conflicts=("${_pkgname}")
 provides=("${_pkgname}")
 
