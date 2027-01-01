@@ -13,7 +13,7 @@ license=('MIT')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('libx11' 'libxrandr' 'glibc' 'gcc-libs')
+depends=('libx11' 'libxrandr' 'glibc' 'libgcc')
 
 source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
         "README-${pkgver}.md::${_urlraw}/README.md"
