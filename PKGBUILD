@@ -2,7 +2,7 @@
 
 _pkgname=crosspoint-sync
 pkgname=${_pkgname}
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Lightweight KoSync Server for Syncing Crosspoint/CrossInk stats & progress"
 arch=("any")
@@ -20,7 +20,7 @@ source=(
 	'sysusers.conf'
 	'tmpfiles.conf'
 )
-sha256sums=('063a3cb3476ba962ce6f02455f8f5bfa47b6631501544e00d8c177f0637c7627'
+sha256sums=('34603b71658d028196db64b4d9bbb716a40eebc61f69a9418305b2602277cf02'
             'ce0f26820cb42766ca720ff8c1c5ec7cfda4e491189c861cc3b7af6ab2772df3'
             'bbdd8040565e60573327c6adcbdbab2e1ea1294353f511a89b9ade66399229fe'
             '497f0708a4465f8426a45d33c63f9a73930d31985411c03d57abb7266e3b2c98'
