@@ -15,7 +15,7 @@ _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_appname}/v${pkgver}"
 license=('GPL-3.0')
 
 conflicts=("${_pkgname}")
-depends=('qt6-base' 'gcc-libs' 'glibc')
+depends=('qt6-base' 'libgcc' 'glibc')
 provides=("${_appname}")
 
 source=("${_pkgname}.desktop"
