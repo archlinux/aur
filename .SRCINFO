@@ -1,6 +1,6 @@
 pkgbase = cfgd
 	pkgdesc = Declarative, GitOps-style machine configuration management
-	pkgver = 0.13.1
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/tj-smith47/cfgd
 	arch = aarch64
@@ -13,7 +13,7 @@ pkgbase = cfgd
 	optdepends = git: GitOps source sync from remote repositories
 	conflicts = cfgd
 	provides = cfgd
-	source = cfgd_0.13.1.tar.gz::https://github.com/tj-smith47/cfgd/releases/download/v0.13.1/cfgd-0.13.1-source.tar.gz
-	sha256sums = 68aeed6b11435dbcb0e612d040315caa30befd40c8a72295273ff473f7d77c1e
+	source = cfgd_0.14.0.tar.gz::https://github.com/tj-smith47/cfgd/releases/download/v0.14.0/cfgd-0.14.0-source.tar.gz
+	sha256sums = 822101f737b74609e949be09edd443d02a84ea46c84fc52bcb2f97ca348ed6df
 
 pkgname = cfgd
