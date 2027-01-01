@@ -2,7 +2,7 @@
 # Maintainer: DiM
 
 pkgname=astra-atlas
-pkgver=3.0.1
+pkgver=3.1.0
 pkgrel=1
 pkgdesc='Fast, lightweight Material Design 3 file manager'
 arch=('x86_64' 'aarch64')
@@ -26,6 +26,7 @@ depends=(
 makedepends=('cmake' 'qt6-shadertools')
 optdepends=(
 	'qt6-webengine: viewing PDFs inside Atlas (QtPdf)'
+	'qmltermwidget: the terminal panel under the files'
 	'caelestia-cli: dynamic color scheme syncing with Caelestia'
 	'exiv2: editing the EXIF comment of a photo'
 	'ffmpeg: integrated video and audio manipulation'
@@ -48,7 +49,7 @@ optdepends=(
 conflicts=('astra-atlas-bin' 'astra-atlas-git')
 options=('!lto')
 source=("https://github.com/AstraSuite/Atlas/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('1d66ae2f3fd36bd77f5f36deaceee239969e441b8cd53e0c0d2283dccd708daa')
+sha256sums=('5ef6905ff3e89a042a6c5c849c038fbdb3ebb8bab549563e9d458d2cc0102b55')
 
 build() {
 	# The release tarball has no git history to read the version from
