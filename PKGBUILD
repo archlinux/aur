@@ -2,8 +2,8 @@
 
 pkgname=abnt2-ext
 _reponame=abnt2ext
-pkgver=3.2.0
-pkgrel=2
+pkgver=3.3.0
+pkgrel=1
 pkgdesc="ABNT2 extended keyboard"
 arch=(any)
 url="https://github.com/kugland/$_reponame"
@@ -19,7 +19,7 @@ source=(
     'patch_evdev.py'
     'abnt2-patch-evdev.hook'
 )
-sha256sums=('8ab894f6f17cf9e15ff17d44d1fe191ea0cb371a9e1d5098f4652ad1d10cbac3'
+sha256sums=('9f87a5f906e6fa0d998e5ffe2fd8f0eef671d5ac6f3059a6bd91adccee1a4b7f'
             '74194d63c9bde72e8cd9a4c05d2711cda99a2208bc0ce43b0d6973aaae5edee3'
             'cc2b039de1cf0f6e179a3fdb9c6c9959626e9378343388aadf63e05a3f2fc93a')
 install=abnt2-ext.install
