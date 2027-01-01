@@ -2,7 +2,7 @@
 # Builds soroi-notes from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-notes
 _app=soroi-notes
-pkgver=0.8.3
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Notes: pages, links, tasks and images saved on this computer, with optional Soroi sync"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('xdg-utils: open links and the Soroi sign-in in the browser'
             'soroi-dayglass: show dated pages in the calendar and send reminders')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('34f91cd02c8d767647799438741c264f59a0f39407e96f4038960e65b7823119')
+sha256sums=('f052712d56b25213399bab02ba0b0fa6d84ff8e6bb30149d5130efa4cae556d3')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
