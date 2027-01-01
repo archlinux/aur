@@ -1,10 +1,11 @@
 # Maintainer: CPT_Dawn <ping@cptdawn.dev>
 #
-# Tracks Linuwu-Sense main. See docs/adr/0002-own-linuwu-sense-dkms-git.md.
+# Follows Linuwu-Sense main, one approved commit at a time, because the module
+# writes to the hardware. See docs/adr/0002-own-linuwu-sense-dkms-git.md.
 _pkgname=linuwu-sense
 pkgname=linuwu-sense-dkms-git
 pkgver=r169.4483b6c
-pkgrel=1
+pkgrel=2
 pkgdesc='Linuwu-Sense kernel module for Acer Predator/Nitro laptops (DKMS, git, clang-aware)'
 arch=('any')
 url='https://github.com/0x7375646F/Linuwu-Sense'
@@ -20,11 +21,15 @@ optdepends=(
 provides=('linuwu-sense-dkms')
 conflicts=('linuwu-sense-dkms')
 install=linuwu-sense-dkms-git.install
+# In the repository, aur-linuwu.yml replaces this with upstream's latest commit
+# before it builds, like pkgver. To stay on a commit, put its hash here and add
+# " # held" to the line.
+_commit=4483b6c38b9bb963ac9ada9ca476578e0c63cc08
 # Temporary: upstream main lost the PH16-71 (Linuwu-Sense#103). Drop this and its
 # prepare() step once https://github.com/0x7375646F/Linuwu-Sense/pull/152 merges.
 _ph16_71_patch=0001-restore-predator-ph16-71-dmi-entry.patch
 source=(
-  "$_pkgname::git+$url.git"
+  "$_pkgname::git+$url.git#commit=$_commit"
   'dkms.conf.in'
   'Kbuild'
   'linuwu-sense.modprobe.conf'

@@ -1,7 +1,7 @@
 pkgbase = linuwu-sense-dkms-git
 	pkgdesc = Linuwu-Sense kernel module for Acer Predator/Nitro laptops (DKMS, git, clang-aware)
 	pkgver = r169.4483b6c
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/0x7375646F/Linuwu-Sense
 	install = linuwu-sense-dkms-git.install
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = linuwu-sense-dkms-git
 	optdepends = llvm: build the module for clang-built kernels (CachyOS and friends)
 	provides = linuwu-sense-dkms
 	conflicts = linuwu-sense-dkms
-	source = linuwu-sense::git+https://github.com/0x7375646F/Linuwu-Sense.git
+	source = linuwu-sense::git+https://github.com/0x7375646F/Linuwu-Sense.git#commit=4483b6c38b9bb963ac9ada9ca476578e0c63cc08
 	source = dkms.conf.in
 	source = Kbuild
 	source = linuwu-sense.modprobe.conf
