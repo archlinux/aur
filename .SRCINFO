@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ru
 	pkgdesc = Russian language pack for Firefox Nightly
-	pkgver = 164.0a1.20261231.094419
+	pkgver = 164.0a1.20270101.095048
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ru
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ru-164.0a1.20261231.094419.xpi
-	source = firefox-nightly-i18n-ru-164.0a1.20261231.094419.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ru.langpack.xpi
-	sha256sums = f4c855a5de49aa163f47c8c863603642ff3cf822ab153a0d2d2b10601c50fe51
+	noextract = firefox-nightly-i18n-ru-164.0a1.20270101.095048.xpi
+	source = firefox-nightly-i18n-ru-164.0a1.20270101.095048.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ru.langpack.xpi
+	sha256sums = 24aa040ea04c4ad2f76fa5ed7d3e97e14e1249a1f67da7acfdfe28a93ea83845
 
 pkgname = firefox-nightly-i18n-ru
