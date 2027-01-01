@@ -1,6 +1,6 @@
 pkgbase = twilightmc-bin
 	pkgdesc = TwilightMC launcher (stable)
-	pkgver = 0.1.2
+	pkgver = 0.2.0
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/BlackCatOfficialytb/TwilightMC-OSS
@@ -18,9 +18,9 @@ pkgbase = twilightmc-bin
 	depends = dbus
 	provides = twilightmc
 	conflicts = twilightmc
-	source = twilight-v0.1.2-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.1.2/twilight-v0.1.2-linux-gcc-x86_64.tar.zst
+	source = twilight-v0.2.0-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.2.0/twilight-v0.2.0-linux-gcc-x86_64.tar.zst
 	source = logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true
-	sha256sums = a97b7c5271403bb3883dee69cde52bb702aacede8dda9e3fd79bead2648e7ff0
+	sha256sums = da7e4b33fecdb38d078e3a2b15e2afcc3de5e92f61792c2005b0dc3adc8fbcc4
 	sha256sums = SKIP
 
 pkgname = twilightmc-bin
