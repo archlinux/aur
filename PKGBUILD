@@ -1,13 +1,13 @@
 # Maintainer: Axel H. <noirbizarre@gmail.com>
 #
-# Prebuilt binary package. `0.11.0` and the `@SHA256_*@` placeholders are
+# Prebuilt binary package. `0.12.0` and the `@SHA256_*@` placeholders are
 # substituted by .github/workflows/aur.yaml from the published release
 # assets, and the result is pushed to the AUR. Edit this template, never the
 # PKGBUILD in the AUR repository: that one is regenerated at every release.
 
 pkgname=git-wipe-bin
 _pkgname=git-wipe
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Wipe out merged local branches and worktrees (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -30,9 +30,9 @@ options=('!strip' '!debug')
 # and completions the bare binary cannot. makepkg extracts it into
 # `$srcdir/<crate>-$pkgver-<asset>/`, laid out as a prefix.
 source_x86_64=("git-wipe-$pkgver-x86_64.tar.gz::$url/releases/download/$pkgver/git-wipe_${pkgver}_linux-amd64.tar.gz")
-sha256sums_x86_64=('261b11072d4b6898ee196c3b746847fab7437e878fa3230be3f33cdebca47555')
+sha256sums_x86_64=('6b40aa9758d2533057c0e574cc01bc505c3f96ff41226c174b1a8914679fde33')
 source_aarch64=("git-wipe-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver/git-wipe_${pkgver}_linux-arm64.tar.gz")
-sha256sums_aarch64=('a973756cccac773deb58ba9942e131078d98ad619b4171d1fc59e33e6702d7ef')
+sha256sums_aarch64=('b2ef47dfe512806e7967f49a17a28416e973e3ab830db4f2742e593818506ae9')
 
 package() {
 	case "$CARCH" in
