@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-accounts-integration
-pkgver=26.08.2
+pkgver=26.12.0
 pkgrel=1
 pkgdesc='Online account management system and its SonicDE integration components'
 arch=('x86_64')
@@ -20,6 +20,7 @@ depends=(
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
 	'sonic-frameworks-keyring'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-quick-ui'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-settings-utils'
@@ -29,6 +30,7 @@ depends=(
 optdepends=('qt6-declarative: QML plugin')
 makedepends=(
 	'qcoro'
+	'qt6-declarative'
 	'sonic-frameworks-cmake-modules'
 	'sonic-frameworks-doctools'
 )
@@ -36,7 +38,7 @@ provides=('kaccounts-integration')
 conflicts=('kaccounts-integration')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7a40aa20c7a18516bd6f5bf46936075d9968f3b64366561d5e252a933b747e9e')
+sha256sums=('5b2066ee156bfc58ffe7f051eec622a6d070b6a5e6f9345f213b9c4fd92eaa7c')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
