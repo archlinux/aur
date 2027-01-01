@@ -1,12 +1,11 @@
 pkgbase = python-timm
 	pkgdesc = PyTorch Image Models
-	pkgver = 1.0.32
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/huggingface/pytorch-image-models
 	arch = any
 	license = Apache-2.0
 	checkdepends = python-pytest
-	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-pdm-backend
@@ -19,7 +18,7 @@ pkgbase = python-timm
 	depends = python-scipy
 	depends = python-torchvision
 	depends = python-yaml
-	source = source::git+https://github.com/huggingface/pytorch-image-models.git#commit=b8ad33f27aa0a46ee015c24ba3f104249accaeec
-	sha256sums = SKIP
+	source = python-timm-1.1.0.tar.gz::https://github.com/huggingface/pytorch-image-models/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 7cf3702cb014adc3915a6aef5653cca5b3f2598daddff9b09acd5ae1eb582e2a
 
 pkgname = python-timm
