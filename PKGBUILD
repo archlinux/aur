@@ -1,5 +1,5 @@
 pkgname=mingw-w64-coin-or-cgl
-pkgver=0.60.10
+pkgver=0.60.11
 pkgrel=1
 pkgdesc="COIN-OR Cut Generation Library (mingw-w64)"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('mingw-w64-coin-or-clp')
 makedepends=('mingw-w64-configure')
 options=('staticlibs' '!buildflags' '!strip')
 source=(https://github.com/coin-or/Cgl/archive/refs/tags/releases/$pkgver.tar.gz)
-sha256sums=('41b7ac9402db883d9c487eb7101e59eb513cefd726e6e7a669dc94664d9385e6')
+sha256sums=('2d57d139c6b777724d7ce7022f58274a8ea7deac8c68973f0ca10a2c78b537c0')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
