@@ -22,7 +22,7 @@ license=('MIT')
 provides=("${_appname}")
 conflicts=("${pkgname%-bin}")
 
-depends=('glibc' 'libgcc')
+depends=('glibc' 'libgcc' 'hicolor-icon-theme')
 
 options=('!strip')
 
@@ -43,5 +43,5 @@ package() {
 
 	cp -rfa "bin" "share" "${pkgdir}/usr/"
 
-	mv "${pkgdir}/usr/licenses/${_appname}" "${pkgdir}/usr/licenses/${pkgname}"
+	mv "${pkgdir}/usr/share/licenses/${_appname}" "${pkgdir}/usr/share/licenses/${pkgname}"
 }

@@ -7,6 +7,7 @@ pkgbase = ori-term-bin
 	license = MIT
 	depends = glibc
 	depends = libgcc
+	depends = hicolor-icon-theme
 	provides = ori-term
 	conflicts = ori-term
 	options = !strip
