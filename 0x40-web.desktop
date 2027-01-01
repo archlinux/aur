@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=0x40 Hues
+GenericName=Music Visualizer
+Comment=Images and colours that change to the music
+Exec=0x40-web
+Icon=0x40-web
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=Hues;Music;Audio;Visualizer;
