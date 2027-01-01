@@ -1,7 +1,7 @@
 pkgbase = ferrojack-kei
 	pkgdesc = Advanced 16-step audio sequencer
 	pkgver = 0.9.393
-	pkgrel = 1
+	pkgrel = 2
 	url = https://ferrojack.com/kei.php
 	arch = i686
 	arch = pentium4

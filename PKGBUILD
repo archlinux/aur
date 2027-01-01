@@ -3,7 +3,7 @@
 _pkgname=kei
 pkgname=ferrojack-kei
 pkgver=0.9.393
-pkgrel=1
+pkgrel=2
 pkgdesc='Advanced 16-step audio sequencer'
 # MMX is required.
 arch=('i686' 'pentium4' 'x86_64')
