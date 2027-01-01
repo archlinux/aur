@@ -1,7 +1,7 @@
 # Maintainer: relaxxx89 <67318528+relaxxx89@users.noreply.github.com>
 pkgname=metrolist-anticensor-bin
 pkgver=14.2.1
-pkgrel=33
+pkgrel=34
 pkgdesc='YouTube Music desktop client with local recording replacements and SoundCloud fallback'
 arch=('x86_64')
 url='https://github.com/relaxxx89/Metrolist-Anticensor'
@@ -14,7 +14,7 @@ _image="Metrolist-Anticensor-linux-x64-${pkgver}-${pkgrel}.AppImage"
 # Same-version fork releases must not reuse the previous AppImage in SRCDEST.
 _source="${pkgname}-${pkgver}-${pkgrel}.AppImage"
 source_x86_64=("${_source}::${url}/releases/download/aur/${_image}")
-sha256sums_x86_64=('7284a7766697871093585a02cb1934a8a2f492f39a224592f44761919870217e')
+sha256sums_x86_64=('86cf9ff8859d482b12bf2651cafaab26d64836a6783ead2c0f71db34d596055d')
 noextract=("${_source}")
 
 prepare() {
@@ -33,3 +33,5 @@ package() {
     install -Dm644 Metrolist.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/metrolist.png"
     install -Dm644 ./*.desktop "$pkgdir/usr/share/applications/com.metrolist.desktop.desktop"
 }
+
+# metrolist-source-commit: 2a5ce1e02e98d5c325de16dd6c7f46e0d642d0b5
