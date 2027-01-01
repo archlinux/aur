@@ -6,7 +6,7 @@
 # drops a matching local tarball so the in-workflow build (which runs before
 # that release exists) skips the network fetch.
 pkgname=daily-you-bin
-pkgver=3.12.0
+pkgver=3.14.0
 pkgrel=1
 pkgdesc="Community fork of Daily You by Demizo (mood tracking, journaling); not the official app"
 arch=('x86_64')
