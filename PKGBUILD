@@ -1,6 +1,6 @@
 # Maintainer: Prabhat Kumar <hi@prbhtkumr.xyz>
 pkgname=gaur-bin
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="A beautiful, interactive TUI for Arch Linux package management (prebuilt binary)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('gaur')
 conflicts=('gaur')
 source=("gaur-$pkgver::https://github.com/prbhtkumr/gaur/releases/download/v$pkgver/gaur-linux-x86_64"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/prbhtkumr/gaur/v$pkgver/LICENSE")
-sha256sums=('a426f11a8c1a210d9692eaaa285e88469c17c4df802c9da28575ab1461599a51'
+sha256sums=('e5dfe0a8e054659ce715bcf8f823f23368167859a815246729582d49dd013a05'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
