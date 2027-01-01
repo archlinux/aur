@@ -1,22 +1,22 @@
 # Maintainer: t4t5 <t4t5@hey.com>
 pkgname=rencal-bin
-pkgver=0.10.1
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="A calendar for Omarchy"
 arch=('x86_64' 'aarch64')
 url="https://github.com/t4t5/rencal"
 license=('MIT')
-depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'libnotify')
+depends=('gtk4>=4.14' 'libnotify' 'xdg-utils')
 provides=('rencal')
 conflicts=('rencal')
 options=('!debug' '!strip')
 source_x86_64=("rencal-$pkgver.deb::https://github.com/t4t5/rencal/releases/download/v$pkgver/renCal_${pkgver}_amd64.deb")
 source_aarch64=("rencal-$pkgver.deb::https://github.com/t4t5/rencal/releases/download/v$pkgver/renCal_${pkgver}_arm64.deb")
-sha256sums_x86_64=('b9191faf06d3fede01637405699d1335e2332799a941197fa2b8d66d72f706d0')
-sha256sums_aarch64=('f1e0db792ccd214ea605dd77895c2a73073a0a83032b88a717c1e5c988714323')
+sha256sums_x86_64=('be37af908f24f63ba38302971157ee3e513ff5ea3bda6fad6196329daea80f70')
+sha256sums_aarch64=('eba3deff65beecf59ca0ff75df9bf6487e0534b790850537b8ab7b5048a0463d')
 
 package() {
     cd "$srcdir"
-    bsdtar -xf "rencal-$pkgver.deb"
-    bsdtar -xf data.tar.gz -C "$pkgdir/"
+    bsdtar --no-same-owner -xf "rencal-$pkgver.deb"
+    bsdtar --no-same-owner -xf data.tar.gz -C "$pkgdir/"
 }
