@@ -1,7 +1,7 @@
 # Maintainer: Andrey Kolchenko <andrey@kolchenko.me>
 
 pkgname=adguardvpn-cli-bin
-pkgver=1.9.3
+pkgver=1.9.4
 pkgrel=1
 pkgdesc='Fast, flexible and reliable VPN solution for command-line enthusiasts.'
 arch=('x86_64')
@@ -13,7 +13,7 @@ _full_name="${_file}-${pkgver}-linux-${arch}"
 source=(
 	"https://github.com/AdguardTeam/AdGuardVPNCLI/releases/download/v${pkgver}-release/${_full_name}.tar.gz"
 )
-sha256sums=('4ef1033eba2dfbfdafd80e6835048aac867a475ad01d11094dd6aefc032d1320')
+sha256sums=('8b10b063fb13104f5eb97abf8df872d47818db8febe2553c439e3da195446f1a')
 
 package() {
     install -D "${_full_name}/${_file}" "${pkgdir}/usr/bin/${_file}"
