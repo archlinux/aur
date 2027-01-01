@@ -1,0 +1,36 @@
+pkgbase = rex-rune-bin
+	pkgdesc = Native Linux client for existing Rex terminal servers
+	pkgver = 0.25.1
+	pkgrel = 1
+	url = https://github.com/shuv1337/rex-rune
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc>=2.39
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = libx11
+	depends = libxcb
+	depends = libglvnd
+	depends = vulkan-icd-loader
+	depends = xdg-utils
+	depends = ca-certificates
+	depends = hicolor-icon-theme
+	provides = rex-rune
+	provides = rex-linux
+	provides = rex-linux-bin=0.25.1
+	conflicts = rex-rune
+	conflicts = rex-linux
+	conflicts = rex-linux-bin
+	replaces = rex-linux-bin
+	options = !strip
+	options = !debug
+	source_x86_64 = rex-rune-0.25.1-x86_64-linux-gnu.tar.gz::https://github.com/shuv1337/rex-rune/releases/download/v0.25.1/rex-rune-0.25.1-x86_64-linux-gnu.tar.gz
+	sha256sums_x86_64 = 56d8e1c51bf6f95b1773644823cfd7dbe76cc41361b74cae6a688e789e5087ef
+	source_aarch64 = rex-rune-0.25.1-aarch64-linux-gnu.tar.gz::https://github.com/shuv1337/rex-rune/releases/download/v0.25.1/rex-rune-0.25.1-aarch64-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2e29ffc921c0905554cf1d36f5defa099d0e29ea9aeff836cefdefd9ed8434e5
+
+pkgname = rex-rune-bin
