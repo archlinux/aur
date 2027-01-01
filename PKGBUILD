@@ -6,7 +6,7 @@
 # 通过系统 electron43 运行，与国际版、kimi-work-bin 可并存。
 
 pkgname=kimi-work-cn-bin
-pkgver=3.2.33
+pkgver=3.2.36
 pkgrel=1
 _prefix='/opt/kimi-work-cn'
 pkgdesc='Kimi Work desktop client, mainland China build pinned to the China region'
@@ -58,7 +58,7 @@ sha256sums=(
   '4c92047109ec7a69542f12fffbf7090f97c90596618914c6665d1c58a8861441'
   '75bb824bc483f525ae323b7ed86d71bcac42f0db658457e08c4f64dd86d4de31'
 )
-sha256sums_x86_64=('070190f6f56500153f622f033f52b217248db4fab84d37aa6077749d41ec481f')
+sha256sums_x86_64=('4ecd5cf2e7dae31656068b7e08cfc48e75454671f0b9f5c1d304d7f6ddb44ca7')
 
 prepare() {
   local _res="${srcdir}/payload/resources/resources"
