@@ -1,6 +1,6 @@
 pkgbase = oodi-bin
 	pkgdesc = A persistent terminal workspace and session manager for desktop, browser, and mobile. tmux-style UI, built-in dev tools, and coding agent support
-	pkgver = 0.0.272
+	pkgver = 0.0.273
 	pkgrel = 1
 	url = https://github.com/oodi-dev/oodi
 	arch = x86_64
@@ -13,13 +13,13 @@ pkgbase = oodi-bin
 	conflicts = oodi
 	replaces = btmux-bin
 	options = !strip
-	source = README-0.0.272.md::https://raw.githubusercontent.com/oodi-dev/oodi/v0.0.272/README.md
-	source = LICENSE-0.0.272::https://raw.githubusercontent.com/oodi-dev/oodi/v0.0.272/LICENSE
+	source = README-0.0.273.md::https://raw.githubusercontent.com/oodi-dev/oodi/v0.0.273/README.md
+	source = LICENSE-0.0.273::https://raw.githubusercontent.com/oodi-dev/oodi/v0.0.273/LICENSE
 	sha256sums = 05cc3a2a09e94786e395806b028f7c8faf407a922389e8606019e7104f713408
 	sha256sums = 6767451d6f8834c148d0403d2a55fde5d5b70984059d28fe1c614ec8f08a3250
-	source_x86_64 = oodi-x86_64-0.0.272::https://github.com/oodi-dev/oodi/releases/download/v0.0.272/oodi-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = aa81a1bbfbdc654f40bc2cf596d5fc3fbc825e18e1c12721918efee62d6d2da1
-	source_aarch64 = oodi-aarch64-0.0.272::https://github.com/oodi-dev/oodi/releases/download/v0.0.272/oodi-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = d4656ca2d38cb2896a68b0cb7a235074d4d8a15d6e7b9f65ea2fe110f375d6da
+	source_x86_64 = oodi-x86_64-0.0.273::https://github.com/oodi-dev/oodi/releases/download/v0.0.273/oodi-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = f6403bed31f87b35d7cf964bf9a93de92e45b958b231fcb0a65c0086f7917228
+	source_aarch64 = oodi-aarch64-0.0.273::https://github.com/oodi-dev/oodi/releases/download/v0.0.273/oodi-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = a33d4cd3f213f2574d57a2b372b8a369c89a4785cf88b4aeb70436427d4693e4
 
 pkgname = oodi-bin
