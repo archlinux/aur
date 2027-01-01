@@ -1,6 +1,6 @@
 pkgbase = maur-tangled
 	pkgdesc = Tangled / AT Protocol companion bridge for maur
-	pkgver = 0.2.1
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://tangled.org/kzhrv.tngl.sh/maur
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = maur-tangled
 	options = !debug
 	options = !lto
 	options = !strip
-	source = maur-0.2.1.tar.gz::https://github.com/kzhrv/maur/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = a85e090281192fcecb0ab3bb8ce6a716035799c64f42e15fb48f8097457fd6aa
+	source = maur-0.2.3.tar.gz::https://github.com/kzhrv/maur/archive/refs/tags/v0.2.3.tar.gz
+	sha256sums = b54d744fbdddc10669828f31ec7d137fae970b3efa14b2f470d2fcade8c67b4f
 
 pkgname = maur-tangled

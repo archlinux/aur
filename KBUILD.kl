@@ -15,7 +15,7 @@
 
 meta {
   name        = "maur-tangled"
-  version     = "0.2.1"
+  version     = "0.2.3"
   release     = 1
   maintainer  = "s-k <aur at kzhrv most-common gtld>"
   description = "Tangled / AT Protocol companion bridge for maur"
@@ -40,11 +40,9 @@ meta {
     "!strip"
   ]
   sources     = [
-    "maur-0.2.1.tar.gz::https://github.com/kzhrv/maur/archive/refs/tags/v0.2.1.tar.gz"
+    "maur-0.2.3.tar.gz::https://github.com/kzhrv/maur/archive/refs/tags/v0.2.3.tar.gz"
   ]
-  sha256sums  = [
-    "a85e090281192fcecb0ab3bb8ce6a716035799c64f42e15fb48f8097457fd6aa"
-  ]
+  sha256sums  = ["b54d744fbdddc10669828f31ec7d137fae970b3efa14b2f470d2fcade8c67b4f"]
   feedback_title = "package-feedback"
   feedback_uri = "at://did:plc:uu2wao4zpd4k47fadquzyra7/org.tangled.track.ticket/1"
 }

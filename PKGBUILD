@@ -1,7 +1,7 @@
 # Generated from KBUILD.kl by maur; do not edit by hand.
 # Maintainer: s-k <aur at kzhrv most-common gtld>
 pkgname=maur-tangled
-pkgver=0.2.1
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Tangled / AT Protocol companion bridge for maur'
 arch=('x86_64')
@@ -23,7 +23,7 @@ options=(
   '!strip'
 )
 source=("maur-${pkgver}.tar.gz::https://github.com/kzhrv/maur/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a85e090281192fcecb0ab3bb8ce6a716035799c64f42e15fb48f8097457fd6aa')
+sha256sums=('b54d744fbdddc10669828f31ec7d137fae970b3efa14b2f470d2fcade8c67b4f')
 xdata=(
   'tangled.feedback.title=package-feedback'
   'tangled.feedback.uri=at://did:plc:uu2wao4zpd4k47fadquzyra7/org.tangled.track.ticket/1'
