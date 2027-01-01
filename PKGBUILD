@@ -5,11 +5,11 @@
 pkgname=kaggle-api
 _name=${pkgname%-api}
 pkgver=2.2.6
-pkgrel=1
+pkgrel=2
 pkgdesc='Kaggle API CLI'
 arch=('any')
 url="https://github.com/Kaggle/kaggle-api"
-license=('Apache')
+license=('Apache-2.0')
 depends=(
   'python'
   'python-urllib3'
