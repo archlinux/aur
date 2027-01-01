@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=oxiclean
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="Fast Cross-Distribution Linux System Cleaner"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('cargo' 'git')
 # symbols. Disable LTO for this package so the release binary links.
 options=(!lto)
 source=("$pkgname::git+$url#tag=v$pkgver")
-sha256sums=('3f38216c334d481428f465844d08d69153408212e50dbad25d00cefcfb7fd285')
+sha256sums=('SKIP')
 
 prepare() {
   export RUSTUP_TOOLCHAIN=stable
