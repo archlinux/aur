@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Nym Wallet
+Comment=Nym desktop wallet allows you to manage your NYM tokens
+Exec=NymWallet
+Icon=NymWallet
+Terminal=false
+Categories=Network;Finance;
+StartupWMClass=NymWallet
