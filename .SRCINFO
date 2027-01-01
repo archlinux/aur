@@ -1,0 +1,21 @@
+pkgbase = obs-bilibili-stream-git
+	pkgdesc = Bilibili stream plugin for OBS Studio (Scan QR code to login, update room info, and get RTMP info)
+	pkgver = 2.2.0.r0.g2c6d595
+	pkgrel = 1
+	url = https://github.com/Zarosmm/obs-bilibili-stream
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	depends = obs-studio
+	depends = curl
+	depends = qt6-base
+	provides = obs-bilibili-stream
+	conflicts = obs-bilibili-stream
+	conflicts = obs-bilibili-stream-bin
+	options = !debug
+	source = obs-bilibili-stream::git+https://github.com/Zarosmm/obs-bilibili-stream.git
+	sha256sums = SKIP
+
+pkgname = obs-bilibili-stream-git
