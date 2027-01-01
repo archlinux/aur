@@ -1,15 +1,12 @@
 pkgbase = wikimedia-midi-files
-	pkgdesc = All MIDI files in the Wikimedia Commons collection.
-	pkgver = 0.1.20200327
-	pkgrel = 2
+	pkgdesc = MIDI files from the Wikimedia Commons collection
+	pkgver = 2027.01.01
+	pkgrel = 1
 	url = https://commons.wikimedia.org/wiki/Category:MIDI_files
 	arch = any
 	groups = midi-files
-	license = FDL
-	makedepends = git
-	makedepends = wget
-	depends = jq
-	source = git+https://github.com/aucuparia/commons-category-downloader
-	md5sums = SKIP
+	license = LicenseRef-WikimediaCommonsLicenses
+	source = https://github.com/mxmilkiib/pkgs/releases/download/wikimedia-midi-files-2027.01.01/wikimedia-midi-files-2027.01.01.tar.zst
+	sha256sums = e187706bad06bf84985a89dd9edf720920e2049d0eb82d52022579d3135af5a3
 
 pkgname = wikimedia-midi-files
