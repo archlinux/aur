@@ -1,7 +1,7 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=apps2samsung-bin
-pkgver=3.3.1
-pkgrel=3
+pkgver=3.3.3
+pkgrel=1
 pkgdesc="One-click app installer for Samsung TVs and projectors (Tizen)"
 arch=('x86_64' 'aarch64')
 url="https://apps2samsung.madebypatrick.nl"
@@ -23,9 +23,9 @@ source_x86_64=("Apps2Samsung-v$pkgver-linux-x64.tar.gz::$_rel/Apps2Samsung-v$pkg
 source_aarch64=("Apps2Samsung-v$pkgver-linux-arm64.tar.gz::$_rel/Apps2Samsung-v$pkgver-linux-arm64.tar.gz")
 
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
-            '41555e7cd51ebafaf4b53f9d603675c477e51c9f31d8905c67c6c39fe324ca3c')
-sha256sums_x86_64=('9e3388a87c42626fba3a51053524d2d358c71e4469ae1d07c4b7b8b44f1eedbc')
-sha256sums_aarch64=('55ad74fe26b6332f50a7a6b03267ebef9f0a717e612d18c7ca83fa006a272623')
+            '9dc0377c51919270aae02141c419526a1d9f8ea1b62535664e43d5fed56d1fc2')
+sha256sums_x86_64=('8a9045bf602f4df875867d2c9d087ffa025db3fa6fdb3fb533f51e3692928348')
+sha256sums_aarch64=('4f9147266613b06f9b403a817dfa30d539b0db610d98aa33d2a7efc732f2b927')
 
 package() {
 	install -d "$pkgdir/usr/lib/$pkgname"
