@@ -3,7 +3,7 @@
 # 上游项目名（GitHub repo / 安装路径 / 启动器）仍为 lyrics-overlay-xesam-asText。
 pkgname=lyrics-overlay-xesam-astext
 _pkgname=lyrics-overlay-xesam-asText
-pkgver=1.1
+pkgver=1.2
 pkgrel=1
 pkgdesc="MPRIS xesam:asText 歌词的 Wayland 悬浮显示端（layer-shell 悬浮歌词）"
 arch=("any")
@@ -18,7 +18,7 @@ depends=(
     "libayatana-appindicator"
 )
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/aura-deak/$_pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4a6805f8c09511d305b77bf60a09de3b88918c3aed9d4d03ca76ccb04cb4fbd3')
+sha256sums=('47d7f338ad8740f5de1bb05f4041ffc010abb405c514c00d41890e6b4a8102f2')
 
 package() {
     cd "$srcdir/$_pkgname-$pkgver"
