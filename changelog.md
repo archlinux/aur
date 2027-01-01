@@ -1,11 +1,11 @@
-# Name: v11.2.3
-### URL: https://github.com/webtorrent/bittorrent-tracker/releases/tag/v11.2.3
-### published at '2026-05-25T19:03:12Z' by webtorrent-bot
+# Name: v11.2.5
+### URL: https://github.com/webtorrent/bittorrent-tracker/releases/tag/v11.2.5
+### published at '2026-12-31T18:40:37Z' by webtorrent-bot
 ---
-## [11.2.3](https://github.com/webtorrent/bittorrent-tracker/compare/v11.2.2...v11.2.3) (2026-05-25)
+## [11.2.5](https://github.com/webtorrent/bittorrent-tracker/compare/v11.2.4...v11.2.5) (2026-12-31)
 
 
 ### Bug Fixes
 
-* **deps:** update dependency bittorrent-peerid to v2 ([#576](https://github.com/webtorrent/bittorrent-tracker/issues/576)) ([44d2946](https://github.com/webtorrent/bittorrent-tracker/commit/44d2946b310a8cf252f191e97fc3c14970376657))
+* prevent websocket reconnect after client destroy ([#595](https://github.com/webtorrent/bittorrent-tracker/issues/595)) ([25405b1](https://github.com/webtorrent/bittorrent-tracker/commit/25405b1bfad98b89481df06c5aae002464bf6668))
 
