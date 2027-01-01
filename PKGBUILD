@@ -1,8 +1,8 @@
 # Maintainer: Omni <team@omni.dev>
 pkgname=omnidotdev-can-opener-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
-pkgdesc="Turn closed source into open source (pre-built)"
+pkgdesc="Open source anything (pre-built)"
 arch=('x86_64')
 url="https://canopener.omni.dev"
 license=('Apache-2.0')
@@ -16,5 +16,5 @@ package() {
   install -Dm755 "can" "$pkgdir/usr/bin/can"
   install -Dm644 "$pkgname-$pkgver-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-sha256sums=('c10f67ae02127465d605ff38251083775ba5c416d5fc2d421a15db67a810702c'
+sha256sums=('2db4b52b1cbe56b64cf2beb4be394e61bcac4d7a45b35183bd4b183d03009bbd'
             '64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92')
