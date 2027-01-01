@@ -6,7 +6,7 @@ _pkgname=dragit
 pkgname=${_pkgname}-bin
 pkgdesc="Application for intuitive file sharing between devices"
 
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -29,7 +29,7 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/$
 sha256sums=('8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903'
             '71d300ba9425f6cbdf2beefc7c796280a8105752bc1488ed121c17d895536960'
             '01ed564ca39b2b65ce117e627c27d9d45cf2a8349a5b032513e08a2b1349cfc2')
-sha256sums_x86_64=('c934caccbe7909e6b3d480a437b55269cf23c2bdd69bd69322a3d1c1a5d0343e')
+sha256sums_x86_64=('1c5b0a105ff06142ef0061dcd7f393ab186c233a34e2f3c4428b221acb566650')
 
 
 prepare() {
