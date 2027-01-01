@@ -4,9 +4,9 @@
 _author=RJBS
 _dist=Cache-Cache
 pkgname=perl-${_dist@L}
-pkgver=1.08
-pkgrel=2
-pkgdesc='extends Cache::SizeAwareMemoryCache'
+pkgver=2.00
+pkgrel=1
+pkgdesc='implements the Cache interface.'
 arch=('any')
 url=https://metacpan.org/dist/$_dist
 license=('Artistic-1.0-Perl OR GPL-1.0-or-later')
@@ -21,7 +21,7 @@ depends=(
 makedepends=('perl-extutils-makemaker')
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('d2c7fd5dba5dd010b7d8923516890bb6ccf6b5f188ccb69f35cb0fd6c031d1e8')
+sha256sums=('e72c80d2194ca0f4da401f5b5f6f2e5de3dd8738c422bdb6e1c3c142a2b8ee07')
 
 build()
 {
