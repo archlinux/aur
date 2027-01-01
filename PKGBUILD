@@ -1,7 +1,7 @@
 # Maintainer: kkernick <kkernick at protonmail dot com>
 pkgname=antimony-sandbox
 pkgdesc="Sandbox Applications"
-pkgver=6.0.1
+pkgver=7.0.0
 pkgrel=1
 
 install=antimony.install
@@ -9,8 +9,8 @@ license=("Unlicense")
 url="https://github.com/kkernick/antimony"
 source=("git+$url#tag=$pkgver")
 b2sums=("SKIP")
-depends=(glibc bubblewrap libseccomp xdg-dbus-proxy sqlite dbus)
-makedepends=(git cargo pkgconf zstd gzip)
+depends=(glibc bubblewrap libseccomp xdg-dbus-proxy dbus)
+makedepends=(git cargo pkgconf zstd)
 arch=("any")
 
 prepare() {
@@ -37,7 +37,7 @@ package() {
   cd $srcdir/antimony
   install -Dm755 "target/release/antimony" "$pkgdir/usr/bin/antimony"
 
-  for binary in antimony-monitor antimony-spawn antimony-dumper antimony-open antimony-tracer antimony-notify antimony-writer antimony-lockdown antimony-landlock; do
+  for binary in antimony-monitor antimony-spawn antimony-dumper antimony-open antimony-tracer antimony-notify antimony-writer antimony-reaper antimony-lockdown antimony-ping; do
     install -Dm755 "target/release/$binary" "$pkgdir/usr/share/antimony/utilities/$binary"
   done
 
@@ -54,12 +54,24 @@ package() {
   install -Dm644 "config/feature.toml" "$pkgdir/usr/share/antimony/config/feature.toml"
 
   install -Dm644 "config/config.toml" "$pkgdir/etc/antimony.toml"
-  install -Dm644 "config/config.d/base.toml" "$pkgdir/etc/antimony.d/base.toml"
 
+  # AppArmor profile
+  install -Dm644 "install/antimony" "$pkgdir/etc/apparmor.d/antimony"
+
+  # Pacman hook to refresh caches on system updates
+  install -Dm644 "hooks/pm/pacman.hook" "$pkgdir/usr/share/libalpm/hooks/antimony-refresh.hook"
+  install -Dm755 "hooks/pm/refresh" "$pkgdir/usr/share/antimony/hooks/refresh"
 
   # Build the shell completions
   target/release/antimony_generator
   install -Dm644 "generated/antimony.bash" "$pkgdir/usr/share/bash-completion/antimony"
   install -Dm644 "generated/antimony.fish" "$pkgdir/usr/share/fish/vendor_completions.d/antimony.fish"
   install -Dm644 "generated/_antimony" "$pkgdir/usr/share/zsh/site-functions/_antimony"
+
+  # Install services
+  install -Dm644 "install/antimony-ping.service" "$pkgdir/usr/lib/systemd/user/antimony-ping.service"
+  install -Dm644 "install/antimony-refresh-daily.timer" "$pkgdir/usr/lib/systemd/system/antimony-refresh-daily.timer"
+  install -Dm644 "install/antimony-refresh-weekly.timer" "$pkgdir/usr/lib/systemd/system/antimony-refresh-weekly.timer"
+  install -Dm644 "install/antimony-refresh-daily.service" "$pkgdir/usr/lib/systemd/system/antimony-refresh-daily.service"
+  install -Dm644 "install/antimony-refresh-weekly.service" "$pkgdir/usr/lib/systemd/system/antimony-refresh-weekly.service"
 }

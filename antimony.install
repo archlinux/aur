@@ -3,22 +3,36 @@ post_install() {
 }
 
 post_upgrade() {
-  useradd -r antimony
-  useradd -r antimony-lockdown
+  if ! getent passwd antimony >/dev/null 2>&1; then
+      sudo useradd -r antimony
+  fi
 
+  if ! getent passwd antimony-lockdown >/dev/null 2>&1; then
+      sudo useradd -r antimony-lockdown
+  fi
+
+  # Remove caches to prevent taking ownership of hardlinks
   rm -r /usr/share/antimony/cache
+
+  # Take ownership of AT_HOME and binary
   chown antimony:antimony -R /usr/share/antimony
   chown antimony:antimony /usr/bin/antimony
-
-  mkdir -p /usr/share/antimony/lockdown
-  chown antimony-lockdown:antimony-lockdown /usr/share/antimony/utilities/antimony-lockdown
-  chown antimony-lockdown:antimony-lockdown /usr/share/antimony/lockdown
-
   chmod ug+s /usr/bin/antimony
+
+  # Make the lockdown dir if it doesn't exist
+  if [[ ! -d /usr/share/antimony/lockdown ]]; then
+    mkdir /usr/share/antimony/lockdown
+  fi
+
+  # Set correct permissions of lockdown
+  chown -R antimony-lockdown:antimony-lockdown /usr/share/antimony/lockdown
+  chmod 700 /usr/share/antimony/lockdown
+  chown antimony-lockdown:antimony-lockdown /usr/share/antimony/utilities/antimony-lockdown
   chmod ug+s /usr/share/antimony/utilities/antimony-lockdown
 
+  # Set correct capabilities for helpers
+  setcap cap_sys_ptrace,cap_audit_read+ep /usr/share/antimony/utilities/antimony-monitor
   setcap cap_sys_ptrace+ep /usr/share/antimony/utilities/antimony-dumper
-  setcap cap_audit_read+ep /usr/share/antimony/utilities/antimony-monitor
   setcap cap_fowner+ep /usr/share/antimony/utilities/antimony-writer
 }
 
