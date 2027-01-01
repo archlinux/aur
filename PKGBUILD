@@ -7,14 +7,17 @@ pkgver=${pkgver//-/.}
 pkgrel=3
 pkgdesc="A fork of Fishstrap/Bloxstrap, focused on performance and customization"
 arch=('x86_64')
+install=$pkgname.install
 url="https://github.com/Froststrap/Froststrap"
 license=('MPL-2.0' 'OFL-1.1')
 depends=('icu' 'dbus' 'fontconfig' 'hicolor-icon-theme' 'libgcc')
 # upstream targets net11.0; Arch extra does not ship an 11 SDK yet
 # (CachyOS provides it as dotnet-sdk-bin)
 makedepends=('dotnet-sdk-11.0' 'git' 'rust' 'clang' 'zlib')
-source=("git+${url}.git#tag=${_tag}")
-sha256sums=('SKIP')
+source=("git+${url}.git#tag=${_tag}"
+    "$pkgname.install")
+sha256sums=('SKIP'
+            'SKIP')
 
 prepare() {
     cd Froststrap
@@ -49,4 +52,15 @@ package() {
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/MPL-2.0"
     install -Dm644 LICENSES/OFL-1.1.txt "$pkgdir/usr/share/licenses/$pkgname/OFL-1.1"
     install -Dm644 LICENSES/LicenseRef-Roblox.txt "$pkgdir/usr/share/licenses/$pkgname/LicenseRef-Roblox"
+
+    # System-wide default association for Roblox URI schemes and file types
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/mimeapps.list" <<'MIMEAPPS'
+[Default Applications]
+x-scheme-handler/roblox=froststrap.desktop
+x-scheme-handler/roblox-player=froststrap.desktop
+x-scheme-handler/roblox-studio=froststrap.desktop
+x-scheme-handler/roblox-studio-auth=froststrap.desktop
+application/x-roblox-place=froststrap.desktop
+application/x-roblox-model=froststrap.desktop
+MIMEAPPS
 }
