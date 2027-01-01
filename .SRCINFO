@@ -1,6 +1,6 @@
 pkgbase = python-adios4dolfinx
 	pkgdesc = Wrappers for reading/writing DOLFINx meshes/functions with ADIOS2
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/jorgensd/adios4dolfinx
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-adios4dolfinx
 	depends = python-fenics-dolfinx
 	depends = python-packaging
 	depends = adios2
-	source = adios4dolfinx-0.11.0.tar.gz::https://github.com/jorgensd/adios4dolfinx/archive/v0.11.0.tar.gz
-	sha512sums = ad3b66a41514f493594b635d735d7680ec3f554cd23e5690e789a2f9c3719ebdbaf18b902ef8e4ee9eac9076634db4ab41df3f84d67e07c5b1ed2ca480685c9a
+	source = adios4dolfinx-0.12.0.tar.gz::https://github.com/jorgensd/adios4dolfinx/archive/v0.12.0.tar.gz
+	sha512sums = 5cfc053e69824c39c41393dec49c457745637babeacd3ccb69c8215aab36734b98080671497f79c1609a589c145ffb566821da2338b0d657fdd59010e50c594f
 
 pkgname = python-adios4dolfinx

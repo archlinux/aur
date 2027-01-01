@@ -2,7 +2,7 @@
 _base=adios4dolfinx
 pkgname=python-${_base}
 pkgdesc="Wrappers for reading/writing DOLFINx meshes/functions with ADIOS2"
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 arch=(any)
 url="https://github.com/jorgensd/${_base}"
@@ -11,7 +11,7 @@ depends=(python-fenics-dolfinx python-packaging adios2)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest python-ipyparallel)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('ad3b66a41514f493594b635d735d7680ec3f554cd23e5690e789a2f9c3719ebdbaf18b902ef8e4ee9eac9076634db4ab41df3f84d67e07c5b1ed2ca480685c9a')
+sha512sums=('5cfc053e69824c39c41393dec49c457745637babeacd3ccb69c8215aab36734b98080671497f79c1609a589c145ffb566821da2338b0d657fdd59010e50c594f')
 
 build() {
   cd ${_base}-${pkgver}
