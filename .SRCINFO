@@ -3,6 +3,7 @@ pkgbase = froststrap-git
 	pkgver = 2.0.12.r3.gf412e902
 	pkgrel = 3
 	url = https://github.com/Froststrap/Froststrap
+	install = froststrap-git.install
 	arch = x86_64
 	license = MPL-2.0
 	license = OFL-1.1
@@ -19,6 +20,8 @@ pkgbase = froststrap-git
 	provides = froststrap
 	conflicts = froststrap
 	source = git+https://github.com/Froststrap/Froststrap.git
+	source = froststrap-git.install
+	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = froststrap-git
