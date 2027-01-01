@@ -1,6 +1,6 @@
 # Maintainer: BonnyAD9 (Bonny4)
 pkgname=thedit
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Hexdump and interactive hex viewer with familiar controls."
 arch=(x86_64)
@@ -11,7 +11,7 @@ makedepends=(cargo)
 optdepends=()
 provides=()
 source=("https://github.com/BonnyAD9/thedit/archive/refs/tags/v$pkgver.tar.gz")
-md5sums=('fbc2bbfc696dc6b6ca92bf574fe55b9b')
+sha256sums=('624fec63ab562097fb5527864b21a42e705c84d8df4a950d4b2a48d1a0cca146')
 options=('!debug')
 
 build() {
