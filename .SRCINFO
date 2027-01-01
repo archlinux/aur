@@ -1,6 +1,6 @@
 pkgbase = daizy-browser-bin
 	pkgdesc = Minimal, privacy-focused Chromium browser (CEF + GTK, prebuilt binary)
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/samibr/daizy
 	install = daizy-browser-bin.install
@@ -14,11 +14,11 @@ pkgbase = daizy-browser-bin
 	depends = xdg-utils
 	depends = libdrm
 	depends = mesa
-	provides = daizy-browser=0.1.2
+	provides = daizy-browser=0.1.3
 	conflicts = daizy-browser
 	options = !strip
 	options = !debug
-	source = daizy-browser-0.1.2-x86_64-linux.tar.gz::https://github.com/samibr/daizy/releases/download/v0.1.2/daizy-browser-0.1.2-x86_64-linux.tar.gz
-	sha256sums = e8f910488bfdacba592038095c495a2fac0aa94533fd482e6d3bd70bdecc5436
+	source = daizy-browser-0.1.3-x86_64-linux.tar.gz::https://github.com/samibr/daizy/releases/download/v0.1.3/daizy-browser-0.1.3-x86_64-linux.tar.gz
+	sha256sums = 551a18e703edef2e6f60ebdb3502fbfd80e9b4adb0e840e100f7c751ccbc9a60
 
 pkgname = daizy-browser-bin
