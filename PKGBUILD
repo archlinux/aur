@@ -2,7 +2,7 @@
 # Builds soroi-secrets from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-secrets
 _app=soroi-secrets
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Secrets: end-to-end encrypted password manager with fill on request and secret:// for commands"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('xdotool: type into X11 windows')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('8e7a0f52a1849cecafda348dffe2fa28b6849779ca57d0e90ca4476f5d6e0b1c')
+sha256sums=('912e7a1fafc755393607c7558d1492d7c73ef73d3bfbfd7a876c3a311f6d8720')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"

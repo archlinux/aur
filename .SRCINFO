@@ -1,6 +1,6 @@
 pkgbase = soroi-secrets
 	pkgdesc = Secrets: end-to-end encrypted password manager with fill on request and secret:// for commands
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = soroi-secrets
 	depends = libxi
 	depends = libxrandr
 	optdepends = xdotool: type into X11 windows
-	source = soroi-secrets-0.5.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-secrets-v0.5.2.tar.gz
-	sha256sums = 8e7a0f52a1849cecafda348dffe2fa28b6849779ca57d0e90ca4476f5d6e0b1c
+	source = soroi-secrets-0.6.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-secrets-v0.6.0.tar.gz
+	sha256sums = 912e7a1fafc755393607c7558d1492d7c73ef73d3bfbfd7a876c3a311f6d8720
 
 pkgname = soroi-secrets
