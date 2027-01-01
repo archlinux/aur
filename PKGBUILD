@@ -1,7 +1,7 @@
 # Maintainer: Valentin Lukyanets <valikluks95@gmail.com>
 pkgname=sppy-server
 pkgver=0.10.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Server for sppy, synchronized video watching with friends (headless room server)"
 arch=('x86_64')
 url="https://github.com/vlukyanets/sppy"
@@ -10,7 +10,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 options=('!lto' '!debug')
 source=("sppy-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('41949477dff6770898e34a080204b6cc3e6c920d2f1898d7515fceebd54860a8')
+sha256sums=('8afdfe8cfab1248d36464716c633ce9d8c2284f2df4fb04471da96ae44b17902')
 
 prepare() {
   cd "sppy-$pkgver"
