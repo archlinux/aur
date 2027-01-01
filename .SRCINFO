@@ -1,0 +1,12 @@
+pkgbase = omnidotdev-can-opener
+	pkgdesc = Turn closed source into open source
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://canopener.omni.dev
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cargo
+	source = https://github.com/omnidotdev/can-opener/archive/v0.2.0.tar.gz
+	sha256sums = 5e135f3b940aceb150e0c3c31aa7b813ae2f601c6ba657a618aa775a766a48cf
+
+pkgname = omnidotdev-can-opener
