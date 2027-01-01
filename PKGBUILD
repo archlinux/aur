@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <imlonghao@archlinuxcn.org>
 
 pkgname=vykar
-pkgver=0.31.0
+pkgver=0.32.0
 pkgrel=1
 pkgdesc='Fast, encrypted, deduplicated backups in Rust'
 url='https://github.com/borgbase/vykar'
@@ -10,7 +10,7 @@ makedepends=('cargo' 'cairo' 'pango' 'atk')
 depends=('glibc' 'libgcc' 'libstdc++' 'freetype2' 'gtk3' 'fontconfig' 'gdk-pixbuf2' 'glib2' 'xdotool')
 arch=('i686' 'x86_64' 'armv6h' 'armv7h')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('2ac5a227c8f54cfad0541ce7a0ef4aceb9cdb490e5a989ad1aea8d73a4092afa391b4f3ab25e8d7ecc40e9b7cd04375e5268a1a20b30fc935371cf405e7ffb78')
+b2sums=('c7d136d71220b67bdefd60ad0b783b692ade67ed2f5ce1c04836ff38b410dfa712baa2006849168b6bc5dd8151f6212c72c5c3aac8b3d83986be72b585ed32ae')
 
 prepare() {
     cd "$pkgname-$pkgver"
