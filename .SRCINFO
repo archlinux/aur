@@ -1,0 +1,23 @@
+pkgbase = buspirate-gpd
+	pkgdesc = Terminal interface for the Bus Pirate v3.6: a daemon that holds the device and its client
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/goabonga/buspirate-gpd
+	install = buspirate-gpd.install
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = pkgconf
+	makedepends = toml11
+	depends = ctui>=0.2.0
+	depends = ncurses
+	depends = json-c
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = ttf-nerd-fonts-symbols: Powerline glyphs of the tab and status bars
+	options = !debug
+	source = buspirate-gpd-0.2.0.tar.gz::https://github.com/goabonga/buspirate-gpd/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 272570ec62f12cec897e906925b066d5903cbe3b4bfa6ba9f72c09398f46496f
+
+pkgname = buspirate-gpd

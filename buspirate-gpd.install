@@ -1,0 +1,37 @@
+# Package hooks run as root: never choose or impersonate a session user.
+# The service and its account (sysusers.d) are installed under /usr/lib and
+# picked up by the systemd hooks; nothing is enabled or started here.
+post_install() {
+  cat <<'MSG'
+==> buspirate-gpd installed. The daemon runs as the buspirate-gpd account
+    that the package creates. Once started it probes the serial port of
+    every FT232R adapter (USB 0403:6001) that is plugged in, by sending it
+    zero bytes: other devices use the same identifiers. To probe one port
+    only, or to leave some out, name them first in
+    /etc/buspirate-gpd/daemon.toml (see buspirate-daemon(8) and
+    /usr/share/doc/buspirate-gpd/daemon.toml). Then, as root:
+      systemctl enable --now buspirate-daemon
+    and for each user of buspirate, so that it may use the daemon's socket
+    in /run/buspirate-gpd:
+      usermod -aG buspirate-gpd <user>
+    then log in again and run: buspirate
+MSG
+}
+
+post_upgrade() {
+  cat <<'MSG'
+==> A running daemon keeps the previous version until it is restarted:
+      systemctl try-restart buspirate-daemon
+MSG
+}
+
+pre_remove() {
+  systemctl disable --now buspirate-daemon.service 2>/dev/null || true
+}
+
+post_remove() {
+  cat <<'MSG'
+==> The user and group buspirate-gpd are kept: remove them by hand if you
+    do not need them.
+MSG
+}
