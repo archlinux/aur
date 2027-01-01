@@ -1,7 +1,7 @@
 # Maintainer: Reazndev <ruby.florian@proton.me>
 
 pkgname=altersend-bin
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='Private peer-to-peer file transfer application (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -12,9 +12,9 @@ provides=('altersend')
 conflicts=('altersend' 'altersend-git')
 options=('!strip')
 source_x86_64=("AlterSend-x86_64.AppImage::https://github.com/denislupookov/altersend/releases/download/v${pkgver}/AlterSend-x86_64.AppImage")
-sha256sums_x86_64=('697863b20b41c270519a59bb09947b5ce6ae0a0b9d583681206cc9a755956d8a')
+sha256sums_x86_64=('5aa08f8dff5ae872e89de91fdd6e71b7ee75bb3b3835368b5262eaa3dfd50d21')
 source_aarch64=("AlterSend-arm64.AppImage::https://github.com/denislupookov/altersend/releases/download/v${pkgver}/AlterSend-arm64.AppImage")
-sha256sums_aarch64=('61fa2de7c00d7305de9253531648e878b850f4edfdbb8da15d3a63ca3f19e70c')
+sha256sums_aarch64=('f6de4d49071c69ffe13b0a6cbf605b0acf9b56615351309529b6f43e9d9aaf2a')
 
 prepare() {
   cd "$srcdir"
