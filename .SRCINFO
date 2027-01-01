@@ -1,24 +1,25 @@
 pkgbase = bentwire-bin
 	pkgdesc = Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland (release binaries)
-	pkgver = 0.19.0
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/mschabhuettl/bentwire
 	arch = x86_64
 	arch = aarch64
 	license = MIT OR Apache-2.0
 	license = LGPL-2.1-or-later
+	license = OFL-1.1
 	depends = alsa-lib
 	depends = curl
 	depends = glibc
 	depends = libgcc
 	depends = libxkbcommon
 	optdepends = espeak-ng: speech output
-	provides = bentwire=0.19.0
+	provides = bentwire=0.20.0
 	conflicts = bentwire
 	options = !debug
-	source_x86_64 = https://github.com/mschabhuettl/bentwire/releases/download/v0.19.0/bentwire-0.19.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 59e5c0c3145a54fdc1ad6e6d76f80a2fdbacd45adb8e991cbfd332d002a1c99c
-	source_aarch64 = https://github.com/mschabhuettl/bentwire/releases/download/v0.19.0/bentwire-0.19.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 02adb2c09827fd9b5771981b39c17ff6a98d1025e6ff169806f01cbeb38f2f63
+	source_x86_64 = https://github.com/mschabhuettl/bentwire/releases/download/v0.20.0/bentwire-0.20.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = add6431e9ca97e91e2002576392591f6efaa5326ebc4febc12023076f18f4166
+	source_aarch64 = https://github.com/mschabhuettl/bentwire/releases/download/v0.20.0/bentwire-0.20.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 978e2651de9915a18b9c4f08a6c49ef78fcea9d6408061bf53613b4eb0385fb6
 
 pkgname = bentwire-bin
