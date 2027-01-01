@@ -1,6 +1,6 @@
 pkgbase = r-purecn
 	pkgdesc = Copy number calling and SNV classification using targeted short read sequencing
-	pkgver = 2.20.0
+	pkgver = 2.20.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/PureCN
 	arch = any
@@ -41,7 +41,7 @@ pkgbase = r-purecn
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
 	optdepends = r-txdb.hsapiens.ucsc.hg19.knowngene
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/PureCN_2.20.0.tar.gz
-	sha256sums = 21d60ca8f3757bc596970d62c04fdd4c4b3d295efc63d461b88bc00eb1e0f4af
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/PureCN_2.20.1.tar.gz
+	sha256sums = 76e97d81455fed3964a5f5f51118477d9eec4e03d28df9014db04de5c7e95e11
 
 pkgname = r-purecn
