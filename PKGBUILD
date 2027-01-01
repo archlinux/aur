@@ -6,14 +6,14 @@ _pkgname=mprime
 pkgver=30.19.20
 _pkgver=3019b20
 epoch=1
-pkgrel=1
+pkgrel=2
 pkgdesc="A GIMPS, distributed computing project client, dedicated to finding Mersenne primes. Precompiled binary version."
 arch=('x86_64')
 url="http://www.mersenne.org"
 license=('custom')
 provides=('mprime')
 conflicts=('mprime')
-depends=('gcc-libs')
+depends=('gmp' 'libgcc' 'libstdc++')
 source=("https://www.mersenne.org/download/software/v${pkgver%%.*}/${pkgver%.*}/p95v${_pkgver}.linux64.tar.gz")
 b2sums=('52bcc27d34bff75aca89208ede35668183e1707d80ecf3704e0478c91913f10c717973976f95eae7a9caedd0efb2643039dfdb84790b715955772dc6d2ad4b6d')
 
