@@ -5,7 +5,7 @@
 # this file and on ../vgshell/PKGBUILD. makepkg rewrites pkgver from pkgver().
 
 pkgname=vgshell-git
-pkgver=0.1.4.r1343.gaabb5da
+pkgver=0.1.4.r1362.g900324c
 pkgrel=1
 pkgdesc='Desktop shell for Hyprland, built on Quickshell (development version)'
 arch=('any')
@@ -50,6 +50,7 @@ depends=(
   'pipewire'
   'pipewire-audio'
   'playerctl'
+  'procps-ng'
   'qrencode'
   'rclone'
   'sed'
@@ -105,6 +106,7 @@ optdepends=(
   'uwsm: the Hyprland (uwsm-managed) session the login screen starts first'
   'xorg-xinit: startx, for X11 sessions on the login screen'
   'polkit: pkexec, so applications can ask for administrator access'
+  'passt: connects a second Tailscale network'
   'tailscale: the Tailscale plugin'
   'openssh: Connect in terminal in the Tailscale plugin'
   'nm-connection-editor: adds and changes VPN profiles in NetworkManager'
