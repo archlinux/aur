@@ -3,7 +3,7 @@
 
 pkgname=shellfirm-bin
 _pkgname=shellfirm
-pkgver=0.4.4
+pkgver=0.4.5
 pkgrel=1
 pkgdesc='Intercept any risky patterns (default or defined by you) and prompt you a small challenge for double verification'
 arch=('x86_64' 'aarch64')
@@ -16,9 +16,9 @@ conflicts=("$_pkgname")
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.xz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-x86_64-linux.tar.xz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.xz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-aarch64-linux.tar.xz")
-sha256sums=('2fb9b912916d099c3bdfab5ce7f4823fa7ad36b12f2187412cac8b4d460844a6')
-sha256sums_x86_64=('46b2eb4f87bce75756daaa9e2053ced3855181941b00ea55c6a63435e4eb3454')
-sha256sums_aarch64=('1b46ed93780094284b64a200d8f048cd543e79f8c8435ef3bd733c27bfe15d23')
+sha256sums=('46b6ef906cd6fc5eca8240de73701edbe6ad0b5e91c54b05110c76da7f944708')
+sha256sums_x86_64=('4345ac17385b14be5ed2a575cf5aed6798ed6178eda57219d8626c4f06a8f9a2')
+sha256sums_aarch64=('f3de3cd080fc3892c005ef8cd857bbe8dd9e14b2cb8493b79861d5f9dc765a9b')
 
 package() {
     install -Dm755 "$srcdir/$_pkgname-v$pkgver-$CARCH-linux/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
