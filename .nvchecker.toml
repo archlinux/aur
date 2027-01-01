@@ -1,0 +1,5 @@
+[irate_goose-bin]
+source = "github"
+github = "Barafu/IrateGoose"
+use_latest_release = true
+prefix = "v"

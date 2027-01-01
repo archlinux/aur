@@ -1,7 +1,7 @@
 pkgbase = irate_goose-bin
-	pkgdesc = GUI to configure virtual surround sound capabilities of PipeWire (latest release binary)
+	pkgdesc = GUI to configure virtual surround sound capabilities of PipeWire (prebuilt release binary)
 	pkgver = 1.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Barafu/IrateGoose
 	arch = x86_64
 	license = MIT
@@ -16,9 +16,9 @@ pkgbase = irate_goose-bin
 	provides = irate_goose
 	conflicts = irate_goose
 	options = !strip
-	source = irate_goose::https://github.com/Barafu/IrateGoose/releases/latest/download/irate_goose
-	source = IrateGoose.tar.gz::https://github.com/Barafu/IrateGoose/archive/refs/heads/main.tar.gz
-	sha256sums = SKIP
-	sha256sums = SKIP
+	source = IrateGoose-1.3.0.tar.gz::https://github.com/Barafu/IrateGoose/archive/v1.3.0.tar.gz
+	sha256sums = 5bdd5cf8fdb9cfd52e029d141c17d502cf1ebf4085e7197250572b9952451b5a
+	source_x86_64 = irate_goose-bin-1.3.0::https://github.com/Barafu/IrateGoose/releases/download/v1.3.0/irate_goose
+	sha256sums_x86_64 = 7b2b9e26e88133a2bbd2b295157dcd86d5e94572564192bec4ed5a730769cc77
 
 pkgname = irate_goose-bin
