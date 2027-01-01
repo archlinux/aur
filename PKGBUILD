@@ -1,7 +1,7 @@
 # Maintainer: Parham Alvani <parham.alvani@gmail.com>
 
 pkgname=jira-cli
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="Feature-rich interactive Jira command line."
 arch=(x86_64)
@@ -15,7 +15,7 @@ provides=('jira')
 
 source=("${pkgname}-${pkgver}::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 
-sha256sums=('6b1ecbd2228626cdc987548d8d83faae074c7a167cef737a9ac9180a03767154')
+sha256sums=('04b5f913da7a9bd4006da80084a4172e8aefebae3b54600fe53f8eb1267eae9e')
 
 build() {
 	cd "${srcdir}/${pkgname}-${pkgver}/cmd/jira"
