@@ -17,7 +17,7 @@ depends=(
   hicolor-icon-theme
   dconf
   glibc
-  gcc-libs
+  libgcc
   libadwaita
   webkitgtk-6.0
 )
