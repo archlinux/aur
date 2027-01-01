@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-coin-or-clp
 	pkgdesc = COIN-OR linear programming solver (mingw-w64)
-	pkgver = 1.17.11
+	pkgver = 1.17.12
 	pkgrel = 1
 	url = https://github.com/coin-or/Clp
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = mingw-w64-coin-or-clp
 	options = staticlibs
 	options = !buildflags
 	options = !strip
-	source = https://github.com/coin-or/Clp/archive/releases/1.17.11.tar.gz
-	sha256sums = 2c078e174dc1a7a308e091b6256fb34b4017897fc140ea707ba207b2913ea46d
+	source = https://github.com/coin-or/Clp/archive/releases/1.17.12.tar.gz
+	sha256sums = a518e72619d547ec201939605abf07a6161fcb8b942c9420475d097f32fe90e7
 
 pkgname = mingw-w64-coin-or-clp
