@@ -1,7 +1,7 @@
 # Maintainer: Adrià Arrufat <swiftscythe at gmail dot com>
 
 pkgname=trapezist
-pkgver=0.5.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Read and edit PDFs and ebooks'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('opensc: Sign with smart cards and ID cards, such as the DNIe (enabl
             'ccid: Use USB smart card readers')
 # From the tag in git rather than a tarball; the checksum pins the tag's commit
 source=("git+$url.git#tag=$pkgver")
-sha256sums=('18bf9208b2bd0aed4455873e704bd6a597263936e1c065cbfe8d45efe674b554')
+sha256sums=('60a750a5480f0517e77b70c62afd65939b0e2c456da23d7b59171c9606436c13')
 
 _zig_build() {
   ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build \
