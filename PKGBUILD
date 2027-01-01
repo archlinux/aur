@@ -4,7 +4,7 @@
 # Wine prefix and the Proton build are installed in the user's home by
 # `touchdesigner install`, the same code as the curl one-liner.
 pkgname=touchdesigner-linux
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="Run TouchDesigner on Linux"
 arch=('any')
