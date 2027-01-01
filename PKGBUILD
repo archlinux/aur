@@ -3,14 +3,14 @@
 _plugin=graph
 pkgname=vsview-${_plugin}
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Interactive dependency graph visualizer for vsview, built on vsgraph and Cytoscape.js"
 arch=("x86_64")
 url='https://github.com/Jaded-Encoding-Thaumaturgy/vs-view'
 license=("EUPL-1.2")
 depends=(
-    "vsview>=0.18.0"
-    "vapoursynth-plugin-graph>=1.0.2"
+    "vsview"
+    "vapoursynth-plugin-graph"
 )
 makedepends=(
     "git"

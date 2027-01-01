@@ -1,7 +1,7 @@
 pkgbase = vsview-graph
 	pkgdesc = Interactive dependency graph visualizer for vsview, built on vsgraph and Cytoscape.js
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Jaded-Encoding-Thaumaturgy/vs-view
 	arch = x86_64
 	license = EUPL-1.2
@@ -14,8 +14,8 @@ pkgbase = vsview-graph
 	makedepends = python-hatchling
 	makedepends = python-hatch-js
 	makedepends = python-versioningit
-	depends = vsview>=0.18.0
-	depends = vapoursynth-plugin-graph>=1.0.2
+	depends = vsview
+	depends = vapoursynth-plugin-graph
 	source = vsview-graph::git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-view.git#tag=graph/v0.3.0
 	sha256sums = SKIP
 
