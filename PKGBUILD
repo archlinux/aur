@@ -2,18 +2,17 @@
 
 _pkgname=bling
 pkgname="${_pkgname}-git"
-pkgver=r38.48d13d2
+pkgver=r40.ce41910
 pkgrel=1
 pkgdesc="Minimal system info fetcher made in C"
 url="https://codeberg.org/mazylol/bling"
 arch=('x86_64')
 license=('GPL-3.0-only')
-makedepends=('git' 'clang')
+makedepends=('git' 'meson')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source=("${_pkgname}::git+${url}.git")
 sha256sums=('SKIP')
-options=('!strip')
 
 pkgver() {
     cd "$srcdir/${_pkgname}"
@@ -21,12 +20,10 @@ pkgver() {
 }
 
 build() {
-    cd "$srcdir/${_pkgname}"
-    clang nob.c -o nob
-    ./nob
+    arch-meson "{_pkgname}" build -Dwerror=false
+    meson compile -C build
 }
 
 package() {
-    cd "$srcdir/${_pkgname}"
-    install -Dm755 build/"${_pkgname}" "$pkgdir/usr/bin/${_pkgname}"
+    meson install -C build --destdir "$pkgdir"
 }
