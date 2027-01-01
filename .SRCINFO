@@ -1,7 +1,7 @@
 pkgbase = kotlin-toolchain
-	pkgdesc = JetBrains Kotlin Toolchain CLI (Amper) -- bootstrap wrapper that downloads its own JDK and toolchain distribution on first run
+	pkgdesc = JetBrains Kotlin Toolchain CLI (formerly Amper) -- bootstrap wrapper that downloads its own JDK and toolchain distribution on first run
 	pkgver = 0.15.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://kotlin-toolchain.org
 	arch = any
 	license = Apache-2.0
