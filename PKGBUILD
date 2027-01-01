@@ -2,7 +2,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=mistral-vibe
-pkgver=3.2.9
+pkgver=3.2.10
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral'
 arch=('x86_64')
@@ -79,7 +79,7 @@ checkdepends=(
     "uv"
 )
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('b195bf0f927e8b398f58b2486c10306dd81fac94b5931bbcb9c251ddbd63eb69')
+sha256sums=('9743d5c4343ce5b75bcb8d0ba0d693b627066f385a6f4c15bf136d0624fa6f0d')
 
 prepare() {
     cd "$pkgname"
@@ -255,6 +255,23 @@ check() {
         --deselect tests/test_install_script.py::test_install_keeps_an_explicit_uv_system_certs_choice
         --deselect tests/test_install_script.py::test_install_keeps_a_legacy_uv_native_tls_choice
         --deselect tests/test_install_script.py::test_update_detects_the_uv_tool_when_color_is_forced
+        # test_posix_hook_uses_posix_spawn_off_event_loop (new in 3.2.10)
+        # asserts that run_hook_command spawns hooks through os.posix_spawn
+        # with setsid=True. uv sync follows the repo's .python-version pin
+        # (3.12) and runs the suite on uv's portable CPython build, which is
+        # compiled against an old glibc baseline without POSIX_SPAWN_SETSID:
+        # os.posix_spawn(setsid=True) raises NotImplementedError there, and
+        # vibe/utils/_posix_spawn.py (_invoke_posix_spawn) legitimately falls
+        # back to setpgroup=0, so the spy never records a setsid kwarg and
+        # the test fails (KeyError: 'setsid' in a full-suite xdist worker
+        # where the fallback flag is already set, assert len(calls) == 1 in
+        # isolation). Upstream CI passes because the setup-python 3.12 build
+        # has setsid support, and so does Arch's system Python 3.14 (the
+        # runtime the installed wheel actually uses); only uv's portable
+        # 3.12 lacks it. The hook path itself keeps working through the
+        # fallback. Deselect until upstream skips the test when setsid is
+        # unavailable or the suite runs on a Python build that has it.
+        --deselect tests/app_server/test_hook_process.py::test_posix_hook_uses_posix_spawn_off_event_loop
     )
 
     # Run test suite in parallel, skip deselected and any e2e tests.
