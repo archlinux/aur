@@ -2,7 +2,7 @@
 # Contributor: Pavel Merzlyakov <pavel.merzlyakov@gmail.com>
 _base=allure
 pkgname=python-${_base}-commons
-pkgver=2.16.2
+pkgver=2.17.0
 pkgrel=1
 pkgdesc="Common module for integrate allure with python-based frameworks"
 arch=(any)
@@ -11,7 +11,7 @@ license=(Apache-2.0)
 depends=(python-attrs python-pluggy)
 makedepends=(python-build python-installer python-setuptools-scm python-wheel)
 source=(${_base}-python-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('11070db300b7badd3e6624f0d9cf4fdee73858fa284001d29207029b2ed76f45a1ad8a61156bf8182ca7f8fb019a9281f62c892ec8468eea53b29fb251409354')
+sha512sums=('e14b53c6a5ec61a20932e179d03ba17cc5bdd257eaeda38609257b71cd1df84f0538359fec5ed662a96dce75a896cf40d5a3c33c41d8bf59eb0cc1766b767579')
 
 build() {
   cd ${_base}-python-${pkgver}/${_base}-python-commons
