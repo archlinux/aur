@@ -5,8 +5,8 @@
 # MOSS Mission Control, moss-frontier CLI REPL, and MOSS Studio GUI.
 
 pkgname=moss-ai
-pkgver=0.5.0
-pkgrel=2
+pkgver=0.5.1
+pkgrel=1
 pkgdesc="MOSS-AI — MOSS-Frontier-v7.0 neuro-symbolic AI, moss-frontier REPL, AgentEngineV5 bwrap workspace, Mission Control, and MOSS Studio desktop workbench."
 arch=('any')
 url="https://gitlab.com/Bingusfan360/moss-ai"
@@ -22,7 +22,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("$url/-/archive/v${pkgver}/moss-ai-v${pkgver}.tar.gz")
-sha256sums=('c01389c0dcfe6891412f738a9c249525e82c2bd654aaf1810e70f210a17c5bd5')
+sha256sums=('82054411a6528ad4400916351f8c37a8742cbbd36b47e41de590fd7f7f64d3e6')
 
 build() {
   cd "moss-ai-v${pkgver}"
@@ -155,7 +155,7 @@ Comment=Interactive MOSS-Frontier-v7.0 neuro-symbolic terminal chat (SymPy, bwra
 Exec=/usr/bin/moss-frontier chat
 Icon=moss-ai-studio
 Terminal=true
-Categories=Development;Science;ConsoleOnly;
+Categories=Development;ConsoleOnly;
 Keywords=MOSS;Frontier;v7;Chat;REPL;TUI;AI;SymPy;Proof;
 StartupNotify=false
 EOF
