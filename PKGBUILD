@@ -17,7 +17,7 @@ _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${_pkgverna
 license=('MIT')
 
 conflicts=("${_pkgname}")
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 provides=("${_pkgname##cor}")
 
 source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
