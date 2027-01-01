@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Kernel-level macro engine for Wayland, tapped by pure eBPF, clicked by one virtual pointer. Zero daemon. Boring and serious."
 
-pkgver=1.0.1
+pkgver=80.0.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ options=('!strip')
 _asset="${_gitname}-${_gitversion}-${_barch[0]}.tar.gz"
 
 source_x86_64=("${_ghurl}/releases/download/${_gitversion}/${_asset}"{,.b3sum,.sha512sum,.shake256})
-sha256sums_x86_64=('06609a8403754d161cae5d744ce8b5b0446288776a0436e1577edd32e4e1a235'
-                   '5ad39ae2b15104fc36766002a030f6192726cfa325fb688eea63e84def9d62ec'
-                   '0a495651b10043353f87f930a4a204484bec60059178ca366de5aa6ea842cc05'
-                   '612285b126085e2e142dc5e3047dbfca698af581cf5a50256e11291d8c0485dc')
+sha256sums_x86_64=('9f7baa1d85272b261122e7283131b34c28a1dc3e609230145f5c6f1172a0417d'
+                   '70783cc5a174c175ba6988a88d9eb08f3554e6c733d4c12ac363ab560a73be1c'
+                   'f549787d88307852bc5c874048df52d696e584fed78bff386779239db6a8be51'
+                   '93beb828fa39b3f9aff6c7b8659ec746565726b7863deb5e7356d5b9af4d08ed')
 
 
 verify() {
