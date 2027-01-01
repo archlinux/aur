@@ -17,7 +17,7 @@ _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${_pkgverna
 
 license=('MIT')
 
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 provides=("${pkgname}")
 makedepends=('rust')
 
