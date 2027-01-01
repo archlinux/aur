@@ -5,7 +5,7 @@
 # Contributor: Frederik “Freso” S. Olesen <freso.dk@gmail.com>
 # Contributor: Maxime Gauduin <alucryd@archlinux.org>
 pkgname=lutris-git
-pkgver=0.5.23.r336.g2ba9d86
+pkgver=0.5.23.r461.gc4660d7
 pkgrel=1
 pkgdesc="Open Gaming Platform"
 arch=('any')
@@ -68,9 +68,9 @@ optdepends=(
   'lib32-mesa-libgl: OpenGL support (32-bit)'
   'lib32-vkd3d: DirectX 12 support (32-bit)'
   'lib32-vulkan-icd-loader: Vulkan support (32-bit)'
-  'libayatana-appindicator: Tray icon support'
   "mangohud: Display the games' FPS + other information"
-  'python-evdev: Controller support'
+  'python-cryptography: For reading the Ubisoft Connect game cache'
+  'python-evdev: Controller detection'
   'python-pefile: Extract icons from Windows executables'
   'python-pypresence: Discord Rich Presence integration'
   'umu-launcher: For running games through Proton'
