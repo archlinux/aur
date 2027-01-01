@@ -33,7 +33,7 @@ build() {
     export CXXFLAGS=${CXXFLAGS/-fno-plt}
     export LDFLAGS=${LDFLAGS/-Wl,-z,now}
 
-    ./autogen.sh --prefix=/usr --enable-xspice=yes
+    ./autogen.sh --prefix=/usr --enable-xspice=yes --enable-ccid
     make
 }
 
