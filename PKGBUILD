@@ -2,7 +2,7 @@
 # Contributor: David Birks <david@birks.dev>
 
 pkgname=gascity-bin
-pkgver=1.5.3
+pkgver=1.6.2
 pkgrel=1
 pkgdesc='Orchestration-builder SDK for multi-agent coding workflows'
 arch=('x86_64' 'aarch64')
@@ -26,11 +26,11 @@ conflicts=('gascity' 'graphviz')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/gastownhall/gascity/releases/download/v${pkgver}/gascity_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("https://github.com/gastownhall/gascity/releases/download/v${pkgver}/gascity_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('4399a4e926cf75338978a0cc0ac29f90448549cc3f61d8947f14672b6b73e4bb')
-sha256sums_aarch64=('adbc8e08dbe8df347400fc8be7c2b0e9eb947e1394b55bf3aef2f1b877eaf691')
+sha256sums_x86_64=('56df87201ff6f85311b79d1423c2012862e943d6c7e8f437e6b214787ecd772a')
+sha256sums_aarch64=('d0abe69e6ca314e6c5b9d6fb3e3662dc9ee74e3d3c9ef588d015791cbba96853')
 
 package() {
-  install -Dm755 gc "${pkgdir}/usr/bin/gc"
+  install -Dm755 gc gc-osc7501 gc-write-mint -t "${pkgdir}/usr/bin/"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
   # Shell completions
