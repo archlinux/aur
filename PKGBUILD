@@ -1,6 +1,6 @@
 # Maintainer: OpenMoka Contributors
 pkgname=openmoka-git
-pkgver=1.6.2.r53.g15fa363
+pkgver=latest.r2.g8abbb38
 pkgrel=1
 pkgdesc="Open-source desktop focus cat companion and distraction guard (git)"
 arch=('x86_64' 'aarch64')
@@ -57,7 +57,7 @@ package() {
   cd "${srcdir}/${pkgname}"
   install -Dm755 src-tauri/target/release/openmoka "${pkgdir}/usr/bin/openmoka"
   install -Dm644 packaging/openmoka.desktop "${pkgdir}/usr/share/applications/openmoka.desktop"
-  install -Dm644 packaging/org.openmoka.app.metainfo.xml "${pkgdir}/usr/share/metainfo/org.openmoka.app.metainfo.xml"
+  install -Dm644 packaging/org.openmoka.desktop.metainfo.xml "${pkgdir}/usr/share/metainfo/org.openmoka.desktop.metainfo.xml"
   install -Dm644 src-tauri/icons/openmoka.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/openmoka.svg"
   install -Dm644 src-tauri/icons/128x128.png "${pkgdir}/usr/share/icons/hicolor/128x128/apps/openmoka.png"
   install -Dm644 src-tauri/icons/128x128@2x.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/openmoka.png"

@@ -1,6 +1,6 @@
 pkgbase = openmoka-git
 	pkgdesc = Open-source desktop focus cat companion and distraction guard (git)
-	pkgver = 1.6.2.r53.g15fa363
+	pkgver = latest.r2.g8abbb38
 	pkgrel = 1
 	url = https://github.com/rebizzz/openmoka
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = openmoka-git
 	optdepends = wtype: Wayland virtual keyboard tab closing
 	optdepends = ydotool: compositor-agnostic uinput tab closing
 	optdepends = kdotool: KDE Plasma Wayland active window detection
-	provides = openmoka=1.6.2.r53.g15fa363
+	provides = openmoka=latest.r2.g8abbb38
 	conflicts = openmoka
 	source = openmoka-git::git+https://github.com/rebizzz/openmoka.git
 	sha256sums = SKIP
