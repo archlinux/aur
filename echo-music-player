@@ -1,0 +1,6 @@
+#!/bin/sh
+
+export APPIMAGELAUNCHER_DISABLE=1
+appid="dev.brahmkshatriya.echo"
+
+exec "/opt/$appid/Echo.AppImage" "$@"
