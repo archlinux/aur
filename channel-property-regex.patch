@@ -1,0 +1,74 @@
+Description: Update ChannelPropertyPanel regexes for VDR 2.x channels.conf format
+ The legacy VDR 1.4 regexes reject modern DVB-S2/T2 parameters (O, P, S, etc.),
+ video stream types (e.g. 255=27), teletext/subtitle tags (e.g. 32;48=deu),
+ hyphens in shortnames/APIDs, and empty values. Each mismatch triggered
+ Toolkit.getDefaultToolkit().beep() and dropped the field text when clicking
+ through the channel list.
+---
+diff --git a/src/java/de/renier/vdr/channel/editor/ChannelPropertyPanel.java b/src/java/de/renier/vdr/channel/editor/ChannelPropertyPanel.java
+index 694fe21..a0b5d5d 100644
+--- a/src/java/de/renier/vdr/channel/editor/ChannelPropertyPanel.java
++++ b/src/java/de/renier/vdr/channel/editor/ChannelPropertyPanel.java
+@@ -538,7 +538,7 @@ public class ChannelPropertyPanel extends JPanel {
+    */
+   private JTextField getSourceTextField() {
+     if (sourceTextField == null) {
+-      sourceTextField = new RegularExpressionTextField("[0-9\\.SCTEWsctew]+"); //$NON-NLS-1$
++      sourceTextField = new RegularExpressionTextField("[0-9\\.A-Za-z]*"); //$NON-NLS-1$
+       sourceTextField.getDocument().addDocumentListener(new FieldChangeListener());
+     }
+     return sourceTextField;
+@@ -551,7 +551,7 @@ public class ChannelPropertyPanel extends JPanel {
+    */
+   private JTextField getParameterTextField() {
+     if (parameterTextField == null) {
+-      parameterTextField = new RegularExpressionTextField("[iIcCdDmMbBtTgGyYhHvVrRlLeE0-9]+"); //$NON-NLS-1$
++      parameterTextField = new RegularExpressionTextField("[iIcCdDmMbBtTgGyYhHvVrRlLeEnNoOpPqQsSxX0-9]*"); //$NON-NLS-1$
+       parameterTextField.getDocument().addDocumentListener(new FieldChangeListener());
+     }
+     return parameterTextField;
+@@ -598,7 +598,7 @@ public class ChannelPropertyPanel extends JPanel {
+    */
+   private JTextField getVpidTextField() {
+     if (vpidTextField == null) {
+-      vpidTextField = new RegularExpressionTextField("(\\d*)|(\\d*\\+\\d*)"); //$NON-NLS-1$
++      vpidTextField = new RegularExpressionTextField("\\d*(\\+\\d*)?(=\\d*)?"); //$NON-NLS-1$
+       vpidTextField.getDocument().addDocumentListener(new FieldChangeListener());
+     }
+     return vpidTextField;
+@@ -611,7 +611,7 @@ public class ChannelPropertyPanel extends JPanel {
+    */
+   private JTextField getApidTextField() {
+     if (apidTextField == null) {
+-      apidTextField = new RegularExpressionTextField("[^:-]+"); //$NON-NLS-1$
++      apidTextField = new RegularExpressionTextField("[^:]*"); //$NON-NLS-1$
+       apidTextField.getDocument().addDocumentListener(new FieldChangeListener());
+     }
+     return apidTextField;
+@@ -624,7 +624,7 @@ public class ChannelPropertyPanel extends JPanel {
+    */
+   private JTextField getTpidTextField() {
+     if (tpidTextField == null) {
+-      tpidTextField = new RegularExpressionTextField("\\d*"); //$NON-NLS-1$
++      tpidTextField = new RegularExpressionTextField("[0-9a-zA-Z;,=+@-]*"); //$NON-NLS-1$
+       tpidTextField.getDocument().addDocumentListener(new FieldChangeListener());
+     }
+     return tpidTextField;
+@@ -637,7 +637,7 @@ public class ChannelPropertyPanel extends JPanel {
+    */
+   private JTextField getCaidTextField() {
+     if (caidTextField == null) {
+-      caidTextField = new RegularExpressionTextField("[0-9a-fA-F, ]+"); //$NON-NLS-1$
++      caidTextField = new RegularExpressionTextField("[0-9a-fA-F, ]*"); //$NON-NLS-1$
+       caidTextField.getDocument().addDocumentListener(new FieldChangeListener());
+     }
+     return caidTextField;
+@@ -876,7 +876,7 @@ public class ChannelPropertyPanel extends JPanel {
+    */
+   private JTextField getAliasTextField() {
+     if (aliasTextField == null) {
+-      aliasTextField = new RegularExpressionTextField("[^:-]+"); //$NON-NLS-1$
++      aliasTextField = new RegularExpressionTextField("[^:]*"); //$NON-NLS-1$
+       aliasTextField.getDocument().addDocumentListener(new FieldChangeListener());
+     }
+     return aliasTextField;

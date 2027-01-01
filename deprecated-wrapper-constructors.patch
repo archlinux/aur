@@ -1,0 +1,31 @@
+Description: Replace wrapper constructors deprecated for removal
+ Replace new Integer(int) and new Boolean(boolean) with Integer.valueOf()
+ and Boolean.valueOf() to eliminate javac --release 18 [removal] warnings
+ and keep compatibility with future JDKs.
+---
+diff --git a/src/java/de/renier/vdr/channel/editor/actions/SortTypeAction.java b/src/java/de/renier/vdr/channel/editor/actions/SortTypeAction.java
+index 9b80d9f..cbb1084 100644
+--- a/src/java/de/renier/vdr/channel/editor/actions/SortTypeAction.java
++++ b/src/java/de/renier/vdr/channel/editor/actions/SortTypeAction.java
+@@ -140,7 +140,7 @@ public class SortTypeAction extends AbstractSortAction {
+     default:
+       ret += 10000;
+     }
+-    return new Integer(ret);
++    return Integer.valueOf(ret);
+   }
+ 
+   protected Comparator createSortComparator() {
+diff --git a/src/java/de/renier/vdr/channel/editor/container/AbstractTreeTransferHandler.java b/src/java/de/renier/vdr/channel/editor/container/AbstractTreeTransferHandler.java
+index 3ff1bca..ff461a8 100644
+--- a/src/java/de/renier/vdr/channel/editor/container/AbstractTreeTransferHandler.java
++++ b/src/java/de/renier/vdr/channel/editor/container/AbstractTreeTransferHandler.java
+@@ -134,7 +134,7 @@ public abstract class AbstractTreeTransferHandler implements DragGestureListener
+       for (Enumeration enumeration = draggedNode.depthFirstEnumeration(); enumeration.hasMoreElements();) {
+         DefaultMutableTreeNode element = (DefaultMutableTreeNode) enumeration.nextElement();
+         TreePath treePath = new TreePath(element.getPath());
+-        expandedStates.add(new Boolean(tree.isExpanded(treePath)));
++        expandedStates.add(Boolean.valueOf(tree.isExpanded(treePath)));
+       }
+       draggedNodeParent = (DefaultMutableTreeNode) draggedNode.getParent();
+       if (drawImage) {

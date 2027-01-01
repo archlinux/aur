@@ -17,8 +17,8 @@
 	<target name="compile" depends="init">
 		<javac srcdir="${src.dir}"
 			destdir="${build.dir}"
-			source="${target.jdk}"
-			target="${target.jdk}"
+			release="${target.jdk}"
+			includeantruntime="false"
 			encoding="ISO-8859-1"/>
 		<copy todir="${build.dir}">
 			<fileset dir="${resources.dir}" excludes="**/*.java"/>
