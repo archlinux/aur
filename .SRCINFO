@@ -1,0 +1,24 @@
+pkgbase = ferrojack-kei
+	pkgdesc = Advanced 16-step audio sequencer
+	pkgver = 0.9.393
+	pkgrel = 1
+	url = https://ferrojack.com/kei.php
+	arch = i686
+	arch = pentium4
+	arch = x86_64
+	license = LicenseRef-custom
+	makedepends = icoutils
+	makedepends = imagemagick
+	depends = fuse3
+	depends = fuse-overlayfs
+	depends = sh
+	depends = wine
+	conflicts = kei
+	source = kei-0.9.393.zip::https://ferrojack.com/files/kei09393.zip
+	source = kei
+	source = kei.desktop
+	b2sums = 5f359342111ec2c61e23a44b44c33626b8b4d4e75f4e4b498ffff8e07619def6c8c7fd1b31959c079a160417499d75784a61927fc9a2c1eea165b0220179c09b
+	b2sums = 22e8f840d08f023aad4ae577201d96bf07a233c6e86b3fe1a7e332ee359e6849eec454bbb28c093396fcfc1a90af2855a27d744df0b1d98b5746d1825ab04d92
+	b2sums = 502159ac30556164f1ee268d6d73329cdb2aa7f6fc49188fde9340ce1c745d1ace78e8078e9d19a2829edb3a660a318462ff317b5eed36999c69cd93e399abd4
+
+pkgname = ferrojack-kei

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=kei
+Icon=kei
+GenericName=Audio sequencer
+Comment=make beats! create worlds! share your programs and get inspired!
+Keywords=FERROJACK
+Categories=AudioVideo;Audio;Music;Sequencer;
+Exec=kei

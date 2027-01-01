@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+
+# Set up the user data directory.
+# For convenience, provide the same folders as kei.
+XDG_DATA_HOME="${XDG_DATA_HOME:-~/.local/share}"
+kei="$XDG_DATA_HOME/kei"
+mkdir -p "$kei"/{KITS,SAMPLES,SEQS,THEMES}
+
+# Set up the overlay.
+temp=$(mktemp -dt 'kei-XXXXXXXXXX')
+workdir="$temp/work"
+overlay="$temp/overlay"
+mkdir -p "$workdir" "$overlay"
+
+# kei stores both built-in and user kits, themes, etc. in the same location.
+# Since it is installed to /usr/share/kei, a read-only directory, we overlay a
+# writable user directory ($kei) over it.
+fuse-overlayfs \
+    -o "lowerdir=/usr/share/kei,upperdir=$kei,workdir=$workdir" \
+    "$overlay"
+
+# Discard the overlay upon exit.
+cleanup() {
+    fusermount3 -uz "$overlay" && rm -r "$temp"
+}
+trap cleanup EXIT
+trap exit INT HUP TERM
+
+# Open KEI.EXE in the overlay so that its working directory is there.
+# (cd won't work. It seems to be based on the executable path.)
+wine "$overlay/KEI.EXE"
