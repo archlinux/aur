@@ -1,6 +1,6 @@
 # Maintainer: Hannes Spitz <h.spitz@outlook.de>
 pkgname=sidemark-git
-pkgver=0.8.0.r0.g2a67abb
+pkgver=0.8.0.r9.gb198181
 pkgrel=1
 pkgdesc="PDF viewer and annotator with a live markdown notes sidebar"
 arch=('any')
@@ -47,6 +47,14 @@ package() {
     # Main script
     install -Dm755 sidemark.py \
         "$pkgdir/usr/share/sidemark/sidemark.py"
+    # …and the app it starts (releases up to 0.8.0 are the one file). Compiled
+    # here: /usr is not writable later, and compiling is most of a cold start
+    if [ -d sidemark_app ]; then
+        install -dm755 "$pkgdir/usr/share/sidemark/sidemark_app"
+        install -m644 sidemark_app/*.py "$pkgdir/usr/share/sidemark/sidemark_app/"
+        python -m compileall -q -s "$pkgdir" -p / \
+            "$pkgdir/usr/share/sidemark/sidemark_app"
+    fi
 
     # What this copy IS, for `sidemark --version`. A package has no .git once
     # installed, and a user with both an AUR package and install.sh's copy can
