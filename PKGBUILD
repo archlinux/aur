@@ -6,7 +6,7 @@
 _pkgname='leaf-markdown-viewer'
 pkgname="$_pkgname-bin"
 pkgdesc='Leaf is a text-based markdown viewer for your terminal (pre-compiled)'
-pkgver=1.29.4
+pkgver=1.29.5
 pkgrel=1
 url='https://github.com/RivoLink/leaf'
 changelog="$_pkgname.changelog"
@@ -26,7 +26,7 @@ source=(
   "TESTING-$pkgver.md::$_rawurl/TESTING.md"
 )
 sha256sums=(
-  'bb66159dad979061ec270dc693ffcf45129fe771430f4d3e4a1803eec9e1f2a9'
+  'fda6ad68a18ac85f0c4b08d30cf693eb82d5c1fff3c1b71e9cf41a333bbd01b9'
   'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
 )
 
