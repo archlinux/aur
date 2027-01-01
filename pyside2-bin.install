@@ -1,0 +1,10 @@
+post_install() {
+  cat <<'EOF'
+==> PySide2 is installed for Python 3.10 only. Run your programs with
+    python3.10; the system's default python cannot import it.
+==> The seccomp sandbox of the bundled QtWebEngine 5.15.2 kills its own
+    renderer on current glibc. If you use QtWebEngine, set
+    QTWEBENGINE_CHROMIUM_FLAGS=--disable-seccomp-filter-sandbox
+    and only load content you trust.
+EOF
+}
