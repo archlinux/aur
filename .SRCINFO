@@ -1,6 +1,6 @@
 pkgbase = lidarr-nightly-bin
 	pkgdesc = Music collection manager for newsgroup and torrent users (nightly builds)
-	pkgver = 4.0.0.5397
+	pkgver = 4.0.0.5402
 	pkgrel = 1
 	url = https://lidarr.audio
 	install = lidarr.install
@@ -41,11 +41,11 @@ pkgbase = lidarr-nightly-bin
 	sha256sums = 85098d47734e8087480f8a29eafec50faa453487221ef01173888155d2b06e42
 	sha256sums = d71e37213ac65722e42f6f2c5772d4515c2d28a77b9f7608dc05c787d86ebaa5
 	sha256sums = 90a1960fef0d3833cd3635cedd16af3ee9ae6c7b95babc3021f6031d4e44c200
-	source_x86_64 = Lidarr.nightly.4.0.0.5397.linux-core-x64.tar.gz::https://lidarr.servarr.com/v1/update/nightly/updatefile?version=4.0.0.5397&os=linux&runtime=netcore&arch=x64
-	sha256sums_x86_64 = 5fb0b69f3721d4ffc8eed89a53946800537f0b9e5947d2bf5f6f5a9e134ee86e
-	source_aarch64 = Lidarr.nightly.4.0.0.5397.linux-core-arm64.tar.gz::https://lidarr.servarr.com/v1/update/nightly/updatefile?version=4.0.0.5397&os=linux&runtime=netcore&arch=arm64
-	sha256sums_aarch64 = 8de9b82b375c5436cd6f2e18c07d2d1d435f4d949e8b16fd42bf486851a2d26b
-	source_armv7h = Lidarr.nightly.4.0.0.5397.linux-core-arm.tar.gz::https://lidarr.servarr.com/v1/update/nightly/updatefile?version=4.0.0.5397&os=linux&runtime=netcore&arch=arm
-	sha256sums_armv7h = 4fd1cfcb83cb5a18e7186263d9ba8eef7d711b96ba0fb93d940238bbd2614ea6
+	source_x86_64 = Lidarr.nightly.4.0.0.5402.linux-core-x64.tar.gz::https://lidarr.servarr.com/v1/update/nightly/updatefile?version=4.0.0.5402&os=linux&runtime=netcore&arch=x64
+	sha256sums_x86_64 = 772d0ec5cbd73e0182191e69819dcc25023a4d11300d09ff296fcadc3aaa9f63
+	source_aarch64 = Lidarr.nightly.4.0.0.5402.linux-core-arm64.tar.gz::https://lidarr.servarr.com/v1/update/nightly/updatefile?version=4.0.0.5402&os=linux&runtime=netcore&arch=arm64
+	sha256sums_aarch64 = fc7abe3712998b7bab1d2e0109e648dd51460e3c97e6b6470e7e1632a4058fa8
+	source_armv7h = Lidarr.nightly.4.0.0.5402.linux-core-arm.tar.gz::https://lidarr.servarr.com/v1/update/nightly/updatefile?version=4.0.0.5402&os=linux&runtime=netcore&arch=arm
+	sha256sums_armv7h = 163c4307403422ebc732144eee8789ab48f380fc3964ed03f1535cee41e54ba0
 
 pkgname = lidarr-nightly-bin
