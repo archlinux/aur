@@ -1,0 +1,32 @@
+pkgbase = mitsuki-bin
+	pkgdesc = Qt/QML based wine apps launcher for Linux
+	pkgver = 0.28.0
+	pkgrel = 1
+	url = https://github.com/mitsuki-launcher/mitsuki
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = qt6-base>=6.12
+	depends = qt6-base<6.13
+	depends = qt6-declarative>=6.12
+	depends = qt6-declarative<6.13
+	depends = qt6-svg
+	depends = qt6-wayland
+	depends = qt6-imageformats
+	depends = qt6-multimedia
+	depends = openssl
+	depends = xz
+	depends = systemd-libs
+	depends = libgcc
+	depends = libstdc++
+	depends = glibc
+	depends = hicolor-icon-theme
+	optdepends = plasma-integration: KDE Plasma theme integration
+	optdepends = vulkan-icd-loader: GPU selection and dxvk/vkd3d layers
+	provides = mitsuki=0.28.0
+	conflicts = mitsuki
+	conflicts = omikuji
+	options = !strip
+	source = https://github.com/mitsuki-launcher/mitsuki/releases/download/v0.28.0/mitsuki-0.28.0-x86_64.tar.zst
+	sha256sums = be1a5610ab76732786624eeacb0e7aa8f91788b5a06f5b50596efeca96c2084c
+
+pkgname = mitsuki-bin
