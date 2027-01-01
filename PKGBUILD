@@ -1,6 +1,6 @@
 # Maintainer: Martin Chang <marty188586@gmail.com>
 pkgname=tt-logger
-pkgver=1.1.9
+pkgver=1.1.10
 pkgrel=1
 pkgdesc="A flexible and performant C++ logging library for Tenstorrent projects"
 arch=('x86_64')
@@ -8,10 +8,10 @@ url="https://github.com/tenstorrent/tt-logger"
 license=('Apache-2.0')
 depends=('spdlog' 'fmt')
 makedepends=('cmake' 'git')
-provides=('tt-logger=1.1.8')
+provides=('tt-logger=1.1.9')
 conflicts=('tt-logger')
 source=("$pkgname::git+https://github.com/tenstorrent/tt-logger.git#tag=v${pkgver}")
-sha256sums=('2225d70f7df6643df1c43c87dba1a00342bcd2252c60fcc464b9e2c93aba6c17')
+sha256sums=('d10208eac4168b819643dc4a84ca8624bed2de7dcafab3ced02d9e16be8a2063')
 
 build() {
     cd "$pkgname"
