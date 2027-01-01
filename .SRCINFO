@@ -1,6 +1,6 @@
 pkgbase = ultrakiss
 	pkgdesc = Full featured IDE for creating, editing and viewing online KiSS sets
-	pkgver = 5.4
+	pkgver = 5.5
 	pkgrel = 1
 	url = https://github.com/kisekae/UltraKiss
 	arch = any
@@ -10,11 +10,11 @@ pkgbase = ultrakiss
 	depends = java-runtime=17
 	depends = hicolor-icon-theme
 	depends = jre17-openjdk
-	source = ultrakiss-5.4.sh::https://github.com/kisekae/ultrakiss/releases/download/V5.4/ultrakiss_unix_5_4.sh
+	source = ultrakiss-5.5.sh::https://github.com/kisekae/ultrakiss/releases/download/V5.5/ultrakiss_unix_5_5.sh
 	source = ultrakiss.desktop
-	md5sums = d82d2d8674be621d31a87789a54e39e0
+	md5sums = 7ca82b61f01dfc7ef6b9c979940ed8d4
 	md5sums = 486a3c20a3cba0e344a0f794d7afea94
-	sha256sums = 788eba4705ff6cc4868badaa0307cce245eaf19c539598a2350d03398f1c6831
+	sha256sums = 0a2fcdde5d4b257ff7596b189f6e3d8ed8e7f68bfd7e7b50e4cc90481d4cce7a
 	sha256sums = a7850eda7f44532e3446dbf01c20b4d98b63ce6bd5e3cfefa00113438774d45a
 
 pkgname = ultrakiss

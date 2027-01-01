@@ -1,7 +1,7 @@
 # Maintainer: Lotte V
 # Contributor: Lotte V
 pkgname=ultrakiss
-pkgver=5.4
+pkgver=5.5
 pkgrel=1
 pkgdesc="Full featured IDE for creating, editing and viewing online KiSS sets"
 arch=('any')
@@ -12,9 +12,9 @@ depends=('java-runtime=17' 'hicolor-icon-theme' 'jre17-openjdk')
 makedepends=('java-environment=17')
 source=("$pkgname-$pkgver.sh::https://github.com/kisekae/${pkgname}/releases/download/V${pkgver}/${pkgname}_unix_${pkgver//./_}.sh"
 		"ultrakiss.desktop")
-md5sums=('d82d2d8674be621d31a87789a54e39e0'
+md5sums=('7ca82b61f01dfc7ef6b9c979940ed8d4'
          '486a3c20a3cba0e344a0f794d7afea94')
-sha256sums=('788eba4705ff6cc4868badaa0307cce245eaf19c539598a2350d03398f1c6831'
+sha256sums=('0a2fcdde5d4b257ff7596b189f6e3d8ed8e7f68bfd7e7b50e4cc90481d4cce7a'
             'a7850eda7f44532e3446dbf01c20b4d98b63ce6bd5e3cfefa00113438774d45a')
 
 package() {
@@ -32,6 +32,10 @@ package() {
 
     install -dm644 "${pkgdir}/usr/bin"
     ln -s "/opt/${pkgname}/UltraKiss_${pkgver}" "${pkgdir}/usr/bin/${pkgname}"
+
+    cd /opt/${pkgname}
+    find . -type d -exec chmod 0755 {} \;
+    find . -type f -exec chmod 0777 {} \;
 
     install -Dm644 "${pkgdir}/opt/${pkgname}/.install4j/UltraKiss_${pkgver}.png" "${pkgdir}/usr/share/pixmaps/${pkgname}.png"
 
