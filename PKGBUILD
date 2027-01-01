@@ -3,14 +3,14 @@
 pkgname=vapoursynth-plugin-graph
 _origpkgname=vapoursynth_graph
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='VapourSynth filter graph inspection'
 arch=('x86_64')
 url='https://github.com/Ichunjo/vs-graph'
 license=('EUPL-1.2')
 depends=(
     'python'
-    'vapoursynth>=79'
+    'vapoursynth'
 )
 makedepends=(
     'python-build'

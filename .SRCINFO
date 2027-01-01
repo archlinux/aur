@@ -1,7 +1,7 @@
 pkgbase = vapoursynth-plugin-graph
 	pkgdesc = VapourSynth filter graph inspection
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Ichunjo/vs-graph
 	arch = x86_64
 	license = EUPL-1.2
@@ -14,7 +14,7 @@ pkgbase = vapoursynth-plugin-graph
 	makedepends = python-packaging
 	makedepends = python-uv-dynamic-versioning
 	depends = python
-	depends = vapoursynth>=79
+	depends = vapoursynth
 	provides = vapoursynth-graph
 	source = https://files.pythonhosted.org/packages/c5/29/12fd7c486e2cfc3650866c59ab51a7cea84f1138678478f41ec4aefc6f74/vapoursynth_graph-1.1.0.tar.gz
 	sha256sums = 79449c800067f875952906ef4d64db873e34cd9fbe8d2ea08d11ccb2d233da96
