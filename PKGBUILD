@@ -1,7 +1,7 @@
 # Maintainer: tarball <bootctl@gmail.com>
 
 pkgname=ktailctl
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 arch=(x86_64 aarch64)
 url='https://github.com/f-koehler/KTailctl'
@@ -46,7 +46,7 @@ validpgpkeys=(
 
 # git tag is used by the cmake script to determine app version
 source=(git+$url.git#tag=v$pkgver?signed)
-sha256sums=('bfa05183d8fae7b6edf81aa62180f3efc3c90b9ffd135ad32be38b241aac488d')
+sha256sums=('60e38641e7d0cb603803e42502b3d026afa5323d11b4451969a9af1ea31281bd')
 
 prepare() {
   cd KTailctl/src/tailscale/wrapper
