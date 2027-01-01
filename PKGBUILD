@@ -1,7 +1,7 @@
 # Maintainer: Trumpetrespas <email [at] trumpetrespas [dot] com>
 
 pkgname=camofox-browser
-pkgver=1.20.0
+pkgver=1.21.0
 pkgrel=1
 pkgdesc="Stealth browser for AI agents with advanced fingerprint spoofing"
 # Other arches may be supported, but are untested. Let me know if another one
@@ -20,7 +20,7 @@ makedepends=('npm')
 optdepends=('yt-dlp: YouTube transcript extraction (fast path)')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/jo-inc/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e1ff46992bec8124fd30074d8cdfebce33064c0154ad6834bdef9948520cf337')
+sha256sums=('3aca9e771a9bbb32fb6fd6c7fa5b72670d1a58cb78ab9a0d13ed1a2054ae26b3')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
