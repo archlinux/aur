@@ -3,7 +3,7 @@ XDG_DATA_HOME="${XDG_DATA_HOME:-~/.local/share}"
 eos="$XDG_DATA_HOME/eos"
 
 mkdir -p "$eos"/{Save{,/eos},Screenshots}
-cp --update=none "/usr/share/eos/Save/eos.ini" "$eos/Save/eos.ini"
+cp --update=none /usr/share/eos/Save/eos.ini "$eos/Save/eos.ini"
 
 wine /usr/share/eos/eos.exe \
     -config $(winepath -w "$eos/Save/eos.ini") \
