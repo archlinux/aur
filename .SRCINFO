@@ -1,6 +1,6 @@
 pkgbase = voidlink-bin
 	pkgdesc = Keyboard-first Bluetooth manager for the terminal (TUI for BlueZ) - prebuilt binary
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/CPT-Dawn/VoidLink
 	install = voidlink.install
@@ -16,9 +16,9 @@ pkgbase = voidlink-bin
 	optdepends = bluez-utils: bluetoothctl for troubleshooting
 	provides = voidlink
 	conflicts = voidlink
-	source_x86_64 = voidlink-1.1.1-x86_64.tar.gz::https://github.com/CPT-Dawn/VoidLink/releases/download/v1.1.1/voidlink-1.1.1-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 59f841b98b4296e8d4dd043f421759adf4d3c618a102526494343daa2711d253
-	source_aarch64 = voidlink-1.1.1-aarch64.tar.gz::https://github.com/CPT-Dawn/VoidLink/releases/download/v1.1.1/voidlink-1.1.1-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 79f939d95d936f873178bd3c737f0665407df343f79ade5e7ae602f62402b365
+	source_x86_64 = voidlink-1.1.2-x86_64.tar.gz::https://github.com/CPT-Dawn/VoidLink/releases/download/v1.1.2/voidlink-1.1.2-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 9aa149296dd58681d44f9f12da2298723470b30b4b462bc33cf189522cccfe87
+	source_aarch64 = voidlink-1.1.2-aarch64.tar.gz::https://github.com/CPT-Dawn/VoidLink/releases/download/v1.1.2/voidlink-1.1.2-aarch64-linux.tar.gz
+	sha256sums_aarch64 = d9cfad4286108078f29dd968860ef95dd42aec13713043e87926cad4beeea2d9
 
 pkgname = voidlink-bin
