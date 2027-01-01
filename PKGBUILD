@@ -3,7 +3,7 @@
 pkgname=genoma
 _tag=v1.0.0
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A Wayland shell toolkit: a Rust core drawing through Vulkan, interfaces written in Luau and reloaded live"
 arch=('x86_64' 'aarch64')
 url="https://github.com/AkusenArcade/Genoma"
@@ -44,6 +44,11 @@ optdepends=(
     'gst-plugin-va: video decoded on the GPU (g.player)'
     'gst-plugins-bad: AV1 and other video codecs (g.player)'
 )
+# The shell and the apps published before 2026-12-30 ask for genoma<0.2.0, and
+# an AUR helper installs genoma in a transaction of its own, before them: with
+# them installed, pacman refused 1.0 and the whole update stopped. This answers
+# their ceiling. Keep it through 1.x.
+provides=('genoma=0.1.999')
 makedepends=('cargo' 'clang')
 # libspa builds a small C shim that makepkg's LTO turns into bitcode, which
 # Rust's linker cannot resolve (undefined spa_format_parse_libspa_rs).
