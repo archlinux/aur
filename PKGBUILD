@@ -6,7 +6,7 @@ _appname=ztl
 pkgname=${_gitname%-tui}-bin
 pkgdesc="A terminal tool for visually comparing time zones"
 
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('959df809df52b39b5f2ec35eef08a5f4683cc8167f0895528be5bd8a000a4cfd')
-sha256sums_aarch64=('c39d5354ff5c0a7473c1ce2f8bb053ee96d4ecc1e7141588516569dd04fba582')
+sha256sums_x86_64=('2fa4fc2c8b56b8057b17cf5954aec7b24b98a2a1452be41146f9c75fbdad561c')
+sha256sums_aarch64=('bb598ea5f218ccb45a238762289b661f3c328c59be19cb28b5fb51507296554a')
 
 
 case ${CARCH} in
