@@ -8,7 +8,7 @@
 readonly _pkgname="technical"
 
 pkgname="python-technical"
-pkgver="1.8.0"
+pkgver="1.9.0"
 pkgrel="1"
 pkgdesc="Various indicators developed or collected for the Freqtrade."
 arch=("any")
@@ -18,7 +18,7 @@ depends=("python" "python-matplotlib" "python-numpy" "python-pandas" "python-sci
 makedepends=("python-build" "python-installer" "python-setuptools" "python-wheel")
 checkdepends=("python-mock" "python-pip-audit" "python-pytest" "python-syrupy")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=("6eeceb7736b1c1fa0aa54906786f04c617bcf341b3d7b89581ebbccca721be0faa5415d27df7ec7b3f933f886e6faf7576fee329fc0e1eea291b045076f0ea7e")
+sha512sums=("9c7c3d18d4fe224ee957d2d5a9e70a04c5232512c2b9bfc865b3440e29865c64d3041f598e50215d67e953893c494833c530966cae84de88883678cbcee6e0a1")
 
 build()
 {
