@@ -1,6 +1,6 @@
 # Maintainer: t4t5 <t4t5@hey.com>
 pkgname=rencal-bin
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc="A calendar for Omarchy"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('rencal')
 options=('!debug' '!strip')
 source_x86_64=("rencal-$pkgver.deb::https://github.com/t4t5/rencal/releases/download/v$pkgver/renCal_${pkgver}_amd64.deb")
 source_aarch64=("rencal-$pkgver.deb::https://github.com/t4t5/rencal/releases/download/v$pkgver/renCal_${pkgver}_arm64.deb")
-sha256sums_x86_64=('be37af908f24f63ba38302971157ee3e513ff5ea3bda6fad6196329daea80f70')
-sha256sums_aarch64=('eba3deff65beecf59ca0ff75df9bf6487e0534b790850537b8ab7b5048a0463d')
+sha256sums_x86_64=('883b20665f4ff299b9ec6e3225bb93a158562e514350a94cc21f3392d1649b22')
+sha256sums_aarch64=('39d2776476a96d666a9ebc819e7c4d9b4d49a06d8a487a539ae580480d3f80eb')
 
 package() {
     cd "$srcdir"
