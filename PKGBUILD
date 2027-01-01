@@ -2,7 +2,7 @@
 # Maintainer: Malachi Soord <me@malachisoord.com>
 
 pkgname='git-pair-bin'
-pkgver=0.1.11
+pkgver=0.1.12
 pkgrel=1
 pkgdesc='A simple CLI app to make it easier for pairing for co-authoring commits'
 url='https://github.com/inverse/git-pair/'
@@ -12,14 +12,14 @@ provides=('git-pair')
 conflicts=('git-pair')
 depends=('git')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/inverse/git-pair/releases/download/v0.1.11/git-pair_Linux_arm64.tar.gz")
-sha256sums_aarch64=('199f727542e491fd71caf78f08f766cb4831b65a917edb68fa5ae38253b689a8')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/inverse/git-pair/releases/download/v${pkgver}/git-pair_Linux_arm64.tar.gz")
+sha256sums_aarch64=('b2c2448a1ceb18779111536beba277bb24951791a58d8efc04bec095d158d54d')
 
-source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/inverse/git-pair/releases/download/v0.1.11/git-pair_Linux_i386.tar.gz")
-sha256sums_i686=('60c0faa37a76567d82cde54b9be95e098eb8c20c0f273e396d2961c304926610')
+source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/inverse/git-pair/releases/download/v${pkgver}/git-pair_Linux_i386.tar.gz")
+sha256sums_i686=('ce80ea3fef1cfc7beec37d9806b4c122093d37d33370dd933de4f22b7a9d52fc')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/inverse/git-pair/releases/download/v0.1.11/git-pair_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('271595ab69e6a0fba64351f16ef56f3c913b7cae2c8856f98d71fdba2572758d')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/inverse/git-pair/releases/download/v${pkgver}/git-pair_Linux_x86_64.tar.gz")
+sha256sums_x86_64=('4db8a7c97f8b1cdd1609892b646e6a1162a8a1810666695c90d837b1f6b0288a')
 
 package() {
   install -Dm755 "./git-pair" "$pkgdir/usr/bin/git-pair"
