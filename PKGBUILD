@@ -89,7 +89,7 @@ package() {
             install -Dm644 "$_icon" \
                 "${pkgdir}/usr/share/pixmaps/io.github.lgse.Strata.png"
         else
-            warning "No logo/icon file found inside ${_asset_name}; desktop entry will lack an icon."
+            echo "==> WARNING: No logo/icon file found inside ${_asset_name}; desktop entry will lack an icon." >&2
         fi
     fi
 
