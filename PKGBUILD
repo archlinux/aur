@@ -1,32 +1,41 @@
 # Maintainer: Dan Griffiths <me at evertiro dot com>
+# Maintainer: DiM
 
 pkgname=astra-atlas-git
 _pkgname=Atlas
-pkgver=2.0.0.r0.ge5e5867
+pkgver=3.0.0.r0.g492b2ba
 pkgrel=1
 pkgdesc='Fast, lightweight Material Design 3 file manager (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/AstraSuite/Atlas'
 license=('GPL-3.0-only')
 depends=(
-	'gcc-libs'
+	'libgcc'
+	'libstdc++'
 	'glibc'
+	'kbookmarks'
+	'kcoreaddons'
+	'kfilemetadata'
+	'kio'
+	'kservice'
 	'qt6-base'
 	'qt6-declarative'
 	'qt6-multimedia'
 	'qt6-svg'
+	'solid'
 )
-makedepends=('cargo' 'git')
+makedepends=('cmake' 'git' 'qt6-shadertools')
 optdepends=(
+	'qt6-webengine: viewing PDFs inside Atlas (QtPdf)'
 	'caelestia-cli: dynamic color scheme syncing with Caelestia'
 	'exiv2: editing the EXIF comment of a photo'
 	'ffmpeg: integrated video and audio manipulation'
-	'gvfs: remote network filesystem mounting'
+	'kio-extras: sftp, smb and other network locations, MTP phones, and browsing archives inside Atlas'
 	'git: inline repository status and branch tracking'
 	'imagemagick: integrated image conversion and manipulation'
-	'papirus-folders: dynamic folder color'
-	'papirus-icon-theme: dynamic folder color'
-	'udisks2: external drive management'
+	'papirus-folders: optional live folder colours when Papirus is the icon theme'
+	'papirus-icon-theme: optional, for live folder colours'
+	'udisks2: mounting and ejecting external drives'
 	'xdg-desktop-portal: desktop portal integration'
 	'xdg-utils: default application launching'
 	'bzip2: archive extraction and compression'
@@ -48,28 +57,16 @@ pkgver() {
 	git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
-prepare() {
-	cd "${_pkgname}"
-	export RUSTUP_TOOLCHAIN=stable
-	cargo fetch --locked --target "$(rustc --print host-tuple)"
-}
-
 build() {
-	cd "${_pkgname}"
-	export RUSTUP_TOOLCHAIN=stable
-	export CARGO_TARGET_DIR=target
-	cargo build --frozen --release
-}
-
-check() {
-	cd "${_pkgname}"
-	export RUSTUP_TOOLCHAIN=stable
-	export CARGO_TARGET_DIR=target
-	cargo test --frozen --release
+	cmake -B build -S "${_pkgname}" \
+		-DCMAKE_BUILD_TYPE=None \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-Wno-dev
+	cmake --build build
 }
 
 package() {
-	cd "${_pkgname}"
-	make DESTDIR="${pkgdir}" PREFIX=/usr install
-	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	DESTDIR="${pkgdir}" cmake --install build
+	install -Dm644 "${_pkgname}"/LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm644 "${_pkgname}"/THIRD_PARTY_NOTICES.md "${pkgdir}/usr/share/licenses/${pkgname}/THIRD_PARTY_NOTICES.md"
 }
