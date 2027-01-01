@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A small REPL-flavored terminal text editor — print a range by line number, climb in, and edit in place."
 
-pkgver=1.5.3
+pkgver=1.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('0a0c7ffd231feaefec8e8ffc9f2ddfc0118abe7a0a18b7585497d24de5f60710')
-sha256sums_aarch64=('ba8fad476c5b5f9ca83fe2726f582ec93278aa3866185ed477ef98d7de7dee69')
+sha256sums_x86_64=('377728c30d9933e8c277f35d75de6a60e27c6239a822314af7aefaf56069f508')
+sha256sums_aarch64=('06ad537fcb45f20b8a815dc0707a3fe2cfa28fad8023733e4cff84bbe8e4cc8b')
 
 
 package() {
