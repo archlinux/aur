@@ -1,7 +1,7 @@
 # Maintainer: Oliver Schantz (frequency403)
 
 pkgname=openssh-gui-bin
-pkgver=3.10.0 # x-release-please-version
+pkgver=4.0.0 # x-release-please-version
 pkgrel=1
 pkgdesc="SSH key manager with a GUI: keys, SSH config, known_hosts, authorized_keys and SSH agent (release build)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ source=(
   "openssh-gui-${pkgver}.desktop::${_raw}/openssh-gui.desktop"
   "LICENSE-${pkgver}::${_raw}/LICENSE"
 )
-sha256sums=('84b727ffdaa97da25a0392392c533c8aaa4c0ad834e9c47230380e5aba7a93bf'
+sha256sums=('03100a2bca75e74881d9fd84428e4d7f296b48df34193030d798d712db37948b'
             '9c0a7832334523908dd6e23578f093093c702bc1fee3c8069d8d379f474596af'
             '19d7c119dcd8aaf1b2bac47325ebf73ac4b32bb3f757e62276a154845be49774'
             '06b2f0e1639a8ea7195b0df09686e1af0d3a3116115aeeb636fce9fb319677d4'
@@ -34,6 +34,6 @@ package() {
   install -Dm755 "openssh-gui-${pkgver}" "${pkgdir}/usr/bin/openssh-gui"
   install -Dm644 "openssh-gui-${pkgver}.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/openssh-gui.svg"
   install -Dm644 "openssh-gui-${pkgver}.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/openssh-gui.png"
-  install -Dm644 "openssh-gui-${pkgver}.desktop" "${pkgdir}/usr/share/applications/io.github.frequency403.openssh_gui.desktop"
+  install -Dm644 "openssh-gui-${pkgver}.desktop" "${pkgdir}/usr/share/applications/io.github.frequency403.OpenSSH-GUI.desktop"
   install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
