@@ -1,7 +1,7 @@
 # Maintainer: Oliver Schantz (frequency403)
 
 pkgname=openssh-gui-git
-pkgver=3.10.0 # x-release-please-version
+pkgver=4.0.0 # x-release-please-version
 pkgrel=1
 pkgdesc="SSH key manager with a GUI: keys, SSH config, known_hosts, authorized_keys and SSH agent (built from the latest source)"
 arch=('x86_64')
@@ -51,9 +51,12 @@ build() {
 
 package() {
   cd OpenSSH-GUI
+  export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+  local _id
+  _id="$(dotnet msbuild OpenSSH_GUI/OpenSSH_GUI.csproj -nologo -getProperty:ApplicationId)"
   install -Dm755 publish/OpenSSH_GUI "${pkgdir}/usr/bin/openssh-gui"
   install -Dm644 images/openssh-gui.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/openssh-gui.svg"
   install -Dm644 packaging/appicon.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/openssh-gui.png"
-  install -Dm644 openssh-gui.desktop "${pkgdir}/usr/share/applications/openssh-gui.desktop"
+  install -Dm644 openssh-gui.desktop "${pkgdir}/usr/share/applications/${_id}.desktop"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
