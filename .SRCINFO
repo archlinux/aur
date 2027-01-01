@@ -1,10 +1,10 @@
 pkgbase = python-kagglesdk
 	pkgdesc = Basic python bindings for Kaggle's external-facing endpoints
 	pkgver = 0.1.40
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Kaggle/kagglesdk
 	arch = any
-	license = Apache
+	license = Apache-2.0
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
