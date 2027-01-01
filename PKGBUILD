@@ -19,7 +19,7 @@ arch=("x86_64")
 license=("LicenseRef-GitHub-Copilot")
 
 conflicts=("${pkgname%%-cli}" "${pkgname}-legacy")
-depends=("glibc" "gcc-libs" "nodejs" "glib2" "libsecret")
+depends=("glibc" "libgcc" "nodejs" "glib2" "libsecret")
 replaces=("${pkgname%%-cli}")
 makedepends=("npm" "jq")
 provides=("${_pkgexec}")
