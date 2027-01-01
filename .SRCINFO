@@ -1,6 +1,6 @@
 pkgbase = xrat
 	pkgdesc = Rust CLI/TUI proxy manager for Xray-core, V2Ray-core, and sing-box
-	pkgver = 0.37.1
+	pkgver = 0.38.0
 	pkgrel = 1
 	url = https://github.com/mhyrzt/xrat
 	install = xrat.install
@@ -15,7 +15,7 @@ pkgbase = xrat
 	optdepends = sing-box: sing-box preview and Hysteria2 managed runtime support
 	optdepends = v2ray: Alternative V2Ray managed runtime
 	options = !lto
-	source = xrat-0.37.1.tar.gz::https://github.com/mhyrzt/xrat/archive/refs/tags/v0.37.1.tar.gz
-	sha256sums = 6902cea84152d23578a70ea53787bafb6ed706220d7ea4209aa3caed2e15c568
+	source = xrat-0.38.0.tar.gz::https://github.com/mhyrzt/xrat/archive/refs/tags/v0.38.0.tar.gz
+	sha256sums = 72695290f7049b5a6eb137ac2fbc0bb1c9a12d6d09d8e9e809323b9480c81991
 
 pkgname = xrat
