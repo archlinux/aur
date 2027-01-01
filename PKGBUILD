@@ -2,7 +2,7 @@
 # Maintainer: Joost Molenaar <jjm@j0057.nl>
 
 pkgname=mrouted
-pkgver=4.7
+pkgver=4.8
 pkgrel=1
 pkgdesc="An implementation of the DVMRP multicast routing protocol. It turns a UNIX workstation into a DVMRP multicast router with tunnel support, in order to cross non-multicast-aware routers."
 arch=('i686' 'x86_64')
@@ -35,6 +35,6 @@ package() {
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
-sha256sums=('24da2782297dad2727c7b467ce232837f3e71a8a42d15e0bd029495da83abc3e')
+sha256sums=('b655a7af72546f37ad72dee18d65b498f652bdab929056a8b26d216d0aa24105')
 
 # vim: se sw=2 et ts=2:
