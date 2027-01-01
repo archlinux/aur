@@ -2,7 +2,7 @@
 _appname=qoder
 pkgname="${_appname}-ide"
 _pkgname='Qoder IDE'
-pkgver=1.45.0
+pkgver=1.47.1
 _electronversion=42
 pkgrel=1
 pkgdesc="AI native IDE for real-world software development."
@@ -32,7 +32,7 @@ source=(
     "qoder-ide.sh"
     "qoder-ide-512.png"
 )
-sha256sums=('ed471afdcffc41d5c8eb1c8007003e06ed33d7968a78f3fcd3982f3456e71b14'
+sha256sums=('af03367a01e2ef7c76e19d21f1ae83c81e878aa85e219e1a81a4c2fc9902fe7d'
             'd93359b3ca57aec94960975eec23b6412dc8fc0c5b5fcbce57bee0931e01ec61'
             '89bde062376feddc8a297d4a825eb1f1b230bc11643f3f94447ad2287ef51260'
             '9417ba033cfc980d6723978dc5fca100cbec6da78e5494f9e64960e4efec8c21'
