@@ -1,6 +1,6 @@
 pkgbase = git-tpl
 	pkgdesc = Git-native project templates
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/noirbizarre/git-tpl
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = git-tpl
 	conflicts = git-tpl-bin
 	options = !lto
 	options = !debug
-	source = git-tpl-0.21.0.tar.gz::https://github.com/noirbizarre/git-tpl/archive/0.21.0.tar.gz
-	sha256sums = c1efadc8970cdc32dba6f4ac6d3dbe96cebd385f734110b7451ab4ff73673db5
+	source = git-tpl-0.22.0.tar.gz::https://github.com/noirbizarre/git-tpl/archive/0.22.0.tar.gz
+	sha256sums = 23718c713e28e134fd579c3852d753ad19d0a0c2777cec716b70427c5bc40717
 
 pkgname = git-tpl

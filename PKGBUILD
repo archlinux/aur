@@ -1,12 +1,12 @@
 # Maintainer: Axel H. <noirbizarre@gmail.com>
 #
-# Source package. `0.21.0` and `c1efadc8970cdc32dba6f4ac6d3dbe96cebd385f734110b7451ab4ff73673db5` are substituted by
+# Source package. `0.22.0` and `23718c713e28e134fd579c3852d753ad19d0a0c2777cec716b70427c5bc40717` are substituted by
 # .github/workflows/aur.yaml from the published release, and the result is
 # pushed to the AUR. Edit this template, never the PKGBUILD in the AUR
 # repository: that one is regenerated at every release.
 
 pkgname=git-tpl
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="Git-native project templates"
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ options=('!lto' '!debug')
 
 # This project tags without a `v` prefix, so the tag is `$pkgver` as-is.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('c1efadc8970cdc32dba6f4ac6d3dbe96cebd385f734110b7451ab4ff73673db5')
+sha256sums=('23718c713e28e134fd579c3852d753ad19d0a0c2777cec716b70427c5bc40717')
 
 prepare() {
 	cd "$pkgname-$pkgver"
