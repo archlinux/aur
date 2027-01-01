@@ -3,7 +3,7 @@
 # Made from packaging/linux/aur/PKGBUILD.in of
 # https://github.com/rsevero/mapiah by make_aur_package.sh: change it there.
 pkgname=mapiah-multiwindow-bin
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='User friendly graphical interface for cave mapping with Therion, with several windows (experimental)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('mapiah-multiwindow')
 # libapp.so is Dart code, not an ordinary library: stripping can break it.
 options=('!strip' '!debug')
 source=("https://github.com/rsevero/mapiah/releases/download/v$pkgver/Mapiah-multiwindow-$pkgver-linux-amd64.deb")
-sha256sums=('7cb7d8adb539776f87b9c71ab15f519ba056398602531119d4c3ba30ce09f2d2')
+sha256sums=('79c6119cadf23b2dd99f65d60b5471023af2b7be24588a74031530e8940e5dbe')
 
 package() {
   bsdtar -xf data.tar.xz -C "$pkgdir"

@@ -1,6 +1,6 @@
 pkgbase = mapiah-multiwindow-bin
 	pkgdesc = User friendly graphical interface for cave mapping with Therion, with several windows (experimental)
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://mapiah.org
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = mapiah-multiwindow-bin
 	depends = libglvnd
 	depends = libstdc++
 	optdepends = therion: compile the maps
-	provides = mapiah-multiwindow=2.0.0
+	provides = mapiah-multiwindow=2.1.0
 	conflicts = mapiah-multiwindow
 	options = !strip
 	options = !debug
-	source = https://github.com/rsevero/mapiah/releases/download/v2.0.0/Mapiah-multiwindow-2.0.0-linux-amd64.deb
-	sha256sums = 7cb7d8adb539776f87b9c71ab15f519ba056398602531119d4c3ba30ce09f2d2
+	source = https://github.com/rsevero/mapiah/releases/download/v2.1.0/Mapiah-multiwindow-2.1.0-linux-amd64.deb
+	sha256sums = 79c6119cadf23b2dd99f65d60b5471023af2b7be24588a74031530e8940e5dbe
 
 pkgname = mapiah-multiwindow-bin
