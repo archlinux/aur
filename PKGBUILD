@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=bekenemulator-bin
-pkgver=1.0.23
+pkgver=1.0.26
 pkgrel=1
 pkgdesc='Beken BK7231/BK7238/BK7252 SoC hardware and CPU emulator (prebuilt binary)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=("${pkgname%-bin}")
 options=('!strip' '!debug')
 
 source_x86_64=("${pkgname}-${pkgver}::${url}/releases/download/v${pkgver}/BekenEmulator-linux-x64")
-sha256sums_x86_64=('a1f4fbf2028e99d9c2f9b7c4cc72ff29bb0fda43dbc5b02e71313b39f6b32fd3')
+sha256sums_x86_64=('7095a4fb9bcf4a3cd7dfd53fe54bb9eef6b1e9681c68516d47ae250631f65cf7')
 
 latestver() {
     gh api --paginate repos/openshwprojects/BekenEmulator/releases --jq \
