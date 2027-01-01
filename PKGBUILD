@@ -2,12 +2,12 @@
 
 _pkgbase=hid-logitech-k400plus
 pkgname=${_pkgbase}-dkms
-pkgver=0.7
+pkgver=0.8
 pkgrel=1
 
 pkgdesc='Modified hid-logitech-hidpp kernel module, providing native multitouch support for Logitech K400 Plus touchpad.'
 arch=('any')
-url='https://lore.kernel.org/linux-input/20270101170158.143198-1-dmitriy.geels@gmail.com/'
+url='https://lore.kernel.org/linux-input/20270101183517.177324-1-dmitriy.geels@gmail.com/'
 license=('GPL-2.0-only')
 
 depends=(
@@ -26,7 +26,7 @@ source=(
 sha256sums=('636cbdb38fe87cd4decc0661a1ef818987411563fea2f032c01c04d1b7e44d80'
             'a6a0420ad9c35682369dca6de9540c36cac4c85f5b103c60f607c2f068fafef7'
             '4be699aa8f7c833d839f538529566d5e0d566ed3776eabe9dd428676fcca96e1'
-            'd0f42bacbb8141dd7be8f38f0a17884985148b8cb85aab6bdfd20c4b2aa7e372')
+            'acf45c77e39e5aa584bcc9d7be225314371c638156cb655900cd87be8b77b33d')
 
 package()
 {
