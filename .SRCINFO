@@ -1,0 +1,15 @@
+pkgbase = fcitx5-latexinput
+	pkgdesc = Global LaTeX math symbol input mode for Fcitx5 (Ctrl+Shift+L)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/missercatos/fcitx5-latexinput
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = pkgconf
+	depends = fcitx5>=5.1.25
+	source = fcitx5-latexinput-1.0.0.tar.gz::https://github.com/missercatos/fcitx5-latexinput/releases/download/v1.0.0/fcitx5-latexinput-1.0.0.tar.gz
+	sha256sums = ed65800c0b4a974ed4ca852c83f917f8199a7d87d31650e33eb80bb140fc403a
+
+pkgname = fcitx5-latexinput
