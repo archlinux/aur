@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=donsetch-bin
-pkgver=5.9.2
+pkgver=5.9.3
 pkgrel=1
 pkgdesc="Web fetch, search, crawl and screenshot for AI agents"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ optdepends=('bladebro: tier-2 browser for walled pages' 'chromium: screenshot an
 options=('!strip' '!debug')
 
 source_x86_64=("${pkgname%-bin}-${pkgver}-linux-x64.tar.gz::${url}/releases/download/v${pkgver}/donsetch-linux-x64.tar.gz")
-sha256sums_x86_64=('4aeedb46c9fe60595ca0971e3cf49d549354ffed2d7a0a05bc1ffe836d86da63')
-sha256sums_aarch64=('b58752365ea23d39b632a6581c599002584cd980f9950e82a751d34562f3c3c7')
+sha256sums_x86_64=('1aaa4e51aa8dcf37baddd973db926736fcf366554884edd62067a9edc0b66bc3')
+sha256sums_aarch64=('b13529c7d9933ca72004b41ab2afaf1f2898a9548cf3ac49b9c794ecf6b8a733')
 source_aarch64=("${pkgname%-bin}-${pkgver}-linux-arm64.tar.gz::${url}/releases/download/v${pkgver}/donsetch-linux-arm64.tar.gz")
 
 latestver() {
