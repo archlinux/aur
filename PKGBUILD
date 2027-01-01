@@ -1,7 +1,7 @@
 # Maintainer: Niyoko Yuliawan (niyoko on the AUR)
 
 pkgname=aeri-nightly-bin
-pkgver=0.5.3nightly.20261231
+pkgver=0.5.3nightly.20270101
 pkgrel=1
 pkgdesc='Aeri, a native YouTube Music client (nightly binary build)'
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 _archive="aeri-${pkgver/nightly/.nightly}-1-${arch[0]}.pkg.tar.zst"
 source=("$url/releases/download/v${pkgver/nightly/-nightly}/$_archive")
 noextract=("$_archive")
-sha256sums=('19ce575c3aade554934b0ee2c4357fb88e3469f13e5b517418856f1c2343177b')
+sha256sums=('0cf30dae267f3da0099da075c4451f0ed3340a458bc642949dbc510901bbee4a')
 
 package() {
   # Copy the payload without the upstream pacman metadata.
