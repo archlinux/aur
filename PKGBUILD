@@ -27,8 +27,8 @@ build() {
 
 package() {
   cd "$pkgname-$pkgver"
-  install -Dm755 "src-tauri/target/release/proofread" \
-    "$pkgdir/usr/bin/proofread"
+  install -Dm755 "${CARGO_TARGET_DIR:-src-tauri/target}/release/proofread" \
+  "$pkgdir/usr/bin/proofread"
   install -Dm644 "packaging/proofread.desktop" \
     "$pkgdir/usr/share/applications/proofread.desktop"
   install -Dm644 "src-tauri/icons/32x32.png" \
