@@ -1,7 +1,7 @@
 # Maintainer: Andy Alt <arch_stanton5995 at proton.me>
 
 pkgname=dealers-choice
-pkgver=0.0.15
+pkgver=0.0.16
 pkgrel=1
 pkgdesc="Online Multiplayer Stud and Draw Poker, Texas Hold'em and Omaha"
 arch=('x86_64')
@@ -24,7 +24,7 @@ makedepends=(
 )
 
 source=("https://github.com/Dealer-s-Choice/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.xz")
-sha256sums=('c8c7030d281c0e8f14faf7473478f366ad2f22391f05f9f7deaa33066df39b89')
+sha256sums=('f65071c2280fca7d514f9d3655cc9e2174259b68d9f889ddd877876d579a6af6')
 
 build() {
   arch-meson "${pkgname}-${pkgver}" build
@@ -32,9 +32,8 @@ build() {
 }
 
 check() {
-  # Deterministic suites + fast unit tests only. The networked game_logic
-  # tests and the tcpme loopback tests are skipped on purpose: they are
-  # timing-sensitive and flaky inside build sandboxes.
+  # Only the fast tests, to keep the build short. The networked tests are
+  # skipped.
   meson test -C build --no-rebuild --print-errorlogs --suite deckhandler --suite pokeval
   meson test -C build --no-rebuild --print-errorlogs \
     test_serialization test_get_next_player test_debug_print_cards \

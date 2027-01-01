@@ -1,6 +1,6 @@
 pkgbase = dealers-choice
 	pkgdesc = Online Multiplayer Stud and Draw Poker, Texas Hold'em and Omaha
-	pkgver = 0.0.15
+	pkgver = 0.0.16
 	pkgrel = 1
 	url = https://github.com/Dealer-s-Choice/dealers-choice
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = dealers-choice
 	depends = sdl2
 	depends = sdl2_image
 	depends = sdl2_ttf
-	source = https://github.com/Dealer-s-Choice/dealers-choice/releases/download/v0.0.15/dealers-choice-0.0.15.tar.xz
-	sha256sums = c8c7030d281c0e8f14faf7473478f366ad2f22391f05f9f7deaa33066df39b89
+	source = https://github.com/Dealer-s-Choice/dealers-choice/releases/download/v0.0.16/dealers-choice-0.0.16.tar.xz
+	sha256sums = f65071c2280fca7d514f9d3655cc9e2174259b68d9f889ddd877876d579a6af6
 
 pkgname = dealers-choice
