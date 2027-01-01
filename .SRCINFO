@@ -1,6 +1,6 @@
 pkgbase = duop-bin
 	pkgdesc = Dual-pane terminal file manager for Linux
-	pkgver = 3.10.10
+	pkgver = 3.11.0
 	pkgrel = 1
 	url = https://github.com/BlackKostia/duop
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = duop-bin
 	provides = duop
 	conflicts = duop
 	options = !strip
-	source = HOTKEYS-3.10.10.md::https://raw.githubusercontent.com/BlackKostia/duop/v3.10.10/docs/HOTKEYS.md
-	source = USER_GUIDE-3.10.10.md::https://raw.githubusercontent.com/BlackKostia/duop/v3.10.10/docs/USER_GUIDE.md
+	source = HOTKEYS-3.11.0.md::https://raw.githubusercontent.com/BlackKostia/duop/v3.11.0/docs/HOTKEYS.md
+	source = USER_GUIDE-3.11.0.md::https://raw.githubusercontent.com/BlackKostia/duop/v3.11.0/docs/USER_GUIDE.md
 	sha256sums = 9589b60df8b3136b81266723ff3494fc2556470e2f3cba928c25c59744e32361
 	sha256sums = b399af8069e55b1d8e1af4a60c49b19b8d93486286d57f18afa92a51153311c8
-	source_x86_64 = duop-x86_64-3.10.10.tgz::https://github.com/BlackKostia/duop/releases/download/v3.10.10/duop-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 461839ca940a82b33e30e98ad34765f73eb9130ef0fef7571f4e23ec92b410a7
-	source_aarch64 = duop-aarch64-3.10.10.tgz::https://github.com/BlackKostia/duop/releases/download/v3.10.10/duop-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3de8156526a01f4848acc97c133dfca98e6a48b5c25e55788e1e5dad8f910a80
+	source_x86_64 = duop-x86_64-3.11.0.tgz::https://github.com/BlackKostia/duop/releases/download/v3.11.0/duop-linux-x86_64.tar.gz
+	sha256sums_x86_64 = c6066bc6abc7709b4a69dd28947f06c850c04ef616663810e4400c9ff4f13a42
+	source_aarch64 = duop-aarch64-3.11.0.tgz::https://github.com/BlackKostia/duop/releases/download/v3.11.0/duop-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 79ae30dff54a902b90b3ca9dc5c541de88478b9c0e9e2d8bc593512b3326295b
 
 pkgname = duop-bin

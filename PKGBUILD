@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Dual-pane terminal file manager for Linux"
 
-pkgver=3.10.10
+pkgver=3.11.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}.tar.gz")
 sha256sums=('9589b60df8b3136b81266723ff3494fc2556470e2f3cba928c25c59744e32361'
             'b399af8069e55b1d8e1af4a60c49b19b8d93486286d57f18afa92a51153311c8')
-sha256sums_x86_64=('461839ca940a82b33e30e98ad34765f73eb9130ef0fef7571f4e23ec92b410a7')
-sha256sums_aarch64=('3de8156526a01f4848acc97c133dfca98e6a48b5c25e55788e1e5dad8f910a80')
+sha256sums_x86_64=('c6066bc6abc7709b4a69dd28947f06c850c04ef616663810e4400c9ff4f13a42')
+sha256sums_aarch64=('79ae30dff54a902b90b3ca9dc5c541de88478b9c0e9e2d8bc593512b3326295b')
 
 
 case ${CARCH} in
