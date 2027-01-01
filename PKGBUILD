@@ -1,7 +1,7 @@
 # Maintainer: Olaf Wriggers <olaf@olwig.xyz>
 
 pkgname=cosmic-ext-applet-drives
-pkgver=0.2.0
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="A removable drives applet for the COSMIC™ desktop"
 arch=('x86_64' 'aarch64')
@@ -29,12 +29,14 @@ optdepends=(
 
 conflicts=('cosmic-ext-applet-drives-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('233d52518f3b9f64ecb0d0b2eb8d0b593c1ee4b651e828c197cde347c40848249871f3f7885f27045ae17730cdb206029c8a3c763244e00b5abf4163cd5c40d2')
+b2sums=('37b760f571ec1ffd44308bb76c525cd556603516831b12f54a4f08eeb9c1d9df25a02707b0a39c96149f1267120c75a2d80b5b17ba137e3606df7164846a7fb0')
 
 prepare() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target host-tuple
+
+  # TODO: add --locked if upstream updated Cargo.lock
+  cargo fetch --target host-tuple
 }
 
 build() {
