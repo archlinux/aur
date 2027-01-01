@@ -58,7 +58,7 @@ source=(
 )
 sha256sums=('ebdb957570c342235eb0164f0a562a60f7e62fc43ed1899539802b4c3ebb7330'
             '04a373c2c25a9be1617ab1ccb19da48ae379ff392bb59a3938bcdec00ab82230'
-            'b35ccd4fdf32109ecbfd4979828a4b21ee66d38b67c1175c7ebe7ca90f2ecd1f')
+            'c2616d51d90932fe736f5f2debcb92b2fc6b170d20c54bdb26468e33211953d4')
 
 prepare() (
     for src in "${source[@]}"; do

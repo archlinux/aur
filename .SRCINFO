@@ -36,6 +36,6 @@ pkgbase = fluffychat-color-emoji
 	source = 0001-color-emoji-fallback.patch
 	sha256sums = ebdb957570c342235eb0164f0a562a60f7e62fc43ed1899539802b4c3ebb7330
 	sha256sums = 04a373c2c25a9be1617ab1ccb19da48ae379ff392bb59a3938bcdec00ab82230
-	sha256sums = b35ccd4fdf32109ecbfd4979828a4b21ee66d38b67c1175c7ebe7ca90f2ecd1f
+	sha256sums = c2616d51d90932fe736f5f2debcb92b2fc6b170d20c54bdb26468e33211953d4
 
 pkgname = fluffychat-color-emoji

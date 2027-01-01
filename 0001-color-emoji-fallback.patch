@@ -1,11 +1,13 @@
 diff --git a/lib/config/themes.dart b/lib/config/themes.dart
-index 17594b6..fad0a14 100644
+index c8a153f..5119ee2 100644
 --- a/lib/config/themes.dart
 +++ b/lib/config/themes.dart
-@@ -57,6 +57,17 @@ abstract class FluffyThemes {
+@@ -55,8 +55,17 @@ abstract class FluffyThemes {
+         ? colorScheme.surfaceContainerHighest
+         : colorScheme.surfaceContainer;
      return ThemeData(
-       visualDensity: VisualDensity.standard,
-       useMaterial3: true,
+-      // Only registered in screenshot tests, which have no system font fallback.
+-      fontFamilyFallback: const ['NotoColorEmoji'],
 +      // flutter's default linux fallbacks, but with color emoji before the
 +      // monochrome emoji glyphs of DejaVu Sans
 +      fontFamilyFallback: const [
@@ -17,6 +19,6 @@ index 17594b6..fad0a14 100644
 +        'Liberation Sans',
 +        'Arial',
 +      ],
+       visualDensity: VisualDensity.standard,
+       useMaterial3: true,
        brightness: brightness,
-       colorScheme: colorScheme,
-       dividerColor: dividerColor,
