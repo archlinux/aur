@@ -1,6 +1,6 @@
 # Maintainer: BonnyAD9 (Bonny4)
 pkgname=clipr
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="Small CLI utitlity reading/writing system clipboard."
 arch=(x86_64)
@@ -11,7 +11,7 @@ makedepends=(cargo)
 optdepends=()
 provides=()
 source=("https://github.com/BonnyAD9/clipr/archive/refs/tags/v$pkgver.tar.gz")
-md5sums=('SKIP')
+sha256sums=('d8a40b53ff1969dd4c6d3aacd4e90a79d87d05ed9a8436f567992bfd12327ec4')
 options=('!debug')
 
 build() {

@@ -3,6 +3,9 @@ check: clean build srcinfo
 	namcap PKGBUILD
 	namcap clipr-*-x86_64.pkg.tar.zst
 
+sums:
+	makepkg -g
+
 .PHONY: build
 build:
 	makepkg --check
