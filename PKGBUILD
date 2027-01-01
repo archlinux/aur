@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-browser-integration
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Components necessary to integrate browsers into SonicDE'
 arch=('x86_64')
@@ -31,7 +31,7 @@ provides=('plasma-browser-integration')
 conflicts=('plasma-browser-integration')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('bcea627846cac1f046bb1df6de6e3802ba28bccdae26ea8107dc5b5af769299f')
+sha256sums=('213508df25df9cece7df1017469e3f1d5b38d20c62b98ff9760e8a7e4ae8dbcf')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
