@@ -1,15 +1,20 @@
 -------------------------------------------------------
  Changelog    : netcheck
- Tags         : 1.10.1 ➙ 1.12.1
-              : 2026-01-06 ➙ 2026-11-29
+ Tags         : 1.11.0 ➙ 1.13.0
+              : 2026-01-06 ➙ 2027-01-01
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2026-11-29   : 1.12.1
+ 2027-01-01   : 1.13.0
+              - 1.13.0
+                * Reduce font size in html output
+                * scripts/check_source now uses ruff
+
+ 2026-11-29   : 1.12.1, origin/master
               - 1.12.1 Improve output format (new dependency on python-rich)
                   There are 4 output styles supported: ascii, ascii.color, unicode and html.
 
- 2026-10-08   : 1.11.2, origin/master
+ 2026-10-08   : 1.11.2
               - 1.11.2 Documentation available `readthedocs <https://netcheck.readthedocs.io>`
 
  2026-09-10   : 1.11.1
@@ -20,9 +25,4 @@
                   - pyconcurrent -> python-pyconcurrent
 
  2026-01-06   : 1.11.0
-              - update Docs/Changelogs
-
- 2026-01-06   : 1.10.1
-              - PKGBUILD small change
- 2026-01-04   ⋯
               - update Docs/Changelogs

@@ -12,7 +12,7 @@ pkgname='netcheck'
 pkgdesc='Check network connectivity'
 _gitname='netcheck'
 
-pkgver="1.12.1"
+pkgver="1.13.0"
 pkgrel=1
 url="https://github.com/gene-git/netcheck"
 
@@ -54,7 +54,7 @@ validpgpkeys=( '7CCA1BA66669F3273DB52678E5B81343AB9809E1')   # Gene C
 
 #source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}?signed")
 source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}")
-sha512sums=('92b7b15f9771389f8f432f634681bdd9f67fa84716e1dd91c9473b60613ec1f0b8e91f234b40ede0a51fe0054f52d2f213035f9f1254dfe6a07e7f4edd096005')
+sha512sums=('81dac2417f6ac4a73cfa52286381f054d46dd6f1a0d59c6a4777f6ae863f2367101266c5a7b37820465b50d70721876bf68fc4d5b633b038c5897c13d4106f16')
 
 build() {
     cd "${_gitname}"
