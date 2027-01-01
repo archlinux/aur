@@ -7,40 +7,54 @@
 # Contributor: 
 # 
 pkgname='dns_tools'
-pkgdesc='DNS Tools for managing DNSSEC aka easy dnssec'
+pkgdesc='DNSSEC Tools (aka dnssec made easy)'
 _gitname='dns_tools'
 
-pkgver="5.4.1"
+pkgver="6.0.0"
 pkgrel=1
 url="https://github.com/gene-git/dns_tools"
 
 arch=(any)
 license=(GPL-2.0-or-later)
+
+#
+# NB: We actually need 1 or more of (ldns, bind, dnst) - but there is no 
+# way to achieve this with current makepkg tooling. So we keep ldns
+# a required since it has been required in earlier versions and made the 
+# other 2 optional dependencies.
+#
 depends=(
+    bash
+    ldns
     'python>=3.14' 
-    'ldns' 
-    'python-lockmgr>=2.1.0'
-    'python-pyconcurrent'
-    'bash'
+    python-cryptography
+    python-dnspython
+    python-lockmgr
+    python-pyconcurrent
+    python-rich
+    python-rich-argparse
+    python-ruamel-yaml
 )
 optdepends=(
+    'dnst: alternative and successor to ldns'
+    'bind: alternative to ldns'
 )
 
-# To build docs uncommont sphinx/texlive
 makedepends=(
-    'git'
-    'meson'
-    'meson-python'
-    'rsync'
+    git
+    meson
+    rsync
 )
 checkdepends=(
-    'python-pytest' 
-    'python-pytest-asyncio'
+    python-pytest
+    python-pytest-asyncio
 )
+
 _mkpkg_depends=(
     'python>minor'
-    'ldns'
-    'lockmgr'
+    ldns
+    python-lockmgr
+    python-dnspython
 )
 
 #
@@ -53,7 +67,7 @@ validpgpkeys=( '7CCA1BA66669F3273DB52678E5B81343AB9809E1')   # Gene C
 
 #source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}?signed")
 source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}")
-sha512sums=('SKIP')
+sha512sums=('dee7176de8c3c8557e9b9503363a27f13afe97d9c91bc2ddfbaa5653f003ef96da785ea2b04f5190aba81bc056de0b98e222ddb72fc7477e8fe013be0cad698b')
 
 build() {
     cd "${_gitname}"

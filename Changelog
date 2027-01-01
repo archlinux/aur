@@ -1,14 +1,35 @@
 -------------------------------------------------------
  Changelog    : dns_tools
- Tags         : 5.3.1 ➙ 5.4.1
-              : 2026-09-09 ➙ 2026-10-26
+ Tags         : 5.3.2 ➙ 6.0.0
+              : 2026-10-08 ➙ 2027-01-01
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2026-10-26   : 5.4.1
+ 2027-01-01   : 6.0.0
+              - **6.0.0**
+            
+                This version is pretty much a ground up re-write and significantly better than earlier versions.
+                It also underwent rigorous code review by human and AI.
+                Thanks to  `Claude (Anthropic) <https://claude.ai>`_ for detailed analysis and code improvements.
+            
+                As always the tools are backward compatible, except that the older *--theme* and
+                *--serial-bump* options have been removed.
+                With that said, there are some important items highlighted here.
+            
+                Please see the manual section :ref:`important_changes` for a more complete discussion.
+            
+                **Actions Recommended**
+            
+                * Migrate data stores: run *dns-tool --key-info*
+                * Please see the new sample cron file.
+                * See discussion on *--prune* in :ref:`new_config_options`.
+                * Before signing, check any zone which uses *$INCLUDE file origin*. The origin is no longer ignored,
+                  so relative names in that file, and the published records, will change.
+
+ 2026-10-26   : 5.4.1, origin/master
               - 5.4.1 Update package dependency for lockmgr
 
- 2026-10-26   : 5.4.0, origin/master
+ 2026-10-26   : 5.4.0
               - **5.4.0**
                 * Update to use lockmgr 2.1.0 new API
 
@@ -17,11 +38,3 @@
 
  2026-10-08   : 5.3.2
               - 5.3.2 Documentation available on `readthedocs <https://dns-tools.readthedocs.io>`
-
- 2026-09-09   : 5.3.1
-              - **5.3.1**
-            
-                * Change Arch package dependencies that have been renamed:
-            
-                  - pyconcurrent -> python-pyconcurrent
-                  - lockmgr -> python-lockmgr
