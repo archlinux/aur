@@ -1,6 +1,6 @@
 pkgbase = topgrade
 	pkgdesc = Upgrade all the things
-	pkgver = 18.0.0
+	pkgver = 18.1.1
 	pkgrel = 1
 	url = https://topgrade-rs.github.io
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = topgrade
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	depends = libgcc
-	source = topgrade-18.0.0.tar.gz::https://github.com/topgrade-rs/topgrade/archive/refs/tags/v18.0.0.tar.gz
-	sha256sums = 402d297a44b72b7d55e095df159386ece843751ff60168e141d839679c1de11e
+	source = topgrade-18.1.1.tar.gz::https://github.com/topgrade-rs/topgrade/archive/refs/tags/v18.1.1.tar.gz
+	sha256sums = b0837ee1053b3733a78d65036dd3ebd0745054b90c8a1322544459d180410a34
 
 pkgname = topgrade
