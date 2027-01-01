@@ -3,7 +3,7 @@
 pkgname=vsview-git
 _origpkgname=vsview
 pkgver=0.12.0.0.g030c673
-pkgrel=1
+pkgrel=2
 pkgdesc='The next-generation VapourSynth previewer (GIT version)'
 arch=('x86_64')
 url='https://github.com/Jaded-Encoding-Thaumaturgy/vs-view'
@@ -19,7 +19,7 @@ depends=(
     'python-pluggy'
     'python-typing_extensions'
     'python-keyring'
-    'python-cyclopts>=5.1.0'
+    'python-cyclopts'
     'pyside6'
 )
 makedepends=(
