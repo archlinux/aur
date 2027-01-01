@@ -5,7 +5,7 @@ pkgver=1.2.13
 pkgrel=1
 pkgdesc="GUI application for fingerprint management designed for COSMIC DE."
 arch=('x86_64' 'aarch64')
-url="https://cosmic-ext-orbit.github.io/enroll"
+url="https://orbit.system76.com/enroll"
 license=('MPL-2.0')
 depends=(
   'fprintd'
