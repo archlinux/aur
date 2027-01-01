@@ -1,0 +1,5 @@
+[muparserx]
+source = "github"
+github = "beltoforion/muparserx"
+use_latest_release = "true"
+prefix = "v"
