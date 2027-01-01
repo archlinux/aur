@@ -1,6 +1,6 @@
 # Maintainer: BonnyAD9 (Bonny4)
 pkgname=makemake
-pkgver=2.2.2
+pkgver=2.2.3
 pkgrel=1
 pkgdesc="Program for creating and using folder templates, written in rust"
 arch=(x86_64)
@@ -12,7 +12,7 @@ optdepends=()
 provides=(makemake)
 backup=()
 source=("https://github.com/BonnyAD9/makemake-rs/archive/refs/tags/v$pkgver.tar.gz")
-md5sums=('SKIP')
+sha256sums=('852e71cc2a8ec23b894f3260d30319da7b5379789813c0752023fa6c16de9615')
 options=('!debug')
 
 build() {

@@ -1,6 +1,6 @@
 pkgbase = makemake
 	pkgdesc = Program for creating and using folder templates, written in rust
-	pkgver = 2.2.2
+	pkgver = 2.2.3
 	pkgrel = 1
 	url = https://github.com/BonnyAD9/makemake-rs
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = makemake
 	depends = libgcc
 	provides = makemake
 	options = !debug
-	source = https://github.com/BonnyAD9/makemake-rs/archive/refs/tags/v2.2.2.tar.gz
-	md5sums = SKIP
+	source = https://github.com/BonnyAD9/makemake-rs/archive/refs/tags/v2.2.3.tar.gz
+	sha256sums = 852e71cc2a8ec23b894f3260d30319da7b5379789813c0752023fa6c16de9615
 
 pkgname = makemake

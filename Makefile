@@ -1,6 +1,9 @@
 .PHONY: recheck
 recheck: clean check
 
+sums:
+	makepkg -g
+
 .PHONY: build
 build:
 	makepkg --printsrcinfo > .SRCINFO
