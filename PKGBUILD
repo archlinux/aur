@@ -1,12 +1,12 @@
 # Maintainer: WaiJade <waijade@outlook.com>
 
 pkgname=astrobox-creator-console
-pkgver=0.4.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="AstroBox CreatorConsole - all-in-one creator console for the AstroBox ecosystem"
 arch=('x86_64')
 url="https://github.com/AstralSightStudios/AstroBoxCreatorConsole"
-license=('AGPL-3.0')
+license=('AGPL-3.0-only')
 options=('!debug')
 depends=(
     'webkit2gtk-4.1'
@@ -39,7 +39,7 @@ makedepends=('curl')
 prepare() {
     local _base="AstralSightStudios/AstroBoxCreatorConsole/releases/download/v${pkgver}/AstroBoxCreatorConsole-${pkgver}-x86_64.pkg.tar.zst"
     local _file="AstroBoxCreatorConsole-${pkgver}-x86_64.pkg.tar.zst"
-    local _expected="728f3d702c1a6fb5bce33d9cc23adc8f7cb102f22756bfc173904ec42599f5a4"
+    local _expected="4cf9bea06b25d2f37aa859acb9fea72e232368ca43a42da572f5cf4f9e58ef67"
     local _mirrors=(
         "https://github.com/${_base}|GitHub"
         "https://ghfast.top/https://github.com/${_base}|ghfast"
