@@ -1,6 +1,6 @@
 pkgbase = wikistow-desktop-beta-bin
 	pkgdesc = Desktop app for your family's encrypted wiki (beta channel)
-	pkgver = 0.52.0beta.1
+	pkgver = 0.52.0
 	pkgrel = 1
 	url = https://github.com/skint007/wikistow
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = wikistow-desktop-beta-bin
 	conflicts = wikistow-desktop-beta
 	options = !strip
 	options = !debug
-	source = https://github.com/skint007/wikistow/releases/download/v0.52.0-beta.1/wikistow-desktop-0.52.0-beta.1.tar.gz
-	sha256sums = f0b38ee9d88348e53601de54fae272ab783f42fe0280aedcdb5e5c0cff7b2dd4
+	source = https://github.com/skint007/wikistow/releases/download/v0.52.0/wikistow-desktop-0.52.0.tar.gz
+	sha256sums = b633dcfc6c03d115de3f1c85ab141cbe371effbe06bb99cab28d4733a1f96a5c
 
 pkgname = wikistow-desktop-beta-bin
