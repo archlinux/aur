@@ -1,11 +1,11 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=osgrep
 pkgver=0.5.16
-pkgrel=4
+pkgrel=5
 pkgdesc="Local grep-like semantic search tool for your codebase"
 arch=('any')
 url="https://github.com/Ryandonofrio3/osgrep"
-license=('MIT')
+license=('Apache-2.0')
 depends=('nodejs')
 makedepends=('npm')
 options=('!debug')
