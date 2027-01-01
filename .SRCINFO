@@ -1,0 +1,24 @@
+pkgbase = rustudio
+	pkgdesc = A native Linux Roblox Studio, written in Rust
+	pkgver = 0.11.5
+	pkgrel = 1
+	url = https://github.com/rustudio-org/rustudio
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = gcc
+	makedepends = pkg-config
+	depends = gcc-libs
+	depends = glibc
+	depends = alsa-lib
+	depends = systemd-libs
+	depends = hicolor-icon-theme
+	depends = vulkan-icd-loader
+	depends = libxkbcommon
+	depends = libglvnd
+	depends = wayland
+	source = https://github.com/rustudio-org/rustudio/archive/refs/tags/v0.11.5.tar.gz
+	sha256sums = d8d4638eea31763e41aa0445fbda20d64d626013206a8f41e473e675fd9e609b
+
+pkgname = rustudio
