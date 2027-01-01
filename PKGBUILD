@@ -3,7 +3,7 @@
 # makepkg reads the package metadata and supplies the build directories.
 # shellcheck disable=SC2034,SC2154
 pkgname=plugged-bin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Inspect hardware and see how it is connected and at what speed"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=('plugged')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/Plugged_${pkgver}_x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/Plugged_${pkgver}_aarch64.tar.gz")
-sha256sums_x86_64=('7b81cb5c8f0dc9d6de15857b87fa967e3cc2d629ff74b89e557ddd079ec4ac65')
-sha256sums_aarch64=('81220836b8b64ba6a10c1cc378dd0f76e00b4a960a8027a728e95a308a3bdfc2')
+sha256sums_x86_64=('c3e4021fcb72561dcf8a664b7b6b863b19e6f1f56184cbf46e6e76e439b98fc3')
+sha256sums_aarch64=('3f8b11e2ffc7db89ec371e943d1cbbb223e6d2d939351a073a52ca6c6b192665')
 
 package() {
     cd "$srcdir/Plugged_${pkgver}_${CARCH}" || return
