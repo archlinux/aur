@@ -2,7 +2,7 @@
 # Contributor: Rowan <rowan@zeusteam.dev>
 pkgname=ferron-rc
 pkgver=3.0.0rc.11
-pkgrel=5
+pkgrel=6
 pkgdesc='A fast, modern web server written in Rust (release candidate)'
 arch=('x86_64' 'i686' 'armv7h' 'aarch64' 'riscv64')
 url='https://ferron.sh'
@@ -12,11 +12,12 @@ makedepends=('cargo' 'git')
 provides=("ferron=$pkgver")
 conflicts=('ferron' 'ferron-git' 'ferronweb' 'ferron-bin' 'ferronweb-bin' 'ferronweb-git')
 install=ferron-rc.install
-source=("$pkgname-$pkgver.tar.gz::https://github.com/ferronweb/ferron/archive/refs/tags/3.0.0-rc.11.tar.gz")
+_tag=${pkgver/rc/-rc}
+source=("$pkgname-$pkgver.tar.gz::https://github.com/ferronweb/ferron/archive/refs/tags/$_tag.tar.gz")
 sha256sums=('55d536760efadd856bd81ceccd439e66be60c50a31046f96c3a2500735c9d268')
 
 build() {
-    cd "$srcdir/ferron-3.0.0-rc.11"
+    cd "$srcdir/ferron-$_tag"
     export CARGO_TARGET_DIR="$srcdir/target"
     CFLAGS=${CFLAGS//-flto=auto/}
     CXXFLAGS=${CXXFLAGS//-flto=auto/}
@@ -26,14 +27,14 @@ build() {
 }
 
 check() {
-    cd "$srcdir/ferron-3.0.0-rc.11"
+    cd "$srcdir/ferron-$_tag"
     local version
     version=$("$srcdir/target/release/ferron" version)
-    printf '%s\n' "${version%%$'\n'*}" | grep -xF "Ferron 3.0.0-rc.11"
+    printf '%s\n' "${version%%$'\n'*}" | grep -xF "Ferron $_tag"
 }
 
 package() {
-    cd "$srcdir/ferron-3.0.0-rc.11"
+    cd "$srcdir/ferron-$_tag"
     install -dm755 "$pkgdir/var/log/ferron"
     install -dm755 "$pkgdir/var/www/ferron"
     install -dm755 "$pkgdir/var/lib/ferron"
