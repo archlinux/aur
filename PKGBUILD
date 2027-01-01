@@ -1,8 +1,8 @@
 # Maintainer: Boux
 pkgname=vkbasalt-overlay-git
-pkgver=r696.8014d03
+pkgver=r719.798cbd8
 pkgrel=1
-pkgdesc="Vulkan post-processing layer with in-game ImGui overlay for real-time effect configuration"
+pkgdesc="Use ReShade shaders in Linux games, with an in-game overlay for real-time effect configuration (Vulkan layer, vkBasalt fork)"
 arch=('x86_64')
 url="https://github.com/Boux/vkBasalt_overlay"
 license=('zlib')
