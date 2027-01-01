@@ -1,6 +1,7 @@
 post_install() {
   echo "Please address the documentation first at https://github.com/akoidan/hotkey-hub"
-  echo "Put configs and certs into ~/.config/hotkey-hub/config.lua and ~/.config/hotkey-hub/certs"
+  echo "Put your config into ~/.config/hotkey-hub/config.lua"
+  echo "Pair with every PC once: hotkey-hub --pair <ID or address>"
   echo "Edit /usr/lib/systemd/user/hotkey-hub.service for customization"
   echo "start the service with systemctl --user enable --now hotkey-hub.service"
 }
