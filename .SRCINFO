@@ -1,12 +1,13 @@
 pkgbase = zestquill
 	pkgdesc = Book editor with role play, chapters, characters and world notes
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/lemonxah/zestquill
 	arch = x86_64
 	license = MIT
 	license = OFL-1.1
 	license = ISC
+	license = Apache-2.0
 	makedepends = cargo
 	depends = curl
 	depends = dbus
@@ -24,7 +25,7 @@ pkgbase = zestquill
 	optdepends = xdg-utils: open links
 	options = !lto
 	options = !debug
-	source = zestquill-0.2.0.tar.gz::https://github.com/lemonxah/zestquill/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = 1fcd17c1b7164fcee0b873a348d60e2a4d5507d0c43a9066718d801e3bda0389
+	source = zestquill-0.3.0.tar.gz::https://github.com/lemonxah/zestquill/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 81305e5641bdfa60e5f1143901c801b42ecf50ee5527a37fc4dd0afbc99fff66
 
 pkgname = zestquill

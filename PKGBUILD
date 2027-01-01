@@ -1,11 +1,11 @@
 pkgname=zestquill
-pkgver=0.2.0
-_tag=v0.2.0
+pkgver=0.3.0
+_tag=v0.3.0
 pkgrel=1
 pkgdesc="Book editor with role play, chapters, characters and world notes"
 arch=('x86_64')
 url="https://github.com/lemonxah/zestquill"
-license=('MIT' 'OFL-1.1' 'ISC')
+license=('MIT' 'OFL-1.1' 'ISC' 'Apache-2.0')
 options=('!lto' '!debug')
 depends=(
   'curl'
@@ -27,7 +27,7 @@ optdepends=(
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('1fcd17c1b7164fcee0b873a348d60e2a4d5507d0c43a9066718d801e3bda0389')
+sha256sums=('81305e5641bdfa60e5f1143901c801b42ecf50ee5527a37fc4dd0afbc99fff66')
 
 prepare() {
   cd "$pkgname-${_tag#v}"
