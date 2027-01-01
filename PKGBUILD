@@ -3,7 +3,7 @@
 
 pkgname=astra-atlas-git
 _pkgname=Atlas
-pkgver=3.0.1.r0.g1be8dfc
+pkgver=3.1.0.r0.g01e1524
 pkgrel=1
 pkgdesc='Fast, lightweight Material Design 3 file manager (git version)'
 arch=('x86_64' 'aarch64')
@@ -27,6 +27,7 @@ depends=(
 makedepends=('cmake' 'git' 'qt6-shadertools')
 optdepends=(
 	'qt6-webengine: viewing PDFs inside Atlas (QtPdf)'
+	'qmltermwidget: the terminal panel under the files'
 	'caelestia-cli: dynamic color scheme syncing with Caelestia'
 	'exiv2: editing the EXIF comment of a photo'
 	'ffmpeg: integrated video and audio manipulation'

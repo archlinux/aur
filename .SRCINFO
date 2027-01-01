@@ -1,6 +1,6 @@
 pkgbase = astra-atlas-git
 	pkgdesc = Fast, lightweight Material Design 3 file manager (git version)
-	pkgver = 3.0.1.r0.g1be8dfc
+	pkgver = 3.1.0.r0.g01e1524
 	pkgrel = 1
 	url = https://github.com/AstraSuite/Atlas
 	arch = x86_64
@@ -23,6 +23,7 @@ pkgbase = astra-atlas-git
 	depends = qt6-svg
 	depends = solid
 	optdepends = qt6-webengine: viewing PDFs inside Atlas (QtPdf)
+	optdepends = qmltermwidget: the terminal panel under the files
 	optdepends = caelestia-cli: dynamic color scheme syncing with Caelestia
 	optdepends = exiv2: editing the EXIF comment of a photo
 	optdepends = ffmpeg: integrated video and audio manipulation
