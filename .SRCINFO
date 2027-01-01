@@ -1,0 +1,19 @@
+pkgbase = bbench-bin
+	pkgdesc = CLI and systems benchmarking tool with output parity gates, in Blood
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://blood-lang.org
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = bbench
+	conflicts = bbench
+	options = !debug
+	options = !strip
+	source_x86_64 = bbench-0.1.0-linux-x64-baseline.tar.gz::https://anoma.ly/release/bbench/files/1b6c6367ff5c2e842ad3930cab80486328fe54b40d0815dc7a86d6547086c95b/bbench-0.1.0-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = 1b6c6367ff5c2e842ad3930cab80486328fe54b40d0815dc7a86d6547086c95b
+	source_aarch64 = bbench-0.1.0-linux-arm64.tar.gz::https://anoma.ly/release/bbench/files/147b76d23cc734e6c49504a693e49de92da6840d427cbd7ea3a988c184755fc2/bbench-0.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 147b76d23cc734e6c49504a693e49de92da6840d427cbd7ea3a988c184755fc2
+
+pkgname = bbench-bin
