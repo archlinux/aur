@@ -1,6 +1,6 @@
 pkgbase = check_ssl_cert
 	pkgdesc = A Nagios plugin for checking X.509 certificates
-	pkgver = 2.111.2
+	pkgver = 2.113.0
 	pkgrel = 1
 	url = https://github.com/matteocorti/check_ssl_cert/
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = check_ssl_cert
 	depends = nmap
 	depends = bind
 	depends = bc
-	source = https://github.com/matteocorti/check_ssl_cert/releases/download/v2.111.2/check_ssl_cert-2.111.2.tar.gz
-	md5sums = 4ac118f93b4bc5b73b2e13b358372be7
+	source = https://github.com/matteocorti/check_ssl_cert/releases/download/v2.113.0/check_ssl_cert-2.113.0.tar.gz
+	md5sums = 1c9ea656b511007203c4661db4cd227c
 
 pkgname = check_ssl_cert
