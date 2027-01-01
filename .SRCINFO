@@ -1,6 +1,6 @@
 pkgbase = lettuceai-bin
 	pkgdesc = AI character chat and roleplay (CPU and Vulkan, prebuilt binary)
-	pkgver = 3.0.2
+	pkgver = 3.0.3
 	pkgrel = 1
 	url = https://www.lettuceai.app
 	arch = x86_64
@@ -10,6 +10,8 @@ pkgbase = lettuceai-bin
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = libsoup3
+	depends = gst-plugins-base
+	depends = gst-plugins-good
 	depends = dbus
 	depends = alsa-lib
 	depends = wayland
@@ -18,14 +20,15 @@ pkgbase = lettuceai-bin
 	depends = vulkan-icd-loader
 	optdepends = xdg-desktop-portal: file dialogs (requires a desktop portal backend)
 	optdepends = gnome-keyring: system keyring for API keys
+	optdepends = gst-libav: playback of AAC audio
 	optdepends = vulkan-driver: GPU acceleration for local models
-	provides = lettuceai=3.0.2
+	provides = lettuceai=3.0.3
 	conflicts = lettuceai
 	conflicts = lettuceai-cuda-bin
 	conflicts = lettuceai-vulkan-bin
 	options = !strip
 	options = !debug
-	source = LettuceAI_3.0.2_linux-x64.tar.gz::https://github.com/LettuceAI/app/releases/download/v3.0.2/LettuceAI_3.0.2_linux-x64.tar.gz
-	sha256sums = 5a40c30c1b5801211f5de7e090d0e8bc2150c444c8b937643ec3034ba9aaae6c
+	source = LettuceAI_3.0.3_linux-x64.deb::https://github.com/LettuceAI/app/releases/download/v3.0.3/LettuceAI_3.0.3_linux-x64.deb
+	sha256sums = 5a8e96827c1ee9b7af636b18de3b5289a66c97eaab3d7b3b52d2ce8f46421163
 
 pkgname = lettuceai-bin
