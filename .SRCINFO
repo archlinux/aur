@@ -1,6 +1,6 @@
 pkgbase = sysman-bin
 	pkgdesc = System monitor for Linux: a metrics collector daemon with crash log and history, and a GPUI app (prebuilt)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/mah3uz/sysman
 	install = sysman.install
@@ -22,7 +22,7 @@ pkgbase = sysman-bin
 	optdepends = smartmontools: SATA drive health
 	provides = sysman
 	conflicts = sysman
-	source_x86_64 = https://github.com/mah3uz/sysman/releases/download/v0.3.0/sysman-0.3.0-arch-x86_64.tar.gz
-	sha256sums_x86_64 = 6a51d1ad4d64a3476ca1eb2783fc2de77572aedbac71cbd7439efdcb722667d1
+	source_x86_64 = https://github.com/mah3uz/sysman/releases/download/v0.4.0/sysman-0.4.0-arch-x86_64.tar.gz
+	sha256sums_x86_64 = e7edbad63568234c43f3be4131039a17ea50dc7afd9af042af51d8e0d1145d98
 
 pkgname = sysman-bin

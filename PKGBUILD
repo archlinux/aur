@@ -1,7 +1,7 @@
 # Maintainer: Mahfuz Shaikh <mah3uz@gmail.com>
 
 pkgname=sysman-bin
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='System monitor for Linux: a metrics collector daemon with crash log and history, and a GPUI app (prebuilt)'
 arch=('x86_64')
@@ -21,7 +21,7 @@ provides=('sysman')
 conflicts=('sysman')
 install=sysman.install
 source_x86_64=("$url/releases/download/v$pkgver/sysman-$pkgver-arch-x86_64.tar.gz")
-sha256sums_x86_64=('6a51d1ad4d64a3476ca1eb2783fc2de77572aedbac71cbd7439efdcb722667d1')
+sha256sums_x86_64=('e7edbad63568234c43f3be4131039a17ea50dc7afd9af042af51d8e0d1145d98')
 
 package() {
   cp -a "sysman-$pkgver-arch-x86_64/usr" "$pkgdir/"
