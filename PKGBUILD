@@ -3,15 +3,15 @@
 _plugin=remote
 pkgname=vsview-${_plugin}
 pkgver=0.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A VSView plugin that provides remote execution for VapourSynth, leveraging the vsremote library.'
 arch=('x86_64')
 url='https://github.com/Jaded-Encoding-Thaumaturgy/vs-view'
 license=('MIT')
 depends=(
-    'vsview>=0.11.0'
-    'python-keyring>=25.7.0'
-    'python-vsremote>=0.6.0'
+    'vsview'
+    'python-keyring'
+    'python-vsremote'
 )
 makedepends=(
     'git'
