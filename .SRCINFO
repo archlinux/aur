@@ -1,6 +1,6 @@
 pkgbase = gefach-dockapp-gfclock
 	pkgdesc = Window Maker-style clock and calendar dockapp for Gefach
-	pkgver = 1.0.20
+	pkgver = 1.0.21
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/Gefach
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gefach-dockapp-gfclock
 	makedepends = rust
 	depends = gefach
 	options = !lto
-	source = gefach-dockapp-gfclock-1.0.20.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.20.tar.gz
-	sha256sums = 40180c532d2df4ed9917907e052eabd54f2c7b637b12aa70505f52a318598be4
+	source = gefach-dockapp-gfclock-1.0.21.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.21.tar.gz
+	sha256sums = 1fb436f6f0fd01e65ba67fe9e3c7a878648d83ccce8db193fcdc08d3cb97fed3
 
 pkgname = gefach-dockapp-gfclock
