@@ -1,6 +1,6 @@
 pkgbase = sonic-breeze
 	pkgdesc = Artwork, styles and assets for the Breeze visual style for SonicDE
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-breeze
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = sonic-breeze
 	depends = sonic-frameworks-windowsystem
 	depends = sonic-silver-icons
 	conflicts = breeze-cursors
-	source = sonic-breeze-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-breeze/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = cc66d45f6830bf502dfb4c82ca7ee9369498a41a677d6dfb6ba860299b325e18
+	source = sonic-breeze-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-breeze/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = 67ee5f246cbc16cf8094772267896dc642d85e814af8677ef94f329883af02f0
 
 pkgname = sonic-breeze

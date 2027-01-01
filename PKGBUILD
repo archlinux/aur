@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-breeze
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Artwork, styles and assets for the Breeze visual style for SonicDE'
 arch=('x86_64')
@@ -34,7 +34,7 @@ makedepends=('sonic-frameworks-cmake-modules')
 conflicts=('breeze-cursors')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('cc66d45f6830bf502dfb4c82ca7ee9369498a41a677d6dfb6ba860299b325e18')
+sha256sums=('67ee5f246cbc16cf8094772267896dc642d85e814af8677ef94f329883af02f0')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
