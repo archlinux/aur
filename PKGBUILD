@@ -1,9 +1,9 @@
 # Maintainer: Nasir A. <112448715+NasirA1991@users.noreply.github.com>
-# Rendered by .github/workflows/aur-git.yml.
+# Retired upstream. Choose platinumspoon-bin or platinumspoon-beta-bin.
 pkgname=platinumspoon-git
 pkgver=1.8.1
-pkgrel=1
-pkgdesc="Bulk downloader for supported file hosts and direct links (git)"
+pkgrel=2
+pkgdesc="Retired development package. Switch to platinumspoon-bin (stable) or platinumspoon-beta-bin (preview)."
 arch=('any')
 url="https://github.com/NasirA1991/PlatinumSpoon"
 license=('GPL-3.0-only')
