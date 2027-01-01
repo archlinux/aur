@@ -2,7 +2,7 @@
 
 pkgname=mprisence-desktop-bin
 _pkgname=${pkgname%-bin}
-pkgver=v1.12.1
+pkgver=v1.12.2
 pkgrel=1
 pkgdesc="Desktop window and system tray for mprisence"
 arch=("x86_64")
@@ -16,7 +16,7 @@ conflicts=("mprisence-desktop")
 options=('!debug')
 _filename="$_pkgname-$pkgver-$CARCH-unknown-linux-gnu.tar.gz"
 source=("$url/releases/download/$pkgver/$_filename")
-sha256sums=('07d3a9ad670a4347ac5b5de1f5a047a6732816c75151fbeb94520ba1a8be6033')
+sha256sums=('df2ed7efa80e7c2e935fdc083a5457a31052043b20b5951f15d38f46dc32b80d')
 
 package() {
     cd "$srcdir"

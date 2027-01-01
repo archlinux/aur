@@ -1,6 +1,6 @@
 pkgbase = mprisence-desktop-bin
 	pkgdesc = Desktop window and system tray for mprisence
-	pkgver = v1.12.1
+	pkgver = v1.12.2
 	pkgrel = 1
 	url = https://github.com/lazykern/mprisence
 	arch = x86_64
@@ -19,10 +19,10 @@ pkgbase = mprisence-desktop-bin
 	depends = libxcursor
 	depends = libxi
 	depends = xdg-utils
-	provides = mprisence-desktop=1.12.1
+	provides = mprisence-desktop=1.12.2
 	conflicts = mprisence-desktop
 	options = !debug
-	source = https://github.com/lazykern/mprisence/releases/download/v1.12.1/mprisence-desktop-v1.12.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 07d3a9ad670a4347ac5b5de1f5a047a6732816c75151fbeb94520ba1a8be6033
+	source = https://github.com/lazykern/mprisence/releases/download/v1.12.2/mprisence-desktop-v1.12.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = df2ed7efa80e7c2e935fdc083a5457a31052043b20b5951f15d38f46dc32b80d
 
 pkgname = mprisence-desktop-bin
