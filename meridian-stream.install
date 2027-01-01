@@ -1,0 +1,12 @@
+post_install() {
+  setcap cap_sys_nice=p /usr/lib/meridian/meridian-stream-serve 2>/dev/null || true
+  cat <<'EOF'
+==> To enable host streaming and virtual gamepads:
+    systemctl --user enable meridian-stream.service
+    sudo systemctl enable --now meridian-uinput.socket
+EOF
+}
+
+post_upgrade() {
+  setcap cap_sys_nice=p /usr/lib/meridian/meridian-stream-serve 2>/dev/null || true
+}

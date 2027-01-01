@@ -1,0 +1,13 @@
+post_install() {
+  setcap cap_sys_nice=p /usr/lib/meridian/meridian-compositor 2>/dev/null || true
+  cat <<'EOF'
+==> Optional system units for VRAM priority and DDC/CI monitor brightness:
+    sudo systemctl enable --now meridian-dmem.service meridian-ddc.socket
+==> Optional user service for LAN device pairing, file sharing, and clipboard sync:
+    systemctl --user enable meridian-connect.service
+EOF
+}
+
+post_upgrade() {
+  setcap cap_sys_nice=p /usr/lib/meridian/meridian-compositor 2>/dev/null || true
+}
