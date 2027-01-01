@@ -1,6 +1,6 @@
 # Maintainer: BonnyAD9 (Bonny4)
 pkgname=uamp
-pkgver=0.7.10
+pkgver=0.7.11
 pkgrel=1
 pkgdesc="Universal Advanced Music Player written in rust."
 arch=(x86_64)
@@ -11,7 +11,7 @@ makedepends=(cargo)
 optdepends=()
 provides=()
 source=("https://github.com/BonnyAD9/uamp/archive/refs/tags/v$pkgver.tar.gz")
-md5sums=('5af9bf34eefa8c99081694223ad05a8f')
+sha256sums=('11eb5bd71bab8b9d27773548abad464711cad42226e9ef548ae7eb8f7ec6dc47')
 options=('!debug')
 
 build() {
