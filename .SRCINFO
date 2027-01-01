@@ -1,15 +1,19 @@
 pkgbase = awf-qt5
 	pkgdesc = Theme preview application for Qt 5
-	pkgver = 4.2.0
-	pkgrel = 2
+	pkgver = 4.3.0
+	pkgrel = 1
 	url = https://github.com/luigifab/awf-extended
 	arch = x86_64
 	license = GPL3
+	license = MIT
+	makedepends = desktop-file-utils
+	makedepends = librsvg
+	makedepends = ttf-dejavu
 	depends = qt5-base
-	depends = desktop-file-utils
 	depends = hicolor-icon-theme
 	optdepends = qt5-style-globalqss: for theme support
-	source = https://github.com/luigifab/awf-extended/archive/v4.2.0/awf-extended-4.2.0.tar.gz
-	sha256sums = 17d8374e33e0c520177a87a06551a041d9b7fa926fe054a42e3e9abef694f80f
+	optdepends = qt5-svg: for svg images
+	source = https://github.com/luigifab/awf-extended/archive/v4.3.0/awf-extended-4.3.0.tar.gz
+	sha256sums = 45388011fd9f968a20fe49e5ab21c8c5240ce66c1f2b77bff96e8a0e956c57e9
 
 pkgname = awf-qt5
