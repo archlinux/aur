@@ -1,6 +1,6 @@
 pkgbase = pollen-git
-	pkgdesc = Lightweight Wayland desktop: Umbriel, Luciole, panels, settings and lock screen
-	pkgver = .r.g
+	pkgdesc = A Wayland desktop for Linux
+	pkgver = 0.1.0.r1102.g6e0cd62d3
 	pkgrel = 1
 	url = https://github.com/noctalia-dev/pollen
 	arch = x86_64
@@ -74,6 +74,7 @@ pkgbase = pollen-git
 	depends = xdg-desktop-portal
 	depends = xorg-xwayland
 	depends = xz
+	optdepends = kitty: terminal opened by the default shortcut
 	optdepends = accountsservice: manage user accounts in Settings
 	optdepends = bluez: Bluetooth
 	optdepends = networkmanager: network controls
@@ -103,5 +104,7 @@ pkgbase = pollen-git
 	options = !debug
 	backup = etc/pam.d/pollen-login
 	backup = etc/pam.d/pollen-login-greeter
+	source = pollen::git+https://github.com/noctalia-dev/pollen.git#branch=main
+	sha256sums = SKIP
 
 pkgname = pollen-git

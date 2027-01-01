@@ -1,15 +1,10 @@
 # Maintainer: Noctalia Team <team@noctalia.dev>
-#
-# Builds the clone it sits in, including local changes: run `makepkg -si` here.
-
-_repo="$startdir/../.."
 
 pkgname=pollen-git
-# Set here instead of in pkgver(), which would rewrite this tracked file on every build.
-pkgver="$(<"$_repo/VERSION").r$(git -C "$_repo" rev-list --count HEAD).g$(git -C "$_repo" rev-parse --short=9 HEAD)"
-pkgver="${pkgver/-/}" # Arch versions can't contain hyphens: 2.0.0-beta.1 becomes 2.0.0beta.1.
+_repo=pollen
+pkgver=0.1.0.r1102.g6e0cd62d3
 pkgrel=1
-pkgdesc='Lightweight Wayland desktop: Umbriel, Luciole, panels, settings and lock screen'
+pkgdesc='A Wayland desktop for Linux'
 arch=('x86_64' 'aarch64')
 url='https://github.com/noctalia-dev/pollen'
 license=('MIT')
@@ -27,6 +22,7 @@ depends=(
 )
 makedepends=('git' 'meson' 'nlohmann-json' 'stb' 'wayland-protocols')
 optdepends=(
+  'kitty: terminal opened by the default shortcut'
   'accountsservice: manage user accounts in Settings'
   'bluez: Bluetooth'
   'networkmanager: network controls'
@@ -52,6 +48,17 @@ provides=('umbriel' 'luciole' 'xdg-desktop-portal-umbriel' 'xdg-desktop-portal-i
 backup=('etc/pam.d/pollen-login' 'etc/pam.d/pollen-login-greeter')
 conflicts=('umbriel' 'luciole' 'xdg-desktop-portal-umbriel')
 
+source=("$_repo::git+$url.git#branch=main")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  local version
+  version="$(<VERSION)"
+  # Arch versions can't contain hyphens: 2.0.0-beta.1 becomes 2.0.0beta.1.
+  printf '%s.r%s.g%s' "${version/-/}" "$(git rev-list --count HEAD)" "$(git rev-parse --short=9 HEAD)"
+}
+
 build() {
   arch-meson "$_repo" build --reconfigure \
     -Dtests=disabled \
@@ -65,9 +72,9 @@ build() {
 
 package() {
   meson install -C build --no-rebuild --destdir "$pkgdir"
-  install -Dm644 "$startdir/pollen-login.pam" "$pkgdir/etc/pam.d/pollen-login"
-  install -Dm644 "$startdir/pollen-login-greeter.pam" "$pkgdir/etc/pam.d/pollen-login-greeter"
-  install -Dm644 "$startdir/pollen-greeter.sysusers" "$pkgdir/usr/lib/sysusers.d/pollen-greeter.conf"
+  install -Dm644 "$_repo/packaging/arch/pollen-login.pam" "$pkgdir/etc/pam.d/pollen-login"
+  install -Dm644 "$_repo/packaging/arch/pollen-login-greeter.pam" "$pkgdir/etc/pam.d/pollen-login-greeter"
+  install -Dm644 "$_repo/packaging/arch/pollen-greeter.sysusers" "$pkgdir/usr/lib/sysusers.d/pollen-greeter.conf"
   local file
   for file in LICENSE umbriel/umbrielfx/LICENSE toolkit/assets/fonts/tabler-icons-license.txt \
     third_party/luau/{LICENSE,lua_LICENSE}.txt third_party/wuffs/LICENSE-MIT; do
