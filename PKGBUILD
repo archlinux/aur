@@ -1,12 +1,12 @@
 # Maintainer: WaiJade <waijade@outlook.com>
 
 pkgname=astrobox-ng
-pkgver=2.2.5
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="AstroBox is a leading tool for managing and extending wearable devices"
 arch=('x86_64')
 url="https://github.com/AstralSightStudios/AstroBox-NG"
-license=('AGPL-3.0')
+license=('AGPL-3.0-only')
 options=('!debug')
 depends=(
     # CEF（Chromium）运行时
@@ -45,9 +45,10 @@ optdepends=(
 makedepends=('curl')
 
 prepare() {
-    local _base="AstralSightStudios/AstroBox-NG/releases/download/v${pkgver}/AstroBox-${pkgver}-${pkgrel}_x86_64.pkg.tar.zst"
-    local _file="AstroBox-${pkgver}-${pkgrel}_x86_64.pkg.tar.zst"
-    local _expected="26a10e32a9ad563eadb10116c9540f2c90d7d218f3437b6f6927e3eb70e95018"
+    local _upstream_pkgrel=1
+    local _base="AstralSightStudios/AstroBox-NG/releases/download/v${pkgver}/AstroBox-${pkgver}-${_upstream_pkgrel}_x86_64.pkg.tar.zst"
+    local _file="AstroBox-${pkgver}-${_upstream_pkgrel}_x86_64.pkg.tar.zst"
+    local _expected="7400c7151b663be0d525c4bcb9b2da411443ad3cab8a02773a7e7b7d3469ec3d"
     local _mirrors=(
         "https://github.com/${_base}|GitHub"
         "https://ghfast.top/https://github.com/${_base}|ghfast"
