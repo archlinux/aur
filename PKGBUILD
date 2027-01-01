@@ -3,42 +3,34 @@
 _reponame=frankfurte-rs
 _repo=https://github.com/Rolv-Apneseth/$_reponame
 pkgname=frs
-pkgver=v0.0.5.r0.gc8816be
+pkgver=0.0.7
 pkgrel=1
 pkgdesc='CLI wrapper around the Frankfurter API, used for getting the latest and historical currency exchange rates'
-arch=('i686' 'x86_64')
+arch=('i686' 'x86_64' 'aarch64')
 url=${_repo}
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'openssl')
-makedepends=('cargo' 'git')
+depends=('libgcc' 'glibc' 'openssl')
+makedepends=('cargo')
 provides=("$pkgname")
-conflicts=("$pkgname-git")
-source=("git+$_repo.git")
-md5sums=('SKIP')
-options=(!debug)
+conflicts=("$pkgname")
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha512sums=('fbb0a8eba4ac3796886ea8327a8f0cc70568a0c200c36f098b690198434b56ef40b76bae5b85650ff9264510b937ad83bfc137bfdd9a12972d25caed31757212')
+options=(!debug !lto)
 
-pkgver()
-{
+prepare() {
     cd "$_reponame"
-    git describe --long --tags --abbrev=7 | sed 's/^foo-//;s/\([^-]*-g\)/r\1/;s/-/./g'
-}
-
-prepare()
-{
-    cd "$_reponame"
+    export RUSTUP_TOOLCHAIN=stable
     cargo fetch --target "$CARCH-unknown-linux-gnu"
 }
 
-build()
-{
+build() {
     cd "$_reponame"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     cargo build --frozen --release
 }
 
-package()
-{
+package() {
     cd "$_reponame"
     install -Dm755 "target/release/$pkgname" \
         -t "$pkgdir/usr/bin"

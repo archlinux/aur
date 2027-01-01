@@ -1,20 +1,21 @@
 pkgbase = frs
 	pkgdesc = CLI wrapper around the Frankfurter API, used for getting the latest and historical currency exchange rates
-	pkgver = v0.0.5.r0.gc8816be
+	pkgver = 0.0.7
 	pkgrel = 1
 	url = https://github.com/Rolv-Apneseth/frankfurte-rs
 	arch = i686
 	arch = x86_64
+	arch = aarch64
 	license = MIT
 	makedepends = cargo
-	makedepends = git
 	depends = gcc-libs
 	depends = glibc
 	depends = openssl
 	provides = frs
-	conflicts = frs-git
+	conflicts = frs
 	options = !debug
-	source = git+https://github.com/Rolv-Apneseth/frankfurte-rs.git
-	md5sums = SKIP
+	options = !lto
+	source = frs-0.0.7.tar.gz::https://github.com/Rolv-Apneseth/frankfurte-rs/archive/v0.0.7.tar.gz
+	sha512sums = fbb0a8eba4ac3796886ea8327a8f0cc70568a0c200c36f098b690198434b56ef40b76bae5b85650ff9264510b937ad83bfc137bfdd9a12972d25caed31757212
 
 pkgname = frs
