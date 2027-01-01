@@ -2,7 +2,7 @@
 # Builds soroi-photos from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-photos
 _app=soroi-photos
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Photos: backs up photo folders on this computer to Soroi Photos, from the tray or menu bar"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('xdg-utils: open the Soroi sign-in in the browser' 'zenity: pick folders in a dialog')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('9941f2face62960af66f9cab6f99c97898144d630b2c80bbe8f049ae4abe316c')
+sha256sums=('bc608d6576a53d126522a55b2c9cc13761b8a52e7071faf7909fe7f53d67b182')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
