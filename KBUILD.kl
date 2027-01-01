@@ -10,7 +10,7 @@
 
 meta {
   name        = "maur-tangled-bin"
-  version     = "0.2.1"
+  version     = "0.2.3"
   release     = 1
   maintainer  = "s-k <aur at kzhrv most-common gtld>"
   description = "Tangled / AT Protocol companion bridge for maur (prebuilt binary)"
@@ -25,15 +25,13 @@ meta {
   optdepends  = [
     "maur: sandboxed Arch Linux multi-forge package orchestrator"
   ]
-  provides    = ["maur-tangled=0.2.1"]
+  provides    = ["maur-tangled=0.2.3"]
   conflicts   = ["maur-tangled"]
   options     = ["!debug", "!strip"]
   sources     = [
-    "maur-tangled-0.2.1-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v0.2.1/maur-tangled-0.2.1-x86_64-linux.tar.zst"
+    "maur-tangled-0.2.3-x86_64-linux.tar.zst::https://github.com/kzhrv/maur/releases/download/v0.2.3/maur-tangled-0.2.3-x86_64-linux.tar.zst"
   ]
-  sha256sums  = [
-    "1a0e04c08f421c392be4e85153c69416e480d55b89b96b3f34d908dc833288e0"
-  ]
+  sha256sums  = ["2a3ca1e6c687a562e17e75b1e73c7586eb32234032947cdba9fd8c84d6322224"]
   feedback_title = "package-feedback"
   feedback_uri = "at://did:plc:5f755ovzxomwok2cqimzvjfn/org.tangled.track.ticket/1"
 }
