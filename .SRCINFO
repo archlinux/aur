@@ -1,0 +1,19 @@
+pkgbase = awf-hdy
+	pkgdesc = Theme preview application for Handy
+	pkgver = 4.3.0
+	pkgrel = 1
+	url = https://github.com/luigifab/awf-extended
+	arch = x86_64
+	license = GPL3
+	license = MIT
+	makedepends = librsvg
+	makedepends = ttf-dejavu
+	depends = gtk3>=3.24.1
+	depends = libhandy>=1.0.0
+	depends = libnotify>=0.7.0
+	depends = hicolor-icon-theme
+	conflicts = awf-git
+	source = https://github.com/luigifab/awf-extended/archive/v4.3.0/awf-extended-4.3.0.tar.gz
+	sha256sums = 45388011fd9f968a20fe49e5ab21c8c5240ce66c1f2b77bff96e8a0e956c57e9
+
+pkgname = awf-hdy
