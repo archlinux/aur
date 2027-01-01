@@ -1,5 +1,5 @@
 pkgname=mingw-w64-coin-or-cbc
-pkgver=2.10.13
+pkgver=2.10.14
 pkgrel=2
 pkgdesc="COIN-OR branch-and-cut mixed integer programming solver (mingw-w64)"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('mingw-w64-coin-or-cgl')
 makedepends=('mingw-w64-configure' 'mingw-w64-nauty')
 options=('staticlibs' '!buildflags' '!strip')
 source=(https://github.com/coin-or/Cbc/archive/refs/tags/releases/$pkgver.tar.gz)
-sha256sums=('62fde44dcf6f3d05c5cd291d7435cdd1b7e8acd3c78ec481dd39fe49cbc40399')
+sha256sums=('14eb015ee8cf7f526bf3015e81b4570982708a699c2fefc0bfcc1497f2f19eff')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
