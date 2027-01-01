@@ -2,7 +2,7 @@
 
 pkgname=pragtical-git
 _pkgname=pragtical
-pkgver=3.16.0.1797616815
+pkgver=3.17.0.1798759413
 pkgrel=1
 pkgdesc='The practical and pragmatic code editor.'
 arch=('x86_64')
