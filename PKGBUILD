@@ -1,7 +1,7 @@
 # Maintainer: Olaf Wriggers <olaf@olwig.xyz>
 
 pkgname=cosmic-ext-applet-drives
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="A removable drives applet for the COSMIC™ desktop"
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,7 @@ optdepends=(
 
 conflicts=('cosmic-ext-applet-drives-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('37b760f571ec1ffd44308bb76c525cd556603516831b12f54a4f08eeb9c1d9df25a02707b0a39c96149f1267120c75a2d80b5b17ba137e3606df7164846a7fb0')
+b2sums=('97b61a388c060de5173c9bcfa34ceed702a1950ca0146b876a5ce204ef601bc0e671e8d49a32da4cdcaa4c37387f813e696ef7c26a02abc52b708dc293508207')
 
 prepare() {
   cd "$pkgname-$pkgver"

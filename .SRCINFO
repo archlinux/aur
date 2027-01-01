@@ -1,6 +1,6 @@
 pkgbase = cosmic-ext-applet-drives
 	pkgdesc = A removable drives applet for the COSMIC™ desktop
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/cosmic-ext-orbit/cosmic-ext-applet-drives
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = cosmic-ext-applet-drives
 	depends = xdg-utils
 	optdepends = gvfs: network shares
 	conflicts = cosmic-ext-applet-drives-git
-	source = cosmic-ext-applet-drives-0.2.2.tar.gz::https://github.com/cosmic-ext-orbit/cosmic-ext-applet-drives/archive/refs/tags/v0.2.2.tar.gz
-	b2sums = 37b760f571ec1ffd44308bb76c525cd556603516831b12f54a4f08eeb9c1d9df25a02707b0a39c96149f1267120c75a2d80b5b17ba137e3606df7164846a7fb0
+	source = cosmic-ext-applet-drives-0.2.3.tar.gz::https://github.com/cosmic-ext-orbit/cosmic-ext-applet-drives/archive/refs/tags/v0.2.3.tar.gz
+	b2sums = 97b61a388c060de5173c9bcfa34ceed702a1950ca0146b876a5ce204ef601bc0e671e8d49a32da4cdcaa4c37387f813e696ef7c26a02abc52b708dc293508207
 
 pkgname = cosmic-ext-applet-drives
