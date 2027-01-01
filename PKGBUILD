@@ -1,11 +1,38 @@
 # Maintainer: Utku Helvacı
+
+# Respacks are the zip files with the songs and images. The four default ones are
+# loaded from the author's site. To bundle them instead, for example to use the
+# app offline, download them next to this PKGBUILD before running makepkg:
+#
+#   for p in Defaults_v5.0_Opaque 'CharPackage v0.03 Opaque' Huesless_v0.11 HuesMixA; do
+#     curl -fL "https://0x40.mon.im/respacks/${p// /%20}.zip" -o "$p.zip"
+#   done
+#
+# Any other .zip found here is bundled too and loaded along with the default ones.
+# For example, these add 100 songs and 272 images (106 MiB):
+#
+#   for p in '0x40 Hues of Horror' 420 AprilHues Grayscale HuesMixB IntegralStoryMix \
+#            PackShit Royalty ShuttersPack Thistle Tylup WeekendInsideMix Xmas; do
+#     curl -fL "https://cdn.0x40hu.es/respacks/${p// /%20}.zip" -o "$p.zip"
+#   done
+#
+# They are from the app's online list, https://cdn.0x40hu.es/getRespacks.php. The
+# rest of that list is flwpck, which is NSFW, and other versions of the default
+# packs: CharPackagev0.03, Defaults_v5.0, DefaultsHQ and HuesMixA.
+#
+# The app loads every bundled pack when it starts, so each one costs some memory.
+#
+# AUR helpers have their own copy of this directory, for example
+# ~/.cache/paru/clone/0x40-web, so with those the packs have to be there.
+
 pkgname=0x40-web
 pkgver=5.4
-pkgrel=1
+pkgrel=2
 pkgdesc="HTML5 clone of the 0x40 Hues Flash: images and colours that change to the music"
 arch=('any')
 url="https://github.com/mon/0x40-web"
 license=('MIT')
+_online=https://0x40.mon.im/respacks
 depends=('hicolor-icon-theme' 'python' 'xdg-utils')
 makedepends=('nodejs' 'npm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
@@ -22,7 +49,7 @@ prepare() {
 
   # Upstream ships no respacks (songs and images), so load the default ones from
   # the author's site, which allows cross-origin requests
-  sed -i 's|"\./respacks/|"https://0x40.mon.im/respacks/|' index.html
+  sed -i "s|\"\./respacks/|\"$_online/|" index.html
 
   npm ci --cache "$srcdir/npm-cache" --ignore-scripts --no-audit --no-fund
 
@@ -44,4 +71,24 @@ package() {
   install -d "$pkgdir/usr/share/webapps"
   cp -r dist "$pkgdir/usr/share/webapps/$pkgname"
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+
+  # Bundle the local respacks (see the top of this file). They are not in
+  # source=(), because that would also add them to .SRCINFO.
+  cd "$pkgdir/usr/share/webapps/$pkgname"
+  local pack name url page="$(<index.html)"
+  for pack in "$startdir"/*.zip; do
+    [[ -f $pack ]] || continue
+    name=${pack##*/}
+    name=${name//%20/ } # curl -O leaves these in
+    url=./respacks/$(node -p 'encodeURIComponent(process.argv[1])' -- "$name")
+    install -Dm644 "$pack" "respacks/$name"
+
+    if [[ $page == *"\"$_online/$name\""* ]]; then
+      page=${page/"$_online/$name"/"$url"}
+    else
+      page=${page/'core = new HuesCore'/"defaults.respacks.push(\"$url\"); core = new HuesCore"}
+    fi
+    [[ $page == *"\"$url\""* ]] # Fails the build if upstream changed index.html
+  done
+  echo "$page" > index.html
 }

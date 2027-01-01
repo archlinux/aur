@@ -1,7 +1,7 @@
 pkgbase = 0x40-web
 	pkgdesc = HTML5 clone of the 0x40 Hues Flash: images and colours that change to the music
 	pkgver = 5.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mon/0x40-web
 	arch = any
 	license = MIT
@@ -20,3 +20,4 @@ pkgbase = 0x40-web
 	sha512sums = aa6e4a483f058564eb5d6766ac9a601f091751513da03edb33b58309445f99ff8be38a0cb903ee9c938aa40d076dd6c4642e6d59ccd3e2b55a8bfc6eac17823a
 
 pkgname = 0x40-web
+	url = ./respacks/
