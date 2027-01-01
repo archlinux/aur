@@ -1,0 +1,6 @@
+# Packages before 5.0.0 shipped group-writable directories; pacman keeps old modes on upgrade
+pre_upgrade() {
+  if [ "$(vercmp "$2" 5.0.0)" -lt 0 ] && [ -d /opt/OpenPets ]; then
+    find /opt/OpenPets -type d -exec chmod 755 {} +
+  fi
+}
