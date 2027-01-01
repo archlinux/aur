@@ -2,8 +2,8 @@
 # Contributor: springtwr <springtwr@outlook.com>
 
 pkgname=trae-us
-pkgver=2.3.119966
-pkgrel=3
+pkgver=2.3.127175
+pkgrel=1
 pkgdesc="AI-powered IDE by ByteDance (US CDN)"
 arch=('x86_64' 'aarch64')
 url="https://www.trae.cn/"
@@ -18,12 +18,12 @@ optdepends=('libappindicator-gtk3: System tray support'
 options=('!strip' '!debug')
 install=trae.install
 source=("trae.sh" "trae.desktop")
-source_x86_64=("Trae-linux-x64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.119966/linux/TRAE-linux-x64.tar.gz")
-source_aarch64=("Trae-linux-arm64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.119966/linux/TRAE-linux-arm64.tar.gz")
+source_x86_64=("Trae-linux-x64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.127175/linux/TRAE-linux-x64.tar.gz")
+source_aarch64=("Trae-linux-arm64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.127175/linux/TRAE-linux-arm64.tar.gz")
 b2sums=('2331b0d37fff8478ea37cbf9e5c2e70a59631aae6efb44741fc6c1a8dce65557098e9dffa8c30148ef27432802bec3d1eda279021421e5d3f979e80900662726'
             '656c5d6bea6ef15185e0d8ee0181276f6de3bfae8e66a2c65772a5f1354727952dd020dca057246139a2bab8f4805057fa2db367a6ba0a1b90d9ffd7fcab8412')
-b2sums_x86_64=('8852ee56bc396ce788155360ab921ce4e6ddc92ad580d4cc85e6cb00cbaac27772520a014f6f1f4027695de4c3ce7faa34caab5ebfcd31086299ebf347cd23c2')
-b2sums_aarch64=('0e07c50de2e0d38d77a6e4919b39b942700f76f5b224621e96973d88a44cb83d98f8083b899e4470a55f000afaa0504fcbcc2744dad0e4784240494431b9cfa9')
+b2sums_x86_64=('6828dcb68b5878813651a63017a00f40ea5d91e6eecd541ca2e27a37f3e20ffaf415977818e1cf2eb6515b8f0c63d9fff299b12b7060dc524d91417a69b6a9ad')
+b2sums_aarch64=('ef95ef924b6572546176dc92c499410d65830443d74b773afa8a09064a62249396950d78f2bda070fa51addeb92e72a292d41ea478a186f2ce4651645f3b5a4e')
 package() {
     install -d "${pkgdir}/opt/trae"
 
