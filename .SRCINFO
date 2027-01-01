@@ -1,6 +1,6 @@
 pkgbase = gleem-crossfade
 	pkgdesc = Multi-mix virtual audio mixer for PipeWire
-	pkgver = 0.13.0
+	pkgver = 0.13.1
 	pkgrel = 1
 	url = https://gleem.gg/crossfade
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = gleem-crossfade
 	provides = openwave-mixer
 	conflicts = openwave-mixer
 	replaces = openwave-mixer
-	source = crossfade-0.13.0.tar.gz::https://github.com/gleem-gg/crossfade/archive/refs/tags/v0.13.0.tar.gz
-	sha256sums = d29198687faf66dd3827bee07517dce85b2984874bec18b1b57327ea659e580d
+	source = crossfade-0.13.1.tar.gz::https://github.com/gleem-gg/crossfade/archive/refs/tags/v0.13.1.tar.gz
+	sha256sums = f0e587c47b3fa3fa26953213922aa48a6becf6e59fe2eb7aefb1eea2507b604b
 
 pkgname = gleem-crossfade
