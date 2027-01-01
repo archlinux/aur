@@ -1,6 +1,6 @@
 # Maintainer: BonnyAD9 (Bonny4)
 pkgname=mproc
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc="Small CLI utitlity to measure process runtime and memory usage."
 arch=(x86_64)
@@ -11,7 +11,7 @@ makedepends=(cargo)
 optdepends=()
 provides=()
 source=("https://github.com/BonnyAD9/mproc/archive/refs/tags/v$pkgver.tar.gz")
-md5sums=('SKIP')
+sha256sums=('f814b231806cf31f0df3c56bde3206cd2950ea20016c05682f3ab952629e9619')
 options=('!debug')
 
 build() {
