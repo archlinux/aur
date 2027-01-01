@@ -5,7 +5,7 @@ _pkgname=siggy
 pkgname=${_pkgname}-bin
 pkgdesc="Terminal-based Signal messenger client with vim keybindings"
 
-pkgver=1.22.0
+pkgver=1.22.1
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -27,7 +27,7 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/$
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-${_barch[1]}.tar.gz")
 sha256sums=('d167249d02d63d30979cc6b908a0ad5866be2f871833ce268870cfa011310e5e'
             '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('269c1e7dfed748d1d75f4d35ce606c22b91d405a4d360da1dd77f80edefe16d0')
+sha256sums_x86_64=('4bd5ad721cd11c8b08af0683bfd51925aa20723c33fe8b208079e48fe590d6c9')
 
 
 package() {
