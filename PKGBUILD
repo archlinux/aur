@@ -1,4 +1,5 @@
 # Maintainer: Rishay Raghav <rishay.raghav00@gmail.com>
+# Based on PKGBUILD provided by Vincent Dahmen <wahrwolf@archlinux.org>
 pkgname=calibre-plugin-crosspoint-git
 pkgver=0.2.10
 pkgrel=1
