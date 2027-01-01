@@ -1,0 +1,16 @@
+pkgbase = kolimi-desktop-bin
+	pkgdesc = Kolimi desktop client: modern native Rust UI for self-hosted files and sync (prebuilt)
+	pkgver = 0.8.6
+	pkgrel = 1
+	url = https://github.com/chaitanyayeleti/kolimi
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	depends = gtk4>=4.14
+	provides = kolimi-desktop
+	conflicts = kolimi-desktop
+	options = !strip
+	options = !debug
+	source_x86_64 = Kolimi-linux-x86_64-0.8.6.tar.gz::https://github.com/chaitanyayeleti/kolimi/releases/download/desktop-v0.8.6/Kolimi-linux-x86_64.tar.gz
+	sha256sums_x86_64 = b215b7150efb23cb8805305be76824349b94e48192815057f32ca6d96c5d8e1e
+
+pkgname = kolimi-desktop-bin
