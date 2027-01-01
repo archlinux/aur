@@ -3,7 +3,7 @@
 pkgname=gmpublished-bin
 _pkgname=gmpublished
 _github_repo='charles-mills/gmpublished'
-pkgver=0.3.0
+pkgver=0.3.1
 _release_tag="v${pkgver}"
 pkgrel=1
 pkgdesc="Native Workshop publishing and addon inspection utility for Garry's Mod"
@@ -39,10 +39,10 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source=(
-  "${_pkgname}-${pkgver}-${CARCH}-linux.zip::\
-${url}/releases/download/${_release_tag}/${_pkgname}-${pkgver}-${CARCH}-linux.zip"
+  "${_pkgname}-${pkgver}-${CARCH}-linux.tar.xz::\
+${url}/releases/download/${_release_tag}/${_pkgname}-${pkgver}-${CARCH}-linux.tar.xz"
 )
-sha256sums=('84918df781bfba8a3142db3b8fba757e9a1b1ee6496840d75870e2f66ed6445e')
+sha256sums=('a8fad241c83a21de221b40479172ccef9c483beb96536b129d9e5cc1bc518a07')
 
 check() {
   desktop-file-validate "${srcdir}/share/applications/${_pkgname}.desktop"

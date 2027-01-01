@@ -1,6 +1,6 @@
 pkgbase = gmpublished-bin
 	pkgdesc = Native Workshop publishing and addon inspection utility for Garry's Mod
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/charles-mills/gmpublished
 	arch = x86_64
@@ -26,11 +26,11 @@ pkgbase = gmpublished-bin
 	optdepends = vulkan-driver: hardware-accelerated rendering; falls back to the OpenGL backend without one
 	optdepends = xdg-desktop-portal: required for open/save dialogs, with a backend such as xdg-desktop-portal-gtk
 	optdepends = xdg-utils: open files and folders in the file manager
-	provides = gmpublished=0.3.0
+	provides = gmpublished=0.3.1
 	conflicts = gmpublished
 	options = !strip
 	options = !debug
-	source = gmpublished-0.3.0-x86_64-linux.zip::https://github.com/charles-mills/gmpublished/releases/download/v0.3.0/gmpublished-0.3.0-x86_64-linux.zip
-	sha256sums = 84918df781bfba8a3142db3b8fba757e9a1b1ee6496840d75870e2f66ed6445e
+	source = gmpublished-0.3.1-x86_64-linux.tar.xz::https://github.com/charles-mills/gmpublished/releases/download/v0.3.1/gmpublished-0.3.1-x86_64-linux.tar.xz
+	sha256sums = a8fad241c83a21de221b40479172ccef9c483beb96536b129d9e5cc1bc518a07
 
 pkgname = gmpublished-bin
