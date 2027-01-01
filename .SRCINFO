@@ -1,6 +1,6 @@
 pkgbase = querymoon-bin
 	pkgdesc = Database client with an embedded Neovim
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/bomgar/querymoon
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = querymoon-bin
 	conflicts = querymoon
 	options = !debug
 	options = !strip
-	source = querymoon_0.5.0_amd64.deb::https://github.com/bomgar/querymoon/releases/download/v0.5.0/querymoon_0.5.0_amd64.deb
-	sha256sums = cbfa0aca645200db4cf9cbf425a8371f3f3c7cb027ddb2b2646eeb8614268302
+	source = querymoon_0.6.0_amd64.deb::https://github.com/bomgar/querymoon/releases/download/v0.6.0/querymoon_0.6.0_amd64.deb
+	sha256sums = 6696dac8cebfcda5679e276ee0bb199d3487e2870f15d417076a64e824bf40b7
 
 pkgname = querymoon-bin
