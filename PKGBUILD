@@ -5,7 +5,7 @@
 
 pkgname=studyplan-git
 # Placeholder only: pkgver() computes the real version on every build.
-pkgver=0.1.0.r12.gb227a33
+pkgver=0.1.0.r6.gecc01b4
 pkgrel=1
 pkgdesc='Turn YouTube course playlists into a daily study to-do list, with a terminal UI'
 arch=('x86_64' 'aarch64')
