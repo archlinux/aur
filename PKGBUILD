@@ -3,7 +3,7 @@
 _pkgname=gpu-usage-waybar
 pkgname=${_pkgname}-git
 pkgver=0.1.26.r68.geb1f7b2
-pkgrel=1
+pkgrel=2
 pkgdesc='A tool to display GPU usage in Waybar'
 arch=('i686' 'x86_64')
 url="https://github.com/PolpOnline/gpu-usage-waybar"

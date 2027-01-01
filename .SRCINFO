@@ -1,7 +1,7 @@
 pkgbase = gpu-usage-waybar-git
 	pkgdesc = A tool to display GPU usage in Waybar
 	pkgver = 0.1.26.r68.geb1f7b2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/PolpOnline/gpu-usage-waybar
 	arch = i686
 	arch = x86_64
