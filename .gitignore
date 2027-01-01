@@ -1,0 +1,7 @@
+pkg/
+src/
+*.pkg.tar.zst
+*.tar.zst
+*.tar.gz
+t1000-bin/
+.envrc
