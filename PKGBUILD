@@ -1,12 +1,12 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=tourist-trophy-rspec-bin
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Native reimplementation of Tourist Trophy with the R-Spec menu and online battles, using your own disc image'
 arch=('x86_64')
 url='https://github.com/sxdot/Tourist-Trophy-R-Spec'
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'zlib' 'hicolor-icon-theme' 'vulkan-icd-loader'
+depends=('glibc' 'gcc-libs' 'curl' 'zlib' 'hicolor-icon-theme' 'vulkan-icd-loader'
          'libglvnd' 'libx11' 'libxext' 'libxkbcommon')
 optdepends=('vulkan-driver: Vulkan rendering'
             'mesa: OpenGL ES rendering on Mesa-supported GPUs'
@@ -19,7 +19,7 @@ provides=('tourist-trophy-rspec')
 conflicts=('tourist-trophy-rspec')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}-${arch[0]}.tar.gz::${url}/releases/download/v${pkgver}/tt-rspec-linux-${arch[0]}.tar.gz")
-sha256sums=('0c2cbc9c2a703a95c2a6b3b6bd19ac1def9106d983d9a93f81240882f294d270')
+sha256sums=('1e1fca84a7011f9bc5b87464226ee49e6ec4d66cf79c23f84a3eac6d76814141')
 
 package() {
   cd "${srcdir}/tt-rspec-${pkgver}-linux-${arch[0]}"

@@ -1,12 +1,13 @@
 pkgbase = tourist-trophy-rspec-bin
 	pkgdesc = Native reimplementation of Tourist Trophy with the R-Spec menu and online battles, using your own disc image
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/sxdot/Tourist-Trophy-R-Spec
 	arch = x86_64
 	license = MIT
 	depends = glibc
 	depends = gcc-libs
+	depends = curl
 	depends = zlib
 	depends = hicolor-icon-theme
 	depends = vulkan-icd-loader
@@ -25,7 +26,7 @@ pkgbase = tourist-trophy-rspec-bin
 	conflicts = tourist-trophy-rspec
 	options = !strip
 	options = !debug
-	source = tourist-trophy-rspec-bin-1.0.0-x86_64.tar.gz::https://github.com/sxdot/Tourist-Trophy-R-Spec/releases/download/v1.0.0/tt-rspec-linux-x86_64.tar.gz
-	sha256sums = 0c2cbc9c2a703a95c2a6b3b6bd19ac1def9106d983d9a93f81240882f294d270
+	source = tourist-trophy-rspec-bin-1.1.0-x86_64.tar.gz::https://github.com/sxdot/Tourist-Trophy-R-Spec/releases/download/v1.1.0/tt-rspec-linux-x86_64.tar.gz
+	sha256sums = 1e1fca84a7011f9bc5b87464226ee49e6ec4d66cf79c23f84a3eac6d76814141
 
 pkgname = tourist-trophy-rspec-bin
