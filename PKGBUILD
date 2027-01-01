@@ -1,6 +1,6 @@
 # Maintainer: Keith Vassallo <keith@vassallo.cloud>
 pkgname=smart-dnd
-pkgver=0.1.2
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Automated Do Not Disturb based on schedules and calendar events for Linux desktops"
 arch=('any')
@@ -22,10 +22,11 @@ optdepends=(
     'caelestia-cli: control Caelestia shell notifications'
     'swaync: control SwayNotificationCenter'
     'dunst: control Dunst'
+    'noctalia: control Noctalia shell notifications'
 )
 conflicts=('smart-dnd-git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('04e9ea53e8a0913a2c107e08ffaebca68a61cb3cf2c5dc66a7bc0a2a3fd510c2')
+sha256sums=('2e0f4e49646227b527ccd8037df504652a09744864f9a358a81fef324447aec6')
 
 build() {
     cd "${srcdir}/smart-dnd-linux-${pkgver}"
