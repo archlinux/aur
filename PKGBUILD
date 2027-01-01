@@ -2,7 +2,7 @@
 # Contributor: Bachitter Chahal <bachitterch@pm.me>
 
 pkgname=pscale-cli
-pkgver=0.298.0
+pkgver=0.367.0
 pkgrel=1
 pkgdesc='PlanetScale CLI client'
 arch=(x86_64)
@@ -13,7 +13,7 @@ makedepends=(go staticcheck)
 provides=(pscale)
 conflicts=(pscale)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/planetscale/cli/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4472d171c35b7f94f3fbcf0423b4132989bc4a1250a899b5504ea205bebea7c6')
+sha256sums=('7d5ee0fdd77a0157219f8b490cd57cf1617bf2e073cf010c5a1249c0001f51e3')
 
 build() {
   cd "cli-${pkgver}/cmd/pscale"
