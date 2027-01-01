@@ -1,6 +1,6 @@
 pkgbase = gefach-dockapp-gfinfo
 	pkgdesc = Window Maker-style network interface monitor dockapp for Gefach
-	pkgver = 1.0.21
+	pkgver = 1.0.23
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/Gefach
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gefach-dockapp-gfinfo
 	makedepends = rust
 	depends = gefach
 	options = !lto
-	source = gefach-dockapp-gfinfo-1.0.21.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.21.tar.gz
-	sha256sums = 1fb436f6f0fd01e65ba67fe9e3c7a878648d83ccce8db193fcdc08d3cb97fed3
+	source = gefach-dockapp-gfinfo-1.0.23.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.23.tar.gz
+	sha256sums = e2c3a5e1f7f3b5c405741a6b129dcbfd0c9497755c50cac2a78f660a0c194ccc
 
 pkgname = gefach-dockapp-gfinfo
