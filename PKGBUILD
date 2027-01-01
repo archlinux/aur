@@ -7,8 +7,8 @@
 
 pkgbase=ddccontrol
 pkgname=(ddccontrol gddccontrol)
-pkgver=3.4.1
-pkgrel=2
+pkgver=3.5.0
+pkgrel=1
 pkgdesc="DDCcontrol is a software used to control monitor parameters, like brightness, contrast, RGB color levels and others"
 arch=('i686' 'x86_64')
 url="https://github.com/ddccontrol/ddccontrol"
@@ -17,7 +17,7 @@ depends=('ddccontrol-db' 'libxml2' 'glib2')
 makedepends=('gtk3' 'intltool' 'glib2-devel' 'rust')
 source=("$pkgbase-$pkgver.tar.gz::https://github.com/ddccontrol/ddccontrol/releases/download/${pkgver}/ddccontrol-${pkgver}-vendor.tar.gz")
 options=('!libtool')
-sha512sums=('a5ed61c426e5269d4a6343f3740a13d68bc7b81ec976c9e2907b80e6d9263e36688475e735ed5e72919fe9caee22d94052876a07efa7f3c67bb196ee52c9632e')
+sha512sums=('bea72edc9b6369b740883736e609c26d8bd0003bad666a208185bb73595c8aaebe9c8a2ee772f4cfef303080e31897ce4c2208cbd2f0445386800287e61b581f')
 
 prepare() {
 	cd "${srcdir}"/${pkgbase}-${pkgver}
