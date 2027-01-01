@@ -1,6 +1,6 @@
 pkgbase = ship162-bin
 	pkgdesc = Decode and demodulate AIS data in Rust
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/xoolive/ship162
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = ship162-bin
 	license = MIT
 	provides = ship162
 	conflicts = ship162
-	source_x86_64 = ship162-0.3.0-x86_64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/ship162/releases/download/v0.3.0/ship162-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 2aabe982a58d387b25c8a49edbeaee6a53d79a9178967c84618c98127dde7a8f
-	source_aarch64 = ship162-0.3.0-aarch64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/ship162/releases/download/v0.3.0/ship162-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 48d62c7912d4116af9606d01150d875e5b5b6d9d710dfe42a9947e011b3b7bcb
+	source_x86_64 = ship162-0.4.0-x86_64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/ship162/releases/download/v0.4.0/ship162-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 2a40a60a85d42fd3bc6e306d84ebc12d86ed1ada64e9b088119137da0d042c65
+	source_aarch64 = ship162-0.4.0-aarch64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/ship162/releases/download/v0.4.0/ship162-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = c5ed49f1cf85c3139d57a25d42d8e7b2fb59b9350605e53af2e4526c2930216a
 
 pkgname = ship162-bin
