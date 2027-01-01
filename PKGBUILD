@@ -1,15 +1,18 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=subjack-bin
 pkgver=3.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Subdomain takeover tool written in Go'
 arch=('x86_64' 'aarch64')
 url='https://github.com/haccer/subjack'
-license=('Apache-2.0')
+license=('MIT')
 depends=('glibc')
 provides=('subjack')
 conflicts=('subjack')
 options=('!debug')
+
+source=("LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE")
+sha256sums=('13d8869e02686cd7a82552e6a5aeb7caa7973cc10d0aab92e0c173a2f53673e9')
 
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/subjack-linux-amd64")
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/subjack-linux-arm64")
@@ -23,4 +26,5 @@ latestver() {
 
 package() {
     install -Dm755 "${pkgname%-bin}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/subjack"
+    install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
