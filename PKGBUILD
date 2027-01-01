@@ -8,7 +8,20 @@ pkgdesc="Flow-Tube Desktop App"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Flow-Tube/Flow-Desktop"
 license=('GPL-3.0-only')
-depends=()
+depends=(
+    'libgcc'
+    'gdk-pixbuf2'
+    'nodejs'
+    'gtk3'
+    'hicolor-icon-theme'
+    'glibc'
+    'libsoup3'
+    'cairo'
+    'dbus'
+    'webkit2gtk-4.1'
+    'libgcc'
+    'glib2'
+)
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source_x86_64=("$pkgname-$pkgver-x86-64::$url/releases/download/v${_pkgver}/Flow_${_pkgver}_linux_x86_64.rpm")
