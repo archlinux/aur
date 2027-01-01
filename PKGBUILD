@@ -3,7 +3,7 @@
 # Contributor:
 
 pkgname=treedome-bin
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="A local-first, encrypted, note taking application with tree-like structures, all written and saved in markdown"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon
 options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source=("https://codeberg.org/solver-orgz/treedome/releases/download/"${pkgver}"/treedome_"${pkgver}"_amd64.deb")
-sha512sums=('14b1c31d8ea42db5bb9783f47efff7294c9c88c0ac00fe410900d08c80fb1aae9ed8d3dea50667eae1f80eaec83e23513b298dd65f54e3f9ed9bcc4fcc9f2fdd')
+sha512sums=('717070d05fb1d9438d30782db5bfe231b54cb34a9e4b7c312c62e69ff24e8df7cbc9174db274756a5a9708c3c53d056ba032da09b4cadfd5b1350d50f7a4274d')
 
 package(){
 
