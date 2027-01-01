@@ -6,7 +6,7 @@ _appname=${_gitname//-/}
 pkgname=${_appname}-bin
 pkgdesc="Lightweight cross-platform memory visualizer tool"
 
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,9 +27,9 @@ options=(!strip)
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
-sha256sums=('457ca8576f786824b3d65a4010eb319041f9bd8bffac78ed5490bd5b822d61a6'
+sha256sums=('6dfc977fce1863c8291ce3650bf529a065b101d7f6339f740433daa802d9ef70'
             '019f7f5848f43d6afb179ac038dc41eb208a83caa10db821b1fb097b1ed6f1bd')
-sha256sums_x86_64=('9806ae8788b076babc01f5df9212c7cfa244fc3fd3a8806904e67be0061cb60c')
+sha256sums_x86_64=('926a73e4d842ed1671e2abe7d0a9f7d94a3e68b7ccd6c31bea7e09ff2b22dc26')
 
 
 package() {
