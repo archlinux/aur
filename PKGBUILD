@@ -2,7 +2,7 @@
 
 pkgname='noita_proxy'
 pkgver=1.6.8
-pkgrel=1
+pkgrel=2
 pkgdesc='Noita Entangled Worlds mod'
 url='https://github.com/IntQuant/noita_entangled_worlds'
 arch=('x86_64')
@@ -10,6 +10,7 @@ license=(
     'MIT'
     'Apache-2.0'
 )
+
 depends=(
     'sh'
     'alsa-lib'
@@ -24,8 +25,9 @@ checkdepends=(
     'cargo'
     'desktop-file-utils'
 )
+
 source=(
-    "$pkgname-$pkgver::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+    "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
     "noita_proxy.desktop"
 )
 sha256sums=('cf49762fdf63b590bd4fd22ce92bc3f68cf2a185b7920e2436b92a8480a629b1'
