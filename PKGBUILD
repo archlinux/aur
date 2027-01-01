@@ -8,15 +8,15 @@
 pkgname=hermes-agent-desktop
 _pkgname=hermes-desktop          # /usr/bin launcher name (AUR convention, lowercase)
 _upstream=Hermes                 # productName + executableName
-_pkgver_tag=v1.1.2
-_commit=d8778557d325ba4ad5c7da02ec9717c7e7b72e66
+_pkgver_tag=v1.1.3
+_commit=2973acab88a1580343b65a9811748f0c3e14840f
 # Arch's Electron runtime: the major upstream locks, or a newer one. prepare()
 # stops when upstream locks a newer major and points the launcher and its
 # test at this one.
 _electron=electron44
 # pm's pnpm pin (pm/lock.json); prepare() stops when it moves.
 _pnpmver=12.15.0
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=1
 pkgdesc="Desktop UI for Hermes Agent (chat, voice, files, settings)"
 arch=('x86_64')
@@ -52,8 +52,8 @@ source=(
   'launcher.test.cjs'
 )
 # Run updpkgsums after editing a local file.
-sha256sums=('286541abb2def8b508cc7b0e795efe30412b5e907cb4fb608f2a2d6c79ec908e'
-            '18ee62e959e3e3a806869861a45959da7aa9dcad99d080f7c028f912cff23c07'
+sha256sums=('25c3f3da5e763a0a825aeac10a0d29e1af77e8dea3b805bcd2371da10a0749b3'
+            '10a0fb30a07030a2b531df6fb529b12786eb8918ab1c957b7cb9c4b6339f9940'
             '412ad7b2b6bc5149a8d236ad2cb9be54d2ac0ab78dbd3c8e16deb4f4e683713f'
             'ac4077eb2846f90d36858c69d8fe99988606caa0059e85a9606273bb7bc29077'
             '06182fa2bbe81b62f28cacc8f5d6132875bd9e52cd0fdc43e5cc49686380c2a5'
