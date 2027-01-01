@@ -2,8 +2,8 @@
 # Maintainer: AlphaJack <alphajack at tuta dot io>
 
 pkgname="jailer"
-pkgver=17.3.5
-pkgrel=2
+pkgver=17.3.6
+pkgrel=1
 pkgdesc="Database Subsetting and Relational Data Browsing Tool"
 
 url="https://github.com/Wisser/Jailer"
@@ -13,7 +13,7 @@ arch=("x86_64")
 depends=("glibc" "libstdc++" "java-runtime" "libxi" "libxtst" "harfbuzz" "freetype2" "alsa-lib" "libpng" "libxext" "bash" "giflib" "libjpeg-turbo" "libx11" "libxrender" "lcms2" "zlib")
 
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/jailer-database-tools_${pkgver}-x64.deb")
-b2sums=('d696e2b8f3244ae811d71a477a16aa7448433fb29644932941913aea82ed23e5cdc7b84d6433bbdb8688b34c37fa40b8cd96e17edd71445c87b10c33995db1ba')
+b2sums=('b34657136c0d5326c42db3162f1677ebac969f9e7754d6134b73b25f3abf61dbaa83b1a98d4a4a1d098cc191da1d5593401c60e85760f8c07ae4d8ada9bc7b35')
 
 prepare(){
  tar -xf "data.tar.zst"

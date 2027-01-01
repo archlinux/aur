@@ -1,7 +1,7 @@
 pkgbase = jailer
 	pkgdesc = Database Subsetting and Relational Data Browsing Tool
-	pkgver = 17.3.5
-	pkgrel = 2
+	pkgver = 17.3.6
+	pkgrel = 1
 	url = https://github.com/Wisser/Jailer
 	arch = x86_64
 	license = Apache-2.0
@@ -22,7 +22,7 @@ pkgbase = jailer
 	depends = libxrender
 	depends = lcms2
 	depends = zlib
-	source = jailer-17.3.5.deb::https://github.com/Wisser/Jailer/releases/download/v17.3.5/jailer-database-tools_17.3.5-x64.deb
-	b2sums = d696e2b8f3244ae811d71a477a16aa7448433fb29644932941913aea82ed23e5cdc7b84d6433bbdb8688b34c37fa40b8cd96e17edd71445c87b10c33995db1ba
+	source = jailer-17.3.6.deb::https://github.com/Wisser/Jailer/releases/download/v17.3.6/jailer-database-tools_17.3.6-x64.deb
+	b2sums = b34657136c0d5326c42db3162f1677ebac969f9e7754d6134b73b25f3abf61dbaa83b1a98d4a4a1d098cc191da1d5593401c60e85760f8c07ae4d8ada9bc7b35
 
 pkgname = jailer
