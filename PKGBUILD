@@ -2,7 +2,7 @@
 
 pkgname=nodejs-sword-interface
 _npmname=${pkgname/js}
-pkgver=0.235.0
+pkgver=1.0.142
 pkgrel=1
 pkgdesc='Javascript (N-API) interface to SWORD library'
 arch=(x86_64)
@@ -17,7 +17,7 @@ makedepends=(jq
              sword)
 _archive="$_npmname-$pkgver"
 source=("$_archive.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('117cdebb7de90c8a0edbe30ea53163653b098b0fc434021c68a85a6c7121969f')
+sha256sums=('f6b2bd447082b33971605e9eba7cb13d94a58773a733f3c3ab841135aff3709b')
 
 prepare() {
 	cd "$_archive"
