@@ -6,7 +6,7 @@
 # aur.archlinux.org/ojo.git. Don't hand-edit pkgver/sha256sums here --
 # edit the placeholders and let CI fill them in.
 pkgname=ojo
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Security scanner for dependencies, secrets, misconfiguration, and code"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ makedepends=('go')
 provides=('ojo')
 conflicts=('ojo-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/colibrisec/ojo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d0fbf2fe483992199e61930b3503c21f21af5de75f8d9f698e343fe2da53df28')
+sha256sums=('31c721f08115e5e61fd78161800c86fa6fa51a039877ec00e6ddd775f7c89ecb')
 
 build() {
   cd "$pkgname-$pkgver"
