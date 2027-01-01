@@ -3,7 +3,7 @@
 # Please propose changes there: the next release replaces this file.
 
 pkgname=rustycrew-desktop-bin
-pkgver=0.4.5
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Run Claude Code, Codex and other coding agents in a desktop window'
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ source_x86_64=("$url/releases/download/v$pkgver/rustycrew-desktop-v$pkgver-x86_6
 source_aarch64=("$url/releases/download/v$pkgver/rustycrew-desktop-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('4ad2691d04040ad49820deb96c309a21b1ee2cb3dc7a911e386939ab33818d7d'
             'c5faac8e5a3338dfa160867152c3778b496efa2a258358560b8734012c96d863')
-sha256sums_x86_64=('9819d271f45d810afa3c523cd81f3126ea689cc85ea7fe6f5b1be6f35ac2708a')
-sha256sums_aarch64=('1c4a9c0183835fdfe8a2a60feddf78869de1e8e7035f675ea29048016ae36afc')
+sha256sums_x86_64=('d95aa9c04e1e9a2d0af6557ae791795cdd06f17f786cdba633faf6b2c98458ae')
+sha256sums_aarch64=('c1893083f01a7edb05208221eb98c81be400a7fda8d24e34430d944b3227c8ec')
 
 package() {
   install -Dm644 io.github.turoyt.RustyCrew.desktop -t "$pkgdir/usr/share/applications"
