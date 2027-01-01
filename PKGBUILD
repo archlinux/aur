@@ -1,7 +1,7 @@
 #!/bin/sh
 # Maintainer: Aidan Timson (Timmo) <aidan@timmo.dev>
 pkgname=context-bin
-pkgver=2.0.0
+pkgver=2.0.1
 epoch=1
 pkgrel=1
 pkgdesc="Standalone CLI and MCP server for deterministic repository context (prebuilt binary)"
@@ -16,8 +16,8 @@ source=('context.bash' 'context.fish' '_context' 'LICENSE')
 source_x86_64=("context-${pkgver}-linux-${CARCH}.tar.gz::$url/releases/download/${pkgver}/context-${pkgver}-linux-${CARCH}.tar.gz")
 source_aarch64=("context-${pkgver}-linux-${CARCH}.tar.gz::$url/releases/download/${pkgver}/context-${pkgver}-linux-${CARCH}.tar.gz")
 sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
-sha256sums_x86_64=('181ce6cebdaf625811e0854839bc53e783565a94a270fe462dbae587b123fe0e')
-sha256sums_aarch64=('6a0b69c04f3a4805ce0ddf2cff69b516409b39729d5b0899a2da5ed7fa7e8905')
+sha256sums_x86_64=('3fe6ec1f8997534bc813be4400218f2107dd89b3c7acf4a733cc25d9289cec88')
+sha256sums_aarch64=('081238788d0824f832bfc06ab5ab77c27aaef3e37d989e0d5db88e963b00c0e4')
 
 package() {
   install -Dm755 context "$pkgdir/usr/bin/context"

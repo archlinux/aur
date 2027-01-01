@@ -44,7 +44,7 @@ case $command in
       '--json[Emit the structured payload instead of text]' \
       '--plain[Disable ANSI styling in text output]' \
       '(-h --help)'{-h,--help}'[Show this help message]' \
-      '1:Directory to scan (default\: current working directory):_files'
+      '1:Directory to scan (default\: current working directory):_files -/'
     ;;
   mcp)
     _arguments -S \
