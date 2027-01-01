@@ -1,0 +1,31 @@
+post_install() {
+  cat <<'MSG'
+==> Route the RemoteDesktop portal to this backend by adding this line to the
+    [preferred] section of ~/.config/xdg-desktop-portal/niri-portals.conf:
+
+      org.freedesktop.impl.portal.RemoteDesktop=niri-kdeconnect;
+
+    If that file does not exist, first copy it from
+    /usr/share/xdg-desktop-portal/niri-portals.conf
+
+==> Then restart the portal, followed by KDE Connect:
+
+      systemctl --user daemon-reload
+      systemctl --user restart xdg-desktop-portal.service
+      kquitapp6 kdeconnectd; sleep 1; kdeconnect-app
+
+==> There is no permission prompt: KDE Connect and Deskflow can inject input
+    as soon as the portal is routed here.
+MSG
+}
+
+post_upgrade() {
+  cat <<'MSG'
+==> Restart the backend, the portal, then KDE Connect to use the new version:
+
+      systemctl --user daemon-reload
+      systemctl --user stop niri-kdeconnect-portal.service
+      systemctl --user restart xdg-desktop-portal.service
+      kquitapp6 kdeconnectd; sleep 1; kdeconnect-app
+MSG
+}

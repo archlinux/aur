@@ -1,0 +1,28 @@
+pkgbase = niri-kdeconnect-fix-git
+	pkgdesc = RemoteDesktop portal backend for KDE Connect and Deskflow remote input on niri
+	pkgver = r1.3a23d7d
+	pkgrel = 1
+	url = https://github.com/risenburn/niri-kdeconnect-fix
+	install = niri-kdeconnect-fix.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	checkdepends = dbus
+	makedepends = cmake
+	makedepends = git
+	depends = glibc
+	depends = libei
+	depends = libgcc
+	depends = libstdc++
+	depends = libxkbcommon
+	depends = qt6-base
+	depends = wayland
+	depends = xdg-desktop-portal
+	optdepends = kdeconnect: control this machine from a phone
+	optdepends = deskflow: share a keyboard and mouse between machines
+	provides = niri-kdeconnect-fix=r1.3a23d7d
+	conflicts = niri-kdeconnect-fix
+	source = niri-kdeconnect-fix::git+https://github.com/risenburn/niri-kdeconnect-fix.git
+	b2sums = SKIP
+
+pkgname = niri-kdeconnect-fix-git
