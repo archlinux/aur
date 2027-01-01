@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=linux-tmpcleaner
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc='Systemd timer that deletes old /tmp entries while protecting files in use'
 arch=('any')
@@ -19,7 +19,7 @@ conflicts=('tmpcleaner')
 backup=('etc/tmpcleaner/tmpcleaner.conf')
 install='linux-tmpcleaner.install'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('f2fc5a3255abef09d18715468cba67447875502b05e8fd57f218e6a6d2e4214e9d297b578ecc603a8c72c2643f2f9a4e41b780410cc3cf618d815b3c5dbb9f72')
+b2sums=('8155247a782da4c4fd2b8ccc8ecaff927d9e0e1c005b2ac5c930c4ce749e6b3d0f2a6d8a04ee5ef089c1105ba2532cc27493b23903ba857720647a78c1a9054e')
 
 build() {
     cd "$srcdir/tmpCleaner-$pkgver"
@@ -37,7 +37,9 @@ package() {
     cd "$srcdir/tmpCleaner-$pkgver" || return 1
     local project_root src_root
     IFS= read -r -d '' project_root < <(realpath -ez .) || return 1
+    wait "$!" 2>/dev/null || :
     IFS= read -r -d '' src_root < <(realpath -ez -- "$srcdir") || return 1
+    wait "$!" 2>/dev/null || :
     if [[ "$project_root" != "$src_root" && "$project_root" != "${src_root%/}/"* ]]; then
         printf 'Source root %s resolves outside srcdir %s\n' "$project_root" "$src_root" >&2
         return 1
