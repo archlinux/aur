@@ -1,15 +1,15 @@
 # Maintainer: wingsummer <wing-summer@qq.com>
 
 pkgname=winggifeditor2
-pkgver=1.1.1
-pkgrel=2
+pkgver=2.0.0
+pkgrel=1
 pkgdesc='一个轻量的 Gif 编辑器 / A lightweight Gif Editor'
 url="https://github.com/Wing-summer/WingGifEditor2"
 
 arch=(x86_64 aarch64)
 license=(AGPL-3.0-only)
 
-depends=('qt6-base')
+depends=('qt6-base' 'qt6-svg')
 makedepends=('git' 'cmake' 'gcc' 'clang' 'qt6-tools' 'qt6-translations')
 optdepends=('qt6-translations: translations')
 source=("git+$url.git#tag=v$pkgver")
@@ -52,7 +52,7 @@ package() {
     mkdir -p "$_optdir"
     install -Dm755 build/WingGifEditor2 "$_optdir/WingGifEditor2"
 
-    cp -a "$_mkinst/images" "build/lang" "$_optdir/"
+    cp -a "$_mkinst/images" "$_optdir/"
 
     for _f in LICENSE authorband.svg licenseband.svg screenshot.png README.md images/author.jpg; do
         install -Dm644 "$srcdir/WingGifEditor2/${_f}" "$_optdir/${_f##*/}"

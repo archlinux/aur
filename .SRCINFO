@@ -1,7 +1,7 @@
 pkgbase = winggifeditor2
 	pkgdesc = 一个轻量的 Gif 编辑器 / A lightweight Gif Editor
-	pkgver = 1.1.1
-	pkgrel = 2
+	pkgver = 2.0.0
+	pkgrel = 1
 	url = https://github.com/Wing-summer/WingGifEditor2
 	arch = x86_64
 	arch = aarch64
@@ -13,8 +13,9 @@ pkgbase = winggifeditor2
 	makedepends = qt6-tools
 	makedepends = qt6-translations
 	depends = qt6-base
+	depends = qt6-svg
 	optdepends = qt6-translations: translations
-	source = git+https://github.com/Wing-summer/WingGifEditor2.git#tag=v1.1.1
+	source = git+https://github.com/Wing-summer/WingGifEditor2.git#tag=v2.0.0
 	sha256sums = SKIP
 
 pkgname = winggifeditor2
