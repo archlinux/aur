@@ -1,6 +1,6 @@
 pkgbase = animoe-bin
 	pkgdesc = Native desktop client for AniList
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/CosmicPredator/AniMoe
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = animoe-bin
 	depends = hicolor-icon-theme
 	depends = desktop-file-utils
 	options = !strip
-	source_x86_64 = animoe-bin-0.1.1-x86_64.tar.gz::https://github.com/CosmicPredator/AniMoe/releases/download/v0.1.1/AniMoe-0.1.1-linux-x64.tar.gz
-	source_aarch64 = animoe-bin-0.1.1-aarch64.tar.gz::https://github.com/CosmicPredator/AniMoe/releases/download/v0.1.1/AniMoe-0.1.1-linux-arm64.tar.gz
-	sha256sums_x86_64 = 38b1e015f2f18acacd1483a68d914246252114d8cef4541f13d24c9cbf630fd5
-	sha256sums_aarch64 = da47a271fd128db8557661e49011955b62bb606c19d8170931fcfeef411c24e3
+	source_x86_64 = animoe-bin-0.1.2-x86_64.tar.gz::https://github.com/CosmicPredator/AniMoe/releases/download/v0.1.2/AniMoe-0.1.2-linux-x64.tar.gz
+	source_aarch64 = animoe-bin-0.1.2-aarch64.tar.gz::https://github.com/CosmicPredator/AniMoe/releases/download/v0.1.2/AniMoe-0.1.2-linux-arm64.tar.gz
+	sha256sums_x86_64 = 553244bba96e444f5c52cb14e495ae295cb35a1146641b4128c3f1db3da71262
+	sha256sums_aarch64 = 3e5addf8ad685f8934b156126b97de16c788c8ae096a3fbf5d5d74b5c7728f80
 
 pkgname = animoe-bin
