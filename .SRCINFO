@@ -1,6 +1,6 @@
 pkgbase = lyrics-overlay-xesam-astext
 	pkgdesc = MPRIS xesam:asText 歌词的 Wayland 悬浮显示端（layer-shell 悬浮歌词）
-	pkgver = 1.0
+	pkgver = 1.1
 	pkgrel = 1
 	url = https://github.com/aura-deak/lyrics-overlay-xesam-asText
 	arch = any
@@ -10,8 +10,8 @@ pkgbase = lyrics-overlay-xesam-astext
 	depends = python-cairo
 	depends = gtk4
 	depends = gtk4-layer-shell
-	depends = python-dbus
-	source = lyrics-overlay-xesam-asText-1.0.tar.gz::https://github.com/aura-deak/lyrics-overlay-xesam-asText/archive/refs/tags/v1.0.tar.gz
-	sha256sums = 397c71f1e44f7b5a0866fd1eeb5bb16945934d1fa39a1372e35bc8f0d0100dfb
+	depends = libayatana-appindicator
+	source = lyrics-overlay-xesam-asText-1.1.tar.gz::https://github.com/aura-deak/lyrics-overlay-xesam-asText/archive/refs/tags/v1.1.tar.gz
+	sha256sums = 4a6805f8c09511d305b77bf60a09de3b88918c3aed9d4d03ca76ccb04cb4fbd3
 
 pkgname = lyrics-overlay-xesam-astext

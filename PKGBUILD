@@ -3,7 +3,7 @@
 # 上游项目名（GitHub repo / 安装路径 / 启动器）仍为 lyrics-overlay-xesam-asText。
 pkgname=lyrics-overlay-xesam-astext
 _pkgname=lyrics-overlay-xesam-asText
-pkgver=1.0
+pkgver=1.1
 pkgrel=1
 pkgdesc="MPRIS xesam:asText 歌词的 Wayland 悬浮显示端（layer-shell 悬浮歌词）"
 arch=("any")
@@ -15,10 +15,10 @@ depends=(
     "python-cairo"
     "gtk4"
     "gtk4-layer-shell"
-    "python-dbus"
+    "libayatana-appindicator"
 )
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/aura-deak/$_pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('397c71f1e44f7b5a0866fd1eeb5bb16945934d1fa39a1372e35bc8f0d0100dfb')
+sha256sums=('4a6805f8c09511d305b77bf60a09de3b88918c3aed9d4d03ca76ccb04cb4fbd3')
 
 package() {
     cd "$srcdir/$_pkgname-$pkgver"
@@ -26,7 +26,7 @@ package() {
     # 启动器与实现包
     install -Dm755 "$_pkgname" \
         "$pkgdir/usr/bin/$_pkgname"
-    install -d "$pkgdir/usr/lib/$_pkgname"
+    install -d "$pkgdir/usr/lib/$_pkgname/lyrics_overlay"
     cp -a lyrics_overlay/*.py "$pkgdir/usr/lib/$_pkgname/lyrics_overlay/"
     install -Dm644 lyrics_overlay/__init__.py \
         "$pkgdir/usr/lib/$_pkgname/lyrics_overlay/__init__.py"
@@ -35,6 +35,10 @@ package() {
     if [ -f tray_icons.py ]; then
         install -Dm644 tray_icons.py "$pkgdir/usr/lib/$_pkgname/tray_icons.py"
     fi
+
+    # 桌面入口（启动菜单）
+    install -Dm644 data/lyrics-overlay-xesam-asText.desktop \
+        "$pkgdir/usr/share/applications/lyrics-overlay-xesam-asText.desktop"
 
     # 图标与文档
     install -Dm644 icons/icon128.png \
