@@ -2,8 +2,8 @@
 
 pkgname=pi-desktop-beta-bin
 _pkgname=pi-desktop
-_tagver=0.26.0-beta.2
-pkgver=0.26.0beta.2
+_tagver=0.26.0-beta.7
+pkgver=0.26.0beta.7
 pkgrel=1
 pkgdesc="Local-first AI coding agent desktop: Electron + Rust host core + pi Agent Harness + user-installable plugins (pre-release)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/v${_t
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.deb::${url}/releases/download/v${_tagver}/${_pkgname}_${_tagver}_arm64.deb")
 noextract=("${_pkgname}-${pkgver}-x86_64.deb" "${_pkgname}-${pkgver}-aarch64.deb")
 sha256sums=('e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118')
-sha256sums_x86_64=('c2bd90c3a176cc03f6f2a09d8e22c394ff9f1b0283cfd53e787936ee7dec5e01')
-sha256sums_aarch64=('e26ab6c408a6876f3c37f0aa6963c449415dde5c3b67b16d2d0f2fff8e6becde')
+sha256sums_x86_64=('1903412b097bc4f255aa4e6f82723f5a4e429551a618848b85bceb98de141195')
+sha256sums_aarch64=('f5d56951f214c1d4cf4f102a882cc48c7d21f5dbfd704ec668f4ba3bad38ce7a')
 
 prepare() {
   mkdir -p deb
