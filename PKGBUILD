@@ -1,6 +1,6 @@
 # Maintainer: Ron Brand <ronb1964@gmail.com>
 pkgname=tuxtalk
-pkgver=0.29.0
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="Voice dictation for Linux: hold a key, talk, and your words are typed for you"
 arch=('any')
@@ -32,10 +32,18 @@ conflicts=('tuxtalk-appimage' 'talktype-appimage' 'talktype')
 # Removes the hotkey helper TuxTalk set up when the package goes, and says
 # to restart TuxTalk after an upgrade.
 install=tuxtalk.install
-source=("tuxtalk-${pkgver}.tar.gz::https://github.com/ronb1964/TuxTalk/archive/refs/tags/v${pkgver}.tar.gz")
-# Set from the tagged archive once the release's tag exists (makepkg -g);
-# the tag doesn't exist when pkgver is bumped.
-sha256sums=('78c655effa52ed07db23a4f32cd24c67597b399d6bdcb55609c76202ed30e867')
+# The voice detector's model isn't kept in TuxTalk's git: the address and
+# SHA256 in src/tuxtalk/audio/voice_detector.py.
+source=("tuxtalk-${pkgver}.tar.gz::https://github.com/ronb1964/TuxTalk/archive/refs/tags/v${pkgver}.tar.gz"
+        "silero_vad-5cd79456.onnx::https://github.com/snakers4/silero-vad/raw/5cd7945676eb32225748052e2e6a0580e4686a08/src/silero_vad/data/silero_vad_16k_op15.onnx")
+# The archive's is set once the release's tag exists (makepkg -g); the tag
+# doesn't exist when pkgver is bumped.
+sha256sums=('d52be69a1ba26895b9d1f7a9087c7fa156e8d1caf65d660a2c3780ff105f00a9'
+            '7ed98ddbad84ccac4cd0aeb3099049280713df825c610a8ed34543318f1b2c49')
+
+prepare() {
+    install -Dm644 silero_vad-5cd79456.onnx "TuxTalk-${pkgver}/src/tuxtalk/models/silero_vad.onnx"
+}
 
 build() {
     cd "TuxTalk-${pkgver}"
