@@ -6,7 +6,7 @@
 
 _pkgorg=git.nerdstuff.org/mipi
 pkgname=nerdic
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Lean desktop interface for Hyprland: bar, system menu and settings"
 arch=(
@@ -15,7 +15,7 @@ arch=(
 url="https://${_pkgorg}/${pkgname}/"
 license=(GPL-3.0-or-later)
 source=("${pkgname}-${pkgver}.tar.gz::https://${_pkgorg}/${pkgname}/archive/${pkgver}.tar.gz")
-sha256sums=('56c23c4de9a1b0baf466f58667733bc2130d3135c762f4eac71fa4032e53a7f5')
+sha256sums=('73233ea9d0ce0d102291de0817f2a1461a4a97c9c2e0475be1667795fd494060')
 depends=(
   adw-gtk-theme
   adwaita-fonts
