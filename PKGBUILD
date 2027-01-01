@@ -6,7 +6,7 @@
 # then - see "Releasing" in BUILDING.md.
 
 pkgname=foxtune-bin
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Open source ECU tuning for Speeduino and rusEFI'
 arch=('x86_64')
@@ -24,7 +24,7 @@ conflicts=('foxtune')
 # are no debug symbols to split out.
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/foxtune-linux-x64-$pkgver.tar.gz")
-sha256sums=('f83392f5d5efde9befeb00fbb3d25d6e06bf48116456768d0811f66bbefddf30')
+sha256sums=('e447f9efd29d368f4e88d488aec028ec7e189f0e0a6d6fca1fb9ffd1abcaca7d')
 
 package() {
   cd foxtune
