@@ -2,7 +2,7 @@
 
 _pkgname=Amethyst-Mod-Manager
 pkgname=amethyst-mod-manager
-pkgver=2.6.6
+pkgver=2.6.7
 pkgrel=1
 pkgdesc='A Linux native mod manager for a variety of games'
 arch=('any')
@@ -59,7 +59,7 @@ makedepends=(
     'meson'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ChrisDKN/Amethyst-Mod-Manager/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d2eb8b5e980d39118b0be06e71e8d88d72299ba2ef821d0606d1b1869d8ef42e')
+sha256sums=('88a615c4e5eba552965c312b62a39a3d3fc8f163efa67d9713286cb762f8b2b5')
 
 prepare() {
     cd "${_pkgname}-${pkgver}"
