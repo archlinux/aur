@@ -1,6 +1,6 @@
 pkgbase = atmosphera
 	pkgdesc = Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell
-	pkgver = 0.15.9
+	pkgver = 0.15.10
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/atmosphera
 	install = atmosphera.install
@@ -11,6 +11,7 @@ pkgbase = atmosphera
 	depends = qt6-configqml>=0.5.5
 	depends = qt6-mpvqml>=0.3.0
 	depends = qt6-imvqml>=0.1.10
+	depends = qt6-fioqml>=0.1.0
 	depends = qt6-pipewirespectrum
 	depends = qt6-xdgiconqml-git
 	depends = brightnessctl
@@ -45,7 +46,7 @@ pkgbase = atmosphera
 	provides = atmosphera
 	provides = xdg-desktop-portal-impl
 	conflicts = atmosphera-git
-	source = atmosphera-0.15.9.tar.gz::https://github.com/atmosphera-dev/atmosphera/archive/refs/tags/v0.15.9.tar.gz
-	sha256sums = 42b442d5b4f434078669c8f47b631a81c15726263fe61b47069596ec1404e2fe
+	source = atmosphera-0.15.10.tar.gz::https://github.com/atmosphera-dev/atmosphera/archive/refs/tags/v0.15.10.tar.gz
+	sha256sums = dc80b90f3a1a5d6b8580ff35b52d69c26dc5d8338697004a20d8cb59ade2e334
 
 pkgname = atmosphera

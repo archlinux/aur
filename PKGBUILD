@@ -1,7 +1,7 @@
 # Maintainer: Atmosphera App <atmosphera-app@proton.me>
 
 pkgname=atmosphera
-pkgver=0.15.9
+pkgver=0.15.10
 pkgrel=1
 _gitname="$pkgname-$pkgver"
 pkgdesc="Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell"
@@ -15,6 +15,7 @@ depends=(
   'qt6-configqml>=0.5.5'
   'qt6-mpvqml>=0.3.0'
   'qt6-imvqml>=0.1.10'
+  'qt6-fioqml>=0.1.0'
   'qt6-pipewirespectrum'
   'qt6-xdgiconqml-git'
   'brightnessctl'
@@ -53,7 +54,7 @@ provides=('atmosphera' 'xdg-desktop-portal-impl')
 conflicts=('atmosphera-git')
 install=atmosphera.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('42b442d5b4f434078669c8f47b631a81c15726263fe61b47069596ec1404e2fe')
+sha256sums=('dc80b90f3a1a5d6b8580ff35b52d69c26dc5d8338697004a20d8cb59ade2e334')
 
 package() {
   cd "$srcdir/$_gitname"
