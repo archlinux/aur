@@ -1,6 +1,6 @@
 pkgbase = kopuz-nightly
 	pkgdesc = A modern music player, built nightly from the latest development code
-	pkgver = 1.5.0_nightly.20270101
+	pkgver = 1.5.0_nightly.20270101.2
 	pkgrel = 1
 	url = https://kopuz.moe
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = kopuz-nightly
 	depends = freetype2
 	optdepends = ffmpeg: converting YouTube downloads to MP3, FLAC or WAV
 	options = !lto
-	source = kopuz-nightly-1.5.0-nightly.20270101.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v1.5.0-nightly.20270101/kopuz-1.5.0-nightly.20270101-src.tar.gz
-	sha256sums = d509d392c1db118a2e30e9da4ad3efe6e979b7c35a4b230753ccdbf73cc63fda
+	source = kopuz-nightly-1.5.0-nightly.20270101.2.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v1.5.0-nightly.20270101.2/kopuz-1.5.0-nightly.20270101.2-src.tar.gz
+	sha256sums = 584f1af0c47faafa32cf0a11508599d1b62c72ab30d75a7dfb78b75d3cdbef0e
 
 pkgname = kopuz-nightly
