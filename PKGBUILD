@@ -1,14 +1,14 @@
 # Maintainer: Milk Brewster - milkii on Freenode
 pkgname=phiola-git
 _pkgname=phiola
-pkgver=2.8.13.r0.gbdbcd5e
+pkgver=2.17.r0.g3eb4f34
 pkgrel=1
 pkgdesc="Fast audio player, recorder, converter and streaming server (fmedia successor)"
 arch=('x86_64')
 url="https://github.com/stsaz/phiola"
 license=('BSD-2-Clause')
 depends=('alsa-lib' 'dbus' 'gtk3' 'zstd' 'pulseaudio' 'jack2' 'libdeflate')
-makedepends=('git' 'lld' 'make' 'gcc' 'patch' 'dos2unix' 'curl' 'unzip' 'cmake')
+makedepends=('git' 'clang' 'lld' 'make' 'gcc' 'patch' 'dos2unix' 'curl' 'unzip' 'cmake')
 provides=('phiola' 'phiola-git')
 conflicts=('phiola' 'phiola-git')
 source=(
