@@ -1,13 +1,13 @@
 # Maintainer: Chien Wong <m@xv97.com>
 
 pkgname=kurocat
-pkgver=1.9.2
+pkgver=1.10.0
 pkgrel=1
 pkgdesc='Free open-source native desktop cat pet & OBS overlay'
 arch=('x86_64' 'aarch64')
 url='https://github.com/chanke17/KuroCat'
 license=('MIT')
-depends=('cairo' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libgcc'
+depends=('cairo' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libgcc'
          'libstdc++' 'libx11' 'libxi' 'pango')
 makedepends=('pkgconf')
 optdepends=('alsa-lib: sound output through ALSA'
@@ -17,8 +17,8 @@ conflicts=('kurocat-bin')
 provides=('kurocat')
 source=("KuroCat-cpp-${pkgver}.tar.gz::https://github.com/chanke17/KuroCat/archive/refs/tags/v${pkgver}.tar.gz"
         'disable-updates.patch')
-sha256sums=('5a74d91004ef13c1c7361408b28890d5b7bb5099a1b224e714f98c5b2ad81168'
-            'cf35647da3baac3abe50df8496bfc0ebcb612c5be3c23695ec9d00b0a1271d81')
+sha256sums=('5f9812deb26f450c02dbfe734368ca387404759a69cfb4ca54abf20a65e314ae'
+            'c8b5e7ce9b82fecaf93008ab3ef7bd3d9a2c578d8d8e11646965e57bf989e846')
 
 prepare() {
   cd "KuroCat-${pkgver}"

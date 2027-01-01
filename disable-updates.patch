@@ -1,8 +1,6 @@
-diff --git a/linux/src/main.cpp b/linux/src/main.cpp
-index d07d994..db40183 100644
 --- a/linux/src/main.cpp
 +++ b/linux/src/main.cpp
-@@ -3650,27 +3649,0 @@ static void showPopupMenu(LinuxApp& app, GdkEventButton* evt) {
+@@ -4390,27 +4389,0 @@
 -    // 7. Check for Updates
 -    if (!app.availableUpdateVersion.empty()) {
 -        std::string lbl = app.isUpdating
@@ -30,10 +28,10 @@ index d07d994..db40183 100644
 -
 -    addSep();
 -
-@@ -4664,3 +4636,0 @@ int main(int argc, char** argv) {
+@@ -5424,3 +5396,0 @@
 -    if (!std::getenv("KUROCAT_NO_REDIRECT")) redirectToNewestInstalledCopy(argv);
 -    unsetenv("KUROCAT_NO_REDIRECT");
 -
-@@ -4844,2 +4813,0 @@ int main(int argc, char** argv) {
+@@ -5604,2 +5573,0 @@
 -    startAsyncUpdateCheck(false, 2500);
 -
