@@ -9,7 +9,7 @@
 # pushes it. Do not hand-edit those three fields in the AUR checkout.
 
 pkgname=ivar
-pkgver=0.27.1
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="Multi-repo worktrees for coding agents: one feature across repos, on one branch, one PR per repo"
 arch=('x86_64' 'aarch64')
@@ -31,7 +31,7 @@ conflicts=('ivar-bin')
 #   -debug split package to carry.
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('77afce67dc7849c0b48e278b110c1cddf4dc3044411651c66da0c9d346ac55fa')
+sha256sums=('99ae83a721df81fad4eef0b54aac3b524732af2801c239dbe8946cb9ef5baf30')
 
 prepare() {
     cd "$pkgname-$pkgver"
