@@ -3,11 +3,11 @@
 # Contributor: John D Jones III AKA jnbek <jnbek1972 -_AT_- g m a i l -_Dot_- com>
 # Contributor: Christian Sturm <reezer@reezer.org>
 
-_author=MIYAGAWA
+_author=TOKUHIROM
 _dist=Test-TCP
 pkgname=perl-${_dist@L}
-pkgver=2.22
-pkgrel=3
+pkgver=2.24
+pkgrel=1
 pkgdesc='testing TCP program'
 arch=('any')
 url=https://metacpan.org/dist/$_dist
@@ -18,7 +18,7 @@ depends=(
     'perl-test-sharedfork>=0.29'
     'perl-test-simple'
     'perl-time-hires'
-    'perl>=5.8.1'
+    'perl>=5.24.0'
 )
 makedepends=('perl-extutils-makemaker>=6.64')
 checkdepends=(
@@ -28,7 +28,7 @@ checkdepends=(
 )
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('3e53c3c06d6d0980a2bfeb915602b714e682ee211ae88c11748cf2cc714e7b57')
+sha256sums=('ee92de32692b33157e4336aa9b7c060f2b762d9b40db526f22122ecf56b3dc7e')
 
 build()
 {

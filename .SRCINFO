@@ -1,7 +1,7 @@
 pkgbase = perl-test-tcp
 	pkgdesc = testing TCP program
-	pkgver = 2.22
-	pkgrel = 3
+	pkgver = 2.24
+	pkgrel = 1
 	url = https://metacpan.org/dist/Test-TCP
 	arch = any
 	license = Artistic-1.0-Perl OR GPL-1.0-or-later
@@ -14,9 +14,9 @@ pkgbase = perl-test-tcp
 	depends = perl-test-sharedfork>=0.29
 	depends = perl-test-simple
 	depends = perl-time-hires
-	depends = perl>=5.8.1
+	depends = perl>=5.24.0
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Test-TCP-2.22.tar.gz
-	sha256sums = 3e53c3c06d6d0980a2bfeb915602b714e682ee211ae88c11748cf2cc714e7b57
+	source = https://cpan.metacpan.org/authors/id/T/TO/TOKUHIROM/Test-TCP-2.24.tar.gz
+	sha256sums = ee92de32692b33157e4336aa9b7c060f2b762d9b40db526f22122ecf56b3dc7e
 
 pkgname = perl-test-tcp
