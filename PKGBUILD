@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal user interface (TUI) for GitLab/GitHub, built on top of glab/gh."
 
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('b42333141dbbd31c9732740ba77f31858360946e1bc3f6219349cddc4d606fda'
+sha256sums=('bcc7e63b5145eba7b6f84678d5b0f8f170fe1ee744b07634f8561fce577d7a6e'
             '2c646a32a456e9806f205883e28aaaef78bc308ddad1f7e15ab9874753bbe203')
-sha256sums_x86_64=('01d211d1855536136df96a76062530dc08a5582498b53b556d69d8283110017e')
-sha256sums_aarch64=('51bc7262efbf0d36034d498cad489401e514f0c795f35455c15fe68b8680cc3b')
+sha256sums_x86_64=('423bec690f16272fa9c34d88b4879627b937d92e70182bbc4f5d24769dd4f94e')
+sha256sums_aarch64=('e7dc9843512c76d63fe9dc9d1b819733d16563951354d336b5357ef75126fed8')
 
 
 package() {
