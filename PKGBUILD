@@ -1,5 +1,4 @@
-# Maintainer: Property Trading project
-# Override _branch in your local copy to test a development branch.
+# Maintainer: username227 <gfrank227 [at] gmail [dot] com>
 pkgname=monopoly-retro
 pkgver=0.9.1
 pkgrel=1
