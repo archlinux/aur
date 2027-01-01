@@ -1,13 +1,13 @@
 pkgbase = why
 	pkgdesc = A Linux troubleshooter that explains why a program does not work
 	pkgver = 0.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/bjl32/why
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	source = why-0.2.1.tar.gz::https://github.com/bjl32/why/archive/refs/tags/v0.2.1.tar.gz
 	sha256sums = f1edc8fe4c839f467d6978ecfc47fca89819c5ff78e2af76a2ac1318c0373f0f

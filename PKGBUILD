@@ -1,12 +1,12 @@
 # Maintainer: bjl32 <bjl32@users.noreply.github.com>
 pkgname=why
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A Linux troubleshooter that explains why a program does not work'
 arch=('x86_64' 'aarch64')
 url='https://github.com/bjl32/why'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('f1edc8fe4c839f467d6978ecfc47fca89819c5ff78e2af76a2ac1318c0373f0f')
