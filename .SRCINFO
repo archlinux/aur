@@ -1,0 +1,19 @@
+pkgbase = zed-markdown-bin
+	pkgdesc = Fast Markdown editor with side-by-side preview, built on Rust GPUI
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/bluishglc/zed-markdown
+	arch = x86_64
+	license = unknown
+	depends = fontconfig
+	depends = freetype2
+	depends = gcc-libs
+	depends = glibc
+	depends = vulkan-icd-loader
+	depends = zlib
+	options = !strip
+	options = !debug
+	source_x86_64 = ZedMarkdown-0.8.0-x86_64.tar.gz::https://github.com/bluishglc/zed-markdown/releases/download/v0.8.0/ZedMarkdown-0.8.0-x86_64.tar.gz
+	sha256sums_x86_64 = f0ce1f5ac8d9bc1b451b00399b06d348159f36c0cbbffb6bd3f4f5b97fd0c885
+
+pkgname = zed-markdown-bin
