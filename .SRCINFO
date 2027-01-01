@@ -1,6 +1,6 @@
 pkgbase = ccmux-bin
 	pkgdesc = 🔮 Track all your AI coding agents (Claude Code, Codex, Cursor, ...) in tmux and jump to the one that needs you
-	pkgver = 1.5.0
+	pkgver = 1.5.1
 	pkgrel = 1
 	url = https://github.com/epilande/ccmux
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = ccmux-bin
 	provides = ccmux
 	conflicts = ccmux
 	options = !strip
-	source = README-1.5.0.md::https://raw.githubusercontent.com/epilande/ccmux/v1.5.0/README.md
-	source = LICENSE-1.5.0::https://raw.githubusercontent.com/epilande/ccmux/v1.5.0/LICENSE
-	sha256sums = 8147c7b4275d9616e1b49ad7ed9e6de1fb8e1c933c18fdfc9c2924a543bea8f8
+	source = README-1.5.1.md::https://raw.githubusercontent.com/epilande/ccmux/v1.5.1/README.md
+	source = LICENSE-1.5.1::https://raw.githubusercontent.com/epilande/ccmux/v1.5.1/LICENSE
+	sha256sums = 34410ca39a261beef3e503ae21383d7ddb12136348253e25eaf2d16b4b7ce034
 	sha256sums = 1ab02a35c31af7c45c695a5f0d24581f0c6a21102ab311d9f037e84ad3566569
-	source_x86_64 = ccmux-x86_64-1.5.0::https://github.com/epilande/ccmux/releases/download/v1.5.0/ccmux-linux-x64
-	sha256sums_x86_64 = 966fb525e808b972beffd33df296491158bdb2ecd5df64b6514af02c2932045a
+	source_x86_64 = ccmux-x86_64-1.5.1::https://github.com/epilande/ccmux/releases/download/v1.5.1/ccmux-linux-x64
+	sha256sums_x86_64 = 7b35e0df0e11b1c7930428f5ee4af322447e7d1dabd8b35e1c9e7966dccb4916
 
 pkgname = ccmux-bin
