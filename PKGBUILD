@@ -1,7 +1,7 @@
 # Maintainer: clague <clague [at] clague [dot] moe>
 
 pkgname=linux-tomorin-builder
-pkgver=0.1.4
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="Build and optimize custom linux-tomorin Arch kernel with modprobed-db union and Clang AutoFDO/Propeller PGO"
 arch=('any')
@@ -27,7 +27,7 @@ optdepends=(
     'autofdo-bin: optional create_llvm_prof profile converter'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/clague/linux-tomorin/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('461f36186d6fba44367b944c8be5c9b525796e0d96feeed57fc0b9158827d5bc')
+sha256sums=('8541f1f56f2c209083eb92389dac24fd3d7b60e070198a26720666fa9be0adc4')
 
 package() {
     cd "${srcdir}/linux-tomorin-${pkgver}"
