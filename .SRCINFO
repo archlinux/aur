@@ -1,12 +1,18 @@
 pkgbase = obs-aitum-stream-suite
 	pkgdesc = Plugin for OBS Studio to add Aitum
 	pkgver = 1.2.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://aitum.tv/products/stream-suite
 	arch = x86_64
 	license = GPL-2.0
 	makedepends = cmake
+	makedepends = git
+	depends = curl
+	depends = libglvnd
 	depends = obs-studio
+	depends = qt6-base
+	depends = glibc
+	depends = gcc-libs
 	source = git+https://github.com/Aitum/obs-aitum-stream-suite.git#tag=1.2.7
 	sha256sums = d6409e88480334418f8651ec3af61501e6038bd5e6d9b8bc8f7bad56c1ba7dca
 
