@@ -1,6 +1,6 @@
 pkgbase = uu-remote-official-bin
 	pkgdesc = UU远程官方 Linux 客户端
-	pkgver = 4.50.0.7156
+	pkgver = 4.53.0.8311
 	pkgrel = 1
 	url = https://uuyc.163.com/
 	install = uu-remote-official-bin.install
@@ -56,6 +56,6 @@ pkgbase = uu-remote-official-bin
 	options = !strip
 	options = !debug
 	source = uuyc.deb::https://api.nrd.nie.163.com/api/v1/release/dl/8?channel=gwqd
-	sha256sums = bab02c29816cbf4daa36177542849a657551e2084d668daf473216f4e68b9171
+	sha256sums = 1a12441fc115fd023840990afc94afdc2feeb28a211a4f9d624685f4cb4b215c
 
 pkgname = uu-remote-official-bin

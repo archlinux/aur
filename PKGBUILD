@@ -6,7 +6,7 @@
 # maintainer-script work is reimplemented in uu-remote-official-bin.install.
 
 pkgname=uu-remote-official-bin
-pkgver=4.50.0.7156
+pkgver=4.53.0.8311
 pkgrel=1
 pkgdesc='UU远程官方 Linux 客户端'
 arch=('x86_64')
@@ -35,7 +35,7 @@ install="$pkgname.install"
 # The installer verifies package name/arch/version only; we pin the checksum
 # instead - a new upstream release fails verification and needs `updpkgsums`.
 source=("uuyc.deb::https://api.nrd.nie.163.com/api/v1/release/dl/8?channel=gwqd")
-sha256sums=('bab02c29816cbf4daa36177542849a657551e2084d668daf473216f4e68b9171')
+sha256sums=('1a12441fc115fd023840990afc94afdc2feeb28a211a4f9d624685f4cb4b215c')
 makedepends=('libarchive')
 
 # Re-derives pkgver from the control member so a release bump is just
