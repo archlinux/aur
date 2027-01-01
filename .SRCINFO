@@ -1,6 +1,6 @@
 pkgbase = throne
 	pkgdesc = Cross-platform GUI proxy utility (Empowered by sing-box)
-	pkgver = 1.5.0
+	pkgver = 1.5.1
 	pkgrel = 1
 	url = https://throneproj.github.io
 	arch = i686
@@ -25,10 +25,10 @@ pkgbase = throne
 	conflicts = throne-bin
 	conflicts = throne-git
 	conflicts = throne-sysqt-bin
-	source = throne-1.5.0.tar.gz::https://github.com/throneproj/Throne/archive/1.5.0.tar.gz
+	source = throne-1.5.1.tar.gz::https://github.com/throneproj/Throne/archive/1.5.1.tar.gz
 	source = throne.sh
 	source = git+https://github.com/throneproj/routeprofiles.git#branch=rule-set
-	sha256sums = 2375876db7230c00ec0638a32fd84662d26b4bc90e422fccbbe1115cf493ab87
+	sha256sums = dd6bafd22942f777e3609af5456ac4f7d300da5600e4bafa22e5a28e48d7d6d5
 	sha256sums = 73564d84532a5383524e7652a839226a9741afa12b3461430d3ff99521e909c6
 	sha256sums = SKIP
 

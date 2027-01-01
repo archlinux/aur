@@ -2,7 +2,7 @@
 # Maintainer: parhelia
 
 pkgname=throne
-pkgver=1.5.0
+pkgver=1.5.1
 pkgrel=1
 pkgdesc="Cross-platform GUI proxy utility (Empowered by sing-box)"
 arch=('i686' 'pentium4' 'x86_64' 'armv7h' 'aarch64' 'loongarch64' 'riscv64')
@@ -14,7 +14,7 @@ makedepends=('cmake' 'gendesk' 'git' 'go' 'lld' 'protobuf' 'qt6-tools' 'vulkan-h
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/throneproj/Throne/archive/${pkgver}.tar.gz"
         "${pkgname}.sh"
         "git+https://github.com/throneproj/routeprofiles.git#branch=rule-set")
-sha256sums=('2375876db7230c00ec0638a32fd84662d26b4bc90e422fccbbe1115cf493ab87'
+sha256sums=('dd6bafd22942f777e3609af5456ac4f7d300da5600e4bafa22e5a28e48d7d6d5'
             '73564d84532a5383524e7652a839226a9741afa12b3461430d3ff99521e909c6'
             'SKIP')
 
