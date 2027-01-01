@@ -1,6 +1,6 @@
 pkgbase = perl-attean
 	pkgdesc = A Semantic Web Framework
-	pkgver = 0.041
+	pkgver = 0.043
 	pkgrel = 1
 	url = https://metacpan.org/dist/Attean
 	arch = any
@@ -17,7 +17,6 @@ pkgbase = perl-attean
 	makedepends = perl-xml-simple
 	depends = perl-algorithm-combinatorics
 	depends = perl-datetime-format-w3cdtf
-	depends = perl-devel-stderr-indent
 	depends = perl-exporter-tiny>=1
 	depends = perl-file-slurp
 	depends = perl-http-negotiate
@@ -47,7 +46,7 @@ pkgbase = perl-attean
 	depends = perl-xml-sax
 	depends = perl>=5.14.0
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/G/GW/GWILLIAMS/Attean-0.041.tar.gz
-	sha256sums = 32af614296e8c24899394eaa2d1fcac1a07847942124f950300c45a88dc46847
+	source = https://cpan.metacpan.org/authors/id/G/GW/GWILLIAMS/Attean-0.043.tar.gz
+	sha256sums = 72c4569d12d9fcf86da8ff8e232adf60510527039008f3e4f1dc68df07c78acd
 
 pkgname = perl-attean

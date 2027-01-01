@@ -3,7 +3,7 @@
 _author=GWILLIAMS
 _dist=Attean
 pkgname=perl-${_dist@L}
-pkgver=0.041
+pkgver=0.043
 pkgrel=1
 pkgdesc='A Semantic Web Framework'
 arch=('any')
@@ -12,7 +12,6 @@ license=('Artistic-1.0-Perl OR GPL-1.0-or-later')
 depends=(
     'perl-algorithm-combinatorics'
     'perl-datetime-format-w3cdtf'
-    'perl-devel-stderr-indent'
     'perl-exporter-tiny>=1'
     'perl-file-slurp'
     'perl-http-negotiate'
@@ -56,7 +55,7 @@ makedepends=(
 )
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('32af614296e8c24899394eaa2d1fcac1a07847942124f950300c45a88dc46847')
+sha256sums=('72c4569d12d9fcf86da8ff8e232adf60510527039008f3e4f1dc68df07c78acd')
 
 build()
 {
