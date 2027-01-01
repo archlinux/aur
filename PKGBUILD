@@ -2,7 +2,8 @@
 pkgname=python-material-color-utilities-cpp
 _name=material-color-utilities
 pkgver=0.2.6
-pkgrel=1
+pkgrel=2
+conflicts=('m3wal<1.1.10-2')
 pkgdesc="Theme color library for Material You (C++/pybind11 implementation by RuurdBijlsma; not to be confused with the unrelated, unmaintained pure-Python python-material-color-utilities package)"
 arch=('x86_64')
 url="https://github.com/RuurdBijlsma/material-color-utilities"
