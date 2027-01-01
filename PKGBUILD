@@ -1,8 +1,8 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=exhale
-pkgver=1.2.2
-pkgrel=2
+pkgver=1.2.2.2
+pkgrel=1
 pkgdesc="Open source xHE-AAC encoder"
 arch=('i686' 'x86_64')
 url="https://gitlab.com/ecodis/exhale"
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake')
 provides=('libexhale.so')
 source=("https://gitlab.com/ecodis/exhale/-/archive/v$pkgver/exhale-v$pkgver.tar.gz")
-sha256sums=('a46a085e3f8049ece2cba5ab3dd80e85fd198e81277b5292ca198a25a80088f1')
+sha256sums=('c3e9bc3d3718cd63fd8a34007e41b3798105a74e950c204b189ee3ccf1537c5b')
 
 
 build() {

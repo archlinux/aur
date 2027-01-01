@@ -1,7 +1,7 @@
 pkgbase = exhale
 	pkgdesc = Open source xHE-AAC encoder
-	pkgver = 1.2.2
-	pkgrel = 2
+	pkgver = 1.2.2.2
+	pkgrel = 1
 	url = https://gitlab.com/ecodis/exhale
 	arch = i686
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = exhale
 	depends = libgcc
 	depends = libstdc++
 	provides = libexhale.so
-	source = https://gitlab.com/ecodis/exhale/-/archive/v1.2.2/exhale-v1.2.2.tar.gz
-	sha256sums = a46a085e3f8049ece2cba5ab3dd80e85fd198e81277b5292ca198a25a80088f1
+	source = https://gitlab.com/ecodis/exhale/-/archive/v1.2.2.2/exhale-v1.2.2.2.tar.gz
+	sha256sums = c3e9bc3d3718cd63fd8a34007e41b3798105a74e950c204b189ee3ccf1537c5b
 
 pkgname = exhale
