@@ -14,12 +14,12 @@
 # publishes an arm64 deb; this package ships the x86_64 build only.
 
 pkgname=mimo-desktop-intl-bin
-pkgver=26.1218.181730
+pkgver=26.1231.312356
 pkgrel=1
 # CDN file names omit the Debian revision but append the build number:
 # ".../XiaomiMiMo-AI-${_srcver}-x64.${_debbuild}.deb". The name without the
 # build number does not exist (HTTP 404).
-_srcver=26.1218.181730
+_srcver=26.1231.312356
 _debbuild=10001
 _debfile="XiaomiMiMo-AI-${_srcver}-x64.${_debbuild}.deb"
 _appdir='Xiaomi MiMo AI'
@@ -76,7 +76,7 @@ sha256sums=(
   'ca9add6d4d8c5dfa68b7412938ddcb4812f4bfb884888b9a9bddfbefb8de0486'
   '34d2108a34562d28f4283dc74330ac9a93945b23053d3dfd1b8af01159f2a7fa'
 )
-sha256sums_x86_64=('6359e135ac5f8bbc9195c4e2b4f94c4cf2bc577da77166ca2af58f9c5a01508e')
+sha256sums_x86_64=('fb3b9beb5c1f81630d3bf44aeddd979e0e94a9c1d9c4e89cc81f2a274f89f33a')
 
 build() {
   # Fallback only: see envguard.c. Recent builds keep the agent prompts in
