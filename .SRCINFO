@@ -1,7 +1,7 @@
 pkgbase = omniroute
 	pkgdesc = Unified AI router with 160+ providers, RTK+Caveman compression, auto fallback, MCP/A2A, desktop, PWA, and OpenAI-compatible APIs.
-	pkgver = 3.8.56
-	pkgrel = 3
+	pkgver = 3.8.57
+	pkgrel = 1
 	url = https://omniroute.online
 	arch = x86_64
 	license = MIT
@@ -11,9 +11,9 @@ pkgbase = omniroute
 	optdepends = chromium: Chromium browser for Gemini Web and other browser-backed providers
 	options = !strip
 	options = !emptydirs
-	source = https://registry.npmjs.org/omniroute/-/omniroute-3.8.56.tgz
+	source = https://registry.npmjs.org/omniroute/-/omniroute-3.8.57.tgz
 	source = omniroute-system-chromium.patch
-	sha256sums = 4387dbcbff2ff0f8d7b703dd8488a2aebbf166d482b13cf6d8dd63f57adf6b49
-	sha256sums = 0c561c298f4fb778f9fc63f2241bd105869c7c82dd592db91c1991afa026e445
+	sha256sums = fe4619b485b2a30b1fc1304718053005964940cdfaccc88c0da53d008a01fae6
+	sha256sums = fe4619b485b2a30b1fc1304718053005964940cdfaccc88c0da53d008a01fae6
 
 pkgname = omniroute
