@@ -9,7 +9,7 @@ pkgdesc='Advanced 16-step audio sequencer'
 arch=('i686' 'pentium4' 'x86_64')
 url='https://ferrojack.com/kei.php'
 license=('LicenseRef-custom')
-depends=('fuse3' 'fuse-overlayfs' 'sh' 'wine')
+depends=('fuse3' 'fuse-overlayfs' 'hicolor-icon-theme' 'sh' 'wine')
 makedepends=('icoutils' 'imagemagick')
 conflicts=('kei')
 source=("$_pkgname-$pkgver.zip::https://ferrojack.com/files/kei${pkgver//./}.zip"
@@ -21,7 +21,7 @@ b2sums=('5f359342111ec2c61e23a44b44c33626b8b4d4e75f4e4b498ffff8e07619def6c8c7fd1
 
 prepare() {
     wrestool -x -t 14 'KEI/KEI.EXE' > "$_pkgname.ico"
-    magick "$_pkgname.ico" -delete 1 "$_pkgname.png"
+    magick "$_pkgname.ico" "$_pkgname.png"
 }
 
 package() {
@@ -30,6 +30,7 @@ package() {
     mv "$pkgdir/usr/share/$_pkgname/DOCS" "$pkgdir/usr/share/doc/$_pkgname"
 
     install -Dm755 "$_pkgname" -t "$pkgdir/usr/bin"
-    install -Dm644 "$_pkgname.png" -t "$pkgdir/usr/share/pixmaps"
+    install -Dm644 "$_pkgname-0.png" "$pkgdir/usr/share/icons/hicolor/32x32/apps/$_pkgname.png"
+    install -Dm644 "$_pkgname-1.png" "$pkgdir/usr/share/icons/hicolor/16x16/apps/$_pkgname.png"
     install -Dm644 "$_pkgname.desktop" -t "$pkgdir/usr/share/applications"
 }

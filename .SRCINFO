@@ -11,6 +11,7 @@ pkgbase = ferrojack-kei
 	makedepends = imagemagick
 	depends = fuse3
 	depends = fuse-overlayfs
+	depends = hicolor-icon-theme
 	depends = sh
 	depends = wine
 	conflicts = kei
