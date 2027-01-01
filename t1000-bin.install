@@ -1,0 +1,5 @@
+# Only after an update: a T1000 that still runs is the old one, with the new files under it.
+post_upgrade() {
+    echo ":: If T1000 is running, start it again, or no new session will open:"
+    echo "   systemctl --user restart t1000 (or stop it with Ctrl+C and start it)."
+}
