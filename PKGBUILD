@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=cosmic-store-git
-pkgver=1.5.0.r0.gf56cb48
+pkgver=1.12.0.r29.g59ab5e7
 pkgrel=1
 pkgdesc="COSMIC App Store"
 arch=('x86_64' 'aarch64')
@@ -12,9 +12,7 @@ depends=(
   'flatpak'
   'glib2'
   'libxkbcommon'
-  'openssl'
   'wayland'
-  'zstd'
 )
 makedepends=(
   'cargo'
@@ -47,7 +45,6 @@ prepare() {
 build() {
   cd "${pkgname%-git}"
   export GETTEXT_SYSTEM=true
-  export ZSTD_SYS_USE_PKG_CONFIG=1
   export RUSTUP_TOOLCHAIN=stable
 
   # use mold instead of lld to speed up build
