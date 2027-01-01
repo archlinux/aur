@@ -2,8 +2,8 @@
 
 pkgbase=hunspell-rm
 pkgname=(hunspell-rm hyphen-rm)
-_commit=a2b127603bab2993684599ec53e0fe6ddcd0b1d6
-pkgver=2026.10.14
+_commit=934f24bba11fef1b1333863f768bc1268449263f
+pkgver=2026.12.25
 pkgrel=1
 pkgdesc="Romansh dictionaries of the Lia Rumantscha: Rumantsch Grischun and the five idioms"
 arch=('any')
@@ -11,7 +11,7 @@ url="https://github.com/farscrl/spellcheckers-rumantschs"
 license=('MIT')
 checkdepends=('hunspell')
 source=("$pkgbase-$_commit.tar.gz::https://github.com/farscrl/spellcheckers-rumantschs/archive/$_commit.tar.gz")
-sha256sums=('35f83c273be932b011f9e3c62bc1f7fdcac8aa8c674a2e7b4841c1f3acf4f30f')
+sha256sums=('4682d1326447ab67ff0729a853c5a8eff336bde360b571302cd99f86c2b7ee40')
 
 _idioms=(rumgr sursilv sutsilv surmiran puter vallader)
 
@@ -58,10 +58,12 @@ check() {
     local h="$srcdir/stage/usr/share/hunspell"
     local fail=0 i j n out want
 
-    # Every idiom carries its unique term for "I". A dictionary must embrace its
-    # own version and reject the remaining five, meaning any that is empty,
-    # truncated, or substituted by another will cause the build to fail rather
-    # than proceed to shipment.
+    # Every variety has a marker word that only its own dictionary accepts: its
+    # word for "I", except for Surmiran, whose "ia" Sursilvan accepts as well,
+    # which is why its word for house stands in. A dictionary must accept its own
+    # marker and reject the remaining five, meaning any that is empty, truncated,
+    # or substituted by another will cause the build to fail rather than proceed
+    # to shipment.
     local -A marker=([rumgr]=jau [sursilv]=jeu [sutsilv]=jou [surmiran]=tgesa [puter]=eau [vallader]=eu)
     local -A accept=(
         [rumgr]="lingua utilisader translaziun actualisaziun segirezza calculatur tscherni grazia"

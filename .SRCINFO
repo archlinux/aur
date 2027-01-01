@@ -1,13 +1,13 @@
 pkgbase = hunspell-rm
 	pkgdesc = Romansh dictionaries of the Lia Rumantscha: Rumantsch Grischun and the five idioms
-	pkgver = 2026.10.14
+	pkgver = 2026.12.25
 	pkgrel = 1
 	url = https://github.com/farscrl/spellcheckers-rumantschs
 	arch = any
 	license = MIT
 	checkdepends = hunspell
-	source = hunspell-rm-a2b127603bab2993684599ec53e0fe6ddcd0b1d6.tar.gz::https://github.com/farscrl/spellcheckers-rumantschs/archive/a2b127603bab2993684599ec53e0fe6ddcd0b1d6.tar.gz
-	sha256sums = 35f83c273be932b011f9e3c62bc1f7fdcac8aa8c674a2e7b4841c1f3acf4f30f
+	source = hunspell-rm-934f24bba11fef1b1333863f768bc1268449263f.tar.gz::https://github.com/farscrl/spellcheckers-rumantschs/archive/934f24bba11fef1b1333863f768bc1268449263f.tar.gz
+	sha256sums = 4682d1326447ab67ff0729a853c5a8eff336bde360b571302cd99f86c2b7ee40
 
 pkgname = hunspell-rm
 	pkgdesc = Romansh hunspell dictionaries of the Lia Rumantscha: Rumantsch Grischun, Sursilvan, Sutsilvan, Surmiran, Puter and Vallader
