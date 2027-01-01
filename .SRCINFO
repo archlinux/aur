@@ -1,6 +1,6 @@
 pkgbase = phoenixbrowser
 	pkgdesc = A light and snappy web browser
-	pkgver = 0.97.1
+	pkgver = 0.97.2
 	pkgrel = 1
 	url = https://gitlab.com/linuxbombay/phoenix/phoenix
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = phoenixbrowser
 	depends = libxss
 	depends = git
 	depends = bitwarden-cli
-	source = https://gitlab.com/linuxbombay/phoenix/phoenix/-/archive/0.97.1/phoenix-0.97.1.tar.bz2
-	sha256sums = f4468ff53564f00488d578687de81539e1f80697b60d458b19ed7a108eabb6ca
+	source = https://gitlab.com/linuxbombay/phoenix/phoenix/-/archive/0.97.2/phoenix-0.97.2.tar.bz2
+	sha256sums = 94fc8f177a0b9dfc92d32066a5d10515e8eed4076c5472e718974615a09c466e
 
 pkgname = phoenixbrowser
