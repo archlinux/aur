@@ -1,6 +1,6 @@
 pkgbase = libvirt-image-archlinux-basic-bin
 	pkgdesc = Official Arch Linux basic QCOW2 template for libvirt without cloud-init
-	pkgver = 20261215.640028
+	pkgver = 20270101.657423
 	pkgrel = 1
 	url = https://gitlab.archlinux.org/archlinux/arch-boxes
 	arch = x86_64
@@ -8,12 +8,12 @@ pkgbase = libvirt-image-archlinux-basic-bin
 	checkdepends = libguestfs
 	checkdepends = linux
 	checkdepends = qemu-img
-	noextract = Arch-Linux-x86_64-basic-20261215.640028.qcow2
-	source = Arch-Linux-x86_64-basic-20261215.640028.qcow2::https://geo.mirror.pkgbuild.com/images/v20261215.640028/Arch-Linux-x86_64-basic-20261215.640028.qcow2
-	source = Arch-Linux-x86_64-basic-20261215.640028.qcow2.sig::https://geo.mirror.pkgbuild.com/images/v20261215.640028/Arch-Linux-x86_64-basic-20261215.640028.qcow2.sig
+	noextract = Arch-Linux-x86_64-basic-20270101.657423.qcow2
+	source = Arch-Linux-x86_64-basic-20270101.657423.qcow2::https://geo.mirror.pkgbuild.com/images/v20270101.657423/Arch-Linux-x86_64-basic-20270101.657423.qcow2
+	source = Arch-Linux-x86_64-basic-20270101.657423.qcow2.sig::https://geo.mirror.pkgbuild.com/images/v20270101.657423/Arch-Linux-x86_64-basic-20270101.657423.qcow2.sig
 	source = DISTRIBUTION-LICENSE
 	validpgpkeys = 1B9A16984A4E8CB448712D2AE0B78BF4326C6F8F
-	sha256sums = 88c9f42aeb42f14f851371cd64e49764fa470970c2397eb3ad89372a33308ae4
+	sha256sums = 6b285b6d73139072962525dcd96e350bb70d7c95505bff790d968779d93583c6
 	sha256sums = SKIP
 	sha256sums = 1227563c5cc845d4a1fd0dbd0aced043040edb36168ad3278e6341e638647e29
 
