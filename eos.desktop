@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=end of starchild
+Icon=eos
+Comment=survival fantasy and manic shooting adventure
+Keywords=eos
+Categories=Game
+Exec=eos
+PrefersNonDefaultGPU=true
