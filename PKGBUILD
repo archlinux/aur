@@ -13,7 +13,7 @@ license=('GPL-3.0')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 
 source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
         "README-${pkgver}.md::${_urlraw}/README.md"
