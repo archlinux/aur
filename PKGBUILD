@@ -1,6 +1,6 @@
 # Maintainer: shorin <2433516202@qq.com>
 pkgname=shorin-dux-niri-git
-pkgver=r199.6649453
+pkgver=r206.7dd251b
 pkgrel=1
 pkgdesc="Shorin Dux Shell (DMS) Niri desktop environment (Core Configs & Installer)"
 arch=('any')
