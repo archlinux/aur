@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=gdsfmt
-_pkgver=1.50.1
+_pkgver=1.50.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -32,9 +32,9 @@ optdepends=(
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz"
         "system-libs.patch")
-md5sums=('6f0d745acbdaf07d4f21c8d3b45fd748'
+md5sums=('c2e3c8ec96d94ad4e293ccbc35a7522c'
          'bffd05eba8706aacc469c69a3b0eeada')
-b2sums=('328ccf3bf25d5ee3a12f43fa54e287071807ebb0ac96a947de21cd007ebbb1e89a0baca791b5a99cee43cb18b715ad2814b8633075f696c3fc694f5dd0835f98'
+b2sums=('c2102f2b93d2ea8873a0251caad58b50311bcc19944356d10feed3f8b5522afecca99e053e6974d833cfc0c627d4e5acb65820559fee45b0f308330dd81374dd'
         '808ea6a968885e4828813829ce91499772d32368bbe29c4833768ac41cee454717b47e1e77b84cb8c9548b843665ace13f60211494ddc309a0e012b5dde41ed4')
 
 prepare() {
