@@ -1,6 +1,6 @@
 # Maintainer: Adria <adria@lightpanda.io>
 pkgname=lightpanda-bin
-pkgver=1.0.11
+pkgver=1.0.12
 pkgrel=1
 pkgdesc="The headless browser designed for AI and data scripting"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ depends=('glibc')
 source_x86_64=("${pkgname}-${pkgver}-x86_64::https://github.com/lightpanda-io/browser/releases/download/${pkgver}/lightpanda-x86_64-linux")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://github.com/lightpanda-io/browser/releases/download/${pkgver}/lightpanda-aarch64-linux")
 
-sha256sums_x86_64=('8734662871929c56651670a4ce382d5a08e8aa701db5cff333fff8296a1ec120')
-sha256sums_aarch64=('8b0f4797f8a9f90bcfa8e76b7bf05603395df282cd9fd171df0d522a792de43e')
+sha256sums_x86_64=('a7b96c2317f02e88c268587a1907834b88dcb89705d402bdd8928620202cb060')
+sha256sums_aarch64=('5f2032e915e9793f12a0c197d60e78853784061b4fd1913f0ea212ad4c07b274')
 
 package() {
     install -Dm755 "${srcdir}/${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/lightpanda"
