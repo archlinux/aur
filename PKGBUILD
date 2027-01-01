@@ -1,68 +1,67 @@
 # Maintainer: DolbyDAX2 <dolbydax2@fatihdurdu.xyz>
 pkgname=llamatray-git
-pkgver=1.6.1
+pkgver=2.0.0beta.1.r0.gb09f860
 pkgrel=1
-pkgdesc="PyQt6 based Llama.cpp Tray Manager for Linux"
-arch=('any')
+pkgdesc="Lightweight Rust multi-engine local LLM tray manager for Linux (llama.cpp, Valinor, Strata)"
+arch=('x86_64' 'aarch64')
 url="https://github.com/DolbyDAX2/LlamaTray"
 license=('MIT')
-depends=('python' 'python-pyqt6' 'python-psutil' 'python-requests')
-makedepends=('git') # Git deposundan çekim yapabilmek için şart
-optdepends=('nvidia-ml-py: NVIDIA GPU monitoring support')
+depends=('glibc' 'gcc-libs')
+makedepends=('git' 'cargo')
+optdepends=(
+    'vulkan-icd-loader: GPU-accelerated UI and Vulkan inference backend'
+    'rocm-hip-sdk: AMD ROCm/HIP build support for llama.cpp, Valinor, and Strata'
+    'cuda: NVIDIA CUDA build support'
+    'polkit: graphical privilege elevation (pkexec) for installing build dependencies'
+)
 provides=('llamatray')
 conflicts=('llamatray')
-
-# Sabit tar.gz yerine doğrudan projenin ana Git deposunu kaynak alıyoruz
+options=('!lto')
 source=("${pkgname}::git+https://github.com/DolbyDAX2/LlamaTray.git")
-md5sums=('SKIP')
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "${srcdir}/${pkgname}"
+    git describe --long --tags --abbrev=7 2>/dev/null \
+        | sed 's/^v//;s/-beta\./beta./;s/-alpha\./alpha./;s/-rc\./rc./;s/\([^-]*-g\)/r\1/;s/-/./g' \
+        || printf "2.0.0beta.1.r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+    cd "${srcdir}/${pkgname}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "${srcdir}/${pkgname}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo build --frozen --release
+}
+
+check() {
+    cd "${srcdir}/${pkgname}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo test --frozen --workspace
+}
 
 package() {
     cd "${srcdir}/${pkgname}"
 
-    # Python modüllerini /opt/LlamaTray altına kopyala
-    install -d "${pkgdir}/opt/LlamaTray"
+    install -Dm755 "target/release/llamatray" "${pkgdir}/usr/bin/llamatray"
+    ln -s llamatray "${pkgdir}/usr/bin/LlamaTray"
 
-    # .git ve arch-package klasörlerini hariç tutarak tertemiz kopyalama yapalım
-    cp -r LlamaTray "${pkgdir}/opt/LlamaTray/"
-    cp requirements.txt "${pkgdir}/opt/LlamaTray/" 2>/dev/null || true
-    cp README.md "${pkgdir}/opt/LlamaTray/" 2>/dev/null || true
-
-    # Global çalıştırıcı wrapper script oluştur
-    install -d "${pkgdir}/usr/bin"
-    cat > "${pkgdir}/usr/bin/LlamaTray" << 'EOF'
-#!/bin/bash
-cleanup() {
-    killall -9 llama-server 2>/dev/null || true
-}
-trap cleanup EXIT INT TERM
-
-cd /opt/LlamaTray
-python -m LlamaTray.main "$@"
-EOF
-    chmod +x "${pkgdir}/usr/bin/LlamaTray"
-
-    # İkon dosyalarını yerleştir
-    install -d "${pkgdir}/usr/share/pixmaps"
-    install -Dm644 LlamaTray/assets/llamatray.png \
+    install -Dm644 "assets/llamatray.png" \
+        "${pkgdir}/usr/share/icons/hicolor/256x256/apps/llamatray.png"
+    install -Dm644 "assets/llamatray.png" \
         "${pkgdir}/usr/share/pixmaps/LlamaTray.png"
-    install -Dm644 "LlamaTray/assets/llamatray (on).png" \
+    install -Dm644 "assets/llamatray-on.png" \
         "${pkgdir}/usr/share/pixmaps/LlamaTray-on.png"
-    install -Dm644 LlamaTray/assets/llamatray.ico \
-        "${pkgdir}/usr/share/pixmaps/LlamaTray.ico"
-    install -Dm644 "LlamaTray/assets/llamatray (on).ico" \
-        "${pkgdir}/usr/share/pixmaps/LlamaTray-on.ico"
 
-    # Masaüstü kısayolu
-    install -d "${pkgdir}/usr/share/applications"
-    cat > "${pkgdir}/usr/share/applications/LlamaTray.desktop" << 'EOF'
-[Desktop Entry]
-Type=Application
-Name=LlamaTray
-Comment=Llama.cpp Tray Manager
-Exec=LlamaTray
-Icon=LlamaTray
-Categories=Utility;
-Terminal=false
-EOF
-    chmod 644 "${pkgdir}/usr/share/applications/LlamaTray.desktop"
+    install -Dm644 "packaging/llamatray.desktop" \
+        "${pkgdir}/usr/share/applications/llamatray.desktop"
+    install -Dm644 "README.md" \
+        "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 }
