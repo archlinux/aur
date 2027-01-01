@@ -1,14 +1,20 @@
 pkgbase = gopanel-bin
-	pkgdesc = A control panel that is written in Golang and is able to manage Caddy 2
-	pkgver = 0.2.1
+	pkgdesc = An all-in-one web panel for servers, routers and NAS, with Caddy support
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://gitlab.com/xiayesuifeng/gopanel
-	arch = x86_64
-	license = GPLv3
-	makedepends = unzip
+	license = GPL-3.0-only
 	depends = caddy
-	backup = etc/gopanel/config.json
-	source = gopanel-0.2.1.zip::https://gitlab.com/xiayesuifeng/gopanel/-/jobs/artifacts/0.2.1/download?job=build-gopanel
-	sha256sums = 87d4ebe76f052ab769989f581130521d3a9bd51c9d1d10a1dd9d9a2646292ddb
-
+	conflicts = gopanel
+	provides = gopanel
+	arch = aarch64
+	source_aarch64 = https://gitlab.com/xiayesuifeng/gopanel/-/releases/0.3.1/downloads/gopanel_0.3.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 82e7ac5c2c93d039298f6b471f2efc954102d2e6d71771795a0fa784d225ab9c
+	arch = armv7h
+	source_armv7h = https://gitlab.com/xiayesuifeng/gopanel/-/releases/0.3.1/downloads/gopanel_0.3.1_linux_armv7.tar.gz
+	sha256sums_armv7h = c8cedb8b9ed89ae7aca75c02d19c98d257d8a3950156b85b49146406142d0963
+	arch = x86_64
+	source_x86_64 = https://gitlab.com/xiayesuifeng/gopanel/-/releases/0.3.1/downloads/gopanel_0.3.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 5459d199e78412bfc0c2bf958105befc0c42758e1117c0d21b7675757279c5aa
+	
 pkgname = gopanel-bin
