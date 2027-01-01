@@ -3,10 +3,19 @@
 
 _services="throne.service throne-web.service"
 
+post_install() {
+  systemctl daemon-reload
+}
+
 post_upgrade() {
+  systemctl daemon-reload
   systemctl try-restart $_services
 }
 
 pre_remove() {
   systemctl disable --now $_services
+}
+
+post_remove() {
+  systemctl daemon-reload
 }
