@@ -1,6 +1,6 @@
 pkgbase = liner-bin
 	pkgdesc = Music player that pulls your music and playlists from other platforms into one app, with synced lyrics (upstream binary)
-	pkgver = 2.2.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/tryliner/desktop
 	arch = x86_64
@@ -35,12 +35,12 @@ pkgbase = liner-bin
 	optdepends = traceroute: route check in the network diagnostics
 	provides = liner
 	conflicts = liner
-	noextract = liner-bin-2.2.0.deb
+	noextract = liner-bin-2.3.0.deb
 	options = !strip
 	options = !debug
-	source = liner-bin-2.2.0.deb::https://github.com/tryliner/desktop/releases/download/v2.2.0/liner_2.2.0_amd64.deb
-	source = liner-bin-2.2.0-LICENSE::https://raw.githubusercontent.com/tryliner/desktop/v2.2.0/LICENSE
-	sha256sums = 13297da2613b797c8e313370bfe3b39746271f7490af9e516d648c1e11fc3fee
-	sha256sums = 4aaaa17ed215e489d71ff957c81ee32e99bda638357c85b3b282a86a4d15ad78
+	source = liner-bin-2.3.0.deb::https://github.com/tryliner/desktop/releases/download/v2.3.0/liner_2.3.0_amd64.deb
+	source = liner-bin-2.3.0-LICENSE::https://raw.githubusercontent.com/tryliner/desktop/v2.3.0/LICENSE
+	sha256sums = ac0a69246549d94361577aba369467cdf1627536b1c55f09db0c026fb67e7bce
+	sha256sums = 8c6a5ba0a57be228c1e1044983c9bdc30dd627ff6ca20fba815503bfee700360
 
 pkgname = liner-bin
