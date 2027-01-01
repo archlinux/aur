@@ -3,7 +3,7 @@
 _name=garamontio
 pkgbase=$_name-font
 pkgname=(otf-$_name ttf-$_name ttf-$_name-variable)
-pkgver=1.340
+pkgver=1.341
 pkgrel=1
 pkgdesc='a fork of EB Garamond'
 arch=(any)
@@ -15,10 +15,10 @@ source=("$_archive-otf.zip::$_url/releases/download/v$pkgver/${_name}_otf.zip"
         "$_archive-ttf.zip::$_url/releases/download/v$pkgver/${_name}_ttf.zip"
         "$_archive-var.zip::$_url/releases/download/v$pkgver/${_name}_var.zip"
         "$_archive.tar.gz::$_url/archive/v$pkgver.tar.gz")
-sha256sums=('b64608f3263c5fa9987b58e4961aec1395431f1b55f5bd52f54ad3ac34636506'
-            '010209648f22b1c291b30a8ed4133981068c642e540b67233cde1102a1631bd5'
-            'ff6766a956886b51c9356e90f542edc84073896da827459b8cf81e48ba4b8252'
-            '2e45d03cb5a0e2e20d21003d8ebc2b6f043d9a7c2735589ecfc66974b998040d')
+sha256sums=('bc263697f1ecd3b7cd73c29c61db7cbbc6bf4fe5ea8a795c6ac7c3b4d7b10d46'
+            '6889afcc0ef4e0d21a03bba864bc999ab0d55cfba1a0cc091a05f069b984c171'
+            '492386edbde6fee4773efacf2b952b91fd505c29c953c02441d2d372ddcb8205'
+            '0d9aa45b3287f200a70cec1dad8e1a4767ed8a40a745b5bd933373a89ae4db6f')
 
 package_otf-garamontio() {
 	provides=("$pkgbase")
