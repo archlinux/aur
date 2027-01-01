@@ -2,8 +2,9 @@ post_install() {
   echo "To start the service for your current user:"
   echo "  systemctl --user enable --now http-remote-pc-control.service"
   echo
-  echo "Certificates will be generated on first start and stored in:"
-  echo "  ~/.config/http-remote-pc-control/certs"
+  echo "Settings and keys are created on first start in:"
+  echo "  ~/.config/http-remote-pc-control"
+  echo "To pair turn on oneTimePassword and autoAccept in config.json, the password is in the log"
   echo
   echo "Documentation: https://github.com/akoidan/http-remote-pc-control"
 }

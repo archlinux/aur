@@ -6,7 +6,6 @@ PartOf=graphical-session.target
 
 [Service]
 Type=simple
-ExecStartPre=/usr/bin/http-remote-pc-control --generate --if-missing
 ExecStart=/usr/bin/http-remote-pc-control
 Restart=on-failure
 RestartSec=2
