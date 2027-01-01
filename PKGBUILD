@@ -11,7 +11,7 @@ pkgname=ivi-cli-bin
 # The release version as tagged upstream. pacman refuses a `-` in pkgver, and
 # without one vercmp still orders 0.5.0beta.1 after 0.4.0 and before
 # 0.5.0beta.2 and 0.5.0, so a stable release upgrades a beta without an epoch.
-_pkgver=0.5.0
+_pkgver=0.6.0
 pkgver=${_pkgver//-/}
 pkgrel=1
 pkgdesc="Integrated CLI for VISA/IVI instruments: SCPI over HiSLIP, VXI-11, raw socket, USBTMC and serial (prebuilt binary)"
@@ -41,7 +41,7 @@ conflicts=('ivi-cli')
 # debug package either, and leaving it on ships an empty /usr/src/debug dir.
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.zip::$url/releases/download/v$_pkgver/ivicli-$_pkgver-linux-x64.zip")
-sha256sums=('e0cc76ab4a60f1869efb1d24b256f826e154e50c6768d011df4d54afa1bd1516')
+sha256sums=('248fae350e2c826b93edc95692b8dbe651a350f94d669941755024357ee878fb')
 
 build() {
   chmod +x "$srcdir/ivicli"

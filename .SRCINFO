@@ -1,6 +1,6 @@
 pkgbase = ivi-cli-bin
 	pkgdesc = Integrated CLI for VISA/IVI instruments: SCPI over HiSLIP, VXI-11, raw socket, USBTMC and serial (prebuilt binary)
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/ShortArrow/ivi-cli
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = ivi-cli-bin
 	conflicts = ivi-cli
 	options = !strip
 	options = !debug
-	source = ivi-cli-bin-0.5.0.zip::https://github.com/ShortArrow/ivi-cli/releases/download/v0.5.0/ivicli-0.5.0-linux-x64.zip
-	sha256sums = e0cc76ab4a60f1869efb1d24b256f826e154e50c6768d011df4d54afa1bd1516
+	source = ivi-cli-bin-0.6.0.zip::https://github.com/ShortArrow/ivi-cli/releases/download/v0.6.0/ivicli-0.6.0-linux-x64.zip
+	sha256sums = 248fae350e2c826b93edc95692b8dbe651a350f94d669941755024357ee878fb
 
 pkgname = ivi-cli-bin
