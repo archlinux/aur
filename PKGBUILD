@@ -8,7 +8,7 @@
 # fixed URL, so the checksum is the only thing that needs refreshing.
 
 pkgname=risuko-cli-bin
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='Command-line client and download engine for Risuko'
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ makedepends=('libarchive')
 
 source_x86_64=("risuko-cli_${pkgver}_amd64.deb::https://dl.risuko.app/apt/pool/main/r/risuko-cli/risuko-cli_${pkgver}_amd64.deb")
 source_aarch64=("risuko-cli_${pkgver}_arm64.deb::https://dl.risuko.app/apt/pool/main/r/risuko-cli/risuko-cli_${pkgver}_arm64.deb")
-sha256sums_x86_64=('dbe5a967bfdaf07afa834554b6da8d644dad54585a011908a271aeace5e4a72a')
-sha256sums_aarch64=('d10dcbddd948d41644e917c6bc20678e97b884956692f7db3ca60d507d263381')
+sha256sums_x86_64=('9d58d38fba5d5957c85524fd0c332915cef77087ebfa24ba7ae73c322866dfbe')
+sha256sums_aarch64=('35dc8e3e8dff007ffb3a95bf8f098a76e33b277d76cd3b505585ecdb66910550')
 
 package() {
   local debarch deb member
