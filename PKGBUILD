@@ -1,7 +1,7 @@
 # Maintainer: Jefferson Gonzalez <jgmdev@gmail.com>
 
 pkgname=pragtical
-pkgver=3.16.0
+pkgver=3.17.0
 pkgrel=1
 pkgdesc='The practical and pragmatic code editor.'
 arch=('x86_64')
@@ -11,6 +11,7 @@ depends=(
   # Editor Dependencies
   'luajit' 'sdl3' 'sdl3_image' 'sdl3_mixer' 'sdl3_net' 'libiconv'
   'freetype2' 'harfbuzz' 'pcre2' 'uchardet' 'hicolor-icon-theme'
+  'sqlite'
   # Plugin Manager Dependencies
   'lua' 'zlib' 'mbedtls' 'libgit2' 'libzip' 'xz'
 )
@@ -18,7 +19,7 @@ makedepends=('meson>=0.63' 'git')
 source=(
   "https://github.com/pragtical/pragtical/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('ce88ab07dd354b866a2abe8788841298c828cf89f9db5b6645d707a79944cb56')
+sha256sums=('eaceec7fd3873ef5750bcf70e32408a193010b4a69e6768dee89ae7a707fcad0')
 
 build() {
   cd "pragtical-$pkgver"

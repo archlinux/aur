@@ -1,6 +1,6 @@
 pkgbase = pragtical
 	pkgdesc = The practical and pragmatic code editor.
-	pkgver = 3.16.0
+	pkgver = 3.17.0
 	pkgrel = 1
 	url = https://github.com/pragtical/pragtical
 	arch = x86_64
@@ -18,13 +18,14 @@ pkgbase = pragtical
 	depends = pcre2
 	depends = uchardet
 	depends = hicolor-icon-theme
+	depends = sqlite
 	depends = lua
 	depends = zlib
 	depends = mbedtls
 	depends = libgit2
 	depends = libzip
 	depends = xz
-	source = https://github.com/pragtical/pragtical/archive/refs/tags/v3.16.0.tar.gz
-	sha256sums = ce88ab07dd354b866a2abe8788841298c828cf89f9db5b6645d707a79944cb56
+	source = https://github.com/pragtical/pragtical/archive/refs/tags/v3.17.0.tar.gz
+	sha256sums = eaceec7fd3873ef5750bcf70e32408a193010b4a69e6768dee89ae7a707fcad0
 
 pkgname = pragtical
