@@ -4,7 +4,7 @@
 
 pkgname=cyberghostvpn
 pkgver=1.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="CyberGhost VPN"
 url="https://www.cyberghostvpn.com"
 arch=('x86_64')
@@ -22,13 +22,13 @@ makedepends=(
   zip
 )
 
-source=("https://www.cyberghostvpn.com/download-linux"
+_variant="linux-x86_64"
+_archive="${pkgname}-${_variant}-${pkgver}"
+
+source=("${_archive}.zip::https://www.cyberghostvpn.com/download-linux"
         "http://crt.sectigo.com/SectigoRSAOrganizationValidationSecureServerCA.crt")
 sha256sums=('5e7f69f9714c748a094339fc2f1e75ebcf6ed13a2ad857d29dbc50577a24b30a'
             '72a34ac2b424aed3f6b0b04755b88cc027dccc806fddb22b4cd7c47773973ec0')
-
-_variant="linux-x86_64"
-_archive="${pkgname}-${_variant}-${pkgver}"
 
 package() {
   _installdir=usr/local/cyberghost
