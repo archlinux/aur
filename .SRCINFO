@@ -1,6 +1,6 @@
 pkgbase = plasm-rocm-git
 	pkgdesc = Plasm (pl.asm) native-assembly AI inference engines for AMD CDNA GPUs
-	pkgver = r229.g72f27f1
+	pkgver = r230.g82c711e
 	pkgrel = 1
 	url = https://github.com/ROCm/plasm
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = plasm-rocm-git
 	depends = python-numpy
 	options = !debug
 	options = !lto
-	source = plasm::git+https://github.com/ROCm/plasm.git#commit=72f27f133993232524e6be1e9ddd3d16d2ad46c4
+	source = plasm::git+https://github.com/ROCm/plasm.git#commit=82c711e1fa81dd60ae3988215950ce7f2aecaddb
 	sha512sums = SKIP
 
 pkgname = plasm-rocm-git
