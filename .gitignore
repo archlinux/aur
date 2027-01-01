@@ -1,0 +1,14 @@
+# Build directories
+src/
+pkg/
+
+# Downloaded sources and built packages
+*.tar.gz
+*.part
+*.aria2
+*.pkg.tar*
+*.log
+*-LICENSE-*
+
+# Local helper scripts
+update.sh

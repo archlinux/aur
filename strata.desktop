@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Strata
+GenericName=AI Inference Engine
+Comment=Run large language models on AMD Polaris (gfx803) GPUs
+Exec=strata %U
+Icon=io.github.lgse.Strata
+Terminal=false
+Categories=Development;Science;ArtificialIntelligence;
+Keywords=AI;LLM;Inference;Machine Learning;AMD;Polaris;gfx803;
+StartupNotify=true
