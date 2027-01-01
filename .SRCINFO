@@ -1,6 +1,6 @@
 pkgbase = riffdiff
 	pkgdesc = A diff filter highlighting which line parts have changed
-	pkgver = 3.7.0
+	pkgver = 3.7.1
 	pkgrel = 1
 	url = https://github.com/walles/riff
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = riffdiff
 	depends = libgcc
 	provides = riff
 	conflicts = riff
-	source = riffdiff-3.7.0.tar.gz::https://github.com/walles/riff/archive/3.7.0.tar.gz
-	sha256sums = 996d3037788c971fde859720557a04b6910e68b887e058df037a868fddad726b
+	source = riffdiff-3.7.1.tar.gz::https://github.com/walles/riff/archive/3.7.1.tar.gz
+	sha256sums = 9e3ed3eb02d39d677ed5e5871ce3dc3ba865f2f961dba532d8cfbe9862c9bf60
 
 pkgname = riffdiff

@@ -4,7 +4,7 @@
 
 pkgname=riffdiff
 _pkgname=riff
-pkgver=3.7.0
+pkgver=3.7.1
 pkgrel=1
 pkgdesc="A diff filter highlighting which line parts have changed"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('cargo')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}") # binary name conflicts with riff dependency manager
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('996d3037788c971fde859720557a04b6910e68b887e058df037a868fddad726b')
+sha256sums=('9e3ed3eb02d39d677ed5e5871ce3dc3ba865f2f961dba532d8cfbe9862c9bf60')
 
 prepare() {
     cd "${_pkgname}-${pkgver}"
