@@ -1,0 +1,27 @@
+pkgbase = readaware-bin
+	pkgdesc = Modern ebook reader and extensible reading agent, prebuilt binaries
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/ahpxex/read-aware
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = glibc
+	depends = libgcc
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = libsoup3
+	depends = gstreamer
+	depends = gst-plugins-base-libs
+	depends = xdg-utils
+	depends = shared-mime-info
+	depends = desktop-file-utils
+	optdepends = libayatana-appindicator: system tray icon
+	optdepends = gst-plugins-good: audio and video playback
+	provides = readaware
+	conflicts = readaware
+	options = !strip
+	options = !debug
+	source = https://github.com/ahpxex/read-aware/releases/download/v0.8.0/ReadAware-v0.8.0-linux-x64.deb
+	sha256sums = c5c7587d29a1f4440ba294b5edda1400fe1d05d80eb4a7af95a6d99c424e19c6
+
+pkgname = readaware-bin
