@@ -1,6 +1,6 @@
 pkgbase = sonora-bin
 	pkgdesc = A native, familiar music streaming client
-	pkgver = 0.55.2
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/sonorahq/sonora
 	arch = x86_64
@@ -22,15 +22,15 @@ pkgbase = sonora-bin
 	optdepends = pipewire-alsa: audio output through PipeWire
 	optdepends = pulseaudio-alsa: audio output through PulseAudio
 	optdepends = webkit2gtk-4.1: sign in to YouTube Music through a browser window
-	provides = sonora=0.55.2
+	provides = sonora=1.0.0
 	conflicts = sonora
 	options = !strip
 	options = !debug
-	source = https://github.com/sonorahq/sonora/archive/refs/tags/v0.55.2/sonora-0.55.2.tar.gz
-	sha256sums = ebebc0adda287907b1e8c96b233ec91fc156b221038aa9e8be36aa84e203685b
-	source_x86_64 = sonora-0.55.2-x86_64::https://github.com/sonorahq/sonora/releases/download/v0.55.2/sonora-v0.55.2-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = adadecd5d00892daf7452b426f4187c2e9c7ec80829b5d8df80b4785e7fcedbf
-	source_aarch64 = sonora-0.55.2-aarch64::https://github.com/sonorahq/sonora/releases/download/v0.55.2/sonora-v0.55.2-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = 591a820c7da8a4e486e106628d1c8a5abe03af6d032b612fb19eda84f5bec1d4
+	source = https://github.com/sonorahq/sonora/archive/refs/tags/v1.0.0/sonora-1.0.0.tar.gz
+	sha256sums = 8cf1730336be4bb7f430bceccbfa1610bcc7d47c3a118c8935a6986fa296c257
+	source_x86_64 = sonora-1.0.0-x86_64::https://github.com/sonorahq/sonora/releases/download/v1.0.0/sonora-v1.0.0-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = a414ee50672818c20971b2c21e6cc5bcaceb15df201f80e14cc1a77007ea089c
+	source_aarch64 = sonora-1.0.0-aarch64::https://github.com/sonorahq/sonora/releases/download/v1.0.0/sonora-v1.0.0-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = 892508b7d22969dad8493d5a1fe1ce9875d5d81b86fc52e43aaf47c93c540a2f
 
 pkgname = sonora-bin
