@@ -1,6 +1,6 @@
 pkgbase = parrot-tts
 	pkgdesc = A free, offline, private AI text-to-speech desktop app built on Rust 🦜
-	pkgver = 26.12.4
+	pkgver = 27.1.1
 	pkgrel = 1
 	url = https://github.com/rishiskhare/parrot
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = parrot-tts
 	conflicts = parrot-tts-bin
 	options = !lto
 	options = !debug
-	source = parrot-tts-26.12.4::git+https://github.com/rishiskhare/parrot.git#tag=87f24aa88f02fc7e6ecbe55a81a9162bcb782bac
-	sha256sums = ad3857181de0d6b051b2659bc9e0d25a9c2aa208665b4793a92469544a02cfc8
+	source = parrot-tts-27.1.1::git+https://github.com/rishiskhare/parrot.git#tag=7546fae45f3573bb7ccf56ae388a3085f6d91f4f
+	sha256sums = 706d0d64d835341c2ce4d33822bc49e3dbf311ab1a1c918e5aa57a6ef4326ec1
 
 pkgname = parrot-tts
