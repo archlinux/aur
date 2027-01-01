@@ -2,7 +2,7 @@
 # The program as MiSalaTV's release built it. Written by packaging/aur/make.sh
 # and sent to the AUR by the release workflow.
 pkgname=misalatv-bin
-pkgver=0.1.0beta.10
+pkgver=0.1.0beta.11
 pkgrel=1
 pkgdesc="Your TV watch history, kept by itself: follows your TVs and sends what you watch to Trakt and Simkl"
 arch=('x86_64' 'aarch64')
@@ -15,11 +15,11 @@ provides=('misalatv')
 conflicts=('misalatv')
 options=('!strip' '!debug')
 install=misalatv.install
-_ver=0.1.0-beta.10
+_ver=0.1.0-beta.11
 source_x86_64=("$url/releases/download/v${_ver}/misalatv_${_ver}_linux_amd64.tar.gz")
 source_aarch64=("$url/releases/download/v${_ver}/misalatv_${_ver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('af9d8bf66d169c18604bdaa193d39dd791e0fa5672d4ef9040917a14df5efe3b')
-sha256sums_aarch64=('4481d8918337060ca1eb26a4ace897f013ead96b1a9d06b4b7d987a920169a1e')
+sha256sums_x86_64=('7c601cea2bcd3dc947da28153c11bf0dbcadd3e7d356b2699923d74faeeaa654')
+sha256sums_aarch64=('db4d9fa0b28a5b116079a153a4b11918ae5ffff66510832c82f0625179436b66')
 
 package() {
   cd "misalatv_${_ver}_linux_"*/
