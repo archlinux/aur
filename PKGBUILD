@@ -2,7 +2,7 @@
 # Builds soroi-posts from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-posts
 _app=soroi-posts
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Posts: answer threads from the accounts of your brands, and send each reply with Enter"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('xdg-utils: open the Soroi sign-in in the browser' 'libnotify: notices when something waits for you')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('7e49d311705d05f78df1ce9c1e42c1ca91e7c760f72c5219b599b250e5d0ab08')
+sha256sums=('8daa6d0d81521fdae721b676be43e1a72c81dcd0a2a44e8a7e0bbb60ec7113fb')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
