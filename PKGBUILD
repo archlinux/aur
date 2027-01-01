@@ -18,7 +18,7 @@ options=(!lto)   # The installed objects would otherwise be slim LTO objects, wh
 
 source=(https://www.dmitry-kazakov.de/ada/components_${pkgver/./_}.tgz
         LICENSE)
-sha256sums=('315dc841389b18934f2815e4c4b433f5c8068e759f6d76250c636b42c0375289'
+sha256sums=('680a88684081ae13cc89276c964c1d585fb3d5cedf5c4dfacf168ff44d393c13'
             '3718d08bc7d42a49e6ce06d6d942f4e310e0db3c4336de1c9fd91dc6c3711615')
 
 export Target_OS=Linux
