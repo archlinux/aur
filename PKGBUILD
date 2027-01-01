@@ -1,7 +1,7 @@
 # Maintainer: Pairadux
 
 pkgname=lapse-appimage
-pkgver=0.9.1
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='A spaced repetition flashcard app built with Flutter'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_aarch64=("${pkgname}-${pkgver}.AppImage::https://github.com/Pairadux/laps
 noextract=("${pkgname}-${pkgver}.AppImage")
 sha256sums=('SKIP'
             'SKIP')
-sha256sums_x86_64=('8d8c21a6b13669492161046f8b6817edde70760292109e018ba9e50dde0f2fbd')
-sha256sums_aarch64=('370d526ea745f5c30f37a4f22647f5e9c5c9846256e180186890ed2e99aa0ea1')
+sha256sums_x86_64=('4220db9395ac938340b52b11e5f26ceac3b958bb8498272dc1ead2192dba8897')
+sha256sums_aarch64=('623551622421f43ccb029d17741dd72c2da9a50c5755cd2c37cb1c206ddadea0')
 
 package() {
     install -Dm755 "${srcdir}/${pkgname}-${pkgver}.AppImage" "${pkgdir}/opt/lapse/lapse.AppImage"
