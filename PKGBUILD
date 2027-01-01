@@ -1,5 +1,5 @@
 pkgname=mingw-w64-muparser
-pkgver=2.3.5
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="A fast math parser library (mingw-w64)"
 arch=('any')
@@ -9,9 +9,9 @@ makedepends=('mingw-w64-cmake')
 license=('custom')
 options=('!buildflags' 'staticlibs' '!strip')
 source=("https://github.com/beltoforion/muparser/archive/v${pkgver}.tar.gz")
-sha256sums=('20b43cc68c655665db83711906f01b20c51909368973116dfc8d7b3c4ddb5dd4')
+sha256sums=('efe2cbb20e7beb9ecb6c236ebe99277d2afed751fbb49d8785856a8e02bb3e25')
 
-_architectures=${MINGW_W64_QT6_ARCHS:-x86_64-w64-mingw32}
+_architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
 build() {
   cd "$srcdir"/muparser-${pkgver}

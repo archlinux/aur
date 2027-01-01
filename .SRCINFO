@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-muparser
 	pkgdesc = A fast math parser library (mingw-w64)
-	pkgver = 2.3.5
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = http://muparser.sourceforge.net/
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = mingw-w64-muparser
 	options = !buildflags
 	options = staticlibs
 	options = !strip
-	source = https://github.com/beltoforion/muparser/archive/v2.3.5.tar.gz
-	sha256sums = 20b43cc68c655665db83711906f01b20c51909368973116dfc8d7b3c4ddb5dd4
+	source = https://github.com/beltoforion/muparser/archive/v2.4.0.tar.gz
+	sha256sums = efe2cbb20e7beb9ecb6c236ebe99277d2afed751fbb49d8785856a8e02bb3e25
 
 pkgname = mingw-w64-muparser
