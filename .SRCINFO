@@ -1,7 +1,7 @@
 pkgbase = blood-lang-git
-	pkgdesc = Self-hosting systems language written in Blood
+	pkgdesc = A stupidly fast language for building anything
 	pkgver = 0.0.21.r202.g339a341
-	pkgrel = 2
+	pkgrel = 3
 	url = https://blood-lang.org
 	arch = x86_64
 	arch = aarch64

@@ -1,8 +1,8 @@
 # Maintainer: hyperpuncher
 pkgname=blood-lang-git
 pkgver=0.0.21.r202.g339a341
-pkgrel=2
-pkgdesc='Self-hosting systems language written in Blood'
+pkgrel=3
+pkgdesc='A stupidly fast language for building anything'
 arch=('x86_64' 'aarch64')
 url='https://blood-lang.org'
 license=('MIT')
@@ -72,8 +72,8 @@ build() {
 
 	local version
 	version=$("${out}/blood" --version | awk 'NR == 1 { print $2 }')
-	sh tools/stage-compiler-share.sh --stage --root . --version "${version}" \
-		--bdev "${out}/blood-dev" --share-out "${out}/share" --readme-out "${out}/README.md"
+	"${out}/blood-dev" stage-compiler-share --stage --root . --version "${version}" \
+		--share-out "${out}/share" --readme-out "${out}/README.md"
 	# Without --prev-dir, stage-compiler-share writes a placeholder initial-release diff.
 	rm -f "${out}/share/migrations/api-diff.txt"
 }
