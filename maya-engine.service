@@ -1,0 +1,29 @@
+[Unit]
+Description=MayaEngine local LLM web service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=maya-engine
+Group=maya-engine
+StateDirectory=maya-engine
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/maya-engine
+Environment=HOME=/var/lib/maya-engine
+Environment=MAYA_DATA_DIR=/var/lib/maya-engine
+Environment=MAYA_HOST=127.0.0.1
+Environment=MAYA_PORT=8080
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/maya-engine/maya.env
+# GPU and KFD access for the unprivileged service user.
+SupplementaryGroups=render video
+ExecStart=/usr/bin/maya launch --headless --no-browser --allow-empty --host ${MAYA_HOST} --port ${MAYA_PORT}
+Restart=on-failure
+RestartSec=30
+KillMode=mixed
+TimeoutStartSec=3600
+TimeoutStopSec=600
+
+[Install]
+WantedBy=multi-user.target

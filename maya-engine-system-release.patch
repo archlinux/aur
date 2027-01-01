@@ -1,0 +1,426 @@
+diff --git a/maya_app/install/manager.py b/maya_app/install/manager.py
+index 1c95d274..3182aedc 100644
+--- a/maya_app/install/manager.py
++++ b/maya_app/install/manager.py
+@@ -55,6 +55,7 @@ from .downloader import (
+ )
+ from . import release_index as _ri
+ from . import repo_identity as _repo_id
++from .. import system_release as _system_release
+ from ..runtime_parity import utf8_subprocess_env, verify_github_release_index
+ 
+ POINTER_SCHEMA_VERSION = 1
+@@ -2232,6 +2233,11 @@ class InstallManager:
+ 
+     def release_meta_path(self, release_key: str) -> Path:
+         clean_key = _validate_version(release_key)
++        system_doc = _system_release.load_manifest()
++        if system_doc is not None and str(system_doc.get("release_key") or "") == clean_key:
++            manifest = _system_release.manifest_path()
++            if manifest is not None:
++                return manifest
+         return self.release_meta_root / f"{clean_key}.json"
+ 
+     @property
+@@ -2962,7 +2968,7 @@ class InstallManager:
+             if self.active_release_path.is_symlink():
+                 raise InstallError(f"refusing symlinked active_release.json at {self.active_release_path}")
+             if not self.active_release_path.exists():
+-                return None
++                return _system_release.active_pointer()
+             if not self.active_release_path.is_file():
+                 raise InstallError(f"active_release.json is not a regular file: {self.active_release_path}")
+             data = _read_json_file(self.active_release_path, what="active_release.json")
+@@ -3203,6 +3209,39 @@ class InstallManager:
+         elif self.production and rel_meta is not None and isinstance(rel_meta.get("app"), str) and rel_meta.get("app"):
+             raise InstallError(f"{label} metadata is missing signed app identity required by retained signed_index")
+ 
++    def _verify_system_release(self, rel: Mapping[str, Any], *, probe_binary: bool) -> Dict[str, Any]:
++        """Validate a distribution-packaged system release (maya_app/system_release.py)."""
++        info = _system_release.verify_pointer(rel)
++        if info is None:
++            raise InstallError("distribution system release is missing or failed its manifest verification")
++        meta = info["meta"]
++        exe = info["core_binary"]
++        probe_output = ""
++        if probe_binary:
++            probe_output = probe_native_binary(
++                exe,
++                expected_packs=info["packs"],
++                timeout=self.probe_timeout,
++                cancel_controller=self.cancel_controller,
++            )
++        return {
++            "version": str(meta.get("version") or rel.get("version") or ""),
++            "probe_output": probe_output,
++            "release_key": str(rel.get("release_key") or ""),
++            "payload_key": str(rel.get("release_key") or ""),
++            "meta_sha256": str(rel.get("meta_sha256") or ""),
++            "inventory_sha256": str(rel.get("inventory_sha256") or ""),
++            "release_dir": info["root"],
++            "core_binary": exe,
++            "core_build_mode": info["core_build_mode"],
++            "builtin_models": info["builtin_models"],
++            "available_models": _ri.available_model_families(info["modules"], info["builtin_models"]),
++            "active_modules_dir": info["root"] / "modules",
++            "packs": info["packs"],
++            "modules": info["modules"],
++            "meta": meta,
++        }
++
+     def verify_active_release(
+         self,
+         *,
+@@ -3214,6 +3253,8 @@ class InstallManager:
+         rel = self.get_active_release()
+         if rel is None:
+             raise InstallError("no active release installed (run setup or install to repair)")
++        if rel.get("system_release"):
++            return self._verify_system_release(rel, probe_binary=probe_binary)
+         if "publication_id" in rel:
+             _raw_pid = rel["publication_id"]
+             if not isinstance(_raw_pid, str) or not _raw_pid.strip():
+diff --git a/maya_app/serve/http_server.py b/maya_app/serve/http_server.py
+index 23434466..5be66e5b 100644
+--- a/maya_app/serve/http_server.py
++++ b/maya_app/serve/http_server.py
+@@ -42,6 +42,62 @@ from pathlib import Path
+ from typing import Any, Callable, Mapping, Protocol, Sequence
+ from urllib.parse import parse_qs, urlsplit
+ 
++# Distribution cache for expensive Models page GETs on large local model collections.
++# Upstream re-inspects every configured model's GGUF/FITQ header and rescans the
++# entire models directory on EACH poll; with hundreds of GB of weights this takes
++# ~40s CPU per request and the Models tab never finishes loading. Cache responses
++# briefly and invalidate on any control write (POST) or visible state change.
++_DISTRO_MODELS_CACHE_TTL = 15.0
++_DISTRO_MODELS_CACHE_GEN = 0
++_DISTRO_MODELS_CACHE: dict[str, tuple[float, tuple, dict]] = {}
++_DISTRO_MODELS_CACHE_LOCK = threading.Lock()
++
++
++def _distro_cache_state(configs_dir: Path | None, models_dir: Path | None) -> tuple:
++    """Cheap stat-based fingerprint of the model configuration and top-level state."""
++    cfg_sig: tuple = ()
++    if configs_dir is not None and configs_dir.is_dir():
++        try:
++            cfg_sig = tuple(
++                (p.name, p.stat().st_size, p.stat().st_mtime_ns)
++                for p in sorted(configs_dir.glob("*.json"))
++            )
++        except OSError:
++            cfg_sig = ("error",)
++    mtime = 0
++    try:
++        mtime = models_dir.stat().st_mtime_ns if models_dir is not None and models_dir.exists() else 0
++    except OSError:
++        pass
++    return (cfg_sig, mtime, _DISTRO_MODELS_CACHE_GEN)
++
++
++def _distro_cache_get(key: str, state: tuple) -> dict | None:
++    with _DISTRO_MODELS_CACHE_LOCK:
++        entry = _DISTRO_MODELS_CACHE.get(key)
++        if entry is None:
++            return None
++        expires, cached_state, payload = entry
++        if expires < time.monotonic() or cached_state != state:
++            _DISTRO_MODELS_CACHE.pop(key, None)
++            return None
++        return payload
++
++
++def _distro_cache_put(key: str, state: tuple, payload: dict) -> None:
++    with _DISTRO_MODELS_CACHE_LOCK:
++        if len(_DISTRO_MODELS_CACHE) > 16:
++            _DISTRO_MODELS_CACHE.clear()
++        _DISTRO_MODELS_CACHE[key] = (time.monotonic() + _DISTRO_MODELS_CACHE_TTL, state, payload)
++
++
++def _distro_cache_invalidate() -> None:
++    global _DISTRO_MODELS_CACHE_GEN
++    with _DISTRO_MODELS_CACHE_LOCK:
++        _DISTRO_MODELS_CACHE_GEN += 1
++        _DISTRO_MODELS_CACHE.clear()
++
++
+ def _supports_dir_fd_quarantine() -> bool:
+     """Return True when the host supports dir_fd + O_DIRECTORY + O_NOFOLLOW quarantine operations."""
+     return hasattr(os, "O_DIRECTORY") and hasattr(os, "O_NOFOLLOW")
+@@ -1874,10 +1930,26 @@ class MayaRequestHandler(BaseHTTPRequestHandler):
+         hosts = {auth}
+         if port == 80:
+             hosts.add(auth[:-3])
++        # Distribution reverse-proxy support: MAYA_ALLOWED_HOSTS holds a
++        # comma-separated list of public hostnames forwarded by a local proxy.
++        # Empty by default, preserving upstream's strict single-authority policy.
++        for raw_host in os.environ.get("MAYA_ALLOWED_HOSTS", "").split(","):
++            h = raw_host.strip().lower()
++            if not h or any(ch in h for ch in ("/", "@", ":", " ", "\t")):
++                continue
++            hosts.add(h)
++            hosts.add(f"{h}:{port}")
+         return hosts
+ 
+     def _allowed_origins(self) -> set[str]:
+-        return {f"http://{h}" for h in self._allowed_hosts()}
++        origins = {f"http://{h}" for h in self._allowed_hosts()}
++        # HTTPS reverse proxies send https:// origins while forwarding to a
++        # loopback HTTP bind; accept them only for explicitly listed hosts.
++        for raw_host in os.environ.get("MAYA_ALLOWED_HOSTS", "").split(","):
++            h = raw_host.strip().lower()
++            if h and not any(ch in h for ch in ("/", "@", ":", " ", "\t")):
++                origins.add(f"https://{h}")
++        return origins
+ 
+     def _is_valid_host_header(self) -> bool:
+         host_vals = self.headers.get_all("Host") or []
+@@ -1999,15 +2071,15 @@ class MayaRequestHandler(BaseHTTPRequestHandler):
+             return False, True
+         if not raw_host or raw_host not in self._allowed_hosts():
+             return True, False
+-        expected_origin = f"http://{raw_host}"
++        allowed_origins = self._allowed_origins()
+         if sfs and sfs not in ("same-origin", "none"):
+             return True, False
+-        if origin and origin != expected_origin:
++        if origin and origin not in allowed_origins:
+             return True, False
+         if referer:
+             rp = urlsplit(referer)
+             ref_origin = f"{rp.scheme}://{rp.netloc}".lower() if rp.scheme and rp.netloc else ""
+-            if ref_origin != expected_origin:
++            if ref_origin not in allowed_origins:
+                 return True, False
+         return True, True
+ 
+@@ -2218,8 +2290,7 @@ class MayaRequestHandler(BaseHTTPRequestHandler):
+             return
+         raw_host = (self.headers.get("Host") or "").strip().lower()
+         origin = (self.headers.get("Origin") or "").strip()
+-        expected_origin = f"http://{raw_host}"
+-        if origin and origin.lower() != expected_origin:
++        if origin and origin.lower() not in self._allowed_origins():
+             self.send_response(403)
+             self.send_header("Vary", "Origin")
+             self.send_header("Content-Length", "0")
+@@ -2379,6 +2450,8 @@ class MayaRequestHandler(BaseHTTPRequestHandler):
+         if path == "/api/session":
+             self._handle_api_session_post()
+             return
++        # Any control write may change model configs, library or leftover files.
++        _distro_cache_invalidate()
+         if path in control_paths or path in inference_paths:
+             if path in control_paths:
+                 ok_auth = (
+@@ -2930,8 +3003,17 @@ class MayaRequestHandler(BaseHTTPRequestHandler):
+         }
+ 
+     def _handle_api_models_get(self) -> None:
+-        payload = self.server.models_controller.list_models()
+         sup = self._safe_supervisor_public_status()
++        _cache_state = _distro_cache_state(
++            self.server.models_controller.configs_dir,
++            Path(self.server.config.models_dir) if self.server.config.models_dir else None,
++        )
++        _state = (sup["phase"], sup["loaded"], sup["loading"], sup["model_id"], _cache_state)
++        _cached = _distro_cache_get("models", _state)
++        if _cached is not None:
++            self._send_json(200, _cached)
++            return
++        payload = self.server.models_controller.list_models()
+         payload["load_phase"] = sup["phase"]
+         payload["load_progress"] = sup["progress"]
+         payload["loading"] = sup["loading"]
+@@ -2940,6 +3022,7 @@ class MayaRequestHandler(BaseHTTPRequestHandler):
+         payload["load_s"] = sup["load_s"]
+         payload["lazy_load"] = sup["lazy_load"]
+         payload["active_model"] = sup["model_id"]
++        _distro_cache_put("models", _state, payload)
+         self._send_json(200, payload)
+ 
+     def _handle_api_models_settings_post(self) -> None:
+@@ -5023,6 +5106,11 @@ class MayaRequestHandler(BaseHTTPRequestHandler):
+ 
+     def _handle_api_models_leftovers_get(self) -> None:
+         models_dir = Path(self.server.config.models_dir) if self.server.config.models_dir else None
++        _state = _distro_cache_state(self.server.models_controller.configs_dir, models_dir)
++        _cached = _distro_cache_get("leftovers", _state)
++        if _cached is not None:
++            self._send_json(200, _cached)
++            return
+         ctrl = self.server.models_controller
+         lib_file = self._resolved_library_file()
+         with self._shared_library_lock(lib_file), ctrl._lock:
+@@ -5056,7 +5144,9 @@ class MayaRequestHandler(BaseHTTPRequestHandler):
+                             "mtime": float(item.get("mtime", 0.0)),
+                         }
+                     )
+-        self._send_json(200, {"leftovers": public_items, "total_bytes": sum(i["bytes"] for i in public_items)})
++        payload = {"leftovers": public_items, "total_bytes": sum(i["bytes"] for i in public_items)}
++        _distro_cache_put("leftovers", _state, payload)
++        self._send_json(200, payload)
+ 
+     def _handle_api_models_leftovers_post(self) -> None:
+         try:
+diff --git a/maya_app/system_release.py b/maya_app/system_release.py
+new file mode 100644
+index 00000000..c5384baa
+--- /dev/null
++++ b/maya_app/system_release.py
+@@ -0,0 +1,155 @@
++# SPDX-License-Identifier: MIT
++"""Distribution-package (system) MayaEngine release support.
++
++The upstream application trusts only a signed per-user release installed
++under ``<data_dir>``. A distro package (AUR) installs ``maya-core``, its
++packs and its model modules into a read-only system prefix together with
++``system-release.json`` generated at package build time. When the user data
++directory has no signed ``active_release.json`` of its own, the installer
++manager accepts this packaged tree as an active release after verifying its
++manifest and file digests.
++"""
++
++from __future__ import annotations
++
++import hashlib
++import json
++from pathlib import Path
++from typing import Any, Dict, Mapping, Optional
++
++MANIFEST_NAME = "system-release.json"
++
++
++def system_root() -> Path:
++    """Return the installed package root (the parent of ``maya_app``)."""
++    return Path(__file__).resolve().parents[1]
++
++
++def manifest_path() -> Optional[Path]:
++    manifest = system_root() / MANIFEST_NAME
++    try:
++        if manifest.is_file() and not manifest.is_symlink():
++            return manifest
++    except OSError:
++        return None
++    return None
++
++
++def _sha256_file(path: Path) -> str:
++    digest = hashlib.sha256()
++    with path.open("rb") as handle:
++        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
++            digest.update(chunk)
++    return digest.hexdigest()
++
++
++def load_manifest() -> Optional[Dict[str, Any]]:
++    manifest = manifest_path()
++    if manifest is None:
++        return None
++    try:
++        doc = json.loads(manifest.read_text(encoding="utf-8"))
++    except (OSError, ValueError):
++        return None
++    if not isinstance(doc, dict) or doc.get("system_release") is not True:
++        return None
++    if not str(doc.get("release_key") or "").strip() or not str(doc.get("version") or "").strip():
++        return None
++    return doc
++
++
++def active_pointer(manifest: Optional[Mapping[str, Any]] = None) -> Optional[Dict[str, Any]]:
++    """Return a synthetic active-release pointer for the installed system tree."""
++    manifest_file = manifest_path()
++    if manifest_file is None:
++        return None
++    doc = manifest if manifest is not None else load_manifest()
++    if doc is None:
++        return None
++    try:
++        raw = manifest_file.read_bytes()
++    except OSError:
++        return None
++    digest = hashlib.sha256(raw).hexdigest()
++    release_key = str(doc["release_key"]).strip()
++    return {
++        "release_key": release_key,
++        "version": str(doc["version"]).strip(),
++        "meta_sha256": digest,
++        "inventory_sha256": digest,
++        "payload_key": release_key,
++        "entrypoint": str(doc.get("entrypoint") or "maya-core"),
++        "packs": [str(item) for item in (doc.get("packs") or [])],
++        "modules": {str(k): str(v) for k, v in (doc.get("modules") or {}).items()},
++        "system_release": True,
++    }
++
++
++def verify_pointer(pointer: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
++    """Validate the packaged tree against its build-generated manifest."""
++    manifest_file = manifest_path()
++    if manifest_file is None:
++        return None
++    doc = load_manifest()
++    if doc is None:
++        return None
++    try:
++        raw = manifest_file.read_bytes()
++    except OSError:
++        return None
++    if hashlib.sha256(raw).hexdigest() != str(pointer.get("meta_sha256") or ""):
++        return None
++    if str(doc.get("release_key") or "") != str(pointer.get("release_key") or ""):
++        return None
++    if str(doc.get("version") or "") != str(pointer.get("version") or ""):
++        return None
++    root = system_root()
++    entrypoint = str(doc.get("entrypoint") or "maya-core")
++    exe = root / entrypoint
++    if exe.is_symlink() or not exe.is_file():
++        return None
++    core_sha = str(doc.get("core_sha256") or "")
++    if core_sha and _sha256_file(exe) != core_sha:
++        return None
++    packs = [str(item) for item in (doc.get("packs") or [])]
++    pack_shas = doc.get("pack_sha256s") if isinstance(doc.get("pack_sha256s"), Mapping) else {}
++    for bid in packs:
++        lib = root / "packs" / bid / f"maya-backend-{bid}.so"
++        if lib.is_symlink() or not lib.is_file():
++            return None
++        if bid in pack_shas and _sha256_file(lib) != str(pack_shas[bid]):
++            return None
++    modules = doc.get("modules") if isinstance(doc.get("modules"), Mapping) else {}
++    module_shas = doc.get("module_sha256s") if isinstance(doc.get("module_sha256s"), Mapping) else {}
++    mods_root = root / "modules"
++    for mid, mver in modules.items():
++        mid = str(mid)
++        mdir = mods_root / mid
++        manifest_json = mdir / "manifest.json"
++        lib = mdir / f"maya-model-{mid}.so"
++        if mdir.is_symlink() or not mdir.is_dir():
++            return None
++        if manifest_json.is_symlink() or not manifest_json.is_file():
++            return None
++        if lib.is_symlink() or not lib.is_file():
++            return None
++        if mid in module_shas and _sha256_file(lib) != str(module_shas[mid]):
++            return None
++        try:
++            mod_doc = json.loads(manifest_json.read_text(encoding="utf-8"))
++        except (OSError, ValueError):
++            return None
++        if str(mod_doc.get("id") or "") != mid or str(mod_doc.get("module_version") or "") != str(mver):
++            return None
++    meta = dict(doc)
++    meta["modules"] = {str(k): str(v) for k, v in modules.items()}
++    return {
++        "root": root,
++        "entrypoint": entrypoint,
++        "core_binary": exe,
++        "packs": tuple(packs),
++        "modules": {str(k): str(v) for k, v in modules.items()},
++        "core_build_mode": str(doc.get("core_build_mode") or "modular"),
++        "builtin_models": tuple(str(item) for item in (doc.get("builtin_models") or [])),
++        "meta": meta,
++    }

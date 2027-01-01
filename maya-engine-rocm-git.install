@@ -1,0 +1,34 @@
+post_install() {
+  cat <<'EOF'
+==> MayaEngine installed. The web service is not enabled by default.
+  Set up a model for the service user (state lives in /var/lib/maya-engine):
+      sudo -u maya-engine MAYA_DATA_DIR=/var/lib/maya-engine \
+        maya setup --model <family> --quant <quant> --model-dir <dir>
+  Then enable and start the service:
+      sudo systemctl enable --now maya-engine.service
+  Open http://127.0.0.1:8080/ (edit /etc/maya-engine/maya.env for host/port).
+For interactive use as your own user, run: maya launch
+EOF
+}
+
+post_remove() {
+  _left=0
+  if [ -d /var/lib/maya-engine ]; then
+    echo "==> MayaEngine data remains in /var/lib/maya-engine/"
+    echo "    (models, configuration, logs and caches)"
+    _left=1
+  fi
+  if [ -e /etc/maya-engine/maya.env.pacsave ]; then
+    echo "==> Modified configuration saved as /etc/maya-engine/maya.env.pacsave"
+    _left=1
+  fi
+  if id maya-engine >/dev/null 2>&1; then
+    echo "==> System user/group 'maya-engine' remains"
+    _left=1
+  fi
+  if [ "$_left" = 1 ]; then
+    echo "    Keep them if you plan to reinstall; otherwise remove:"
+    echo "      sudo rm -rf /var/lib/maya-engine /etc/maya-engine"
+    echo "      sudo userdel maya-engine"
+  fi
+}

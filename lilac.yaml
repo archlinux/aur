@@ -1,0 +1,29 @@
+build_prefix: aur-x86_64-gfx90a-gpu
+
+maintainers:
+  - github: lucaszhou007
+    email: lucaszhou007@gmail.com
+
+# MayaEngine (mw00/MayaEngine, formerly project-maya) v2 tracks the latest
+# upstream git tag, not the main branch HEAD. lilac reads the first tag from the
+# GitHub tags API and updates the pinned _tag; the tarball source is the
+# matching codeload archive and pkgver() prints the tag without the leading v.
+# The _tag diff line satisfies the -git AUR gate (a pure pkgver/pkgrel bump is
+# never pushed). build_prefix is the GPU-visible chroot used for native HIP
+# architecture detection (MAYA_GPU_ARCHS overrides).
+update_on:
+  - source: jq
+    url: https://api.github.com/repos/mw00/MayaEngine/tags?per_page=1
+    filter: '.[0].name'
+
+pre_build_script: |
+  if getattr(_G, 'newver', None):
+      for line in edit_file('PKGBUILD'):
+          if line.startswith('_tag='):
+              line = f"_tag={_G.newver.strip()}"
+          print(line)
+  update_pkgrel()
+
+post_build_script: |
+  git_pkgbuild_commit()
+  update_aur_repo()
