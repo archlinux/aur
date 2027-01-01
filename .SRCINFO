@@ -1,14 +1,14 @@
 pkgbase = katex
 	pkgdesc = Fast math typesetting for the web
-	pkgver = 0.19.6
+	pkgver = 0.19.8
 	pkgrel = 1
 	url = https://katex.org
 	arch = any
 	license = MIT
 	makedepends = npm
 	depends = nodejs
-	noextract = katex-0.19.6.tgz
-	source = https://registry.npmjs.org/katex/-/katex-0.19.6.tgz
-	sha256sums = cf348da4fc30d70ef79a2f0a4def02c734c7fce26b0b401f995ec0f31a02b771
+	noextract = katex-0.19.8.tgz
+	source = https://registry.npmjs.org/katex/-/katex-0.19.8.tgz
+	sha256sums = 2b025b590741a84d1e446f6ea876745e5041ff193dcf06dbf49431c5a5fe1304
 
 pkgname = katex
