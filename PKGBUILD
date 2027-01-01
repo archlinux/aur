@@ -1,7 +1,7 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 pkgname=jieqiao-bin
 pkgver=1.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Simple Proton wrapper for running Windows executables"
 arch=('x86_64')
 url="https://github.com/Shorin-Linux/jieqiao"
@@ -33,4 +33,6 @@ package() {
   bsdtar -xOf "${source[0]##*/}" 'data.tar*' | bsdtar -xpf - -C "$pkgdir"
   install -Dm644 "$pkgdir/usr/share/doc/jieqiao/copyright" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   rm -r "$pkgdir/usr/share/doc"
+  # The links in the deb have no permissions, which pacman -Qkk would complain about.
+  find "$pkgdir" -type l -exec sh -c 'ln -sfn "$(readlink "$1")" "$1"' _ {} \;
 }
