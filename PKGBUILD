@@ -6,7 +6,7 @@ _appname=${_pkgname}
 pkgname=${_pkgname}-bin
 pkgdesc="PMG protects developers from getting hacked by malicious open source packages"
 
-pkgver=0.38.0
+pkgver=0.39.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -23,8 +23,8 @@ conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('8aa46791e236e6498bdec659b91cef8273ceb72978ecb6b0133dd3f79c25eaaf')
-sha256sums_aarch64=('a22bad5ebe2b26bf55c71e060fdce578c2c6cb8466a2340501363e8d01648061')
+sha256sums_x86_64=('eca79d311a11fbe58568a051a99d4a708337c1d5399fb6365f1528a4edc879ea')
+sha256sums_aarch64=('65f5d0077dfe031ac9d8110b36992a2785f9f0149b9ed4b49e3f869ab9ff592e')
 
 
 case ${CARCH} in
