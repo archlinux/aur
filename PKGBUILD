@@ -2,7 +2,7 @@
 # Contributor: springtwr <springtwr@outlook.com>
 
 pkgname=trae-cn
-pkgver=2.3.124243
+pkgver=2.3.127174
 pkgrel=1
 pkgdesc="AI-powered IDE by ByteDance (Chinese Domestic Version)"
 arch=('x86_64' 'aarch64')
@@ -17,12 +17,12 @@ optdepends=('libappindicator-gtk3: System tray support'
 options=('!strip' '!debug')
 install=${pkgname}.install
 source=("trae-cn.sh" "trae-cn.desktop")
-source_x86_64=("Trae_CN-linux-x64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.124243/linux/TRAE_CN-linux-x64.tar.gz")
-source_aarch64=("Trae_CN-linux-arm64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.124243/linux/TRAE_CN-linux-arm64.tar.gz")
+source_x86_64=("Trae_CN-linux-x64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.127174/linux/TRAE_CN-linux-x64.tar.gz")
+source_aarch64=("Trae_CN-linux-arm64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.127174/linux/TRAE_CN-linux-arm64.tar.gz")
 b2sums=('f7998b11d3f97f84895231ca1ca9a05bd3a97106f363744fc5f13402c15c419cc56d09e52c9366bfbd75c016b0aada69286bef8879df4925df0ef446212d7c45'
             '02d2c5d433e4d56a958bc7766563d977d79070f06c94bfa5829d2eb3c20c50111c3ff5174109bdb6f8f20cafdf4730f053f37c3a7a03e6b0f466446981dcc407')
-b2sums_x86_64=('581d2cd9b746edab4c0560ea8531f843e4ad67f33447a9f777fbb108ce171eab65209792a4756190c53617ceffc91f944af210342ad45a537f6abf1c4e46f90e')
-b2sums_aarch64=('dd71014fa074bccddba909b9504e6c1d5633d9154bd30c10d9406afece824d845dced3362a01814c9e5d7d2434607723e09ac18169da122ac6a916b9afa7acaa')
+b2sums_x86_64=('0d305fed95ab7c18cee5f665dcba9932d5464864e6dcb1bdd3d58ce7a58bb5731b7bf502842a09e7e0c1c2c71b4a7387eb2efdc3aaef55b6fbeab8927cab9f15')
+b2sums_aarch64=('8f06295145cf87ec4497aa9a7d1dbbcfed6db5913fc93efc267148926d2451713a18fba83634a35d5d6ad3e465e10e74e75ea4e2403b5369e512cf4a3c030899')
 package() {
     install -d "${pkgdir}/opt/trae-cn"
 
