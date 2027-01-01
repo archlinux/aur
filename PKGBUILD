@@ -20,7 +20,7 @@ pkgver() {
 }
 
 build() {
-    arch-meson "{_pkgname}" build -Dwerror=false
+    arch-meson "${_pkgname}" build -Dwerror=false
     meson compile -C build
 }
 
