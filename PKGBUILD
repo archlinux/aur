@@ -1,5 +1,5 @@
 pkgname=vkpeak
-pkgver=20250531
+pkgver=20260527
 pkgrel=1
 pkgdesc="A tool which profiles Vulkan devices to find their peak capacities"
 arch=('x86_64')
@@ -7,9 +7,10 @@ url="https://github.com/nihui/vkpeak"
 license=('MIT')
 source=("${pkgname}::git+https://github.com/nihui/vkpeak.git#tag=${pkgver}"
         "ncnn::git+https://github.com/Tencent/ncnn.git")
-depends=('vulkan-icd-loader')
-makedepends=('cmake' 'glslang' 'ninja' 'protobuf' 'vulkan-headers')
-sha256sums=('SKIP' 'SKIP')
+depends=('libstdc++' 'vulkan-icd-loader')
+makedepends=('cmake' 'git' 'glslang' 'ninja' 'protobuf' 'vulkan-headers')
+sha256sums=('5f3f3415d6644095ba7e2f4dcd5ce55e2ff6df6b390cf79f901f4e67ab640846'
+            'SKIP')
 
 prepare() {
     cd "${srcdir}/${pkgname}"

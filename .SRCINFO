@@ -1,19 +1,21 @@
 pkgbase = vkpeak
 	pkgdesc = A tool which profiles Vulkan devices to find their peak capacities
-	pkgver = 20250531
+	pkgver = 20260527
 	pkgrel = 1
 	url = https://github.com/nihui/vkpeak
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
+	makedepends = git
 	makedepends = glslang
 	makedepends = ninja
 	makedepends = protobuf
 	makedepends = vulkan-headers
+	depends = libstdc++
 	depends = vulkan-icd-loader
-	source = vkpeak::git+https://github.com/nihui/vkpeak.git#tag=20250531
+	source = vkpeak::git+https://github.com/nihui/vkpeak.git#tag=20260527
 	source = ncnn::git+https://github.com/Tencent/ncnn.git
-	sha256sums = SKIP
+	sha256sums = 5f3f3415d6644095ba7e2f4dcd5ce55e2ff6df6b390cf79f901f4e67ab640846
 	sha256sums = SKIP
 
 pkgname = vkpeak
