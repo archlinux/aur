@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=vglog-filter
-pkgver=11.0.1
+pkgver=11.0.2
 pkgrel=1
 pkgdesc='Filter Valgrind, AddressSanitizer and LeakSanitizer logs, with diffs and reports'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
 depends=('glibc' 'libstdc++')
 makedepends=('cmake')
 optdepends=('gzip: read and write .gz files' 'zstd: read and write .zst files')
-source=("https://github.com/eserlxl/vglog-filter/releases/download/v11.0.1/vglog-filter-11.0.1.tar.gz" "https://github.com/eserlxl/vglog-filter/releases/download/v11.0.1/vglog-filter-11.0.1.tar.gz.sig")
-b2sums=('694e74cf1ac22c36be0fcd54ef26f7760c8486469db486f925ed9dd6abeebe745707b44331f0d8141fff5bf4ca215092c041a0911df744eaf52bae8fd4e5e838'
+source=("https://github.com/eserlxl/vglog-filter/releases/download/v11.0.2/vglog-filter-11.0.2.tar.gz" "https://github.com/eserlxl/vglog-filter/releases/download/v11.0.2/vglog-filter-11.0.2.tar.gz.sig")
+b2sums=('c02f5dc83fdfffe2905f8f5367f734b91f6cf9f83546b0d4e2889a6d2ab51cddd662b9ee892ff96ee56ff0e49c4b3e1a6204703569f21bb60925d663e6864d41'
         'SKIP')
 
 build() {
@@ -38,7 +38,9 @@ package() {
     cd "$srcdir/$pkgname-$pkgver" || return 1
     local project_root src_root
     IFS= read -r -d '' project_root < <(realpath -ez .) || return 1
+    wait "$!" 2>/dev/null || :
     IFS= read -r -d '' src_root < <(realpath -ez -- "$srcdir") || return 1
+    wait "$!" 2>/dev/null || :
     if [[ "$project_root" != "$src_root" && "$project_root" != "${src_root%/}/"* ]]; then
         printf 'Source root %s resolves outside srcdir %s\n' "$project_root" "$src_root" >&2
         return 1
