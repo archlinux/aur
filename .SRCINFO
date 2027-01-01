@@ -1,0 +1,27 @@
+pkgbase = pick_def_app-git
+	pkgdesc = Pick which application opens each file type
+	pkgver = 0.2.0.r3.g359d393
+	pkgrel = 1
+	url = https://github.com/ARKye03/pick_def_app
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	depends = vulkan-icd-loader
+	depends = wayland
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libx11
+	depends = libxcb
+	depends = fontconfig
+	depends = freetype2
+	provides = pick_def_app
+	conflicts = pick_def_app
+	options = !lto
+	options = !debug
+	source = git+https://github.com/ARKye03/pick_def_app
+	sha256sums = SKIP
+
+pkgname = pick_def_app-git
