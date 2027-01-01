@@ -5,7 +5,7 @@ _gitname=atmosphera
 pkgname=atmosphera-git
 _release_ver=0.12.0.r0
 pkgver=0.6.0.r0.g0000000
-pkgrel=21
+pkgrel=22
 install=atmosphera-git.install
 pkgdesc="Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell (git version)"
 arch=('any')
@@ -18,6 +18,7 @@ depends=(
   'qt6-configqml>=0.5.5'
   'qt6-mpvqml>=0.3.0'
   'qt6-imvqml>=0.1.10'
+  'qt6-fioqml>=0.1.0'
   'qt6-pipewirespectrum'
   'qt6-xdgiconqml-git'
   'brightnessctl'
