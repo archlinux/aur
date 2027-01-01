@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=memdoor-bin
-pkgver=1.856.0
+pkgver=1.859.0
 pkgrel=1
 pkgdesc='Coding and automation agent in a single CLI binary (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source_aarch64=("memdoor-$pkgver-linux-aarch64::$url/releases/download/v$pkgver/
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
             '182b73e682f24ade914f975bf86bae425d780dc827b3d2c064cb24e076f432d4'
             'd92565bb62ea0d3543584b3a3b62ce11acf75f3fd2708cb4e782ef24179c42af')
-sha256sums_x86_64=('78c82cb0e884b07c90e47a84afe9545916e004ddff1fc29990fac9600740ac4e')
-sha256sums_aarch64=('332137dc6c5c88c0d5df63f6102b76d81c3f41d60f7be297645c0a5fbf242096')
+sha256sums_x86_64=('e133506e9f4c819fa7a9070b2e10856f11e4a8ab5ccf7855e5ced168628b9e3c')
+sha256sums_aarch64=('9cc18cf9273dac7b8292e74c457b1213b1280de9b636e0de1755813c21457b2e')
 
 package() {
   install -Dm755 "$srcdir/memdoor-$pkgver-linux-$CARCH" "$pkgdir/usr/bin/memdoor"
