@@ -1,7 +1,7 @@
 # Maintainer: Aleksandr Beliaev <trap000d at gmail dot com>
 
 pkgname=telemt
-pkgver=3.5.17
+pkgver=3.5.18
 pkgrel=1
 pkgdesc='Telemt - MTProxy on Rust + Tokio'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ backup=('etc/telemt/telemt.toml')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/telemt/telemt/archive/refs/tags/${pkgver}.tar.gz")
 
-sha256sums=('45b8bab22b0c9b1de568d6c03d24812d3c43dd9a1628cbf105fd9b90800443f3')
+sha256sums=('45d1bb3b72b9ada59b9bfbd6e1a7d3b4aab550cf1b350eb44c25cc10cd5516b3')
 
 build() {
 	cd "${pkgname}-${pkgver}"
