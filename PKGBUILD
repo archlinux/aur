@@ -7,7 +7,7 @@ _pkgname=daizy-browser
 _upstream="https://github.com/samibr/daizy"
 
 pkgname=daizy-browser-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Minimal, privacy-focused Chromium browser (CEF + GTK, prebuilt binary)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 
 _asset="daizy-browser-$pkgver-x86_64-linux.tar.gz"
 source=("$_asset::$_upstream/releases/download/v$pkgver/$_asset")
-sha256sums=('6a0535cf1413b63ce26b8036841fba1a60923be563936428ff5b6c6a4798ec98')
+sha256sums=('e8f910488bfdacba592038095c495a2fac0aa94533fd482e6d3bd70bdecc5436')
 
 package() {
   cd "$srcdir/daizy-browser-$pkgver-x86_64-linux"
