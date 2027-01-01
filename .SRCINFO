@@ -1,0 +1,36 @@
+pkgbase = clash-x-private-bin
+	pkgdesc = 自用维护：Clash-X 代理客户端（基于 Mihomo，myflv/Clash-X 预编译 Linux 包重打包）
+	pkgver = 0.8.16
+	pkgrel = 1
+	url = https://github.com/myflv/Clash-X
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = glibc
+	depends = gcc-libs
+	depends = gtk3
+	depends = pango
+	depends = harfbuzz
+	depends = at-spi2-core
+	depends = cairo
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = libx11
+	depends = libepoxy
+	depends = wayland
+	depends = fontconfig
+	depends = libayatana-appindicator
+	depends = libayatana-indicator
+	depends = ayatana-ido
+	depends = libdbusmenu-glib
+	optdepends = polkit: 开启虚拟网卡 (TUN) 模式时用 pkexec 提权
+	provides = clash-x=0.8.16
+	conflicts = clash-x
+	conflicts = clash-x-bin
+	conflicts = clashx
+	conflicts = clashx-bin
+	options = !strip
+	options = !debug
+	source = https://github.com/myflv/Clash-X/releases/download/v0.8.16/Clash-X-0.8.16-linux-amd64.tar.gz
+	sha256sums = 5629977e1fb896c2bb677fbf6664b2347768b2bffd7e0d6d4ee27833ccf82eb9
+
+pkgname = clash-x-private-bin
