@@ -1,7 +1,7 @@
 # Maintainer: Zoron <zoronlivingston at gmail.com>
 
 pkgname=mapress
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 
 pkgdesc="A 2D map editor for cartographers"
@@ -35,7 +35,7 @@ source=("https://github.com/fralonra/$pkgname/archive/v${pkgver}.tar.gz")
 source_x86_64=("${_skia_binary_x86_64}::${_skia_url}/${_skia_binary_x86_64}")
 source_aarch64=("${_skia_binary_aarch64}::${_skia_url}/${_skia_binary_aarch64}")
 
-sha256sums=('5d73f22584f4297bbddfefd4d2053573f1c582c34035f675ccb24909a5f24a9c')
+sha256sums=('47b7ce6c1007dd25c5603679864f2e396bdae9184769bd8edbccadcdef39a1f6')
 sha256sums_x86_64=('5f26f871eaf2596d6ee224b264041ce914f2676b66b08bc1b73ca5c22274bd1b')
 sha256sums_aarch64=('670540e2b7ef0cad24b0c423b07017e8842ca1826e1f9d08c94b42e5006f7826')
 
