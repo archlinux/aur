@@ -1,0 +1,17 @@
+pkgbase = bsed-bin
+	pkgdesc = Stream editor for scripted text edits in the C locale, in Blood
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://blood-lang.org
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	options = !debug
+	options = !strip
+	source_x86_64 = bsed-0.1.0-linux-x64-baseline.tar.gz::https://anoma.ly/release/bsed/files/73d267fad41e548fc797e638a8c3ba42705c245b698d84ebbf460b2b686442be/bsed-0.1.0-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = 73d267fad41e548fc797e638a8c3ba42705c245b698d84ebbf460b2b686442be
+	source_aarch64 = bsed-0.1.0-linux-arm64.tar.gz::https://anoma.ly/release/bsed/files/7f197ad783750d613c2878f6abeed07fcbf381aeb96e2b65b99e616c7cd84cde/bsed-0.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 7f197ad783750d613c2878f6abeed07fcbf381aeb96e2b65b99e616c7cd84cde
+
+pkgname = bsed-bin
