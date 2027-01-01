@@ -1,7 +1,7 @@
 # Maintainer: Mathis <999frostz@gmail.com>
 pkgname=screenix-bin
 pkgver=2.1.13
-pkgrel=1
+pkgrel=2
 pkgdesc="Professional screen recorder with smooth zoom effects"
 arch=('x86_64')
 url="https://screenix.studio"
@@ -27,6 +27,7 @@ depends=(
   'vulkan-icd-loader'
   'wireplumber'
   'xdg-desktop-portal'
+  'libayatana-appindicator'
 )
 optdepends=(
   'gst-plugins-bad: additional media codec support'

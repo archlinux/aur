@@ -1,7 +1,7 @@
 pkgbase = screenix-bin
 	pkgdesc = Professional screen recorder with smooth zoom effects
 	pkgver = 2.1.13
-	pkgrel = 1
+	pkgrel = 2
 	url = https://screenix.studio
 	arch = x86_64
 	license = LicenseRef-proprietary
@@ -25,6 +25,7 @@ pkgbase = screenix-bin
 	depends = vulkan-icd-loader
 	depends = wireplumber
 	depends = xdg-desktop-portal
+	depends = libayatana-appindicator
 	optdepends = gst-plugins-bad: additional media codec support
 	optdepends = gst-plugins-ugly: additional media codec support
 	optdepends = xdg-desktop-portal-kde: portal backend for KDE Plasma
