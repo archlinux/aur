@@ -14,7 +14,7 @@ license=('MIT')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 
 source=("LICENSE-${pkgver}::${_urlraw}/LICENSE.txt"
         "README-${pkgver}.md::${_urlraw}/README.md")
