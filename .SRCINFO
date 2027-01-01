@@ -1,0 +1,20 @@
+pkgbase = monopoly-retro-git
+	pkgdesc = Native Monopoly-style game with SDL3 graphical application
+	pkgver = v0.9.1.r2.gdb9739b
+	pkgrel = 1
+	url = https://github.com/username227/Monopoly-Retro
+	arch = x86_64
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = catch2
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = sdl3
+	conflicts = property-trading-git
+	options = !debug
+	source = git+https://github.com/username227/Monopoly-Retro.git
+	sha256sums = SKIP
+
+pkgname = monopoly-retro-git
