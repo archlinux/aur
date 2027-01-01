@@ -1,7 +1,7 @@
 # Maintainer: Fabrice Aneche <akh@inair.space>
 
 pkgname=satsat
-pkgver=0.6.3
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Satellite pass tracker for the desktop, a port of the SatSat iOS app"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=(
   'mesa: GPU-accelerated rendering'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/akhenakh/gosatsat/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7c6f35c9583d30eade55b77c756dbf6a32fb476d22de3060d536c12bd8c59770')
+sha256sums=('13ba35cd403d2f2d8dbb5e9eadce55534c8ac1ab07af4e73e2d15ca3989f70b7')
 
 build() {
   cd "gosatsat-$pkgver"
