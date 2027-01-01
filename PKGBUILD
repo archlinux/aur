@@ -1,6 +1,6 @@
 # Maintainer: Markus Maiwald <markus@maiwald.tk>
 pkgname=prism-harness-suite
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="PRISM harness suite for AI coding agents: doctrine rules, review steering, overnight loops, model routing and security gates on one Bun runtime"
 arch=('x86_64')
@@ -15,17 +15,17 @@ conflicts=('prism-harness' 'prism-mem' 'prism-loop' 'prism-proxy' 'prism-route' 
 # npm tarball verified against the sha512 its project lockfile records; nothing
 # is cloned or resolved in build(). Components are pinned by the commit their
 # signed release tag points to, so a moved tag cannot change the build.
-# This AUR copy also pins prism-harness to the commit its v1.0.2 tag
+# This AUR copy also pins prism-harness to the commit its v1.0.3 tag
 # points to (the in-repo copy cannot contain its own commit).
 _forge=https://git.sovereign-society.org/prism
-_tag=v1.0.1
-# loop: v1.0.3; proxy, route: v1.1.0; sober: v1.2.0 (signed tags at these commits)
+_tag=v1.0.3
+# loop: v1.0.3; proxy: v1.1.0; route: v1.2.0; sober: v1.2.0 (signed tags at these commits)
 _components=(prism-harness prism-loop prism-sober prism-proxy prism-route)
-source=("prism-harness::git+${_forge}/prism-harness.git#commit=25f7fa6ce707b4fd1958d035448b75a40cb2cf4b"
+source=("prism-harness::git+${_forge}/prism-harness.git#commit=f2a4306a617caf786b757589a999bf0b5ba92bf8"
         "prism-loop::git+${_forge}/prism-loop.git#commit=f2ec45941abea0c4d9df6767a6a73098f61e5641"
         "prism-sober::git+${_forge}/prism-sober.git#commit=5a5a13134761e9940605794437077043e20424cf"
         "prism-proxy::git+${_forge}/prism-proxy.git#commit=294697acd9250352213f8e5c5c9042c7c63a74c8"
-        "prism-route::git+${_forge}/prism-route.git#commit=4b462a240e08a87a413adf6fbc70d410a5220b76"
+        "prism-route::git+${_forge}/prism-route.git#commit=7fa3d2235751d0ad2224be9b19ddd24efd2bb88d"
         "harness-noble-hashes-2.4.0.tgz::https://registry.npmjs.org/@noble/hashes/-/hashes-2.4.0.tgz"
         "route-chevrotain-cst-dts-gen-11.2.0.tgz::https://registry.npmjs.org/@chevrotain/cst-dts-gen/-/cst-dts-gen-11.2.0.tgz"
         "route-chevrotain-gast-11.2.0.tgz::https://registry.npmjs.org/@chevrotain/gast/-/gast-11.2.0.tgz"
@@ -35,6 +35,8 @@ source=("prism-harness::git+${_forge}/prism-harness.git#commit=25f7fa6ce707b4fd1
         "route-chevrotain-11.2.0.tgz::https://registry.npmjs.org/chevrotain/-/chevrotain-11.2.0.tgz"
         "route-kdljs-0.3.0.tgz::https://registry.npmjs.org/kdljs/-/kdljs-0.3.0.tgz"
         "route-lodash-es-4.17.23.tgz::https://registry.npmjs.org/lodash-es/-/lodash-es-4.17.23.tgz"
+        "route-entities-6.0.1.tgz::https://registry.npmjs.org/entities/-/entities-6.0.1.tgz"
+        "route-parse5-8.0.0.tgz::https://registry.npmjs.org/parse5/-/parse5-8.0.0.tgz"
         "loop-noble-hashes-2.4.0.tgz::https://registry.npmjs.org/@noble/hashes/-/hashes-2.4.0.tgz"
         "loop-ajv-8.17.1.tgz::https://registry.npmjs.org/ajv/-/ajv-8.17.1.tgz"
         "loop-fast-deep-equal-3.1.3.tgz::https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz"
@@ -51,6 +53,8 @@ sha512sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
             '9870874f1339d670a4954c3d4734557340cb8c087f48050f33893fccc227953228db995d597399a0fb7b5c4224fcbc284f894556625cbbd839307b71dfbd71dc'
             'b4d6f9bd691ca2e40aa7c437089d01840e1385c9d6755718d19fb37abb4e7a533ccb01d539a6eedc565d0ca95d423f63fc266dd7b79be7e92aff51a0f460ed5e'
             '915238f2edcf66bdfc1dd633f7c5267cf9d79760d7ae975cb4bac52c277790ec75c5490e9a914fc7b80259633930f90bfdf0fccdbf8f8744338c616ce3e8475a'
+            '68df7b357585e805814da85f54e22b07f352864ce2e47ec5f6bd6cf660f77038f82a8e5fdaa86156860c89b5c5ec694bbde6ff0f68a859acbc97123ded57a7de'
+            'f66e26e464a05e32f8023ba62b3ab51607e9dd9f2bb2f8d135b9e45707eed88991a84e43d0b9d8d907c37a7d7c15263d0b9ef7614e57c526a97476536765a894'
             '5f95da5566480424fb1c76469b923b6505c3c0b1be6c65ee4ab310016fbb66f97cee1d6499cd5907555244972951fa14ac6429e05928c66e6467e32cf9a5be78'
             '07f801b8d8394a2313acf902f80dbe716d11b33c316269fa558c41fe29e5052b52e67c7ac4722dfde84a46120c86abac97b6bc2e34286678c2b39be1c31390d6'
             '7f7a90f68432f63d808417bf1fd542f75c0b98a042094fe00ce9ca340606e61b303bb04b2a3d3d1dce4760dcfd70623efb19690c22200da8ad56cd3701347ce1'
@@ -67,6 +71,8 @@ _vendored=("prism-harness|@noble/hashes|harness-noble-hashes-2.4.0.tgz"
            "prism-route|chevrotain|route-chevrotain-11.2.0.tgz"
            "prism-route|kdljs|route-kdljs-0.3.0.tgz"
            "prism-route|lodash-es|route-lodash-es-4.17.23.tgz"
+           "prism-route|entities|route-entities-6.0.1.tgz"
+           "prism-route|parse5|route-parse5-8.0.0.tgz"
            "prism-loop|@noble/hashes|loop-noble-hashes-2.4.0.tgz"
            "prism-loop|ajv|loop-ajv-8.17.1.tgz"
            "prism-loop|fast-deep-equal|loop-fast-deep-equal-3.1.3.tgz"
