@@ -1,7 +1,7 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire-bin
 _pkgname=bentwire
-pkgver=0.18.1
+pkgver=0.19.0
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland (release binaries)'
 arch=(x86_64 aarch64)
@@ -14,8 +14,8 @@ conflicts=("$_pkgname")
 options=(!debug)
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('35046eab7c0d2f5e7d38304f61a46544e89c24282c193f8f1ec39ee236a79ef9')
-sha256sums_aarch64=('23791caa88089fb6f6c925e8c922453e9e4cb6d739c8d6f50b640ec192b63d81')
+sha256sums_x86_64=('59e5c0c3145a54fdc1ad6e6d76f80a2fdbacd45adb8e991cbfd332d002a1c99c')
+sha256sums_aarch64=('02adb2c09827fd9b5771981b39c17ff6a98d1025e6ff169806f01cbeb38f2f63')
 
 check() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
