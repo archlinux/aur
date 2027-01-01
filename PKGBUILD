@@ -3,11 +3,11 @@
 # Contributor: Hojjat Ali Mohammadi <safeith@gmail.com>
 
 pkgname=cyberghostvpn
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="CyberGhost VPN"
 url="https://www.cyberghostvpn.com"
-arch=(any)
+arch=('x86_64')
 license=(custom:cyberghostvpn)
 depends=(
   bash
@@ -22,12 +22,12 @@ makedepends=(
   zip
 )
 
-_variant=ubuntu-22.04
-source=(	"https://download.cyberghostvpn.com/linux/cyberghostvpn-${_variant}-${pkgver}.zip"
-		"http://crt.sectigo.com/SectigoRSAOrganizationValidationSecureServerCA.crt")
-sha256sums=(	'c7cfd8e685f497ecc957636913bc32f8fa55b6ac0bbf19b2a4ebe64d188d03a6'
-		'72a34ac2b424aed3f6b0b04755b88cc027dccc806fddb22b4cd7c47773973ec0')
+source=("https://www.cyberghostvpn.com/download-linux"
+        "http://crt.sectigo.com/SectigoRSAOrganizationValidationSecureServerCA.crt")
+sha256sums=('5e7f69f9714c748a094339fc2f1e75ebcf6ed13a2ad857d29dbc50577a24b30a'
+            '72a34ac2b424aed3f6b0b04755b88cc027dccc806fddb22b4cd7c47773973ec0')
 
+_variant="linux-x86_64"
 _archive="${pkgname}-${_variant}-${pkgver}"
 
 package() {
@@ -39,9 +39,6 @@ package() {
   install -Dm 755 cyberghost/update-systemd-resolved "$pkgdir/${_installdir}/update-systemd-resolved"
 
   install -Dm 644 cyberghost/openvpn/ca.crt "$pkgdir/${_installdir}/openvpn/ca.crt"
-  install -Dm 644 cyberghost/openvpn/client.crt "$pkgdir/${_installdir}/openvpn/client.crt"
-  install -Dm 644 cyberghost/openvpn/client.key "$pkgdir/${_installdir}/openvpn/client.key"
-
   install -Dm 644 cyberghost/wireguard/ca.crt "$pkgdir/${_installdir}/wireguard/ca.crt"
 
   install -dm 755 $pkgdir/usr/bin
