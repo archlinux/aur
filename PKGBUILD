@@ -7,7 +7,7 @@
 # The app is one very large crate, so the source build uses incremental release
 # compilation, which sccache cannot cache, so sccache is bypassed.
 pkgname=gravecord-git
-pkgver=0.7.2.r3485.g5e060df
+pkgver=0.7.2.r3544.g2a963b6
 pkgrel=1
 pkgdesc='Unofficial native Discord client written in Rust on GPUI (git source build)'
 arch=('x86_64')
