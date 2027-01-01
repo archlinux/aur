@@ -5,7 +5,7 @@
 # Contributor: NEOAPPS <neo@obsidianos.xyz> <asd22.info@gmail.com>
 
 pkgname=mingw-w64-expat
-pkgver=2.7.4
+pkgver=2.11.0
 pkgrel=1
 pkgdesc="An XML parser library (mingw-w64)"
 arch=(any)
@@ -15,7 +15,7 @@ makedepends=(mingw-w64-configure)
 depends=(mingw-w64-crt)
 options=(!strip !buildflags staticlibs)
 source=("https://github.com/libexpat/libexpat/releases/download/R_${pkgver//./_}/expat-${pkgver}.tar.bz2")
-sha256sums=('e6af11b01e32e5ef64906a5cca8809eabc4beb7ff2f9a0e6aabbd42e825135d0')
+sha256sums=('e4fad0deffe151dbb4ba23226211a4c607765bebfbe02772db3644a928482777')
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
