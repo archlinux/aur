@@ -1,6 +1,6 @@
 pkgbase = easytier-nightly-bin
 	pkgdesc = Mesh VPN with WireGuard support (nightly, prebuilt core/cli/web)
-	pkgver = 2.7.2.r20261226.f7186de
+	pkgver = 2.7.2.r20261230.4929a14
 	pkgrel = 1
 	url = https://github.com/EasyTier/EasyTier
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = easytier-nightly-bin
 	arch = riscv64
 	arch = loong64
 	license = LGPL-3.0-only
-	provides = easytier=2.7.2.r20261226.f7186de
-	provides = easytier-core=2.7.2.r20261226.f7186de
-	provides = easytier-cli=2.7.2.r20261226.f7186de
-	provides = easytier-web=2.7.2.r20261226.f7186de
+	provides = easytier=2.7.2.r20261230.4929a14
+	provides = easytier-core=2.7.2.r20261230.4929a14
+	provides = easytier-cli=2.7.2.r20261230.4929a14
+	provides = easytier-web=2.7.2.r20261230.4929a14
 	conflicts = easytier
 	conflicts = easytier-core
 	conflicts = easytier-cli
@@ -22,10 +22,10 @@ pkgbase = easytier-nightly-bin
 	conflicts = easytier-cli-git
 	conflicts = easytier-web-git
 	conflicts = easytier-pre-bin
-	noextract = easytier-nightly-bin-x86_64-2.7.2.r20261226.f7186de-1.zip
-	noextract = easytier-nightly-bin-aarch64-2.7.2.r20261226.f7186de-1.zip
-	noextract = easytier-nightly-bin-riscv64-2.7.2.r20261226.f7186de-1.zip
-	noextract = easytier-nightly-bin-loong64-2.7.2.r20261226.f7186de-1.zip
+	noextract = easytier-nightly-bin-x86_64-2.7.2.r20261230.4929a14-1.zip
+	noextract = easytier-nightly-bin-aarch64-2.7.2.r20261230.4929a14-1.zip
+	noextract = easytier-nightly-bin-riscv64-2.7.2.r20261230.4929a14-1.zip
+	noextract = easytier-nightly-bin-loong64-2.7.2.r20261230.4929a14-1.zip
 	options = !strip
 	options = !debug
 	source = LICENSE
@@ -38,13 +38,13 @@ pkgbase = easytier-nightly-bin
 	b2sums = 58eb310898f44b6f9a46a0b2bea09ea0bc910decda35a7429bb237187981b9a97174e02f788b15c34fab49e26beba84f25c30e93b93a1531bc194fae696e6fd4
 	b2sums = 5a8d815a9dfb7d4316349b34ed3e0074b9b5c93cae5bb1aa5f7e80e864c18bd1fe026909b514833714f0ecb0915d838c4858cc2f70fb25aa1484b72216ef13fd
 	b2sums = 7d3fce3349bf8a007973c9102b47f628cc693b4323a955d60aa8a5b1d639abd1dc2cf6f565e7f16a1552c1e5f9a0a3755c722418a2fe83d3d70f5c7670aad37e
-	source_x86_64 = easytier-nightly-bin-x86_64-2.7.2.r20261226.f7186de-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-x86_64-v2.7.2.zip
-	b2sums_x86_64 = 9b76247006b9a3914dd5f4f519dba113f2fcca5a38b8d9f9368cba38bd1a046a5711bb1576fdf9811e41c077b23ad44647501ec87e45147db966c3394c89d4cf
-	source_aarch64 = easytier-nightly-bin-aarch64-2.7.2.r20261226.f7186de-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-aarch64-v2.7.2.zip
-	b2sums_aarch64 = b2bfa7a7d71a311512fd901cf8db43db26b05f6903ffbaccdc9485acac07d211ad3e9d22fd60b78729dc20ccdab34c28016569505a895e3dbc24468c8bc775d9
-	source_riscv64 = easytier-nightly-bin-riscv64-2.7.2.r20261226.f7186de-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-riscv64-v2.7.2.zip
-	b2sums_riscv64 = ef594c4256f674f83c561f9f59ce1d882388402197b42ee5c914fa8dba6937d22f1a98a5a024491d1587b86f9fd53ccd91802f4328da4d4ca0a3359d69dc7fd8
-	source_loong64 = easytier-nightly-bin-loong64-2.7.2.r20261226.f7186de-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-loongarch64-v2.7.2.zip
-	b2sums_loong64 = b7788b6b4f018df6ac59eefacab2a924597ce905ba3a3751f1b218c2732f9027d574ece4dec38a9182f71839fecc58cf1a90d79dadffcdfcec22a54cad23dcd6
+	source_x86_64 = easytier-nightly-bin-x86_64-2.7.2.r20261230.4929a14-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-x86_64-v2.7.2.zip
+	b2sums_x86_64 = b990977c0681e654c11b8843070708db545b776065d8dca6e5c657442b1b934faefcee7f771140a0c1e1be44a012ad1635c36c0bf45b4fb0326531173505ef1c
+	source_aarch64 = easytier-nightly-bin-aarch64-2.7.2.r20261230.4929a14-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-aarch64-v2.7.2.zip
+	b2sums_aarch64 = 487585085a938e778a79d652cd6a7df7bbd633881e973bc76ec8a5a572d40bb1a594e0d0b1537cd47285f7576da2ad626396ac69929251418c7d07cb3fe87713
+	source_riscv64 = easytier-nightly-bin-riscv64-2.7.2.r20261230.4929a14-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-riscv64-v2.7.2.zip
+	b2sums_riscv64 = 03738a247052c66932a491d656b7bb0f510d4b18c88533baca3f9dba46d0b3f33e72901b345ab5d723f7410494af219dafae33904214b953b44e9b07e3338365
+	source_loong64 = easytier-nightly-bin-loong64-2.7.2.r20261230.4929a14-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-loongarch64-v2.7.2.zip
+	b2sums_loong64 = 0fb01b1177f4128329a172f7af874c30ca89ca7c434840c0a253b862ecece942521956618c6e14a2ce43e114709b04ab09ea395c0fa2977ebe9a970a78927a83
 
 pkgname = easytier-nightly-bin
