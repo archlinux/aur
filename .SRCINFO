@@ -1,7 +1,7 @@
 pkgbase = wsjtx-improved-al
 	pkgdesc = WS - Digital Mode Suite (formerly WSJT-X Improved) by DG2YCB - Amateur Radio weak-signal communication (FT8, JT9, JT65, ...) - Alternative Layout Version
-	pkgver = 3.2.1.261010
-	pkgrel = 2
+	pkgver = 3.3.0.270102
+	pkgrel = 1
 	url = https://sourceforge.net/projects/wsjt-x-improved/
 	install = wsjtx-improved.install
 	arch = i686
@@ -28,8 +28,8 @@ pkgbase = wsjtx-improved-al
 	provides = wsjtx
 	conflicts = wsjtx
 	options = !lto
-	source = https://downloads.sourceforge.net/project/wsjt-x-improved/WS_v3.2.1/Source%20code/ws-3.2.1_AL_261010.tgz
-	md5sums = 1dc09b16cfa8ef9dbb7900baabaa5f46
-	sha1sums = 71d1cf1abe332994a7511904e348a882ca6bc3bb
+	source = https://downloads.sourceforge.net/project/wsjt-x-improved/WS_v3.3.0/Source%20code/ws-3.3.0_AL_270102.tgz
+	md5sums = ebe83a4304c95389dac7f05482da0178
+	sha1sums = 9b56fc33282154531cfa42c54d1aa4da7e67d055
 
 pkgname = wsjtx-improved-al
