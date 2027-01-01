@@ -3,7 +3,7 @@
 pkgname="fastermp-server-bin"
 _pkgname="fastermp-server"
 # build from https://fastermp.app/downloads/update.json; each build's server binary stays under /downloads/builds/<build>/
-pkgver=216
+pkgver=219
 pkgrel=1
 pkgdesc="Dedicated FasterMP multiplayer server for Grand Theft Auto VI"
 arch=("x86_64")
@@ -18,7 +18,7 @@ source=("${_pkgname}-${pkgver}::https://fastermp.app/downloads/builds/${pkgver}/
         "${_pkgname}@.service"
         "${_pkgname}@.socket"
         "${_pkgname}.sysusers")
-sha256sums=('d3c0409f21659d2b76d676d63fecc9ff8f9fa0798b11b01fe0fce436e85e5b96'
+sha256sums=('a73b736a2bf6e242ba21d3af466e936848fae9c79d8f3a10482f213c9b3ba35d'
             '04f30b709310b415f53f4415edece381c737e499d4941de90e3350b7cc12d44f'
             'e1771414987b4bd83b9199ae235717b1eca981b332488f6efdc39733deb826a9'
             '81c251fffa1cd029118f4c2c941100beb08477df48fcc2f73e3b1bec8259e19b')
