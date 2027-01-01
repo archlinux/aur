@@ -2,7 +2,7 @@
 # Contributor: Nicolas Bizzozzéro <nicolas.bizzozzero@protonmail.com>
 
 pkgname=python-river
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="Online machine learning in Python"
 arch=("x86_64")
@@ -27,7 +27,7 @@ optdepends=(
   python-sqlalchemy
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/online-ml/river/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('62ed8cb95dafdb75545f8e377b99a8b2bed870bd1e5931f632dc833f913af8df')
+sha256sums=('0c6f625281c42eabb7b98445a0506d45baeed52d2119ca69d6c56cab47e20e4b')
 
 build() {
   cd "river-$pkgver"
