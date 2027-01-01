@@ -1,7 +1,7 @@
 pkgbase = diakonos
 	pkgdesc = A Linux console text editor for the masses.
-	pkgver = 0.10.0
-	pkgrel = 4
+	pkgver = 0.10.1
+	pkgrel = 1
 	url = https://git.sr.ht/~pistos/diakonos
 	arch = any
 	license = MIT
@@ -10,7 +10,7 @@ pkgbase = diakonos
 	depends = ruby-curses
 	depends = ruby-language_server-protocol
 	conflicts = diakonos-git
-	source = git+https://git.sr.ht/~pistos/diakonos#tag=v0.10.0
-	sha256sums = SKIP
+	source = git+https://git.sr.ht/~pistos/diakonos#tag=v0.10.1
+	sha256sums = 4ca66dadd45e9a7d0fe9fe15fed61a5b8f6e97500bbcb04b73a74758ed22b901
 
 pkgname = diakonos

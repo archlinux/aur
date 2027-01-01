@@ -5,8 +5,8 @@
 # Contributor: Michael Fellinger <m.fellinger@gmail.com>
 
 pkgname=diakonos
-pkgver=0.10.0
-pkgrel=4
+pkgver=0.10.1
+pkgrel=1
 pkgdesc="A Linux console text editor for the masses."
 arch=('any')
 url="https://git.sr.ht/~pistos/diakonos"
@@ -16,7 +16,7 @@ makedepends=('git')
 conflicts=("${pkgname}-git")
 
 source=("git+$url#tag=v${pkgver}")
-sha256sums=('SKIP')
+sha256sums=('4ca66dadd45e9a7d0fe9fe15fed61a5b8f6e97500bbcb04b73a74758ed22b901')
 
 prepare() {
   cd "$pkgname"
