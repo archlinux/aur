@@ -6,7 +6,7 @@
 pkgbase=nzbget-git
 pkgdesc="Download from Usenet using .nzb files (testing release)"
 pkgname=nzbget-git
-pkgrel=1
+pkgrel=2
 pkgver=27.0.0.r2896.da47d522
 
 arch=('x86_64')
@@ -21,6 +21,8 @@ provides=('nzbget' 'nzbget-systemd')
 depends=(
   'libxml2'
   'openssl'
+  'boost-libs'
+  'libboost_json.so'
 )
 
 makedepends=(
