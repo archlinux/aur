@@ -1,0 +1,24 @@
+pkgbase = meridian-chord
+	pkgdesc = Text editor of the Meridian desktop
+	pkgver = 0.5.2
+	pkgrel = 1
+	url = https://github.com/hexmoss-dev/chord
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = just
+	depends = meridian-desktop
+	depends = fontconfig
+	depends = wayland
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = glibc
+	provides = chord
+	conflicts = chord
+	source = chord-0.5.2.tar.gz::https://github.com/hexmoss-dev/chord/archive/v0.5.2/chord-0.5.2.tar.gz
+	sha256sums = 71465cfe32eef8921ce00b8b6a341ac9914c9cfd31f30509ac61133f03a89d59
+
+pkgname = meridian-chord
