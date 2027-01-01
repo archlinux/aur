@@ -2,7 +2,7 @@
 # Contributor: Patryk Rozanski <rozanski.patryk@gmail.com>
 pkgname=neomacs-bin
 _pkgname=neomacs
-pkgver=0.0.23
+pkgver=0.0.24
 pkgrel=1
 pkgdesc="GPU powered Emacs written in Rust with a modern display engine (prebuilt binary)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ optdepends=(
 provides=('neomacs')
 conflicts=('neomacs')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/eval-exec/neomacs/releases/download/v${pkgver}/neomacs-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('25097521bd3182975804367be60d9657c061cfe9f8fc82973d2664a3b5686922')
+sha256sums=('41ecaee36c4f20b52227e5de230c7c419145c647d2daffe950f701acf23c3c01')
 
 package() {
   local _dir="neomacs-${pkgver}-x86_64-unknown-linux-gnu"
