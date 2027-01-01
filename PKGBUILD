@@ -13,7 +13,7 @@ conflicts=($_pkgname)
 provides=($_pkgname)
 
 makedepends=(libappimage)
-depends=(zlib bash libx11 libgpg-error glibc libglvnd freetype2 fontconfig gmp libxcb gcc-libs e2fsprogs)
+depends=(zlib bash libx11 libgpg-error glibc libglvnd freetype2 fontconfig gmp libxcb libgcc e2fsprogs)
 
 source=("${url}/releases/download/v${pkgver}/Cute_Chess-${pkgver}-${arch[0]}.AppImage"
         "$_pkgname.bash"
