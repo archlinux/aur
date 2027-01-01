@@ -15,8 +15,8 @@
 # `openssl` is built vendored in the workspace (Cargo.toml) so no system
 # OpenSSL is linked; `rustls` (reqwest/hf-hub) is used for HTTPS.
 pkgname=engine-rocm-git
-_commit=114834ccd13ba1dfbd8acbff440615b20767fb07
-pkgver=1.7.121.r169.g114834c
+_commit=b23d0dad23dd67684c9a6cceaed16acaa423fad1
+pkgver=1.7.121.r195.gb23d0da
 pkgrel=1
 pkgdesc='Hanzo AI engine — native multimodal LLM inference server (ROCm/HIP, gfx90a build)'
 arch=('x86_64')
