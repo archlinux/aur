@@ -1,6 +1,6 @@
 # Maintainer: Cmdly
 pkgname=aria-fm-bin
-pkgver=0.12.6
+pkgver=0.12.7
 pkgrel=1
 pkgdesc="Native Spotify desktop client — Go, a native UI, and librespot over FFI"
 arch=('x86_64' 'aarch64')
@@ -31,12 +31,12 @@ options=('!strip')
 # fails when the user runs it.
 source_x86_64=("aria-fm-${pkgver}-x86_64.tar.gz::https://gitlab.com/api/v4/projects/cmdly%2Faria.fm/packages/generic/aria-fm/v${pkgver}/aria-fm-v${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("aria-fm-${pkgver}-aarch64.tar.gz::https://gitlab.com/api/v4/projects/cmdly%2Faria.fm/packages/generic/aria-fm/v${pkgver}/aria-fm-v${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('a74730729e547308d37ac2973dd0faf0ad583465a6fad428414179881d2dc99c')
+sha256sums_x86_64=('7c36113adbf7450b3d678bf13026c1f8d1be40cdadbc8f545b0c2971bc71ec69')
 # Both sums are written by scripts/bump-aur.sh from the PUBLISHED tarballs, not
 # from a local build — the bytes users fetch are the bytes that must be pinned.
 # Never 'SKIP' here: that disables verification entirely, so a truncated or
 # wrong-arch download would build silently. A stale hash fails loudly instead.
-sha256sums_aarch64=('a909cdcddfb65bcdba0de1ee1b125db42d56ce19bcb6ba980ea683ea89f6ec3a')
+sha256sums_aarch64=('ae01b49f560f9c6e330891997c89ce1f37da1233e9e0344ae35bf111aac3f46a')
 
 package() {
   cd "${srcdir}/aria-fm-v${pkgver}-linux-${CARCH}"
