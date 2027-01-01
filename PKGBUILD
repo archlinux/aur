@@ -1,7 +1,7 @@
 # Maintainer: Aleksandr Ryzhkov <nietonchique@users.noreply.github.com>
 
 pkgname=open-audioctl-plasma
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='Vendor-agnostic KDE Plasma 6 audio volume, mixer, and open-audioctl device widget'
 arch=('any')
@@ -10,7 +10,7 @@ license=('LicenseRef-MITNC-1.1')
 depends=('open-audioctl>=1.2.0' 'plasma-workspace' 'plasma-pa' 'kpackage' 'ki18n' 'qt6-declarative')
 makedepends=('python' 'kpackage' 'ki18n' 'qt6-declarative')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/open-audioctl/ui-plasma/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('9bb9b85ead344fec979f1efb8055949d8e70eb5d85e1b17ea595aadafda3cc20')
+sha256sums=('fc9caadbaa881b24e76a705abfb769209ed5069e3ac0131e517df03ff0d27a5d')
 
 check() {
   cd "${srcdir}/${pkgname}-${pkgver}"
