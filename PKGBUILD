@@ -8,7 +8,7 @@
 # https://blog.e-zest.com/ossec-hids-installation-and-configuration-on-amazon-ec2-instance
 
 pkgname="ossec-hids-server"
-pkgver=4.6.0
+pkgver=4.6.1
 pkgrel=1
 pkgdesc="Open Source Host-based Intrusion Detection System - Server only"
 url="https://www.ossec.net/"
@@ -35,7 +35,7 @@ source=("ossec-hids.config"
         "https://github.com/ossec/ossec-hids/archive/refs/tags/$pkgver.tar.gz")
 sha256sums=('bd5c74db93a8dfd939463d606813028a8c1e16d72920ced4a635019e68c1d4bc'
             '077a1382f5b1b07854007dd8525011c30566ac8d52db421d3723218ab747d34b'
-            '02920b473e9be35dd65a3218678a08766f0cd67bddfc748d94dacd75aae3d44b')
+            '28ebd73ffd7ee571585d2bf3fe77dcea214d8c930bd253247072898b9f83b5ab')
 # why no configuration files in /etc and logs in /var/log? https://groups.google.com/g/wazuh/c/0HDde9QcOgI
 backup=("var/lib/ossec-hids/etc/ossec.conf"
         "var/lib/ossec-hids/etc/client.keys"
