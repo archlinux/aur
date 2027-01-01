@@ -3,7 +3,7 @@
 
 pkgname=pscale-cli
 pkgver=0.367.0
-pkgrel=1
+pkgrel=2
 pkgdesc='PlanetScale CLI client'
 arch=(x86_64)
 url='https://github.com/planetscale/cli'
@@ -22,7 +22,7 @@ build() {
     -buildmode=pie \
     -mod=readonly \
     -modcacherw \
-    -ldflags "-linkmode external -extldflags \"${LDFLAGS}\"" \
+    -ldflags "-X main.version=${pkgver} -linkmode external -extldflags \"${LDFLAGS}\"" \
     .
 }
 

@@ -1,7 +1,7 @@
 pkgbase = pscale-cli
 	pkgdesc = PlanetScale CLI client
 	pkgver = 0.367.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/planetscale/cli
 	arch = x86_64
 	license = Apache-2.0
