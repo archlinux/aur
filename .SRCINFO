@@ -1,0 +1,24 @@
+pkgbase = wetype-linux-ibus
+	pkgdesc = Linux IBus frontend and Wine compatibility layer for Tencent WeType
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Aliorpse/wetype-linux
+	install = wetype-linux-ibus.install
+	arch = x86_64
+	license = MIT
+	makedepends = 7zip
+	makedepends = curl
+	makedepends = git
+	makedepends = mingw-w64-gcc
+	makedepends = pkgconf
+	makedepends = rustup
+	depends = ibus
+	depends = wine
+	conflicts = wetype-linux-ibus-git
+	conflicts = wetype-linux-fcitx5
+	options = !lto
+	options = !debug
+	source = wetype-linux::git+https://github.com/Aliorpse/wetype-linux.git#tag=v0.1.0
+	sha256sums = SKIP
+
+pkgname = wetype-linux-ibus

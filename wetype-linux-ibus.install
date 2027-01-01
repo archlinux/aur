@@ -1,0 +1,24 @@
+post_install() {
+    if command -v ibus >/dev/null 2>&1; then
+        ibus write-cache --system >/dev/null 2>&1 || true
+    fi
+    cat <<'EOF'
+==> wetype-linux-ibus installed.
+    Copy /usr/share/wetype-linux/config.example.toml to
+    ~/.config/wetype-linux/config.toml to customize settings.
+    Add "WeType" in your desktop input source settings (re-login may be
+    needed on GNOME/Wayland for IBus to detect the new component).
+EOF
+}
+
+post_upgrade() {
+    if command -v ibus >/dev/null 2>&1; then
+        ibus write-cache --system >/dev/null 2>&1 || true
+    fi
+}
+
+post_remove() {
+    if command -v ibus >/dev/null 2>&1; then
+        ibus write-cache --system >/dev/null 2>&1 || true
+    fi
+}
