@@ -1,6 +1,6 @@
 pkgbase = moss-suite
-	pkgdesc = Complete MOSS ecosystem meta-package — MahoragaOS, MOSS v0.8.1+ compiler, Moss Roots, MOSS-AI Frontier v7.0 & Studio, CLI, Workstation, and Web Cockpit.
-	pkgver = 1.2.0
+	pkgdesc = Complete MOSS ecosystem meta-package — MahoragaOS, MOSS v0.8.1+ compiler, Moss Roots, MOSS-AI Frontier v7.0 & Studio, moss-ai TUI & moss-mini, Workstation, and Web Cockpit.
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://gitlab.com/Bingusfan360
 	arch = any
@@ -8,14 +8,14 @@ pkgbase = moss-suite
 	depends = moss>=0.7.3
 	depends = moss-language>=0.8.1
 	depends = moss-roots>=0.2.0
-	depends = moss-ai>=0.5.0
-	depends = moss-ai-cli>=1.0.2
+	depends = moss-ai>=0.5.1
+	depends = moss-ai-cli>=1.1.0
 	depends = moss-workstation>=0.3.0
 	depends = moss-app>=0.1.0
 	optdepends = python-pyside6: MOSS Studio native desktop GUI (moss-desktop)
-	optdepends = python-rich: rich terminal UI for moss-frontier REPL
+	optdepends = python-rich: rich terminal UI for moss-ai, moss-mini, and moss-frontier
 	optdepends = python-sympy: SymPy Program-of-Thought math verification in Frontier v7.0
-	optdepends = bubblewrap: OS-level sandbox for Workspace Scratchpad and Agent tools
+	optdepends = bubblewrap: OS-level sandbox for moss-mini, Workspace Scratchpad, and Agent tools
 	optdepends = moss-term: native GPU/SDL terminal written in pure MOSS
 	optdepends = moth-terminal: lightweight native terminal emulator from Made With MOSS
 
