@@ -1,7 +1,7 @@
 pkgbase = megazeux
 	pkgdesc = Game creation system
 	pkgver = 2.93e
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.digitalmzx.com/
 	arch = i686
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = megazeux
 	depends = libvorbis
 	depends = libpng
 	depends = sdl3
-	source = mzx293dsrc.tar.xz::https://www.digitalmzx.com/download/2975/5bbe474fe22e8c70a7da5d3f913d073b57a3d4197ddc3cb8ae76f7cbd5e546ec/
+	source = mzx293esrc.tar.xz::https://www.digitalmzx.com/download/2975/5bbe474fe22e8c70a7da5d3f913d073b57a3d4197ddc3cb8ae76f7cbd5e546ec/
 	sha256sums = 5bbe474fe22e8c70a7da5d3f913d073b57a3d4197ddc3cb8ae76f7cbd5e546ec
 
 pkgname = megazeux

@@ -3,7 +3,7 @@
 
 pkgname=megazeux
 pkgver=2.93e
-pkgrel=2
+pkgrel=3
 pkgdesc="Game creation system"
 arch=('i686' 'x86_64')
 url="https://www.digitalmzx.com/"
