@@ -15,7 +15,7 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/${_pkgauthor}/${pkgname}"
 _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/v${pkgver}"
 
-depends=('glibc' 'gcc-libs' 'python' 'python-psutil' 'python-pytest' 'python-ptyprocess' 'python-jinxed' 'python-uvloop' 'python-pyperclip' 'python-rich' 'python-blessed')
+depends=('glibc' 'libgcc' 'python' 'python-psutil' 'python-pytest' 'python-ptyprocess' 'python-jinxed' 'python-uvloop' 'python-pyperclip' 'python-rich' 'python-blessed')
 makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer')
 provides=("${_appname}")
 
