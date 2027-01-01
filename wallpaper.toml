@@ -1,1 +1,10 @@
-background = "/usr/share/backgrounds/zest/lime-peel.jpg"
+frame-rate = 60
+background = "/usr/share/backgrounds/zest/sunset-tide.jpg"
+fit = "repeat"
+
+[effects]
+ripples = true
+falling = "fireflies"
+amount = 1.0
+particles = true
+gas = true

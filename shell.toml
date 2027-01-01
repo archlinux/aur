@@ -1,2 +1,26 @@
+font = "Hurmit Nerd Font"
+fixed-font = "Hurmit Nerd Font Mono"
+fonts-everywhere = true
+
+[bar]
+right = ["system", "privacy", "tray", "quick", "clock", "notifications"]
+centre = ["workspaces", "activity"]
+left = ["launcher", "apps", "media", "title"]
+style = "solid"
+height = 36
+
 [wallpapers]
 folders = ["/usr/share/backgrounds/zest", "~/Pictures/Wallpapers"]
+
+[programs]
+terminal = "zestterm"
+log-out = 'zestshell confirm --yes "Log out" --no Cancel "Log out?" && zwmctl shutdown'
+
+[workspaces]
+per-screen = 3
+
+[lock]
+minutes = 20
+
+[brightness]
+monitors = false

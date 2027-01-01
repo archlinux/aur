@@ -1,27 +1,41 @@
 terminal = "zestterm"
 
+[pointer]
+speed = 5
+hardware-cursor = true
+
 [keyboard]
-repeated-shortcuts = "XF86AudioRaiseVolume, XF86AudioLowerVolume, XF86MonBrightnessUp, XF86MonBrightnessDown"
+repeated-shortcuts = "Super+F11, Super+F12, XF86AudioRaiseVolume, XF86AudioLowerVolume, XF86MonBrightnessUp, XF86MonBrightnessDown"
+locked-shortcuts = "Super+F10, Super+F11, Super+F12"
 
 [environment]
 QT_QPA_PLATFORMTHEME = "xdgdesktopportal"
 
 [startup]
 clipboard = "wl-paste --watch cliphist store"
+zestbay = "zestbay --hidden"
 zestshell = "zestshell"
 zestwall = "zestwall"
 
 [commands]
-"Super+Space" = "zestshell launcher"
-"Super+Ctrl+Space" = "zestshell launcher run"
-"Super+V" = "zestshell launcher clipboard"
+"F1" = "zestshell shortcuts"
+"Super+B" = "firefox"
 "Super+E" = "zestfiles"
 "Super+I" = "zestshell-settings"
-"Super+L" = "zestshell lock"
+"Super+L" = "zsctl lock"
+"Super+V" = "zestshell launcher clipboard"
+"Super+Z" = "zbctl toggle"
+"Super+Space" = "zestshell launcher"
+"Super+Ctrl+Space" = "zestshell launcher run"
+"Super+Shift+M" = 'zestshell confirm --yes "Log out" --no Cancel "Log out?" && zwmctl shutdown'
 "Super+Shift+Escape" = "zestshell power"
 "Super+Ctrl+W" = "zestshell wallpapers"
 "Super+Shift+W" = "zestshell wallpaper random"
+"Super+F10" = "zestshell volume mute"
+"Super+F11" = "zestshell volume down"
+"Super+F12" = "zestshell volume up"
 "Print" = "zestshell screenshot"
+"Ctrl+Print" = "zestshell screenshot"
 "Shift+Print" = "zestshell screenshot monitor"
 "Alt+Print" = "zestshell screenshot window"
 "Super+Print" = "zestshell record toggle"
@@ -35,3 +49,12 @@ zestwall = "zestwall"
 "XF86AudioPrev" = "zestshell media previous"
 "XF86MonBrightnessUp" = "zestshell brightness up"
 "XF86MonBrightnessDown" = "zestshell brightness down"
+
+[panels]
+plain = "selection"
+
+[glow]
+enabled = true
+opacity = 63
+falloff = 2
+range = 20
