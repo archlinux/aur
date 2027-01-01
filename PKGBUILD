@@ -1,9 +1,9 @@
 # Maintainer: xander-lin <xander-lin@users.noreply.github.com>
 
 pkgname=screenshot-niri
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
-pkgdesc="Screenshot tool for niri compositor — normal and long/scroll capture with frozen-background selection overlay (prebuilt; x86_64 auto-selects v3/generic)"
+pkgdesc="Wayland screenshot tool with region, screen, niri window, and scrolling capture (prebuilt)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/xander-lin/screenshot-niri"
 license=('MIT')
@@ -16,10 +16,10 @@ source_x86_64=(
 )
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}-niri/${pkgname}-${pkgver}-aarch64.tar.gz")
 sha256sums_x86_64=(
-    'd627a83b7e4cee82d6cbdd24971b6d78f40bcf77a133fb0dc7e6f820d8ab0d82'
-    '4d480207dad27b4455dac26eb6978ea935a426f7006c84e6cebfd929cab95331'
+    'f04509338e8fb673326065a0768f455e10868e7701cc27827cfa144ffc29147c'
+    'ffc18d7eac53a6c4df5cc9e9896852ec935178ccf1d6bc9716611d8f4f517614'
 )
-sha256sums_aarch64=('36f001b2031232212c22fd15e94b130bb29cb553b1ad880c68969023fd870d86')
+sha256sums_aarch64=('68ee5840e97b00ed659bf77e15acc29ca8fab340752b5d73e85f10e83755ac63')
 
 # Both x86_64 tarballs are downloaded; prepare() extracts only the one this CPU
 # can run. Keeping both in source_x86_64 makes .SRCINFO honest (it cannot
