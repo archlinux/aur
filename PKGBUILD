@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=aurgen
-pkgver=2.0.1
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='Generate, test and publish AUR packages for GitHub projects'
 arch=('any')
@@ -17,8 +17,8 @@ license=('GPL-3.0-or-later')
 validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
 depends=('curl' 'jq' 'util-linux' 'bash' 'coreutils' 'diffutils' 'findutils' 'gawk' 'git' 'gnupg' 'grep' 'gzip' 'openssh' 'pacman' 'pacman-contrib' 'perl' 'sed' 'tar')
 optdepends=('github-cli: create GitHub releases and upload assets in aur mode' 'shellcheck: lint mode' 'namcap: PKGBUILD checks in test mode' 'bubblewrap: PKGBUILD import and sandboxed make install for runtime dependency detection')
-source=("https://github.com/eserlxl/aurgen/releases/download/v2.0.1/aurgen-2.0.1.tar.gz" "https://github.com/eserlxl/aurgen/releases/download/v2.0.1/aurgen-2.0.1.tar.gz.sig")
-b2sums=('4b99333304b448392175150a4f39f503f24315a58d33399c81922faccc762bc563048f5ce6c298d7918a20c43f66cf7274f74b1229aeac0da15bd98cb168f54b'
+source=("https://github.com/eserlxl/aurgen/releases/download/v2.1.0/aurgen-2.1.0.tar.gz" "https://github.com/eserlxl/aurgen/releases/download/v2.1.0/aurgen-2.1.0.tar.gz.sig")
+b2sums=('589bc82d7957d4cbf3edb1366a7360ca2087e42649be15b2784ad20a1e6ddc9527a3c7be1d8a7c73dbc0f4a042c0ec224f57aabb519efc8cda39b477c2e494e6'
         'SKIP')
 
 build() {
@@ -63,28 +63,18 @@ copy_tree() {
         return 1
     fi
 
-    # Patterns stay find arguments so install-YAML metacharacters are not executed.
-    local -a find_cmd=(find "$abs_src" \( -type f -o -type l \))
-    local exclude
-    for exclude in "$@"; do
-        # Trim whitespace
-        exclude="${exclude#"${exclude%%[! ]*}"}"
-        exclude="${exclude%"${exclude##*[! ]}"}"
-        if [[ -n "$exclude" ]]; then
-            find_cmd+=(-not -path "$abs_src/$exclude/*")
-        fi
-    done
-    find_cmd+=(-print0)
-
     local -a files=()
-    mapfile -d '' -t files < <("${find_cmd[@]}") || return 0
+    mapfile -d '' -t files < <(find "$abs_src" \( -type f -o -type l \) -print0) || return 0
     wait "$!" 2>/dev/null || :
 
-    local file relpath rest part cur dest link_target file_mode i last
+    local file relpath exclude rest part cur dest link_target file_mode i last
     local -a parts=()
     for file in "${files[@]}"; do
         # find starts at $abs_src, so every name begins with it.
         relpath="${file#"${abs_src%/}/"}"
+        for exclude in "$@"; do
+            [[ "$relpath" == "$exclude"/* ]] && continue 2
+        done
         # An executable rule installs programs, not the notes and leftovers beside them. Files in
         # a subdirectory are data that a program can need.
         if (( 8#$mode & 8#111 )); then
@@ -207,7 +197,7 @@ package() {
     local _aurgen_post_status=$?
     (( _aurgen_post_status == 0 )) || return "$_aurgen_post_status"
     local _aurgen_pkg_root="" _aurgen_staged="" _aurgen_rel="" _aurgen_has_payload=0
-    local _aurgen_license_dir="usr/share/licenses${pkgname:+/$pkgname}"
+    local _aurgen_license_dir="usr/share/licenses"
     if [[ -n "${pkgdir:-}" && -d "$pkgdir" ]]; then
         IFS= read -r -d '' _aurgen_pkg_root < <(realpath -ez -- "$pkgdir") || return 1
         wait "$!" 2>/dev/null || :
