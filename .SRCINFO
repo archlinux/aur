@@ -1,6 +1,6 @@
 pkgbase = soroi-twofold
 	pkgdesc = Before and after side by side, for reviewing what an AI agent changed in pages, pictures and games
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = soroi-twofold
 	depends = soroi-rove
 	depends = wayland
 	options = !strip
-	source = soroi-twofold-0.5.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/twofold-v0.5.0.tar.gz
+	source = soroi-twofold-0.5.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/twofold-v0.5.1.tar.gz
 	source = https://github.com/soroistack/soroi-desktop/releases/download/rove-cef-158.0.7-1/rove-cef-158.0.7-1-x86_64.tar.xz
-	sha256sums = 8d512b03db1239d3a49d80eced1da5e617085f7d21fcbbd737138c68f9b469c8
+	sha256sums = 84c81b3c2431d51654d3e47e8ae3b174a9aa24a4095e6305113d63368b210057
 	sha256sums = 6378c4cb778a9af46384bfb98e373c8e3147c4e1789c5ad4d731750fcb917d00
 
 pkgname = soroi-twofold
