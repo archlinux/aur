@@ -1,6 +1,6 @@
 # Maintainer: qxb3 <qxbthree@gmail.com>
 pkgname=tarpi
-pkgver=0.28.2
+pkgver=0.28.3
 pkgrel=1
 pkgdesc="Roleplay from the command line."
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -10,7 +10,7 @@ depends=('glibc' 'gcc-libs')
 makedepends=('cargo')
 conflicts=('tarpi-bin')
 source=("tarpi-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d7962d0dd7d2cca7b65c83cd24a5a2aabe7b3c7a27c3cdb65808052dcbb9d8aa')
+sha256sums=('ebaa4f7f852beeab1b091af2c2ebc3e2c641cd2d0eeaecf903ae4380a963fb33')
 
 build() {
   cd "tarpi-$pkgver"
