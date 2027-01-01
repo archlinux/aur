@@ -2,7 +2,7 @@
 
 pkgname=conflux-teams-bin
 _name=conflux
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Unofficial Microsoft Teams client for GNOME (ready-made program)'
 arch=('x86_64')
@@ -41,7 +41,7 @@ conflicts=('conflux-teams' 'conflux' 'conflux-rust')
 # The program is already stripped, so there is nothing for a debug package either
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/$_name-$pkgver-linux-x86_64.tar.zst")
-sha256sums=('cafe930662be2fef3f66af721f932114b4b3b6615ba0f0461784a3db9c18acb3')
+sha256sums=('eee6476551bd58f589e8d63a8caf71c63958a4f3d5c56e4909b416479f123ac4')
 
 package() {
   cd "$_name-$pkgver-linux-x86_64"
