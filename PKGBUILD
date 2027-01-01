@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach-dockapp-gfeyes
-pkgver=1.0.26
+pkgver=1.0.27
 pkgrel=1
-_tag=1.0.26
+_tag=1.0.27
 pkgdesc='Window Maker-style cursor-tracking eyes dockapp for Gefach'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -12,7 +12,7 @@ depends=('gefach')
 makedepends=('rust')
 options=('!lto')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('2f1164c156d8bd5279b76dbdbc1eff1c7b29a5685a30ca830aeae22320b19c8f')
+sha256sums=('6197d8b148fcb45b42b888a568f5cf8133a94f993b209d2f64bd3b614c3381a5')
 
 prepare() {
   cd "Gefach-${_tag#v}"
