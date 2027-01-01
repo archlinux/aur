@@ -14,8 +14,8 @@
 # rebuilt against the distro's electron package.
 
 pkgname=kilo-desktop-bin
-_appver=1.0.3
-_builddate=20261218
+_appver=1.0.4
+_builddate=20261231
 pkgver=${_appver}.${_builddate}
 pkgrel=1
 pkgdesc="Kilo Desktop by Anaconda, an AI coding agent with local notebooks and plugins"
@@ -43,8 +43,8 @@ source_x86_64=(
 source_aarch64=(
   "kilo-desktop-${pkgver}-aarch64.deb::https://autoupdate.desktop.anaconda.com/kilo-desktop/latest/latest/linux/arm64/kilo-desktop.deb"
 )
-sha256sums_x86_64=('a793e70c29d0aaaed2226244456d108a879028b9e6e10cf3acd0ef5620046558')
-sha256sums_aarch64=('fceb63eb2fac3fea60ba5f498a3e4f37486c9f853d6e4b5f687841c185333b0f')
+sha256sums_x86_64=('c05f46c0f546a01df52f4b4fa1de08a38ac9d8ea7a6b9fc548c803b709e310e0')
+sha256sums_aarch64=('250c31752a0ab925304a403b68eee1f9c2a3ea635d5937adc83afa843a025bf8')
 noextract=(
   "kilo-desktop-${pkgver}-x86_64.deb"
   "kilo-desktop-${pkgver}-aarch64.deb"
@@ -77,12 +77,10 @@ build() {
   # vendored; verify the runtime we ship is the one the native code expects.
   local _electron
   _electron="$(cat "${srcdir}/payload/usr/lib/kilo-desktop/version")"
-  # Electron 45.7.0 (Chromium 156.0.8078.129, unchanged from 45.6.1). The
-  # runtime, app.asar and the unpacked native modules all come from the same
-  # deb, so they are built for this runtime; keep the assertion exact so a
-  # silently swapped runtime is noticed instead of shipping mismatched .node
-  # files.
-  if [ "${_electron}" != "45.7.0" ]; then
+  # Electron 45.8.1 (1.0.4 起由 45.7.0 升上来)。运行时、app.asar 与解包的原生模块
+  # 全部来自同一个 deb，因此都针对该运行时构建；断言保持精确，运行时被悄悄替换时
+  # 直接失败而不是打包出 ABI 不匹配的 .node。
+  if [ "${_electron}" != "45.8.1" ]; then
     echo "error: unexpected Electron runtime ${_electron}; re-audit native modules" >&2
     return 1
   fi
