@@ -1,6 +1,6 @@
 pkgbase = seam-bin
 	pkgdesc = A command-line interface (CLI) for interacting with the Seam API.
-	pkgver = 0.75.0
+	pkgver = 0.76.0
 	pkgrel = 1
 	url = https://github.com/seamapi/cli
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = seam-bin
 	conflicts = seam
 	options = !strip
 	options = !debug
-	source = https://github.com/seamapi/cli/raw/v0.75.0/LICENSE.txt
+	source = https://github.com/seamapi/cli/raw/v0.76.0/LICENSE.txt
 	sha256sums = 7d1bb1fea421a830bb2a9f818df04d19c0b353bd04e285ffc3c4a2ab81a2277d
-	source_x86_64 = seam-bin-0.75.0-x86_64::https://github.com/seamapi/cli/releases/download/v0.75.0/seam-v0.75.0-linux-x64
-	sha256sums_x86_64 = 20558de2d84947fe0a4d89513940301d7fdaca939a95ac0c00f2b52658801494
-	source_aarch64 = seam-bin-0.75.0-aarch64::https://github.com/seamapi/cli/releases/download/v0.75.0/seam-v0.75.0-linux-arm64
-	sha256sums_aarch64 = 4e948a64eb34c8dcd37b75369c0fe740bcc9967a34882ced83f0416bca6b3716
+	source_x86_64 = seam-bin-0.76.0-x86_64::https://github.com/seamapi/cli/releases/download/v0.76.0/seam-v0.76.0-linux-x64
+	sha256sums_x86_64 = c8ca6ee1fc2fbea4f6913152b3db345efe3b4fcef6d66c5137b79e67cd5a124c
+	source_aarch64 = seam-bin-0.76.0-aarch64::https://github.com/seamapi/cli/releases/download/v0.76.0/seam-v0.76.0-linux-arm64
+	sha256sums_aarch64 = ab92859e3409e603a5f7eb4ec368b85ed5b42d871be4bb3c12ee7b312eb7b1e9
 
 pkgname = seam-bin
