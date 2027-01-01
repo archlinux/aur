@@ -2,7 +2,7 @@
 
 pkgname=blud-bin
 pkgver=0.52.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Unofficial native app for T3 Code: see which coding agent needs you, and read, answer and steer them all'
 arch=('x86_64')
 url='https://github.com/OneNoted/blud'
@@ -25,8 +25,11 @@ depends=(
 )
 optdepends=(
   't3code-bin: run the agents on this computer'
+  'bubblewrap: lock pages, films and PDFs away from your files'
   'chromium: show pages agents make, when T3 Code has not downloaded a browser'
+  'ffmpeg: show films'
   'libnotify: say when an agent needs you'
+  'poppler: show PDF pages'
   'wl-clipboard: paste pictures on Wayland'
   'xclip: paste pictures on X11'
   'xdg-utils: open links and files'
@@ -43,9 +46,9 @@ package() {
   install -Dm755 blud "$pkgdir/usr/lib/blud/blud"
   install -Dm755 install.sh "$pkgdir/usr/lib/blud/install.sh"
   install -Dm755 lib/libwgpu_native.so "$pkgdir/usr/lib/blud/lib/libwgpu_native.so"
-  install -Dm644 -t "$pkgdir/usr/lib/blud/fonts" fonts/*.ttf
+  install -Dm644 -t "$pkgdir/usr/lib/blud/fonts" fonts/*
   install -Dm644 -t "$pkgdir/usr/lib/blud/sounds" sounds/*.wav
-  install -Dm644 -t "$pkgdir/usr/lib/blud/plates" plates/plates.js
+  [ ! -d plates ] || install -Dm644 -t "$pkgdir/usr/lib/blud/plates" plates/plates.js
   install -d "$pkgdir/usr/bin"
   ln -s /usr/lib/blud/blud "$pkgdir/usr/bin/blud"
 
