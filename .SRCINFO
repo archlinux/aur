@@ -1,6 +1,6 @@
 pkgbase = moss-ai-cli
-	pkgdesc = The beautiful, customisable control deck for the moss-ai model — TUI dashboard, streaming chat, lane manager, probes and benchmarks.
-	pkgver = 1.0.2
+	pkgdesc = The beautiful, customisable control deck for MOSS-AI & MOSS-Frontier v7.0 — TUI dashboard, verified chat, moss-mini coding agent, lane manager, probes and benchmarks.
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://gitlab.com/Bingusfan360/moss-ai-cli
 	arch = any
@@ -12,8 +12,9 @@ pkgbase = moss-ai-cli
 	depends = python>=3.11
 	depends = python-rich
 	depends = python-typer
-	optdepends = moss-ai: local MOSS-AI runtime and Pure-MOSS coding agent backend
-	source = https://gitlab.com/Bingusfan360/moss-ai-cli/-/archive/v1.0.2/moss-ai-cli-v1.0.2.tar.gz
-	sha256sums = fc45587776d875b51af56c484889265c5b475fddcdb824f607b475e0beed22c1
+	optdepends = moss-ai: local MOSS-Frontier v7.0 solver, AgentEngineV5, and MOSS Studio backend
+	optdepends = bubblewrap: sandboxed local shell and Python verification for moss-mini
+	source = https://gitlab.com/Bingusfan360/moss-ai-cli/-/archive/v1.1.0/moss-ai-cli-v1.1.0.tar.gz
+	sha256sums = 6240c87f8de4e1cbfe79968ea6a75452bf9ad438e4058d6490874284749bec48
 
 pkgname = moss-ai-cli
