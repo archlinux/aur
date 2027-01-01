@@ -7,7 +7,7 @@
 # upstream ships a new build.
 
 pkgname=dumate-app-bin
-pkgver=1.0.104
+pkgver=1.0.105
 pkgrel=1
 pkgdesc='Baidu DuMate desktop AI client (official Linux build)'
 arch=('x86_64')
@@ -49,7 +49,7 @@ install="${pkgname}.install"
 options=('!strip' '!debug')
 noextract=("Dumate-linux-amd64-v${pkgver}.deb")
 source_x86_64=("Dumate-linux-amd64-v${pkgver}.deb::https://dumate-app-public.cdn.bcebos.com/release-info/linux-artifacts/Dumate-linux-amd64-v${pkgver}.deb")
-sha256sums_x86_64=('06a40828bb40ee0afbcb800e59f4cc4df609206e88fd87e4b61b52f261c79259')
+sha256sums_x86_64=('181c95b2074d3b549e1ec8e40e8be84b1ebf15dc30382680fef4b22e3a55a2cf')
 
 prepare() {
   rm -rf _deb _root
