@@ -1,6 +1,6 @@
 pkgbase = tincan
 	pkgdesc = Serverless peer-to-peer voice and text chat for your terminal
-	pkgver = 0.4.3
+	pkgver = 0.4.4
 	pkgrel = 1
 	url = https://github.com/bilalyazicioglu/tincan-cli
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = tincan
 	depends = glibc
 	depends = libgcc
 	depends = libopusenc
-	source = https://github.com/bilalyazicioglu/tincan-cli/archive/refs/tags/v0.4.3/tincan-cli-0.4.3.tar.gz
-	sha256sums = a8a2bb0aaf120d8e579c9d6ea654dd2a065fdd77b92f63fe7d3351d763b6b712
+	source = https://github.com/bilalyazicioglu/tincan-cli/archive/refs/tags/v0.4.4/tincan-cli-0.4.4.tar.gz
+	sha256sums = d771333c209ef20a302ef61e5e85a2a303849da705ab2092cde9905d2d88c464
 
 pkgname = tincan
 	depends = alsa-lib

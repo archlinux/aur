@@ -2,7 +2,7 @@
 
 pkgname=tincan
 _pkgname=$pkgname-cli
-pkgver=0.4.3
+pkgver=0.4.4
 pkgrel=1
 pkgdesc='Serverless peer-to-peer voice and text chat for your terminal'
 arch=(x86_64)
@@ -15,7 +15,7 @@ depends=(alsa-lib
 makedepends=(cargo)
 _archive="$_pkgname-$pkgver"
 source=("$url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('a8a2bb0aaf120d8e579c9d6ea654dd2a065fdd77b92f63fe7d3351d763b6b712')
+sha256sums=('d771333c209ef20a302ef61e5e85a2a303849da705ab2092cde9905d2d88c464')
 
 _srcenv() {
 	cd "$_archive"
