@@ -1,7 +1,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=processanalyzer
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='List, filter and rank Linux processes, inspect one in detail, and report system figures as text or JSON'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'ninja')
 checkdepends=('gtest')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('28b5b8dd5cfe32319010d29a7cd1c6d1fbf6743a4708c563decc0c5e552668ccb3fc8fb025f7d3fdb083c8c281b32634a17d79e6608e4628d33779ae3bb66c73')
+b2sums=('cbdd099a2df91eb81f2d15e0ac6c5d7d3e538be073289db6a16eba64f6c2b641821698dcb8d28604758163d0cb5256289d5092645e457eed09cee64ba2880295')
 
 build() {
     # A warning of a compiler newer than the release must not stop the build.
