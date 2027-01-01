@@ -1,6 +1,6 @@
 # Maintainer: OpenMoka Contributors
 pkgname=openmoka-git
-pkgver=latest.r3.g6f01b41
+pkgver=latest.r4.gf832c3f
 pkgrel=1
 pkgdesc="Open-source desktop focus cat companion and distraction guard (git)"
 arch=('x86_64' 'aarch64')
