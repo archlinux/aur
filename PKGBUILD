@@ -2,17 +2,22 @@
 _pkgname=DepotDownloader
 pkgname=steamdepotdownloader
 pkgver=3.4.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Steam depot downloader utilizing the SteamKit2 library."
 arch=('x86_64' 'armv7h' 'aarch64')
 url="https://github.com/SteamRE/DepotDownloader"
 license=('GPL-2.0-only')
 depends=('glibc' 'libgcc' 'libstdc++' 'zlib' 'dotnet-runtime')
-makedepends=('dotnet-sdk-9.0') #Dotnet 9
+makedepends=('dotnet-sdk')
 source=("$url/archive/refs/tags/DepotDownloader_${pkgver}.tar.gz")
 sha256sums=('2f09a0aaf003ee01fce44ec9acc0371441172e27d544eb7ccbe7974c01f47f42')
 options=('!strip')
 validpgpkeys=()
+
+prepare() {
+	cd "$_pkgname-${_pkgname}_${pkgver}"
+	sed -i 's/9.0.100/11.0.100/g' global.json
+}
 
 build() {
 	cd "$_pkgname-${_pkgname}_$pkgver"
