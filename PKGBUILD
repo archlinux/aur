@@ -1,6 +1,6 @@
 # Maintainer: Boux
 pkgname=vkbasalt-overlay-git
-pkgver=r719.798cbd8
+pkgver=r724.4658ded
 pkgrel=1
 pkgdesc="Use ReShade shaders in Linux games, with an in-game overlay for real-time effect configuration (Vulkan layer, vkBasalt fork)"
 arch=('x86_64')
