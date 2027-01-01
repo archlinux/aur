@@ -3,36 +3,32 @@
 
 _name=gle
 pkgname="${_name}-te"
-pkgver=3.1.0
-pkgrel=3
+pkgver=3.1.2
+pkgrel=1
 pkgdesc="A library of C functions that draw extruded surfaces, including surfaces of revolution, sweeps, tubes, polycones, polycylinders and helicoids."
 arch=('i686' 'x86_64')
 url="http://www.linas.org/${_name}/index.html"
 license=('GPL-2.0-only OR (LicenseRef-IBM-sample AND Artistic-1.0)')
-depends=('libgl')
-makedepends=('gcc' 'glut')
+depends=('libgl' 'libxmu' 'freeglut' 'glu' 'libxt' 'libxi')
+makedepends=('git' 'gcc' 'glut')
 options=(!libtool)
 
-source=(
-  "https://downloads.sourceforge.net/${_name}/${_name}-${pkgver}.tar.gz"
-  'fix-glu-callbacks.patch'
-)
-sha256sums=('dc8a74b5632b2c3fc84d33c2bf6ee43210b71b8ddf0a3166a25aeb46620bfa27'
-            '5894d4dda6bf7adf2d0ddf75c8cbae79ff61ec97d437ad060266762a16815a49')
+source=("${_name}::git+https://github.com/linas/glextrusion#tag=gle-${pkgver}")
+sha256sums=('425a3b049921a3834b30b2a7fe7b161afabac0eb7067a5ae3b5ade7672060f9b')
 
 prepare() {
-  cd "${srcdir}/${_name}-${pkgver}"
-  patch -Np1 -i "${srcdir}/fix-glu-callbacks.patch"
+  cd "${srcdir}/${_name}"
+  autoreconf -fiv
   ./configure --prefix=/usr --mandir=/usr/share
 }
 
 build() {
-  cd "${srcdir}/${_name}-${pkgver}"
+  cd "${srcdir}/${_name}"
   make
 }
 
 package() {
-  cd "${srcdir}/${_name}-${pkgver}"
+  cd "${srcdir}/${_name}"
   make -j1 DESTDIR="$pkgdir" install
 
   # Licenses
