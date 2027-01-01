@@ -1,8 +1,8 @@
 # Maintainer: lzsnyy <710080675@qq.com>
 
 pkgname=trae-cn-ide
-pkgver=2.3.124243
-pkgrel=2
+pkgver=2.3.127174
+pkgrel=1
 pkgdesc="AI-powered IDE by ByteDance (Chinese Domestic Version)"
 arch=('x86_64' 'aarch64')
 url="https://www.trae.cn/"
@@ -43,8 +43,8 @@ b2sums=(
   'ca29c96db36b0a49dd29fb935ec277da4953e049fd654fd02b657f87e6f895475943812b97c8b1db78f1dd1566d0dd74a27f52bb65a39f00b40197ec8b80a5b5'
   'e525aa5b5ea1e517be23444879caa2acb93cb00451c5876b6c5b612975fe748733a62266a6fcd5fba8a2c0ee073496b398dc17aeaa9b51ff6cca737cb9ab09f0'
 )
-b2sums_x86_64=('581d2cd9b746edab4c0560ea8531f843e4ad67f33447a9f777fbb108ce171eab65209792a4756190c53617ceffc91f944af210342ad45a537f6abf1c4e46f90e')
-b2sums_aarch64=('dd71014fa074bccddba909b9504e6c1d5633d9154bd30c10d9406afece824d845dced3362a01814c9e5d7d2434607723e09ac18169da122ac6a916b9afa7acaa')
+b2sums_x86_64=('0d305fed95ab7c18cee5f665dcba9932d5464864e6dcb1bdd3d58ce7a58bb5731b7bf502842a09e7e0c1c2c71b4a7387eb2efdc3aaef55b6fbeab8927cab9f15')
+b2sums_aarch64=('8f06295145cf87ec4497aa9a7d1dbbcfed6db5913fc93efc267148926d2451713a18fba83634a35d5d6ad3e465e10e74e75ea4e2403b5369e512cf4a3c030899')
 
 package() {
     local f _size
