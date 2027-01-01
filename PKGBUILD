@@ -13,7 +13,7 @@ url="https://github.com/${_pkgauthor}/${_pkgname}"
 _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${_pkgvername}"
 license=('MIT')
 
-depends=('gcc-libs' 'glibc' 'alsa-lib')
+depends=('libgcc' 'glibc' 'alsa-lib')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
