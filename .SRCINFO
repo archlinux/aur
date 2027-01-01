@@ -1,14 +1,14 @@
 pkgbase = bookokrat-bin
 	pkgdesc = Terminal-based EPUB and PDF reader with rich TUI
 	pkgver = 0.3.14
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/bugzmanov/bookokrat
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-only
 	depends = fontconfig
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	provides = bookokrat
 	conflicts = bookokrat
 	source_x86_64 = https://github.com/bugzmanov/bookokrat/releases/download/v0.3.14/bookokrat-v0.3.14-x86_64-unknown-linux-gnu.tar.gz

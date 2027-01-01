@@ -1,12 +1,12 @@
-# Maintainer: brianmatzelle <bmatzelle12@gmail.com>
+# Maintainer: 1zumiSagiri <iizumisagiri@icloud.com>
 pkgname=bookokrat-bin
 pkgver=0.3.14
-pkgrel=1
+pkgrel=2
 pkgdesc="Terminal-based EPUB and PDF reader with rich TUI"
 arch=('x86_64' 'aarch64')
 url="https://github.com/bugzmanov/bookokrat"
 license=('AGPL-3.0-only')
-depends=('fontconfig' 'gcc-libs' 'glibc')
+depends=('fontconfig' 'glibc' 'libgcc')
 provides=('bookokrat')
 conflicts=('bookokrat')
 
