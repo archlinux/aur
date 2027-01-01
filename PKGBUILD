@@ -1,4 +1,4 @@
-# Maintainer: bash000000 <m2588953@outlook.com>
+# Maintainer: bash000000 <HIDE>
 
 pkgname=tsrs
 # Upstream 7.1.2 bundles TypeScript 7.1.2.
@@ -25,17 +25,21 @@ export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
 
 _triple() {
   case "$CARCH" in
-    x86_64) echo x86_64-unknown-linux-gnu ;;
-    aarch64) echo aarch64-unknown-linux-gnu ;;
-    *) echo "unsupported CARCH: $CARCH" >&2; return 1 ;;
+  x86_64) echo x86_64-unknown-linux-gnu ;;
+  aarch64) echo aarch64-unknown-linux-gnu ;;
+  *)
+    echo "unsupported CARCH: $CARCH" >&2; return 1
+    ;;
   esac
 }
 
 _platform() {
   case "$CARCH" in
-    x86_64) echo linux-x64-gnu ;;
-    aarch64) echo linux-arm64-gnu ;;
-    *) echo "unsupported CARCH: $CARCH" >&2; return 1 ;;
+  x86_64) echo linux-x64-gnu ;;
+  aarch64) echo linux-arm64-gnu ;;
+  *)
+    echo "unsupported CARCH: $CARCH" >&2; return 1
+    ;;
   esac
 }
 
