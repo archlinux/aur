@@ -1,0 +1,5 @@
+[shellpdf]
+source = "github"
+github = "aditya-sutar-45/shellpdf"
+use_max_tag = true
+prefix = "v"

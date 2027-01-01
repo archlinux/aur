@@ -1,0 +1,23 @@
+pkgbase = shellpdf
+	pkgdesc = A simple pdf viewer for the terminal
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/aditya-sutar-45/shellpdf
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = make
+	makedepends = pkg-config
+	makedepends = gcc
+	makedepends = ncurses
+	makedepends = libpdfium
+	depends = glibc
+	depends = ncurses
+	depends = libpdfium
+	provides = shellpdf
+	conflicts = shellpdf
+	options = !strip
+	source = shellpdf-0.1.0.tgz::https://github.com/aditya-sutar-45/shellpdf/archive/v0.1.0.tar.gz
+	sha256sums = 99cb509deec53d01f78f21a6a869f74456e6a440d380b824e0c373c96fc8c1ad
+
+pkgname = shellpdf
