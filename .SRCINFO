@@ -1,0 +1,19 @@
+pkgbase = bbat-bin
+	pkgdesc = Syntax-highlighting file viewer with git marks and paging, in Blood
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://blood-lang.org
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = bbat
+	conflicts = bbat
+	options = !debug
+	options = !strip
+	source_x86_64 = bbat-0.1.0-linux-x64-baseline.tar.gz::https://anoma.ly/release/bbat/files/33d3fedb5711a92d859884d625bc4c3256f2dcb05962679132e0fbe841345145/bbat-0.1.0-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = 33d3fedb5711a92d859884d625bc4c3256f2dcb05962679132e0fbe841345145
+	source_aarch64 = bbat-0.1.0-linux-arm64.tar.gz::https://anoma.ly/release/bbat/files/a0acce2d5bdf47d43dec8530bdb6782a680fed05bcb2aef74381488e9bc6e699/bbat-0.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = a0acce2d5bdf47d43dec8530bdb6782a680fed05bcb2aef74381488e9bc6e699
+
+pkgname = bbat-bin
