@@ -12,7 +12,7 @@ license=('BSD-2-Clause')
 
 provides=("${pkgname}")
 makedepends=('gcc' 'make')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('2306b081389a98486167707733ace0e5811bd154eaf0beffd9f144e081c94ad9')
