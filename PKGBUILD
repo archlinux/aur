@@ -3,7 +3,7 @@
 
 _name=python-libei
 pkgname="${_name}"
-pkgver=0.8.6
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Python bindings for libei, libeis and liboeffis — the Wayland input-emulation libraries."
 arch=('any')
@@ -23,7 +23,7 @@ checkdepends=('python-pytest')
 optdepends=('python-gobject: RemoteDesktop portal over D-Bus')
 
 source=("$_name-$pkgver.tar.gz::https://github.com/ctrondlp/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('66c1d280b292c20899ffea74d5670ae96a970e7e7d1f3577a77048e07f583784')
+sha256sums=('4b59a7db2cff2c391a7391b0896df6def453f211cc720c0b8befb55b991f9938')
 
 build() {
   cd "$_name-$pkgver"
