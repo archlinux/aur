@@ -10,10 +10,10 @@ depends=('nodejs>=24.15.0')
 makedepends=()
 provides=('sub-store')
 conflicts=('sub-store' 'sub-store-git')
-source=("$url/releases/download/$pkgver/sub-store.bundle.js"
-        "$url/releases/download/$pkgver/cron-sync-artifacts.min.js"
-        "$url/releases/download/$pkgver/runtime-manifest.json"
-        "$url/raw/$pkgver/LICENSE"
+source=("sub-store-$pkgver.bundle.js::$url/releases/download/$pkgver/sub-store.bundle.js"
+        "cron-sync-artifacts-$pkgver.min.js::$url/releases/download/$pkgver/cron-sync-artifacts.min.js"
+        "runtime-manifest-$pkgver.json::$url/releases/download/$pkgver/runtime-manifest.json"
+        "LICENSE-$pkgver::$url/raw/$pkgver/LICENSE"
         'sub-store@.service'
         'sub-store.sysusers'
         'sub-store.tmpfiles')
@@ -27,10 +27,10 @@ sha256sums=('279fe6f1fb778c802dbb7a6b00b9629139c49224d51991034eca72b2d8a9b0fb'
 
 package() {
     # Install application files
-    install -Dm644 "$srcdir/sub-store.bundle.js" "$pkgdir/usr/share/sub-store/sub-store.bundle.js"
-    install -Dm644 "$srcdir/cron-sync-artifacts.min.js" "$pkgdir/usr/share/sub-store/cron-sync-artifacts.min.js"
-    install -Dm644 "$srcdir/runtime-manifest.json" "$pkgdir/usr/share/sub-store/runtime-manifest.json"
-    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/sub-store-$pkgver.bundle.js" "$pkgdir/usr/share/sub-store/sub-store.bundle.js"
+    install -Dm644 "$srcdir/cron-sync-artifacts-$pkgver.min.js" "$pkgdir/usr/share/sub-store/cron-sync-artifacts.min.js"
+    install -Dm644 "$srcdir/runtime-manifest-$pkgver.json" "$pkgdir/usr/share/sub-store/runtime-manifest.json"
+    install -Dm644 "$srcdir/LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
     # Install wrapper script
     install -Dm755 /dev/stdin "$pkgdir/usr/bin/sub-store" <<'EOF'
