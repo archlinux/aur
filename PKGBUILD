@@ -14,7 +14,7 @@ url="https://github.com/${_pkgauthor}/${pkgname}"
 
 provides=("${pkgname}")
 makedepends=('gcc' 'make')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 
 source=("${_pkgname}-${_pkgver}.tgz::${url}/archive/refs/tags/v${_pkgver}.tar.gz")
 sha256sums=('995d6b427013ba396a09a1c9bd52a32adf86de5b677fd8883312438d7ba4077a')
