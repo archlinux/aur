@@ -14,6 +14,7 @@ pkgbase = ferrojack-kei
 	depends = hicolor-icon-theme
 	depends = sh
 	depends = wine
+	optdepends = ferrojack-kei-7packs: sample KITs every week of 2027
 	conflicts = kei
 	source = kei-0.9.393.zip::https://ferrojack.com/files/kei09393.zip
 	source = kei

@@ -11,6 +11,7 @@ url='https://ferrojack.com/kei.php'
 license=('LicenseRef-custom')
 depends=('fuse3' 'fuse-overlayfs' 'hicolor-icon-theme' 'sh' 'wine')
 makedepends=('icoutils' 'imagemagick')
+optdepends=('ferrojack-kei-7packs: sample KITs every week of 2027')
 conflicts=('kei')
 source=("$_pkgname-$pkgver.zip::https://ferrojack.com/files/kei${pkgver//./}.zip"
         'kei'
