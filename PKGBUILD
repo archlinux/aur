@@ -11,7 +11,7 @@
 # standard hicolor sizes from it.
 
 pkgname=antumi-bin
-pkgver=0.23.4
+pkgver=2026.12.2
 pkgrel=1
 pkgdesc='Antumi — multi-agent workbench for Claude Code, Codex, Cursor and more (official Linux build)'
 arch=('x86_64')
@@ -52,7 +52,7 @@ sha256sums=(
   a0a9a440476c58c9a249321a7c956ec2c639fd413dbea963ec7b9cf4301cfff8
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
-sha256sums_x86_64=('d4e17a538bfe8387064f7c025f6e3292f25c1d47a8f255ebb47cb0310e40fce7')
+sha256sums_x86_64=('8f9ef3da0cce1a175157b16360b6774949796d8c5d88315c9b1bcfb1e73756a4')
 
 build() {
   rm -rf "${srcdir}/extract"
