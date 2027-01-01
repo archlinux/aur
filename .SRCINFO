@@ -1,7 +1,7 @@
 pkgbase = sppy-server
 	pkgdesc = Server for sppy, synchronized video watching with friends (headless room server)
-	pkgver = 0.10.0
-	pkgrel = 2
+	pkgver = 0.10.1
+	pkgrel = 1
 	url = https://github.com/vlukyanets/sppy
 	arch = x86_64
 	license = MIT OR Apache-2.0
@@ -10,7 +10,7 @@ pkgbase = sppy-server
 	depends = glibc
 	options = !lto
 	options = !debug
-	source = sppy-0.10.0.tar.gz::https://github.com/vlukyanets/sppy/archive/v0.10.0.tar.gz
-	sha256sums = 8afdfe8cfab1248d36464716c633ce9d8c2284f2df4fb04471da96ae44b17902
+	source = sppy-0.10.1.tar.gz::https://github.com/vlukyanets/sppy/archive/v0.10.1.tar.gz
+	sha256sums = cfd66b959758cdfaf860c7c4ad7b48315183f2a8368c6618a5d5585b56d6cd2b
 
 pkgname = sppy-server
