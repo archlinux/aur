@@ -1,6 +1,6 @@
 pkgbase = bleed-bin
 	pkgdesc = Design tool for layout, photo editing, live shaders, and code on one canvas
-	pkgver = 0.1.0alpha.13
+	pkgver = 0.1.0alpha.14
 	pkgrel = 1
 	url = https://github.com/R44VC0RP/bleed
 	arch = x86_64
@@ -21,11 +21,11 @@ pkgbase = bleed-bin
 	optdepends = vulkan-icd-loader: GPU-accelerated canvas rendering
 	optdepends = vulkan-driver: Vulkan GPU driver for GPU-accelerated rendering
 	optdepends = chromium: headless browser renderer for bleed render --renderer browser
-	provides = bleed=0.1.0alpha.13
+	provides = bleed=0.1.0alpha.14
 	conflicts = bleed
 	options = !strip
 	options = !debug
-	source_x86_64 = bleed-bin-0.1.0alpha.13.tar.gz::https://github.com/R44VC0RP/bleed/releases/download/v0.1.0-alpha.13/Bleed-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 7bb9c4fe5748586483e7879f5481eb05bbc579463717df45e644f65a2082a81f
+	source_x86_64 = bleed-bin-0.1.0alpha.14.tar.gz::https://github.com/R44VC0RP/bleed/releases/download/v0.1.0-alpha.14/Bleed-linux-x86_64.tar.gz
+	sha256sums_x86_64 = a5cc72ebc91912754966d9d088b3d6ad77bcb33bbb3ac203b684a4408e48f7a7
 
 pkgname = bleed-bin
