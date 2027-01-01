@@ -1,5 +1,5 @@
 diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index 27d83b8bbaaf..150fa2b60139 100644
+index 27d83b8bbaaf..4c4317932dfb 100644
 --- a/drivers/hid/hid-logitech-hidpp.c
 +++ b/drivers/hid/hid-logitech-hidpp.c
 @@ -64,6 +64,7 @@ MODULE_PARM_DESC(disable_tap_to_click,
@@ -33,7 +33,7 @@ index 27d83b8bbaaf..150fa2b60139 100644
  	u8 mt_feature_index;
  	u8 button_feature_index;
  	u8 maxcontacts;
-+	u8 area_range;
++	bool report_pressure;
  	bool flip_y;
  	unsigned int resolution;
  };
@@ -48,18 +48,17 @@ index 27d83b8bbaaf..150fa2b60139 100644
  {
  	struct wtp_data *wd = hidpp->private_data;
  
-@@ -2962,22 +2967,31 @@ static void wtp_populate_input(struct hidpp_device *hidpp,
+@@ -2962,22 +2967,30 @@ static void wtp_populate_input(struct hidpp_device *hidpp,
  	input_set_abs_params(input_dev, ABS_MT_POSITION_Y, 0, wd->y_size, 0, 0);
  	input_abs_set_res(input_dev, ABS_MT_POSITION_Y, wd->resolution);
  
 -	/* Max pressure is not given by the devices, pick one */
 -	input_set_abs_params(input_dev, ABS_MT_PRESSURE, 0, 50, 0, 0);
 +	/*
-+	 * The driver exposes contact area as pressure.  Do not advertise a
-+	 * pressure axis when the device does not report contact area; userspace
-+	 * may otherwise interpret a permanently-zero pressure value as hover.
++	 * The K400 Plus reports no contact area. Advertising zero pressure
++	 * can make userspace treat touches as hovering.
 +	 */
-+	if (wd->area_range)
++	if (wd->report_pressure)
 +		input_set_abs_params(input_dev, ABS_MT_PRESSURE, 0, 50, 0, 0);
  
 -	input_set_capability(input_dev, EV_KEY, BTN_LEFT);
@@ -90,7 +89,7 @@ index 27d83b8bbaaf..150fa2b60139 100644
  {
  	struct wtp_data *wd = hidpp->private_data;
  	int slot;
-@@ -2986,41 +3000,49 @@ static void wtp_touch_event(struct hidpp_device *hidpp,
+@@ -2986,41 +2999,49 @@ static void wtp_touch_event(struct hidpp_device *hidpp,
  		/* no actual data */
  		return;
  
@@ -119,7 +118,7 @@ index 27d83b8bbaaf..150fa2b60139 100644
 +			    wd->flip_y ? wd->y_size - touch_report->y :
 +			    touch_report->y);
 +
-+		if (wd->area_range)
++		if (wd->report_pressure)
 +			input_event(input, EV_ABS, ABS_MT_PRESSURE,
 +				    touch_report->area);
  	}
@@ -157,7 +156,7 @@ index 27d83b8bbaaf..150fa2b60139 100644
  {
  	struct wtp_data *wd = hidpp->private_data;
  	u8 c1_area = ((data[7] & 0xf) * (data[7] & 0xf) +
-@@ -3054,7 +3076,7 @@ static int wtp_mouse_raw_xy_event(struct hidpp_device *hidpp, u8 *data)
+@@ -3054,7 +3075,7 @@ static int wtp_mouse_raw_xy_event(struct hidpp_device *hidpp, u8 *data)
  		.button = data[0] & 0x01,
  	};
  
@@ -166,21 +165,22 @@ index 27d83b8bbaaf..150fa2b60139 100644
  
  	return 1;
  }
-@@ -3065,8 +3087,18 @@ static int wtp_raw_event(struct hid_device *hdev, u8 *data, int size)
+@@ -3065,8 +3086,19 @@ static int wtp_raw_event(struct hid_device *hdev, u8 *data, int size)
  	struct wtp_data *wd = hidpp->private_data;
  	struct hidpp_report *report = (struct hidpp_report *)data;
  	struct hidpp_touchpad_raw_xy raw;
 +	struct input_dev *input;
- 
--	if (!wd || !hidpp->input)
++
 +	if (!wd)
 +		return 1;
-+
+ 
+-	if (!wd || !hidpp->input)
 +	if (hidpp->quirks & HIDPP_QUIRK_CLASS_KBD_WTP) {
 +		/* Read the configuration published with the input device. */
 +		input = smp_load_acquire(&wd->input);
 +	} else {
-+		input = hidpp->input;
++		/* Ignore reports until hidpp_connect_event() publishes the input. */
++		input = smp_load_acquire(&hidpp->input);
 +	}
 +	if (!input)
  		return 1;
@@ -239,15 +239,17 @@ index 27d83b8bbaaf..150fa2b60139 100644
  	ret = hidpp_root_get_feature(hidpp, HIDPP_PAGE_TOUCHPAD_RAW_XY,
  		&wd->mt_feature_index);
  	if (ret)
-@@ -3122,6 +3168,7 @@ static int wtp_get_config(struct hidpp_device *hidpp)
+@@ -3122,6 +3168,9 @@ static int wtp_get_config(struct hidpp_device *hidpp)
  	wd->x_size = raw_info.x_size;
  	wd->y_size = raw_info.y_size;
  	wd->maxcontacts = raw_info.maxcontacts;
-+	wd->area_range = raw_info.area_range;
++	/* Standalone touchpads can derive area from packed dimensions. */
++	wd->report_pressure = !(hidpp->quirks & HIDPP_QUIRK_CLASS_KBD_WTP) ||
++			      raw_info.area_range;
  	wd->flip_y = raw_info.origin == TOUCHPAD_RAW_XY_ORIGIN_LOWER_LEFT;
  	wd->resolution = raw_info.res;
  	if (!wd->resolution)
-@@ -3140,27 +3187,33 @@ static int wtp_allocate(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -3140,27 +3189,33 @@ static int wtp_allocate(struct hid_device *hdev, const struct hid_device_id *id)
  	if (!wd)
  		return -ENOMEM;
  
@@ -290,7 +292,18 @@ index 27d83b8bbaaf..150fa2b60139 100644
  }
  
  /* ------------------------------------------------------------------------- */
-@@ -4063,15 +4116,20 @@ static int hidpp_input_mapped(struct hid_device *hdev, struct hid_input *hi,
+@@ -3229,8 +3284,8 @@ static int m560_raw_event(struct hid_device *hdev, u8 *data, int size)
+ {
+ 	struct hidpp_device *hidpp = hid_get_drvdata(hdev);
+ 
+-	/* sanity check */
+-	if (!hidpp->input) {
++	/* Ignore reports until hidpp_connect_event() publishes the input. */
++	if (!smp_load_acquire(&hidpp->input)) {
+ 		hid_err(hdev, "error in parameter\n");
+ 		return -EINVAL;
+ 	}
+@@ -4063,15 +4118,18 @@ static int hidpp_input_mapped(struct hid_device *hdev, struct hid_input *hi,
  }
  
  
@@ -299,9 +312,8 @@ index 27d83b8bbaaf..150fa2b60139 100644
 +static int hidpp_populate_input(struct hidpp_device *hidpp,
 +				struct input_dev *input)
  {
+-	hidpp->input = input;
 +	int ret;
-+
- 	hidpp->input = input;
  
 -	if (hidpp->quirks & HIDPP_QUIRK_CLASS_WTP)
 -		wtp_populate_input(hidpp, input);
@@ -325,18 +337,20 @@ index 27d83b8bbaaf..150fa2b60139 100644
  }
  
  static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hidinput)
-@@ -4109,9 +4169,7 @@ static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hid
+@@ -4109,7 +4169,11 @@ static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hid
  		}
  	}
  
 -	hidpp_populate_input(hidpp, input);
--
--	return 0;
-+	return hidpp_populate_input(hidpp, input);
- }
++	ret = hidpp_populate_input(hidpp, input);
++	if (ret)
++		return ret;
++
++	hidpp->input = input;
  
- static int hidpp_raw_hidpp_event(struct hidpp_device *hidpp, u8 *data,
-@@ -4273,6 +4331,9 @@ static int hidpp_raw_event(struct hid_device *hdev, struct hid_report *report,
+ 	return 0;
+ }
+@@ -4273,6 +4337,9 @@ static int hidpp_raw_event(struct hid_device *hdev, struct hid_report *report,
  
  	if (hidpp->quirks & HIDPP_QUIRK_CLASS_WTP)
  		return wtp_raw_event(hdev, data, size);
@@ -346,10 +360,42 @@ index 27d83b8bbaaf..150fa2b60139 100644
  	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_M560)
  		return m560_raw_event(hdev, data, size);
  
-@@ -4460,6 +4521,19 @@ static struct input_dev *hidpp_allocate_input(struct hid_device *hdev)
+@@ -4460,6 +4527,51 @@ static struct input_dev *hidpp_allocate_input(struct hid_device *hdev)
  	return input_dev;
  }
  
++static int k400_plus_connect(struct hidpp_device *hidpp)
++{
++	struct wtp_data *wd = hidpp->private_data;
++	struct input_dev *input;
++	int ret;
++
++	if (wd->input)
++		return wtp_enable_raw_mode(hidpp);
++
++	ret = wtp_get_config(hidpp);
++	if (ret)
++		return ret;
++
++	input = hidpp_allocate_input(hidpp->hid_dev);
++	if (!input)
++		return -ENOMEM;
++
++	input->name = "Logitech K400 Plus Touchpad";
++	ret = wtp_populate_input(hidpp, input);
++	if (!ret)
++		ret = input_register_device(input);
++	if (ret) {
++		input_free_device(input);
++		return ret;
++	}
++
++	/* Publish the configuration together with the input device. */
++	smp_store_release(&wd->input, input);
++
++	return wtp_enable_raw_mode(hidpp);
++}
++
 +static void k400_plus_release_contacts(struct hidpp_device *hidpp)
 +{
 +	struct wtp_data *wd = hidpp->private_data;
@@ -366,7 +412,7 @@ index 27d83b8bbaaf..150fa2b60139 100644
  static void hidpp_connect_event(struct work_struct *work)
  {
  	struct hidpp_device *hidpp = container_of(work, struct hidpp_device, work);
-@@ -4468,6 +4542,10 @@ static void hidpp_connect_event(struct work_struct *work)
+@@ -4468,6 +4580,10 @@ static void hidpp_connect_event(struct work_struct *work)
  	char *name, *devm_name;
  	int ret;
  
@@ -377,74 +423,43 @@ index 27d83b8bbaaf..150fa2b60139 100644
  	/* Get device version to check if it is connected */
  	ret = hidpp_root_get_protocol_version(hidpp);
  	if (ret) {
-@@ -4481,7 +4559,51 @@ static void hidpp_connect_event(struct work_struct *work)
+@@ -4481,7 +4597,12 @@ static void hidpp_connect_event(struct work_struct *work)
  		return;
  	}
  
 -	if (hidpp->quirks & HIDPP_QUIRK_CLASS_WTP) {
 +	if (hidpp->quirks & HIDPP_QUIRK_CLASS_KBD_WTP) {
-+		struct wtp_data *wd = hidpp->private_data;
-+
-+		if (!wd->input) {
-+			ret = wtp_get_config(hidpp);
-+			if (ret) {
-+				hid_err(hdev, "cannot get WTP config: %d\n", ret);
-+				return;
-+			}
-+
-+			input = hidpp_allocate_input(hdev);
-+			if (!input) {
-+				hid_err(hdev, "cannot allocate touchpad input device\n");
-+				return;
-+			}
-+
-+			/* This quirk is specific to the K400 Plus (WPID 0x404d). */
-+			input->name = "Logitech K400 Plus Touchpad";
-+
-+			ret = wtp_populate_input(hidpp, input);
-+			if (ret) {
-+				hid_err(hdev,
-+					"cannot initialize touchpad input device: %d\n",
-+					ret);
-+				input_free_device(input);
-+				return;
-+			}
-+
-+			ret = input_register_device(input);
-+			if (ret) {
-+				hid_err(hdev,
-+					"cannot register touchpad input device: %d\n",
-+					ret);
-+				input_free_device(input);
-+				return;
-+			}
-+
-+			/* Publish the configuration together with the input device. */
-+			smp_store_release(&wd->input, input);
-+		}
-+
-+		ret = wtp_enable_raw_mode(hidpp);
++		/* Touchpad failure must not prevent keyboard or battery setup. */
++		ret = k400_plus_connect(hidpp);
 +		if (ret)
-+			return;
++			hid_warn(hdev, "cannot enable K400 Plus touchpad: %d\n", ret);
 +	} else if (hidpp->quirks & HIDPP_QUIRK_CLASS_WTP) {
  		ret = wtp_connect(hdev);
  		if (ret)
  			return;
-@@ -4572,7 +4694,12 @@ static void hidpp_connect_event(struct work_struct *work)
+@@ -4572,16 +4693,17 @@ static void hidpp_connect_event(struct work_struct *work)
  		return;
  	}
  
 -	hidpp_populate_input(hidpp, input);
+-
+-	ret = input_register_device(input);
 +	ret = hidpp_populate_input(hidpp, input);
-+	if (ret) {
-+		hidpp->input = NULL;
-+		input_free_device(input);
-+		return;
-+	}
- 
- 	ret = input_register_device(input);
++	if (!ret)
++		ret = input_register_device(input);
  	if (ret) {
-@@ -4712,7 +4839,8 @@ static int hidpp_probe(struct hid_device *hdev, const struct hid_device_id *id)
+-		hidpp->input = NULL;
+ 		input_free_device(input);
+ 		return;
+ 	}
+ 
+ 	hidpp->delayed_input = input;
++	/* Raw reports can arrive before registration completes. */
++	smp_store_release(&hidpp->input, input);
+ }
+ 
+ static void hidpp_reset_hi_res_handler(struct work_struct *work)
+@@ -4712,7 +4834,8 @@ static int hidpp_probe(struct hid_device *hdev, const struct hid_device_id *id)
  	    hidpp_application_equals(hdev, HID_GD_KEYBOARD))
  		hidpp->quirks |= HIDPP_QUIRK_HIDPP_CONSUMER_VENDOR_KEYS;
  
@@ -454,7 +469,7 @@ index 27d83b8bbaaf..150fa2b60139 100644
  		ret = wtp_allocate(hdev, id);
  		if (ret)
  			return ret;
-@@ -4843,6 +4971,9 @@ static const struct hid_device_id hidpp_devices[] = {
+@@ -4843,6 +4966,9 @@ static const struct hid_device_id hidpp_devices[] = {
  	{ /* Keyboard logitech K400 */
  	  LDJ_DEVICE(0x4024),
  	  .driver_data = HIDPP_QUIRK_CLASS_K400 },
