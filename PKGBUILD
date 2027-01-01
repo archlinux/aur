@@ -1,5 +1,5 @@
 pkgname=mingw-w64-coin-or-coinutils
-pkgver=2.11.13
+pkgver=2.11.14
 pkgrel=1
 pkgdesc="COIN-OR collection of utility classes (mingw-w64)"
 arch=(any)
@@ -10,7 +10,7 @@ makedepends=(mingw-w64-configure)
 options=('!buildflags' '!strip' 'staticlibs')
 groups=(mingw-w64-coin-or)
 source=("https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/${pkgver}.tar.gz")
-sha256sums=('ddfea48e10209215748bc9f90a8c04abbb912b662c1aefaf280018d0a181ef79')
+sha256sums=('251daad730afaeadba20d6a4abca7cd162ae88b06f70d6b877ebb67a1bca95c6')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
