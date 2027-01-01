@@ -2,7 +2,7 @@
 _appname=qoder-cn
 pkgname="${_appname}-ide"
 _pkgname='Qoder IDE'
-pkgver=1.45.0
+pkgver=1.47.1
 _electronversion=42
 pkgrel=1
 pkgdesc="面向真实软件开发的 AI 原生 Qoder CN IDE。"
@@ -31,7 +31,7 @@ source=(
     "qoder-cn-ide.sh"
     "qoder-cn-ide-512.png"
 )
-sha256sums=('c84a702a40f6f4135dd2032dd25ffc82f2ab6af68ad38987bab9065380db70bf'
+sha256sums=('2e9b501492fb38e47dfffb0f16d2db10aef6cde55320185ee87e39b48d2f06d0'
             'd93359b3ca57aec94960975eec23b6412dc8fc0c5b5fcbce57bee0931e01ec61'
             '89bde062376feddc8a297d4a825eb1f1b230bc11643f3f94447ad2287ef51260'
             '9417ba033cfc980d6723978dc5fca100cbec6da78e5494f9e64960e4efec8c21'
