@@ -1,6 +1,6 @@
 pkgbase = proton-vpn-gtk-app-dbus-patch
 	pkgdesc = ProtonVPN GTK app, Maintained by Community (system tray dbus fix)
-	pkgver = 4.21.0
+	pkgver = 4.22.0
 	pkgrel = 1
 	url = https://github.com/ProtonVPN/proton-vpn-gtk-app
 	arch = any
@@ -24,13 +24,13 @@ pkgbase = proton-vpn-gtk-app-dbus-patch
 	depends = proton-vpn-daemon
 	depends = python-proton-core
 	depends = python-proton-keyring-linux
-	depends = python-proton-vpn-api-core>=6.2.0
+	depends = python-proton-vpn-api-core>=7.0.0
 	depends = python-requests
 	provides = proton-vpn-gtk-app
 	conflicts = proton-vpn-gtk-app
-	source = git+https://github.com/ProtonVPN/proton-vpn-gtk-app.git#tag=v4.21.0
+	source = git+https://github.com/ProtonVPN/proton-vpn-gtk-app.git#tag=v4.22.0
 	source = 0001-fix-tray-type-dbusmenu-layout-children-as-av.patch
-	sha256sums = dceb2450d737479d6d09bf148b30959eae3209ca74ee2afc2b46784667950060
+	sha256sums = 876f1262e8592f1ebdde7cd971d2b8567971c25702a5232003cb693d69229a7f
 	sha256sums = fb2339bbe49796ea8807ec89a7953ea297c4f76d0c04c166fdfb1c8ff412271a
 
 pkgname = proton-vpn-gtk-app-dbus-patch
