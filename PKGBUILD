@@ -18,7 +18,7 @@ conflicts=('redemption' 'redemption-git')
 source=(
     "Redemption::https://github.com/CT-66/Redemption/releases/download/v1.3/Redemption"
     "Redemption.desktop::https://raw.githubusercontent.com/CT-66/Redemption/refs/heads/master/Redemption.desktop"
-    "redemption.svg::https://raw.githubusercontent.com/CT-66/Redemption/refs/heads/master/redemption.svg"
+    "redemption.svg::https://raw.githubusercontent.com/CT-66/Redemption/refs/heads/master/Redemption.svg"
 )
 
 sha256sums=('7ae03e49c081e5282dc6d0ee2fa8639ddd20f791e68beffcc7a14a041ece8c74'
@@ -28,5 +28,5 @@ sha256sums=('7ae03e49c081e5282dc6d0ee2fa8639ddd20f791e68beffcc7a14a041ece8c74'
 package() {
     install -Dm755 "$srcdir/Redemption" "$pkgdir/usr/bin/Redemption"
     install -Dm644 "$srcdir/Redemption.desktop" "$pkgdir/usr/share/applications/Redemption.desktop"
-    install -Dm644 "$srcdir/redemption.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/redemption.svg"
+    install -Dm644 "$srcdir/redemption.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/Redemption.svg"
 }
