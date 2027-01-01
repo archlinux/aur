@@ -1,7 +1,7 @@
 # Contributor: Costantino IC8TEM
 # Maintainer: Simona <simona.pisano.70@gmail.com>
 pkgname=nbmodes-ic8tem-git
-pkgver=1.18.0
+pkgver=1.19.0
 pkgrel=1
 pkgdesc="Modi digitali, by Costantino IC8TEM (precompiled)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('nbmodes-ic8tem')
 conflicts=('nbmodes-ic8tem')
 options=('!strip')
 source_x86_64=("https://github.com/ic8tem/NBMODES-IC8TEM/releases/download/v${pkgver}/nbmodes-ic8tem-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('0a7eac2003dd4fde6d88f39f45144d12f0825c03408677281b28c1a3572425bc')
+sha256sums_x86_64=('ac2ffbae1dda06ebb0456a05a8a0fa7c73625e29e4067bf6b5c3304010169759')
 noextract=("nbmodes-ic8tem-${pkgver}-1-x86_64.pkg.tar.zst")
 
 package() {
