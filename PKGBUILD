@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=zar
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc='Modern archive format with fast parallel compression, history, and FUSE mounting (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
             'aa1b8e2f356b68e07ff390cdfc9c7312c9d5490070b38e186a4458726a4b2a50'
             '222d1a7c419648cbebefee75e014a8aabd59bad0247aaf57709c26a59c03d4eb'
             'ea579db8501a470e260dad5af286bb941d3d83d5ed69be12bfe73727398ac4e6')
-sha256sums_x86_64=('92d0fc2773b2875e8e7c602ad6fd41dfdc9badcbdbd04527f2a2fc2b96652121')
-sha256sums_aarch64=('8523af6bd83959039c03639738e7b748814794adf236bfdffb8d5a6df630dd93')
+sha256sums_x86_64=('00496234373cfcb218fe6c62b08820de6583a0dd907b0320d2c7f9196c292644')
+sha256sums_aarch64=('de31bfd98be793840347c6fb3279998f316a757616b543af1d0368728d8b2e4e')
 
 package() {
   cd "$srcdir/zar-rs-linux-$CARCH"
