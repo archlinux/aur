@@ -1,16 +1,16 @@
 # Maintainer: Aleksandr Ryzhkov <nietonchique@users.noreply.github.com>
 
 pkgname=open-audioctl-omarchy
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='Audio mixer and open-audioctl device controls for the Omarchy bar'
 arch=('any')
 url='https://github.com/open-audioctl/ui-omarchy'
 license=('LicenseRef-MITNC-1.1')
-depends=('open-audioctl>=1.2.0' 'quickshell' 'pipewire' 'wireplumber' 'libpulse'
+depends=('open-audioctl>=1.2.2' 'quickshell' 'pipewire' 'wireplumber' 'libpulse'
          'bash' 'coreutils' 'util-linux' 'jq' 'dbus' 'systemd')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/open-audioctl/ui-omarchy/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('7293e23667654a6a6c76d768c83b8ec407f1b80667d9681a13bc851fb42c8d9b')
+sha256sums=('6fc65ef9509a017ba5fec7bded06b76ee256068683c6bbffae7dbab20acd2906')
 
 check() {
   cd "$srcdir/$pkgname-$pkgver"
