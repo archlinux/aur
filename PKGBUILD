@@ -18,7 +18,7 @@ _ad_sha256_tar=c23fe4e4bcc59dc3775482a623c73c7984c62b2f8dd0ffdec0a92e6bebff6605
 _ad_sha256_windows=6eedf935ad62b73bd8fe2ce029d870694455f9a0b26bc5a548d4e0eebf8a0f7d
 _ad_sha256_license=cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
 _ad_url="https://github.com/vercel-labs/agent-desktop"
-pkgver=0.34.1
+pkgver=0.34.2
 pkgrel=1
 pkgdesc="FRIDAY: press a key, ask about what's on screen or selected, get an answer"
 arch=('x86_64')
@@ -146,6 +146,7 @@ package() {
   install -Dm644 "$lin/fonts/"*.ttf -t "$pkgdir/usr/share/fonts/friday"
   install -Dm644 "$lin/fonts/"OFL-*.txt -t "$pkgdir/usr/share/licenses/$pkgname"
   install -Dm644 "$lin"/hyprland/*.lua -t "$pkgdir/usr/share/friday/hyprland"
+  install -Dm644 "$lin/fuzzel.ini" -t "$pkgdir/usr/share/friday"
   install -Dm644 "$lin/hypr/hypridle.conf" -t "$pkgdir/usr/share/friday/hypr"
   install -Dm755 "$lin/hypr/lock-info" -t "$pkgdir/usr/share/friday/hypr"
   install -Dm644 "$lin/hypr/hyprlock.conf" -t "$pkgdir/usr/share/friday/hypr"
