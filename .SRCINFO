@@ -1,6 +1,6 @@
 pkgbase = samyama-graph-bin
 	pkgdesc = Graph and vector database with OpenCypher and vector search
-	pkgver = 1.21.0
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://github.com/samyama-ai/samyama-graph
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = samyama-graph-bin
 	provides = samyama-graph
 	conflicts = samyama-graph
 	options = !debug
-	source_x86_64 = samyama-graph-bin-1.21.0-x86_64.tar.gz::https://github.com/samyama-ai/samyama-graph/releases/download/v1.21.0/samyama-v1.21.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 29e2b461935b8bde4258c931355b356aeb29364ba6ac704fd76c59432dc46030
-	source_aarch64 = samyama-graph-bin-1.21.0-aarch64.tar.gz::https://github.com/samyama-ai/samyama-graph/releases/download/v1.21.0/samyama-v1.21.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 71e1fd8150fa1cc70138efb89d2f54325fa55e7ecb0b841e0ff2dcb67a92a9f8
+	source_x86_64 = samyama-graph-bin-1.22.0-x86_64.tar.gz::https://github.com/samyama-ai/samyama-graph/releases/download/v1.22.0/samyama-v1.22.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5534e40980cdd5d3b979fda6c66d61edeae87ffbbf6c87c831f942b0b630e697
+	source_aarch64 = samyama-graph-bin-1.22.0-aarch64.tar.gz::https://github.com/samyama-ai/samyama-graph/releases/download/v1.22.0/samyama-v1.22.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f5c5ffe84a2e09688d8d7e3184188847162562f4513d68aef0514a077da590ec
 
 pkgname = samyama-graph-bin
