@@ -3,7 +3,7 @@
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=sonic-qt-theme-bridge
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Qt Platform Theme integration plugins for the SonicDE workspaces'
 arch=('x86_64')
@@ -36,7 +36,7 @@ provides=('plasma-integration')
 conflicts=('plasma-integration')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7d1b169c9845c0bc01f7c3a44957da4cefc5c982164deaf43735f1341472576b')
+sha256sums=('f815eedfbf49e90a82fca7f47d41b9e7d9e5dbe69b63192af05b40c75af6b4f0')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
