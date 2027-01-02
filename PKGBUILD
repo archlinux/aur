@@ -5,8 +5,8 @@
 pkgname=ombi-develop-bin
 _pkgname="${pkgname%-bin}"
 __pkgname="_${pkgname%-develop}"
-pkgver=4.60.20
-pkgrel=2
+pkgver=4.60.23
+pkgrel=1
 pkgdesc='A media request tool that automatically syncs with your media servers'
 arch=(x86_64 aarch64 armv7h)
 url='https://ombi.io'
@@ -44,9 +44,9 @@ noextract=(
 sha256sums=('24f1dbe25589719e831d512624ceeb1289a7037002b74d9473719c8564a8950f'
             'd78dadc24ddb11e3ef07269a0a1c6dcf8ca8d32d39d152eaa9bffab6c32dba36'
             '71fe8ec1810d7ab91b30d8e07b9edc6f97827034935404124cc6e428bbc7c5bf')
-sha256sums_x86_64=('a1603b9a200a6beb11866d543ba5f4efb88965999159d019c2690340ace0f43f')
-sha256sums_aarch64=('965b9a9430422c20d7ebe17033885c3345dcaf34c5710e4e85e81eb9c08a8631')
-sha256sums_armv7h=('b315802f96dff5337f57526b5c83cef4d78572032f11496e4243b428e808c972')
+sha256sums_x86_64=('a54e443edb9495a200561768bec4c6fb42a0507e8dcf45c5bd7472cd30a75f7c')
+sha256sums_aarch64=('d33fd75f9a948adb9f203f773ae9302f9491ef9d08bba07aee6469caa677d799')
+sha256sums_armv7h=('296999ec451093010684130b2752e73a99558003cbd5bd3d7193af9ad2f7571b')
 
 prepare() {
   mkdir -p "ombi"
