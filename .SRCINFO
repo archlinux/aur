@@ -1,6 +1,6 @@
 pkgbase = chan-desktop-bin
 	pkgdesc = Supercharged terminal emulator, desktop app (prebuilt)
-	pkgver = 0.140.0
+	pkgver = 0.141.0
 	pkgrel = 1
 	url = https://chan.app
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = chan-desktop-bin
 	depends = systemd
 	depends = webkit2gtk-4.1
 	depends = xdg-utils
-	provides = chan=0.140.0
-	provides = chan-desktop=0.140.0
+	provides = chan=0.141.0
+	provides = chan-desktop=0.141.0
 	conflicts = chan
 	conflicts = chan-desktop
 	options = !strip
 	options = !debug
-	source = https://github.com/hexcroft/chan/releases/download/v0.140.0/chan-desktop-bin-0.140.0-1-x86_64.tar.zst
-	sha256sums = 6d1bce8d55f0f9e2fe1d2887986a49ce7b6e611351a28af2290beb77320b73f6
+	source = https://github.com/hexcroft/chan/releases/download/v0.141.0/chan-desktop-bin-0.141.0-1-x86_64.tar.zst
+	sha256sums = de5a277e9971fdde456483f759d2e59b8920c69624ad09c2a6e6f9a88d2c1de8
 
 pkgname = chan-desktop-bin

@@ -12,7 +12,7 @@
 # system this package runs on, including derivatives whose mirrors trail Arch.
 
 pkgname=chan-desktop-bin
-pkgver=0.140.0
+pkgver=0.141.0
 pkgrel=1
 pkgdesc='Supercharged terminal emulator, desktop app (prebuilt)'
 arch=('x86_64')
@@ -40,7 +40,7 @@ options=(!strip !debug)
 # arch=() admits only x86_64, so makepkg refuses any other $CARCH before the
 # URL is used.
 source=("https://github.com/hexcroft/chan/releases/download/v$pkgver/chan-desktop-bin-$pkgver-$pkgrel-$CARCH.tar.zst")
-sha256sums=('6d1bce8d55f0f9e2fe1d2887986a49ce7b6e611351a28af2290beb77320b73f6')
+sha256sums=('de5a277e9971fdde456483f759d2e59b8920c69624ad09c2a6e6f9a88d2c1de8')
 
 package() {
     cp -a usr "$pkgdir/"
