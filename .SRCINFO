@@ -1,6 +1,6 @@
 pkgbase = steampipe-gui
 	pkgdesc = A PyQt6 GUI for managing and uploading builds via SteamPipe (steamcmd)
-	pkgver = 1.2.2
+	pkgver = 1.2.3
 	pkgrel = 1
 	url = https://github.com/Lucia7Lunadottir/SteamPipeGUI-Linux
 	arch = any
@@ -10,8 +10,8 @@ pkgbase = steampipe-gui
 	depends = python-pyqt6
 	optdepends = steamcmd: standalone steamcmd (from AUR)
 	optdepends = steamworks-sdk: full Steamworks SDK with steamcmd included
-	optdepends = equestria-qt-kit: Equestria OS character themes
-	source = steampipe-gui::git+https://github.com/Lucia7Lunadottir/SteamPipeGUI-Linux.git#tag=1.2.2
+	optdepends = equestria-qt-kit>=1.13: Equestria OS character themes
+	source = steampipe-gui::git+https://github.com/Lucia7Lunadottir/SteamPipeGUI-Linux.git#tag=1.2.3
 	sha256sums = SKIP
 
 pkgname = steampipe-gui

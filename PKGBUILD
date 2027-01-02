@@ -1,6 +1,6 @@
 # Maintainer: lucial <bordiyan20035@gmail.com>
 pkgname=steampipe-gui
-pkgver=1.2.2
+pkgver=1.2.3
 pkgrel=1
 pkgdesc="A PyQt6 GUI for managing and uploading builds via SteamPipe (steamcmd)"
 arch=('any')
@@ -11,7 +11,7 @@ makedepends=('git')
 optdepends=(
     'steamcmd: standalone steamcmd (from AUR)'
     'steamworks-sdk: full Steamworks SDK with steamcmd included'
-    'equestria-qt-kit: Equestria OS character themes'
+    'equestria-qt-kit>=1.13: Equestria OS character themes'
 )
 # Steamworks SDK (требует аккаунт Steamworks Partner):
 # https://partner.steamgames.com/downloads/steamworks_sdk.zip
