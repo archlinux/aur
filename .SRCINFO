@@ -1,6 +1,6 @@
 pkgbase = lgtm-git
 	pkgdesc = Read what your coding agent just wrote, and point at the lines when you reply (git)
-	pkgver = 0.1.7.r0.gc55299f
+	pkgver = 0.1.8.r0.g9d35676
 	pkgrel = 1
 	url = https://github.com/kunkka19xx/lgtm
 	arch = x86_64
