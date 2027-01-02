@@ -2,7 +2,7 @@
 
 pkgname=booru-grabber-git
 _pkgname=booru-grabber
-pkgver=1.1.0_r0_g921f4fa
+pkgver=1.1.0_r1_g52a2559
 pkgrel=1
 pkgdesc='Imageboard/booru downloader with powerful file naming (git version)'
 arch=('x86_64')
