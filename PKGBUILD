@@ -2,7 +2,7 @@
 
 # pkgver and sha256sums are filled in by .github/workflows/aur.yml for each release.
 pkgname=movo-bin
-pkgver=0.8.3
+pkgver=0.8.4
 pkgrel=1
 pkgdesc='Wayland client for HDRezka (prebuilt)'
 arch=('x86_64')
@@ -20,7 +20,7 @@ provides=('movo')
 # and install-tested with pacman -U; then unpacked here as-is. The asset name bakes
 # in pkgrel 1, as the CI always releases rev 1. sha256sums is filled in by the same CI.
 source=("movo-$pkgver-1-x86_64.pkg.tar.zst::https://github.com/zsh-ncursed/movo-bin/releases/download/v$pkgver/movo-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('a9cfe6500d2cda503a0544894e4b44e1740a5192d9282f883ef2fd2787c381f2')
+sha256sums=('af544933ca50bf3a6f3c5a3df3793148601733889aa11621f24630ad280af37c')
 
 package() {
   # The artifact is already a complete Arch package; unpack its payload as-is.
