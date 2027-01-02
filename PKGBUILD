@@ -1,7 +1,7 @@
 # Maintainer: Karthik Jayakumar <valliyilkarthik@gmail.com>
 
 pkgname=qsc-cli
-pkgver=1.34.0
+pkgver=1.35.0
 pkgrel=1
 pkgdesc="Qualcomm Software Center CLI, with QIK and the QSC desktop app"
 arch=('x86_64')
@@ -65,7 +65,7 @@ source=("$pkgname-$pkgver.deb::https://softwarecenter.qualcomm.com/api/download/
         LICENSE.Qualcomm
         $pkgname.tmpfiles)
 noextract=("$pkgname-$pkgver.deb")
-sha256sums=('a99c7736c43cd4d2c55ab7f422a16320838a022ee5a7f753f42c5d3aa91e809f'
+sha256sums=('7a7c02b8309a8188d59f94bca7922dea4f391eb0c16f459b9ab04d2401d3570a'
             '5a3947b37a2f86749407785914abca3d1befcecb3a45d3767e2e41cdcb33af8c'
             'deb6336a82682c896075aa383ba0cb7bd99c3318624c96ad9eaf67f4ce38295b')
 
