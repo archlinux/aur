@@ -1,6 +1,6 @@
 pkgbase = qoredb-bin
 	pkgdesc = Next gen database client — lightweight alternative to DBeaver/pgAdmin (binary release)
-	pkgver = 0.1.44
+	pkgver = 0.1.45
 	pkgrel = 1
 	url = https://github.com/QoreDB/QoreDB
 	arch = x86_64
@@ -23,10 +23,10 @@ pkgbase = qoredb-bin
 	provides = qoredb
 	conflicts = qoredb
 	conflicts = qoredb-git
-	noextract = QoreDB_0.1.44_amd64.deb
+	noextract = QoreDB_0.1.45_amd64.deb
 	options = !strip
 	options = !debug
-	source = QoreDB_0.1.44_amd64.deb::https://github.com/QoreDB/QoreDB/releases/download/v0.1.44/QoreDB_0.1.44_amd64.deb
-	sha256sums = 821f830352df54bf1612c2d8748056fc50d2d97dc8a57f1456e7879a01d83432
+	source = QoreDB_0.1.45_amd64.deb::https://github.com/QoreDB/QoreDB/releases/download/v0.1.45/QoreDB_0.1.45_amd64.deb
+	sha256sums = 3e3f197cce51862ceb7124267301c79d4fecd561b349f13345d8776ffdc5037e
 
 pkgname = qoredb-bin
