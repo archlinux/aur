@@ -1,7 +1,7 @@
 # Maintainer: Fangru Shao <matrixc7p@gmail.com>
 pkgname=token-monitor-bin
 _pkgname=token-monitor
-pkgver=0.118.0
+pkgver=0.119.0
 pkgrel=1
 pkgdesc="Real-time token, cost, and AI limits widget with multi-device sync for Claude Code, Codex, OpenCode and more"
 arch=('x86_64')
@@ -38,7 +38,7 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source=("https://github.com/Javis603/token-monitor/releases/download/v${pkgver}/Token-Monitor-${pkgver}.AppImage")
 noextract=("Token-Monitor-${pkgver}.AppImage")
-sha256sums=('65c6f22fe1ac398efcd70ce152c06fa9ac4c0727f2033afb212a96f5190c4ef0')
+sha256sums=('a54f03226a7c9ec85f0634276fa8abcdc2178eab38609f9d35a7cf3d8c3a4c29')
 
 prepare() {
     chmod +x "Token-Monitor-${pkgver}.AppImage"
