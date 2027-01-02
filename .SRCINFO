@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-purpose
 	pkgdesc = Framework for providing abstractions to get the developers purposes fulfilled
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-purpose
 	arch = x86_64
@@ -27,15 +27,15 @@ pkgbase = sonic-frameworks-purpose
 	depends = sonic-frameworks-settings
 	depends = sonic-frameworks-settings-utils
 	depends = sonic-qt-accounts-library
-	optdepends = kdeconnect: sharing to smartphone via KDE Connect
 	optdepends = telegram-desktop: sharing via Telegram
 	optdepends = sonic-bluetooth-runtime: sharing via Bluetooth
+	optdepends = sonic-connect: sharing to smartphone via Sonic Connect
 	optdepends = sonic-frameworks-barcode: QR code plugin
 	optdepends = sonic-frameworks-qml-bridge: Nextcloud and YouTube plugins
 	provides = purpose
 	conflicts = purpose5<5.114.0-2
 	conflicts = purpose
-	source = sonic-frameworks-purpose-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-purpose/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = d226ef5310101ae961c35733a6b71c792fcbe292a65c58bbca9f81e3cc2c25f7
+	source = sonic-frameworks-purpose-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-purpose/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = d19cc5a40b8f043aee1e4bccb0c641ae29dc07120c55c39fbcb75a93c3b31061
 
 pkgname = sonic-frameworks-purpose

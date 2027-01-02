@@ -2,7 +2,7 @@
 # Contributor:Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-purpose
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Framework for providing abstractions to get the developers purposes fulfilled'
 arch=('x86_64')
@@ -36,9 +36,9 @@ makedepends=(
 	'sonic-frameworks-cmake-modules'
 )
 optdepends=(
-	'kdeconnect: sharing to smartphone via KDE Connect'
 	'telegram-desktop: sharing via Telegram'
 	'sonic-bluetooth-runtime: sharing via Bluetooth'
+	'sonic-connect: sharing to smartphone via Sonic Connect'
 	'sonic-frameworks-barcode: QR code plugin'
 	'sonic-frameworks-qml-bridge: Nextcloud and YouTube plugins'
 )
@@ -49,7 +49,7 @@ conflicts=(
 provides=('purpose')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('d226ef5310101ae961c35733a6b71c792fcbe292a65c58bbca9f81e3cc2c25f7')
+sha256sums=('d19cc5a40b8f043aee1e4bccb0c641ae29dc07120c55c39fbcb75a93c3b31061')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
