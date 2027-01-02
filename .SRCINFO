@@ -1,6 +1,6 @@
 pkgbase = dicto-bin
 	pkgdesc = Minimal native dictionary app for MDX/MDD files
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/logi-camp/dicto
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = dicto-bin
 	optdepends = vulkan-intel: Intel GPU support
 	provides = dicto
 	conflicts = dicto
-	source_x86_64 = https://github.com/logi-camp/dicto/releases/download/v0.7.0/dicto-v0.7.0-x86_64-unknown-linux-gnu.tar.gz
-	b2sums_x86_64 = 35abff461b606ee91f047ba97de4e3379abd55c47d77e0c29cc243d8fff040ef3c21260ac4b896250e7e6c203f5e8b76cbca026b501f8aa6029b63ec8d209be3
+	source_x86_64 = https://github.com/logi-camp/dicto/releases/download/v0.7.1/dicto-v0.7.1-x86_64-unknown-linux-gnu.tar.gz
+	b2sums_x86_64 = e42f7f0e2ba3dca3659fb9a09331caf3a4283534e47f06b68878932d963fb81c03257b3ff080fe261bb7c3ad01a7bb16aafe2dc5296151f6574d1e9102cdd224
 
 pkgname = dicto-bin

@@ -3,7 +3,7 @@
 # Hand-edits are fine but will be overwritten on the next tagged release.
 
 pkgname=dicto-bin
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Minimal native dictionary app for MDX/MDD files"
 arch=('x86_64')
@@ -24,7 +24,7 @@ provides=('dicto')
 conflicts=('dicto')
 source_x86_64=("https://github.com/logi-camp/dicto/releases/download/v${pkgver}/dicto-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 # Checksum is injected by CI from the built release tarball (real b2sum, not SKIP).
-b2sums_x86_64=('35abff461b606ee91f047ba97de4e3379abd55c47d77e0c29cc243d8fff040ef3c21260ac4b896250e7e6c203f5e8b76cbca026b501f8aa6029b63ec8d209be3')
+b2sums_x86_64=('e42f7f0e2ba3dca3659fb9a09331caf3a4283534e47f06b68878932d963fb81c03257b3ff080fe261bb7c3ad01a7bb16aafe2dc5296151f6574d1e9102cdd224')
 
 package() {
   install -Dm755 "$srcdir/dicto" \
@@ -32,6 +32,11 @@ package() {
 
   install -Dm644 "$srcdir/dicto.desktop" \
     "$pkgdir/usr/share/applications/dicto.desktop"
+
+  # Reverse-DNS app id for the XDG GlobalShortcuts portal; NoDisplay, so it
+  # does not duplicate the launcher entry above.
+  install -Dm644 "$srcdir/com.mohamad.dicto.desktop" \
+    "$pkgdir/usr/share/applications/com.mohamad.dicto.desktop"
 
   install -Dm644 "$srcdir/icon.svg" \
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/dicto.svg"
