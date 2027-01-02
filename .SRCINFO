@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-quick-ui
 	pkgdesc = A QtQuick based components set
-	pkgver = 6.31.0.1
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-quick-ui
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = sonic-frameworks-quick-ui
 	depends = qt6-svg
 	provides = kirigami
 	conflicts = kirigami
-	source = sonic-frameworks-quick-ui-6.31.0.1.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-quick-ui/archive/refs/tags/6.31.0.1.tar.gz
-	sha256sums = 0d4bcd8e9f17ed19e235f440ea841c837a903a61b41affcfa4f5e77bc0869c92
+	source = sonic-frameworks-quick-ui-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-quick-ui/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = c76cb39696d67089dbc72df02e3435c80c32c97c045b6a57155af25b139f15f5
 
 pkgname = sonic-frameworks-quick-ui
