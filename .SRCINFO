@@ -1,6 +1,6 @@
 pkgbase = fcitx5-ngosen-bin
 	pkgdesc = Ngó Sen, a Vietnamese input method for fcitx5 (prebuilt)
-	pkgver = 1.23.6
+	pkgver = 1.23.7
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/ngosen/ngosen
@@ -24,12 +24,12 @@ pkgbase = fcitx5-ngosen-bin
 	optdepends = python-gobject: settings window in GTK, opened on GNOME, Cinnamon and Xfce
 	optdepends = libadwaita: settings window in GTK, opened on GNOME, Cinnamon and Xfce
 	optdepends = fcitx5-configtool: adding Ngó Sen to the fcitx5 input methods
-	provides = fcitx5-ngosen=1:1.23.6-1
+	provides = fcitx5-ngosen=1:1.23.7-1
 	conflicts = fcitx5-ngosen
-	noextract = fcitx5-ngosen-1.23.6-1-x86_64.pkg.tar.zst
+	noextract = fcitx5-ngosen-1.23.7-1-x86_64.pkg.tar.zst
 	options = !debug
 	options = !strip
-	source = https://github.com/ngosen/ngosen/releases/download/ngosen-1.23.6-1/fcitx5-ngosen-1.23.6-1-x86_64.pkg.tar.zst
-	sha256sums = 9e9e03051820c098e2ab9a077b89999e06a29029dd7acaaf97d43862076e68d1
+	source = https://github.com/ngosen/ngosen/releases/download/ngosen-1.23.7-1/fcitx5-ngosen-1.23.7-1-x86_64.pkg.tar.zst
+	sha256sums = 0f5adbee351f27fa11ddfa8860ceb42a5dd3d6cfeff7798ff9eac7e0cdb0d410
 
 pkgname = fcitx5-ngosen-bin

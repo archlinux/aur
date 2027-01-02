@@ -6,7 +6,7 @@
 pkgname=fcitx5-ngosen-bin
 # Ngó Sen numbers its own releases from 0.5.0; the epoch keeps them above the 3.5.10 builds.
 epoch=1
-pkgver=1.23.6
+pkgver=1.23.7
 pkgrel=1
 pkgdesc="Ngó Sen, a Vietnamese input method for fcitx5 (prebuilt)"
 arch=('x86_64')
@@ -28,7 +28,7 @@ install=fcitx5-ngosen.install
 source=("$url/releases/download/ngosen-$pkgver-$pkgrel/fcitx5-ngosen-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
 # Unpacked in package(), so nothing from an earlier version in $srcdir gets in.
 noextract=("fcitx5-ngosen-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
-sha256sums=('9e9e03051820c098e2ab9a077b89999e06a29029dd7acaaf97d43862076e68d1')
+sha256sums=('0f5adbee351f27fa11ddfa8860ceb42a5dd3d6cfeff7798ff9eac7e0cdb0d410')
 
 package() {
     bsdtar -xf "${noextract[0]}" -C "$pkgdir" --exclude .BUILDINFO --exclude .INSTALL --exclude .MTREE --exclude .PKGINFO
