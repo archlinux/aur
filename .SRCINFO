@@ -1,6 +1,6 @@
 pkgbase = lightning-matrix-appimage
 	pkgdesc = Native Qt 6 Matrix desktop client using the official Rust Matrix SDK (prebuilt AppImage)
-	pkgver = 0.11.1
+	pkgver = 0.11.2
 	pkgrel = 1
 	url = https://github.com/lightning-matrix/lightning
 	arch = x86_64
@@ -8,14 +8,14 @@ pkgbase = lightning-matrix-appimage
 	depends = fuse2
 	depends = hicolor-icon-theme
 	depends = zlib
-	provides = lightning-matrix=0.11.1
+	provides = lightning-matrix=0.11.2
 	conflicts = lightning-matrix
-	noextract = Lightning-0.11.1-x86_64.AppImage
+	noextract = Lightning-0.11.2-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = Lightning-0.11.1-x86_64.AppImage::https://github.com/lightning-matrix/lightning/releases/download/v0.11.1/Lightning-0.11.1-x86_64.AppImage
-	source_x86_64 = SHA256SUMS-0.11.1::https://github.com/lightning-matrix/lightning/releases/download/v0.11.1/SHA256SUMS
-	sha256sums_x86_64 = 31397f3c512b12c40ff151a883e601e1f48e7fa8ec5eb7c22229a1ecad96488b
-	sha256sums_x86_64 = 7c453a6c4051f90cf90bbefe57837f555ed1ff71343108b0186b68040658baad
+	source_x86_64 = Lightning-0.11.2-x86_64.AppImage::https://github.com/lightning-matrix/lightning/releases/download/v0.11.2/Lightning-0.11.2-x86_64.AppImage
+	source_x86_64 = SHA256SUMS-0.11.2::https://github.com/lightning-matrix/lightning/releases/download/v0.11.2/SHA256SUMS
+	sha256sums_x86_64 = cb227a891ebc83455baf19bd22d50cb4d5bc2ea6c0fd1d2bfc6b137fa3229f78
+	sha256sums_x86_64 = 3a045f38b3648e93dcb47aafc1fe594965808b44ed1ae663de74813af24231ff
 
 pkgname = lightning-matrix-appimage
