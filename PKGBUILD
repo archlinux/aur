@@ -21,7 +21,7 @@ conflicts=('gitorii-bin')
 # only confuses the link step; the release profile does its own thin LTO.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://gitlab.com/paskidev/gitorii/-/archive/v$pkgver/gitorii-v$pkgver.tar.gz")
-sha256sums=('8cd27970b5456d1fcba627267a2c53ac51ac76dbea321d935d451df4ef7a5444')
+sha256sums=('e89f87bf69228d180dde5b74d0b0edda10290fe8bcb242c2ab8982977ecbdfbb')
 
 _srcdir="gitorii-v$pkgver"
 
