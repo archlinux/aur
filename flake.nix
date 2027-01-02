@@ -14,16 +14,18 @@
     {
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = [
-          pkgs.pacman
-	  pkgs.fakeroot
+          (pkgs.writeShellScriptBin "makepkg" ''
+            exec ${pkgs.pacman}/bin/makepkg --config ${pkgs.pacman}/etc/makepkg.conf "$@"
+          '')
 
+          pkgs.pacman
+          pkgs.fakeroot
 
           (pkgs.writeShellApplication {
             name = "gensrcinfo";
             text = ''
-              #!/bin/sh
               echo "Generating srcinfo..."
-              makepkg --printsrcinfo --config ${pkgs.pacman}/etc/makepkg.conf > .SRCINFO
+              makepkg --printsrcinfo > .SRCINFO
               echo "Done."
             '';
           })
