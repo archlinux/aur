@@ -1,6 +1,6 @@
 pkgbase = cli-adventure-sheet-bin
 	pkgdesc = Terminal character sheets for fifth edition games (client for a self-hosted server)
-	pkgver = 0.16.0
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/webstriiix/cli_adventure_sheet
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = cli-adventure-sheet-bin
 	depends = libgcc
 	optdepends = vulkan-icd-loader: detailed 3D dice
 	optdepends = vulkan-driver: detailed 3D dice
-	provides = cli-adventure-sheet=0.16.0
+	provides = cli-adventure-sheet=0.17.0
 	conflicts = cli-adventure-sheet
 	options = !debug
-	source = https://github.com/webstriiix/cli_adventure_sheet/releases/download/v0.16.0/cli_adventure_sheet-0.16.0-x86_64-linux.tar.gz
-	sha256sums = bf1875a9e399127c1b47a45e3ebc0ca33679f77144dea03f3ba36fa2c4cc8dfb
+	source = https://github.com/webstriiix/cli_adventure_sheet/releases/download/v0.17.0/cli_adventure_sheet-0.17.0-x86_64-linux.tar.gz
+	sha256sums = 0381124f7b8d5a6c01f63f530ed0d199137ca6c41dbf276d98a103263649db36
 
 pkgname = cli-adventure-sheet-bin
