@@ -3,19 +3,20 @@ _githubname="apple/pkl-lsp"
 _pkgname=pkl-lsp
 
 pkgname=$_pkgname
-pkgver=0.7.1
-pkgrel=5
+pkgver=0.10.0
+pkgrel=1
 pkgdesc="Language Server Protocol implementation for Pkl"
 arch=('x86_64' 'aarch64')
 url="https://github.com/apple/pkl-lsp"
 license=('Apache-2.0')
-makedepends=('git' 'python')
+makedepends=('python')
 depends=('glibc' 'zlib')
 
-_graalvm_ver=25.4.4.1.1
-_graalvm_dir=graalvm-community-jdk-25i4-25.0.4.1.1
+_graalvm_ver=25.6.5.1
+_graalvm_dir=graalvm-community-jdk-25i6-25.0.5.1
+_JAR="${pkgname}-${pkgver}.jar"
 source=(
-  "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
+  "${_JAR}::${url}/releases/download/${pkgver}/${_JAR}"
   "LICENSE.txt::https://raw.githubusercontent.com/${_githubname}/${pkgver}/LICENSE.txt"
   "RunLspAgent.java"
   "merge-lsp4j-metadata.py"
@@ -26,12 +27,12 @@ source_x86_64=(
 source_aarch64=(
   "graalvm-jdk-${_graalvm_ver}-arm64.tar.gz::https://github.com/graalvm/graalvm-ce-builds/releases/download/graal-${_graalvm_ver}/${_graalvm_dir}_linux-aarch64_bin.tar.gz"
 )
-sha512sums=('88fa02a73aaf99169df900ee9e300f52ad0b86f52ca4f82b54d1d1fc9fd9053af5d0a9af35cee34c112ec6aa7a99dfc77d944ce5a5ae723845ae2a11750f078d'
+sha512sums=('6f8b7ff802afd569154fc4fe30c5f17d8aab034ef5964a988b7da79eda753d4eedddb2a31203f6df4d48fd30191500f8b2040d7585296bc3482c001bbf574009'
             '98f6b79b778f7b0a15415bd750c3a8a097d650511cb4ec8115188e115c47053fe700f578895c097051c9bc3dfb6197c2b13a15de203273e1a3218884f86e90e8'
             'b2a669ba1b7345fc213e32d75cd47f63ff593fdb3397d4260c4fdfede2a08cc3c98e9345215e344e941659462b1176d9a76575f2e4b0fea564b9a89e1618b1ca'
-            'b915b4bae6577f3e88cb7b4aed5fe18b9f85061fac4821d3e04bac8b88d468ed7f28960dcd60fa1830910a3aae917c537506d78edeea276af69e2bf4a61f056e')
-sha512sums_x86_64=('9ab0e2c8b0e60742e0dd976205258f460534998afce6ab3becfbff275a257b0c960a9296c8039175f00447f6139ad434009ce4dfd226719ffcb7dd4130a87970')
-sha512sums_aarch64=('a2796f1fcfab0d59b43ffe125a46aeb5409a058ffd1fcd28cf2b923c0cb7ce3977bc067627950da0d4cd9452c20c661da35940696331f24739caaf567adf7f98')
+            'f05f68e26878fd56f3935ffadc42dc2a0c4e5d3c119231eaf83fa262a10fed2f3eab31d073d9ad6b1813db2c70083d43921443bbb77185fd78add53873b5f49a')
+sha512sums_x86_64=('2f71b764e5d22ee5a6571ab1ece4a03df0219508b22d4701371fcefae515f829bb31a4d205f49a38c8d38ebc8f4ccc56ed4501d85de430160656872678f99453')
+sha512sums_aarch64=('ef2911a5928a5b0d39f91c51beed5c6b551d23acb6c2a20c24b96cd3a9d221d08753474d64e541b1aee6cf99c720cf9540d9c3d051f555e9da8516d6d56137d8')
 
 prepare() {
   mkdir -p "${srcdir}/graalvm-jdk"
@@ -56,36 +57,19 @@ build() {
   export _JAVA_OPTIONS="-Xmx2g"
   export JDK_JAVA_OPTIONS=""
 
-  cd "${srcdir}/${pkgname}-${pkgver}"
+  local JAR="${srcdir}/${_JAR}"
 
-  ./gradlew --no-daemon --console=plain --build-cache shadowJar -x verifyShadowJar
-
-  local JAR=$(find build/libs -name "pkl-lsp-${pkgver}*.jar" ! -name "*-sources*" ! -name "*-javadoc*" -print -quit)
-
-  if [[ -z "${JAR}" ]]; then
-    echo "::error::shadow JAR not found"
-    echo "Contents of build/libs:"
-    ls -la build/libs/
-    exit 1
-  fi
-
-  if ! jar tf "${JAR}" | grep -q '\.pkl$'; then
-    echo "::warning::shadow JAR contains no .pkl stdlib files — Pkl stdlib will be unavailable at runtime"
-  fi
-
-  local METADATA_DIR=build/agent-metadata
+  local METADATA_DIR="${srcdir}/agent-metadata"
   local AGENT_JSON="${METADATA_DIR}/reachability-metadata.json"
 
   mkdir -p "${METADATA_DIR}"
 
-  # The shadow JAR is a fat JAR: it already carries pkl-lsp, lsp4j, gson,
-  # kotlin-reflect and jtreesitter, so it is the runtime classpath. (Upstream
-  # 0.7.1 predates PR #226 and exposes no classpath-printing Gradle task.)
-  javac -cp "${JAR}" -d build/agent-classes "${srcdir}/RunLspAgent.java"
+  javac -cp "${JAR}" -d "${srcdir}/agent-classes" "${srcdir}/RunLspAgent.java"
 
   java \
     "-agentlib:native-image-agent=config-output-dir=${METADATA_DIR}" \
-    -cp "build/agent-classes:${JAR}" \
+    --enable-native-access=ALL-UNNAMED \
+    -cp "${srcdir}/agent-classes:${JAR}" \
     RunLspAgent "$(mktemp -d /tmp/pkl-lsp-agent-XXXXXX)"
 
   if [[ ! -f "${AGENT_JSON}" ]]; then
@@ -139,21 +123,26 @@ build() {
     -H:NativeLinkerOption=-Wl,-z,relro,-z,now \
     -H:+UnlockExperimentalVMOptions \
     -H:+StripDebugInfo \
+    -H:+ForeignAPISupport \
+    -H:+SharedArenaSupport \
+    -H:IncludeResources='NATIVE/.*' \
+    -H:IncludeResources='org/pkl/.*' \
+    -H:IncludeResources='META-INF/services/.*' \
+    -H:IncludeResourceBundles=org.pkl.lsp.errorMessages \
     -H:-UnlockExperimentalVMOptions \
     -R:MaxHeapSize=1g \
-    --enable-sbom=false \
     -jar "${JAR}" \
     -o "${pkgname}"
 }
 
 check() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
+  cd "${srcdir}"
 
   ./${pkgname} --version | grep -q "^${pkgname} version "
 }
 
 package() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
+  cd "${srcdir}"
 
   install -Dm755 "${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
   install -Dm644 "${srcdir}/LICENSE.txt" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
