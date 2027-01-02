@@ -1,18 +1,21 @@
 # Maintainer: ivlev.dev <ai@itegroup.ru>
 
 pkgname=rustyclam-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Antivirus for Linux desktop powered by ClamAV (prebuilt binary package)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ivlev-dev/rustyclam"
 license=('GPL-2.0-only' 'Apache-2.0' 'MIT' 'OFL-1.1')
-depends=('glibc' 'gcc-libs' 'libxkbcommon' 'wayland' 'fontconfig' 'vulkan-icd-loader')
+depends=('glibc' 'gcc-libs' 'libxkbcommon' 'wayland' 'fontconfig' 'vulkan-icd-loader' 'libmspack')
+makedepends=('curl' 'libarchive')
 provides=('rustyclam')
 conflicts=('rustyclam')
 options=('!strip' '!debug')
 source=()
 sha256sums=()
+backup=('etc/rustyclam/helper.json')
+install=rustyclam.install
 
 _detect_variant() {
   if [ "${CARCH:-$(uname -m)}" = "aarch64" ]; then
@@ -39,14 +42,14 @@ _detect_variant() {
 _variant="$(_detect_variant)"
 if [ "${CARCH:-$(uname -m)}" = "aarch64" ]; then
   _asset="rustyclam-${pkgver}-aarch64_arm64.pkg.tar.zst"
-  _sha256="81a712d4ef3ebd1cd83146ab915a82ed5121be55125df43c9e647b5ffde337d5"
+  _sha256="5b9f8be9920483638d274d22fdf3e74e3c5c3050a151cdf2be60d897d87ddee8"
 else
   _asset="rustyclam-${pkgver}-x86_64_${_variant}.pkg.tar.zst"
   case "$_variant" in
-    v1) _sha256="30f89959efbf84bb21bb1fbe403406b9188584e6c3b75b6ec7073a598522c1b6" ;;
-    v2) _sha256="a271cbde463d68c525fc97e45d782c518fcc2e99ac06cd573261b5f8a0f49530" ;;
-    v3) _sha256="d2699a159a4eae143884ec643ae570d38dd3866a67e68ec1c470f2863f41811c" ;;
-    v4) _sha256="ff7ae9f8cd89d7e7e30d2ea8e83d7221ceddf97eda58ede6252240382707f11e" ;;
+    v1) _sha256="4e1967f42e219aac726ddd0b665431d96b566bbb57a88c778ee093f5c69638c3" ;;
+    v2) _sha256="d73c8ad8fbc732534bc8407b0fb2b4969e8d7b80ef876cdf213b575eb6fd2758" ;;
+    v3) _sha256="86998c034156e931f96e2ac7418c839f172cb6c9f6799568ed31cf8caa9f562d" ;;
+    v4) _sha256="38ed91adecb19671d51440f13cdc9586baab225536ab489bf5d4996190abdf65" ;;
   esac
 fi
 
@@ -57,6 +60,10 @@ prepare() {
 }
 
 package() {
+  mkdir -p "${pkgdir}"
   bsdtar -xf "${srcdir}/${_asset}" -C "${pkgdir}" \
-    --exclude '.PKGINFO' --exclude '.BUILDINFO' --exclude '.MTREE'
+    --exclude '.PKGINFO' --exclude '.BUILDINFO' --exclude '.MTREE' --exclude '.INSTALL'
+  chmod 0600 "${pkgdir}/etc/rustyclam/helper.json"
+  chmod 0755 "${pkgdir}/var/lib/rustyclam" "${pkgdir}/var/lib/rustyclam/reports"
+  chmod 0700 "${pkgdir}/var/lib/rustyclam/quarantine"
 }
