@@ -1,12 +1,12 @@
 pkgbase = runa-bin
 	pkgdesc = A fast and lightweight terminal file manager written in Rust
 	pkgver = 0.17.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/runa-fm/runa
 	changelog = CHANGELOG.md
 	arch = x86_64
 	arch = aarch64
-	arch = ppc64le
+	arch = powerpc64le
 	license = Apache-2.0 OR MIT
 	depends = libgcc
 	provides = runa
@@ -15,7 +15,7 @@ pkgbase = runa-bin
 	sha256sums_x86_64 = 884289af291ec0c8940e76d41836ec1b5798095f8ff39e2b6cb2745a66f54c67
 	source_aarch64 = https://github.com/runa-fm/runa/releases/download/v0.17.0/runa-0.17.0-linux-aarch64-gnu.tar.gz
 	sha256sums_aarch64 = 5e81ef35003bf915c6a238ccda07df5b1ba0d938af0151668e4fb19b92374df1
-	source_ppc64le = https://github.com/runa-fm/runa/releases/download/v0.17.0/runa-0.17.0-linux-ppc64le-gnu.tar.gz
-	sha256sums_ppc64le = 01c9e1364e2c03c14479ff208041d1fb3dc52af172b61fd5e2f9fbdfd1012fa9
+	source_powerpc64le = https://github.com/runa-fm/runa/releases/download/v0.17.0/runa-0.17.0-linux-ppc64le-gnu.tar.gz
+	sha256sums_powerpc64le = 01c9e1364e2c03c14479ff208041d1fb3dc52af172b61fd5e2f9fbdfd1012fa9
 
 pkgname = runa-bin
