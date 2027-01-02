@@ -1,6 +1,6 @@
 pkgbase = opendict
 	pkgdesc = Multiplatform computer dictionary software
-	pkgver = 0.9.0
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = http://opendict.sourceforge.net/
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = opendict
 	depends = xdg-utils
 	depends = desktop-file-utils
 	depends = gtk-update-icon-cache
-	source = opendict-0.9.0.tar.gz::https://github.com/nerijus/opendict/archive/0.9.0.tar.gz
-	md5sums = f6ae2062fb013d2408853691d204fcae
+	source = opendict-0.9.1.tar.gz::https://github.com/nerijus/opendict/archive/0.9.1.tar.gz
+	md5sums = 057aca4dd1a9ccfe8941e1fc06eb4a10
 
 pkgname = opendict
