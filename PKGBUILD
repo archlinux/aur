@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=BiocStyle
-_pkgver=2.42.2
+_pkgver=2.42.3
 pkgname=r-${_pkgname,,}
-pkgver=2.42.2
+pkgver=2.42.3
 pkgrel=1
 pkgdesc='Standard styles for vignettes and other Bioconductor documents'
 arch=('any')
@@ -23,7 +23,7 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('83ff835414c83589af6aad2b3e8319aea25b97fdb0f590fc51f34521e82574be')
+sha256sums=('c0d6bffaebe747c277c6ac21aaa364786f5a8d02697c1ae68a6f326e1a983015')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

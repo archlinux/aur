@@ -1,6 +1,6 @@
 pkgbase = r-biocstyle
 	pkgdesc = Standard styles for vignettes and other Bioconductor documents
-	pkgver = 2.42.2
+	pkgver = 2.42.3
 	pkgrel = 1
 	url = https://bioconductor.org/packages/BiocStyle
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = r-biocstyle
 	optdepends = r-biocgenerics
 	optdepends = r-htmltools
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/BiocStyle_2.42.2.tar.gz
-	sha256sums = 83ff835414c83589af6aad2b3e8319aea25b97fdb0f590fc51f34521e82574be
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/BiocStyle_2.42.3.tar.gz
+	sha256sums = c0d6bffaebe747c277c6ac21aaa364786f5a8d02697c1ae68a6f326e1a983015
 
 pkgname = r-biocstyle
