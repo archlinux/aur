@@ -1,10 +1,10 @@
 # Maintainer: Minnow Contributors <noreply@example.com>
 pkgname=minnow
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="A simple, lightweight file manager for KDE"
 arch=('x86_64')
-url="https://forgejo.voten.me/Voten641/minnow"
+url="https://frgjo.voten.me/Voten641/minnow"
 license=('GPL-3.0-or-later')
 depends=('fontconfig' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'shared-mime-info' 'hicolor-icon-theme')
 optdepends=('breeze-icons: the icons Minnow is designed around'
@@ -18,9 +18,10 @@ optdepends=('breeze-icons: the icons Minnow is designed around'
             'git: version control status on icons'
             'avahi: finding servers for the Network place')
 makedepends=('cargo')
-# Forgejo-generated archive - unpacks to a bare "minnow/" directory, not "minnow-$pkgver/"
-source=("$pkgname-$pkgver.tar.gz::https://forgejo.voten.me/Voten641/minnow/archive/v$pkgver.tar.gz")
-sha256sums=('9ddd38f31edd86c3a46b3eaaa5c740d304b4accbf0b51e49966aa18ce2a8b54b')
+# Forgejo-generated archive (through the API - the web /archive/ route is not served on this
+# instance) - unpacks to a bare "minnow/" directory, not "minnow-$pkgver/"
+source=("$pkgname-$pkgver.tar.gz::https://frgjo.voten.me/api/v1/repos/Voten641/minnow/archive/v$pkgver.tar.gz")
+sha256sums=('2e256c3ea20540118df18783cd1b41a37f1719097f430b480f3081869e200633')
 
 prepare() {
   cd minnow
