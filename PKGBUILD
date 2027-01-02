@@ -1,9 +1,9 @@
 # Maintainer: meanlint@outlook.com
 pkgname=steam-tool-manager-bin
 _pkgname=steam-tool-manager
-pkgver=4.3.0
+pkgver=4.4.0
 pkgrel=1
-_bincommit=3e5b98e3377dfbeb6d430ca6ec147a4782bcbab2
+_bincommit=cf7527f13e6cebcfbb0f65d35720038585362a37
 pkgdesc="Steam Tool Manager (stm) - Linux x86-64 manager for AceSLS SLSsteam"
 arch=('x86_64')
 url="https://gitlab.com/stmproject/stm"
@@ -19,7 +19,7 @@ conflicts=("${_pkgname}" 'stm')
 options=('!strip' '!debug')
 install="${pkgname}.install"
 source=("stm-${pkgver}::${url}/-/raw/${_bincommit}/stm-linux-amd64")
-sha256sums=('b99e47b88ce806955a2b33d1830377ebea48caf0e1519b3b02d0561657b3bbbf')
+sha256sums=('46249cae29155ef7586a21cbf5fa2727fd68e8ce6586d0a826711a1cfb193d85')
 
 check() {
     chmod 0755 "${srcdir}/stm-${pkgver}"

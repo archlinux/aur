@@ -1,6 +1,6 @@
 pkgbase = steam-tool-manager-bin
 	pkgdesc = Steam Tool Manager (stm) - Linux x86-64 manager for AceSLS SLSsteam
-	pkgver = 4.3.0
+	pkgver = 4.4.0
 	pkgrel = 1
 	url = https://gitlab.com/stmproject/stm
 	install = steam-tool-manager-bin.install
@@ -11,12 +11,12 @@ pkgbase = steam-tool-manager-bin
 	optdepends = steam: native Steam client support
 	optdepends = flatpak: Steam Flatpak support
 	optdepends = libnotify: desktop update and status notifications
-	provides = steam-tool-manager=4.3.0
+	provides = steam-tool-manager=4.4.0
 	conflicts = steam-tool-manager
 	conflicts = stm
 	options = !strip
 	options = !debug
-	source = stm-4.3.0::https://gitlab.com/stmproject/stm/-/raw/3e5b98e3377dfbeb6d430ca6ec147a4782bcbab2/stm-linux-amd64
-	sha256sums = b99e47b88ce806955a2b33d1830377ebea48caf0e1519b3b02d0561657b3bbbf
+	source = stm-4.4.0::https://gitlab.com/stmproject/stm/-/raw/cf7527f13e6cebcfbb0f65d35720038585362a37/stm-linux-amd64
+	sha256sums = 46249cae29155ef7586a21cbf5fa2727fd68e8ce6586d0a826711a1cfb193d85
 
 pkgname = steam-tool-manager-bin
