@@ -3,7 +3,7 @@
 # Upstream publishes a yum repo; check-update.sh reads it for new versions.
 pkgname=grok-bot-desktop-bin
 _pkgname=grok-bot
-pkgver=1.17.0
+pkgver=1.17.1
 pkgrel=1
 pkgdesc='Grok Bot desktop agent from xAI (official RPM, app files unmodified)'
 arch=('x86_64')
@@ -37,7 +37,7 @@ source=(
 )
 noextract=("${_pkgname}-${pkgver}-1.${CARCH}.rpm")
 sha256sums=(
-  '0c68df62340e0df1e5c7bd091080b6aa83482abeff566198d017fb1aac0261bc'
+  'e628d0451bd1c8a8d68ceb4938b4b5381bd99bec2af815c33fc7f48584e0fc13'
   '6da60599ec9f6a058637661d2363156edec72af41e0ff884207cdaacbf686895'
 )
 
