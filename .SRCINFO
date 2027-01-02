@@ -1,6 +1,6 @@
 pkgbase = kache-git
 	pkgdesc = Content-addressed zero-copy build cache for Rust, C/C++ and more (latest git main)
-	pkgver = 2.6.1.r1816.gffef3f1
+	pkgver = 2.7.0.r1885.g8d6c072
 	pkgrel = 1
 	url = https://github.com/kunobi-ninja/kache
 	arch = x86_64
