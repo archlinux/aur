@@ -1,8 +1,8 @@
 # Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 pkgname=rossat-swarm-git
 _pkgname=rossat-swarm
-pkgver=1.0.1.r4.g4568fff
-pkgrel=2
+pkgver=1.0.1.r5.g232ac18
+pkgrel=1
 pkgdesc="Open re-implementation of ROCCAT Swarm (GUI, CLI, library) for the Kone AIMO Remastered (git version)"
 arch=('x86_64')
 url="https://github.com/TheElevatedOne/rossat-swarm"
