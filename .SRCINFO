@@ -14,6 +14,6 @@ pkgbase = texlive-mermaid
 	provides = mermaid
 	provides = ltmermaid
 	source = texlive-mermaid-1.1.zip::https://mirrors.ctan.org/macros/latex/contrib/ltmermaid.zip
-	sha256sums = 6236d8952161e75fdfc7c12de8f357bc94dcfc29e13adfc2e056663944a8a43f
+	sha256sums = 9ca3c6180ae95ba7e8b843ed7b4b9add009ec0f4764bc16d81af2b80997814e0
 
 pkgname = texlive-mermaid
