@@ -1,17 +1,18 @@
 pkgbase = monbooru-bin
 	pkgdesc = Self-hosted booru-style gallery for personal image collections
-	pkgver = 1.25.1
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/monbooru/monbooru
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-only
+	optdepends = ffmpeg: thumbnails and previews for video, AVIF and JPEG XL
 	provides = monbooru
 	conflicts = monbooru
 	options = !debug
-	source_x86_64 = monbooru-bin-1.25.1-x86_64.tar.gz::https://github.com/monbooru/monbooru/releases/download/v1.25.1/monbooru_1.25.1_portable_lite_linux_amd64.tar.gz
-	sha256sums_x86_64 = f11c62ddd64847a0fc35e3a8c73b6029648319f993414a8321d14ac864858d22
-	source_aarch64 = monbooru-bin-1.25.1-aarch64.tar.gz::https://github.com/monbooru/monbooru/releases/download/v1.25.1/monbooru_1.25.1_portable_lite_linux_arm64.tar.gz
-	sha256sums_aarch64 = 8e867ae26c485724cee6558a09196422939e13d5b543b05fe6141e69a7332fc5
+	source_x86_64 = monbooru-bin-2.0.0-x86_64.tar.xz::https://github.com/monbooru/monbooru/releases/download/v2.0.0/monbooru_2.0.0_portable_lite_linux_amd64.tar.xz
+	sha256sums_x86_64 = d7ff16b60148a762f0e60bba4801fba3c7e8c77edefde40dd3335a5dd54a80eb
+	source_aarch64 = monbooru-bin-2.0.0-aarch64.tar.xz::https://github.com/monbooru/monbooru/releases/download/v2.0.0/monbooru_2.0.0_portable_lite_linux_arm64.tar.xz
+	sha256sums_aarch64 = c595ff18a5a00fa381099a2e2a7d5d71da7ab742917a253faa4bd897876bfb79
 
 pkgname = monbooru-bin
