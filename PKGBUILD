@@ -5,7 +5,7 @@
 
 _pkgname=tinydroid
 pkgname="$_pkgname-git"
-pkgver=0.11.5.r74.g3cd0615
+pkgver=0.12.1.r0.g1492019
 pkgrel=1
 pkgdesc='Run Android 11 apps in one process, without a virtual machine (git version)'
 arch=('x86_64')
@@ -45,7 +45,7 @@ _pkgsrc=tinydroid
 # The part of Android 11 that runs unchanged. Upstream cuts it out of a system image of the
 # Android SDK; it is taken from the last release instead. What belongs to one version of
 # Tinydroid (its own Java code, the home screen, translations) is replaced below.
-_imagever=0.11.5
+_imagever=0.12.1
 # d8 and aapt2 as Google publishes them for Gradle, so the Android SDK is not needed.
 _r8ver=8.13.25
 _aapt2ver=8.13.2-14304508
@@ -58,7 +58,7 @@ source=(
 )
 noextract=("r8-$_r8ver.jar" "aapt2-$_aapt2ver-linux.jar")
 sha256sums=('SKIP'
-            'ea4dda0ab312f455ba64d6c276074c3736fa8a7643086c8d2b88c5ec30207730'
+            'b67337345b29e97c12462688a8828b718465191f5a01aac051018cf55ecfea29'
             '0d4f2f68c4fcbc9434eff122f41feb6fb1d98efd2faa530cec1abacab1cea03d'
             '839609d6d776d6dd60a02aa577d97193ce3e650cf1deaabf062321e23bbd6bf6')
 
