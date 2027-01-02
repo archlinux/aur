@@ -1,6 +1,6 @@
 # Maintainer: Nitin Shankar Madhu
 pkgname=runecord-bin
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc='Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)'
 arch=('x86_64')
@@ -11,7 +11,7 @@ optdepends=('gnome-keyring: store the login token in the system keyring'
             'kwallet: store the login token in the system keyring'
             'xdg-desktop-portal: attach files with the file picker (needs a FileChooser backend such as xdg-desktop-portal-gtk)'
             'gst-plugins-good: play video and audio link previews, use a camera, share an X11 screen'
-            'gst-plugins-base: play Ogg audio previews, share a screen'
+            'gst-plugins-base: play Ogg audio previews, share a screen or camera'
             'gst-libav: play H.264 video and AAC audio previews'
             'gst-plugins-bad: share a screen or camera'
             'gst-plugins-ugly: share a screen or camera'
@@ -24,7 +24,7 @@ options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/runecord-$pkgver-x86_64-linux.tar.gz"
         'runecord.desktop'
         'runecord.svg')
-sha256sums=('7aba7f4edd161179f0967d9518116c686bff1576484e1e9f1df539a9e2c25d9b'
+sha256sums=('747384170d77c955b01109bef21e4f150cec3e9f0d117c57e7cf9797eafad82a'
             '236672ce6a071d3d6ee5cf7407aec8d9ca96b70abea66cbef38b859d386ec595'
             '5f6a44d988826c6fc7e11d290502d3eeb231663cc08735d3eafd596f568b8cea')
 
