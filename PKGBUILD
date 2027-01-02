@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-io
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Resource and network access abstraction'
 arch=('x86_64')
@@ -34,6 +34,7 @@ depends=(
 	'sonic-frameworks-icon-themes'
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-keyring'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-progress-ui'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-widgets-addons'
@@ -58,7 +59,7 @@ provides=('kio')
 conflicts=('kio')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('4e53ba41df81b3d85b3dd362b35ec011d7958021c16231b3e2877a0fa4b2f2a2')
+sha256sums=('275067e1a44a47215f48fb5448219cca55db3f49f813e7cfe7e031f583a30458')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-io
 	pkgdesc = Resource and network access abstraction
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-io
 	arch = x86_64
@@ -31,6 +31,7 @@ pkgbase = sonic-frameworks-io
 	depends = sonic-frameworks-icon-themes
 	depends = sonic-frameworks-internationalization
 	depends = sonic-frameworks-keyring
+	depends = sonic-frameworks-logging
 	depends = sonic-frameworks-progress-ui
 	depends = sonic-frameworks-settings
 	depends = sonic-frameworks-widgets-addons
@@ -44,7 +45,7 @@ pkgbase = sonic-frameworks-io
 	optdepends = switcheroo-control: hybrid GPU support
 	provides = kio
 	conflicts = kio
-	source = sonic-frameworks-io-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-io/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 4e53ba41df81b3d85b3dd362b35ec011d7958021c16231b3e2877a0fa4b2f2a2
+	source = sonic-frameworks-io-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-io/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 275067e1a44a47215f48fb5448219cca55db3f49f813e7cfe7e031f583a30458
 
 pkgname = sonic-frameworks-io
