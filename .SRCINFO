@@ -1,11 +1,12 @@
 pkgbase = margo-git
 	pkgdesc = Rust/Smithay Wayland tiling compositor with a first-party GTK4 desktop shell (mshell)
-	pkgver = r3400.376c1d6c
+	pkgver = r3437.7ae8b7e5
 	pkgrel = 1
 	url = https://github.com/kenanpelit/margo
 	install = margo-git.install
 	arch = x86_64
 	license = GPL-3.0-or-later
+	license = GPL-3.0-only
 	checkdepends = gst-libav
 	makedepends = rust
 	makedepends = cargo
@@ -66,7 +67,7 @@ pkgbase = margo-git
 	optdepends = satty: alternative annotation editor for mscreenshot
 	optdepends = wf-recorder: screen recording via wlr-screencopy
 	optdepends = gpu-screen-recorder: hardware-encoded screen recording backend
-	optdepends = ffmpeg: webcam picture-in-picture in screen recordings
+	optdepends = ffmpeg: webcam picture-in-picture in screen recordings, files for mdikte
 	optdepends = v4l-utils: webcam overlay camera / mode detection (v4l2-ctl)
 	optdepends = tesseract: OCR of a screenshot region (mscreenshot / mshell screenshot menu)
 	optdepends = tesseract-data-eng: English language data for the screenshot OCR
@@ -112,6 +113,8 @@ pkgbase = margo-git
 	optdepends = libqalculate: calculator units, currency and percentages (qalc)
 	optdepends = neovim: launcher `nv` provider (reopen Neovim sessions / projects)
 	optdepends = wtype: launcher typing (pass type/autotype, case convert Ctrl+Enter)
+	optdepends = whisper-cpp: mdikte's speech recognition on this computer (whisper-server)
+	optdepends = llama-cpp: mdikte's editing by a model on this computer (llama-server)
 	optdepends = wlr-randr: mlayout monitor apply / capture
 	optdepends = git: mdots repositories, mtm plugins
 	optdepends = age: mdots secrets (age-keygen)
@@ -122,10 +125,10 @@ pkgbase = margo-git
 	optdepends = cliphist: mtm clip's clipboard-history backend
 	optdepends = gst-libav: mtune playback of AAC / M4A / ALAC / WMA and other ffmpeg-only codecs
 	optdepends = gst-plugins-bad: mtune playback of extra containers / codecs (M4A via faad, etc.) and HLS radio streams
-	provides = margo=r3400.376c1d6c
+	provides = margo=r3437.7ae8b7e5
 	provides = wayland-compositor
-	provides = mshell=r3400.376c1d6c
-	provides = margo-mshell-git=r3400.376c1d6c
+	provides = mshell=r3437.7ae8b7e5
+	provides = margo-mshell-git=r3437.7ae8b7e5
 	conflicts = margo
 	conflicts = margo-mshell-git
 	conflicts = mshell
