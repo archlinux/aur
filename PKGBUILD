@@ -6,7 +6,7 @@
 #   rev-count 单调递增（1.3.1.r<N>.g<sha>），含字母段不能走字典序比较，包脚本
 #   用字符串相等判更新。sha256 锁构建时产物，source 直连 GitHub。
 pkgname=pollen-git-v3-bin
-pkgver=1.3.1.r1143.ge72f03b
+pkgver=1.3.1.r1146.g5bc7108
 pkgrel=1
 pkgdesc="A Linux desktop that's easy to learn and yours to shape（自用维护，CI 自编译 x86-64-v3 重打包版）"
 arch=('x86_64')
@@ -49,7 +49,7 @@ provides=('pollen' 'umbriel' 'luciole' 'pinentry-pollen' 'pollen-calc' 'xdg-desk
 conflicts=('pollen' 'pollen-git' 'umbriel' 'umbriel-git' 'luciole' 'pinentry-pollen' 'pollen-calc' 'xdg-desktop-portal-umbriel')
 backup=('etc/pam.d/pollen-login' 'etc/pam.d/pollen-login-greeter')
 source=("${pkgname}-${pkgver}.pkg.tar.zst::https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/pollen-latest/pollen-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums=('b018676b73edcc7f88e7c0b563a5c9ad7c67f86e8f18da081e052d2da1772888')
+sha256sums=('48127681f764a9d161581826790b8a4969d7705cefb5eede82f272b37105ad7d')
 
 package() {
   bsdtar -xf "$srcdir/${pkgname}-${pkgver}.pkg.tar.zst" \
