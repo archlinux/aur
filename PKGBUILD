@@ -2,8 +2,8 @@
 # Maintainer: crux <crrvx@outlook.com>
 
 pkgname=nectarlink-bin
-pkgver=0.1.7
-pkgrel=4
+pkgver=0.1.8
+pkgrel=1
 pkgdesc="Your Android phone and your PC, working as one"
 url="https://nectarlink.org"
 arch=('x86_64' 'aarch64')
@@ -19,25 +19,22 @@ depends=(
     'xcb-util-image'
     'xcb-util-keysyms'
     'xcb-util-renderutil'
-    'xcb-util-wm'
-)
+    'xcb-util-wm')
 optdepends=(
     'android-tools: Elevated mode over USB via adb'
     'ffmpeg: hardware-accelerated screen sharing and video decoding'
     'pipewire-pulse: phone as microphone and audio'
-    'v4l2loopback-dkms: phone as webcam'
-)
+    'v4l2loopback-dkms: phone as webcam')
 provides=("nectarlink=${pkgver}")
 conflicts=('nectarlink' 'nectarlink-git')
 options=('!strip' '!debug')
 install="${pkgname}.install"
-
 source=('nectarlink-desktop.sh')
 source_x86_64=("nectarlink-v${pkgver}-x64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/Nectarlink-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("nectarlink-v${pkgver}-aarch64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/Nectarlink-${pkgver}-linux-aarch64.tar.gz")
 sha256sums=('ca0ded7bd6fa4a6ae85c62d21954a77cd48ff6522f1b89bfaf6e14704d2536f6')
-sha256sums_x86_64=('1a965ced7421efe2783a6ee17b95fb293d8e375b558902b1f26fa9f3bf5f79fc')
-sha256sums_aarch64=('d4b0b087fbfaa1addb2f798a0172483c39009ce0715fa2388bf37db2564886ae')
+sha256sums_x86_64=('e8f4d2bfb8f2831a98572139f28bb52c29b141e92b00bfe1658e5ba3c3962545')
+sha256sums_aarch64=('6e5f51bdf0d1ebc8983df6f169336eb45e47c41c633558966c1fee320830f205')
 
 package() {
     local _srcdir="${srcdir}/Nectarlink-${pkgver}-linux-${CARCH}"

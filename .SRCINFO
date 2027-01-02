@@ -1,7 +1,7 @@
 pkgbase = nectarlink-bin
 	pkgdesc = Your Android phone and your PC, working as one
-	pkgver = 0.1.7
-	pkgrel = 4
+	pkgver = 0.1.8
+	pkgrel = 1
 	url = https://nectarlink.org
 	install = nectarlink-bin.install
 	arch = x86_64
@@ -22,16 +22,16 @@ pkgbase = nectarlink-bin
 	optdepends = ffmpeg: hardware-accelerated screen sharing and video decoding
 	optdepends = pipewire-pulse: phone as microphone and audio
 	optdepends = v4l2loopback-dkms: phone as webcam
-	provides = nectarlink=0.1.7
+	provides = nectarlink=0.1.8
 	conflicts = nectarlink
 	conflicts = nectarlink-git
 	options = !strip
 	options = !debug
 	source = nectarlink-desktop.sh
 	sha256sums = ca0ded7bd6fa4a6ae85c62d21954a77cd48ff6522f1b89bfaf6e14704d2536f6
-	source_x86_64 = nectarlink-v0.1.7-x64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v0.1.7/Nectarlink-0.1.7-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 1a965ced7421efe2783a6ee17b95fb293d8e375b558902b1f26fa9f3bf5f79fc
-	source_aarch64 = nectarlink-v0.1.7-aarch64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v0.1.7/Nectarlink-0.1.7-linux-aarch64.tar.gz
-	sha256sums_aarch64 = d4b0b087fbfaa1addb2f798a0172483c39009ce0715fa2388bf37db2564886ae
+	source_x86_64 = nectarlink-v0.1.8-x64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v0.1.8/Nectarlink-0.1.8-linux-x86_64.tar.gz
+	sha256sums_x86_64 = e8f4d2bfb8f2831a98572139f28bb52c29b141e92b00bfe1658e5ba3c3962545
+	source_aarch64 = nectarlink-v0.1.8-aarch64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v0.1.8/Nectarlink-0.1.8-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 6e5f51bdf0d1ebc8983df6f169336eb45e47c41c633558966c1fee320830f205
 
 pkgname = nectarlink-bin
