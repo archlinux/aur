@@ -1,7 +1,7 @@
 # Maintainer: S-Sigdel <sakshyamsigdel1@gmail.com>
 pkgname=vimhjkl
-pkgver=0.6.0
-pkgrel=2
+pkgver=0.7.0
+pkgrel=1
 pkgdesc="A terminal trainer that drills advanced Vim techniques in real vim/nvim and grades your keystrokes"
 arch=('any')
 url="https://github.com/S-Sigdel/vimhjkl"
@@ -11,7 +11,7 @@ makedepends=('uv' 'python-installer')
 optdepends=('neovim: preferred editor for drills'
             'vim: alternative editor for drills')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9ead3eba2e8349d33dd2231fa954f4f82c8d150606db8f88958c823874ffac46')
+sha256sums=('8834e3ad6da9763dd5704e5d56a18ea470ae9393526cf26561bc88b4eb757d94')
 
 # Pin every interpreter reference to the system python: a bare `python` uses
 # whatever is first in PATH, so building from a shell with a project venv
