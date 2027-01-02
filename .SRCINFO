@@ -1,6 +1,6 @@
 pkgbase = capri-desktop
 	pkgdesc = Unofficial Capri desktop companion: she sits on your windows, chats and does things for you
-	pkgver = 1.0.5
+	pkgver = 1.0.6
 	pkgrel = 1
 	url = https://github.com/lachydotmcg/capri-desktop
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = capri-desktop
 	optdepends = scrot: screenshots on X11
 	options = !strip
 	options = !debug
-	source = capri-desktop-1.0.5.tar.gz::https://github.com/lachydotmcg/capri-desktop/archive/refs/tags/v1.0.5.tar.gz
-	sha256sums = 35561a8bc5a08a59a3ebe9ecfed1760af430207015d64da0b39d136a1a09bde5
+	source = capri-desktop-1.0.6.tar.gz::https://github.com/lachydotmcg/capri-desktop/archive/refs/tags/v1.0.6.tar.gz
+	sha256sums = 0610861a76d8146335ccf675114800a3f3f1b672fdb025fd73dab3d4031e4977
 
 pkgname = capri-desktop
