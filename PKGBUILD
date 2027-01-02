@@ -1,6 +1,6 @@
 # Maintainer: Igor Tolmachev <me@igorek.dev>
 pkgname=v2rs
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A small CLI for managing xray proxy"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('cargo')
 options=('!lto')
 install=v2rs.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('138e964742512dc02e91c7fb2edea398ffae57e50af5dc96a3cba4c1172457bd')
+sha256sums=('0b0b5d09d37b938ed72de67de569fcb63a7bbdfd0b8aa9842800e486b64b76ac')
 
 prepare() {
 	cd "$pkgname"
