@@ -1,8 +1,8 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
-_srcdir=meo-login-manager-d3335740c2b629d7244be61722b3abc935335b92
+_srcdir=meo-login-manager-ed5a9a8c21e1137817e1f518e8160b5e83974c0b
 pkgname=meo-plasma-login-manager-beta
 pkgver=6.8.1
-pkgrel=4
+pkgrel=5
 pkgdesc="Meo Login display manager for MeoArch (Beta channel)"
 arch=('x86_64')
 url='https://github.com/QwQdoge/meo-login-manager'
@@ -17,10 +17,10 @@ options=('!debug')
 provides=('plasma-login-manager=6.8.1' 'meo-plasma-login-manager=6.8.1')
 conflicts=('plasma-login-manager' 'meo-plasma-login-manager')
 replaces=('plasma-login-manager')
-source=('meo-login-manager-d3335740c2b629d7244be61722b3abc935335b92.tar.gz::https://codeload.github.com/QwQdoge/meo-login-manager/tar.gz/d3335740c2b629d7244be61722b3abc935335b92'
+source=('meo-login-manager-ed5a9a8c21e1137817e1f518e8160b5e83974c0b.tar.gz::https://codeload.github.com/QwQdoge/meo-login-manager/tar.gz/ed5a9a8c21e1137817e1f518e8160b5e83974c0b'
         'meo-session.conf')
-sha256sums=('3ae40486142a11c797352b724f61fa5aa19e5334452237d765efdce4014a55ad'
-            '0e533634254bc76e0b090310c7704ee59222cb2164b1999e8a17fd43edce60f1')
+sha256sums=('52f456eee62d0acbb34a2bcf496bd0635dfc0a44898c5a58d3b48af899bbbb10'
+            '1a79c04e5b351b827bd1b0319c939de1513864955c43d7fd865369355fd80d13')
 
 # $srcdir/$_srcdir. The public product is Meo Login, while PAM, systemd,
 # configuration and service identifiers intentionally stay compatible with
