@@ -1,6 +1,6 @@
 pkgbase = mornye-git
 	pkgdesc = Desktop music player and library manager built with Flutter and Rust (git version)
-	pkgver = 5.6.0.r1.ga9aeac6
+	pkgver = 5.6.7.r1.gaa3a6c6
 	pkgrel = 1
 	url = https://github.com/mornyeapp/Mornye
 	arch = x86_64

@@ -2,7 +2,7 @@
 
 pkgname=mornye-git
 _pkgname=mornye
-pkgver=5.6.0.r1.ga9aeac6
+pkgver=5.6.7.r1.gaa3a6c6
 pkgrel=1
 pkgdesc='Desktop music player and library manager built with Flutter and Rust (git version)'
 arch=('x86_64' 'aarch64')
@@ -164,6 +164,8 @@ package() {
     install -Dm644 "linux/packaging/${app_id}.desktop" \
       "${pkgdir}/usr/share/applications/${app_id}.desktop"
   fi
+  install -Dm644 "linux/packaging/${app_id}.mime.xml" \
+    "${pkgdir}/usr/share/mime/packages/${app_id}.xml"
   install -Dm644 "linux/packaging/${app_id}.metainfo.xml" \
     "${pkgdir}/usr/share/metainfo/${app_id}.metainfo.xml"
 
