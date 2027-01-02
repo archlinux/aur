@@ -1,6 +1,6 @@
 pkgbase = agy-recursive-delegate-git
 	pkgdesc = Antigravity plugin for recursive subagent delegation & multi-browser CDP (Note: spends Antigravity quotas/credits faster)
-	pkgver = 0.2.0.r6.gd83378c
+	pkgver = 0.2.0.r8.g661d7aa
 	pkgrel = 1
 	url = https://github.com/rotkonetworks/agy-recursive-delegate
 	install = agy-recursive-delegate-git.install
@@ -17,7 +17,8 @@ pkgbase = agy-recursive-delegate-git
 	optdepends = curl: CDP endpoint readiness checks (/json/version)
 	optdepends = wl-clipboard: Wayland clipboard support for pack-patch-prompt.sh
 	optdepends = xclip: X11 clipboard support for pack-patch-prompt.sh
-	optdepends = gamb: optional local sandboxed MCP offload to stretch Antigravity quotas
+	optdepends = gamb: optional local sandboxed MCP offload to stretch Antigravity quotas (https://github.com/rotkonetworks/gamb)
+	optdepends = zish: optional shell and feat runtime paired with gamb (https://github.com/rotkonetworks/zish)
 	provides = agy-recursive-delegate
 	conflicts = agy-recursive-delegate
 	source = agy-recursive-delegate-git::git+https://github.com/rotkonetworks/agy-recursive-delegate.git

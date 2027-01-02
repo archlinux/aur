@@ -6,8 +6,8 @@ post_install() {
 ==>   Recursive parallel subagents intentionally spend Antigravity 5-hour/weekly
 ==>   quotas (or PAYG / AI credits) faster in exchange for parallel throughput.
 ==>   To stretch quota, copy mcp_config.example.json to mcp_config.json after
-==>   installing an optional local gamb (https://github.com/rotkonetworks/gamb)
-==>   or ACP server.
+==>   installing optional local gamb (https://github.com/rotkonetworks/gamb)
+==>   paired with zish (https://github.com/rotkonetworks/zish) or an ACP server.
 ==>
 ==> Activate in Antigravity (CLI, App, and IDE extensions):
 ==>   agy plugin install /usr/share/agy-recursive-delegate
