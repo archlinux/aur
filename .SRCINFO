@@ -1,8 +1,8 @@
 pkgbase = lightning-matrix
 	pkgdesc = Native Qt 6 Matrix desktop client using the official Rust Matrix SDK
-	pkgver = 0.11.1
+	pkgver = 0.11.2
 	pkgrel = 1
-	url = https://github.com/lightning-matrix/lightning
+	url = https://www.lightning-matrix.org/
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
@@ -41,7 +41,7 @@ pkgbase = lightning-matrix
 	optdepends = org.freedesktop.secrets: secure credential storage
 	optdepends = xdg-desktop-portal: screen sharing on Wayland
 	options = !lto
-	source = lightning-matrix-0.11.1.tar.gz::https://github.com/lightning-matrix/lightning/archive/refs/tags/v0.11.1.tar.gz
-	sha256sums = 7efa8729b2845865fda3c1bc6a5d6951051088540f46f9b7c74203dfeb552414
+	source = lightning-matrix-0.11.2.tar.gz::https://github.com/lightning-matrix/lightning/archive/refs/tags/v0.11.2.tar.gz
+	sha256sums = d8bfc9f4dc2f043ed2ae4060c8aea88933dd2fba2894e126486402b0578a94dd
 
 pkgname = lightning-matrix
