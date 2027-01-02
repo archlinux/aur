@@ -1,0 +1,20 @@
+pkgbase = gamb-bin
+	pkgdesc = Local, zero-Python coding & ensemble agent harness with OS-level sandboxing (bwrap + Landlock + seccomp) and zish
+	pkgver = 0.2.2
+	pkgrel = 1
+	url = https://github.com/rotkonetworks/gamb
+	arch = x86_64
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	optdepends = bubblewrap: OS-level bwrap sandboxing
+	optdepends = zish: POSIX/bash shell and feat runtime (https://github.com/rotkonetworks/zish)
+	provides = gamb
+	conflicts = gamb
+	options = !strip
+	source = gamb-v0.2.2-x86_64-unknown-linux-gnu.tar.gz::https://github.com/rotkonetworks/gamb/releases/download/v0.2.2/gamb-v0.2.2-x86_64-unknown-linux-gnu.tar.gz
+	source = gamb-v0.2.2-LICENSE::https://raw.githubusercontent.com/rotkonetworks/gamb/v0.2.2/LICENSE
+	sha256sums = 6c4a355eee9d71979683a879cf7f4c223573dabcc4b29db7b28b8d7356c42a3e
+	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+
+pkgname = gamb-bin
