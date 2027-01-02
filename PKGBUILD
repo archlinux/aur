@@ -1,7 +1,7 @@
 # Maintainer: nlsdt <nlsdt@archlinuxcn.org>
 
 pkgname=vuetorrent
-pkgver=2.41.0
+pkgver=2.42.0
 pkgrel=1
 pkgdesc="The sleekest looking WEBUI for qBittorrent made with Vuejs!"
 arch=('any')
@@ -12,7 +12,7 @@ optdepends=('qbittorrent: qBittorrent WebUI host'
             'qbittorrent-nox: qBittorrent headless WebUI host')
 install=vuetorrent.install
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/VueTorrent/VueTorrent/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('e44922a0c048446cab7420cb53c60a88a7d3780336b00e287e408b2805295450229f3917596fdf87658c8edace1aace36aedf216c81274f3b60e586b2e038afd')
+sha512sums=('16da9a887ba3ef1dc17c21fd9d406aa8fa105ef95114ee2f7a4198752046f034aa9a379983a9486739267ef0b686ebe5ca1e0a05297f20d6051a931832cafd1f')
 
 build() {
   cd "VueTorrent-${pkgver}"
