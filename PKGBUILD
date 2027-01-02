@@ -5,14 +5,14 @@
 
 _reponame=mu
 pkgname=mu-git
-pkgver=1.12.14.dev2.r7631
+pkgver=1.14.5.pre3.r8004
 pkgrel=1
 epoch=2
 pkgdesc="mu and mu4e from git"
 arch=(i686 x86_64)
 url="http://www.djcbsoftware.nl/code/mu"
 depends=(xapian-core gmime3 fmt)
-makedepends=(git meson)
+makedepends=(git meson cli11)
 optdepends=('emacs: mu4e support' 'guile: to script in guile')
 license=(GPL)
 provides=(mu)
