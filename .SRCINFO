@@ -1,6 +1,6 @@
 pkgbase = daptin-bin
 	pkgdesc = Self-hosted application server for schema-driven APIs, identity, files, automation, integrations, realtime, metering, and protocols
-	pkgver = 0.13.86
+	pkgver = 0.13.88
 	pkgrel = 1
 	url = https://github.com/daptin/daptin
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = daptin-bin
 	provides = daptin
 	conflicts = daptin
 	options = !debug
-	source_x86_64 = daptin-bin-0.13.86-x86_64.tar.gz::https://github.com/daptin/daptin/releases/download/v0.13.86/daptin-v0.13.86-linux-amd64.tar.gz
-	sha256sums_x86_64 = 648072eaea984c9a47d218e7bed05679f0f456e242443ddc66bf1a460b96b6bc
-	source_aarch64 = daptin-bin-0.13.86-aarch64.tar.gz::https://github.com/daptin/daptin/releases/download/v0.13.86/daptin-v0.13.86-linux-arm64.tar.gz
-	sha256sums_aarch64 = 730873279b5e06e1e4c18a2f871af681ebc0dc191bea12aee08be2657329f0aa
+	source_x86_64 = daptin-bin-0.13.88-x86_64.tar.gz::https://github.com/daptin/daptin/releases/download/v0.13.88/daptin-v0.13.88-linux-amd64.tar.gz
+	sha256sums_x86_64 = c844e85905c4115fd36654b4fd120dc1f900cbeea75fab63b1d6ad17216ff954
+	source_aarch64 = daptin-bin-0.13.88-aarch64.tar.gz::https://github.com/daptin/daptin/releases/download/v0.13.88/daptin-v0.13.88-linux-arm64.tar.gz
+	sha256sums_aarch64 = e44fc43a1274ea33af594f51596fcc9c82ea07641c23a6fa650e9ac97bd2ef5a
 
 pkgname = daptin-bin
