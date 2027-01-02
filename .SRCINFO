@@ -1,6 +1,6 @@
 pkgbase = wlq-git
 	pkgdesc = Remote into your Omarchy / Hyprland Wayland desktop over WebTransport/QUIC (wlqd daemon + wlq client + embedded web UI)
-	pkgver = 0.2.0.r0.g0000000
+	pkgver = 0.3.0.r0.g0000000
 	pkgrel = 1
 	url = https://github.com/rotkonetworks/wlq
 	install = wlq-git.install

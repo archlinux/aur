@@ -1,6 +1,6 @@
 # Maintainer: Rotko Networks <ops@rotko.net>
 pkgname=wlq-git
-pkgver=0.2.0.r0.g0000000
+pkgver=0.3.0.r0.g0000000
 pkgrel=1
 pkgdesc="Remote into your Omarchy / Hyprland Wayland desktop over WebTransport/QUIC (wlqd daemon + wlq client + embedded web UI)"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "${srcdir}/${pkgname}"
-  printf "0.2.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "0.3.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 prepare() {
