@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-unit-conversion
 	pkgdesc = Support for unit conversion
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-unit-conversion
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = sonic-frameworks-unit-conversion
 	optdepends = sonic-pyside6: Python bindings
 	provides = kunitconversion
 	conflicts = kunitconversion
-	source = sonic-frameworks-unit-conversion-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-unit-conversion/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = a7d7f4d7530720d26b8cc28cfa7b4c38da0d33025baf77c3f9f79a8c1725ffd3
+	source = sonic-frameworks-unit-conversion-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-unit-conversion/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 9072fbc53ff2e01271eb5a97e3f4777646d9f7d7e055befa05e7e6898f66956b
 
 pkgname = sonic-frameworks-unit-conversion
