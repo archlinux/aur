@@ -1,8 +1,8 @@
 # Maintainer: Michał Walenciak <michalwalenciak@gmail.com>
 
 pkgname=strata-terminal
-pkgver=0.2.44
-pkgrel=2
+pkgver=0.2.49
+pkgrel=1
 pkgdesc='Terminal and local API frontend for Strata inference engines'
 arch=('any')
 url='https://github.com/Niko1221/Strata'
@@ -37,7 +37,7 @@ source=(
   'stage-terminal.py'
   'strata-launcher'
 )
-sha256sums=('453b3c2697ffeef54a3253b554d0ba03664eefe4726a7bbb19452bb6152653bd'
+sha256sums=('16e98121bf2b79ae43bba3248af536bc3b7273f859d7c4a2ecff39e6b7890042'
             'b57a2cc65d3d2e56f1e1b57107908eb59ac45047bcaf73d8518798f1fba8c3d5'
             '1eb983b395a66a638096afa51b8b23cdd262042dea8df7e9a570a924a95b7388')
 
