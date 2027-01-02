@@ -1,0 +1,30 @@
+pkgbase = tmplayer-bin
+	pkgdesc = Stream the videos in your Telegram chats (unofficial client) (prebuilt binary)
+	pkgver = 1.29.18
+	pkgrel = 1
+	url = https://tmplayer.org
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = alsa-lib
+	depends = fontconfig
+	depends = glibc>=2.35
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libglvnd
+	depends = libpulse
+	depends = libx11
+	depends = libxext
+	depends = libxi
+	depends = libxrender
+	depends = libxtst
+	depends = openssl
+	depends = vulkan-icd-loader
+	depends = zlib
+	provides = tmplayer
+	conflicts = tmplayer
+	options = !strip
+	options = !debug
+	source_x86_64 = TMPlayer-1.29.18-linux-x64.tar.xz::https://github.com/dracu-lah/TMPlayer/releases/download/v1.29.18/TMPlayer-1.29.18-linux-x64.tar.xz
+	sha256sums_x86_64 = ac9fb5e0101134a5fc5cfb053de526b567678d90e32cd7dc5b7600fe4bd8d1f8
+
+pkgname = tmplayer-bin
