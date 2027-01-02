@@ -2,7 +2,7 @@
 # Maintainer: DiM
 
 pkgname=astra-atlas
-pkgver=3.2.2
+pkgver=3.3.0
 pkgrel=1
 pkgdesc='Fast, lightweight Material Design 3 file manager'
 arch=('x86_64' 'aarch64')
@@ -49,7 +49,7 @@ optdepends=(
 conflicts=('astra-atlas-bin' 'astra-atlas-git')
 options=('!lto')
 source=("https://github.com/AstraSuite/Atlas/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('dc2f76c2c3bb6ecca3d2096821a78e4f0fbb5af711008abd864235b6ff2257d6')
+sha256sums=('117e4aa6a339bdedebe2ddba3f5712131e4af5775e7ad0bbefc96ecc92fc25c2')
 
 build() {
 	# The release tarball has no git history to read the version from
