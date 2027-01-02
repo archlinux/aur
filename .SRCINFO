@@ -1,19 +1,19 @@
 pkgbase = hifox-cli
 	pkgdesc = HiFox CLI: terminal client for the HiFox human and AI agent collaboration platform
-	pkgver = 0.5.58
+	pkgver = 0.5.70
 	pkgrel = 1
 	url = https://hifox.com/
 	arch = x86_64
 	arch = aarch64
 	license = LicenseRef-Proprietary
-	provides = hifox-cli-bin=0.5.58
-	provides = hifox=0.5.58
+	provides = hifox-cli-bin=0.5.70
+	provides = hifox=0.5.70
 	conflicts = hifox-cli-bin
 	conflicts = hifox
 	options = !strip
-	source_x86_64 = hifox-cli_linux_amd64-0.5.58.tar.gz::https://file-assets.hifox.com/download/0.5.58/linux/HiFox-cli_linux_amd64.tar.gz
-	sha256sums_x86_64 = 38b6be340aa29d939f8e9f9521cd32f082aa9951142e38ca5932e88d011edc14
-	source_aarch64 = hifox-cli_linux_arm64-0.5.58.tar.gz::https://file-assets.hifox.com/download/0.5.58/linux/HiFox-cli_linux_arm64.tar.gz
-	sha256sums_aarch64 = 1086a9342417e37be18a2b1c55063c1bd7d386d8b23048d5c7f6672b86b0e514
+	source_x86_64 = hifox-cli_linux_amd64-0.5.70.tar.gz::https://file-assets.hifox.com/download/0.5.70/linux/HiFox-cli_linux_amd64.tar.gz
+	sha256sums_x86_64 = 95f7cbc503669e887de905631f3da02d43f150b046988cf0a9738ff9dc78e9d1
+	source_aarch64 = hifox-cli_linux_arm64-0.5.70.tar.gz::https://file-assets.hifox.com/download/0.5.70/linux/HiFox-cli_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2fd53b8a89866338576fd4af95bb0ab0e72205d2ca2f28b3a59ee0919f742fc3
 
 pkgname = hifox-cli
