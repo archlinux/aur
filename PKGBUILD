@@ -1,13 +1,13 @@
 # Maintainer: Alessandro Di Ronza <ales-drnz at users dot noreply dot github dot com>
 # The LICENSE beside this file (0BSD) is for the package sources alone.
-# Flumael has its own license, which the package installs.
+# Flumael is under the PolyForm Strict License with permissions of its own, which the package installs.
 pkgname=flumael-bin
 pkgver=0.1.1
 pkgrel=1
 pkgdesc='Music player for Plex, Jellyfin, SMB and local libraries'
 arch=('x86_64' 'aarch64')
 url='https://github.com/ales-drnz/flumael'
-license=('LicenseRef-Flumael')
+license=('LicenseRef-Flumael-PolyForm-Strict')
 depends=('alsa-lib' 'at-spi2-core' 'cairo' 'fontconfig' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3'
          'harfbuzz' 'hicolor-icon-theme' 'libatomic' 'libepoxy' 'libgcc' 'libpulse' 'libsecret'
          'libstdc++' 'libx11' 'libxi' 'pango' 'wayland')
