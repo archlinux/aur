@@ -4,7 +4,7 @@
 # 里面没有文件，只依赖 mi-agent-bin：照包名来找的人装这一个就行。
 
 pkgname=mi-agent
-pkgver=2027.1.1
+pkgver=2027.1.2
 pkgrel=1
 pkgdesc='Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.'
 arch=('any')
