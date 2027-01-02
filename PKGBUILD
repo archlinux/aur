@@ -3,17 +3,18 @@
 pkgname=better-selector-git
 _pkgname=better-selector
 pkgver=0.1.0_r3_g5042242
-pkgrel=1
+pkgrel=2
 pkgdesc='Screen-share picker for xdg-desktop-portal-hyprland that remembers what each app shares (git version)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/better-selector'
 license=('GPL-3.0-or-later')
 depends=(
   'cairo'
-  'gcc-libs'
   'glib2'
   'glibc'
   'gtk3'
+  'libgcc'
+  'libstdc++'
   'wayland'
 )
 makedepends=('cmake' 'git' 'ninja' 'nlohmann-json' 'pkgconf')
