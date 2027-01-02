@@ -10,7 +10,7 @@
 # so it sorts below the first `0.1.0.r...` tag build (no version rollback).
 
 pkgname=linux-trackpad-driver-git
-pkgver=0.1.13.r0
+pkgver=0.1.14.r0
 pkgrel=1
 pkgdesc="Force click, haptic feedback and custom actions for the Apple Magic Trackpad, with experimental support for other touchpads — git snapshot"
 arch=('x86_64' 'aarch64')
