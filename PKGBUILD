@@ -14,27 +14,17 @@
 
 _pkgname=zoneminder
 pkgname=zoneminder-git
-pkgver=1.39.36.g575e548
+pkgver=1.39.65.g4e52fb8
 pkgrel=1
 pkgdesc='A full-featured, open source, state-of-the-art video surveillance software system (git version)'
 arch=('any')
 url='https://zoneminder.com/'
 license=('GPL-2.0-only AND MIT')
-depends=('arp-scan' 'ffmpeg' 'libvlc' 'polkit'
-         'php-apcu' 'php-fpm' 'php-gd'
-         'perl-archive-zip' 'perl-data-dump' 'perl-date-manip' 'perl-datetime' 'perl-dbd-mysql' 'perl-device-serialport' 'perl-file-slurp'
-         'perl-image-info' 'perl-libwww' 'perl-mime-lite' 'perl-mime-tools' 'perl-net-sftp-foreign' 'perl-number-bytes-human' 'perl-php-serialization'
-         'perl-sys-cpu' 'perl-sys-meminfo' 'perl-sys-mmap' 'perl-uri-encode'
-         # ONVIF
-         'gsoap' 'libvncserver' 'mosquitto' 'perl-data-uuid' 'perl-io-interface' 'perl-io-socket-multicast' 'perl-soap-wsdl' 'perl-xml-libxml' 'perl-xml-parser'
-         # TLS
-         'perl-lwp-protocol-https'
-         # Telemetry
-         'perl-json-maybexs'
-         # Encryption
-         'perl-crypt-eksblowfish'
-         # JSON Web Token API
-         'nlohmann-json')
+depends=('arp-scan' 'ffmpeg' 'gsoap' 'libvncserver' 'mosquitto' 'php-apcu' 'php-fpm' 'php-gd' 'nlohmann-json' 'polkit'
+         'perl-archive-zip' 'perl-crypt-eksblowfish' 'perl-cryptx' 'perl-data-dump' 'perl-data-uuid' 'perl-date-manip' 'perl-datetime' 'perl-dbd-mysql' 'perl-device-serialport'
+         'perl-file-slurp' 'perl-html-formatter' 'perl-image-info' 'perl-io-socket-multicast' 'perl-io-socket-ssl' 'perl-json-maybexs' 'perl-libwww' 'perl-lwp-protocol-https'
+         'perl-mime-lite' 'perl-mime-tools' 'perl-net-sftp-foreign' 'perl-number-bytes-human' 'perl-php-serialization' 'perl-soap-lite' 'perl-soap-wsdl' 'perl-sys-cpu' 'perl-sys-meminfo'
+         'perl-sys-mmap' 'perl-uri-encode' 'perl-x10' 'perl-xml-libxml')
 makedepends=('cmake' 'git')
 optdepends=('mariadb'
             'apache'
@@ -42,14 +32,16 @@ optdepends=('mariadb'
             'fcgiwrap: required if using nginx'
             'spawn-fcgi: required if using nginx'
             'multiwatch: required if using nginx'
-            'zmeventnotification: machine learning-powered recognition engine & event notification server')
+            'zmeventnotification: machine learning-powered recognition engine & event notification server'
+            'wget: for probing some camera models')
+provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 backup=("etc/php/conf.d/${_pkgname}.ini")
 install=${_pkgname}.install
 source=("${pkgname}::git+https://github.com/ZoneMinder/${_pkgname}.git"
         'crud-3.2.0.tar.gz::https://github.com/FriendsOfCake/crud/archive/v3.2.0.tar.gz'
         'CakePHP-Enum-Behavior-1.0-zm.tar.gz::https://github.com/ZoneMinder/CakePHP-Enum-Behavior/archive/1.0-zm.tar.gz'
-        'RtspServer-a8781ec608d0252d4752b64fe2b199b35bcc1695.tar.gz::https://github.com/ZoneMinder/RtspServer/archive/a8781ec608d0252d4752b64fe2b199b35bcc1695.tar.gz'
+        'RtspServer-7ad670b230725ecf74b16d9a043b3420d2c96af9.tar.gz::https://github.com/ZoneMinder/RtspServer/archive/7ad670b230725ecf74b16d9a043b3420d2c96af9.tar.gz'
         'CxxUrl-eaf46c0207df24853a238d4499e7f4426d9d234c.tar.gz::https://github.com/chmike/CxxUrl/archive/eaf46c0207df24853a238d4499e7f4426d9d234c.tar.gz'
         "${_pkgname}-nginx.conf"
         "${_pkgname}-httpd.conf"
@@ -58,7 +50,7 @@ source=("${pkgname}::git+https://github.com/ZoneMinder/${_pkgname}.git"
 b2sums=('SKIP'
         'a6d2c6960515f5b3402c306eb28710d00abce19d07a38a76a841928b69573cb30608f50e7ad458dd8771bb9267e56df68c1037019abb7b5eec4d990a33f9c234'
         '7d5b18e1a7a21c967128745591870cd5bf5b380c55a62f7c465f7cf1fd718961fb392b5bc80c941bf9a9819e7c87829ca6217d19505c655ffdc859e50662659c'
-        '0ab7d385dada835906d66cf292cdbd00d657a5fe375de1a9e79f834a272a214cfb32ea7072726eaf1a3dd15036a05142ef9c98124e31c14700475a7bc6662004'
+        'd0511b628c5fc1f7463db873b238c5fe84fd501eef6b0502040d1b18ca31a9e4c760ab23f635af05e451cf705c296ad148111b76498071493117dd192f9d8325'
         'fedbb69dd0ed76b07ee8c62de116067dad392614423b5f83c5395ee5de609fedbee2eb4cca0f31dab1c5f4551a4c2ff0e3ac356c7f93f292aad8332e1ab1a0fe'
         '3886117b5471ab62a291a6d068f2bc168c1467da512a68b049a02046ab15ced1078cd96e342222ff8393858ce206ed03fe102b09db4534b97bd3b95d76c3e8cd'
         '9ce42fe44f2c3c1a1b205d36e08e0703519d3bf955c14538171f4b9eabfeae8847fda37b53bfded8e371e6765ef9ecc6a59d3a719ddc1b0acf4f486a925ed6ba'
@@ -84,7 +76,7 @@ prepare () {
     # Move third-party plugins into place
     mv ../crud-3.2.0/* web/api/app/Plugin/Crud
     mv ../CakePHP-Enum-Behavior-1.0-zm/* web/api/app/Plugin/CakePHP-Enum-Behavior
-    mv ../RtspServer-a8781ec608d0252d4752b64fe2b199b35bcc1695/* dep/RtspServer
+    mv ../RtspServer-7ad670b230725ecf74b16d9a043b3420d2c96af9/* dep/RtspServer
     mv ../CxxUrl-eaf46c0207df24853a238d4499e7f4426d9d234c/* dep/CxxUrl
 }
 
