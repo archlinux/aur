@@ -1,6 +1,6 @@
 pkgbase = rwpm-bin
 	pkgdesc = Separate RimWorld profiles, each with its own saves, settings and mod list (prebuilt release)
-	pkgver = 1.20.1
+	pkgver = 1.21.0
 	pkgrel = 1
 	url = https://github.com/keyz182/rimworld-profile-manager
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = rwpm-bin
 	optdepends = libxi: X11 input
 	optdepends = libxcb: X11 connection
 	optdepends = dbus: desktop dialogs
-	provides = rwpm=1.20.1
+	provides = rwpm=1.21.0
 	conflicts = rwpm
 	options = !strip
 	options = !debug
-	source = rwpm-1.20.1-linux-x86_64.tar.gz::https://github.com/keyz182/rimworld-profile-manager/releases/download/v1.20.1/rwpm-1.20.1-linux-x86_64.tar.gz
-	sha256sums = eda87431fe1e9018e904e1da61cf9476c68884dc04e2a11316a8c7e5351f81f8
+	source = rwpm-1.21.0-linux-x86_64.tar.gz::https://github.com/keyz182/rimworld-profile-manager/releases/download/v1.21.0/rwpm-1.21.0-linux-x86_64.tar.gz
+	sha256sums = bca08f7e4ddd8455d8a70be532a9da08b2ee394a246d86a735fb689f362a8f37
 
 pkgname = rwpm-bin
