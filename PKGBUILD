@@ -1,6 +1,6 @@
 # Maintainer: Felix Weilbach <fweilbach@proton.me>
 pkgname=puppetxr
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='OpenXR simulator runtime: simulated headset and controllers driven by keyboard and mouse'
 arch=('x86_64')
@@ -21,7 +21,7 @@ optdepends=('vulkan-icd-loader: Vulkan apps'
             'openxr: OpenXR loader for apps')
 install=$pkgname.install
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver-src.tar.gz")
-sha256sums=('e02fe72a4ab75de8ecd2aa2f85b5b4e896b0481a9b7d6ab5a54b24584060cf83')
+sha256sums=('89a203b0d1fe0c1917c530ab75e918e83d8f3710b405b2847491f1797b307774')
 
 build() {
   cmake -S "$pkgname-$pkgver-src" -B build -G Ninja \

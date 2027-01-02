@@ -1,6 +1,6 @@
 pkgbase = puppetxr
 	pkgdesc = OpenXR simulator runtime: simulated headset and controllers driven by keyboard and mouse
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/FlexW/puppetxr
 	install = puppetxr.install
@@ -22,7 +22,7 @@ pkgbase = puppetxr
 	optdepends = libxkbcommon: keyboard input on Wayland
 	optdepends = fontconfig: UI fonts
 	optdepends = openxr: OpenXR loader for apps
-	source = https://github.com/FlexW/puppetxr/releases/download/v0.3.0/puppetxr-0.3.0-src.tar.gz
-	sha256sums = e02fe72a4ab75de8ecd2aa2f85b5b4e896b0481a9b7d6ab5a54b24584060cf83
+	source = https://github.com/FlexW/puppetxr/releases/download/v0.3.1/puppetxr-0.3.1-src.tar.gz
+	sha256sums = 89a203b0d1fe0c1917c530ab75e918e83d8f3710b405b2847491f1797b307774
 
 pkgname = puppetxr
