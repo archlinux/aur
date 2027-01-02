@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-widgets-addons
 	pkgdesc = Addons to QtWidgets
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-widgets-addons
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = sonic-frameworks-widgets-addons
 	optdepends = sonic-pyside6: Python bindings
 	provides = kwidgetsaddons
 	conflicts = kwidgetsaddons
-	source = sonic-frameworks-widgets-addons-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-widgets-addons/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 23d5bc66ccadf1b599cb73543cc62d6a12f217faed3f9ac0ea45f972f2e40f33
+	source = sonic-frameworks-widgets-addons-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-widgets-addons/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 626ae79622261762bb19f1a96972d2a14bdc73477d033297c12b46d43de34a50
 
 pkgname = sonic-frameworks-widgets-addons

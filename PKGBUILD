@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-widgets-addons
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Addons to QtWidgets'
 arch=('x86_64')
@@ -32,7 +32,7 @@ provides=('kwidgetsaddons')
 conflicts=('kwidgetsaddons')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('23d5bc66ccadf1b599cb73543cc62d6a12f217faed3f9ac0ea45f972f2e40f33')
+sha256sums=('626ae79622261762bb19f1a96972d2a14bdc73477d033297c12b46d43de34a50')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
