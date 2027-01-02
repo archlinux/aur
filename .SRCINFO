@@ -27,6 +27,6 @@ pkgname = freem
 pkgname = freem-motif
 	pkgdesc = OSF/Motif programs and windows for FreeM
 	install = freem-motif.install
-	depends = freem=0.68.0-1
+	depends = freem=0.68.1-1
 	depends = openmotif
 	depends = hicolor-icon-theme
