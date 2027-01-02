@@ -288,6 +288,21 @@ def main():
     for elem in pkl_lsp_jsonrpc_classes(jar_path):
         reflection.append(elem)
 
+    # URL protocol handlers: pkl-lsp fetches external-reader modules with
+    # java.net.URL; the tracing agent never exercises that path. The
+    # --enable-url-protocols option is deprecated in GraalVM 25.6; this is
+    # its replacement.
+    for handler in (
+        "sun.net.www.protocol.http.Handler",
+        "sun.net.www.protocol.https.Handler",
+    ):
+        reflection.append(
+            {
+                "type": handler,
+                "methods": [{"name": "<init>", "parameterTypes": []}],
+            }
+        )
+
     metadata["reflection"] = reflection
 
     with open(output_json, "w") as f:

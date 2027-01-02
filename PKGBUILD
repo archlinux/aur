@@ -4,7 +4,7 @@ _pkgname=pkl-lsp
 
 pkgname=$_pkgname
 pkgver=0.10.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Language Server Protocol implementation for Pkl"
 arch=('x86_64' 'aarch64')
 url="https://github.com/apple/pkl-lsp"
@@ -30,7 +30,7 @@ source_aarch64=(
 sha512sums=('6f8b7ff802afd569154fc4fe30c5f17d8aab034ef5964a988b7da79eda753d4eedddb2a31203f6df4d48fd30191500f8b2040d7585296bc3482c001bbf574009'
             '98f6b79b778f7b0a15415bd750c3a8a097d650511cb4ec8115188e115c47053fe700f578895c097051c9bc3dfb6197c2b13a15de203273e1a3218884f86e90e8'
             'b2a669ba1b7345fc213e32d75cd47f63ff593fdb3397d4260c4fdfede2a08cc3c98e9345215e344e941659462b1176d9a76575f2e4b0fea564b9a89e1618b1ca'
-            'f05f68e26878fd56f3935ffadc42dc2a0c4e5d3c119231eaf83fa262a10fed2f3eab31d073d9ad6b1813db2c70083d43921443bbb77185fd78add53873b5f49a')
+            '18141f71a51e786314018c4c1fec1f738571193bd2f6180f5bb1b33435b8bcf666b209854159a21a5225619b6877379d7da2d92c7fb822aaaed9c99e1826a337')
 sha512sums_x86_64=('2f71b764e5d22ee5a6571ab1ece4a03df0219508b22d4701371fcefae515f829bb31a4d205f49a38c8d38ebc8f4ccc56ed4501d85de430160656872678f99453')
 sha512sums_aarch64=('ef2911a5928a5b0d39f91c51beed5c6b551d23acb6c2a20c24b96cd3a9d221d08753474d64e541b1aee6cf99c720cf9540d9c3d051f555e9da8516d6d56137d8')
 
@@ -123,7 +123,6 @@ build() {
   native-image \
     -J--enable-native-access=ALL-UNNAMED \
     -march=compatibility \
-    --enable-url-protocols=https,http \
     --enable-native-access=ALL-UNNAMED \
     -H:+ReportExceptionStackTraces \
     -H:NativeLinkerOption=-Wl,-z,relro,-z,now \
