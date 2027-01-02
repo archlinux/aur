@@ -1,6 +1,6 @@
 # Maintainer: lucinhu <lucinhu@qq.com>
 pkgname=nano-j2me
-pkgver=0.6.0
+pkgver=0.6.5
 pkgrel=1
 pkgdesc="J2ME (CLDC 1.1 / MIDP 2.0) runtime and desktop emulator client"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('sdl2' 'curl' 'zlib')
 makedepends=('cmake' 'ninja' 'python')
 optdepends=('retroarch: run the bundled libretro core')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bcc47bb6d5f27470fb9443233c4361d09d6181292d3f0d7d0cd8ced3e2635b11')
+sha256sums=('d64f408677d543b5c4cb5701e71767afebecca74155f1db8d56dd10aa5d0a673')
 
 build() {
   cmake -S "nano_j2me-$pkgver" -B build -G Ninja \
