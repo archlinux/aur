@@ -1,8 +1,8 @@
 # Maintainer: Tim Palpant <tim@palpant.us>
 
 pkgname=kadenza
-pkgver=0.4.3
-pkgrel=3
+pkgver=0.4.4
+pkgrel=1
 pkgdesc="Native Apple Music client built with Qt 6 and Kirigami"
 arch=('x86_64' 'aarch64')
 url="https://github.com/timpalpant/kadenza"
@@ -20,7 +20,7 @@ depends=(
 )
 makedepends=('cmake' 'ninja')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('2890b58a7398c8ee26e955c6072b2e846ad95875647637a16c08fa66329797b3')
+sha256sums=('4e5e78261994136939302294088d85aa0f6720fea8f4ac34484f4beaa2382e70')
 
 prepare() {
   cd "$pkgname-$pkgver"
