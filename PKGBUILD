@@ -1,6 +1,6 @@
 # Maintainer: Aarav Maloo <aaravmaloo06@gmail.com>
 pkgname=blob-bin
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="A minimal note manager that stays out of your way."
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('blob')
 source_x86_64=("https://github.com/aaravmaloo/blob/releases/download/v${pkgver}/blob-linux-amd64")
 source_aarch64=("https://github.com/aaravmaloo/blob/releases/download/v${pkgver}/blob-linux-arm64")
 
-sha256sums_x86_64=('ed820c1364441b71081ba7f04da30c27ee73287cabe803f251fa26912883130d')
-sha256sums_aarch64=('819f15ee00608b6a02dfa3386436efd4ed8563320c539ce0b39d018e208af655')
+sha256sums_x86_64=('d2783481bcbdfcaac33b8f886eda7d34f72925410cfc089a2b8a03c8dd456b8f')
+sha256sums_aarch64=('c36d89ecafabae40b8d540485283f9e81292a9df9b27bdf4eac4f71117e418fa')
 
 package() {
     if [ "$CARCH" = "x86_64" ]; then
