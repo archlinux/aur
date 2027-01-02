@@ -2,7 +2,7 @@
 # The newest MHGURecomp build, pre-releases included; a bot publishes each one here within about 2 hours. Installs
 # beside mhgurecomp-bin (own program folder, command and menu entry) and shares its player folder.
 pkgname=mhgurecomp-prerelease-bin
-pkgver=0.25.4
+pkgver=0.25.6
 pkgrel=1
 pkgdesc='Native PC port of Monster Hunter Generations Ultimate, newest build including pre-releases (needs your own 1.4.0 game files)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=("mhgurecomp-$pkgver.tar.gz::$url/releases/download/$pkgver/Linux-MHGURec
         "mhgurecomp-$pkgver.png::https://raw.githubusercontent.com/morerokk/MHGURecomp/$pkgver/extras/icon/mhgurecomp-128.png"
         'mhgurecomp-prerelease.sh'
         'mhgurecomp-prerelease.desktop')
-sha256sums=('c979e2230c90095e4ef1d8f8d5f6f42b34fb405c9602e6ed474c6bc5c1e03d4b'
+sha256sums=('6db7a0ec5245145653ee3fa52432824a2528e9c8a8ed278d079f63cf4e755d82'
             '1c9c8316f2e7a4de691d2fc2d4fe3e5d756c535686217bbbb764ee8e39a077cd'
             '803c999b72cca0be3b277aee8fd533665199a8f220f8df7cd1d78aa2bb296259'
             'e7d6f2ab17397eefbc3a73b7b7e96dc43bde305a8ab2bdc32fd1f2910180c328')
