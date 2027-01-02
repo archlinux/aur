@@ -1,0 +1,13 @@
+pkgbase = cmdutils
+	pkgdesc = A fast, zero-bloat CLI utility toolbox, written in Rust.
+	pkgver = 0.0.3
+	pkgrel = 1
+	url = https://github.com/aaravmaloo/cmdutils
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	provides = cmdutils
+	source = cmdutils-0.0.3.tgz::https://github.com/aaravmaloo/cmdutils/archive/v0.0.3.tar.gz
+	sha256sums = 823c8d923111797a3652b597899ac62a8b7e2c33f7de12d5c4126befbf85e7e7
+
+pkgname = cmdutils

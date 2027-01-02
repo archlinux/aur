@@ -1,0 +1,5 @@
+[cmdutils]
+source = "github"
+github = "aaravmaloo/cmdutils"
+use_latest_release = true
+prefix = "v"
