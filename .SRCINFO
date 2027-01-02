@@ -1,0 +1,30 @@
+pkgbase = verge-bin
+	pkgdesc = Desktop proxy client with Mihomo and Verge Tap
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/zzzgydi/verge
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = fontconfig
+	depends = glibc>=2.39
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = libnotify: desktop notifications via notify-send
+	optdepends = polkit: install the privileged helper for TUN mode
+	optdepends = xdg-utils: open external links
+	provides = verge=0.2.0
+	conflicts = verge
+	options = !strip
+	options = !debug
+	source_x86_64 = verge-0.2.0-x86_64.tar.zst::https://github.com/zzzgydi/verge/releases/download/v0.2.0/Verge-linux-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = baf776f63528d5945252bb0b54b901e686ed730279c93fa6dc3665269538cf48
+	source_aarch64 = verge-0.2.0-aarch64.tar.zst::https://github.com/zzzgydi/verge/releases/download/v0.2.0/Verge-linux-arm64.pkg.tar.zst
+	sha256sums_aarch64 = 5daee14d72d19a97b7b5f203939b02f304e7fcf887fe2bc7b36528f81ebc5acf
+
+pkgname = verge-bin
