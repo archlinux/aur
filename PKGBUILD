@@ -1,19 +1,19 @@
 # Maintainer: Jakob Gahde <j5lx@fmail.co.uk>
 
 pkgname=perl-net-caldavtalk
-pkgver=0.12
+pkgver=0.19
 pkgrel=1
 pkgdesc="Module to talk CalDAV and give a JSON interface to the data"
 arch=('any')
 url="https://metacpan.org/dist/Net-CalDAVTalk"
-license=('Artistic2.0')
+license=('GPL-1.0-or-later OR Artistic-1.0-Perl')
 depends=('perl' 'perl-data-ical-timezone' 'perl-datetime-format-ical'
          'perl-datetime-format-iso8601' 'perl-datetime-timezone' 'perl-json'
          'perl-json-xs' 'perl-mime-types' 'perl-net-davtalk'
-         'perl-text-levenshteinxs' 'perl-text-vcardfast')
-checkdepends=('perl-test-pod' 'perl-test-pod-coverage')
-source=("https://www.cpan.org/modules/by-module/Net/Net-CalDAVTalk-${pkgver}.tar.gz")
-sha512sums=('29ec639a27f20e6573b0701b963ec851606a0a5eb612619d5640f280200885665fc73dcdcc14096f2e4336f360402e9f5b95c1e425d58c3ae388b77e765c45f8')
+         'perl-text-jscalendar' 'perl-text-levenshteinxs' 'perl-text-vcardfast')
+checkdepends=('perl-test-pod')
+source=("https://www.cpan.org/modules/by-module/Net/BRONG/Net-CalDAVTalk-${pkgver}.tar.gz")
+sha512sums=('37302b0a60e8fccf8b1e9c08ed3e4d10d245f8164b96d03adee29a2d74bb0c3cc4800c9896ab40433cbbe1d3e9704d7c5da715ff778d17a0fdfd34302edc79e0')
 
 build() {
   cd "${srcdir}/Net-CalDAVTalk-${pkgver}"

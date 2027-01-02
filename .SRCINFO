@@ -1,12 +1,11 @@
 pkgbase = perl-net-caldavtalk
 	pkgdesc = Module to talk CalDAV and give a JSON interface to the data
-	pkgver = 0.12
+	pkgver = 0.19
 	pkgrel = 1
 	url = https://metacpan.org/dist/Net-CalDAVTalk
 	arch = any
-	license = Artistic2.0
+	license = GPL-1.0-or-later OR Artistic-1.0-Perl
 	checkdepends = perl-test-pod
-	checkdepends = perl-test-pod-coverage
 	depends = perl
 	depends = perl-data-ical-timezone
 	depends = perl-datetime-format-ical
@@ -16,9 +15,10 @@ pkgbase = perl-net-caldavtalk
 	depends = perl-json-xs
 	depends = perl-mime-types
 	depends = perl-net-davtalk
+	depends = perl-text-jscalendar
 	depends = perl-text-levenshteinxs
 	depends = perl-text-vcardfast
-	source = https://www.cpan.org/modules/by-module/Net/Net-CalDAVTalk-0.12.tar.gz
-	sha512sums = 29ec639a27f20e6573b0701b963ec851606a0a5eb612619d5640f280200885665fc73dcdcc14096f2e4336f360402e9f5b95c1e425d58c3ae388b77e765c45f8
+	source = https://www.cpan.org/modules/by-module/Net/BRONG/Net-CalDAVTalk-0.19.tar.gz
+	sha512sums = 37302b0a60e8fccf8b1e9c08ed3e4d10d245f8164b96d03adee29a2d74bb0c3cc4800c9896ab40433cbbe1d3e9704d7c5da715ff778d17a0fdfd34302edc79e0
 
 pkgname = perl-net-caldavtalk
