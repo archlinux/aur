@@ -2,7 +2,7 @@
 
 pkgname=sonic-silver-sddm
 pkgver=1.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Sonic Silver SDDM Theme"
 arch=('any')
 url='https://github.com/Sonic-DE/sonic-silver-sddm'
