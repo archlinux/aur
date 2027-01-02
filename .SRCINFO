@@ -1,7 +1,7 @@
 pkgbase = sonic-qt-accounts-library
 	pkgdesc = Qt-based client library for accessing the online accounts database
 	pkgver = 1.17.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Sonic-DE/sonic-qt-accounts-library
 	arch = x86_64
 	groups = sonicde

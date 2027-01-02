@@ -6,7 +6,7 @@
 pkgname=sonic-qt-accounts-library
 pkgdesc='Qt-based client library for accessing the online accounts database'
 pkgver=1.17.2
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-qt-accounts-library'
 license=('LGPL-2.1-only')
