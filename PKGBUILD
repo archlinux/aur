@@ -1,6 +1,6 @@
 # Maintainer: Tim Palpant <tim@palpant.us>
 pkgname=kvault
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="Unofficial native Kirigami client for Bitwarden servers"
 arch=('x86_64' 'aarch64')
@@ -35,7 +35,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgv
 # from kvault-$pkgver.tar.gz.sha256 in the release; the release workflow prints
 # the line to paste. An unreplaced placeholder fails the build, which is the
 # point -- a wrong hash must stop the build, not be waved through.
-sha256sums=('4bb01e4c9f47ca9ab03444e960698eca312c3eff15fbd053bd088c84ff81b333')
+sha256sums=('6d1ba68cd50e10a4fe20ecdb0f248dc6fa712ac614b23a93f9d107d3e7ace425')
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
