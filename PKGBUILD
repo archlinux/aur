@@ -1,7 +1,7 @@
 # Maintainer: Tomasz Cebula <tomasz.cebula@gmail.com>
 
 pkgname=nft-blackhole
-pkgver=1.5.0
+pkgver=1.5.1
 pkgrel=1
 pkgdesc='Script / Daemon to blocking IP in nftables by country and black lists'
 arch=('any')
@@ -11,7 +11,7 @@ depends=('nftables' 'python-yaml')
 backup=('etc/nft-blackhole/config.yaml')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tomasz-c/${pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('3ba0849135bbcce0a078759cedd316a2a091363b278065b832cdccd461476922')
+sha256sums=('ddb40c11d8e2218073aee364a19e19b06fe18f90865ebfa849d14a8a4fcdbaea')
 
 package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
