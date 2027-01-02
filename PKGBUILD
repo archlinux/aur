@@ -2,12 +2,12 @@
 
 pkgname=acemusic-v1-flash-bin
 pkgver=0.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc='ACE Music V1 Flash: text to whole songs on your own computer (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/ACE-Music/ACE-Music-V1-Flash'
 license=('Apache-2.0')
-depends=('glibc' 'gcc-libs' 'hicolor-icon-theme' 'xdg-utils')
+depends=('glibc' 'gcc-libs' 'hicolor-icon-theme' 'libnotify' 'xdg-utils')
 # Keep the upstream binary byte-for-byte: no strip, no debug subpackage.
 options=('!strip' '!debug')
 provides=('acemusic')
@@ -28,14 +28,21 @@ package() {
   install -Dm755 "$srcdir/acemusic" "$pkgdir/usr/bin/acemusic"
 
   # Launcher for the desktop entry: starts the resident service (waiting for it
-  # to be ready, reusing one that is already running) and opens the web app.
+  # to be ready, reusing one that is already running) and opens its web app at
+  # http://127.0.0.1:23765. On failure a desktop notification shows why
+  # instead of silently doing nothing.
   install -Dm644 /dev/stdin "$pkgdir/usr/bin/acemusic-launcher" <<'EOF'
 #!/usr/bin/env sh
 # ACE Music V1 Flash: start the resident service and open its web app.
-set -eu
+log="${TMPDIR:-/tmp}/acemusic-launcher.log"
+notify() { command -v notify-send >/dev/null 2>&1 && notify-send -a acemusic "$1" "$2" 2>/dev/null || true; }
 url='http://127.0.0.1:23765'
-command -v acemusic >/dev/null 2>&1 || exit 1
-acemusic service start >/dev/null 2>&1
+command -v acemusic >/dev/null 2>&1 || { notify 'ACE Music' 'acemusic: command not found'; exit 1; }
+if ! acemusic service start >"$log" 2>&1; then
+  msg="$(tail -n 3 "$log" 2>/dev/null | tr '\n' ' ')"
+  notify -u critical 'ACE Music: could not start the service' "$msg"
+  exit 1
+fi
 exec xdg-open "$url"
 EOF
   chmod 755 "$pkgdir/usr/bin/acemusic-launcher"
