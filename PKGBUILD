@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="TUI browser and command launcher for local services"
 
-pkgver=0.3.13
+pkgver=0.3.14
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('d8e6ebb2ae079c9ab11219c17f1e07d43e6c4a985a9794a92bf6fbec8a6e8a25')
-sha256sums_aarch64=('73c9b987acd9e03e1653480999d94c5540a4efe5f11f7edf7c35e3840c5a6f7c')
+sha256sums_x86_64=('ce3af816da5e7b32b0aafdb02f6381975a425933aa6298337a5dbc7917fb60e0')
+sha256sums_aarch64=('3ca39af984d57868d406b3098f3452143cdcf98fadc45dc0911ba424e6a056b7')
 
 
 case ${CARCH} in
