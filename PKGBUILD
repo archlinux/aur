@@ -3,19 +3,19 @@
 _reponame="Agent2API"
 pkgbase="${_reponame,,}"
 pkgname=("${pkgbase}-server" "${pkgbase}-desktop")
-pkgver=3.8.0
-pkgrel=2
+pkgver=3.8.1
+pkgrel=1
 pkgdesc="Local AI routing gateway with Agent client takeover"
 arch=('x86_64' 'aarch64')
 url="https://github.com/aimod-cc/${_reponame}"
-license=('AGPL-3.0-only')
+license=("AGPL-3.0-only")
 makedepends=('cargo' 'gtk3' 'libayatana-appindicator' 'librsvg' 'openssl' 'webkit2gtk-4.1' 'xdotool')
 source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "${pkgbase}.service"
         "${pkgbase}-user.service"
         "${pkgbase}.sysusers"
         "${pkgbase}.desktop")
-sha256sums=('799d4dba3dde790e90c345c7b4ce24c0fecf01899634542a68fe51d8c2215365'
+sha256sums=('5184e5f6e5f39e7e50441bc2f0f11f21e768bc0caa3d26e6dca61b7f7a1efd2b'
             '0bb2bbc05c3b00e3d81aa390bda22abce45f18ba4588660a65674a9a4b1c6076'
             '5fef97ef316fc2881328735180fc99e18d23dd0e5948cc8d75b107f2c0e748ce'
             '486d304a714cc0770781265c53264f6d5b1aba269dfd43855e63968db35dd2a2'
@@ -51,7 +51,6 @@ package_agent2api-server() {
     install -Dm644 "../${pkgbase}.sysusers"     "${pkgdir}/usr/lib/sysusers.d/${pkgbase}.conf"
     install -Dm644 "../${pkgbase}.env"          "${pkgdir}/etc/conf.d/${pkgbase}"
     install -Dm644 "../${pkgbase}-user.env"     "${pkgdir}/usr/share/doc/${pkgbase}/agent2api.env.example"
-    install -Dm644 LICENSE                      "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
     install -Dm644 licenses/magpie-MIT          "${pkgdir}/usr/share/licenses/${pkgname}/vendor/magpie-MIT"
     install -Dm644 licenses/ICONS_SOURCE.json   "${pkgdir}/usr/share/licenses/${pkgname}/vendor/ICONS_SOURCE.json"
     install -Dm644 README.md                    "${pkgdir}/usr/share/doc/${pkgname}/README.md"
@@ -72,7 +71,6 @@ package_agent2api-desktop() {
     install -Dm644 "desktop-tauri/src-tauri/icons/128x128.png"    "${pkgdir}/usr/share/icons/hicolor/128x128/apps/${pkgbase}.png"
     install -Dm644 "desktop-tauri/src-tauri/icons/128x128@2x.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${pkgbase}.png"
     install -Dm644 "desktop-tauri/src-tauri/icons/icon.png"       "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgbase}.png"
-    install -Dm644 LICENSE                                        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
     install -Dm644 licenses/magpie-MIT                            "${pkgdir}/usr/share/licenses/${pkgname}/vendor/magpie-MIT"
     install -Dm644 licenses/ICONS_SOURCE.json                     "${pkgdir}/usr/share/licenses/${pkgname}/vendor/ICONS_SOURCE.json"
     install -Dm644 README.md                                      "${pkgdir}/usr/share/doc/${pkgname}/README.md"
