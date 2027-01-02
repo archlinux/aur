@@ -1,6 +1,6 @@
 pkgbase = zanadir-bin
 	pkgdesc = CI/CD security tool that finds missing pipeline security checks
-	pkgver = 0.34.0
+	pkgver = 0.35.0
 	pkgrel = 1
 	url = https://github.com/MustacheCase/zanadir
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = zanadir-bin
 	provides = zanadir
 	conflicts = zanadir
 	options = !debug
-	source_x86_64 = zanadir-bin-0.34.0-x86_64.tar.gz::https://github.com/MustacheCase/zanadir/releases/download/0.34.0/zanadir_0.34.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = bccf2b544a6e6766f5152402ec555e77ec8fcc789c21542f59e236bace546bf6
-	source_aarch64 = zanadir-bin-0.34.0-aarch64.tar.gz::https://github.com/MustacheCase/zanadir/releases/download/0.34.0/zanadir_0.34.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 7e94e5a58e4a0b5d755264cc989158f960271b243982cb3a72d30955d7697d2e
+	source_x86_64 = zanadir-bin-0.35.0-x86_64.tar.gz::https://github.com/MustacheCase/zanadir/releases/download/0.35.0/zanadir_0.35.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2f14c9357487c85894857683765927142aaf779a7c4c140eee7f74c7da2a6460
+	source_aarch64 = zanadir-bin-0.35.0-aarch64.tar.gz::https://github.com/MustacheCase/zanadir/releases/download/0.35.0/zanadir_0.35.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 20dcb53a57fedaa30874f020fb196a234f9a056df4ec87bd6977f44c36d36586
 
 pkgname = zanadir-bin
