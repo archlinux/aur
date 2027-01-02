@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-cs
 	pkgdesc = Czech language pack for Firefox Nightly
-	pkgver = 164.0a1.20270101.095048
+	pkgver = 164.0a1.20270101.213945
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-cs
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-cs-164.0a1.20270101.095048.xpi
-	source = firefox-nightly-i18n-cs-164.0a1.20270101.095048.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.cs.langpack.xpi
-	sha256sums = 44ed17c91e4c76fe631c8885a60966d294319a0c8691280c089dc863d017aeb3
+	noextract = firefox-nightly-i18n-cs-164.0a1.20270101.213945.xpi
+	source = firefox-nightly-i18n-cs-164.0a1.20270101.213945.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.cs.langpack.xpi
+	sha256sums = 3c615908a7dae1371f22f3897c8de8736a40d2a21807bdc7abfb8f3e2ca85280
 
 pkgname = firefox-nightly-i18n-cs
