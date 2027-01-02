@@ -1,19 +1,19 @@
 pkgbase = engram-bin
 	pkgdesc = Persistent memory system for AI coding agents - SQLite + FTS5 with MCP server, HTTP API, CLI, and TUI
-	pkgver = 3.10.0
+	pkgver = 3.11.0
 	pkgrel = 1
 	url = https://github.com/Gentleman-Programming/engram
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = engram=3.10.0
+	provides = engram=3.11.0
 	conflicts = engram
 	options = !debug
-	source = LICENSE-3.10.0::https://raw.githubusercontent.com/Gentleman-Programming/engram/v3.10.0/LICENSE
+	source = LICENSE-3.11.0::https://raw.githubusercontent.com/Gentleman-Programming/engram/v3.11.0/LICENSE
 	sha256sums = 09608597ddda4e5f9033ac407a0d401986d96376c47f6d46789ca38db672dc15
-	source_x86_64 = engram-3.10.0-linux-amd64.tar.gz::https://github.com/Gentleman-Programming/engram/releases/download/v3.10.0/engram_3.10.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 12ea7c2661fa2ce9b04e7efa01a5c1ad710ec3792eea191a520a18b5f8cc2d2d
-	source_aarch64 = engram-3.10.0-linux-arm64.tar.gz::https://github.com/Gentleman-Programming/engram/releases/download/v3.10.0/engram_3.10.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 3580e5cd141ecb6b878f0fa43ff722e933bfb2c0eb9532bd685eef96df321ea2
+	source_x86_64 = engram-3.11.0-linux-amd64.tar.gz::https://github.com/Gentleman-Programming/engram/releases/download/v3.11.0/engram_3.11.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = c4e256c34da6d97811bd5e725eeec620ce0c11e2e0876f31df782faf3c307be1
+	source_aarch64 = engram-3.11.0-linux-arm64.tar.gz::https://github.com/Gentleman-Programming/engram/releases/download/v3.11.0/engram_3.11.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 40f5eab48416a63ee527bc83d55508cf8546e0024844802a624d394e4e4b3c45
 
 pkgname = engram-bin
