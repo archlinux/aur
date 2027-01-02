@@ -39,12 +39,12 @@ optdepends=(
   'vulkan-driver: GPU-accelerated rendering'
   'xdg-desktop-portal: native file dialogs'
   'xdg-utils: open files and links in the default application'
-  'alsa-lib: voice input via ALSA'
-  'libpulse: voice input via PulseAudio or PipeWire'
+  'libpulse: voice input and conversations via PulseAudio or PipeWire'
+  'alsa-utils: voice input and conversations via ALSA'
   'ffmpeg: speech playback in all formats'
   'gst-plugins-good: video previews'
   'gst-libav: H.264 and AAC video previews'
-  'libheif: HEIC image previews'
+  'dav1d: AVIF images'
 )
 provides=("codenomad=$pkgver")
 conflicts=('codenomad')
@@ -55,6 +55,7 @@ source=(
   "$pkgname-$pkgver.svg::$url/raw/v$pkgver/images/CodeNomad-Icon.svg"
   "$pkgname-$pkgver-manifest.json::$url/releases/download/v$pkgver/latest-rune.json"
   'inter-4.1-LICENSE.txt::https://github.com/rsms/inter/raw/v4.1/LICENSE.txt'
+  'ibm-plex-6.4.0-LICENSE.txt::https://github.com/IBM/plex/raw/v6.4.0/LICENSE.txt'
   'codenomad.desktop'
 )
 source_x86_64=("$url/releases/download/v$pkgver/CodeNomad-linux-x64-$pkgver.AppImage")
@@ -64,7 +65,8 @@ sha256sums=('8058eaf3e917768ea202d0b8e742d7b9b46d594ebbeaf478e589a77da3118990'
             'dd38a0009f67f969e35b78750140f2ca9b4499dd4fc4c0e4d95b81f194ce3a37'
             'fe42968ffc377ebfbe149a1b83608bbc5bb3c6374e6b64501c082e16179e5fbe'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
-            '05adb01a24c6f579ebc64d5764179ab7967198f359ff327f8a44239f5833417b')
+            '7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da'
+            '73757e33f405d22b78f890a06adfcec0652165fa800615d64521470ca9cc7eb3')
 sha256sums_x86_64=('4a67cde2abcef745b630e34356ff72e330058db2b47f445f2907d115f52316e5')
 sha256sums_aarch64=('3af1e0948b58df2b78048bbd0ed4e032c1e7dd74a1a5c7053a9550145369a56a')
 
@@ -101,4 +103,6 @@ package() {
   install -Dm644 "$pkgname-$pkgver-THIRD_PARTY_NOTICES.md" \
     "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
   install -Dm644 inter-4.1-LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/Inter-LICENSE.txt"
+  install -Dm644 ibm-plex-6.4.0-LICENSE.txt \
+    "$pkgdir/usr/share/licenses/$pkgname/IBM-Plex-LICENSE.txt"
 }

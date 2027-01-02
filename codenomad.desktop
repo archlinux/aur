@@ -10,3 +10,8 @@ Categories=Development;IDE;
 Keywords=opencode;ai;agent;coding;assistant;
 StartupNotify=true
 StartupWMClass=codenomad
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=codenomad --new-window
