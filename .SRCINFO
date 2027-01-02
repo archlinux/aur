@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-notifications
 	pkgdesc = Abstraction for system notifications
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-notifications
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = sonic-frameworks-notifications
 	optdepends = sonic-pyside6: Python bindings
 	provides = knotifications
 	conflicts = knotifications
-	source = sonic-frameworks-notifications-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-notifications/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 1d10c4fa7079dfbb41eb69e963c521c7c24e2cb82ebc94154c2c81623251e9a8
+	source = sonic-frameworks-notifications-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-notifications/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = ef2743cee93cb9114b268c24930afe0ea0378f11b5fe5e39627fa77985e995d0
 
 pkgname = sonic-frameworks-notifications
