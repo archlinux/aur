@@ -1,6 +1,6 @@
 pkgbase = obar-bin
 	pkgdesc = Lightweight native Go Wayland status bar with interactive cards, notifications, and OSD
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/vyrx-dev/obar
 	license = MIT
@@ -21,7 +21,7 @@ pkgbase = obar-bin
 	conflicts = obar
 	provides = obar
 	arch = x86_64
-	source_x86_64 = obar-bin_0.1.1_x86_64.tar.gz::https://github.com/vyrx-dev/obar/releases/download/v0.1.1/obar_0.1.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 53e10fe35366a591e3a65f503fe0d0887c41e8c3870b0c4cb60fdab6f39d1ebc
+	source_x86_64 = obar-bin_0.1.2_x86_64.tar.gz::https://github.com/vyrx-dev/obar/releases/download/v0.1.2/obar_0.1.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 05de8390855edbf288b2e3cc088dd7bad8e01edb622135cc49804ad8442f3a78
 	
 pkgname = obar-bin
