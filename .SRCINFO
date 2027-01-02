@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-status-notification
 	pkgdesc = Implementation of Status Notifier Items
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-status-notification
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = sonic-frameworks-status-notification
 	optdepends = sonic-pyside6: Python bindings
 	provides = kstatusnotifieritem
 	conflicts = kstatusnotifieritem
-	source = sonic-frameworks-status-notification-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-status-notification/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 6ea0443ea0fd30b9cd5a1f948461071d19b0b4d5b18bf86aa38a8ff4e85762ea
+	source = sonic-frameworks-status-notification-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-status-notification/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 81b88f37442155a326b5f50538534afb2982d3d6f8822e4f056583965ba53267
 
 pkgname = sonic-frameworks-status-notification
