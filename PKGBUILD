@@ -2,7 +2,7 @@
 # Contributor: davedatum <ask at davedatum dot com>
 
 pkgname=rats-search-git
-pkgver=2.3.6.r1.g826b2bd
+pkgver=2.3.8.r2.g4e6fce6
 pkgrel=1
 pkgdesc="BitTorrent P2P search engine with an integrated torrent client"
 arch=('x86_64')
@@ -35,12 +35,14 @@ _manticore_license_commit=9d4cd4df2d8a3758099dd77009394003f809c615
 source=(
   "$pkgname::git+$url.git"
   "librats::git+https://github.com/librats/librats.git"
+  "libdegitx::git+https://github.com/DEgITx/libdegitx.git"
   "manticore-binary::git+https://github.com/DEgITx/manticore-binary.git"
   "manticore-LICENSE::https://raw.githubusercontent.com/manticoresoftware/manticoresearch/$_manticore_license_commit/LICENSE"
   "rats-search-git.desktop"
   "0001-disable-startup-update-check.patch"
 )
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP'
             'SKIP'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
@@ -75,8 +77,8 @@ build() {
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DRATS_SEARCH_BUILD_TESTS=ON \
-    -DRATS_SEARCH_USE_SYSTEM_LIBRATS=OFF
-
+    -DRATS_SEARCH_USE_SYSTEM_LIBRATS=OFF \
+    -DRATS_DEGITX_SOURCE_DIR="$srcdir/libdegitx"
   cmake --build "$srcdir/build"
 }
 
