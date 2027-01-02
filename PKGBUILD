@@ -1,13 +1,13 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 pkgname=rossat-swarm-bin
 _pkgname=rossat-swarm
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Open re-implementation of ROCCAT Swarm (GUI, CLI, library) for the Kone AIMO Remastered"
 arch=('x86_64')
 url="https://github.com/TheElevatedOne/rossat-swarm"
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'hidapi' 'gtk3' 'glib2' 'cairo' 'gdk-pixbuf2' 'libayatana-appindicator')
+depends=('glibc' 'libgcc' 'libstdc++' 'hidapi' 'gtk3' 'glib2' 'cairo' 'gdk-pixbuf2' 'libayatana-appindicator')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-git")
 install="${_pkgname}.install"

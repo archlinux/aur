@@ -1,13 +1,14 @@
 pkgbase = rossat-swarm-bin
 	pkgdesc = Open re-implementation of ROCCAT Swarm (GUI, CLI, library) for the Kone AIMO Remastered
 	pkgver = 1.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/TheElevatedOne/rossat-swarm
 	install = rossat-swarm.install
 	arch = x86_64
 	license = GPL-3.0-only
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = hidapi
 	depends = gtk3
 	depends = glib2
