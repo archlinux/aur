@@ -8,7 +8,7 @@
 
 _pack=datatypes
 pkgname=octave-$_pack
-pkgver=1.6.3
+pkgver=1.6.4
 pkgrel=1
 pkgdesc="Extra data types for GNU Octave"
 arch=(any)
@@ -24,7 +24,7 @@ install=$pkgname.install
 _archive=$_pack-$pkgver.tar.gz
 source=("https://github.com/pr0m1th3as/$_pack/releases/download/release-$pkgver/$_pack-$pkgver.tar.gz")
 noextract=("$_archive")
-sha256sums=('08ef9fedda2e637108e92d654c9cc2ede19e595a633c230804eb39c987291b87')
+sha256sums=('7726b02ed0ba93f77742597c5201f1f969b111641927bce542e45b78cc9b84c3')
 
 _octave_run() {
 	octave --no-history --no-init-file --no-window-system -q -f --eval "$*"

@@ -1,6 +1,6 @@
 pkgbase = octave-datatypes
 	pkgdesc = Extra data types for GNU Octave
-	pkgver = 1.6.3
+	pkgver = 1.6.4
 	pkgrel = 1
 	url = https://gnu-octave.github.io/packages/datatypes/
 	install = octave-datatypes.install
@@ -8,8 +8,8 @@ pkgbase = octave-datatypes
 	groups = octave-forge
 	license = GPL-3.0-or-later
 	depends = octave>=11.1.0
-	noextract = datatypes-1.6.3.tar.gz
-	source = https://github.com/pr0m1th3as/datatypes/releases/download/release-1.6.3/datatypes-1.6.3.tar.gz
-	sha256sums = 08ef9fedda2e637108e92d654c9cc2ede19e595a633c230804eb39c987291b87
+	noextract = datatypes-1.6.4.tar.gz
+	source = https://github.com/pr0m1th3as/datatypes/releases/download/release-1.6.4/datatypes-1.6.4.tar.gz
+	sha256sums = 7726b02ed0ba93f77742597c5201f1f969b111641927bce542e45b78cc9b84c3
 
 pkgname = octave-datatypes
