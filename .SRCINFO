@@ -1,7 +1,7 @@
 pkgbase = videofm-bin
-	pkgdesc = Listen to Bilibili and YouTube videos, with playlists, favorites and a command line
-	pkgver = 0.2.0
-	pkgrel = 2
+	pkgdesc = Listen to Bilibili and YouTube videos and Bilibili live streams, with playlists, favorites and a command line
+	pkgver = 0.3.0
+	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/videofm
 	arch = x86_64
 	license = MIT
@@ -28,11 +28,11 @@ pkgbase = videofm-bin
 	optdepends = libxcursor: run under X11
 	optdepends = libxi: run under X11
 	optdepends = libxkbcommon-x11: run under X11
-	provides = videofm=0.2.0
+	provides = videofm=0.3.0
 	conflicts = videofm
 	options = !strip
 	options = !debug
-	source = https://github.com/SHORiN-KiWATA/videofm/releases/download/v0.2.0/videofm-0.2.0-linux-x86_64.tar.gz
-	sha256sums = 3f8131e8c9b836cf202cc91a0dcba934a46fd921c43f7d007bb921cf9df4aba3
+	source = https://github.com/SHORiN-KiWATA/videofm/releases/download/v0.3.0/videofm-0.3.0-linux-x86_64.tar.gz
+	sha256sums = d76b6e5ef4f98d3a31a979ad575c78b75a0bf5c3b8c40ac77b072ed2dbba6e65
 
 pkgname = videofm-bin
