@@ -1,7 +1,7 @@
 pkgbase = sonic-frameworks-quick-ui-addons
 	pkgdesc = Add-ons for the Sonic Quick UI framework
 	pkgver = 1.13.1
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/Sonic-DE/sonic-frameworks-quick-ui-addons
 	arch = x86_64
 	groups = sonicde-frameworks
