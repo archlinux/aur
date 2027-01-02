@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-terminal
-pkgver=26.08.2
+pkgver=26.12.0
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-terminal'
@@ -20,6 +20,7 @@ depends=(
 	'libstdc++'
 	'libxkbcommon'
 	'qt6-base'
+	'qt6-declarative'
 	'qt6-multimedia'
 	'sh'
 	'sonic-frameworks-addons-downloader'
@@ -33,10 +34,15 @@ depends=(
 	'sonic-frameworks-icon-themes'
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
+	'sonic-frameworks-ipc'
 	'sonic-frameworks-keybind'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-notification-settings'
 	'sonic-frameworks-notifications'
 	'sonic-frameworks-pseudo-terminal'
+	'sonic-frameworks-qml-bridge'
+	'sonic-frameworks-quick-desktop-style'
+	'sonic-frameworks-quick-ui'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-settings-ui'
 	'sonic-frameworks-text-widgets'
@@ -49,7 +55,7 @@ makedepends=(
 	'sonic-frameworks-cmake-modules'
 	'sonic-frameworks-doctools'
 )
-optdepends=('keditbookmarks: to manage bookmarks')
+optdepends=('sonic-frameworks-bookmarks-edit: to manage bookmarks')
 provides=('konsole')
 conflicts=('konsole')
 groups=(
@@ -57,7 +63,7 @@ groups=(
 	'sonicde-utilities'
 )
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f07a6ae2b1e0320d59e4c555c72a45143d2b00654344aaab3d39d11188f1caf2')
+sha256sums=('703fd5ab5e1ce33d2c11d2f6e8b14ef5964d8b5e04c36de117d211dfe53eed99')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
