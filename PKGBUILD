@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Process manager for AI agents"
 
-pkgver=4.0.1
+pkgver=4.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('9d4693bdce3ca751b0961ec94435c9fe62917942abb616d1728c355358b918a9')
-sha256sums_aarch64=('385992c9d420cfc6bfac28c9e05e646049f3950b6786909a8d8809497f62ddcc')
+sha256sums_x86_64=('3fb3a353071d7fb32bd8fb57f86c495974025b5292b332438759fb2245ded840')
+sha256sums_aarch64=('67d4827bc375c49cbb5597bb0efceca9dbdbdd128b780f9ed32206606d8789c4')
 
 
 package() {
