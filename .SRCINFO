@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-open-collab
 	pkgdesc = Qt library that implements the Open Collaboration Services API
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-open-collab
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = sonic-frameworks-open-collab
 	depends = qt6-base
 	provides = attica
 	conflicts = attica
-	source = sonic-frameworks-open-collab-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-open-collab/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = b28dc33af4dbb035beb7fcf73f0fd427cb1768e2cd4fe29fa9c4dbb769c259b9
+	source = sonic-frameworks-open-collab-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-open-collab/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 39e5a3e17ea99bc0c9423eb724fce2819291077efb54cb95edb5b22117ea4a2b
 
 pkgname = sonic-frameworks-open-collab

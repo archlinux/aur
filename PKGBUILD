@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-open-collab
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 arch=('x86_64')
 pkgdesc='Qt library that implements the Open Collaboration Services API'
@@ -27,7 +27,7 @@ provides=('attica')
 conflicts=('attica')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('b28dc33af4dbb035beb7fcf73f0fd427cb1768e2cd4fe29fa9c4dbb769c259b9')
+sha256sums=('39e5a3e17ea99bc0c9423eb724fce2819291077efb54cb95edb5b22117ea4a2b')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
