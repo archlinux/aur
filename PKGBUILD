@@ -1,9 +1,9 @@
 # Maintainer: lucas007 <lucaszhou007@163.com>
 _pkg_groupname="mozhi"
-_commit_hash='568fc377b431960976ccb39fb8693ee5d419068b'
+_commit_hash='068451c6aab2f6ff66dab1d76264908cca7f9afe'
 pkgname="mozhi-git"
-pkgver=r270.568fc37
-pkgrel=2
+pkgver=r274.068451c
+pkgrel=1
 provides=('mozhi')
 conflicts=('mozhi' 'mozhi-bin')
 pkgdesc="Alternative frontend for multiple translation engines, a maintained fork‑rewrite of SimplyTranslate‑Web with API, webapp and CLI support"
