@@ -1,0 +1,15 @@
+pkgbase = ttf-maplemono-normal-nl
+	pkgdesc = Maple Mono Normal NL monospace font (normal, no ligatures, static TTF)
+	pkgver = 8.1
+	pkgrel = 1
+	url = https://github.com/subframe7536/maple-font
+	arch = any
+	license = OFL-1.1
+	conflicts = ttf-maplemono-normal-nl-vf
+	noextract = ttf-maplemono-normal-nl-8.1-1.zip
+	options = !strip
+	options = !debug
+	source = ttf-maplemono-normal-nl-8.1-1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMonoNormalNL-TTF.zip
+	b2sums = 4dc52e374466c9317ab193334020b0f186c035de03af1db7434b593706ca7000ea154f7b62eee7d3f1f6f12731acc8925e284f14478a08d9329fca098df2c13b
+
+pkgname = ttf-maplemono-normal-nl
