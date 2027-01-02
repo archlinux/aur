@@ -1,0 +1,35 @@
+pkgbase = license-me-gui-bin
+	pkgdesc = Finds Git repositories without license or README and adds both (GUI, release build)
+	pkgver = 0.9.0
+	pkgrel = 1
+	url = https://frequency403.github.io/LicenseMe/
+	arch = x86_64
+	license = MIT
+	depends = fontconfig
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = icu
+	depends = krb5
+	depends = libice
+	depends = libsm
+	depends = libx11
+	depends = libxcursor
+	depends = libxext
+	depends = libxi
+	depends = libxrandr
+	depends = openssl
+	provides = license-me-gui=0.9.0
+	conflicts = license-me-gui
+	options = !strip
+	options = !debug
+	source = license-me-gui-0.9.0::https://github.com/frequency403/LicenseMe/releases/download/v0.9.0/LicenseMe-linux-x64
+	source = license-me-gui-0.9.0.desktop::https://raw.githubusercontent.com/frequency403/LicenseMe/v0.9.0/aur/license-me-gui.desktop
+	source = license-me-gui-0.9.0.png::https://raw.githubusercontent.com/frequency403/LicenseMe/v0.9.0/packaging/icons/licenseme.256x256.png
+	source = LICENSE-0.9.0::https://raw.githubusercontent.com/frequency403/LicenseMe/v0.9.0/LICENSE
+	sha256sums = a2ac770bb053d036dde9e47cd12ff7a6b2042131089684f551a0272c0fe6e886
+	sha256sums = e739f5617e7afec177d89b1f49fe0166ba9622770b76a8b3e821f46eaaa147db
+	sha256sums = 6f2cb53829ffba2d138012da5db9f273491510db8547092b561e25a9253af48a
+	sha256sums = f49db151b6d24b9a62ded8a5df4cb22a8ca8fb5a39c564374e30e037463be65a
+
+pkgname = license-me-gui-bin
