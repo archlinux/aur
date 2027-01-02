@@ -1,6 +1,6 @@
 pkgbase = witty
 	pkgdesc = Fast, native terminal built for humans and AI agents, written in V (source build)
-	pkgver = 0.0.16
+	pkgver = 0.0.17
 	pkgrel = 1
 	url = https://witty-terminal.github.io/
 	arch = x86_64
@@ -34,13 +34,13 @@ pkgbase = witty
 	optdepends = nautilus-python: Nautilus file manager extension
 	optdepends = zsh: Zsh shell integration and completions
 	conflicts = witty-bin
-	source = witty-0.0.16.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/0.0.16.tar.gz
-	source = v-95c608d888b5b08f69ef3d575587d2693f80eee4.tar.gz::https://github.com/vlang/v/archive/95c608d888b5b08f69ef3d575587d2693f80eee4.tar.gz
-	source = vc-c178114792930a3b6445692fe56c1232dda9a074.tar.gz::https://github.com/vlang/vc/archive/c178114792930a3b6445692fe56c1232dda9a074.tar.gz
+	source = witty-0.0.17.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/0.0.17.tar.gz
+	source = v-71bc35dde8a83b9a71660d97cbd54e60bdd48958.tar.gz::https://github.com/vlang/v/archive/71bc35dde8a83b9a71660d97cbd54e60bdd48958.tar.gz
+	source = vc-605d498aa27e5b7c750faf6456063624feb66a72.tar.gz::https://github.com/vlang/vc/archive/605d498aa27e5b7c750faf6456063624feb66a72.tar.gz
 	source = ui-c7b05b6dc2dea4757959e42176e2e79536e3d31d.tar.gz::https://github.com/vlang/ui/archive/c7b05b6dc2dea4757959e42176e2e79536e3d31d.tar.gz
-	sha256sums = f60a195708214a658b8cf7c91e460e4ec05a155173acc1dc4f25b863490a7493
-	sha256sums = b408ee72879ec09b67b1e622d29ed4daf85ebc996348334be35472c667a46035
-	sha256sums = 27579b14f84be04a3fffb7618785b73bb3e7a47fd7cb95ed047b89de1b2074f0
+	sha256sums = 511ea84c71469b3b0a940985ca897f354472215c7c03d7de3386c6d1ca12b514
+	sha256sums = b80388514e164766e52e8c11e572747daf52936d726eeaea8420a3eda2ff87d0
+	sha256sums = 4e0aa45a95425559e26d8cc9adae5f8479d45c6e7ea745ff51c3c6acdaebae9a
 	sha256sums = 04605690588835fab1759d57425c620ff9ac65c89e08947359407d3990d46cc0
 
 pkgname = witty

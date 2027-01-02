@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty
-pkgver=0.0.16
+pkgver=0.0.17
 pkgrel=1
 pkgdesc="Fast, native terminal built for humans and AI agents, written in V (source build)"
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ depends=(
   'wayland'
   'zlib'
 )
-# Bootstrap the exact V and vc commits recorded in the 0.0.16 release SBOM
-# because AUR vlang (0.5.2-1) fails to compile witty 0.0.16.
+# Bootstrap the exact V and vc commits recorded in the 0.0.17 release SBOM
+# because AUR vlang (0.5.2-1) fails to compile witty 0.0.17.
 makedepends=(
   'clang'
   'gettext'
@@ -42,16 +42,16 @@ optdepends=(
   'zsh: Zsh shell integration and completions'
 )
 conflicts=('witty-bin')
-_vcommit=95c608d888b5b08f69ef3d575587d2693f80eee4
-_vccommit=c178114792930a3b6445692fe56c1232dda9a074
+_vcommit=71bc35dde8a83b9a71660d97cbd54e60bdd48958
+_vccommit=605d498aa27e5b7c750faf6456063624feb66a72
 _uicommit=c7b05b6dc2dea4757959e42176e2e79536e3d31d
 source=("witty-${pkgver}.tar.gz::https://github.com/witty-terminal/witty/archive/refs/tags/${pkgver}.tar.gz"
         "v-${_vcommit}.tar.gz::https://github.com/vlang/v/archive/${_vcommit}.tar.gz"
         "vc-${_vccommit}.tar.gz::https://github.com/vlang/vc/archive/${_vccommit}.tar.gz"
         "ui-${_uicommit}.tar.gz::https://github.com/vlang/ui/archive/${_uicommit}.tar.gz")
-sha256sums=('f60a195708214a658b8cf7c91e460e4ec05a155173acc1dc4f25b863490a7493'
-            'b408ee72879ec09b67b1e622d29ed4daf85ebc996348334be35472c667a46035'
-            '27579b14f84be04a3fffb7618785b73bb3e7a47fd7cb95ed047b89de1b2074f0'
+sha256sums=('511ea84c71469b3b0a940985ca897f354472215c7c03d7de3386c6d1ca12b514'
+            'b80388514e164766e52e8c11e572747daf52936d726eeaea8420a3eda2ff87d0'
+            '4e0aa45a95425559e26d8cc9adae5f8479d45c6e7ea745ff51c3c6acdaebae9a'
             '04605690588835fab1759d57425c620ff9ac65c89e08947359407d3990d46cc0')
 
 prepare() {
@@ -83,7 +83,7 @@ build() {
   export WITTY_SHADERS_SOURCE=1
   export WITTY_HARFBUZZ_SOURCE=1
 
-  "${VEXE}" -b c -path "${PWD}|${v_dir}/vlib|@vmodules" run tools/build install \
+  "${VEXE}" -b c -path "${PWD}/modules|${v_dir}/vlib|@vmodules" run tools/build install \
     --system \
     -Dcc=clang \
     -Dversion-string="${pkgver}" \
