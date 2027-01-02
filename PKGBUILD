@@ -3,14 +3,16 @@
 pkgname=audio.cpp-vulkan-git
 _pkgname=audio.cpp
 pkgver=r424.5fda891
-pkgrel=1
+pkgrel=2
 pkgdesc='All-in-one C++ audio inference engine on ggml with Vulkan GPU support (git version)'
 arch=('x86_64')
 url='https://github.com/0xShug0/audio.cpp'
 license=('Apache-2.0')
 depends=(
-  'gcc-libs'
   'glibc'
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'python'
   'vulkan-icd-loader'
 )
