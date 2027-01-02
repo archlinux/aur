@@ -7,7 +7,8 @@ pkgrel=2
 pkgdesc='Native desktop client for the OpenCode AI coding agent'
 arch=('x86_64' 'aarch64')
 url='https://github.com/NeuralNomadsAI/CodeNomad'
-license=('MIT AND BSD-3-Clause AND OFL-1.1')
+# CodeNomad: MIT, highlights.wasm: Apache-2.0, Sonora: BSD-3-Clause, fonts: OFL-1.1
+license=('MIT AND Apache-2.0 AND BSD-3-Clause AND OFL-1.1')
 # fontconfig, libx11, libxcb, libxkbcommon{,-x11}, vulkan-icd-loader and wayland are
 # loaded with dlopen(), so namcap cannot see that they are needed.
 depends=(
