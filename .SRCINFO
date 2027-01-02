@@ -1,0 +1,35 @@
+pkgbase = mcb-desktop
+	pkgdesc = Native desktop for mcb workspaces, documents and plugins
+	pkgver = 0.10.0
+	pkgrel = 1
+	url = https://github.com/MCB-SMART-BOY/mcb-desktop
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	checkdepends = desktop-file-utils
+	makedepends = cargo
+	depends = mcb=0.9.0
+	depends = glibc
+	depends = libgcc
+	depends = fontconfig
+	depends = freetype2
+	depends = noto-fonts-cjk
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = libglvnd
+	optdepends = mcb-todo: task workspaces and planning
+	optdepends = mcb-mail: mail workspaces
+	optdepends = typst: render document pages
+	optdepends = systemd: manage the supervisor as a user service
+	optdepends = xdg-desktop-portal: open approved links in external applications
+	optdepends = vulkan-icd-loader: Vulkan rendering with a compatible driver
+	optdepends = vulkan-driver: GPU driver for Vulkan rendering
+	options = !lto
+	source = https://github.com/MCB-SMART-BOY/mcb-desktop/releases/download/v0.10.0/mcb-desktop-0.10.0-core-source.tar.gz
+	source = mcb-desktop.desktop
+	sha256sums = ec4ba3a3821b3ed20d8d769702ddc0ede5ba2c82722bfecb39bf38470edc8e39
+	sha256sums = 230450659182b99c496ade84948032c4c5e41c0bb74bff69988a6087506d52b2
+
+pkgname = mcb-desktop

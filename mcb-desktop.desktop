@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=mcb Desktop
+Name[zh_CN]=mcb 本机工作台
+Comment=Manage local workspaces, documents and plugins
+Comment[zh_CN]=管理本机工作空间、文稿和插件
+Exec=/usr/bin/mcb-desktop
+TryExec=/usr/bin/mcb-desktop
+Terminal=false
+StartupWMClass=mcb-desktop
+Categories=Office;
