@@ -3,7 +3,7 @@
 
 pkgbase=linux-lts515
 pkgver=5.15.227
-pkgrel=1
+pkgrel=2
 pkgdesc='LTS Linux 5.15.x'
 url="https://www.kernel.org/"
 arch=(x86_64 pentium4 i686 i486)
@@ -29,6 +29,10 @@ source=(
   0003-iommu-intel-do-deep-dma-unmapping-to-avoid-kernel-fl.patch
   0004-Bluetooth-btintel-Fix-bdaddress-comparison-with-garb.patch
   0005-lg-laptop-Recognize-more-models.patch
+  # security fixes upstream no longer backports to 5.15
+  0006-CVE-2026-145930-tls-set-the-copy-cursor-before-cloning-plaintext.patch
+  0007-CVE-2026-143466-ipv6-remove-IPV6_ADDRFORM.patch
+  0008-CVE-2026-43500-rxrpc-unshare-packets-with-paged-frags.patch
 )
 validpgpkeys=(
   'ABAF11C65A2970B130ABE3C479BE3E4300411886'  # Linus Torvalds
@@ -42,7 +46,10 @@ sha256sums=('e866c524090e8d268eb49431f747ed561ef7fa27030073f40c4bf2e6bc9bd5fe'
             '2af9be5ea71054b709974a8455b65e3ae2de48cd3cf75d2ff7ed4f0ad3c90431'
             '8357f000b2b622e73dcfd41c2bad42b5e99fffe8f7ee64f774aa771f86cef43c'
             '5c1ee81fdd5818442af6081de987f9c1a9ce3c8d183566b3dfc19a8433aa3dde'
-            '067e8995fcd6f6ed25e0253e9374c0e179a000c154da3e59ce62634945ac5be9')
+            '067e8995fcd6f6ed25e0253e9374c0e179a000c154da3e59ce62634945ac5be9'
+            'e2921ca642331356a7d64e691448d89cc55d6ef7c5bf626c3a2676e01e79ef21'
+            '71fefd49cb6e27af3121dcc83cf1ec4baa88b950f05557c51bb5fe97e2728e21'
+            'e74a1eccf5c94b8decc25ed10c3f95218600f8878ec6bfadc74deb3f1aab6417')
 
 export KBUILD_BUILD_HOST=archlinux
 export KBUILD_BUILD_USER=$pkgbase
