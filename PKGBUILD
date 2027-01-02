@@ -1,5 +1,5 @@
 pkgname=waifu
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="Tool to fetch and display anime images from nekos.best"
 arch=('x86_64')
@@ -8,7 +8,7 @@ license=('MIT')
 depends=('kitty')
 makedepends=('rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/izeperson/waifu-cli/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cea880ec2640d3244f23157f40991d7502f74c553c44c7522ca374cdd2df983b')
+sha256sums=('18731b1299649db0dd9e582bfecb0e2850cb4e0ba1c1d0af2225f60702aa4932')
 
 build() {
   cd "$srcdir/waifu-cli-$pkgver"
