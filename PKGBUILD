@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-crash-handler
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Support for application crash analysis and bug report from apps'
 arch=('x86_64')
@@ -31,7 +31,7 @@ provides=('kcrash')
 conflicts=('kcrash')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('861cfef740bb6ba82bde263c4eefcc057652f37ed2bdac366b8f2c505396160c')
+sha256sums=('115b682dd8cf6b69f6efc64c94c0274778fb993603b35b517024dd610b3fb25d')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
