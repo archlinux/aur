@@ -1,0 +1,27 @@
+pkgbase = mesmer-monitor
+	pkgdesc = System monitor in the colours of your desktop: programs, processor, graphics, memory, drives, network and every sensor
+	pkgver = 0.6.3
+	pkgrel = 1
+	url = https://github.com/TheAssFoundation/mesmer-monitor
+	arch = x86_64
+	license = GPL-3.0-only
+	checkdepends = desktop-file-utils
+	makedepends = cargo
+	makedepends = git
+	makedepends = glib2-devel
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = graphene
+	depends = hwdata
+	depends = libadwaita
+	depends = libgcc
+	depends = pango
+	depends = polkit
+	optdepends = zensmu: limits, currents, voltages and memory timings on AMD Ryzen
+	options = !lto
+	options = !debug
+	source = mesmer-monitor::git+https://github.com/TheAssFoundation/mesmer-monitor.git#commit=bcb0c366ef62169b9a75a89ec960af5ea09d5d52
+	sha256sums = SKIP
+
+pkgname = mesmer-monitor
