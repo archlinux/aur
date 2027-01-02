@@ -23,4 +23,5 @@ package() {
     cd "$pkgname"
     install -Dm755 "$pkgname" "$pkgdir/usr/bin/$pkgname"
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 doc/${pkgname}.1 -t "${pkgdir}/usr/share/man/man1"
 }
