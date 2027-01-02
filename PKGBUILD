@@ -1,36 +1,36 @@
 # Maintainer: Nix24 <nix24nya@gmail.com>
 
 pkgname=hyperclix-bin
-pkgver=1.1.1
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='Unofficial Linux cross-device interconnect client compatible with Xiaomi HyperConnect (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/ZeroFormStudio/HyperClix'
 license=('MIT')
-keywords=('hyperconnect' 'xiaomi' 'screen-mirroring' 'clipboard-sync' 'cross-device' 'wayland' 'x11')
-# Compiled against Arch's own FFmpeg/OpenSSL by the packaging CI, so the
-# dependency set matches the source package.
+# The tarball is built from the source package in this repository's CI, so the
+# runtime dependency set matches the source package.
 depends=(
-    'alsa-lib'
-    'dbus'
     'ffmpeg'
-    'gtk3'
+    'glibc'
     'hicolor-icon-theme'
-    'iw'
     'libpipewire'
-    'librsvg'
-    'openssl'
-    'polkit'
-    'wayland'
-    'webkit2gtk-4.1'
-    'wpa_supplicant'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
 )
 optdepends=(
     'bluez: Pairing-free Bluetooth LE device discovery'
-    'libva: VA-API hardware video decoding'
+    'intel-media-driver: VA-API hardware video decoding for newer Intel GPUs'
+    'iw: Concurrent Wi-Fi Direct capability probing'
+    'libva-intel-driver: VA-API hardware video decoding for older Intel GPUs'
+    'mesa: VA-API hardware video decoding for AMD GPUs'
     'networkmanager: Automatic unmanaged-interface rules for Wi-Fi Direct'
-    'pipewire: Virtual webcam output from phone camera'
+    'pipewire: Audio playback and virtual webcam output'
+    'polkit: Desktop authorization for the Wi-Fi Direct helper'
     'ufw: Firewall profile for inbound screen-mirroring media'
+    'vulkan-intel: Vulkan rendering backend for Intel GPUs'
+    'vulkan-radeon: Vulkan rendering backend for AMD GPUs'
+    'wpa_supplicant: Concurrent Wi-Fi Direct peer-to-peer connection'
     'xdg-desktop-portal: Native desktop file picker dialogs'
 )
 provides=('hyperclix')
@@ -39,7 +39,7 @@ install=hyperclix-bin.install
 options=('!debug' '!strip')
 _repo='https://github.com/Nixie24/hyperclix-aur'
 source=("hyperclix-bin-$pkgver-$pkgrel-$CARCH.tar.zst::$_repo/releases/download/v$pkgver-$pkgrel/hyperclix-bin-$pkgver-$pkgrel-$CARCH.tar.zst")
-sha256sums=('0ec3b839ae9ae80b193c7e7b1790f5a1cf7e609f3cb0e963ff3b79a53ab9694b')
+sha256sums=('532ee45639d98efc0246636951d25dfd304ea6bc8b0254d31e289f20644c1259')
 
 package() {
     # The tarball is the installed tree of the source package, so unpacking it
