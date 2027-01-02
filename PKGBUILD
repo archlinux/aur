@@ -10,7 +10,7 @@ _cratename=${_pkgname}
 pkgname=${_cratename}
 pkgdesc="Search and download torrents via the CLI"
 
-pkgver=0.2.0
+pkgver=0.4.0
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -28,7 +28,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('573f21de040f7ff5a0c9c8f1e3d12b6b2f0000b7b6d6817c60725f1bffe3da72')
+sha256sums=('f360bb7d18a7e067b7c73efec9584386412e64c5d1acb4cd918e5abd2c478aa7')
 
 
 build() {
