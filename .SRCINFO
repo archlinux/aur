@@ -1,13 +1,14 @@
 pkgbase = acemusic-v1-flash-bin
 	pkgdesc = ACE Music V1 Flash: text to whole songs on your own computer (prebuilt binary)
 	pkgver = 0.5.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/ACE-Music/ACE-Music-V1-Flash
 	arch = x86_64
 	license = Apache-2.0
 	depends = glibc
 	depends = gcc-libs
 	depends = hicolor-icon-theme
+	depends = curl
 	depends = libnotify
 	depends = xdg-utils
 	provides = acemusic
