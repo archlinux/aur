@@ -2,7 +2,7 @@
 
 pkgname=bicraft-bin
 _pkgname=bicraft
-pkgver=0.16.2
+pkgver=0.16.3
 pkgrel=1
 pkgdesc='Open-source native business intelligence app, Power BI alternative (binary release)'
 arch=('x86_64')
@@ -48,8 +48,11 @@ license=(
   'Unicode-3.0'
   # Mozilla's root certificates, through webpki-roots
   'CDLA-Permissive-2.0'
-  # Selawik, Carlito (renamed BIcraft Metric Sans), Noto Sans, Symbols,
-  # Math and Emoji subsets; egui's Noto Emoji
+  # GeoNames towns and postal codes, for the maps (credited in NOTICE)
+  'CC-BY-4.0'
+  # Selawik, Carlito (renamed BIcraft Metric Sans), Arimo, Tinos,
+  # Cousine, Caladea, Gelasio, Noto Sans, Symbols, Math and Emoji
+  # subsets; Noto Sans Thai, Noto Color Emoji; egui's Noto Emoji
   'OFL-1.1'
   # Ubuntu Light (egui)
   'Ubuntu-font-1.0'
@@ -76,8 +79,8 @@ depends=(
   'vulkan-icd-loader'
   'wayland'
 )
-# The bundled fonts lack CJK, Arabic, Hebrew, Thai and Devanagari: such
-# text draws as boxes without a system font. The window, its Japanese
+# The bundled fonts lack CJK, Arabic, Hebrew and Devanagari: such text
+# draws as boxes without a system font. The window, its Japanese
 # and Chinese interface included, looks for known families, then for any
 # font with the glyph (crates/render/src/fallback.rs). Page renders and
 # PDF exports (report.render, report.export_pdf) look up family names
@@ -86,13 +89,15 @@ depends=(
 # Links open through webbrowser: xdg-settings first, then gio open or
 # kde-open by desktop. bicraft-cli view and Open in Power BI Desktop
 # run xdg-open alone. The file dialogs use the desktop portal, else
-# zenity. Python.Execute needs pandas and numpy, R.Execute base R only.
+# zenity. A start from a menu that fails is told by zenity, kdialog or
+# xmessage, else by a notification (apps/bicraft-desktop/src/unopened.rs).
+# Python.Execute needs pandas and numpy, R.Execute base R only.
 # TLS trusts the bundled Mozilla roots, and adds the system store when
 # there is one (rustls-native-certs, crates/env/src/authority.rs).
 optdepends=(
   'ca-certificates: trust the certificate authorities added to the system'
   'git: compare and merge revisions of a report (bicraft-cli diff --git, merge --git, merge-driver)'
-  'noto-fonts: Arabic, Hebrew, Thai and Devanagari text'
+  'noto-fonts: Arabic, Hebrew and Devanagari text'
   'noto-fonts-cjk: Chinese, Japanese and Korean text'
   'python-pandas: Python scripts in Power Query (Python.Execute)'
   'r: R scripts in Power Query (R.Execute)'
@@ -107,7 +112,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 # The sums match upstream's SHA256SUMS, which is not signed
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x64.tar.gz")
-sha256sums_x86_64=('d49a0307ed3820f75ca7a60354a976f495ce4d4576a7f566ff63e20debde988c')
+sha256sums_x86_64=('9f5ad5cccb0125e8b3cdbea625665a04e698e35dd364cdce01185b83a5073330')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x64"
@@ -121,7 +126,8 @@ package() {
   # Licenses that are not plain common texts: copyright notices, the
   # texts of the material compiled into the binaries (licenses/), and
   # those of every crate (THIRD_PARTY_CRATES.md, egui's fonts and the
-  # CDLA included). The Apache-2.0 text comes with the licenses package.
+  # CDLA included). The Apache-2.0 and CC-BY-4.0 texts come with the
+  # licenses package.
   local _lic="$pkgdir/usr/share/licenses/$pkgname"
   local _doc="share/doc/$_pkgname"
   install -d "$_lic"
