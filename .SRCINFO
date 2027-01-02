@@ -1,0 +1,20 @@
+pkgbase = vortexwall
+	pkgdesc = Bans addresses that keep failing to log in, with nftables: watches SSH and 31 other programs, with a terminal interface
+	pkgver = 0.6.1
+	pkgrel = 1
+	url = https://cybercoretech.github.io/vortexwall/
+	install = vortexwall.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = nftables
+	depends = systemd
+	optdepends = curl: blocklists and messages about bans
+	options = !lto
+	source = vortexwall-0.6.1.tar.gz::https://github.com/cybercoretech/vortexwall/archive/refs/tags/v0.6.1.tar.gz
+	sha256sums = ce92de7ce0d71cf285d14115b61fc0a7777b93582658c6a317e3dbc02f600483
+
+pkgname = vortexwall
