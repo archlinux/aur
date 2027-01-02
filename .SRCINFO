@@ -1,12 +1,12 @@
 pkgbase = gitmun-shell-kde
 	pkgdesc = Gitmun context menu for Dolphin
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/cst8t/gitmun-shell
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = cmake
-	depends = gitmun-shell-core=0.3.0
+	depends = gitmun-shell-core=0.4.0
 	depends = dolphin
 	depends = glibc
 	depends = libgcc
@@ -14,7 +14,7 @@ pkgbase = gitmun-shell-kde
 	depends = kcoreaddons
 	depends = kio
 	depends = qt6-base
-	source = gitmun-shell-0.3.0.tar.gz::https://github.com/cst8t/gitmun-shell/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 3c758485cd5a9794a4b515b2e34c6982b622aca178ebcf40c01d8d861b334a98
+	source = gitmun-shell-0.4.0.tar.gz::https://github.com/cst8t/gitmun-shell/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = a8beec94d24c8089eb8eb9795db87040d67d2f88316287137fef94d7f7500297
 
 pkgname = gitmun-shell-kde
