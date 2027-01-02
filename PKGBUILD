@@ -2,7 +2,7 @@
 
 pkgname=mihomo-tui-bin
 _pkgname=mihomo-tui
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="A TUI for Mihomo (Clash.Meta) - binary version"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ optdepends=('mihomo: Another Clash Kernel by MetaCubeX')
 options=('!debug')
 source=("LICENSE::https://github.com/potoo0/mihomo-tui/raw/main/LICENSE")
 sha256sums=('0eff19db888c403ba4f5a035dbf50a64604110fe94d5b4b5365768af73bf2f0d')
-sha256sums_x86_64=('43d7d0ee0a55692e3a3092db74faa8184e037bbe1ec7d49621a0c9271d3eb5ca')
-sha256sums_aarch64=('3ca71fd7538d6c446a1c1d44a71aa0a3a9bff57c39fea69c226c156939d59327')
+sha256sums_x86_64=('bc8e90ca1727951175bba2fe3135c2115eec26a0f20f066b605e5b730675175e')
+sha256sums_aarch64=('d3631dacbfc5ee4e18245db4cacb1557033f2f45f34abadcfc7825815b3585d6')
 
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/potoo0/mihomo-tui/releases/download/v${pkgver}/mihomo-tui-Linux-gnu-x86_64.tar.gz")
 
