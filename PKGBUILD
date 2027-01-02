@@ -2,7 +2,7 @@
 
 pkgname=rwpm-bin
 _name=rwpm
-pkgver=1.23.0
+pkgver=1.24.0
 pkgrel=1
 pkgdesc='Separate RimWorld profiles, each with its own saves, settings and mod list (prebuilt release)'
 arch=('x86_64')
@@ -24,7 +24,7 @@ provides=("$_name=$pkgver")
 conflicts=("$_name")
 options=('!strip' '!debug')
 source=("$_name-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_name-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('7bb99e3b77a03108b023bf29aa7416be997687ac2fc134dfb604cc8055b976d9')
+sha256sums=('23b55e3dd1aad868d73eea962530ed30ea99755dd45d1abc3903e76bad1d16da')
 
 package() {
   cd "$srcdir/$_name-$pkgver-linux-x86_64"
