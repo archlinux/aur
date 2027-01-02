@@ -1,6 +1,6 @@
 pkgbase = future-os-bin
 	pkgdesc = AI agent for the terminal and beyond
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/futuregene/future-os
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = future-os-bin
 	provides = future-os
 	conflicts = future-os
 	options = !debug
-	source = future-os-bin-2.3.0-LICENSE::https://raw.githubusercontent.com/futuregene/future-os/v2.3.0/LICENSE
+	source = future-os-bin-2.3.1-LICENSE::https://raw.githubusercontent.com/futuregene/future-os/v2.3.1/LICENSE
 	sha256sums = b20ef48ed582c0f4b39c29f81217fedfb0fd836c7bd7448eccf28fb27a2e786d
-	source_x86_64 = future-os-bin-2.3.0-x86_64.tar.gz::https://github.com/futuregene/future-os/releases/download/v2.3.0/FutureOS_2.3.0_linux_x86_64-cli.tar.gz
-	sha256sums_x86_64 = 975b382a9c1d0103a9fa1d5811fa6fdd788b7c2d81bda4ee6c5ec6258cc15600
-	source_aarch64 = future-os-bin-2.3.0-aarch64.tar.gz::https://github.com/futuregene/future-os/releases/download/v2.3.0/FutureOS_2.3.0_linux_aarch64-cli.tar.gz
-	sha256sums_aarch64 = 391a0fe621814b25283212298390e27b74a7a605fbbdbadc4d66706e4e534d1a
+	source_x86_64 = future-os-bin-2.3.1-x86_64.tar.gz::https://github.com/futuregene/future-os/releases/download/v2.3.1/FutureOS_2.3.1_linux_x86_64-cli.tar.gz
+	sha256sums_x86_64 = 261062ccd849ae0b56dffde5278dcb9f78376b0ac5a2ab5d2707280e23883a11
+	source_aarch64 = future-os-bin-2.3.1-aarch64.tar.gz::https://github.com/futuregene/future-os/releases/download/v2.3.1/FutureOS_2.3.1_linux_aarch64-cli.tar.gz
+	sha256sums_aarch64 = 70b96c608aced572c3dffaa4ab1ed80298b1e484516d81404a323374b25d9cbc
 
 pkgname = future-os-bin
