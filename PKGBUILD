@@ -10,14 +10,11 @@ arch=('x86_64')
 url="https://github.com/m4rch3n1ng/mayland"
 license=('GPL-3.0-or-later')
 depends=(
-    'gcc-libs'
-    'glibc'
 	'libdisplay-info'
 	'libinput'
-    'libxkbcommon'
-    'mesa'
+	'libxkbcommon'
+	'mesa'
 	'seatd'
-    'systemd-libs'
 )
 optdepends=(
 	'kitty: the default terminal emulator'
