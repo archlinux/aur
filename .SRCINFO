@@ -4,7 +4,6 @@ pkgbase = any-listen-desktop-bin
 	pkgrel = 1
 	url = https://github.com/any-listen/any-listen-desktop
 	arch = x86_64
-	arch = aarch64
 	license = custom:AGPL-3.0-based
 	depends = alsa-lib
 	depends = at-spi2-core
@@ -25,7 +24,5 @@ pkgbase = any-listen-desktop-bin
 	options = !debug
 	source_x86_64 = https://github.com/any-listen/any-listen-desktop/releases/download/v0.11.0/any-listen_0.11.0_amd64.deb
 	sha256sums_x86_64 = 078d87fa51aae4f6533f4a3dcc2c988eb7497eb3c23c99ad5a96658e8cfef24f
-	source_aarch64 = https://github.com/any-listen/any-listen-desktop/releases/download/v0.11.0/any-listen_0.11.0_arm64.deb
-	sha256sums_aarch64 = e52d5aa39e204eaad36c3c4c865d3fbf9293f48e1158775178f995d8ae9acb4b
 
 pkgname = any-listen-desktop-bin
