@@ -5,7 +5,7 @@ _pkgname=dtop
 pkgname=${_pkgname}-bin
 pkgdesc="Terminal dashboard for Docker"
 
-pkgver=0.11.5
+pkgver=0.12.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,9 +25,9 @@ options=('!strip')
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}.tar.gz")
 source_armv7h=("${_pkgname}-${arch[2]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[2]}.tar.gz")
-sha256sums_x86_64=('87db4fed5f871dec089f75d0d1b9164e015357b7b56a68ec0b378947729c923b')
-sha256sums_aarch64=('a9113d4a4eb3e9e9ef9ac668606710f1dd337da601552d450f18cf76de332b90')
-sha256sums_armv7h=('1d383ea1935ab04523609f48da167838bb87f6f06a6cb8e1eaa4766e76467580')
+sha256sums_x86_64=('ac6ff60cb14840200d3e4e976aec9635e3adb68edd6bc597f79625c539d63bef')
+sha256sums_aarch64=('0dc242126f4afde81b732ea94baf7de694da8297432aac147778b865d6b84fa4')
+sha256sums_armv7h=('796077ff3905a90a6739d12f1ed2d076445532ded9843579fbc34f1a621512b2')
 
 
 case ${CARCH} in
