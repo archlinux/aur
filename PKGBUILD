@@ -12,7 +12,7 @@
 pkgname=linux-trackpad-driver-git
 pkgver=0.1.13.r0
 pkgrel=1
-pkgdesc="Extensible userspace Linux driver for enhanced trackpad functionality, currently supporting Apple Magic Trackpad 2 — git snapshot"
+pkgdesc="Force click, haptic feedback and custom actions for the Apple Magic Trackpad, with experimental support for other touchpads — git snapshot"
 arch=('x86_64' 'aarch64')
 url="https://github.com/aaronroquefonseca/linux-trackpad-driver"
 license=('MIT' 'Apache-2.0')
