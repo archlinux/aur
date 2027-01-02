@@ -1,6 +1,6 @@
 pkgbase = whatup-bin
 	pkgdesc = Unofficial native client for WhatsApp, with voice and video calls
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/renarin-kholin/whatup
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = whatup-bin
 	conflicts = whatup
 	options = !strip
 	options = !debug
-	source = https://github.com/renarin-kholin/whatup/releases/download/v0.3.0/whatup-0.3.0-linux-x86_64.tar.gz
-	sha256sums = 3a403b0e94f5abe9929b5a1d88a8bd82622ac7ec0fe549a8a3e6f87b1b193c20
+	source = https://github.com/renarin-kholin/whatup/releases/download/v0.3.1/whatup-0.3.1-linux-x86_64.tar.gz
+	sha256sums = 8de86f79d14cadf04ff5827aae084323d2e1c0864834e2c642684fabbb4d0e33
 
 pkgname = whatup-bin
