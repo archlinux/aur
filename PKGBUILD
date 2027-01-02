@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-app-info
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Advanced plugin and service introspection'
 arch=('x86_64')
@@ -19,6 +19,7 @@ depends=(
 	'qt6-base'
 	'sonic-frameworks-core-addons'
 	'sonic-frameworks-internationalization'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-settings'
 )
 makedepends=(
@@ -31,7 +32,7 @@ provides=('kservice')
 conflicts=('kservice')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('e3ed13389fd05a544480ac73e5fc04198f353658278fa8645df680c81b364f06')
+sha256sums=('452238d295303a352607086f88a4df90ed586a22755c216e74d6ffcaf9625e96')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
