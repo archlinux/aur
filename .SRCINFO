@@ -1,6 +1,6 @@
 pkgbase = qwen-code-bin
 	pkgdesc = Open-source AI agent originally based on Gemini CLI by QwenLM
-	pkgver = 0.36.0
+	pkgver = 0.36.1
 	pkgrel = 1
 	url = https://github.com/QwenLM/qwen-code
 	arch = x86_64
@@ -16,13 +16,13 @@ pkgbase = qwen-code-bin
 	provides = qwen
 	conflicts = qwen-code
 	conflicts = qwen
-	source_x86_64 = qwen-code-0.36.0-linux-x64.tar.gz::https://github.com/QwenLM/qwen-code/releases/download/v0.36.0/qwen-code-linux-x64.tar.gz
+	source_x86_64 = qwen-code-0.36.1-linux-x64.tar.gz::https://github.com/QwenLM/qwen-code/releases/download/v0.36.1/qwen-code-linux-x64.tar.gz
 	source_x86_64 = system-defaults.json
-	b2sums_x86_64 = 0a234c3019b135620adef27e91bfeccf6e14d07b6696f6076589bfd223ee4c058d6dbe44e63ffcf3cc984a0915fb57cce1657e84193935c965438f345d320604
+	b2sums_x86_64 = c4da063c2cd9dff4a70abb3ba74cc0553949f0295bc5b1d198d495be88a4d98703df39688229d3ccd5ebd57bc0034378350e39110c50c813fc26a06b49f1a523
 	b2sums_x86_64 = 30c86151e58bd11bd1d39238646aae2dd8bc743ca2a03b64371a9dc36eae81c3acade6f39fe0235b0e7f8b059c7181d04ae5d134a3a316e0f9b3815b8f197bee
-	source_aarch64 = qwen-code-0.36.0-linux-arm64.tar.gz::https://github.com/QwenLM/qwen-code/releases/download/v0.36.0/qwen-code-linux-arm64.tar.gz
+	source_aarch64 = qwen-code-0.36.1-linux-arm64.tar.gz::https://github.com/QwenLM/qwen-code/releases/download/v0.36.1/qwen-code-linux-arm64.tar.gz
 	source_aarch64 = system-defaults.json
-	b2sums_aarch64 = 18ed68f1a3f3d778a415b151fba0ee2cac15325660dee3a51f45674063f028caeccccd5d64f796163779c64de3dfcf2904a4192b8dde4334013b734212e5b7b0
+	b2sums_aarch64 = 82caaf8f4a9b2242be58e3a93258c9fa6be8430f4ad66c2a6f8edb8c12a92c49ca3dd86eb1c0ad6c70d4514c668e1f818f0e3cc3fa5885715fe8046f922cf006
 	b2sums_aarch64 = 30c86151e58bd11bd1d39238646aae2dd8bc743ca2a03b64371a9dc36eae81c3acade6f39fe0235b0e7f8b059c7181d04ae5d134a3a316e0f9b3815b8f197bee
 
 pkgname = qwen-code-bin
