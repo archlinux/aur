@@ -1,6 +1,6 @@
 pkgbase = awtarchy
 	pkgdesc = Desktop management and AUR security tools
-	pkgver = 4.8.6
+	pkgver = 4.8.7
 	pkgrel = 1
 	url = https://github.com/dillacorn/awtarchy
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = awtarchy
 	depends = curl
 	depends = pacman
 	optdepends = aur-scanner: local AUR scanning and protected installation
-	source = awtarchy-4.8.6.tar.gz::https://github.com/dillacorn/awtarchy/archive/refs/tags/v4.8.6.tar.gz
-	sha256sums = 6fae2fb1dfa8287c978efbac560fe9b1024d40d5933042f5bd392a7ed4b1a026
+	source = awtarchy-4.8.7.tar.gz::https://github.com/dillacorn/awtarchy/archive/refs/tags/v4.8.7.tar.gz
+	sha256sums = c78de64b570e89a7902803f81e8688457c2e225a68e12022b7947a8499b6615f
 
 pkgname = awtarchy
