@@ -2,7 +2,7 @@
 
 pkgname=icl-bin
 _pkgname=icl
-pkgver=1.26.0
+pkgver=1.27.0
 _debrel=1
 pkgrel=1
 pkgdesc="Interactive Common Lisp: an enhanced REPL with editing, completion, browser UI and notebooks (prebuilt)"
@@ -24,7 +24,7 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source=("${_pkgname}-${pkgver}-${_debrel}_amd64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}-${_debrel}_amd64.deb")
 noextract=("${_pkgname}-${pkgver}-${_debrel}_amd64.deb")
-sha256sums=('8f41c8cd4840b502de2ac45db4173be6e0ba8bca4296cf29961cc1a35fa84379')
+sha256sums=('e2b8d3fcf77848d14f55079d7baa6f488eac2e3908072f0669cfd8f14fa5a1e1')
 
 prepare() {
   mkdir -p deb
