@@ -1,6 +1,6 @@
 # Maintainer: TheWeirdDev
 pkgname=apk-preview
-pkgver=2.0.1
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="GTK4/libadwaita inspector for Android APK packages: overview, permissions, contents, ADB install and thumbnails"
 arch=('any')
@@ -17,7 +17,7 @@ optdepends=(
   'android-tools: install packages on connected phones (ADB)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fab9dfa3f520ff41ffde1df20de653cd6224a8205d20a154e87aed69d5bb11d3')
+sha256sums=('52eb53856b866513d72d0c8eab6585479a572e128e33f51c8209afc64028277c')
 
 check() {
   cd "$pkgname-$pkgver"
