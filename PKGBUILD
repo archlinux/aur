@@ -1,6 +1,6 @@
 # Maintainer: Omni <team@omni.dev>
 pkgname=omnidotdev-can-opener
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Open source anything"
 arch=('x86_64')
@@ -20,4 +20,4 @@ package() {
   install -Dm755 "target/release/can" "$pkgdir/usr/bin/can"
   install -Dm644 "LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-sha256sums=('087f69fc93815bf3bfb1cc9d49283de19060839a3eb94beacdbde4c91b1ce052')
+sha256sums=('c2b85f2d353c37acdb8589a46fba878d86bc9a04218724be8422989a7710952e')
