@@ -3,7 +3,7 @@
 # stable `fushi` package; installs into the same /usr/lib/fushi layout.
 
 pkgname=fushi-beta
-pkgver=3.4.0beta33024
+pkgver=3.5.0beta42323
 pkgrel=1
 pkgdesc='Immersion language-learning suite: EPUB reader, video subtitle lookup, audiobook sync, and one-tap Anki mining (beta)'
 arch=('x86_64')
@@ -14,17 +14,17 @@ conflicts=('fushi')
 provides=('fushi')
 makedepends=('clang' 'cmake' 'ninja' 'pkg-config' 'unzip' 'libwpe' 'wpebackend-fdo')
 optdepends=('qbittorrent: fallback torrent engine when the bundled libtorrent is unavailable')
-source=('https://github.com/hajisensai/Fushi/archive/refs/tags/v3.4.0-beta.33024.tar.gz#/fushi-3.4.0beta33024.tar.gz'
+source=('https://github.com/hajisensai/Fushi/archive/refs/tags/v3.5.0-beta.42323.tar.gz#/fushi-3.5.0beta42323.tar.gz'
         'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz'
         'wpe-inappwebview-linux.patch'
         'fushi.desktop')
-sha256sums=('ee1fa5f8d3e07f1b8f8f75970e20dc5d6cb5727a39da1d0f8a089c44f0f79bcc'
+sha256sums=('c418cf989f86a84fa5a1bd55b9b082ab3feac709617f448641073ea6b202dea9'
             '4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678'
             '4cb2b70a7d64cd5514980fea295a4b5b0a76736750287deec985d5a58af9729e'
             'c96cbc90cca94c8e7d661003e65b9206ae6f060a29f409e509f1f5b6393dc3ec')
 
 prepare() {
-  cd "${srcdir}/Fushi-3.4.0-beta.33024"
+  cd "${srcdir}/Fushi-3.5.0-beta.42323"
   patch -p1 -i "${srcdir}/wpe-inappwebview-linux.patch"
   if [ -d ci/patches/flutter-sdk/3.50.0 ] && [ ! -d ci/patches/flutter-sdk/3.50.1 ]; then
     mv ci/patches/flutter-sdk/3.50.0 ci/patches/flutter-sdk/3.50.1
@@ -35,14 +35,14 @@ build() {
   export FLUTTER_ROOT="${srcdir}/flutter"
   export PATH="${FLUTTER_ROOT}/bin:${PATH}"
   export PUB_CACHE="${srcdir}/pub-cache"
-  cd "${srcdir}/Fushi-3.4.0-beta.33024"
+  cd "${srcdir}/Fushi-3.5.0-beta.42323"
   bash tool/bootstrap.sh
   cd fushi
   flutter build linux --release
 }
 
 package() {
-  local srcdir_app="${srcdir}/Fushi-3.4.0-beta.33024"
+  local srcdir_app="${srcdir}/Fushi-3.5.0-beta.42323"
   local bundle="${srcdir_app}/fushi/build/linux/x64/release/bundle"
   local dest="${pkgdir}/usr/lib/fushi"
   install -dm755 "${dest}"
@@ -51,7 +51,7 @@ package() {
   ln -s /usr/lib/fushi/fushi "${pkgdir}/usr/bin/fushi"
   # Linux has no version pipeline: overwrite the pubspec-derived version.json
   # so PackageInfo (and thus the in-app updater) reports the beta release.
-  printf '{"app_name":"fushi","version":"3.4.0-beta.33024","build_number":"33024","package_name":"fushi"}' > "${dest}/data/flutter_assets/version.json"
+  printf '{"app_name":"fushi","version":"3.5.0-beta.42323","build_number":"42323","package_name":"fushi"}' > "${dest}/data/flutter_assets/version.json"
   install -Dm644 "${srcdir_app}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "${srcdir}/fushi.desktop" "${pkgdir}/usr/share/applications/fushi.desktop"
   install -Dm644 "${srcdir_app}/fushi/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" \
