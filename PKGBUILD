@@ -6,15 +6,15 @@
 
 pkgbase=hyprseat
 pkgname=(hyprseat hyprseat-compositor)
-_tag=1.0.0-beta.1
+_tag=1.0.0-beta.2
 pkgver=${_tag//-/}
-pkgrel=2
+pkgrel=1
 _hyprland=0.57.2
 _aquamarine=0.16.0
 arch=(x86_64)
 url='https://github.com/hyprseat/hyprseat'
 license=(BSD-3-Clause)
-makedepends=(cargo cmake git glaze hyprland-protocols hyprwayland-scanner meson ninja
+makedepends=(cargo clang cmake git glaze hyprland-protocols hyprwayland-scanner libbpf meson ninja
              wayland-protocols xorgproto
              # what Hyprland and Aquamarine link to, to build them
              cairo glib2 glslang hyprcursor hyprgraphics hyprlang hyprutils hyprwire lcms2
@@ -22,11 +22,13 @@ makedepends=(cargo cmake git glaze hyprland-protocols hyprwayland-scanner meson 
              libxcomposite libxcursor libxfixes libxkbcommon libxrender lua mesa muparser pango
              pixman re2 sdbus-cpp seatd tomlplusplus util-linux-libs wayland xcb-proto xcb-util
              xcb-util-errors xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-wm)
-options=(!lto)
+# no debug package: yay would install it too, eight times this one, and hyprseat's and
+# hyprseat-git's own the same files, so that neither could take the other's place
+options=(!lto !debug)
 source=("$pkgbase-$_tag.tar.gz::$url/archive/refs/tags/v$_tag.tar.gz"
         "aquamarine-$_aquamarine.tar.gz::https://github.com/hyprwm/aquamarine/archive/v$_aquamarine/aquamarine-$_aquamarine.tar.gz"
         "hyprland-$_hyprland.tar.gz::https://github.com/hyprwm/Hyprland/releases/download/v$_hyprland/source-v$_hyprland.tar.gz")
-sha256sums=('0b6f6dfd779dba78c539706481d6849c09b0cc96bca4be080d907a52861ce70c'
+sha256sums=('08877823e80b737d9ce68b556e716d23f3d6285cec5d880c5ef1ed63cfb56bf1'
             '42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c'
             '34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d')
 
@@ -73,10 +75,9 @@ check() {
 package_hyprseat() {
 	pkgdesc='Seats on one computer: lend a monitor and a keyboard from your Hyprland desktop to another user'
 	# not "=": yay installs the compositor first, by itself, and pacman would refuse it
-	depends=("hyprseat-compositor>=$pkgver" cairo glib2 glibc hicolor-icon-theme libgcc pam pango pipewire polkit quickshell
+	depends=("hyprseat-compositor>=$pkgver" cairo glib2 glibc hicolor-icon-theme libbpf libbpf.so libgcc libnotify pam pango pipewire pipewire-pulse polkit quickshell
 	         sddm systemd ttf-material-symbols-variable wayland wireplumber)
-	optdepends=('uwsm: starts the user services with your Hyprland session'
-	            'hyprlock: hyprseat lock at a seat'
+	optdepends=('hyprlock: hyprseat lock at a seat'
 	            'cryptsetup: unlock encrypted sticks'
 	            'exfatprogs: format a stick as exFAT'
 	            'dosfstools: format a stick as FAT32')
@@ -93,13 +94,16 @@ package_hyprseat-compositor() {
 	         libxcursor libxfixes libxkbcommon libxrender lua mesa muparser opengl-driver pango
 	         pixman re2 sdbus-cpp seatd systemd-libs tomlplusplus util-linux-libs wayland
 	         xcb-util xcb-util-errors xcb-util-image xcb-util-keysyms xcb-util-renderutil
-	         xcb-util-wm xorg-xwayland)
+	         xcb-util-wm xorg-xwayland
+	         # the "Hyprland (Hyprseat)" session starts through it
+	         uwsm)
 	# and the libraries by soname, which makepkg versions as built (libdisplay-info.so=3-64): pacman
 	# then refuses an upgrade that would take one from under this build, instead of leaving a
-	# compositor, and with it the login screen, that cannot start. Rebuild this package then.
+	# compositor, and with it the login screen, that cannot start. A rebuild comes after the
+	# upgrade, not before: the site's Troubleshooting has the two commands.
 	depends+=(libcanberra.so libdisplay-info.so libeis.so libhyprcursor.so libhyprgraphics.so
-	          libhyprutils.so libinput.so liblcms2.so libre2.so libseat.so)
-	optdepends=('uwsm: the "Hyprland (Hyprseat)" session starts through it')
+	          libhyprutils.so libhyprwire.so libinput.so liblcms2.so libre2.so libreadline.so
+	          libseat.so)
 	cp -a "$srcdir/stage/." "$pkgdir/"
 	DESTDIR="$pkgdir" cmake --install "$srcdir/hyprland-build"
 	# hyprpm and the plugin headers belong to the system's Hyprland
