@@ -1,6 +1,6 @@
 pkgbase = prospero-bin
 	pkgdesc = Native GUI for running and supervising AI coding agents (prebuilt binaries)
-	pkgver = 0.27.0
+	pkgver = 0.28.0
 	pkgrel = 1
 	url = https://github.com/skeeto/prospero
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = prospero-bin
 	optdepends = libpipewire: Wayland desktop screenshots
 	optdepends = xdg-desktop-portal: Wayland desktop control
 	optdepends = openssh: remote engines over SSH
-	provides = prospero=0.27.0
+	provides = prospero=0.28.0
 	conflicts = prospero
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/skeeto/prospero/releases/download/v0.27.0/prospero-0.27.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 1915dc269ee13e104be97d26299c8069750fb0b092d76412319c6020bc6f2c82
-	source_aarch64 = https://github.com/skeeto/prospero/releases/download/v0.27.0/prospero-0.27.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 9ddbb01a38722f7f4f03d349c1e0ec30cd7acc484efc9ff14eaf2ce6ec9b376e
+	source_x86_64 = https://github.com/skeeto/prospero/releases/download/v0.28.0/prospero-0.28.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = c423681ffab68b0b407cd5baa7f0b68b9f3e5f064bd21bf1f03fe1e3e08df389
+	source_aarch64 = https://github.com/skeeto/prospero/releases/download/v0.28.0/prospero-0.28.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = cd4bbcbbd48a4247628a6b247c7d3a5ae9a002a225206b73134e5d510c8d053d
 
 pkgname = prospero-bin

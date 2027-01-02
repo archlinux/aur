@@ -3,7 +3,7 @@
 # Prospero: a new coding harness for a more civilized age
 # https://nullprogram.com/blog/2026/10/31/
 pkgname=prospero-bin
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 pkgdesc='Native GUI for running and supervising AI coding agents (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ conflicts=('prospero')
 options=(!strip !debug)
 source_x86_64=("$url/releases/download/v$pkgver/prospero-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/prospero-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('1915dc269ee13e104be97d26299c8069750fb0b092d76412319c6020bc6f2c82')
-sha256sums_aarch64=('9ddbb01a38722f7f4f03d349c1e0ec30cd7acc484efc9ff14eaf2ce6ec9b376e')
+sha256sums_x86_64=('c423681ffab68b0b407cd5baa7f0b68b9f3e5f064bd21bf1f03fe1e3e08df389')
+sha256sums_aarch64=('cd4bbcbbd48a4247628a6b247c7d3a5ae9a002a225206b73134e5d510c8d053d')
 
 package() {
   cd "$srcdir/prospero-$pkgver-linux-$CARCH"
