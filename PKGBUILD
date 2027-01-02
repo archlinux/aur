@@ -2,7 +2,7 @@
 # Contributor:Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-pulseaudio-library
-pkgver=1.8.1
+pkgver=1.9.0
 pkgrel=1
 pkgdesc='Qt bindings for libpulse'
 arch=('x86_64')
@@ -22,7 +22,7 @@ provides=('pulseaudio-qt')
 conflicts=('pulseaudio-qt')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('846740f81b8e33de1fe03f1f31fb1c22bad1690075058f065dfd4108cd323e68')
+sha256sums=('d51e359436ab30a6b78658f40515da66cd6cf580471bca7b8fed37cdea729202')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

@@ -1,6 +1,6 @@
 pkgbase = sonic-pulseaudio-library
 	pkgdesc = Qt bindings for libpulse
-	pkgver = 1.8.1
+	pkgver = 1.9.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-pulseaudio-library
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = sonic-pulseaudio-library
 	depends = qt6-base
 	provides = pulseaudio-qt
 	conflicts = pulseaudio-qt
-	source = sonic-pulseaudio-library-1.8.1.tar.gz::https://github.com/Sonic-DE/sonic-pulseaudio-library/archive/refs/tags/1.8.1.tar.gz
-	sha256sums = 846740f81b8e33de1fe03f1f31fb1c22bad1690075058f065dfd4108cd323e68
+	source = sonic-pulseaudio-library-1.9.0.tar.gz::https://github.com/Sonic-DE/sonic-pulseaudio-library/archive/refs/tags/1.9.0.tar.gz
+	sha256sums = d51e359436ab30a6b78658f40515da66cd6cf580471bca7b8fed37cdea729202
 
 pkgname = sonic-pulseaudio-library
