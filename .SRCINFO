@@ -1,6 +1,6 @@
 pkgbase = knord
 	pkgdesc = Native Kirigami front end for NordVPN
-	pkgver = 0.1.4
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/timpalpant/knord
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = knord
 	depends = kwindowsystem
 	depends = nordvpn
 	depends = qqc2-desktop-style
-	source = knord-0.1.4.tar.gz::https://github.com/timpalpant/knord/releases/download/v0.1.4/knord-0.1.4.tar.gz
-	sha256sums = 7bc28f20f850a37ca820b03cd6ea100eed84b60b4ff47991ce5462f11b1b201a
+	source = knord-0.1.5.tar.gz::https://github.com/timpalpant/knord/releases/download/v0.1.5/knord-0.1.5.tar.gz
+	sha256sums = 72ebe76db1f23f275ff195e010c55e632ba3d50d02e11d5d51af12c049176095
 
 pkgname = knord

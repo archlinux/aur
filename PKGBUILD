@@ -1,7 +1,7 @@
 # Maintainer: Tim Palpant <tim@palpant.us>
 
 pkgname=knord
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 pkgdesc="Native Kirigami front end for NordVPN"
 arch=('x86_64' 'aarch64')
@@ -47,7 +47,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgv
 # from knord-$pkgver.tar.gz.sha256 in the release; the release workflow prints
 # the line to paste. An unreplaced placeholder fails the build, which is the
 # point -- a wrong hash must stop the build, not be waved through.
-sha256sums=('7bc28f20f850a37ca820b03cd6ea100eed84b60b4ff47991ce5462f11b1b201a')
+sha256sums=('72ebe76db1f23f275ff195e010c55e632ba3d50d02e11d5d51af12c049176095')
 
 build() {
   cmake -B build -S "$pkgname-$pkgver" -G Ninja \
