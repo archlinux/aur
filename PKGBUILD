@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-core-addons
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Addons to QtCore'
 arch=('x86_64')
@@ -39,7 +39,7 @@ provides=('kcoreaddons')
 conflicts=('kcoreaddons')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('fd8297c46f64c55e856c1a31d3380ad7167a9e01c03af5eeecb1d27b1ac8fd2d')
+sha256sums=('43a9ddd0eb0e7050e0837f2149e2d122fb44092150ac273ce8d752c184bacf47')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

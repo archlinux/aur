@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-core-addons
 	pkgdesc = Addons to QtCore
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-core-addons
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = sonic-frameworks-core-addons
 	optdepends = sonic-pyside6: Python bindings
 	provides = kcoreaddons
 	conflicts = kcoreaddons
-	source = sonic-frameworks-core-addons-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-core-addons/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = fd8297c46f64c55e856c1a31d3380ad7167a9e01c03af5eeecb1d27b1ac8fd2d
+	source = sonic-frameworks-core-addons-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-core-addons/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 43a9ddd0eb0e7050e0837f2149e2d122fb44092150ac273ce8d752c184bacf47
 
 pkgname = sonic-frameworks-core-addons
