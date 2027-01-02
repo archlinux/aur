@@ -1,10 +1,11 @@
 pkgbase = lib32-tdb
 	pkgdesc = A Trivial Database similar to GDBM but allows simultaneous commits (32-bit)
 	pkgver = 1.4.16
-	pkgrel = 1
+	pkgrel = 2
 	url = https://tdb.samba.org/
 	arch = x86_64
 	license = GPL3
+	makedepends = lib32-gcc-libs
 	makedepends = libxslt
 	makedepends = python
 	depends = lib32-glibc
