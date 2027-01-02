@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Weather app for the terminal"
 
-pkgver=3.1
+pkgver=3.1.1
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('d17c900b57161951e4c76d3bf2fdc5958b88e85ceb17c489006ebfe11eed6af3')
-sha256sums_aarch64=('2b86f08330f950737f458276ad5e0e752566df1e82a1ec4bd7fd9886af641073')
+sha256sums_x86_64=('a518e4fd6df717dfd38d2441cf29e535f0b1e94d3a068d09508ba326dc51f2ae')
+sha256sums_aarch64=('38808ea71f8a8ae0ce069127acdf2914a011e233d1a2ee28bc9c013fe4cd7a8a')
 
 
 build() {
