@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-spell-check
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Spelling framework for Qt'
 arch=('x86_64')
@@ -39,7 +39,7 @@ provides=('sonnet')
 conflicts=('sonnet')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('147b9384d7d381741b7323d40233d8341c34aa91c52f5f5d0c92abf45fca8f1a')
+sha256sums=('56bd077f4dc97cab7001a4e15a07deee90608904d9a47e4f0aaee5fe073fb44b')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
