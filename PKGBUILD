@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-networkmanager
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Qt wrapper for NetworkManager API'
 arch=('x86_64')
@@ -30,7 +30,7 @@ provides=('networkmanager-qt')
 conflicts=('networkmanager-qt')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('3dfa087535eadc7a9e43d4b9d99dcd77370b55915b92ead85634ec190b27720f')
+sha256sums=('1e341d5cf16b663ed15c7a7836f346e173c9ab6b1c9ab9ac27abb118918a3c25')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
