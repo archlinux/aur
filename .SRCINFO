@@ -1,6 +1,6 @@
 pkgbase = ryface-git
 	pkgdesc = Windows Hello-style face login in pure Rust: IR liveness, neural recognition on the CPU (development version)
-	pkgver = 1.0.0.r0.g0000000
+	pkgver = 1.0.1.r0.g0000000
 	pkgrel = 1
 	url = https://github.com/rylos/ryface
 	install = ryface.install
