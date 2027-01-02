@@ -1,6 +1,6 @@
 pkgbase = python-gds2palace
 	pkgdesc = Create AWS Palace (FEM Solver) model from GDSII layout files
-	pkgver = 0.18.0
+	pkgver = 0.18.1
 	pkgrel = 1
 	url = https://github.com/VolkerMuehlhaus/gds2palace_ihp_sg13g2
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = python-gds2palace
 	optdepends = paraview: To view field-dump output
 	optdepends = palace: Primary FEM solver
 	optdepends = elmerfem: Alternative FEM solver
-	source = gds2palace::git+https://github.com/VolkerMuehlhaus/gds2palace_ihp_sg13g2#tag=v0.18.0
-	b2sums = f89469f1668212348ce2516fd1ecfcf7dc642a7d94ace99222a5d4eb4deab5b0b86736e689aeb79fd6ff05810fc8bd35a4a4681ad010f271af264426c6c44bed
+	source = gds2palace::git+https://github.com/VolkerMuehlhaus/gds2palace_ihp_sg13g2#tag=v0.18.1
+	b2sums = 0964150db5fc7b664cf63f3080293fe1b61534724ed830294b4f239c16f7386fc9191c5ac3e98b3caedeaf3d08960cd509f35306fd52583428315ba670b2990a
 
 pkgname = python-gds2palace
