@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-notification-settings
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Configuration system for SonicDE notify'
 arch=('x86_64')
@@ -31,7 +31,7 @@ provides=('knotifyconfig')
 conflicts=('knotifyconfig')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('54c64f9725f1a7cded36da2328a83aaa4b34720fed32ea786c3022343c03f150')
+sha256sums=('e9ce131a27eee45c02e941d33c200eb186c55828b82d903e4ad262b9f15b6cb4')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
