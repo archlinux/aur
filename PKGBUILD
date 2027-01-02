@@ -2,7 +2,7 @@
 # Contributor:Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-disks
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Monitors S.M.A.R.T. capable devices for imminent failure'
 arch=('x86_64')
@@ -33,7 +33,7 @@ provides=('plasma-disks')
 conflicts=('plasma-disks')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('fa757234b5af1c878566d48bde9880db02ac0afd2ae7d55f7058399165f7b4e5')
+sha256sums=('7c4b10625af91f341d923500043fc26f00b2208bfdaea2f3b86b8e9fc2381b92')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
