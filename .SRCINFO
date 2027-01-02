@@ -1,10 +1,10 @@
 pkgbase = mi-agent
 	pkgdesc = Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.
-	pkgver = 2027.1.0
+	pkgver = 2027.1.1
 	pkgrel = 1
 	url = https://github.com/miyu-agent/mi
 	arch = any
 	license = AGPL-3.0-or-later
-	depends = mi-agent-bin>=2027.1.0
+	depends = mi-agent-bin>=2027.1.1
 
 pkgname = mi-agent
