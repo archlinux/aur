@@ -1,4 +1,4 @@
-# Maintainer: Rocinante <naiwertm@yahoo.de>
+# Maintainer: Rocinante
 # Contributor: K4YT3X <aur@k4yt3x.com>
 # Contributor: Antoine Viallon <antoine+aur@lesviallon.fr>
 pkgname=video2x-ncnn-fix
