@@ -1,0 +1,26 @@
+pkgbase = monitor-gpd
+	pkgdesc = Terminal dashboard of the CPU, memory, network, disks, sensors, GPU and battery
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/goabonga/monitor-gpd
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = pkgconf
+	makedepends = toml11
+	depends = ctui>=0.2.0
+	depends = ncurses
+	depends = json-c
+	depends = systemd-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = logs-gpd: open the logs from the dashboard
+	optdepends = network-gpd: open the network view from the dashboard
+	optdepends = tasks-gpd: open the processes from the dashboard
+	optdepends = ttf-nerd-fonts-symbols: icons of the interface
+	options = !debug
+	source = monitor-gpd-0.1.0.tar.gz::https://github.com/goabonga/monitor-gpd/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = db2c9f5c5428f9513553335e144ddef54e3bfe3422d8a28db9507a40c58aadd5
+
+pkgname = monitor-gpd
