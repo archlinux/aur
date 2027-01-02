@@ -1,14 +1,14 @@
 # Maintainer: pierspad <pierpaolospadafora@proton.me>
 pkgname=filmcraft-nightly-bin
-pkgver=0.21.1.nightly.20270101.53079930815.1.gcd4a2fbdfbf4
+pkgver=0.21.1.nightly.20270102.53239645094.1.g35d922e248a8
 pkgrel=1
 pkgdesc="FilmCraft video editor - upstream nightly binary"
 arch=('x86_64')
 url="https://github.com/storytold/filmcraft"
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'gcc-libs' 'fontconfig' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'wayland' 'alsa-lib')
-source=("https://github.com/storytold/filmcraft/releases/download/v0.21.1-nightly.20270101.53079930815.1.gcd4a2fbdfbf4/filmcraft-0.21.1-nightly.20270101.53079930815.1.gcd4a2fbdfbf4-linux-x86_64-nightly.tar.gz")
-sha256sums=('670f87188451fdcaebc9c8c6f713374db487b4dd3c48872bfe33977eea32b8cd')
+source=("https://github.com/storytold/filmcraft/releases/download/v0.21.1-nightly.20270102.53239645094.1.g35d922e248a8/filmcraft-0.21.1-nightly.20270102.53239645094.1.g35d922e248a8-linux-x86_64-nightly.tar.gz")
+sha256sums=('5848ab0402f9a36c57b313699d94b32ceb515596040e85225d4bd1666f6d0248')
 
 package() {
     install -Dm755 "filmcraft" "$pkgdir/usr/bin/filmcraft-nightly"
