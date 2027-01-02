@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-system-info
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='A utility that provides information about a computer system'
 arch=('x86_64')
@@ -40,7 +40,6 @@ depends=(
 	'sonic-frameworks-settings-utils'
 	'sonic-system-settings'
 	'vulkan-tools'
-	'wayland-utils'
 	'xorg-xdpyinfo'
 )
 makedepends=(
@@ -57,7 +56,7 @@ provides=('kinfocenter')
 conflicts=('kinfocenter')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('2cb71d6190a618bd08180a12698db57a9cfc65dedf30121288dfc03a669dae6a')
+sha256sums=('fb4f4b80875803a8f56bfda513e9bdeb02412f336b795fe4bf98fca367d5e13b')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

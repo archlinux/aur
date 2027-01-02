@@ -1,6 +1,6 @@
 pkgbase = sonic-system-info
 	pkgdesc = A utility that provides information about a computer system
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-system-info
 	arch = x86_64
@@ -39,13 +39,12 @@ pkgbase = sonic-system-info
 	depends = sonic-frameworks-settings-utils
 	depends = sonic-system-settings
 	depends = vulkan-tools
-	depends = wayland-utils
 	depends = xorg-xdpyinfo
 	optdepends = fwupd: firmware security module
 	optdepends = sonic-disks: SMART devices health monitor
 	provides = kinfocenter
 	conflicts = kinfocenter
-	source = sonic-system-info-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-system-info/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = 2cb71d6190a618bd08180a12698db57a9cfc65dedf30121288dfc03a669dae6a
+	source = sonic-system-info-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-system-info/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = fb4f4b80875803a8f56bfda513e9bdeb02412f336b795fe4bf98fca367d5e13b
 
 pkgname = sonic-system-info
