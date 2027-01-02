@@ -7,7 +7,7 @@
 # Regenerate the generated blocks: python3 packaging/gen-deps.py --update
 
 pkgname=nyxuri-git
-pkgver=4.0.0.alpha.2.r289.gd5a2562
+pkgver=4.0.0.alpha.2.r444.g53ce6643
 pkgrel=1
 pkgdesc="Material You desktop suite — atomic deploy engine, plugin blueprints and Nyxuri Shell"
 arch=('any')
@@ -49,6 +49,8 @@ optdepends=(
   'python-cairo: noctalia'
   'starship: starship'
   'adw-gtk-theme: Theme Templates'
+  'umbriel: Umbriel'
+  'xdg-desktop-portal-umbriel: Umbriel'
   'xdg-desktop-portal: XDG Portals'
   'zed: Zed'
   'wlsunset: session toolchain'
@@ -65,8 +67,10 @@ optdepends=(
   'qt6-imageformats: session toolchain'
   'cliphist: session toolchain'
   'python-textual: interactive TUI panel'
-  'quickshell: Nyxuri Shell runtime'
-  'qt6-5compat: Nyxuri Shell visual effects'
+  'qs-rs-bin: Nyxuri Shell runtime (AUR)'
+  'quickshell: Nyxuri Shell fallback runtime'
+  'ttf-material-symbols-variable: Nyxuri Shell icon font'
+  'matugen: Nyxuri Shell wallpaper color extraction'
 )
 # <<< optdepends <<<
 
