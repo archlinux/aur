@@ -1,6 +1,6 @@
 pkgbase = dux-mail
 	pkgdesc = Multi-account Linux mail app (Gmail, Graph, IMAP/SMTP) with Go daemon, Quickshell UI, rich composer, and native MCP server
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/arqueon/dux-mail
 	install = dux-mail.install
@@ -19,10 +19,10 @@ pkgbase = dux-mail
 	optdepends = qt6-imageformats: animated WebP and additional image attachment previews
 	optdepends = poppler: pdftotext-based text extraction when copying pages from PDF previews
 	optdepends = imagemagick: copy WebP, SVG, and extra image formats to clipboard as PNG
-	provides = dankmail=0.11.0
+	provides = dankmail=0.11.1
 	conflicts = dankmail<0.5.1
 	replaces = dankmail<0.5.1
-	source = dux-mail-0.11.0.tar.gz::https://github.com/arqueon/dux-mail/archive/refs/tags/v0.11.0.tar.gz
-	sha256sums = c6d288b1f5e734b825b68e7fc4896fbe897ea1c4b6dbff573ea0e10bafae175f
+	source = dux-mail-0.11.1.tar.gz::https://github.com/arqueon/dux-mail/archive/refs/tags/v0.11.1.tar.gz
+	sha256sums = 9a635a001bb298bc21187f7783a345ff74d5657b5c90e3e475db8d9aa99867b0
 
 pkgname = dux-mail

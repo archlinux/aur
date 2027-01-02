@@ -1,6 +1,6 @@
 # Maintainer: arqueon <arqueonautis@gmail.com>
 pkgname=dux-mail
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc="Multi-account Linux mail app (Gmail, Graph, IMAP/SMTP) with Go daemon, Quickshell UI, rich composer, and native MCP server"
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ conflicts=('dankmail<0.5.1')
 replaces=('dankmail<0.5.1')
 install=dux-mail.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c6d288b1f5e734b825b68e7fc4896fbe897ea1c4b6dbff573ea0e10bafae175f')
+sha256sums=('9a635a001bb298bc21187f7783a345ff74d5657b5c90e3e475db8d9aa99867b0')
 
 build() {
   cd "$pkgname-$pkgver"
