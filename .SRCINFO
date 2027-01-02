@@ -1,6 +1,6 @@
 pkgbase = gefach-dockapp-gfmix
 	pkgdesc = Window Maker-style rotary volume mixer and LED meter dockapp for Gefach
-	pkgver = 1.0.31
+	pkgver = 1.0.32
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/Gefach
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gefach-dockapp-gfmix
 	makedepends = rust
 	depends = gefach
 	options = !lto
-	source = gefach-dockapp-gfmix-1.0.31.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.31.tar.gz
-	sha256sums = 74112640378918a8d048002f2a2ce5866a6f893035be84aee716a2e85d83b9fd
+	source = gefach-dockapp-gfmix-1.0.32.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.32.tar.gz
+	sha256sums = 0b68afa7b5765725a310b01ecd2347d783abe20504656148d92434170dad3008
 
 pkgname = gefach-dockapp-gfmix
