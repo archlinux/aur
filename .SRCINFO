@@ -1,6 +1,6 @@
 pkgbase = rayforce-bin
 	pkgdesc = SIMD-accelerated columnar analytics database
-	pkgver = 3.6.0
+	pkgver = 3.7.0
 	pkgrel = 1
 	url = https://github.com/RayforceDB/rayforce
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = rayforce-bin
 	provides = rayforce
 	conflicts = rayforce
 	options = !debug
-	source_x86_64 = rayforce-bin-3.6.0-x86_64.tar.gz::https://github.com/RayforceDB/rayforce/releases/download/v3.6.0/rayforce-3.6.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 8dd8345c58d8dc23f992a2c7346d40c4b90396588bd69250d5194c41e88c0c5b
+	source_x86_64 = rayforce-bin-3.7.0-x86_64.tar.gz::https://github.com/RayforceDB/rayforce/releases/download/v3.7.0/rayforce-3.7.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 36992178cab3b7081dcc16d9f7d0f4b5e79223e6750deb7e91877d46bf3fac84
 
 pkgname = rayforce-bin
