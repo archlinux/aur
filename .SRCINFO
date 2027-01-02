@@ -1,0 +1,23 @@
+pkgbase = python-dvc-studio-client
+	pkgdesc = Python client for reporting DVC experiments and metrics to Iterative Studio
+	pkgver = 0.24.0
+	pkgrel = 1
+	url = https://github.com/iterative/dvc-studio-client
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-pytest-mock
+	checkdepends = python-pytest-cov
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-setuptools-scm
+	makedepends = python-wheel
+	depends = python
+	depends = python-dulwich
+	depends = python-requests
+	depends = python-voluptuous
+	source = python-dvc-studio-client-0.24.0.tar.gz::https://github.com/iterative/dvc-studio-client/archive/refs/tags/0.24.0.tar.gz
+	sha256sums = 52b00681bdfcffdee8512096e6b639f28917698a70a8749b28f6b5bf12cd1dd7
+
+pkgname = python-dvc-studio-client
