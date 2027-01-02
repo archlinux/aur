@@ -1,3 +1,21 @@
+2027-01-02 Gilrain <gilrain+libre.arch A_T castelmo DOT_ re>
+  * 7.0.1.10-1:
+    Fixed low-risk ItemsMatcher bugs and a crash regression introduced recently that caused issues in OS-specific builds (@JustArchi).
+  * 7.0.1.9-1:
+    Added new SteamAllowedPorts global config property which allows to filter out unwanted CM ports (@JustArchi, #3645).
+    Added support for new market listing price change 2FA confirmation type (@JustArchi).
+    Added Steam Winter Sale 2026 to SalesBlacklist (@nolddor, #3649).
+    Improved ASF restart procedure on Windows machines (@JustArchi, #3650).
+    Hardened IPC request-origin validation to prevent cross-site actions and WebSocket log access on passwordless loopback IPC (@JustArchi, @qedix).
+    Prevented bot names from resolving outside the config directory, including alternate Windows drives and UNC paths (@JustArchi, @qedix).
+    Optimized request data for SteamTradeMatcher bots using PublicListing (@JustArchi).
+    Fixed ASF not always being able to confirm new 2FA market listing price change confirmations (@Citrinate, #3646).
+    Removed obsolete IPC endpoints allowing caller-selected type reflection and instantiation (@JustArchi, @qedix).
+    Further swagger improvements in regards to enum types and default properties (@JustArchi).
+    ASF no longer trusts localhost by default as additional security measure in IPC. You may want to configure KnownNetworks explicitly for keeping forwarded headers support for reverse-proxy scenarios (@JustArchi, @carfeii, #GHSA-vjfq-4hgq-3pv8).
+    Latest ASF-ui with new features, improvements and bugfixes (@MrBurrBurr).
+    Updated localization provided by our community (@JustArchi-ArchiBot).
+    Usual amount of other core improvements, optimizations and bugfixes (@JustArchi).
 2026-12-11 Gilrain <gilrain+libre.arch A_T castelmo DOT_ re>
   * 7.0.0.12-1:
     Fixed security issue where ASF did not properly verify proxy access of user executing loot& command to other bots (@JustArchi @zachariah-mithani GHSA-mc53-vp9p-9c23).

@@ -9,12 +9,12 @@ pkgname=('asf-plugin-steamtokendumper'
          'asf-plugin-periodicgc'
          'asf-plugin-signinwithsteam'
          'asf')
-pkgver="7.0.0.12"
+pkgver="7.0.1.10"
 pkgrel=1
 arch=('x86_64' 'armv7h' 'aarch64')
 url="https://github.com/JustArchiNET/ArchiSteamFarm"
 license=('Apache-2.0')
-makedepends=('git' 'dotnet-sdk>=11' 'aspnet-runtime-bin>=11' 'aspnet-targeting-pack>=11')
+makedepends=('git' 'dotnet-sdk-11.0' 'aspnet-runtime-11.0' 'aspnet-targeting-pack-11.0')
 changelog=changelog
 install=asf.install
 source=("asf::git+https://github.com/JustArchiNET/ArchiSteamFarm.git#tag=${pkgver}?signed"
@@ -23,7 +23,7 @@ source=("asf::git+https://github.com/JustArchiNET/ArchiSteamFarm.git#tag=${pkgve
         "ASF.json"
         "NLog.config")
 validpgpkeys=('1268A81616AFDC20C55779ED6B138B4C64555AEA')
-sha256sums=('34a542e65dcb8ab78c113d0f5b5d3dcb538881152272b4371bb97d660fee19e5'
+sha256sums=('8cbe757ae136ee290813e3ffd7b1b4b5d9eb35052f9389ceb8c155697ad793ec'
             'd9feae1da6f2cf22f477070351f3761b240cf60f26be6699e20963295630a001'
             'ec82f54a9b362e2305a775eb1473522636ab724f18d846828410c39344801db4'
             'c300c5ce63c0237d7558b5b303159b8e2a8e5323f581cc8435dd2a6f1ead5332'
@@ -134,7 +134,7 @@ package_asf-plugin-signinwithsteam() {
 
 package_asf() {
     pkgdesc="Steam cards farmer."
-    depends=('aspnet-runtime>=11')
+    depends=('aspnet-runtime-11.0')
     optdepends=('asf-ui: standalone web interface for ASF'
                 'asf-plugin-itemsmatcher'
                 'asf-plugin-mobileauthenticator'
