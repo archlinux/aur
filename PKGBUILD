@@ -7,7 +7,7 @@ _appid=io.winspace.Development
 pkgname=${_gitname}-bin
 pkgdesc="Windows File Explorer-inspired file manager for Linux"
 
-pkgver=2.1.11
+pkgver=2.1.13
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -43,7 +43,7 @@ source_x86_64=("${pkgname}-${pkgver}-${pkgrel}-${arch[0]}.tzst::${_ghurl}/releas
 sha256sums=('fa330b7ec7715da6050bb6cd8cc5ec86c61d0671da711fcc79460cf69193d260'
             '3404bfa3248323571218e88b180d15030ccda00463fc35e9c555b42b1113051d'
             '2591ec6144e5a017d28a3621a6cc892c1e9ce0e213f0ffab9cf2ce80f19d736f')
-sha256sums_x86_64=('2249ff6370de3f455e10c7e2a68de4461d6e70ecc06c75de1a83e7aef4e67ed6')
+sha256sums_x86_64=('29a4dc9b1444e6c20a9cfb708fe2bf2e7d509aa9d81d7406ccf2f25f445dda3d')
 
 noextract=("${source_x86_64[@]%%::*}")
 
