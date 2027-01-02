@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rf-swift-bin
-pkgver=4.1.1
+pkgver=4.2.0
 pkgrel=1
 pkgdesc="RF toolbox that deploys radio, hardware and security tools in containers"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rfswift_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rfswift_Linux_arm64.tar.gz")
-sha256sums_x86_64=('902d90e83e9da8e167dadc130d34a74dadb5bb215a1138692a31899eaee07048')
-sha256sums_aarch64=('189e35647700f874c55092abca8a51210b3c96d1c61833aba984395e4aafcf1b')
+sha256sums_x86_64=('10f3ef953891c63c162fcd0284fac6ba197a4b65dadb2ce590bb5981a5fda415')
+sha256sums_aarch64=('613208763fcac869eccac1b84ce944f792599e404a19384527036705eb9947c7')
 
 package() {
   install -Dm755 "rfswift" "${pkgdir}/usr/bin/rfswift"
