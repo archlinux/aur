@@ -2,7 +2,7 @@
 
 _pkgname='mycoria'
 pkgname="${_pkgname}-bin"
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc="Open and secure overlay network that connects all participants"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -16,9 +16,9 @@ source_x86_64=("mycoria_${pkgver}_x86_64::${url}/releases/download/v${pkgver}/my
 source_aarch64=("mycoria_${pkgver}_aarch64::${url}/releases/download/v${pkgver}/mycoria_linux_arm64")
 source_armv7h=("mycoria_${pkgver}_armv7h::${url}/releases/download/v${pkgver}/mycoria_linux_armv7")
 sha256sums=('094fe074d008116e44811c59b6dbe6ff7d45374d1d0e747816cedc5b3f03f548')
-sha256sums_x86_64=('2b096f1ac3ddc83d113d110045b0c65fed8aa44f92f667d4a5e7a3f035d10827')
-sha256sums_aarch64=('c4a8d7d1bbca5e4e42467b33ec6933a8e217953abd7c9d22c938165d90c38c99')
-sha256sums_armv7h=('bfdb641c76d616e5dcf3687f9b792aba3c8b6f79bf78e6ae69a85001c4133389')
+sha256sums_x86_64=('45ce1956fb325eec44610b02b2b8bd9d0699526611d21152b21dddda1c161da6')
+sha256sums_aarch64=('73ae9a9ccc226b9b3bed5e6658fceee42549e9cbd395de80a37b7e7ec273f71d')
+sha256sums_armv7h=('f9654e187a5ebdcf9f786a76af502c70f529b889fbec8ace69a1981cf904d80d')
 backup=('opt/mycoria/config.yaml')
 install=mycoria.install
 
