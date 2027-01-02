@@ -1,0 +1,34 @@
+# The unit is per-user and this script runs as root, so it cannot be enabled
+# here. Telling the user beats enabling the wrong account's copy.
+_enable_hint() {
+    cat <<'MSG'
+
+Penguin Wave runs as a user service. Enable it for your own account:
+
+    systemctl --user enable --now penguinwave.service
+
+The desktop app offers to do this for you on first launch.
+
+MSG
+}
+
+post_install() {
+    _enable_hint
+}
+
+# The running daemon keeps the old version until it restarts, and only its
+# owner can restart a user service.
+post_upgrade() {
+    cat <<'MSG'
+
+Restart Penguin Wave to use the new version:
+
+    systemctl --user daemon-reload
+    systemctl --user restart penguinwave.service
+
+MSG
+}
+
+pre_remove() {
+    systemctl --user disable --now penguinwave.service 2>/dev/null || true
+}

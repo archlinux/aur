@@ -1,0 +1,21 @@
+pkgbase = penguinwave-daemon
+	pkgdesc = Penguin Wave audio daemon and CLI: PipeWire sink management and headset ChatMix, no desktop required
+	pkgver = 0.4.1
+	pkgrel = 1
+	url = https://github.com/TempesTech/PenguinWave
+	install = penguinwave-daemon.install
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = rust
+	makedepends = cargo
+	depends = pipewire
+	depends = pipewire-pulse
+	depends = wireplumber
+	depends = hidapi
+	optdepends = penguinwave: desktop interface
+	optdepends = polkit: install the udev rule from a client without editing it by hand
+	options = !lto
+	source = penguinwave-daemon-0.4.1.tar.gz::https://github.com/TempesTech/PenguinWave/archive/refs/tags/v0.4.1.tar.gz
+	sha256sums = 8f878dd51a44b9becf3b0b104ee7ecb87430bacc00bdb7e74fe06325d6c9b521
+
+pkgname = penguinwave-daemon
