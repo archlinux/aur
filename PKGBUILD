@@ -4,7 +4,7 @@ pkgname=dopeiptv-git
 pkgver=2.1.1.r0.gf15033b
 pkgrel=1
 pkgdesc='Linux IPTV player with Xtream Codes, M3U, EPG, timeshift, recording and multiview (git version)'
-arch=('any')
+arch=('x86_64' 'aarch64')
 url='https://github.com/slimture/dopeIPTV'
 license=('GPL-3.0-or-later')
 
@@ -16,6 +16,7 @@ depends=(
     'python-pychromecast'
     'mpv'
     'ffmpeg'
+    'rust'
 )
 
 makedepends=(
