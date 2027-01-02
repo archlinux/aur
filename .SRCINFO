@@ -1,6 +1,6 @@
 pkgbase = scantpaper
 	pkgdesc = Scan paper documents and save them as searchable PDF or DjVu files
-	pkgver = 4.3.0
+	pkgver = 4.4.0
 	pkgrel = 1
 	url = https://github.com/carygravel/scantpaper
 	arch = any
@@ -38,7 +38,7 @@ pkgbase = scantpaper
 	optdepends = qpdf: encrypt PDF files
 	optdepends = unpaper: clean up scanned pages
 	optdepends = xdg-utils: send documents by email
-	source = scantpaper-4.3.0.tar.gz::https://github.com/carygravel/scantpaper/archive/refs/tags/v4.3.0.tar.gz
-	sha256sums = d18048f6cce2b3559e16e0df01d22946dd0d1afe5056dd3b053678c16a1e148a
+	source = scantpaper-4.4.0.tar.gz::https://github.com/carygravel/scantpaper/archive/refs/tags/v4.4.0.tar.gz
+	sha256sums = b03cd74e09a944c9073788c654dcf2b0cdfe85d316ae2b1f5b1bb00311a0045c
 
 pkgname = scantpaper

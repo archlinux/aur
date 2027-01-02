@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=scantpaper
-pkgver=4.3.0
+pkgver=4.4.0
 pkgrel=1
 pkgdesc="Scan paper documents and save them as searchable PDF or DjVu files"
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=('djvulibre: save DjVu files'
             'unpaper: clean up scanned pages'
             'xdg-utils: send documents by email')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d18048f6cce2b3559e16e0df01d22946dd0d1afe5056dd3b053678c16a1e148a')
+sha256sums=('b03cd74e09a944c9073788c654dcf2b0cdfe85d316ae2b1f5b1bb00311a0045c')
 
 build() {
   cd "${pkgname}-${pkgver}"
