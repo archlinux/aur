@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-bolt-bin
-pkgver=1.7.4
+pkgver=1.7.5
 pkgrel=1
 pkgdesc='Pi coding agent compiled ahead of time to native code (prebuilt binary, x86-64 baseline and ARM64)'
 arch=('x86_64' 'aarch64')
@@ -37,8 +37,8 @@ esac
 
 source_x86_64=("${_payload_x86_64}-${pkgver}.tar.xz::${_release_url}/${_payload_x86_64}.tar.xz")
 source_aarch64=("${_payload_aarch64}-${pkgver}.tar.xz::${_release_url}/${_payload_aarch64}.tar.xz")
-sha256sums_x86_64=('2c86d96d55a307364befe9e44a63b5c603464ada1ad189938c656cf034e7cbdf')
-sha256sums_aarch64=('ca32729781dda2bedeb5f1de051c26646d65d3422ac5d078341b210173e24d6b')
+sha256sums_x86_64=('42be9caabc2caca71d84c4cdc6aa719a4fe23499423d2099ed0757b0211baa11')
+sha256sums_aarch64=('0cdde851fc4317531c77552ca5e8bafd87118ff020d2d901cc0e4710847dbb76')
 
 latestver() {
   # Match any prefix ending in "bolt" instead of one literal string, so a tag
