@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-device-integration
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Hardware integration and detection'
 arch=('x86_64')
@@ -36,7 +36,7 @@ provides=('solid')
 conflicts=('solid')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('099c1a79b2d35a43fa4b06a176d8bd1d3d613ed9c50370c83bffb6771443b6d3')
+sha256sums=('2a0baa951281ec9e6cf2e89646896acb7dff957967eb7f85849907873b5cd2ae')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

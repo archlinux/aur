@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-device-integration
 	pkgdesc = Hardware integration and detection
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-device-integration
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = sonic-frameworks-device-integration
 	optdepends = qt6-declarative: QML bindings
 	provides = solid
 	conflicts = solid
-	source = sonic-frameworks-device-integration-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-device-integration/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 099c1a79b2d35a43fa4b06a176d8bd1d3d613ed9c50370c83bffb6771443b6d3
+	source = sonic-frameworks-device-integration-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-device-integration/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 2a0baa951281ec9e6cf2e89646896acb7dff957967eb7f85849907873b5cd2ae
 
 pkgname = sonic-frameworks-device-integration
