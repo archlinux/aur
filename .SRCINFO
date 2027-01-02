@@ -1,6 +1,6 @@
 pkgbase = meo-settings-beta
 	pkgdesc = Meo Settings application for MeoArch (Beta channel)
-	pkgver = 0.3.1beta7
+	pkgver = 0.3.1beta8
 	pkgrel = 1
 	url = https://github.com/QwQdoge/MeoSettings
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = meo-settings-beta
 	depends = ki18n
 	depends = solid
 	optdepends = meo-config-schemas: declarative graphical config schemas for Pacman, GRUB, AUR helpers, GameMode, and OmniStore
-	provides = meo-settings=0.3.1beta7
+	provides = meo-settings=0.3.1beta8
 	conflicts = meo-settings
-	source = MeoSettings-fe066f27eab1d30c9723c10e77c5b5e7c42d7d58.tar.gz::https://codeload.github.com/QwQdoge/MeoSettings/tar.gz/fe066f27eab1d30c9723c10e77c5b5e7c42d7d58
-	sha256sums = 4b964b6781b4c34367539ac45245de13e0377ed2eceaa34353a26668744a8632
+	source = MeoSettings-28a7dc8b3bb434a4774a558725da9a7e596ee375.tar.gz::https://codeload.github.com/QwQdoge/MeoSettings/tar.gz/28a7dc8b3bb434a4774a558725da9a7e596ee375
+	sha256sums = e20bcc17f28c150fc704c8858fb4028b7688d5d50006a473691b5a52944d28e4
 
 pkgname = meo-settings-beta
