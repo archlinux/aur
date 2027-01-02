@@ -1,7 +1,7 @@
 # Maintainer: yagopop <yagopop42@gmail.com>
 
 pkgname=komet-bin
-pkgver=0.5.0_dev.24
+pkgver=0.5.0_dev.26
 pkgrel=1
 pkgdesc="Multifunctional MAX client (prebuilt Flutter desktop application)"
 arch=('x86_64')
@@ -45,9 +45,7 @@ source=(
   "Komet-${pkgver//_/-}-linux-x64.tar.gz::https://github.com/KometTeam/Komet/releases/download/v${pkgver//_/-}/Komet-linux-x64.tar.gz"
 )
 
-sha256sums=(
-  'fce9738d5ff43feb35b12a4fdad49e272ba47becdfac69674774b64cd7dc96a6'
-)
+sha256sums=('c212aa18ee1cddc225e1335e09549400149319c36b700373da74b2aa068f80eb')
 
 package() {
   cd "$srcdir"
