@@ -1,6 +1,6 @@
 pkgbase = bluegit
 	pkgdesc = Self-hosted git-platform
-	pkgver = 20261228174217
+	pkgver = 20261229112739
 	pkgrel = 1
 	url = https://git.timfalken.com/timfa/bluegit
 	install = bluegit.install
@@ -11,7 +11,7 @@ pkgbase = bluegit
 	depends = docker
 	options = !debug
 	backup = etc/bluegit/config.yml
-	source = bluegit-8409494da74692afd28a8b5b1525a184958a7f2a.tar.gz::https://git.timfalken.com/timfa/bluegit/-/archive/8409494da74692afd28a8b5b1525a184958a7f2a/bluegit-8409494da74692afd28a8b5b1525a184958a7f2a.tar.gz
-	sha256sums = dfe7f538c5059b9700e989581479cb17cedd27fed1d9216153e3f5dd11dfdf27
+	source = bluegit-af6ff2ecb796eb83fcb9a2c4465f67fd2d7d0be5.tar.gz::https://git.timfalken.com/timfa/bluegit/-/archive/af6ff2ecb796eb83fcb9a2c4465f67fd2d7d0be5/bluegit-af6ff2ecb796eb83fcb9a2c4465f67fd2d7d0be5.tar.gz
+	sha256sums = a02d9f59439db25a265e54917922153f69d183f5302f072ad318db4f832857f7
 
 pkgname = bluegit
