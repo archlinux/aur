@@ -2,7 +2,7 @@
 
 pkgname=astra-wormhole-git
 _pkgname=Wormhole
-pkgver=1.1.1.r0.gd4a0974
+pkgver=1.2.0.r0.g1c19250
 pkgrel=1
 pkgdesc='Material 3 Expressive xdg-desktop-portal backend for Hyprland (git version)'
 arch=('x86_64' 'aarch64')
@@ -13,12 +13,14 @@ depends=(
 	'libstdc++'
 	'glibc'
 	'glib2'
+	'kservice'
 	'qt6-base'
 	'qt6-declarative'
 	'qt6-svg'
+	'wayland'
 	'xdg-desktop-portal'
 )
-makedepends=('cmake' 'git' 'qt6-shadertools')
+makedepends=('cmake' 'git' 'qt6-shadertools' 'wayland-protocols')
 optdepends=(
 	'astra-atlas: the file chooser (atlas --pick)'
 	'xdg-desktop-portal-hyprland: screen sharing, screenshots and global shortcuts'
