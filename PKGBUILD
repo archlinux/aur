@@ -1,7 +1,7 @@
 # Maintainer: Aaron Coach <aur@awc.id.au>
 _pkgname=qui
 pkgname="${_pkgname}-bin"
-pkgver=1.40.0
+pkgver=1.41.0
 pkgrel=1
 pkgdesc="A modern alternative webUI for qBittorrent (Pre-compiled binary)"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source=(
 sha256sums=('d52299510cf4845f0514eefd492b01c33bc2cd2819c2be9dc157f50f67462bd2'
             'ac49b4d6ae748334f7fa360d8dd58c7cd09ba5e062249666ab380d451b7925dd'
             '3bacde8867fbb7b6d566666b635589579c1cc079cd23418284f43a7b37f0c41b')
-sha256sums_x86_64=('4eb03e5a9ec247e353867193814eb0e0b838f4660d15c5c47cce93a8b727b27e')
-sha256sums_aarch64=('4692bbfc87d356d26e90eaed967099529c43295924af27ea2f1a644bed863a51')
+sha256sums_x86_64=('94bed07c1f6ee9e7129ca8e7969fbc71fd03f23a2a1ab25240ed6d65bc6961b2')
+sha256sums_aarch64=('60d195bc7eb624db9e3eb6dd2c61c3482d98e52e053ee5e7f04574cecc39edca')
 
 source_x86_64=(
   "${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_x86_64.tar.gz"
