@@ -2,6 +2,86 @@
 
 All the changes made to runa are documented here.
 
+## [0.17.0] - 2027-01-02
+
+#### Native pixel image previews via `cfi` and faster directory caching.
+
+### Added
+- Added native pixel image previews in the preview pane via external [`cfi`](https://github.com/alexm-dev/cfi) integration.
+    - Supports `png`, `jpg`, `jpeg`, `webp`, `gif`, `bmp` and `ico` files up to 50mb, automatically falling back to normal previews when `cfi` is unavailable or the terminal is unsupported.
+    - Added `display.preview_options.image` (`"auto"`, `"kitty"`, `"sixel"`, `"iterm2"`, `"none"`) to override or disable the image preview protocol (Windows Terminal requires `image = "sixel"`).
+
+### Changed
+- Release archives and extracted directories now include the version number (`runa-<version>-<platform>.{tar.gz,zip}`).
+- **Directory cache**:
+    - Increased listing cap from 30 to 100.
+    - Improved caching performance by removing redundant cache rescans and per-entry path comparisons.
+
+### Internal
+- **Dependencies**:
+    - Updated `jiff` to `1.2.0`
+    - Updated `notify` to `9.0.1`
+    - Updated `rustix` to `1.1.7`
+    - Ran `cargo update`
+    - Updated `codeql-action` to `4.39.7` and `actions/upload-pages-artifact` to `5.0.1`
+
+
+---
+
+
+## [0.16.3] - 2026-12-20
+
+#### Preview, command runner, and cache fixes with snappier UI updates.
+
+### Fixed
+- **Directory cache**: Directory listings are now correctly removed from `DirCache`.
+- **Navigation**: Saved positions/filters are now correctly evicted after hitting their capacity.
+- **Previews**:
+    - `bat` preview no longer loads entire files with very long lines into memory.
+    - `bat` is now correctly stopped and cleaned up of any leftover processes.
+- **Commands**:
+    - Fixed an issue where a stuck background command process could not be closed, leaving the thread waiting.
+    - Preview commands now start their own process group which is then stopped when the preview is done.
+
+### Changed
+- **Keybinds**: Removed `alternate_delete` keybind. `move_to_trash` toggle still exists.
+    - _Note: Unknown/removed keybinds under `[keys]` are now ignored instead of failing to load the config_
+- **Timings**:
+    - Lowered preview debounce and request throttle to `15ms` for faster preview updates.
+    - Lowered file info throttle to `30ms` so status bar metadata keeps up with fast navigation.
+
+### Internal
+- **Dependencies**:
+    - Updated `jiff` to `1.1.1`
+    - Updated `which` to `8.0.7`
+    - Updated `trash` to `5.4.2`
+    - Updated dev dependency `rand` to `0.10.5`
+    - Ran `cargo update`
+    - Updated `codeql-action` github action to `4.39.5`
+    - Removed `DashMap` in favour of `Mutex` + `HashMap`
+
+
+---
+
+
+## [0.16.2] - 2026-12-04
+
+#### Confirmation prompt default change and find tool rework
+
+### Added
+- **Confirmations**: Added `confirm_default_yes` under `[display]` (default `false`) to switch confirmation prompts back to `[Y/n]` so `Enter` confirms it.
+
+### Fixed
+- **Tools**: `fd/fdfind` and `bat/batcat` are now correctly detected on Debian/Ubuntu based distros.
+
+### Changed
+- **Find**: Reworked fuzzy finding into a streaming, query-driven `fd` session. Find is now much faster, takes less memory and is overall a lot more reliable in finding good results.
+- **Confirmations**: Default confirmation behaviour for deletion, overwrite and trash confirmations are now set to `[y/N]`.
+
+
+---
+
+
 ## [0.16.1] - 2026-11-29
 
 #### Command runner output fix
