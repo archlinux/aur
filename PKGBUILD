@@ -2,7 +2,7 @@
 
 pkgname=mailcraft-bin
 _pkgname=mailcraft
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc='Open-source native mail, calendar, contacts and tasks app, Outlook alternative (binary release)'
 arch=('x86_64' 'aarch64')
@@ -102,7 +102,7 @@ optdepends=(
   'gnome-online-accounts: import mail accounts set up in GNOME (File > Info)'
   'gnupg: OpenPGP keys kept in GnuPG'
   'noto-fonts: Hebrew and Georgian interface, Arabic, Thai and Devanagari text'
-  'noto-fonts-cjk: Japanese interface, Chinese, Japanese and Korean text'
+  'noto-fonts-cjk: Chinese, Japanese and Korean interface and text'
   'opensc: S/MIME keys on smart cards and USB tokens (PKCS#11)'
   'org.freedesktop.secrets: remember sign-ins, encrypt the mailbox and private settings (e.g. gnome-keyring)'
   'pdfcraft: preview PDF attachments (off by default)'
@@ -134,8 +134,8 @@ sha256sums=('262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             '4df00358549b17eddf9297178ab3ec1475f62da3cf11b0fb1fd400203c7f0e17'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
-sha256sums_x86_64=('8f6bfa75e051297578236c586096dfd519d4f5f26c5ac35829190635119fce5e')
-sha256sums_aarch64=('936070b46e5078e203862186d089c5a16298d671d73209ed9a5debfd7f3def97')
+sha256sums_x86_64=('33850580139e4427b8ddca69d2ca0bcfb0d127c3760fdf812f636b256a333f55')
+sha256sums_aarch64=('90b7bc06b88700a25695159c2aac42aa0f2a2e2e8ee087d39707f8318f65fe1a')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
