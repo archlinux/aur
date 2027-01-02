@@ -5,7 +5,7 @@
 # this file and on ../vgshell/PKGBUILD. makepkg rewrites pkgver from pkgver().
 
 pkgname=vgshell-git
-pkgver=0.1.4.r1362.g900324c
+pkgver=0.1.4.r1371.g887bd8a
 pkgrel=1
 pkgdesc='Desktop shell for Hyprland, built on Quickshell (development version)'
 arch=('any')
@@ -46,7 +46,6 @@ depends=(
   'libsecret'
   'mise'
   'networkmanager'
-  'pacman-contrib'
   'pipewire'
   'pipewire-audio'
   'playerctl'
@@ -69,6 +68,7 @@ depends=(
   'xdg-utils'
 )
 optdepends=(
+  'pacman-contrib: check for Arch system updates'
   'pacman: read Arch restart rules'
   'hyprpm: turn layer glass on or off in the Windows plugin'
   'cpio: install layer glass in the Windows plugin'
