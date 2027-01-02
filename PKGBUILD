@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-night-light
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Helpers for scheduling the dark-light cycle'
 arch=('x86_64')
@@ -27,7 +27,7 @@ provides=('knighttime')
 conflicts=('knighttime')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('35efafd4780130043f645428d8ab42100300a212901fccd6e3d4996b11b44e86')
+sha256sums=('6a879870f6236bf488bc555dde82419b24c8f0a4f937c6d7bd8f9fc6bfbc86e1')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
