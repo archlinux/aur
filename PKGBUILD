@@ -1,7 +1,7 @@
 # Maintainer: Ahmet Önder Moğol <aomogol at gmail dot com>
 pkgname=ai-sysdoc-git
 _pkgname=ai-sysdoc
-pkgver=0.1.0.r24.g3e9c205
+pkgver=0.2.0.r0.g1a4c92a
 pkgrel=1
 pkgdesc="AI-assisted diagnosis of Linux crashes and failed systemd units (Claude Code, Codex)"
 arch=('any')
