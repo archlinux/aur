@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=swarmy-bin
-pkgver=0.2.16
+pkgver=0.2.17
 pkgrel=1
 pkgdesc="Live dashboard for Claude Code, Codex and Antigravity agents"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/swarmy-${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/swarmy-${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('0724fd37ae0c41ef103abbe22a119fe16c3fbdc5ba6ce790c5085f60f8c60f0a')
-sha256sums_aarch64=('7a52afaaa6df4a4310f735aff396428f1cc8504c0b75d4ab0566d4c7d57024c3')
+sha256sums_x86_64=('5c65f430ccbaa44aff9e125c316cb85c9469b1d4a7225105dc47b6011f4e396b')
+sha256sums_aarch64=('37d31396d6c828fb4fda47869611994b465cd824ea3bfaf098dc1e6c5a0fef91')
 
 package() {
   cd "swarmy-${pkgver}-${CARCH}-unknown-linux-musl"
