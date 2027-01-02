@@ -1,11 +1,10 @@
 pkgbase = vectorfrost-gnome-shell-theme
 	pkgdesc = GNOME Shell theme with a floating panel and teal Quick Settings
 	pkgver = 1.1.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/obriante/VectorFrost-Shell
 	arch = any
 	license = GPL-3.0-or-later
-	depends = gnome-shell
 	depends = gnome-shell-extensions
 	optdepends = vectorfrost-gtk-theme: matching GTK 3 and GTK 4 application styles
 	optdepends = vectorfrost-icon-theme: matching application, folder and file icons
