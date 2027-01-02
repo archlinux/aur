@@ -2,7 +2,7 @@
 # Contributor: carlos.quin
 
 pkgname=quiet-md-bin
-pkgver=0.2.19
+pkgver=0.2.21
 pkgrel=1
 pkgdesc='Quiet: local-first notes editor and command-line client (official binaries)'
 arch=('x86_64')
@@ -30,10 +30,10 @@ provides=("quiet-md=$pkgver")
 conflicts=('quiet-md')
 options=('!strip')
 
-_archive="quiet-md-bin-$pkgver-$pkgrel-x86_64.pkg.tar.zst"
+_archive="quiet-md-bin-$pkgver-1-x86_64.pkg.tar.zst"
 
-source_x86_64=("$pkgname-$pkgver-$pkgrel-x86_64.pkg.tar.zst::https://github.com/s1dashu/quiet-md/releases/download/v$pkgver/$_archive")
-sha256sums_x86_64=('aa278e1d4d218c424052b17e9296e16ab7346793b6e359ba6dbfd489714f28b3')
+source_x86_64=("$pkgname-$pkgver-1-x86_64.pkg.tar.zst::https://github.com/s1dashu/quiet-md/releases/download/v$pkgver/$_archive")
+sha256sums_x86_64=('92ab1573e2ed3b4c0493e949bf7a895abba1ebab79ba1fe2cc6836a4ef738a9f')
 
 noextract=("$pkgname-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
 

@@ -1,6 +1,6 @@
 pkgbase = quiet-md-bin
 	pkgdesc = Quiet: local-first notes editor and command-line client (official binaries)
-	pkgver = 0.2.19
+	pkgver = 0.2.21
 	pkgrel = 1
 	url = https://quiet.md
 	arch = x86_64
@@ -19,11 +19,11 @@ pkgbase = quiet-md-bin
 	optdepends = noto-fonts-cjk: CJK font rendering
 	optdepends = webkit2gtk-4.1: printing and PDF export
 	optdepends = xdg-desktop-portal: native file picker
-	provides = quiet-md=0.2.19
+	provides = quiet-md=0.2.21
 	conflicts = quiet-md
-	noextract = quiet-md-bin-0.2.19-1-x86_64.pkg.tar.zst
+	noextract = quiet-md-bin-0.2.21-1-x86_64.pkg.tar.zst
 	options = !strip
-	source_x86_64 = quiet-md-bin-0.2.19-1-x86_64.pkg.tar.zst::https://github.com/s1dashu/quiet-md/releases/download/v0.2.19/quiet-md-bin-0.2.19-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = aa278e1d4d218c424052b17e9296e16ab7346793b6e359ba6dbfd489714f28b3
+	source_x86_64 = quiet-md-bin-0.2.21-1-x86_64.pkg.tar.zst::https://github.com/s1dashu/quiet-md/releases/download/v0.2.21/quiet-md-bin-0.2.21-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 92ab1573e2ed3b4c0493e949bf7a895abba1ebab79ba1fe2cc6836a4ef738a9f
 
 pkgname = quiet-md-bin
