@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-icon-themes
 	pkgdesc = Support for icon themes
-	pkgver = 6.31.0.1
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-icon-themes
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = sonic-frameworks-icon-themes
 	optdepends = qt6-declarative: QML bindings
 	provides = kiconthemes
 	conflicts = kiconthemes
-	source = sonic-frameworks-icon-themes-6.31.0.1.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-icon-themes/archive/refs/tags/6.31.0.1.tar.gz
-	sha256sums = efff90128665a5fe43cab271d68f605d26a354cd492e68a990d25c83be77fc81
+	source = sonic-frameworks-icon-themes-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-icon-themes/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 17ecda8f5bc54716697bb96bd2fbd8473374cb5dfa48704f12b119ad4249aa3a
 
 pkgname = sonic-frameworks-icon-themes

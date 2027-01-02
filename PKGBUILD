@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-icon-themes
-pkgver=6.31.0.1
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Support for icon themes'
 arch=('x86_64')
@@ -35,7 +35,7 @@ provides=('kiconthemes')
 conflicts=('kiconthemes')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('efff90128665a5fe43cab271d68f605d26a354cd492e68a990d25c83be77fc81')
+sha256sums=('17ecda8f5bc54716697bb96bd2fbd8473374cb5dfa48704f12b119ad4249aa3a')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
