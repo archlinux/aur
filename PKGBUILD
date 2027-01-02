@@ -3,10 +3,10 @@
 
 pkgname=reaparr-dev-bin
 pkgver=1.1.1_dev.1 # renovate: datasource=github-releases depName=Reaparr/Reaparr versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<prerelease>dev)\.(?<build>\d+)$ extractVersion=^v?(?<version>[0-9]+\.[0-9]+\.[0-9]+-dev\.[0-9]+)$
-pkgrel=1
-pkgdesc="Plex media downloader that brings content from any server to yours!"
+pkgrel=2
+pkgdesc="Plex media downloader with library comparison and Sonarr/Radarr support (dev)"
 arch=('x86_64')
-url="https://github.com/Reaparr/Reaparr"
+url="https://www.reaparr.rocks/?ref=aur-dev&utm_source=aur.archlinux.org&utm_medium=referral&utm_campaign=distribution&utm_content=dev"
 license=('GPL-3.0-or-later')
 depends=('fuse2')
 optdepends=('xdg-utils: open external URLs from the desktop environment')

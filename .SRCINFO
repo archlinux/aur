@@ -1,8 +1,8 @@
 pkgbase = reaparr-dev-bin
-	pkgdesc = Plex media downloader that brings content from any server to yours!
+	pkgdesc = Plex media downloader with library comparison and Sonarr/Radarr support (dev)
 	pkgver = 1.1.1_dev.1
-	pkgrel = 1
-	url = https://github.com/Reaparr/Reaparr
+	pkgrel = 2
+	url = https://www.reaparr.rocks/?ref=aur-dev&utm_source=aur.archlinux.org&utm_medium=referral&utm_campaign=distribution&utm_content=dev
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = fuse2
