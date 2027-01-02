@@ -1,7 +1,7 @@
 # Maintainer: PetLucy <https://github.com/PetLucy>
 
 pkgname=lucyhr
-pkgver=1.2
+pkgver=1.3
 pkgrel=1
 pkgdesc="Heart rate streaming for VRChat and Discord with Bluetooth, Pulsoid and OSC support"
 arch=('any')
@@ -25,7 +25,7 @@ optdepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cfc2e9d96e0f049562c8c47b750be778ef9564e3108b790392abdb2a40cb82a8')
+sha256sums=('6081519f58a7dd7564d250ad34693bbaeadf73ef21b3ae3169cf205dcba63e4b')
 
 prepare() {
     cd "$srcdir/LucyHR-$pkgver"
