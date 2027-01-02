@@ -1,0 +1,14 @@
+pkgbase = gefach-dockapp-gflayout
+	pkgdesc = Window Maker-style keyboard layout indicator dockapp for Gefach
+	pkgver = 1.0.28
+	pkgrel = 1
+	url = https://github.com/BlucherSKK/Gefach
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = rust
+	depends = gefach
+	options = !lto
+	source = gefach-dockapp-gflayout-1.0.28.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.28.tar.gz
+	sha256sums = 15e6257cff7807765c74412910fe6f10c3cae35e21542dbfc8b5f68ea27580e8
+
+pkgname = gefach-dockapp-gflayout
