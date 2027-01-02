@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-bluetooth
 	pkgdesc = Qt wrapper for Bluez 5 DBus API
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-bluetooth
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = sonic-frameworks-bluetooth
 	optdepends = qt6-declarative: QML bindings
 	provides = bluez-qt
 	conflicts = bluez-qt
-	source = sonic-frameworks-bluetooth-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-bluetooth/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 68575737ef8f2c5aa626bcdf97628590dfcb22034319b12b9a27593a04b19c11
+	source = sonic-frameworks-bluetooth-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-bluetooth/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = d17f0946bca03c1d336c5369f3dbfad061a10192ab9e076ab01068815c65e987
 
 pkgname = sonic-frameworks-bluetooth

@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-bluetooth
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Qt wrapper for Bluez 5 DBus API'
 arch=('x86_64')
@@ -28,7 +28,7 @@ provides=('bluez-qt')
 conflicts=('bluez-qt')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('68575737ef8f2c5aa626bcdf97628590dfcb22034319b12b9a27593a04b19c11')
+sha256sums=('d17f0946bca03c1d336c5369f3dbfad061a10192ab9e076ab01068815c65e987')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
