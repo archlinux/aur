@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach-dockapp-gfmix
-pkgver=1.0.27
+pkgver=1.0.28
 pkgrel=1
-_tag=1.0.27
+_tag=1.0.28
 pkgdesc='Window Maker-style rotary volume mixer and LED meter dockapp for Gefach'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -12,7 +12,7 @@ depends=('gefach')
 makedepends=('rust')
 options=('!lto')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('6197d8b148fcb45b42b888a568f5cf8133a94f993b209d2f64bd3b614c3381a5')
+sha256sums=('15e6257cff7807765c74412910fe6f10c3cae35e21542dbfc8b5f68ea27580e8')
 
 prepare() {
   cd "Gefach-${_tag#v}"
