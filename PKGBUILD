@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-quick-desktop-style
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='A style for Qt Quick Controls 2 to make it follow your desktop theme'
 arch=('x86_64')
@@ -30,7 +30,7 @@ provides=('qqc2-desktop-style')
 conflicts=('qqc2-desktop-style')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f6de96fcdddae6c1d737e6dc4143c89905eb7e48616e1e0114a834ae4d24a1e0')
+sha256sums=('7e281d419a881a97b6501367b544cfcea31128bece1ec4748f322cb08b655b0e')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

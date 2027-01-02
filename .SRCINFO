@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-quick-desktop-style
 	pkgdesc = A style for Qt Quick Controls 2 to make it follow your desktop theme
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-quick-desktop-style
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = sonic-frameworks-quick-desktop-style
 	depends = sonic-frameworks-spell-check
 	provides = qqc2-desktop-style
 	conflicts = qqc2-desktop-style
-	source = sonic-frameworks-quick-desktop-style-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-quick-desktop-style/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = f6de96fcdddae6c1d737e6dc4143c89905eb7e48616e1e0114a834ae4d24a1e0
+	source = sonic-frameworks-quick-desktop-style-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-quick-desktop-style/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 7e281d419a881a97b6501367b544cfcea31128bece1ec4748f322cb08b655b0e
 
 pkgname = sonic-frameworks-quick-desktop-style
