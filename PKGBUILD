@@ -2,7 +2,7 @@
 # Contributor: robertfoster <morf3089 at gmail dot com>
 
 pkgname=codenomad-bin
-pkgver=2.1.2
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='The AI Coding Cockpit for OpenCode (native Rust desktop app)'
 arch=('x86_64')
@@ -47,7 +47,7 @@ noextract=("${_distname}")
 b2sums=('eddf23500d3c7e9f3cb20f58b8347c38a565bff35a525d9003f72eb488834b971489ca92fc79ad576b159c01f51fbd3c23f6a9afc01a26ee7c85b71532539686'
         '1200e66eb498d10ee23b51c89c526716b1582bd0f0c7bcf45d78d4b4687e7e6d28002249e881e4c6c7e75d00775ce2bc2a32c4576e3fe51e8b5e09bc6de46920'
         '44663b80bcd1b8d54e3aa6b9eadf714bbff8c7499ce60d0ef4a5aef96b18df1f284cd52fdf16515c67be349a28d8e64428aa133b2b52b1b06739803278200bdc'
-        'b196d1189ffd33ec73850756a3760faab729aeb359f528fab82052f87789d635c18bb86ed057a9ebd978928e9883b7b3594a99f6fb3039b0bfb867655a9e04f6')
+        'c80312a9fdc779dfab997f0779fdd06ab74818a8571c9ae41366e43171fce009b35315c9ebc76d05d7a66b4e4a31b43c8054ed043d50f33c0d70464e694a17cf')
 
 package() {
   rm -rf "$srcdir/squashfs-root"
