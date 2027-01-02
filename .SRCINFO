@@ -1,6 +1,6 @@
 pkgbase = clauth
 	pkgdesc = Claude Code multi-account manager and usage monitor with auto-switch (CLI, TUI, MCP plugin)
-	pkgver = 0.20.0
+	pkgver = 0.20.1
 	pkgrel = 1
 	url = https://github.com/uwuclxdy/clauth
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = clauth
 	conflicts = clauth-bin
 	options = !lto
 	options = !debug
-	source = clauth-0.20.0.tar.gz::https://github.com/uwuclxdy/clauth/archive/v0.20.0.tar.gz
+	source = clauth-0.20.1.tar.gz::https://github.com/uwuclxdy/clauth/archive/v0.20.1.tar.gz
 	source = clauth-notify-only-update.patch
-	sha256sums = c205365d17dad193ddacfefe17a747987241b3be59774f269c9f95cf00c88c4f
+	sha256sums = eae9be00414a946ebadf780196629a378bdb657781c31ef0b33e68c23aed5aa7
 	sha256sums = fed8d959821e18c4cb18756eabd85569013e937ce75932afcec69748cfd6cd95
 
 pkgname = clauth

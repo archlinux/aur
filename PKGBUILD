@@ -1,7 +1,7 @@
 # Maintainer: Xavier Francisco <echo moc.liamg@ocsicnarf.n.reivax | rev>
 
 pkgname=clauth
-pkgver=0.20.0
+pkgver=0.20.1
 pkgrel=1
 pkgdesc="Claude Code multi-account manager and usage monitor with auto-switch (CLI, TUI, MCP plugin)"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ conflicts=('clauth-bin')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/uwuclxdy/$pkgname/archive/v$pkgver.tar.gz"
         "$pkgname-notify-only-update.patch")
-sha256sums=('c205365d17dad193ddacfefe17a747987241b3be59774f269c9f95cf00c88c4f'
+sha256sums=('eae9be00414a946ebadf780196629a378bdb657781c31ef0b33e68c23aed5aa7'
             'fed8d959821e18c4cb18756eabd85569013e937ce75932afcec69748cfd6cd95')
 
 prepare() {
