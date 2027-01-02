@@ -1,8 +1,8 @@
 # Maintainer: Ichi-Kawaii <https://github.com/Ichi-Kawaii>
 # Made from packaging/aur/PKGBUILD.in in the sympHH repository for each release.
 pkgname=symphh-bin
-pkgver=0.0.21beta
-_version=0.0.21-beta
+pkgver=0.0.22beta
+_version=0.0.22-beta
 pkgrel=1
 pkgdesc='A Material-style music player for local folders, Navidrome/Subsonic and Jellyfin'
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('symphh')
 # It comes stripped, and there is nothing to make a debug package from.
 options=('!strip' '!debug')
 source=("$url/releases/download/v$_version/symphh-$_version-linux-x86_64.tar.gz")
-sha256sums=('417855882b6b8961c2f3edc0359da6b69ce6b506f7ccdd2b01e4ebc58f33654f')
+sha256sums=('1cefc8bc753a87816442b8b0c2c38b5cef1e98829333e4ee95b72c98f3307b4d')
 
 package() {
   cd "symphh-$_version-linux-x86_64"
