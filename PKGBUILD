@@ -1,7 +1,7 @@
 # Maintainer: Clem Lorteau <ltui@lorteau.fr>
 
 pkgname=ltui
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A terminal user interface client for Lemmy"
 arch=('any')
@@ -16,6 +16,11 @@ depends=(
   'python-textual'
   'python-textual-image'
 )
+optdepends=(
+  'w3m: open links in the terminal, with images'
+  'elinks: open links in the terminal'
+  'lynx: open links in the terminal'
+)
 makedepends=(
   'python-build'
   'python-hatchling'
@@ -26,7 +31,7 @@ checkdepends=(
   'python-pytest-asyncio'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('4069d15318f26e89cb761eb454c1d5b890441ee1ed59195fe65466d2b9c1a667')
+sha256sums=('579190870013927ca7bef1a20c3457057534f7d1ff94c18a3e602bdb648de948')
 
 build() {
   cd "$pkgname-$pkgver"
