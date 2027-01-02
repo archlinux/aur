@@ -1,0 +1,20 @@
+pkgbase = penguinwave-bin
+	pkgdesc = PipeWire virtual-sink manager and headset ChatMix control for Linux (prebuilt)
+	pkgver = 0.4.1
+	pkgrel = 1
+	url = https://github.com/TempesTech/PenguinWave
+	arch = x86_64
+	license = Apache-2.0
+	depends = penguinwave-daemon-bin
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	optdepends = polkit: privileged udev-rule install from the in-app Maintenance page
+	provides = penguinwave=0.4.1
+	conflicts = penguinwave
+	options = !strip
+	options = !debug
+	source = https://github.com/TempesTech/PenguinWave/releases/download/v0.4.1/penguinwave-0.4.1-1-x86_64.pkg.tar.zst
+	sha256sums = 963c3cf8272211ab8293aab4c89304120740d569af47cc501fda36c5054b9e5d
+
+pkgname = penguinwave-bin
