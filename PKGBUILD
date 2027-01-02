@@ -6,7 +6,7 @@ _appname=StemKit
 pkgname=${_gitname}-bin
 pkgdesc="Split any YouTube song into stems"
 
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,9 +28,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.deb")
-sha256sums=('486bdd3a8f8fcc05cdc5bc0a5f85866c4d50a0f944a8ea53afee139586a1a4fe'
+sha256sums=('65a2c76ff774f4e2bb12623c7aecc1d1b228519e0dfa067cbe2cbc215e41b291'
             'acd462c0d190620860abbd07aa158091d2b8db7083b9fb193c4e243faf9a05de')
-sha256sums_x86_64=('9b3b98086ea5917153d3fb8f4d4e38409e21a7d6e671a892bb18deae4b161a54')
+sha256sums_x86_64=('76e1a04b4cb0f4ec7108552bf05f140b71b17210528648c7c7bff2e1566ee9f8')
 
 
 package() {
