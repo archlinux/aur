@@ -7,8 +7,7 @@
 # Contributor: Vardyr <vardyr.al at insocada dot com>
 
 pkgname=woof
-pkgver=0.5
-_commit=91079007dc2f2ec72178739685392dfe734d450d
+pkgver=20260114
 pkgrel=1
 pkgdesc='ad-hoc single file webserver; Web Offer One File'
 arch=('any')
@@ -16,8 +15,8 @@ url="http://www.home.unix-ag.org/simon/$pkgname.html"
 license=('GPL-2.0-or-later')
 depends=('python3')
 makedepends=('git')
-source=(git+https://codeberg.org/nomis/woof.git#commit=${_commit})
-b2sums=('ff77a9b3864bdcfb644329e9ee203e92ec32ff5e59c6bd5acafa0ba1dd3ba2169964df1b2f042989a883e0720cb8f7bfcee9d41d5be97eb3d3a00d596b475635')
+source=(git+https://codeberg.org/nomis/woof.git#tag=woof-${pkgver})
+b2sums=('578cfcefaadaef135c0724d673b55fd78e2d8d7fb7e3a4cdee8b45192a53f4e6f6f5966ca4009bf9a5d71959bebacab6c35b158a3a41fe4fc7886e3c2a8b9267')
 
 
 package() {
