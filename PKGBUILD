@@ -22,6 +22,8 @@ depends=(
     'util-linux-libs'
     'xdg-utils'
 )
+makedepends=('libarchive')
+checkdepends=('desktop-file-utils')
 optdepends=('libappindicator: StatusNotifierItem tray icon support')
 provides=("any-listen-desktop=$pkgver")
 conflicts=('any-listen-desktop')
@@ -30,10 +32,29 @@ options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${_upstreamver}/any-listen_${_upstreamver}_amd64.deb")
 sha256sums_x86_64=('078d87fa51aae4f6533f4a3dcc2c988eb7497eb3c23c99ad5a96658e8cfef24f')
 
-package() {
+prepare() {
     local _deb="any-listen_${_upstreamver}_amd64.deb"
 
     bsdtar -xf "${srcdir}/${_deb}" -C "${srcdir}" 'data.tar.*'
+    rm -rf "${srcdir}/pkgroot"
+    mkdir -p "${srcdir}/pkgroot"
+    bsdtar -xf "${srcdir}"/data.tar.* -C "${srcdir}/pkgroot"
+
+    local _desktop="${srcdir}/pkgroot/usr/share/applications/any-listen.desktop"
+    sed -i 's|^Exec=/opt/any-listen/any-listen|Exec=/usr/bin/any-listen|' "${_desktop}"
+}
+
+check() {
+    local _root="${srcdir}/pkgroot"
+    local _desktop="${_root}/usr/share/applications/any-listen.desktop"
+
+    desktop-file-validate "${_desktop}"
+    test -x "${_root}/opt/any-listen/any-listen"
+    test -f "${_root}/opt/any-listen/resources/licenses/license_en.txt"
+    grep -q '^Exec=/usr/bin/any-listen' "${_desktop}"
+}
+
+package() {
     bsdtar -xf "${srcdir}"/data.tar.* -C "${pkgdir}"
 
     install -dm755 "${pkgdir}/usr/bin"
