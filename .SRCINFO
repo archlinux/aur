@@ -1,6 +1,6 @@
 pkgbase = knary-bin
 	pkgdesc = HTTP(S) and DNS canary bot with Slack, Discord, Teams, Telegram and Pushover alerts
-	pkgver = 3.5.6
+	pkgver = 3.5.7
 	pkgrel = 1
 	url = https://github.com/sudosammy/knary
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = knary-bin
 	conflicts = knary
 	options = !strip
 	options = !debug
-	source = knary-3.5.6-LICENSE.md::https://raw.githubusercontent.com/sudosammy/knary/v3.5.6/LICENSE.md
+	source = knary-3.5.7-LICENSE.md::https://raw.githubusercontent.com/sudosammy/knary/v3.5.7/LICENSE.md
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = knary-3.5.6-x86_64::https://github.com/sudosammy/knary/releases/download/v3.5.6/knary-3.5.6-linux-amd64
-	sha256sums_x86_64 = f44cdbca3467ddeaf1ea4a4d3c7a8a823decf3a549c72b60d013092670de2ab6
-	source_aarch64 = knary-3.5.6-aarch64::https://github.com/sudosammy/knary/releases/download/v3.5.6/knary-3.5.6-linux-arm64
-	sha256sums_aarch64 = 09ccba687f66957d3831f5cd63955ca40d1d562c28f534df541f5b3af4ad3ed9
+	source_x86_64 = knary-3.5.7-x86_64::https://github.com/sudosammy/knary/releases/download/v3.5.7/knary-3.5.7-linux-amd64
+	sha256sums_x86_64 = 2de55b24b3851aed39057183390c1c7db240f19705d23c858f9f46727bf65a45
+	source_aarch64 = knary-3.5.7-aarch64::https://github.com/sudosammy/knary/releases/download/v3.5.7/knary-3.5.7-linux-arm64
+	sha256sums_aarch64 = fb5a76ecdb19b5b18593441fba2dfb4006e1b218aaca39eb957cef053dfe6672
 
 pkgname = knary-bin

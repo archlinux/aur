@@ -2,7 +2,7 @@
 
 pkgname=knary-bin
 _pkgname=knary
-pkgver=3.5.6
+pkgver=3.5.7
 pkgrel=1
 pkgdesc="HTTP(S) and DNS canary bot with Slack, Discord, Teams, Telegram and Pushover alerts"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${_pkgname}-${pkgver}-LICENSE.md::https://raw.githubusercontent.com/sud
 source_x86_64=("${_pkgname}-${pkgver}-x86_64::${_dl}/knary-${pkgver}-linux-amd64")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64::${_dl}/knary-${pkgver}-linux-arm64")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('f44cdbca3467ddeaf1ea4a4d3c7a8a823decf3a549c72b60d013092670de2ab6')
-sha256sums_aarch64=('09ccba687f66957d3831f5cd63955ca40d1d562c28f534df541f5b3af4ad3ed9')
+sha256sums_x86_64=('2de55b24b3851aed39057183390c1c7db240f19705d23c858f9f46727bf65a45')
+sha256sums_aarch64=('fb5a76ecdb19b5b18593441fba2dfb4006e1b218aaca39eb957cef053dfe6672')
 
 package() {
   install -Dm755 "${_pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/knary"
