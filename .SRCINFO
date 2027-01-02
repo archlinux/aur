@@ -1,6 +1,6 @@
 pkgbase = opensourcetree
 	pkgdesc = SourceTree-inspired Git GUI built with PyQt6
-	pkgver = 1.2.33
+	pkgver = 1.2.34
 	pkgrel = 1
 	url = https://github.com/Lucia7Lunadottir/OpenSourceTree
 	arch = any
@@ -9,12 +9,12 @@ pkgbase = opensourcetree
 	depends = python-numpy
 	depends = python-pygments
 	depends = git
-	optdepends = equestria-qt-kit: Equestria OS themes
+	optdepends = equestria-qt-kit>=1.13: Equestria OS themes
 	optdepends = git-lfs: Git Large File Storage support
 	optdepends = konsole: for interactive SSH authentication in terminal
 	optdepends = xterm: alternative terminal for SSH auth
 	conflicts = opensourcetree-git
-	source = opensourcetree-1.2.33.tar.gz::https://github.com/Lucia7Lunadottir/OpenSourceTree/archive/refs/tags/v1.2.33.tar.gz
-	sha256sums = 26294b9773429b5bbe27709431dd903adf7ce6485f3ebe57347ae1e090b39e19
+	source = opensourcetree-1.2.34.tar.gz::https://github.com/Lucia7Lunadottir/OpenSourceTree/archive/refs/tags/v1.2.34.tar.gz
+	sha256sums = 384bfadc5f12ecbc0ca79da9e9707770d3a3e8f0ddbbeb52e09224c459a4fd86
 
 pkgname = opensourcetree
