@@ -1,18 +1,18 @@
 # Maintainer: Jakob Gahde <j5lx@fmail.co.uk>
 
 pkgname=perl-net-carddavtalk
-pkgver=0.09
+pkgver=0.14
 pkgrel=1
 pkgdesc="A library for talking to CardDAV servers"
 arch=('any')
 url="https://metacpan.org/dist/Net-CardDAVTalk"
-license=('Artistic2.0')
+license=('GPL-1.0-or-later OR Artistic-1.0-Perl')
 depends=('perl' 'perl-timedate' 'perl-file-mmagic' 'perl-list-moreutils'
-         'perl-list-pairwise' 'perl-net-davtalk' 'perl-text-vcardfast'
-         'perl-xml-spice')
+         'perl-list-pairwise' 'perl-net-davtalk' 'perl-text-jscontact'
+         'perl-text-vcardfast' 'perl-xml-spice')
 checkdepends=('perl-test-pod')
-source=("https://www.cpan.org/modules/by-module/Net/Net-CardDAVTalk-${pkgver}.tar.gz")
-sha512sums=('daf232db826e5febcd0b2fc08b0a0d3c3e3b2f748691175c56483ffbd38b9da8f4bc0afb3d405942c90e48ae531560563a504d40e39b021a4416cc20274e40db')
+source=("https://www.cpan.org/modules/by-module/Net/BRONG/Net-CardDAVTalk-${pkgver}.tar.gz")
+sha512sums=('1d834eaae4e26350dba1fbe1e65ea88f1a8c5d7cb746797d1bcaedde7ff67d9a4082b79a3c3620ff58b388c70ae36a541cd49532f439cb630a81def76f68aef4')
 
 build() {
   cd "${srcdir}/Net-CardDAVTalk-${pkgver}"

@@ -1,10 +1,10 @@
 pkgbase = perl-net-carddavtalk
 	pkgdesc = A library for talking to CardDAV servers
-	pkgver = 0.09
+	pkgver = 0.14
 	pkgrel = 1
 	url = https://metacpan.org/dist/Net-CardDAVTalk
 	arch = any
-	license = Artistic2.0
+	license = GPL-1.0-or-later OR Artistic-1.0-Perl
 	checkdepends = perl-test-pod
 	depends = perl
 	depends = perl-timedate
@@ -12,9 +12,10 @@ pkgbase = perl-net-carddavtalk
 	depends = perl-list-moreutils
 	depends = perl-list-pairwise
 	depends = perl-net-davtalk
+	depends = perl-text-jscontact
 	depends = perl-text-vcardfast
 	depends = perl-xml-spice
-	source = https://www.cpan.org/modules/by-module/Net/Net-CardDAVTalk-0.09.tar.gz
-	sha512sums = daf232db826e5febcd0b2fc08b0a0d3c3e3b2f748691175c56483ffbd38b9da8f4bc0afb3d405942c90e48ae531560563a504d40e39b021a4416cc20274e40db
+	source = https://www.cpan.org/modules/by-module/Net/BRONG/Net-CardDAVTalk-0.14.tar.gz
+	sha512sums = 1d834eaae4e26350dba1fbe1e65ea88f1a8c5d7cb746797d1bcaedde7ff67d9a4082b79a3c3620ff58b388c70ae36a541cd49532f439cb630a81def76f68aef4
 
 pkgname = perl-net-carddavtalk
