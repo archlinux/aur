@@ -1,6 +1,6 @@
 pkgbase = tidemail-bin
 	pkgdesc = Keyboard-first terminal email client with multi-account mail, a unified inbox, drafts, contacts, search, and optional AI tools
-	pkgver = 1.17.2
+	pkgver = 1.17.3
 	pkgrel = 1
 	url = https://github.com/allisonhere/tidemail
 	arch = x86_64
@@ -11,19 +11,19 @@ pkgbase = tidemail-bin
 	optdepends = xclip: clipboard support on X11
 	optdepends = xsel: clipboard support on X11 (alternative to xclip)
 	optdepends = libnotify: desktop notifications for new mail
-	provides = tidemail=1.17.2
+	provides = tidemail=1.17.3
 	conflicts = tidemail
 	options = !strip
 	options = !debug
-	source = LICENSE-1.17.2::https://github.com/allisonhere/tidemail/raw/v1.17.2/LICENSE
-	source = tidemail-1.17.2.png::https://github.com/allisonhere/tidemail/raw/v1.17.2/images/tidemail-icon.png
-	source = tidemail-1.17.2.desktop::https://github.com/allisonhere/tidemail/raw/v1.17.2/packaging/linux/tidemail.desktop
+	source = LICENSE-1.17.3::https://github.com/allisonhere/tidemail/raw/v1.17.3/LICENSE
+	source = tidemail-1.17.3.png::https://github.com/allisonhere/tidemail/raw/v1.17.3/images/tidemail-icon.png
+	source = tidemail-1.17.3.desktop::https://github.com/allisonhere/tidemail/raw/v1.17.3/packaging/linux/tidemail.desktop
 	sha256sums = 7ded3abde5f4be92306e0ee24c6db97b1825e4eaa1b8fd473669c521f5a409dd
 	sha256sums = a2510a7a5185a520ea815f8c19799055a363e2cd9c98e7c9d8ce748a703db0b6
 	sha256sums = 65217068259c58ac622c1ceb73acf33c96eaa0f1905a936410ac7936853d2b44
-	source_x86_64 = tidemail-bin-1.17.2-x86_64.tar.gz::https://github.com/allisonhere/tidemail/releases/download/v1.17.2/tidemail-linux-x86_64.tar.gz
-	sha256sums_x86_64 = ba049ad84e7f1d12475403423e684d22f989e2ddd0638a8557618c1dcf174597
-	source_aarch64 = tidemail-bin-1.17.2-aarch64.tar.gz::https://github.com/allisonhere/tidemail/releases/download/v1.17.2/tidemail-linux-aarch64.tar.gz
-	sha256sums_aarch64 = f0a193d90478929aa9edbee43571d9f8c241b531af64cda27c953e3ffc439558
+	source_x86_64 = tidemail-bin-1.17.3-x86_64.tar.gz::https://github.com/allisonhere/tidemail/releases/download/v1.17.3/tidemail-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 3f8944ed0c554b564c99e4f11ac58c38a703064f88b4c73e72a2f9c2b6abcd90
+	source_aarch64 = tidemail-bin-1.17.3-aarch64.tar.gz::https://github.com/allisonhere/tidemail/releases/download/v1.17.3/tidemail-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 9caeb28dd271c03cde7e53439c8ea7adac6b2a292bf3b5b4d634e67ebd1ab559
 
 pkgname = tidemail-bin
