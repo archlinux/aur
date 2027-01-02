@@ -1,11 +1,12 @@
 pkgbase = qimgv-gtk-bin
 	pkgdesc = Fast and easy to use image viewer, GTK 3 rewrite of qimgv with JPEG XL, AVIF, HEIF, APNG and RAW support (prebuilt)
 	pkgver = 0.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/TheElevatedOne/qimgv-gtk
 	arch = x86_64
 	license = GPL-3.0-or-later
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = glib2
 	depends = gtk3

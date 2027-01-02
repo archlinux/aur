@@ -1,14 +1,14 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=qimgv-gtk-bin
 _pkgname=qimgv-gtk
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast and easy to use image viewer, GTK 3 rewrite of qimgv with JPEG XL, AVIF, HEIF, APNG and RAW support (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/qimgv-gtk'
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc' 'glib2' 'gtk3' 'cairo' 'pango' 'gdk-pixbuf2' 'libjpeg-turbo' 'libpng' 'libwebp'
+depends=('libgcc' 'libstdc++' 'glibc' 'glib2' 'gtk3' 'cairo' 'pango' 'gdk-pixbuf2' 'libjpeg-turbo' 'libpng' 'libwebp'
          'giflib' 'zlib')
 # Loaded at run time, so updates of these never stop qimgv from starting.
 optdepends=('libjxl: JPEG XL support'
