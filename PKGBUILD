@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-windowsystem
-pkgver=6.31.0.1
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Access to the windowing system'
 arch=('x86_64')
@@ -20,6 +20,7 @@ depends=(
 	'libxcb'
 	'libxfixes'
 	'qt6-base'
+	'sonic-frameworks-logging'
 	'xcb-util-keysyms'
 )
 makedepends=(
@@ -27,13 +28,14 @@ makedepends=(
 	'qt6-declarative'
 	'qt6-tools'
 	'sonic-frameworks-cmake-modules'
+	'xcb-util-wm'
 )
 optdepends=('qt6-declarative: QML bindings')
 provides=('kwindowsystem')
 conflicts=('kwindowsystem')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a289551299b5c756d9217aaa59c75b666b93ea774ae91887749ca803718f6eed')
+sha256sums=('ebc12cb768a97925b66a4b4263ddd05e4f336a0a2599379fc0b682139262772c')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
