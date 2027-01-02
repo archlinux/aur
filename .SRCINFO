@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-zeroconf
 	pkgdesc = Abstraction to system DNSSD features
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-zeroconf
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = sonic-frameworks-zeroconf
 	depends = qt6-base
 	provides = kdnssd
 	conflicts = kdnssd
-	source = sonic-frameworks-zeroconf-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-zeroconf/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 0a1ef3b175833c75f9d43c3cbece8adba1111735c660f59985643c725a377bd7
+	source = sonic-frameworks-zeroconf-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-zeroconf/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = d1553eec25d6eb50a3c8a27583529905fc047f8aa3d41e6ec0754077a5f54869
 
 pkgname = sonic-frameworks-zeroconf
