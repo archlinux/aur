@@ -1,11 +1,11 @@
 # Maintainer: pingplug < aur at pingplug dot me >
 
-_commit=304d1c05eab77dc0d426f1a5cf09c8cc7dc03713
+_commit=49fc34923b973c17700592319159af22157350c9
 _pkgname=SOEM
 
 pkgname=soem
-pkgver=2.0.0.r0.g304d1c0
-pkgrel=3
+pkgver=2.0.1.r0.g49fc349
+pkgrel=1
 pkgdesc="Simple Open EtherCAT Master Library"
 arch=('x86_64')
 url="https://openethercatsociety.github.io/doc/soem"
