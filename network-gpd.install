@@ -1,0 +1,34 @@
+# Package hooks run as root: never choose or impersonate a session user.
+# The service and its account (sysusers.d) are installed under /usr/lib and
+# picked up by the systemd hooks; nothing is enabled or started here.
+post_install() {
+  cat <<'MSG'
+==> network-gpd installed. The daemon runs as the network-gpd account that
+    the package creates. As root, start it:
+      systemctl enable --now network-daemon
+    and for each user of network, so that it may use the daemon's socket
+    in /run/network-gpd:
+      usermod -aG network-gpd <user>
+    then log in again and run: network
+    Locating the remote addresses is optional: it needs a MaxMind DB
+    (.mmdb) file, which this package does not ship.
+MSG
+}
+
+post_upgrade() {
+  cat <<'MSG'
+==> A running daemon keeps the previous version until it is restarted:
+      systemctl try-restart network-daemon
+MSG
+}
+
+pre_remove() {
+  systemctl disable --now network-daemon.service 2>/dev/null || true
+}
+
+post_remove() {
+  cat <<'MSG'
+==> The user and group network-gpd are kept: remove them by hand if you do
+    not need them.
+MSG
+}

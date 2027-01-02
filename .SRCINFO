@@ -1,0 +1,27 @@
+pkgbase = network-gpd
+	pkgdesc = Terminal monitor of the TCP and UDP connections: an eBPF tracing daemon and its client
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/goabonga/network-gpd
+	install = network-gpd.install
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = clang
+	makedepends = pkgconf
+	makedepends = toml11
+	makedepends = linux-api-headers
+	depends = ctui>=0.2.0
+	depends = ncurses
+	depends = json-c
+	depends = libbpf
+	depends = libmaxminddb
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = ttf-nerd-fonts-symbols: Powerline glyphs of the tab and status bars
+	options = !debug
+	source = network-gpd-0.1.0.tar.gz::https://github.com/goabonga/network-gpd/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 2f3f5e5fbb8814308afa8e60808e0c3f1d0b5cf32a9bc5c50649dec589b97eaa
+
+pkgname = network-gpd
