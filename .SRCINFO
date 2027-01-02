@@ -1,7 +1,7 @@
 pkgbase = nui-sftp
 	pkgdesc = NUI-based SFTP application
-	pkgver = 1.16.0
-	pkgrel = 2
+	pkgver = 1.17.0
+	pkgrel = 1
 	url = https://github.com/5cript/nui-sftp
 	arch = x86_64
 	license = MIT
@@ -25,6 +25,11 @@ pkgbase = nui-sftp
 	depends = zstd
 	depends = xz
 	depends = glib2
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = openssl
+	depends = sqlite
 	depends = alsa-lib
 	depends = at-spi2-core
 	depends = cairo
@@ -45,13 +50,13 @@ pkgbase = nui-sftp
 	depends = pango
 	depends = systemd-libs
 	options = !debug
-	source = nui-sftp::git+https://github.com/5cript/nui-sftp.git#tag=v1.16.0
+	source = nui-sftp::git+https://github.com/5cript/nui-sftp.git#tag=v1.17.0
 	source = https://s3.g.s4.mega.io/jgemkib4a5fte35rktt5wxrwkw4ejk4ybemkf/nui-sftp-releases/images/NUI-SFTP_Logo-01_nopad.svg
-	source = https://github.com/5cript/nui-sftp/releases/download/v1.16.0/nui-sftp-linux-frontend_1.16.0.tar.gz
+	source = https://github.com/5cript/nui-sftp/releases/download/v1.17.0/nui-sftp-linux-frontend_1.17.0.tar.gz
 	source = cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_linux64_minimal.tar.bz2::https://cef-builds.spotifycdn.com/cef_binary_158.0.7%2Bg8900448%2Bchromium-158.0.8127.108_linux64_minimal.tar.bz2
-	sha256sums = b21c1a6f981e857db9c5d9d81a3cb26f6ea011ec9623137f1b507231c56fe7ee
+	sha256sums = 06dfe8d1fc46cae32f34341986f8fd39543914418dec2eaeede0474b699eda93
 	sha256sums = cf0fc442069dfd28bd8b7769da6dfdca92111044ea9817197716ed9bfada3869
-	sha256sums = 35005f88cc92bd9215381a96fb76ccb840cdd9a9c41ee754cb145e3b1d3013ab
+	sha256sums = 4ec2cc25ce37bba23e479a2a69de334222ff85f3403f4916b59786ce47830a2d
 	sha256sums = c3000d1c405d083ecc8607908a1c211a1ea069c208a129de32d1fdf462381085
 
 pkgname = nui-sftp

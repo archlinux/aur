@@ -1,8 +1,8 @@
 # Maintainer: Tim Ebbeke <tim 06 tr (at) gmail dot com>
 
 pkgname=nui-sftp
-pkgver=1.16.0
-pkgrel=2
+pkgver=1.17.0
+pkgrel=1
 pkgdesc="NUI-based SFTP application"
 arch=('x86_64')
 url="https://github.com/5cript/nui-sftp"
@@ -24,6 +24,11 @@ depends=(
     zstd
     xz
     glib2
+    glibc
+    libgcc
+    libstdc++
+    openssl
+    sqlite
     # Libraries of the bundled libcef.so
     alsa-lib
     at-spi2-core
@@ -62,9 +67,9 @@ source=(
     "${_cefdirectory}.tar.bz2::https://cef-builds.spotifycdn.com/cef_binary_${_cefversion//+/%2B}_linux64_minimal.tar.bz2"
 )
 sha256sums=(
-    'b21c1a6f981e857db9c5d9d81a3cb26f6ea011ec9623137f1b507231c56fe7ee'
+    '06dfe8d1fc46cae32f34341986f8fd39543914418dec2eaeede0474b699eda93'
     'cf0fc442069dfd28bd8b7769da6dfdca92111044ea9817197716ed9bfada3869'
-    '35005f88cc92bd9215381a96fb76ccb840cdd9a9c41ee754cb145e3b1d3013ab'
+    '4ec2cc25ce37bba23e479a2a69de334222ff85f3403f4916b59786ce47830a2d'
     'c3000d1c405d083ecc8607908a1c211a1ea069c208a129de32d1fdf462381085'
 )
 
