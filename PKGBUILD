@@ -2,7 +2,7 @@
 
 pkgname=cpeditor-git
 _pkgname=cpeditor
-pkgver=7.2.1.r20.ged7c454a
+pkgver=7.2.1.r21.ga7bf6778
 pkgrel=1
 pkgdesc='The editor for competitive programming'
 arch=('x86_64')

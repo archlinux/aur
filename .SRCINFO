@@ -1,6 +1,6 @@
 pkgbase = cpeditor-git
 	pkgdesc = The editor for competitive programming
-	pkgver = 7.2.1.r20.ged7c454a
+	pkgver = 7.2.1.r21.ga7bf6778
 	pkgrel = 1
 	url = https://github.com/cpeditor/cpeditor
 	arch = x86_64
