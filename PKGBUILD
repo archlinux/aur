@@ -44,7 +44,6 @@ optdepends=(
   'ffmpeg: speech playback in all formats'
   'gst-plugins-good: video previews'
   'gst-libav: H.264 and AAC video previews'
-  'dav1d: AVIF images'
 )
 provides=("codenomad=$pkgver")
 conflicts=('codenomad')

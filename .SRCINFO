@@ -35,7 +35,6 @@ pkgbase = codenomad-bin
 	optdepends = ffmpeg: speech playback in all formats
 	optdepends = gst-plugins-good: video previews
 	optdepends = gst-libav: H.264 and AAC video previews
-	optdepends = dav1d: AVIF images
 	provides = codenomad=2.2.0
 	conflicts = codenomad
 	options = !strip
