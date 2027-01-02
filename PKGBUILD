@@ -1,6 +1,6 @@
 # Maintainer: Mimogu <https://github.com/Mimogu>
 pkgname=nautix
-pkgver=0.1.3
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="Fast, lightweight, keyboard-first native Linux GUI file manager written in Rust"
 arch=('x86_64' 'aarch64')
@@ -38,7 +38,7 @@ optdepends=(
   'git: repository branch pill and file status badges'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d585b4820d6362e5e92cf06c2dfe69e10ccd64633bae55c6f3672293f2464830')
+sha256sums=('b8253a2be67382401368a59ab6158c23094ba52fc1888abc1c1bbb75a87e1303')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
@@ -58,4 +58,5 @@ package() {
   install -Dm755 "target/release/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
   install -Dm644 "assets/${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
   install -Dm644 "assets/${pkgname}.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${pkgname}.svg"
+  install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
