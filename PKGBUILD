@@ -3,7 +3,7 @@
 _pkgname=rmdv
 
 pkgname="${_pkgname}-bin"
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Native Rust markdown viewer with Mermaid, Graphviz DOT and LaTeX math support (upstream binary)"
 arch=('x86_64')
