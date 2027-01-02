@@ -2,12 +2,12 @@
 pkgname=rossat-swarm-git
 _pkgname=rossat-swarm
 pkgver=1.0.1.r4.g4568fff
-pkgrel=1
+pkgrel=2
 pkgdesc="Open re-implementation of ROCCAT Swarm (GUI, CLI, library) for the Kone AIMO Remastered (git version)"
 arch=('x86_64')
 url="https://github.com/TheElevatedOne/rossat-swarm"
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'hidapi' 'gtk3' 'glib2' 'cairo' 'gdk-pixbuf2' 'libayatana-appindicator')
+depends=('glibc' 'libgcc' 'libstdc++' 'hidapi' 'gtk3' 'glib2' 'cairo' 'gdk-pixbuf2' 'libayatana-appindicator')
 makedepends=('git' 'cmake' 'ninja' 'pkgconf')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-bin")
