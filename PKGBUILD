@@ -5,8 +5,8 @@
 : "${USE_SYSTEMD:=1}"
 
 pkgname=sonic-mobile-interface
-pkgver=6.8.0
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='SonicDE interface for mobile devices'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-mobile-interface'
@@ -17,11 +17,13 @@ depends=(
 	'libgcc'
 	'libstdc++'
 	'libudev.so'
-	'plasma-keyboard'
+	'libxcb'
 	'plasma-nano'
 	'qcoro'
 	'qt6-base'
 	'qt6-declarative'
+	'qt6-multimedia'
+	'qt6-multimedia-ffmpeg'
 	'qt6-sensors'
 	'sonic-audio-applet-pulse'
 	'sonic-file-search-ui'
@@ -35,6 +37,7 @@ depends=(
 	'sonic-frameworks-device-integration'
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-modemmanager'
 	'sonic-frameworks-networkmanager'
 	'sonic-frameworks-notifications'
@@ -48,15 +51,20 @@ depends=(
 	'sonic-frameworks-svg'
 	'sonic-frameworks-windowsystem'
 	'sonic-interface-libraries'
+	'sonic-keyboard'
 	'sonic-network-manager'
-	'sonic-pipewire'
 	'sonic-power-management'
 	'sonic-screen-library'
+	'sonic-silver'
+	'sonic-terminal-tools'
 	'sonic-win'
 	'sonic-workspace'
 )
 makedepends=(
+	'libepoxy'
+	'sonic-activities'
 	'sonic-frameworks-cmake-modules'
+	'sonic-frameworks-keybind'
 	'vulkan-headers'
 )
 optdepends=(
@@ -72,10 +80,11 @@ provides=('plasma-mobile')
 conflicts=('plasma-mobile')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('5c79777f6f90451043aab480f1cbca72cac3fcdb4d19da31ab84435c10497b32')
+sha256sums=('ae984cadbc03cb38823843564e92039d481fc84f8d94ee4050fb7234e4d921ba')
 
 build() {
-	cmake -B build -S "$pkgname-$pkgver"
+	cmake -B build -S "$pkgname-$pkgver" \
+		-DBUILD_TESTING=OFF
 	cmake --build build
 }
 
