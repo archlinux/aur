@@ -1,6 +1,6 @@
 # Maintainer: dvjn <git@dvjn.dev>
 pkgname=ears-bin
-pkgver=0.7.1 # x-release-please-version
+pkgver=0.7.2 # x-release-please-version
 pkgrel=1
 pkgdesc="Voice dictation: press a hotkey, speak, and ears types what you said"
 arch=('x86_64')
@@ -23,7 +23,7 @@ options=('!debug')
 install=ears-bin.install
 source=("ears_${pkgver}_amd64.deb::$url/releases/download/v$pkgver/ears_${pkgver}_amd64.deb"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/dvjn/ears/v$pkgver/LICENSE")
-sha256sums=('494fc8eff0e7e11cd1dbf4e967b91f98ab6dee5c5c36bb8d3b36bf484f45646b'
+sha256sums=('1af75b21f1664568646e7a8c524f6c18ede8b4e990f472626d414589651f6283'
             '8130265ac5f616e5ea648f8f93e2f8c332f90fb95ab898fe9175367abac2daf7')
 
 package() {
