@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-firewall
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Control Panel for your system firewall'
 arch=('x86_64')
@@ -18,7 +18,10 @@ depends=(
 	'qt6-declarative'
 	'sonic-frameworks-auth'
 	'sonic-frameworks-core-addons'
+	'sonic-frameworks-init-info'
 	'sonic-frameworks-internationalization'
+	'sonic-frameworks-ipc'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-quick-ui'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-settings-utils'
@@ -37,11 +40,12 @@ provides=('plasma-firewall')
 conflicts=('plasma-firewall')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('cc302234efe5c7cb0c176ab3463377ca7932a8901c77a4233d794c3205f4d903')
+sha256sums=('9c815c2d305a149fa8e5fbe175988e8da4e5c43cc308b26cc648340192ceaaef')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
-		-DBUILD_TESTING=OFF
+		-DBUILD_TESTING=OFF \
+		-DUFW_PYTHON_EXECUTABLE=/usr/bin/python3
 	cmake --build build
 }
 
