@@ -1,6 +1,6 @@
 # Maintainer: Lian <yichengxin7@gmail.com>
 pkgname=lianwalld-bin
-pkgver=7.0.0
+pkgver=7.0.1
 pkgrel=1
 pkgdesc="LianWall daemon - built-in Vulkan multi-output image/video wallpaper engine"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('awww>=0.12.1: optional external image backend'
 provides=("lianwalld=$pkgver")
 conflicts=('lianwalld')
 source=("https://github.com/Yueosa/lianwall/releases/download/v${pkgver}/lianwalld_${pkgver}_linux_x86_64")
-sha256sums=('1149a8517fbab8b7aac338a582ee6d230eef68874567fbb2a45b9e8f9a43114b')
+sha256sums=('6d310356ee73b1cdb0d7d42f15870600ea3bdcd0788df1750fb7f5677b54a6e4')
 
 package() {
     install -Dm755 "lianwalld_${pkgver}_linux_x86_64" "$pkgdir/usr/bin/lianwalld"
