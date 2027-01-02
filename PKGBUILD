@@ -29,7 +29,7 @@ source=('meo-ai-1a6821ddd0bc479d92cdf35fd78f08ee427a12c9.tar.gz::https://codeloa
         'feedfinder2-LICENSE'
         'tinysegmenter-LICENSE'
         'runtime-sources.json'
-        'MeoUI-ccffbb68ef57b1ab0ab31f18e9b744fe8ca43d4d.tar.gz::https://codeload.github.com/QwQdoge/MeoUI/tar.gz/ccffbb68ef57b1ab0ab31f18e9b744fe8ca43d4d'
+        'MeoUI-9d7503d9aef6e477f25b876de220f004e08bd838.tar.gz::https://codeload.github.com/QwQdoge/MeoUI/tar.gz/9d7503d9aef6e477f25b876de220f004e08bd838'
         'feedfinder2-0.0.4.tar.gz::https://files.pythonhosted.org/packages/35/82/1251fefec3bb4b03fd966c7e7f7a41c9fc2bb00d823a34c13f847fd61406/feedfinder2-0.0.4.tar.gz'
         'newspaper3k-0.2.8-py3-none-any.whl::https://files.pythonhosted.org/packages/d7/b9/51afecb35bb61b188a4b44868001de348a0e8134b4dfa00ffc191567c4b9/newspaper3k-0.2.8-py3-none-any.whl'
         'tinysegmenter-0.3.tar.gz::https://files.pythonhosted.org/packages/17/82/86982e4b6d16e4febc79c2a1d68ee3b707e8a020c5d2bc4af8052d0f136a/tinysegmenter-0.3.tar.gz')
@@ -39,14 +39,14 @@ sha256sums=('28a475f7505d4fc99a6374c4258dc20d1199f81322a9af0d46001fa626360cf2'
             'dd878f923e4dc2e4ee6a4482fc00a94a933888c2ceb51db131827939a26739af'
             '3ecf2511b2bfac0296d6d4efe236e323d8989b779e0dcce281f2482ebdd560af'
             'f38110e262126c355bfe4f5ebe10b38dac960a00f1c20ea5f89f638a36f92706'
-            'a771ae89a8f31088abcee99c676e202f512866b703f94e2afb8868b7eda71db4'
+            'da093e8f34c2bd38be91e4f2cda14016dd7dc1b5d1807a59f7640703a212e7ea'
             '3701ee01a6c85f8b865a049c30ba0b4608858c803fe8e30d1d289fdbe89d0efe'
             '44a864222633d3081113d1030615991c3dbba87239f6bbf59d91240f71a22e3e'
             'ed1f6d2e806a4758a73be589754384cbadadc7e1a414c81a166fc9adf2d40c6d')
 noextract=('feedfinder2-0.0.4.tar.gz' 'newspaper3k-0.2.8-py3-none-any.whl' 'tinysegmenter-0.3.tar.gz')
 
 prepare() {
-  ln -sfn "$srcdir/MeoUI-ccffbb68ef57b1ab0ab31f18e9b744fe8ca43d4d" "$srcdir/meoui"
+  ln -sfn "$srcdir/MeoUI-9d7503d9aef6e477f25b876de220f004e08bd838" "$srcdir/meoui"
   mkdir -p "$srcdir/third-party"
   cp -f "$srcdir/feedfinder2-0.0.4.tar.gz" "$srcdir/third-party/feedfinder2-0.0.4.tar.gz"
   cp -f "$srcdir/newspaper3k-0.2.8-py3-none-any.whl" "$srcdir/third-party/newspaper3k-0.2.8-py3-none-any.whl"
