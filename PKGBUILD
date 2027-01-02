@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=ocrs
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='a modern OCR engine written in Rust'
 arch=(x86_64)
@@ -13,7 +13,7 @@ makedepends=(cargo)
 _tag="$pkgname-cli-v$pkgver"
 _archive="$pkgname-$_tag"
 source=("$url/archive/$_tag/$_archive.tar.gz")
-sha256sums=('ad8460459b833f585e524a479085fcf525d8a9dbead639fedd13d47784eb06e8')
+sha256sums=('2f8597dbdd51f82de374945c73381336c6e2acfb5b1016e977ff2c1c5be4884e')
 
 _srcenv() {
 	cd "$_archive"
