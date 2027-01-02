@@ -1,6 +1,6 @@
 pkgbase = nagram-desktop-beta-bin
 	pkgdesc = Independent Telegram client based on Telegram Desktop (beta and release binary)
-	pkgver = 7.6.0.1beta
+	pkgver = 7.6.0.2beta
 	pkgrel = 1
 	url = https://github.com/NextAlone/Nagram-qt
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = nagram-desktop-beta-bin
 	conflicts = nagram-desktop
 	options = !strip
 	options = !debug
-	source = Nagram-7.6.0.1-beta-linux-x86_64.tar.xz::https://github.com/NextAlone/Nagram-qt/releases/download/v7.6.0.1-beta/Nagram-7.6.0.1-beta-linux-x86_64.tar.xz
-	sha256sums = 159b5d411dcb119de9ddd9a37849aa441c7383a61e593a90c501070f2eb9d380
+	source = Nagram-7.6.0.2-beta-linux-x86_64.tar.xz::https://github.com/NextAlone/Nagram-qt/releases/download/v7.6.0.2-beta/Nagram-7.6.0.2-beta-linux-x86_64.tar.xz
+	sha256sums = 76c15827ce2689a6eadb212a2f6c5a393a7f34f722c136fb2afe7af0797b3e3f
 
 pkgname = nagram-desktop-beta-bin
