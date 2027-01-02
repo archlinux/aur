@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=python-zxing-cpp-bin
 _name=zxing_cpp
-pkgver=3.2.2
+pkgver=3.2.3
 pkgrel=1
 pkgdesc="Python bindings for zxing-cpp"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=("${pkgname%-bin}")
 _py=cp314
 source_x86_64=("https://files.pythonhosted.org/packages/$_py/${_name::1}/$_name/${_name}-$pkgver-$_py-${_py}t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl")
 source_aarch64=("https://files.pythonhosted.org/packages/$_py/${_name::1}/$_name/${_name}-$pkgver-$_py-${_py}t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl")
-sha256sums_x86_64=('502b51f89772e382dc15a24e9b32940ed79eec1a338be66b38b01184b413ff80')
-sha256sums_aarch64=('c6278d073d51d661f0ebee31cc418cbe63421da0227fe09ee291036ebe1882e6')
+sha256sums_x86_64=('dcb5a4f04b9e4afdf485b5a5f7c4a427df52ff3081da1df8422055a53b0ddbf9')
+sha256sums_aarch64=('c0c1404fc1a05d95cd2703676a80db363d007c1b00cea4d6d40956aa57e37411')
 
 package() {
   python -m installer --destdir="$pkgdir" *.whl
