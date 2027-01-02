@@ -5,7 +5,7 @@
 # builds main instead, which is the package that catches breakage early.
 pkgname=lgtm-bin
 _pkgname=lgtm
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="Read what your coding agent just wrote, and point at the lines when you reply"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source=("$pkgname-$pkgver-LICENSE::https://raw.githubusercontent.com/kunkka19xx/
 sha256sums=('4ad78f314cb0ba16242173bcdc62c17d81644345ea41d90d1b0a68ab3dd9f841')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/lgtm-x86_64-linux.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/lgtm-aarch64-linux.tar.gz")
-sha256sums_x86_64=('d677b68323be7855599bb295807065e0be8488d22d26a139d1b71f895e417105')
-sha256sums_aarch64=('ce1cd89102bc1d5648cc9686821a3a448877342ff1fde613174472d460c4abaf')
+sha256sums_x86_64=('428defe6e993f3cfb845264bf039deed64926fbb778a56cf9c805bf41b961803')
+sha256sums_aarch64=('786b27a4fe67498c0cf6ca2ad28aeb32b7ee67b60900f3aee60dc6c8a257f6e6')
 
 package() {
   install -Dm755 "$srcdir/lgtm" "$pkgdir/usr/bin/lgtm"
