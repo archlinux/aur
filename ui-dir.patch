@@ -1,25 +1,29 @@
 diff --git a/src/ui/mod.rs b/src/ui/mod.rs
-index 54d0794..8ecd582 100644
+index 1940748..41ac4fc 100644
 --- a/src/ui/mod.rs
 +++ b/src/ui/mod.rs
-@@ -83,7 +83,11 @@ pub fn run(a: &crate::Args) -> Result<(), String> {
-         Err(e) => return Err(format!("port {port}: {e}\nAnother program uses it. Choose another one with --port N")),
-     };
+@@ -200,7 +200,15 @@ fn begin(door: Door, engine: Vec<u16>, api: String, key: Option<Key>, typed: Typ
      let exe = std::env::current_exe().map_err(|e| e.to_string())?;
--    let root = exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).or(exe.parent()).unwrap_or(&exe).to_path_buf();
-+    let root = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast"))
-+        .or_else(|| exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).map(|d| d.to_path_buf()))
-+        .or_else(|| exe.parent().map(|d| d.to_path_buf()))
-+        .unwrap_or_else(|| exe.clone());
-+    let _ = std::fs::create_dir_all(&root);
+     let root = match data() {
+         Some(d) => { std::fs::create_dir_all(&d).map_err(|e| format!("PYROCLAST_DATA={}: {e}", d.display()))?; d }
+-        None => exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).or(exe.parent()).unwrap_or(&exe).to_path_buf(),
++        None => {
++            let home = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast"));
++            let root = home
++                .or_else(|| exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).map(|d| d.to_path_buf()))
++                .or_else(|| exe.parent().map(|d| d.to_path_buf()))
++                .unwrap_or_else(|| exe.clone());
++            let _ = std::fs::create_dir_all(&root);
++            root
++        },
+     };
      let (kept, link) = (Kept::load(&root), connect::Link::load(&root));
-     let (tx, rx) = channel();
-     let ui = Arc::new(Ui { port, engine, root, extra, card: pc::card(), keeper: Mutex::new(tx), own: Mutex::default(), seen: Mutex::default(), scan: Mutex::default(), kept: Mutex::new(kept), asked: Mutex::default(), connections: AtomicUsize::new(0), hub: Default::default(), jobs: Default::default(), link: Mutex::new(link) });
+     hub::use_mirror(mirror(&kept)?);
 diff --git a/src/ui/models.rs b/src/ui/models.rs
-index c561337..b083c3c 100644
+index 88ff97e..a957f50 100644
 --- a/src/ui/models.rs
 +++ b/src/ui/models.rs
-@@ -53,7 +53,11 @@ impl Found {
+@@ -60,7 +60,11 @@ impl Found {
  }
  
  /// The folders `models` that --model NAME looks into: beside the program and beside every folder above it.

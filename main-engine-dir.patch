@@ -1,15 +1,15 @@
 diff --git a/src/main.rs b/src/main.rs
-index 8d6ded7..997a00e 100644
+index 2720065..abfa3d1 100644
 --- a/src/main.rs
 +++ b/src/main.rs
-@@ -40,29 +40,29 @@ use std::time::Instant;
+@@ -43,33 +43,33 @@ use std::time::Instant;
  pub const VERSION: &str = env!("CARGO_PKG_VERSION");
  const USAGE: &str = "Pyroclast - NemoChonk Nano 95B, Qwen4 35B-A3B, Muse Glimmer 1.5 30B or Gemma 4 (31B, 26B-A4B) on this PC, with one Radeon (RDNA 2, 3 or 4)
  
 -  pyroclast serve [--port 8083,8082] [--park 8]                      OpenAI-compatible server (--park: GiB of RAM for conversations set aside)
 -                 [--slots 1]                                        chats at once; more requests than that wait in line
 -                  [--turns reading|even|writing]                     with --slots, who comes first while a long prompt is read
--                  [--keep-chats GIB]                                 long chats stay on the SSD, in the folder saved-chats, and outlast a restart
+-                  [--keep-chats GIB] [--keep-idle SEC]               long chats stay on the SSD, in the folder saved-chats, and outlast a restart (idle default 10 s)
 -                  [--learn on|off]                                   with experts on the SSD: note which ones the chats use, for the next start
 -                  [--slot-save-path DIR]                             POST /slots/0?action=save|restore with {\"filename\":\"chat1.bin\"}
 -                  [--tailscale on|off]                               discover this machine's Tailscale Serve name (default off)
@@ -17,6 +17,10 @@ index 8d6ded7..997a00e 100644
 -                  [--bind ADDR]                                      the address that answers (default 127.0.0.1, only for this PC; 0.0.0.0 for every device that reaches it)
 -                  [--lan on|off]                                     other devices in this PC's network may use it too (default off); the page can switch it while a model runs
 -                  [--progress SEC]                                   print the speed every SEC seconds while reading and writing (default 0: only at the end)
+-                  [--ui]                                             also serves the page in the browser, on the same address and port: http://ADDR:PORT
+-                  [--router]                                         with --ui: no model at the start; every request names one, which is loaded when it is needed
+-                  [--api-key KEY]                                    only who knows this key may use the API and that page (also as PYROCLAST_API_KEY; default: nobody is asked)
+-                  [--lan-bind ADDR] [--lan-port N]                   LAN interface (or 0.0.0.0 for all) and port; default all, first server port
 -  pyroclast ui [--port 8090] [--browser off] [--models DIR]           a page in the browser: start and stop models, settings, chat (also without the word ui)
 -  pyroclast chat TEXT [--file DOCUMENT] [--picture FILE] [--system TEXT] [--effort none|low|high|max]   one answer, printed as it is written
 -  pyroclast bench [--pp 4096] [--tg 256] [--rounds 3]                speed of reading and writing
@@ -29,17 +33,21 @@ index 8d6ded7..997a00e 100644
 -  pyroclast see FILE [--out FILE]                                    reads one picture with the picture reader alone
 -  pyroclast probe                                                    hardware checks, no model needed
 -  pyroclast --version                                                which version this is
-+  pyroclast-engine serve [--port 8083,8082] [--park 8]                 OpenAI-compatible server (--park: GiB of RAM for conversations set aside)
-+                         [--slots 1]                                   chats at once; more requests than that wait in line
-+                         [--turns reading|even|writing]                with --slots, who comes first while a long prompt is read
-+                         [--keep-chats GIB]                            long chats stay on the SSD, in the folder saved-chats, and outlast a restart
-+                         [--learn on|off]                              with experts on the SSD: note which ones the chats use, for the next start
-+                         [--slot-save-path DIR]                        POST /slots/0?action=save|restore with {\"filename\":\"chat1.bin\"}
-+                         [--tailscale on|off]                          discover this machine's Tailscale Serve name (default off)
-+                         [--hosts NAME,NAME]                           names under which a proxy on this PC is reached
-+                         [--bind ADDR]                                 the address that answers (default 127.0.0.1, only for this PC; 0.0.0.0 for every device that reaches it)
-+                         [--lan on|off]                                other devices in this PC's network may use it too (default off); the page can switch it while a model runs
-+                         [--progress SEC]                              print the speed every SEC seconds while reading and writing (default 0: only at the end)
++  pyroclast-engine serve [--port 8083,8082] [--park 8]                      OpenAI-compatible server (--park: GiB of RAM for conversations set aside)
++                         [--slots 1]                                        chats at once; more requests than that wait in line
++                         [--turns reading|even|writing]                     with --slots, who comes first while a long prompt is read
++                         [--keep-chats GIB] [--keep-idle SEC]               long chats stay on the SSD, in the folder saved-chats, and outlast a restart (idle default 10 s)
++                         [--learn on|off]                                   with experts on the SSD: note which ones the chats use, for the next start
++                         [--slot-save-path DIR]                             POST /slots/0?action=save|restore with {\"filename\":\"chat1.bin\"}
++                         [--tailscale on|off]                               discover this machine's Tailscale Serve name (default off)
++                         [--hosts NAME,NAME]                                names under which a proxy on this PC is reached
++                         [--bind ADDR]                                      the address that answers (default 127.0.0.1, only for this PC; 0.0.0.0 for every device that reaches it)
++                         [--lan on|off]                                     other devices in this PC's network may use it too (default off); the page can switch it while a model runs
++                         [--progress SEC]                                   print the speed every SEC seconds while reading and writing (default 0: only at the end)
++                         [--ui]                                             also serves the page in the browser, on the same address and port: http://ADDR:PORT
++                         [--router]                                         with --ui: no model at the start; every request names one, which is loaded when it is needed
++                         [--api-key KEY]                                    only who knows this key may use the API and that page (also as PYROCLAST_API_KEY; default: nobody is asked)
++                         [--lan-bind ADDR] [--lan-port N]                   LAN interface (or 0.0.0.0 for all) and port; default all, first server port
 +  pyroclast-engine ui [--port 8090] [--browser off] [--models DIR]           a page in the browser: start and stop models, settings, chat (also without the word ui)
 +  pyroclast-engine chat TEXT [--file DOCUMENT] [--picture FILE] [--system TEXT] [--effort none|low|high|max]   one answer, printed as it is written
 +  pyroclast-engine bench [--pp 4096] [--tg 256] [--rounds 3]                speed of reading and writing
@@ -53,9 +61,9 @@ index 8d6ded7..997a00e 100644
 +  pyroclast-engine probe                                                    hardware checks, no model needed
 +  pyroclast-engine --version                                                which version this is
  
- Common: --model nemochonk|qwen4|muse|gemma-31b-qat|gemma-26b-qat|DIR  --ple FILE (Qwen4: n-gram table from a separate GGUF)  --parts DIR (where parts of a split model lie that are not beside the others; several folders as in PATH)  --lora FILE (Muse: GGUF LoRA adapter)  --lora-scale F (default 1; 0 = off)  --ctx N (longest chat in tokens; without it what the model was made for, if it fits)  --chunk 16384  --reserve GIB (VRAM left for others)  --swaps 16 (8-bit Qwen4: 32)  --guess N (most tokens guessed per pass: 5 for Qwen, 15 for Gemma 31B, otherwise 3; 0 = off)  --draft DIR|off (draft head or draft model)
+ Common: --model nemochonk|qwen4|muse|gemma-31b-qat|gemma-26b-qat|DIR  --ple FILE (Qwen4, DeepSeek, Hy4: n-gram table from a separate GGUF)  --parts DIR (where parts of a split model lie that are not beside the others; several folders as in PATH)  --lora FILE (Muse: GGUF LoRA adapter)  --lora-scale F (default 1; 0 = off)  --ctx N (longest chat in tokens; without it what the model was made for, if it fits)  --chunk 16384  --reserve GIB (VRAM that Pyroclast's own buffers leave; the driver and other programs take theirs from it)  --keep-free MIB (instead of --reserve: VRAM that stays really free)  --swaps 16 (8-bit Qwen4: 32, Hy4: 1024)  --guess N (most tokens guessed per pass: 5 for Qwen and Flash-Next, 15 for Gemma 31B, otherwise 3; 0 = off)  --draft DIR|on|off (draft head or draft model; Hy4: on loads nextn, dfly-*.gguf is used automatically)
          --gpu N (which graphics card, if there are several)  --card GIB (use no more VRAM than a card of this size has)  --ram GIB (use no more RAM than this)
-@@ -122,7 +122,11 @@ fn model_dir(a: &Args) -> Result<PathBuf, String> {
+@@ -132,7 +132,11 @@ fn model_dir(a: &Args) -> Result<PathBuf, String> {
          m => return gguf::folder_of_model(m.into()),
      };
      let exe = std::env::current_exe().map_err(|e| e.to_string())?;
@@ -68,7 +76,7 @@ index 8d6ded7..997a00e 100644
      Ok(if file.is_empty() { d } else { d.join(file) })
  }
  
-@@ -881,7 +885,7 @@ fn validate_progress_interval() {
+@@ -1005,7 +1009,7 @@ fn validate_progress_interval() {
  }
  
  fn main() {

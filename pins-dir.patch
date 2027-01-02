@@ -1,16 +1,33 @@
 diff --git a/src/pins.rs b/src/pins.rs
-index 7a83ff6..ad68d29 100644
+index 4238c9b..6e1177a 100644
 --- a/src/pins.rs
 +++ b/src/pins.rs
-@@ -51,7 +51,10 @@ impl Note {
-     }
+@@ -57,7 +57,13 @@ impl Note {
+ /// can be written beside the program, and what is written elsewhere is gone with the container.
+ pub fn notes(name: &str) -> Option<PathBuf> { place(std::env::var_os("PYROCLAST_NOTES").map(PathBuf::from), name) }
+ fn place(named: Option<PathBuf>, name: &str) -> Option<PathBuf> {
+-    match named.filter(|d| !d.as_os_str().is_empty()) { Some(d) => Some(d.join(name)), None => Some(std::env::current_exe().ok()?.with_file_name(name)) }
++    match named.filter(|d| !d.as_os_str().is_empty()) {
++        Some(d) => Some(d.join(name)),
++        None => {
++            let home = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast").join(name));
++            home.or_else(|| std::env::current_exe().ok().map(|e| e.with_file_name(name)))
++        }
++    }
  }
- 
--fn file() -> Option<PathBuf> { Some(std::env::current_exe().ok()?.with_file_name("page-lock.txt")) }
-+fn file() -> Option<PathBuf> {
-+    let home = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast").join("page-lock.txt"));
-+    home.or_else(|| std::env::current_exe().ok().map(|e| e.with_file_name("page-lock.txt")))
-+}
+ fn file() -> Option<PathBuf> { notes("page-lock.txt") }
  fn read() -> Note { file().and_then(|f| std::fs::read_to_string(f).ok()).map_or(Note::default(), |t| Note::parse(&t)) }
- /// Reaches the drive before it returns: the PC may go down right after. Without a place to write there is no help, but no harm either.
- fn write(n: &Note) {
+@@ -127,7 +133,12 @@ mod tests {
+     use super::*;
+     #[test] fn notes_lie_beside_the_program_or_where_they_are_wanted() {
+         assert_eq!(place(Some("/notes".into()), "x.txt"), Some(PathBuf::from("/notes").join("x.txt")));
+-        for none in [None, Some(PathBuf::new())] { assert_eq!(place(none, "x.txt"), Some(std::env::current_exe().unwrap().with_file_name("x.txt"))); }
++        for none in [None, Some(PathBuf::new())] {
++            let expected = std::env::var_os("HOME")
++                .map(|h| PathBuf::from(h).join(".pyroclast").join("x.txt"))
++                .unwrap_or_else(|| std::env::current_exe().unwrap().with_file_name("x.txt"));
++            assert_eq!(place(none, "x.txt"), Some(expected));
++        }
+     }
+     #[test] fn a_failed_start_makes_the_next_one_smaller() {
+         let mut n = Note::default();
