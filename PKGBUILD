@@ -2,7 +2,7 @@
 
 pkgname=helcanium
 pkgver=160.0.8195.44
-pkgrel=1
+pkgrel=2
 _launcher_ver=8
 _manual_clone=0
 _system_clang=0
@@ -495,6 +495,9 @@ build() {
   fi
 
   msg2 'Configuring Chromium'
+  if [[ -n ${VULCANIUM_TELEMETRY_SECRET:-} ]]; then
+    _flags+=("vulcanium_telemetry_secret=\"${VULCANIUM_TELEMETRY_SECRET}\"")
+  fi
   gn gen out/Release --args="${_flags[*]}"
   msg2 'Building Chromium'
   ninja -j6 -C out/Release chrome chrome_sandbox chromedriver
