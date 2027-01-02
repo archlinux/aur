@@ -1,20 +1,20 @@
 # Maintainer: Ersin Can Karaca <canersinkaraca@gmail.com>
 pkgname=lapse-bin
-pkgver=2.6.0
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Save the last moments of your game and trim clips (replay recorder)"
 arch=('x86_64')
 url="https://github.com/canersin/Lapse"
 license=('GPL-3.0-only')
 depends=('gcc-libs' 'glibc' 'alsa-lib' 'libglvnd' 'wayland' 'libxkbcommon' 'libxkbcommon-x11' 'libx11' 'libxcursor'
-         'libxrandr' 'libxi' 'dbus' 'ffmpeg' 'gpu-screen-recorder' 'mpv' 'hicolor-icon-theme')
+         'libxrandr' 'libxi' 'dbus' 'ffmpeg' 'gpu-screen-recorder' 'mpv' 'yt-dlp' 'hicolor-icon-theme')
 optdepends=('xdg-desktop-portal: file dialogs'
             'zenity: file dialogs without a portal')
 provides=('lapse')
 conflicts=('lapse' 'lapse-git')
 options=('!strip' '!debug')
 source=("https://github.com/canersin/Lapse/releases/download/v${pkgver}/Lapse-${pkgver}-x86_64.tar.gz")
-sha256sums=('6477d5587952cdc125caea565ce327802d39efa27904f6b89ab0dbbbfce73f1a')
+sha256sums=('122fbaf7100fe281f0afe877280c800bb9ea35d08f58635c08031d8f3b232668')
 
 package() {
     cd "Lapse-${pkgver}-x86_64"
