@@ -7,7 +7,7 @@ _appname=(netdoc{,-sim})
 pkgname=${_gitname}
 pkgdesc="A network troubleshooting TUI that turns interface, DNS, TCP, TLS, HTTP, proxy, and path-MTU checks into one plain-English diagnosis"
 
-pkgver=2.6.1
+pkgver=2.7.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ makedepends=('git' 'go')
 options=('!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${_gitversion}.tar.gz")
-sha256sums=('e2fb81970593b0fa27fa07cfeaa69f27267e638abe6cb5dba9fd6eccde5ecb47')
+sha256sums=('cef45068c3fdc520c74494f5ae07e25217a70fcd28673d650caf9223886eeeec')
 
 
 build() {
