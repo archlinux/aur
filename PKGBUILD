@@ -1,15 +1,20 @@
+# Maintainer: Simone Felici <felicisimone9@gmail.com>
+
 pkgname=zournal-git
-pkgver=r59.a3e0713
-pkgrel=2
+pkgver='r159.d15118c'
+pkgrel=1
 pkgdesc="A journal app for detective games"
 arch=('x86_64' 'aarch64')
 url="https://github.com/SimoneFelici/Zournal"
 license=('MIT')
+depends=('glibc')
+optdepends=('zenity: file dialog for importing projects (GTK)'
+            'kdialog: file dialog for importing projects (KDE)')
 makedepends=('git' 'zig>=0.17.1')
 source=("git+${url}.git")
 sha256sums=('SKIP')
 provides=('zournal')
-conflicts=('zournal-bin')
+conflicts=('zournal')
 
 pkgver() {
   cd "$srcdir/Zournal"
