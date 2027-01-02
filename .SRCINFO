@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-bookmarks
 	pkgdesc = Support for bookmarks and the XBEL format
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-bookmarks
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = sonic-frameworks-bookmarks
 	depends = sonic-frameworks-widgets-addons
 	provides = kbookmarks
 	conflicts = kbookmarks
-	source = sonic-frameworks-bookmarks-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-bookmarks/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 218f4643bb1663c07324334f10927bab900a5e5b39b8ea937059b95b3c66ba8c
+	source = sonic-frameworks-bookmarks-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-bookmarks/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 5efa4caffee90287fffb1d599b65164e4ff5184f0239015573818426508899d3
 
 pkgname = sonic-frameworks-bookmarks
