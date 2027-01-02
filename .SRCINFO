@@ -1,6 +1,6 @@
 pkgbase = gefach-dockapp-gfscreensaver
 	pkgdesc = Window Maker-style runtime-rendered mini screensaver dockapp (gears, donut, snow) for Gefach
-	pkgver = 1.0.30
+	pkgver = 1.0.31
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/Gefach
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gefach-dockapp-gfscreensaver
 	makedepends = rust
 	depends = gefach
 	options = !lto
-	source = gefach-dockapp-gfscreensaver-1.0.30.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.30.tar.gz
-	sha256sums = 8433e7d4572e9bd5f52f4c834769dd2f622939cb20ebb580512f34ee7e1668e1
+	source = gefach-dockapp-gfscreensaver-1.0.31.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.31.tar.gz
+	sha256sums = 74112640378918a8d048002f2a2ce5866a6f893035be84aee716a2e85d83b9fd
 
 pkgname = gefach-dockapp-gfscreensaver
