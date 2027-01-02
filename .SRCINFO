@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-svg
 	pkgdesc = Components for handling SVGs
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-svg
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = sonic-frameworks-svg
 	optdepends = sonic-frameworks-quick-ui: QML bindings
 	provides = ksvg
 	conflicts = ksvg
-	source = sonic-frameworks-svg-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-svg/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = f691a555307f48f020c272480b75edde3f527457fbb1b0187bfbaf2347576f64
+	source = sonic-frameworks-svg-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-svg/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 7ef76968e065136ed9a9deedb97578de9c5f5cce37a9ed7a05211705c8cce233
 
 pkgname = sonic-frameworks-svg

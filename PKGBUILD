@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-svg
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Components for handling SVGs'
 arch=('x86_64')
@@ -37,7 +37,7 @@ provides=('ksvg')
 conflicts=('ksvg')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f691a555307f48f020c272480b75edde3f527457fbb1b0187bfbaf2347576f64')
+sha256sums=('7ef76968e065136ed9a9deedb97578de9c5f5cce37a9ed7a05211705c8cce233')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
