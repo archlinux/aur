@@ -2,7 +2,7 @@
 # Updated per release with tools/aur/update-pkgbuild.sh (see docs/release.md).
 
 pkgname=dispofold-bin
-pkgver=0.84.0
+pkgver=0.85.0
 pkgrel=1
 pkgdesc='Dienstplanung für Leitstellen: Dienstplan, Wünsche, Abwesenheiten und automatische Planung (Desktop-Programm)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=('dispofold')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/Dispofold-$pkgver-linux-amd64.deb")
 source_aarch64=("$url/releases/download/v$pkgver/Dispofold-$pkgver-linux-arm64.deb")
-sha256sums_x86_64=('1d2eb88d184e22eeb423fe813056ee79179fbe4b2a6753e8c2d77a9e4a2887af')
-sha256sums_aarch64=('e4f72f215d41b456a64993e7937c971750c9a8dacbfbdaadc02d5d4c13aace80')
+sha256sums_x86_64=('288682e15242d99107965b77482be363705b3df2b963cc3ade4d05c989a5c54f')
+sha256sums_aarch64=('ef7af04bfcc4ead4a95cbae9188e00fdc20446a7d2136f169b11d3768ccf6d46')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
@@ -27,4 +27,5 @@ package() {
   echo 'yay -Syu dispofold-bin' > "$pkgdir/usr/lib/Dispofold/PACKAGE_MANAGER"
   install -Dm644 "$pkgdir/usr/lib/Dispofold/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "$pkgdir/usr/lib/Dispofold/THIRD_PARTY.md" "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY.md"
+  install -Dm644 "$pkgdir/usr/lib/Dispofold/THIRD_PARTY_LICENSES.txt" "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_LICENSES.txt"
 }
