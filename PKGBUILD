@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Drop-in OpenAI API Replacement for Local LLMs"
 
-pkgver=2.7.1
+pkgver=2.7.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -24,7 +24,7 @@ makedepends=('rust')
 depends=('glibc' 'libgcc' 'libstdc++')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('344de523798b7a904e937cb36e70bfb180eeb4c495f66bffa54523b29f33bae2')
+sha256sums=('53894ea608384a28cbd10e9c6a2f00b24ffd1effd5ce84fb8f71df05d39d38e4')
 
 prepare() {
 	cd "${pkgbase}-${pkgver}/" || exit
