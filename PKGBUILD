@@ -1,13 +1,13 @@
 # Maintainer: Orion-zhen <https://github.com/Orion-zhen>
 
 pkgname=o-pi-git
-pkgver=r783.g7cca5664
+pkgver=r823.g8458c8e7
 pkgrel=1
 pkgdesc="Orion's Pi Agent with custom tools and enhancements (TUI version)"
 arch=('x86_64')
 url='https://github.com/Orion-zhen/o-pi'
 license=('AGPL-3.0-only')
-depends=('bash' 'bun' 'git' 'glibc' 'gcc-libs' 'icu')
+depends=('bash' 'bun' 'git' 'glibc' 'libgcc' 'icu')
 optdepends=('libnotify: desktop notifications')
 provides=('o-pi')
 conflicts=('o-pi')
