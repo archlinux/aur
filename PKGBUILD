@@ -2,7 +2,7 @@
 
 pkgname=google-colab-cli
 pkgver=0.8.1
-pkgrel=1
+pkgrel=2
 pkgdesc="CLI for interacting with Google Colab"
 arch=('any')
 url="https://github.com/googlecolab/google-colab-cli"
@@ -14,6 +14,7 @@ depends=('python'
          'python-google-auth-oauthlib'
          'python-html2text'
          'python-jupyter-kernel-client'
+         'python-keyring'
          'jupyter-nbformat'
          'python-packaging'
          'python-prompt_toolkit'
