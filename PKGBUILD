@@ -2,7 +2,7 @@
 
 pkgname="python-degiro-connector"
 _name="degiro_connector"
-pkgver=3.1.0
+pkgver=4.0.0
 pkgrel=1
 pkgdesc="Yet another library to access Degiro's API"
 url="https://github.com/Chavithra/degiro-connector"
@@ -18,7 +18,7 @@ depends=("python"
          "python-wrapt")
 makedepends=("python-build" "python-installer" "python-wheel" "python-setuptools")
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-b2sums=('0c82ec90b45f4094f1fb9a4799f8ab499ee9c2a103b07876132b073b59d3351a7417723f2d69d5e25172c086db6323f57806978ca25b89e83763d82e40db6421')
+b2sums=('d96d306c62a0f7251c2c3e35940845a38b1e0d4d2fb802b2f195cc4d15854d1b8dc8bfbf9b6ff49530c99dae7845642cb168fa8605e7b1a8f96fcb1743904f7e')
 options=("!strip")
 
 build(){
