@@ -2,7 +2,7 @@
 
 _pkgname=gufo
 pkgname=${_pkgname}-git
-pkgver=0.43.0.r49.g1d8b64065
+pkgver=0.46.0.r32.g9f436d583
 pkgrel=1
 pkgdesc="The Open Source Strix Halo AI engine (git version)."
 arch=(x86_64)
@@ -15,16 +15,18 @@ install=gufo-git.install
 depends=(
   curl
   ffmpeg
-  gcc-libs
   glibc
   hip-runtime-amd
   hipblas
   hipblaslt
   icu
+  libgcc
+  libgomp
   libjpeg-turbo
   libpng
   libsndfile
   libsoxr
+  libstdc++
   libwebp
   openmp
   openssl
