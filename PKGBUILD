@@ -2,7 +2,7 @@
 
 pkgname=vulcanium
 pkgver=160.0.8195.44
-pkgrel=2
+pkgrel=3
 _launcher_ver=8
 _manual_clone=0
 _system_clang=0
@@ -507,6 +507,8 @@ package() {
 
   install -Dvm644 "$srcdir/vulcanium/config/vulcanium-flags.conf" \
     "$pkgdir/etc/vulcanium/default-flags.conf"
+  install -Dvm755 "$srcdir/vulcanium/scripts/vulcanium-diag" \
+    "$pkgdir/usr/bin/vulcanium-diag"
 
   install -dm755 "$pkgdir/usr/bin"
   cat > "$pkgdir/usr/bin/vulcanium" << 'EOF'
@@ -516,10 +518,14 @@ set -euo pipefail
 declare -a _flags=()
 declare -a _enable_features=()
 declare -a _disable_features=()
+_safe_mode=0
 
 _push_flag() {
   local tok="$1"
   case "$tok" in
+    --vulcanium-safe-mode)
+      _safe_mode=1
+      ;;
     --enable-features=*)
       local IFS=, feat
       for feat in ${tok#--enable-features=}; do
@@ -561,6 +567,29 @@ done
 
 _disable_features+=("VaapiVideoDecoder,VaapiVideoEncoder,VaapiVideoDecodeLinuxGL,VaapiOnNvidiaGPUs,AcceleratedVideoDecodeLinuxGL")
 
+_crash_state="${XDG_CACHE_HOME:-$HOME/.cache}/vulcanium/crash-state"
+_crash_count=0
+if [[ -z "${VULCANIUM_NO_CRASH_GUARD:-}" && -f "$_crash_state" ]]; then
+  _crash_count=$(tr -dc '0-9' < "$_crash_state" 2>/dev/null || echo 0)
+  [[ -n "$_crash_count" ]] || _crash_count=0
+fi
+
+if (( _safe_mode )); then
+  echo "[vulcanium] Safe mode enabled: disabling Vulkan/Graphite/Video flags." >&2
+  _enable_features=()
+  _flags+=("--disable-gpu-compositing" "--disable-vulkan")
+elif [[ -z "${VULCANIUM_NO_CRASH_GUARD:-}" ]] && (( _crash_count >= 2 )); then
+  echo "[vulcanium] Detected $_crash_count rapid crashes; stripping experimental GPU features (run 'vulcanium-diag' for details)." >&2
+  declare -a _filtered_features=()
+  for feat in "${_enable_features[@]}"; do
+    case "$feat" in
+      SkiaGraphite|VulkanVideoDecode|VulkanVideoEncode) ;;
+      *) _filtered_features+=("$feat") ;;
+    esac
+  done
+  _enable_features=("${_filtered_features[@]}")
+fi
+
 if (( ${#_enable_features[@]} > 0 )); then
   _flags+=("--enable-features=$(IFS=,; echo "${_enable_features[*]}")")
 fi
@@ -571,7 +600,22 @@ fi
 export CHROME_DESKTOP="vulcanium.desktop"
 export CHROME_VERSION_EXTRA="vulcanium"
 export CHROME_WRAPPER="$(readlink -f "$0")"
-exec /usr/lib/vulcanium/vulcanium "${_flags[@]}"
+if [[ -n "${VULCANIUM_NO_CRASH_GUARD:-}" ]]; then
+  exec /usr/lib/vulcanium/vulcanium "${_flags[@]}"
+fi
+_start_ts=$SECONDS
+set +e
+/usr/lib/vulcanium/vulcanium "${_flags[@]}"
+_rc=$?
+set -e
+_elapsed=$(( SECONDS - _start_ts ))
+mkdir -p "$(dirname "$_crash_state")" 2>/dev/null || true
+if (( _rc != 0 && _elapsed < 10 )); then
+  printf '%s\n' "$(( _crash_count + 1 ))" > "$_crash_state" 2>/dev/null || true
+elif (( _rc == 0 || _elapsed >= 15 )); then
+  printf '0\n' > "$_crash_state" 2>/dev/null || true
+fi
+exit "$_rc"
 EOF
   chmod 755 "$pkgdir/usr/bin/vulcanium"
 
