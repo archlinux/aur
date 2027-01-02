@@ -3,11 +3,11 @@
 _pkgname=iventoy
 pkgname="${_pkgname}-bin"
 pkgver=1.0.54
-pkgrel=1
+pkgrel=2
 pkgdesc="An enhanced version of the PXE server"
 arch=("x86_64" "aarch64")
 url="https://www.iventoy.com"
-license=("custom:END USER LICENSE AGREEMENT (EULA) FOR IVENTOY PROFESSIONAL/FREE EDITION")
+license=("LicenseRef-IVentoy-EULA")
 install="${_pkgname}.install"
 provides=("${_pkgname}")
 install="${_pkgname}.install"
@@ -39,7 +39,7 @@ package() {
     cd "${_pkgname}"
     # doc/ also contains the scripts/ subdirectory since 1.0.46, so only the
     # licence files (doc/*.txt) are installed here.
-    install -Dm644 -t "${pkgdir}/usr/share/licenses/${_pkgname}" doc/*.txt
+    install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}" doc/*.txt
     install -Dm644 -t "${pkgdir}/opt/${_pkgname}/data"           data/*
     # The example auto-install scripts moved from user/scripts/example to
     # doc/scripts/example in 1.0.46.

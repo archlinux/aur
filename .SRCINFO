@@ -1,12 +1,12 @@
 pkgbase = iventoy-bin
 	pkgdesc = An enhanced version of the PXE server
 	pkgver = 1.0.54
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.iventoy.com
 	install = iventoy.install
 	arch = x86_64
 	arch = aarch64
-	license = custom:END USER LICENSE AGREEMENT (EULA) FOR IVENTOY PROFESSIONAL/FREE EDITION
+	license = LicenseRef-IVentoy-EULA
 	provides = iventoy
 	options = !strip
 	source = iventoy.sh

@@ -1,4 +1,3 @@
 f /var/lib/iventoy/config.dat   0644 root root -
 d /var/lib/iventoy/iso          0755 root root -
 d /var/lib/iventoy/user/scripts 0755 root root -
-d /var/log/iventoy/history      0755 root root -

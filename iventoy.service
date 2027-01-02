@@ -6,6 +6,8 @@ Requires=network-online.target
 After=network-online.target
 
 [Service]
+StateDirectory=iventoy
+LogsDirectory=iventoy/history
 Type=forking
 PIDFile=/run/iventoy.pid
 WorkingDirectory=/opt/iventoy
