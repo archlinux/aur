@@ -1,7 +1,7 @@
 pkgbase = pollen-git
 	pkgdesc = A Linux desktop that's easy to learn and yours to shape
 	pkgver = 0.1.0.r1102.g6e0cd62d3
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/noctalia-dev/pollen
 	arch = x86_64
 	arch = aarch64

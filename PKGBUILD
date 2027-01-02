@@ -3,7 +3,7 @@
 pkgname=pollen-git
 _repo=pollen
 pkgver=0.1.0.r1102.g6e0cd62d3
-pkgrel=2
+pkgrel=3
 pkgdesc="A Linux desktop that's easy to learn and yours to shape"
 arch=('x86_64' 'aarch64')
 url='https://github.com/noctalia-dev/pollen'
@@ -67,8 +67,8 @@ build() {
     -Dumbriel_harness=disabled \
     -Dgreeter_init=systemd \
     -Dgreeter_dependencies=dbus.service \
-    -Dgreeter_user=pollen-greeter \
-    -Dgreeter_state_dir=/var/lib/pollen-greeter
+    -Dgreeter_user=greeter \
+    -Dgreeter_state_dir=/var/lib/greeter
   meson compile -C build
 }
 
