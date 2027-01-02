@@ -1,21 +1,21 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=localsend-gtk-bin
 _pkgname=localsend-gtk
 pkgver=1.19.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Share files to nearby devices, GTK 4 rewrite of the LocalSend desktop app (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/localsend-gtk'
 license=('Apache-2.0')
 depends=(
-  'gcc-libs'
   'gdk-pixbuf2'
   'glib2'
   'glibc'
   'graphene'
   'gtk4'
   'hicolor-icon-theme'
+  'libgcc'
 )
 provides=("$_pkgname=$pkgver" 'localsend')
 conflicts=("$_pkgname" 'localsend')

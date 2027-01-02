@@ -1,17 +1,17 @@
 pkgbase = localsend-gtk-bin
 	pkgdesc = Share files to nearby devices, GTK 4 rewrite of the LocalSend desktop app (prebuilt)
 	pkgver = 1.19.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/TheElevatedOne/localsend-gtk
 	arch = x86_64
 	license = Apache-2.0
-	depends = gcc-libs
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = glibc
 	depends = graphene
 	depends = gtk4
 	depends = hicolor-icon-theme
+	depends = libgcc
 	provides = localsend-gtk=1.19.2
 	provides = localsend
 	conflicts = localsend-gtk
