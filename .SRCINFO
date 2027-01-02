@@ -1,6 +1,6 @@
 pkgbase = kubesplaining-bin
 	pkgdesc = Kubernetes security assessment for RBAC, pod escape and privilege escalation paths
-	pkgver = 1.6.0
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/0hardik1/kubesplaining
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = kubesplaining-bin
 	provides = kubesplaining
 	conflicts = kubesplaining
 	options = !debug
-	source_x86_64 = kubesplaining-bin-1.6.0-x86_64.tar.gz::https://github.com/0hardik1/kubesplaining/releases/download/v1.6.0/kubesplaining_1.6.0_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 8edb62b0efdcc5dcfe5a5acee296cb0b6c09d9c5d878e726ae36c4371c071238
-	source_aarch64 = kubesplaining-bin-1.6.0-aarch64.tar.gz::https://github.com/0hardik1/kubesplaining/releases/download/v1.6.0/kubesplaining_1.6.0_Linux_arm64.tar.gz
-	sha256sums_aarch64 = ac24bcb61810020c1eca41c0be50011516e55c8ea3cece8061b8ced992ea1ea6
+	source_x86_64 = kubesplaining-bin-1.7.0-x86_64.tar.gz::https://github.com/0hardik1/kubesplaining/releases/download/v1.7.0/kubesplaining_1.7.0_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 7a82f59df88cb3e7f9d1cdd549a4841b8eccb5946c8767d9385b6f8244f602a6
+	source_aarch64 = kubesplaining-bin-1.7.0-aarch64.tar.gz::https://github.com/0hardik1/kubesplaining/releases/download/v1.7.0/kubesplaining_1.7.0_Linux_arm64.tar.gz
+	sha256sums_aarch64 = cb5f7d4686863482c1ae813be24a1e4480bda86316263abdfacd2d4340844c7d
 
 pkgname = kubesplaining-bin
