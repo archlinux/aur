@@ -1,6 +1,6 @@
 pkgbase = gh-projections-bin
 	pkgdesc = Map the systems inside a codebase and review how a change reshapes them
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/githubnext/projections
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = gh-projections-bin
 	conflicts = gh-projections
 	conflicts = projections
 	options = !strip
-	source_x86_64 = projections-cli-x86_64-v0.15.0.tar.xz::https://github.com/githubnext/projections/releases/download/v0.15.0/projections-cli-x86_64-unknown-linux-musl.tar.xz
-	sha256sums_x86_64 = 131d496c824e060a58eaedbafecf6ed0149def02c6768ea560a724c617e99acb
-	source_aarch64 = projections-cli-aarch64-v0.15.0.tar.xz::https://github.com/githubnext/projections/releases/download/v0.15.0/projections-cli-aarch64-unknown-linux-musl.tar.xz
-	sha256sums_aarch64 = 088d3394c495627413dff41288dded791ab71ff64cf01daf44cbf2940f3889b5
+	source_x86_64 = projections-cli-x86_64-v0.16.0.tar.xz::https://github.com/githubnext/projections/releases/download/v0.16.0/projections-cli-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = aa0684735d4c5cbea0f388348ded166bd133e7a2d7e950e21c005ac031181db8
+	source_aarch64 = projections-cli-aarch64-v0.16.0.tar.xz::https://github.com/githubnext/projections/releases/download/v0.16.0/projections-cli-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = ec31c1eccd9c252b23b511c22299c84f397a98c31e6bbbf1f21eef32dd4117d3
 
 pkgname = gh-projections-bin
