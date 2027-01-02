@@ -2,8 +2,8 @@
 
 pkgname=qimgv-gtk-git
 _pkgname=qimgv-gtk
-pkgver=0.1.1_r2_ge1e886e
-pkgrel=2
+pkgver=0.1.1_r3_g4aa8976
+pkgrel=1
 pkgdesc='Fast and easy to use image viewer, GTK 3 rewrite of qimgv with JPEG XL, AVIF, HEIF, APNG and RAW support (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/TheElevatedOne/qimgv-gtk'
