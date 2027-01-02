@@ -7,7 +7,7 @@ _aliasname=czv
 pkgname=${_appname}-bin
 pkgdesc="A Comfort First terminal text editor — type like nano, navigate like vim"
 
-pkgver=0.2.40
+pkgver=0.2.41
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('f14ad6a97e68b2c9a540815bc1290537f485e96753b44873d929e4ded7ef1d36')
-sha256sums_aarch64=('080d3cd2922f50b08794b3ace39792958990d7d748bef4479242576a65084b75')
+sha256sums_x86_64=('823f97d17f7c22e6deb3ae5d30463b65ce5e3525466af8d0e171d6cabc1da3c3')
+sha256sums_aarch64=('100465e39e1f01feef0f26818f53229ff935b3b9e006857343e87bb450088b54')
 
 
 case ${CARCH} in
