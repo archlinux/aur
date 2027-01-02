@@ -1,5 +1,5 @@
 pkgname=x86sim
-pkgver=0.24.1
+pkgver=0.24.2
 pkgrel=1
 pkgdesc="iPhone, iPad, Mac, Apple TV, Apple Watch and Vision Pro on your Linux PC"
 arch=('x86_64')
@@ -38,7 +38,7 @@ conflicts=(x86sim-bin x86sim-git)
 # Darling reads the symbols that remain after upstream strips the binaries.
 options=(!strip !debug !lto)
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('ab17f4a758fb02994f91317dc5a76a6488f5a0913c85986659f71d0b135e1051')
+sha256sums=('e7100304ef0c88e7643df3ad6d6600a15715a72214b4a884dca0fbdae150dd79')
 
 prepare() {
   cd x86sim
@@ -53,9 +53,11 @@ prepare() {
     external/idroid/scripts/gpu-sources.sh
   # Arch Rust uses the stable compiler. Remove the nightly-only parallel frontend flag.
   sed -i '/export REIMS_VGPU_HEADLESS/i\    sed -i "/^rustflags = .*Zthreads/d" .cargo/config.toml &&' build/retail.sh
+  # The package has no AppImage, so it does not need the AppImage runtime, which upstream builds in Docker.
+  sed -i 's/ appimage_runtime}/}/' build/release/build.sh
   # Use system 7-Zip and install the AppDir before upstream packs it.
   sed -i -e '/^fetch .*github.com\/ip7z\//,/^rm -rf .*tmp-7z/d' -e '/^ln -s 7zz /d' \
-    -e '/^echo "== pack"$/,$d' build/release/appimage.sh
+    -e '/appimage-runtime-LICENSE/d' -e '/^echo "== pack"$/,$d' build/release/appimage.sh
 }
 
 build() {
