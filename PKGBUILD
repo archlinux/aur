@@ -1,7 +1,7 @@
 # Maintainer: Kyle Yasuda <suda@sudacode.com>
 
 pkgname=subminer-bin
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc='All-in-one sentence mining overlay with AnkiConnect and dictionary integration'
 arch=('x86_64')
@@ -35,9 +35,9 @@ source=(
 	"subminer-assets-${pkgver}.tar.gz::https://github.com/ksyasuda/SubMiner/releases/download/v${pkgver}/subminer-assets.tar.gz"
 )
 sha256sums=(
-'0d970c68556329d1e9a81b48537cbf18367c5f51fc97ad5248ffecc912274b19'
+'f95c4e3d66ed557eb8682cc22f41f47df979824114cb2b47e7abcdc0e31fca41'
 '4d1c8c4ffbecf514cbf009b0f26ef10f0f42b41417ed3c46a9fdeebea67015e8'
-'0bb9718a6bde9b24d451577f50aab2b561f7940d93d263967c92d0d3c4389c33'
+'0b210c347a3da076c35f9a7b67839350537ae34d94a36791794481e0ac0f9979'
 )
 noextract=("SubMiner-${pkgver}.AppImage")
 
