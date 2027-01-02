@@ -1,7 +1,7 @@
 # Maintainer: Fangru Shao <matrixc7p@gmail.com>
 pkgname=agy-switch-bin
 _pkgname=agy-switch
-pkgver=4.10.20
+pkgver=4.11.0
 pkgrel=1
 pkgdesc="AntiGravity Switch: manage Antigravity accounts, quotas and local usage on macOS, Windows and Linux"
 arch=('x86_64')
@@ -27,7 +27,7 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source=("https://github.com/anglee0323/agy-switch/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64.deb"
         "https://raw.githubusercontent.com/anglee0323/agy-switch/v${pkgver}/LICENSE")
-sha256sums=('018077d57d154c4216e366a5a045d801d9c7ff6c11b1b7e6f3b9882a38dc3657'
+sha256sums=('45d3d91e3f92b068e23a1659bbc48a0b93dee9d5e7f4b4c5274870252b0f1a08'
             '6f0afc78b16f446941c6201dcc0a53e1d19dcb96b9fc2ccb497b1bf029aa3512')
 
 package() {
