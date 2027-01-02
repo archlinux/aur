@@ -2,16 +2,16 @@
 # Contributor: Winston Astrachan <winston dot astrachan at gmail dot com>
 
 pkgname=wireguard-vanity-keygen
-pkgver=0.1.2
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='WireGuard vanity key generator'
 arch=('x86_64')
 url='https://github.com/axllent/wireguard-vanity-keygen'
 license=('MIT')
 depends=('glibc')
-makedepends=('go>=1.11')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('6f5528bbb37c7dfc0d571986abd4c380eefe94404e227d8222eb8f247f650e76')
+makedepends=('go')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('547a991f4680b14811ba1fc779f0b8dd894bd5ed78f22387f8abca5958b54c36')
 
 build() {
     cd ${pkgname}-${pkgver}
