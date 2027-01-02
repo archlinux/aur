@@ -1,24 +1,33 @@
-# Maintainer: cam <cam@legitbiz.xyz>
+# Maintainer: legit{biz} research <research at legitbiz dot xyz>
 pkgname=doxxx
-pkgver=1.7.0.2
+pkgver=1.8.0.1
 pkgrel=1
-pkgdesc="OSINT CLI and MCP server for email, username, and phone intelligence"
+pkgdesc="Local-first OSINT CLI for usernames, emails and phones, with recursive pivots and an MCP server"
 arch=('any')
 url="https://github.com/legitbizXYZ/doxxx"
 license=('MIT')
-depends=('python' 'python-colorama' 'python-curl_cffi' 'python-httpx' 'python-phonenumbers' 'python-rich' 'python-socksio')
-makedepends=('python-build' 'python-flit-core' 'python-installer' 'python-wheel')
-source=("doxxx-1.7.0.2.tar.gz::https://github.com/legitbizXYZ/doxxx/archive/refs/tags/v1.7.0.2.tar.gz")
-sha256sums=('63da41d2553172bf7c7bd4dc0ba1a1339be2062a881ecc12809771b136971d17')
+depends=('python' 'python-httpx' 'python-h2' 'python-brotli' 'python-zstandard' 'python-curl_cffi'
+         'python-socksio' 'python-colorama' 'python-phonenumbers' 'python-rich')
+makedepends=('python-build' 'python-installer' 'python-flit-core')
+optdepends=('python-reportlab: PDF reports'
+            'python-pillow: PDF reports'
+            'python-svglib: PDF reports')
+source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$pkgname-$pkgver.tar.gz")
+sha256sums=('aefd42e7a1c69ed2fb10f739fa95ed387d6e446342eaec62b4cece909cc90ba3')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  # upstream caps flit_core below the version Arch ships
+  sed -i 's/"flit_core *>=3.2,<4"/"flit_core>=3.2"/' pyproject.toml
+}
 
 build() {
-    cd "doxxx-1.7.0.2"
-    python -m build --wheel --no-isolation
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "doxxx-1.7.0.2"
-    python -m installer --destdir="$pkgdir" dist/*.whl
-    install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/doxxx/LICENSE"
-    install -Dm0644 README.md "$pkgdir/usr/share/doc/doxxx/README.md"
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
