@@ -2,7 +2,7 @@
 # Maintainer: rsteube <rsteube@users.noreply.github.com>
 
 pkgname='carapace-bridge-bin'
-pkgver=1.8.2
+pkgver=1.8.3
 pkgrel=1
 pkgdesc='A multi-shell completion bridge'
 url='https://github.com/carapace-sh/carapace-bridge'
@@ -12,13 +12,13 @@ provides=('carapace-bridge')
 conflicts=('carapace-bridge')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/carapace-sh/carapace-bridge/releases/download/v${pkgver}/carapace-bridge_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('b036556ffeb64374d5cc0ced00425131f290d3506936dc29a894dd9452c88efa')
+sha256sums_aarch64=('3c55e5ed0907dabfa56785d3f4334fce1622b29d468dd65970cba22ea3513959')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/carapace-sh/carapace-bridge/releases/download/v${pkgver}/carapace-bridge_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('ca35401d2c93ec674450919a76347dcd1e6f599523f6ebd5ea2ac925b1285870')
+sha256sums_i686=('2f5d50463174ce6288590ca1781b532362d601feda6fb46b667e126c682954ed')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/carapace-sh/carapace-bridge/releases/download/v${pkgver}/carapace-bridge_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('43f9d1b256b4c1b845b6378020a16246b0283784abef1577b06e04e61ef81841')
+sha256sums_x86_64=('fe6b47e0f073ffcec0b145996aa2a36c449769bf47e29e54f7bb406e205e8b85')
 
 package() {
   install -Dm755 "./carapace-bridge" "${pkgdir}/usr/bin/carapace-bridge"
