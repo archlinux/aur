@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=killpy
-pkgver=1.3.1
+pkgver=1.4.3
 pkgrel=1
 pkgdesc="Find and delete unused Python virtual environments"
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python' 'python-click' 'python-packaging' 'python-rich' 'python-textua
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 source=("https://files.pythonhosted.org/packages/source/k/killpy/killpy-${pkgver}.tar.gz"
         "${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/tlaloc-es/killpy/${pkgver}/LICENSE")
-sha256sums=('43ea13d9437e95c04760039f63df08833c073b60a630b42e1454b1ef15e6baad'
+sha256sums=('0d150067ab273e76578ad64c9ba11dbb328b9d42cc5e4c253738d4c048625906'
             '49007fcb1e605aae86a2695cf19db19b81eddf3f359f59618f1869b92c0fb2c5')
 
 build() {
