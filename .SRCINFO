@@ -1,6 +1,6 @@
 pkgbase = octave-statistics
 	pkgdesc = Additional statistics functions for Octave.
-	pkgver = 2.1.4
+	pkgver = 2.1.5
 	pkgrel = 1
 	url = https://gnu-octave.github.io/packages/statistics/
 	install = octave-statistics.install
@@ -9,8 +9,8 @@ pkgbase = octave-statistics
 	license = GPL-3.0-or-later
 	depends = octave>=11.1.0
 	depends = octave-datatypes>=1.5.0
-	noextract = statistics-2.1.4.tar.gz
-	source = statistics-2.1.4.tar.gz::https://github.com/gnu-octave/statistics/archive/refs/tags/release-2.1.4.tar.gz
-	b2sums = 69fe015245075ef518e9430a7f4abcc43fee965ef1de96b08eb1b8bda536ec988ea9188e34f17f6eff1aabbb435eacfce9c4ce94c4bb60708d66345182a36817
+	noextract = statistics-2.1.5.tar.gz
+	source = statistics-2.1.5.tar.gz::https://github.com/gnu-octave/statistics/archive/refs/tags/release-2.1.5.tar.gz
+	b2sums = ebf9e5ae881bf1f66de446f6f20f9d27d3c57fad2a8a577aa3a28bea44194c0686f682fad4b96a52618360e7b860f6f8e46aa58100d1d89ec9ce4a1bd51d0469
 
 pkgname = octave-statistics

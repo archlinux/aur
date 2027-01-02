@@ -9,7 +9,7 @@
 
 _pack=statistics
 pkgname=octave-$_pack
-pkgver=2.1.4
+pkgver=2.1.5
 pkgrel=1
 pkgdesc="Additional statistics functions for Octave."
 arch=('x86_64')
@@ -25,7 +25,7 @@ install=$pkgname.install
 _archive=$_pack-$pkgver.tar.gz
 source=("$_pack-$pkgver.tar.gz::https://github.com/gnu-octave/$_pack/archive/refs/tags/release-$pkgver.tar.gz")
 noextract=("$_archive")
-b2sums=('69fe015245075ef518e9430a7f4abcc43fee965ef1de96b08eb1b8bda536ec988ea9188e34f17f6eff1aabbb435eacfce9c4ce94c4bb60708d66345182a36817')
+b2sums=('ebf9e5ae881bf1f66de446f6f20f9d27d3c57fad2a8a577aa3a28bea44194c0686f682fad4b96a52618360e7b860f6f8e46aa58100d1d89ec9ce4a1bd51d0469')
 
 _octave_run() {
 	octave --no-history --no-init-file --no-window-system -q -f --eval "$*"
