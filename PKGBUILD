@@ -1,16 +1,16 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=cc-manager-bin
 _pkgname=cc-manager
 pkgver=0.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Terminal dashboard that runs all your Claude Code sessions in one terminal, hosted by tmux (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/cc-manager'
 license=('GPL-3.0-or-later')
 depends=(
-  'gcc-libs'
   'glibc'
+  'libgcc'
   'tmux'
 )
 optdepends=(

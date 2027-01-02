@@ -1,12 +1,12 @@
 pkgbase = cc-manager-bin
 	pkgdesc = Terminal dashboard that runs all your Claude Code sessions in one terminal, hosted by tmux (prebuilt)
 	pkgver = 0.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/TheElevatedOne/cc-manager
 	arch = x86_64
 	license = GPL-3.0-or-later
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
 	depends = tmux
 	optdepends = claude-code: the program whose sessions are managed, if not installed another way
 	optdepends = libnotify: desktop notifications
