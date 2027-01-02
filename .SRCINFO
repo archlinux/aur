@@ -1,0 +1,26 @@
+pkgbase = ncompare
+	pkgdesc = Visual file and folder comparison and synchronization tool written in Qt.
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/bokic/ncompare
+	arch = x86_64
+	arch = i686
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	depends = qt6-base
+	depends = qt6-svg
+	depends = textparser
+	depends = curl
+	depends = libssh
+	depends = libarchive
+	depends = hicolor-icon-theme
+	depends = libstdc++
+	depends = glibc
+	depends = libgcc
+	options = !debug
+	options = strip
+	source = ncompare-0.8.0.tar.gz::https://github.com/bokic/ncompare/archive/0.8.0.tar.gz
+	sha512sums = 834123614ad8e840ebd4bdc01d18acd1defd6c9312f38550176a12b65cee379b2bdfb0bc24c3f0749d5fcbb1ee595dbaebb17c9b767d8d5f90e8e426f8ac9d34
+
+pkgname = ncompare
