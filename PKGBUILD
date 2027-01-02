@@ -1,13 +1,13 @@
 # Maintainer: AakrishtSP <akrisht62@gmail.com>
 pkgname=lwpe-ng-git
 _pkgname=linux-wallpaperengine
-pkgver=r894.662803c
+pkgver=r902.1988d2e
 pkgrel=1
 pkgdesc="use steam's wallpaperengine on linux (community fork)"
 arch=('x86_64')
 url="https://github.com/AakrishtSP/lwpe-ng"
 license=('GPL-3.0-only')
-depends=('lz4' 'ffmpeg' 'mpv' 'glfw' 'glew' 'freeglut' 'libpulse' 'libcups' 'at-spi2-core' 'nss' 'libxcomposite' 'libxdamage' 'nspr' 'kissfft' 'quickjs-ng')
+depends=('cef' 'lz4' 'ffmpeg' 'mpv' 'glfw' 'glew' 'freeglut' 'libpulse' 'libcups' 'at-spi2-core' 'nss' 'libxcomposite' 'libxdamage' 'nspr' 'kissfft' 'quickjs-ng')
 makedepends=('git' 'cmake' 'sdl2' 'glm' 'wayland-protocols' 'xorg-xrandr' 'nlohmann-json' 'stb' 'argparse' 'glslang-lwpe' 'spirv-cross-lwpe')
 provides=("${_pkgname}" "lwpe-ng" "lwpe")
 conflicts=("${_pkgname}" "${_pkgname}-git" "linux-wallpaperengine-ng-git")
@@ -26,6 +26,7 @@ build() {
         -DCMAKE_INSTALL_PREFIX="/opt/${_pkgname}" \
         -DBUILD_TESTING=OFF \
         -DLWPE_USE_SYSTEM_DEPS=ON \
+        -DLWPE_USE_SYSTEM_CEF=ON \
         -Wno-dev \
         -DCMAKE_CXX_FLAGS="-ffat-lto-objects -Wno-builtin-macro-redefined" \
         -DCMAKE_C_FLAGS="-Wno-builtin-macro-redefined"
