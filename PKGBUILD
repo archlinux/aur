@@ -3,8 +3,8 @@
 # NOTE: '-bin' suffix not applied as per Arch Nonfree Applications Package
 #       Guidelines (as there will never be a source release)
 pkgname=rtt-rstudio
-# INFO: Upstream Binary Release Date: 2022-OCT-18
-pkgver=5.4.191346
+# INFO: Upstream Binary Release Date: 2026-NOV-19
+pkgver=5.5.191869
 pkgrel=1
 # INFO: Full publisher-provided description for reference:
 #   R-Studio is a powerful cost-effective undelete and data recovery software utility.
@@ -17,7 +17,7 @@ pkgrel=1
 pkgdesc="R-Studio is a powerful cost-effective undelete and data recovery software utility (non-free)."
 arch=('x86_64' 'i686')
 url="https://www.r-studio.com/data_recovery_linux/"
-license=('custom')
+license=('LicenseRef-custom')
 depends=(
   'xdg-utils'
   'polkit'
@@ -29,15 +29,19 @@ depends=(
 )
 provides=('r-studio-for-linux-bin')
 conflicts=('r-studio-for-linux-bin')
-source=("${pkgname}-eula-PopupEulaDRC-R-Studio-For-Linux.html::https://www.r-studio.com/includes/eula/PopupEulaDRC.shtml?R-Studio-for-Linux",
+# proprietary prebuilt binaries: leave them untouched
+options=('!strip' '!debug')
+source=("${pkgname}-eula-PopupEulaDRC-R-Studio-For-Linux.html::https://www.r-studio.com/includes/eula/PopupEulaDRC.shtml?R-Studio-for-Linux"
   "${pkgname}-Free-Linux-Recovery-Manual.pdf::https://www.r-studio.com/downloads/Free_Linux_Recovery_Manual.pdf"
 )
-source_x86_64=("https://www.r-studio.com/downloads/RStudio5_x64.rpm")
-source_i686=("https://www.r-studio.com/downloads/RStudio5_i386.rpm")
-sha512sums=('SKIP'
-'c567249d385e6fbaf548bd79d0523cafd6b13d404d3be139ffa4925437f135aa0ac027d48d734186466116f395a84e831f088667acf13207947ebfe97e890f5a')
-sha512sums_x86_64=('16c731ac6ad050e1f590da8f01b2bda7f22d3412dc42d80bdb6c2593567bf5307f62cf62f202ac492c8ce0d8ca18b94bf00238bf988d1fe02342561d18ae2706')
-sha512sums_i686=('d56085987e3700e19fe9b56db5a67786f5cdf81538aec0da1a52a98dc15a89b24893860dd2397bf70c17bee775128c3842fb6fb3c8bd6e221740cf8c8f4440ed')
+# versioned local names so an old cached rpm is never reused
+source_x86_64=("RStudio5_x64-${pkgver}.rpm::https://www.r-studio.com/downloads/RStudio5_x64.rpm")
+source_i686=("RStudio5_i386-${pkgver}.rpm::https://www.r-studio.com/downloads/RStudio5_i386.rpm")
+# run 'updpkgsums' before building: these are still the 5.4 checksums
+sha512sums=('397f89462ed0725b1992122bafc8d56e58c659b07391617c42869559dde9958a911ccaa7de2b6ab715d5a12c3d2a1eccca4812fc6eb6ebfd3521cc89e99d93ce'
+            '1980141a1a3a90a57469dc9f1bda5d4d6e494e6d71bece0b8a99e96363a4b848a19e1bc6f59fd012792477bae7807201d6ea2e6ca2a62c518c87cb2d1d047b33')
+sha512sums_x86_64=('ba24ee9454976f1ad98e878a7ecd73d75d25584a9721097803946f542a62d5d887d7ca2f1ba0aa52cf2bc3c00d363d8d740c8f091b6a5725a512a7080421c369')
+sha512sums_i686=('dccde247e179de2d5bdbb65b305464593b2d690692fcb9adaa00c65243189b64065920481ac6addd86139d962e0072268b7ccfd58bee903ed6655eae3cd9b8ad')
 
 prepare(){
   cd "${srcdir}"
@@ -60,6 +64,9 @@ package() {
 
   # copy prepared binary files to intermediate packaging directory
   cp -ar "${srcdir}/usr" "${pkgdir}"
+
+  # avoid clashing with /usr/bin/rstudio from the RStudio IDE packages
+  mv "${pkgdir}/usr/bin/rstudio" "${pkgdir}/usr/bin/rtt-rstudio"
 
   # install publisher-provided XDG desktop file
   install -D -m644 "${srcdir}/${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
