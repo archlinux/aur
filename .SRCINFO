@@ -1,7 +1,7 @@
 pkgbase = nerdic
 	pkgdesc = Lean desktop interface for Hyprland: bar, system menu and settings
 	pkgver = 0.2.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://git.nerdstuff.org/mipi/nerdic/
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -39,6 +39,7 @@ pkgbase = nerdic
 	depends = wl-clipboard
 	depends = xdg-desktop-portal-gtk
 	depends = xdg-desktop-portal-hyprland
+	depends = xdg-terminal-exec
 	depends = xdg-user-dirs
 	depends = xkeyboard-config
 	depends = xorg-xhost

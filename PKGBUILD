@@ -7,7 +7,7 @@
 _pkgorg=git.nerdstuff.org/mipi
 pkgname=nerdic
 pkgver=0.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Lean desktop interface for Hyprland: bar, system menu and settings"
 arch=(
   x86_64
@@ -49,6 +49,7 @@ depends=(
   wl-clipboard
   xdg-desktop-portal-gtk
   xdg-desktop-portal-hyprland
+  xdg-terminal-exec
   xdg-user-dirs
   xkeyboard-config
   xorg-xhost
