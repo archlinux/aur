@@ -3,8 +3,8 @@
 
 pkgname=ombi-develop
 _pkgname=Ombi
-pkgver=4.60.20
-pkgrel=3
+pkgver=4.60.23
+pkgrel=1
 pkgdesc='A media request tool that automatically syncs with your media servers'
 arch=(x86_64 aarch64 armv7h)
 url='https://ombi.io'
@@ -32,7 +32,7 @@ source=(
   ombi.sysusers
   ombi.tmpfiles
 )
-sha256sums=('c88753d6ff7c9fc36ba55789b65d3c713d99ba79a19c1ff10335aa1571bc0d72'
+sha256sums=('cf1bd2c48e58b83a74bfb6b4596711f50b0a20d2b6f89d84530c9be69ea10f37'
             '24f1dbe25589719e831d512624ceeb1289a7037002b74d9473719c8564a8950f'
             'd78dadc24ddb11e3ef07269a0a1c6dcf8ca8d32d39d152eaa9bffab6c32dba36'
             '71fe8ec1810d7ab91b30d8e07b9edc6f97827034935404124cc6e428bbc7c5bf')
