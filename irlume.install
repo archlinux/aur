@@ -47,9 +47,9 @@ EOF
 
 Security problem (a photo, video, mask or another person got in,
 face sign-in worked without your face, or face data was exposed),
-or not sure? Never post it publicly. Report it privately:
-https://github.com/archledger/irlume/security/advisories/new
-or the e-mail address in SECURITY.md.
+or not sure? Never post it publicly. Report it privately by email:
+security@irlume.org
+Details and PGP key: https://irlume.org/security/#disclosure
 Anything else: https://github.com/archledger/irlume/issues/new/choose
 Your own words are fine; attach the file `irlume support-report` writes.
 EOF
