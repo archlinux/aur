@@ -34,7 +34,6 @@ optdepends=(
 provides=('dopeiptv')
 conflicts=(
     'dopeiptv'
-    'dopeiptv-bin'
 )
 
 source=(
