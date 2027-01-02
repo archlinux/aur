@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Wiesner <sebastian@swsnr.de>
 
 pkgname=turnon
-pkgver=2026.12.13
+pkgver=2027.1
 pkgrel=1
 pkgdesc='Turn on devices in your network'
 url='https://codeberg.org/swsnr/turnon'
@@ -20,7 +20,7 @@ depends=(glibc
          qt6-declarative)
 makedepends=(git extra-cmake-modules)
 source=("git+${url}#tag=v${pkgver}")
-sha256sums=('f5df6727c39f8e86daaafb310df4899714fe87729a23611e9fcfd3b0df77c537')
+sha256sums=('91a4f81f2e28c2a8328788ab64c7ec37886a3b86073d2a2b64d419df0798c109')
 
 verify() {
     cat > "${srcdir}/allowed-signers" <<EOF
