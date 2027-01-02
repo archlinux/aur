@@ -1,7 +1,7 @@
 pkgbase = muxo
 	pkgdesc = Media player for your own media servers
-	pkgver = 1.2.0
-	pkgrel = 2
+	pkgver = 1.2.1
+	pkgrel = 1
 	url = https://www.muxoapp.com
 	arch = x86_64
 	arch = aarch64
@@ -40,9 +40,9 @@ pkgbase = muxo
 	depends = zlib
 	depends = hicolor-icon-theme
 	options = !strip
-	source_x86_64 = https://www.muxoapp.com/downloads/linux/Muxo-1.2.0-5554-linux-x64.deb
-	sha256sums_x86_64 = 979128f40d12eb60f569cd6f7a09859aa0784ab69c65b8932b7345e212aab1b8
-	source_aarch64 = https://www.muxoapp.com/downloads/linux/Muxo-1.2.0-5551-linux-arm64.deb
-	sha256sums_aarch64 = bad30ee7fc03afaa8e590a7840c527a4b342dc51331df9f537dcd2b3ee69b9d2
+	source_x86_64 = https://www.muxoapp.com/downloads/linux/Muxo-1.2.1-5584-linux-x64.deb
+	sha256sums_x86_64 = ddb06e3adaa5257946cfb2e4f60e087394eef720b20b40fea6ad9c00b2e82b5e
+	source_aarch64 = https://www.muxoapp.com/downloads/linux/Muxo-1.2.1-5581-linux-arm64.deb
+	sha256sums_aarch64 = 3c81e924f2f704cc75a18f037018ec68ac397df5c8b296e95f5843e4768be45a
 
 pkgname = muxo
