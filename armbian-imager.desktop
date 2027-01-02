@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Armbian Imager
+Comment=Flash Armbian OS images to SD cards and USB drives
+Exec=armbian-imager
+Icon=armbian-imager
+Terminal=false
+Categories=Utility;
+Keywords=Armbian;flash;image;SD card;USB;
+StartupWMClass=armbian-imager
