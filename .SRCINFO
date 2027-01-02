@@ -1,6 +1,6 @@
 pkgbase = xrcsimulator
 	pkgdesc = FIRST Tech Challenge, FIRST Robotics Competition, and VEX Simulator
-	pkgver = 22.2a
+	pkgver = 22.4c
 	pkgrel = 1
 	url = https://xrcsimulator.org
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = xrcsimulator
 	depends = bash
 	optdepends = openvr: For VR support
 	replaces = ftcfrcsimulator
-	source = xrcsimulator-22.2a.zip::https://xrcsimulator.org/Downloads/xRC_Linux.zip
-	sha1sums = ec69a6a44cbd74a3d9849da06b12d79599bcd002
+	source = xrcsimulator-22.4c.zip::https://xrcsimulator.org/Downloads/xRC_Linux.zip
+	sha1sums = c04905937d5e6ae6ffe23656f5601733e2b92394
 
 pkgname = xrcsimulator
