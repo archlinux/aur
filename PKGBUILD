@@ -4,7 +4,7 @@
 pkgname=hunk
 pkgdesc='Terminal diffs for humans and agents'
 pkgver=0.27.0
-pkgrel=2
+pkgrel=3
 url='https://www.hunk.dev/'
 arch=(aarch64 x86_64)
 license=('MIT')
@@ -48,7 +48,7 @@ build() {
   export HUNK_INSTALL_SOURCE=pacman
   bun build \
     --production \
-    --define process.env.NODE_ENV=production \
+    --define 'process.env.NODE_ENV="production"' \
     --compile \
     --target bun \
     --format esm \
@@ -73,7 +73,7 @@ check() {
 
   local HUNK_TEST_EXECUTABLE=packages/hunk/dist/hunk
 
-  # based on https://github.com/modem-dev/hunk/blob/v0.17.7/scripts/smoke-prebuilt-install.ts
+  # based on https://github.com/modem-dev/hunk/blob/v0.27.0/scripts/packaging/smoke-prebuilt-install.ts
   local help version skill skillPath update
 
   echo -n 'HELP = '
@@ -93,6 +93,19 @@ check() {
   echo -n 'UPDATE = '
   update=$("${HUNK_TEST_EXECUTABLE}" update || true)
   grep -F pacman <<< "${update}"
+
+  # the upstream issue #1127 that is checked here cannot be reproduced on Bun 1.5.0
+  sed -i -E 's/compiledLinuxTest\(("names the temp directory when the UI library cannot be unpacked")/test.skip(\1/' \
+    test/cli/compiled-headless-native-lib.test.ts
+
+  export HUNK_TEST_EXECUTABLE
+  bun test \
+    test/cli/compiled-headless-native-lib.test.ts \
+    test/pty/dialog-first-open-integration.test.ts \
+    test/pty/highlighting.test.ts \
+    test/pty/jump-frames-integration.test.ts \
+    test/pty/watch.test.ts \
+    test/web/review-notes.e2e.ts
 }
 
 package() {
