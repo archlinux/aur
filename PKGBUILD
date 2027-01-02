@@ -1,7 +1,7 @@
 # Maintainer: DiM
 
 pkgname=astra-wormhole
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Material 3 Expressive xdg-desktop-portal backend for Hyprland'
 arch=('x86_64' 'aarch64')
@@ -12,12 +12,14 @@ depends=(
 	'libstdc++'
 	'glibc'
 	'glib2'
+	'kservice'
 	'qt6-base'
 	'qt6-declarative'
 	'qt6-svg'
+	'wayland'
 	'xdg-desktop-portal'
 )
-makedepends=('cmake' 'qt6-shadertools')
+makedepends=('cmake' 'qt6-shadertools' 'wayland-protocols')
 optdepends=(
 	'astra-atlas: the file chooser (atlas --pick)'
 	'xdg-desktop-portal-hyprland: screen sharing, screenshots and global shortcuts'
@@ -27,7 +29,7 @@ optdepends=(
 )
 conflicts=('astra-wormhole-bin' 'astra-wormhole-git')
 source=("https://github.com/AstraSuite/Wormhole/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('0ad704f116b88f7ad982ceb132945862ccf6d71e42503ee61ce1e6863c847aad')
+sha256sums=('3c432a7bc9693c5e86c92f91597fb9190fbd1f8f4dbe9d7aa3177b59636971f9')
 
 build() {
 	# The release tarball has no git history to read the version from
