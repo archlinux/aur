@@ -1,8 +1,8 @@
 # Maintainer: Andrew Koidan <deathangel908@gmail.com>
 pkgname=http-remote-pc-control
-pkgver=4.4.0
+pkgver=4.5.0
 PACKAGER="Andrew Koidan <deathangel908@gmail.com>"
-tag=v4.4.0
+tag=v4.5.0
 pkgrel=1
 pkgdesc="HTTP remote PC control tool"
 arch=('x86_64')
@@ -23,8 +23,8 @@ source=(
   "http-remote-pc-control.install"
 )
 options=(!strip)
-sha256sums=('c1be4cb80e55d2190591d89a3426c5433c5ffa5aca838a7214e009cc7990d43d'
-            '5f8cab2353d6e43f8809f73e037718de5b548383e926a82d00bf4187076fa6e2'
+sha256sums=('0a8e35c2084c0143543409f5e4341a9cc6508422c72cb974f33dea8f74e719ca'
+            'e9d248fe16c546d61653916eea293db7471ac846edde37710d22711c4a7bc56e'
             'cf200a5773c510b195ec3622b39d34dae0f1b946d13de3ddd1afc307216d4340'
             'd14a4c19d639c7e0db49bfdde41d0973a2b5d305acac130966f506b1067655fa'
             '8e17633784505f9a2d8e9fa93efec1adcd4ea7454c52019c305efd80b64d71dc'
