@@ -1,12 +1,13 @@
 # Maintainer: Jozef Gaal <preklady@mayday.sk>
 pkgname=pakchan
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 pkgdesc="GTK4 package manager for Manjaro/Arch with real changelogs for Pacman, AUR, Flatpak, and Snap"
 arch=('any')
 url="https://github.com/dodog/pakchan"
 license=('MIT')
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita>=1.5' 'pacman-contrib' 'polkit')
+makedepends=('gettext')
 optdepends=('yay: AUR install and update detection'
             'paru: AUR install and update detection (alternative to yay)'
             'git: AUR PKGBUILD review and git-based changelog fallback'
@@ -14,7 +15,7 @@ optdepends=('yay: AUR install and update detection'
             'snapd: Snap support'
             'vte4: embedded terminal for update output')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dodog/pakchan/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('777e7856b273813c11309e288d62ff979bdb11e65ee6fde21d136d58c13d58d7')
+sha256sums=('d876a4f4df61bf0fae1946597d653dcb535c330431b8a1c278003e28e4c37213')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
@@ -30,10 +31,21 @@ package() {
 exec python3 /usr/share/pakchan/pakchan.py "$@"
 EOF
 
-    # Desktop launcher + icons
-    install -Dm644 sk.mayday.pakchan.desktop "$pkgdir/usr/share/applications/sk.mayday.pakchan.desktop"
+    # Desktop launcher (with its translations) + icons
+    msgfmt --desktop --template=sk.mayday.pakchan.desktop -d po \
+        -o sk.mayday.pakchan.desktop.translated
+    install -Dm644 sk.mayday.pakchan.desktop.translated \
+        "$pkgdir/usr/share/applications/sk.mayday.pakchan.desktop"
     install -Dm644 icons/sk.mayday.pakchan.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/sk.mayday.pakchan.svg"
     install -Dm644 icons/sk.mayday.pakchan.png "$pkgdir/usr/share/icons/hicolor/64x64/apps/sk.mayday.pakchan.png"
+
+    # Translations: po/<lang>.po -> /usr/share/locale/<lang>/LC_MESSAGES/pakchan.mo
+    for po in po/*.po; do
+        [ -e "$po" ] || continue
+        lang=$(basename "$po" .po)
+        install -d "$pkgdir/usr/share/locale/$lang/LC_MESSAGES"
+        msgfmt "$po" -o "$pkgdir/usr/share/locale/$lang/LC_MESSAGES/pakchan.mo"
+    done
 
     # License
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
