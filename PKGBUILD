@@ -1,9 +1,9 @@
 # Maintainer: h0lylag <h0lylag@gravemind.sh>
 
 pkgname=eve-preview-manager-beta
-pkgver=1.10.0beta1
+pkgver=1.10.0
 pkgrel=1
-_upstream_version=1.10.0-beta.1
+_upstream_version=1.10.0
 pkgdesc="EVE Online window preview manager (beta)"
 arch=('x86_64')
 url="https://github.com/h0lylag/EVE-Preview-Manager"
@@ -16,7 +16,7 @@ makedepends=('rust>=1:1.100.1' 'pkgconf')
 provides=("eve-preview-manager=$pkgver")
 conflicts=('eve-preview-manager')
 source=("${pkgname}-${_upstream_version}.tar.gz::https://github.com/h0lylag/EVE-Preview-Manager/archive/refs/tags/v${_upstream_version}.tar.gz")
-sha256sums=('059e023dd14033068961523e46faca9dd11c5810ec806abfb01f5530189b97de')
+sha256sums=('e8478d09964e9d62659169cf7918f082a6e7f7264a866fab9edbfc112fc18812')
 
 prepare() {
   cd "EVE-Preview-Manager-${_upstream_version}"
