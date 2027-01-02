@@ -1,6 +1,6 @@
 pkgbase = fallow-bin
 	pkgdesc = Codebase intelligence for TypeScript and JavaScript (prebuilt)
-	pkgver = 4.2.0
+	pkgver = 4.3.0
 	pkgrel = 1
 	url = https://github.com/fallow-rs/fallow
 	install = fallow.install
@@ -9,15 +9,15 @@ pkgbase = fallow-bin
 	license = MIT
 	depends = glibc
 	depends = libgcc
-	provides = fallow=4.2.0
+	provides = fallow=4.3.0
 	conflicts = fallow
-	source = fallow-4.2.0-LICENSE::https://raw.githubusercontent.com/fallow-rs/fallow/v4.2.0/LICENSE
-	source = fallow-similar-code-4.2.0-LICENSE::https://raw.githubusercontent.com/fallow-rs/fallow/v4.2.0/tools/similar-code-sidecar/LICENSE
+	source = fallow-4.3.0-LICENSE::https://raw.githubusercontent.com/fallow-rs/fallow/v4.3.0/LICENSE
+	source = fallow-similar-code-4.3.0-LICENSE::https://raw.githubusercontent.com/fallow-rs/fallow/v4.3.0/tools/similar-code-sidecar/LICENSE
 	sha256sums = b291c8e1e0cac7a3646cd5539d7c728f2ce425678eedd1afeeea3c35838c29a9
 	sha256sums = efd3a4139905e009f1f321ab6b38b73b7b6ec2ed655d12f68df69472e4dd1981
-	source_x86_64 = fallow-4.2.0-x86_64.tar.gz::https://github.com/fallow-rs/fallow/releases/download/v4.2.0/fallow-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = b092f0ed856161084580f1a8bc38071f7f7fa76c460ff689edc69c31d1cdefb8
-	source_aarch64 = fallow-4.2.0-aarch64.tar.gz::https://github.com/fallow-rs/fallow/releases/download/v4.2.0/fallow-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = cafd86e2051b486d5d43ad3192043f2f889a8212fb851ea944745a594071a630
+	source_x86_64 = fallow-4.3.0-x86_64.tar.gz::https://github.com/fallow-rs/fallow/releases/download/v4.3.0/fallow-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = f1d3f337a60494ce65a2cb0cdc1e25f14a7af7ae9942e61b6fd73ec52aebbc99
+	source_aarch64 = fallow-4.3.0-aarch64.tar.gz::https://github.com/fallow-rs/fallow/releases/download/v4.3.0/fallow-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 0692d9d11a5e1e342746ce9b8b6d72948d812a2f7129a1e637e8028c80c0133d
 
 pkgname = fallow-bin
