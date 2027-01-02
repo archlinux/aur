@@ -1,23 +1,23 @@
 pkgbase = g-tmce
 	pkgdesc = PySide6 app for creating and extracting MKV files with TMDB metadata
-	pkgver = 2.3.1
+	pkgver = 2.3.4
 	pkgrel = 1
 	url = https://github.com/G-grbz/G-TMCE
 	arch = any
 	license = GPL-3.0-only
 	depends = hicolor-icon-theme
 	depends = python
-	depends = pyside6>=6.12.0
+	depends = pyside6>=6.12.1
 	depends = python-certifi>=2026.11.20
 	depends = python-pillow>=13.0.0
 	depends = python-faster-whisper>=1.2.1
-	depends = python-ctranslate2>=4.9.1
+	depends = python-ctranslate2>=4.9.5
 	depends = python-sentencepiece>=0.2.3
 	depends = python-numpy
 	depends = python-huggingface-hub
 	optdepends = kdialog: KDE-native file dialogs
 	optdepends = zenity: GTK-native file dialogs
-	source = g-tmce-2.3.1-1.tar.gz::https://github.com/G-grbz/G-TMCE/archive/refs/tags/v2.3.1.tar.gz
-	sha256sums = c0e84d9306df7ba8465e1948cc9a920b0de7453dc78016d0086ba551eb67daec
+	source = g-tmce-2.3.4-1.tar.gz::https://github.com/G-grbz/G-TMCE/archive/refs/tags/v2.3.4.tar.gz
+	sha256sums = 3ff21b7f9cff2c8df3962bceb36862970734d0e4c4fcec9df4d80228326b8499
 
 pkgname = g-tmce
