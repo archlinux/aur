@@ -1,6 +1,6 @@
 pkgbase = meridian-desktop
 	pkgdesc = Wayland desktop environment and compositor written in Rust with a Vulkan renderer
-	pkgver = 0.12.1
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://meridian.hexmoss.org
 	arch = x86_64
@@ -29,8 +29,8 @@ pkgbase = meridian-desktop
 	makedepends = xdg-desktop-portal
 	options = !lto
 	options = !debug
-	source = meridian-0.12.1.tar.gz::https://github.com/hexmoss-dev/meridian/archive/refs/tags/v0.12.1/meridian-0.12.1.tar.gz
-	sha256sums = b7d7efc270d65341baff9e17a7bb05dc1fbbc486ad04465fef1b9aee3d048042
+	source = meridian-0.13.0.tar.gz::https://github.com/hexmoss-dev/meridian/archive/refs/tags/v0.13.0/meridian-0.13.0.tar.gz
+	sha256sums = 7859662d7fcc04b226564fae659c5cf775fef1cbd389ba6bc5e38af413a10b4f
 
 pkgname = meridian-desktop
 	install = meridian-desktop.install
@@ -95,7 +95,7 @@ pkgname = meridian-desktop
 
 pkgname = meridian-dm
 	pkgdesc = Display manager and Wayland greeter for Meridian
-	depends = meridian-desktop=0.12.1-1
+	depends = meridian-desktop=0.13.0-1
 	depends = fontconfig
 	depends = glibc
 	depends = libgcc

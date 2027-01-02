@@ -4,7 +4,7 @@
 pkgbase=meridian-desktop
 pkgname=('meridian-desktop' 'meridian-dm' 'meridian-stream')
 _name=meridian
-pkgver=0.12.1
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='Wayland desktop environment and compositor written in Rust with a Vulkan renderer'
 arch=('x86_64' 'aarch64')
@@ -36,7 +36,7 @@ checkdepends=('desktop-file-utils')
 # ring, opusic-sys, and vorbis_rs compile C code in; makepkg's LTO breaks rustc linking, and debuginfo=2 with thin LTO exhausts RAM.
 options=('!lto' '!debug')
 source=("$_name-$pkgver.tar.gz::https://github.com/hexmoss-dev/meridian/archive/refs/tags/v$pkgver/$_name-$pkgver.tar.gz")
-sha256sums=('b7d7efc270d65341baff9e17a7bb05dc1fbbc486ad04465fef1b9aee3d048042')
+sha256sums=('7859662d7fcc04b226564fae659c5cf775fef1cbd389ba6bc5e38af413a10b4f')
 
 _pick() {
   local p="$1" f d; shift
