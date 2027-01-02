@@ -1,6 +1,6 @@
 pkgbase = omen-space-git
 	pkgdesc = Advanced HP Omen/Victus laptop manager for Linux with RGB, Fan, and MUX control
-	pkgver = 2.9.3.r4.6d58a09
+	pkgver = 2.9.4.r0.6d58a09
 	pkgrel = 1
 	url = https://github.com/omenspace/omen-space
 	install = omen-space.install
