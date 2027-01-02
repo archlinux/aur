@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-via
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Desktop keyboard configurator for QMK keyboards'
 arch=('x86_64')
@@ -23,7 +23,7 @@ depends=(
 makedepends=('sonic-frameworks-cmake-modules')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('981c6231fc97c2c5466fefee3a76558eea6ae787d18548cd06e88a577ac47771')
+sha256sums=('17e022ae7bbcf49f3bdbbcf5059474fa6b7b4c698afb33eb76bbcf937e845156')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
