@@ -2,7 +2,7 @@
 pkgname=zeroclawlabs
 _reponame=zeroclaw
 # >>> generated:pkgbuild-version by `cargo generate installers` - do not edit <<<
-pkgver=0.9.1
+pkgver=0.9.2
 # >>> end generated:pkgbuild-version <<<
 pkgrel=1
 pkgdesc="Zero overhead. Zero compromise. 100% Rust. The fastest, smallest AI assistant."
@@ -14,7 +14,7 @@ makedepends=('cargo' 'git' 'nodejs' 'npm')
 provides=('zeroclaw' 'zerocode')
 conflicts=('zeroclaw' 'zerocode')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/zeroclaw-labs/zeroclaw/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7ad18f952ed474b90aa66484978da54676e95cfd39bc6fb79b758f63e4028bdf')
+sha256sums=('eb5cdf59d0c2b9719955d2727f9449e6df3c68e9adfc0a8c99af8f59441fd31a')
 
 prepare() {
   cd "${_reponame}-${pkgver}"
