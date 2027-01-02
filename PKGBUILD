@@ -2,9 +2,9 @@
 # Written by scripts/aur-package.py in https://github.com/pando85/kubidm. Do not change it in the AUR.
 
 pkgname=kubidm-unixd-clients-bin
-pkgver=1.13.0rc7
+pkgver=1.13.0rc8
 pkgrel=1
-_version=1.13.0-rc.7
+_version=1.13.0-rc.8
 pkgdesc='Sign in to a host with Kubidm accounts: daemon, PAM and NSS modules (release binaries)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/pando85/kubidm'
@@ -31,8 +31,8 @@ source_aarch64=(
 )
 # makepkg would unpack the three on top of each other.
 noextract=("${source_x86_64[@]##*/}" "${source_aarch64[@]##*/}")
-sha256sums_x86_64=('3317143399cdfeba8bfc83edd3a2c02121adae1ee88920dc4edbeccdeb765a24' '20f878a60a37217aa0e637aaf6bcb0ca43e55a8d69bd2b2af445fe2d127d22aa' '1b8addc23137c5fde747565f22085e8a981b19d4f1642c986203843f1fa65653')
-sha256sums_aarch64=('95aadbc91485bc23632e772a822a1221df4f66ce75ffd3b008a54ab0bc93b9e3' 'e87967950ee6db9acab0d5c24788aa82a0ea4898dac488d4d307c482f7e275ec' 'a71c5ce92aa0aba9248e006a10919e8fa2c8fab1a291657eea415a156706e3b9')
+sha256sums_x86_64=('d86486b867f93b1c43383bd5e3c37867bcf9c22a5a3f9fd6e9897027f182fe2f' '5c6eb8da8303b26fc51f0f47753aa3d67ec22fa719d7b4c8f5511c17d88c8adc' '38af08b26f8c9e71efcf5c8ac541eabf94ee8dda0b776c7bffad810400f794f4')
+sha256sums_aarch64=('c6ac9eee1be87ebdff84810deac408fde2fbde0a27f275d2a152d0b2d7bda1b2' '94bde34a4eacbb50f38f4c0dd1ec02d15cf38312ba464dfd72b9e99bc97b2e22' 'd1407d20ca8cff362984c98d8573e88d5200ebf4b476638c02934213a1ebae8d')
 
 package() {
     local debarch=amd64
