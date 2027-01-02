@@ -1,7 +1,7 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=assemblyscript
-pkgver=0.28.21
+pkgver=0.28.22
 pkgrel=1
 pkgdesc="TypeScript to WebAssembly compiler"
 arch=('any')
@@ -11,7 +11,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("https://registry.npmjs.org/assemblyscript/-/assemblyscript-$pkgver.tgz")
 noextract=("assemblyscript-$pkgver.tgz")
-sha256sums=('d2e266634f7339ada8c160c280e86e29d60d4f33b3a73cf5ee860472f8476384')
+sha256sums=('f694405ee1625817d33a4730c3105a8689a7538f635df17e883fa5670e3d5354')
 
 
 package() {
