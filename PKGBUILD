@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-runner
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Framework for providing different actions given a string query'
 arch=('x86_64')
@@ -20,6 +20,8 @@ depends=(
 	'sonic-frameworks-core-addons'
 	'sonic-frameworks-data-models'
 	'sonic-frameworks-internationalization'
+	'sonic-frameworks-ipc'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-windowsystem'
 )
@@ -33,7 +35,7 @@ provides=('krunner')
 conflicts=('krunner')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('16d64b45897bf598b9dc794f13c0329b1c72760c8549573e9c3e4d1745009f5d')
+sha256sums=('5531ea792074cca5ea979a4f85e6308569b4e476ccd9ced91ec59e1df05350b5')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
