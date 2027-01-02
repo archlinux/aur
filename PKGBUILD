@@ -1,16 +1,16 @@
 # Maintainer: Aaron Roque Fonseca <https://github.com/aaronroquefonseca>
 # TEMPLATE for AUR `linux-trackpad-driver-bin` (prebuilt stable binaries).
 #
-# DO NOT publish this file directly. Placeholders 0.1.13 / cac6d2285b1eb6eb26c8923e5ead5968851681874909ab05aecd6b199ec7c150 /
-# 139ff8d8793d20ccf3a3ccbe33acdcdd153551aa8d4e6e5813f50051a6ae9fa1 are filled by packaging/arch/render-aur.sh once tag vX.Y.Z
+# DO NOT publish this file directly. Placeholders 0.1.14 / 702a6b99a22e78e95a82c1aa42b40cda8fc6ddfd65fe365013da9e683e330b94 /
+# 109e7812b76e38378515286c8faf441aec4e2a6b5186ae5b41591b48dcfe443c are filled by packaging/arch/render-aur.sh once tag vX.Y.Z
 # exists and both per-arch release tarball digests are known. Each arch uses
 # its own release asset; publishing SKIP for immutable release archives is
 # forbidden. See packaging/arch/README.md for the contract.
 
 pkgname=linux-trackpad-driver-bin
-pkgver=0.1.13
+pkgver=0.1.14
 pkgrel=1
-pkgdesc="Extensible userspace Linux driver for enhanced trackpad functionality, currently supporting Apple Magic Trackpad 2 — prebuilt binary"
+pkgdesc="Force click, haptic feedback and custom actions for the Apple Magic Trackpad, with experimental support for other touchpads — prebuilt binary"
 arch=('x86_64' 'aarch64')
 url="https://github.com/aaronroquefonseca/linux-trackpad-driver"
 license=('MIT' 'Apache-2.0')
@@ -23,8 +23,8 @@ backup=('etc/linux-trackpad-driver/config.toml')
 install=ltd.install
 source_x86_64=("https://github.com/aaronroquefonseca/linux-trackpad-driver/releases/download/v$pkgver/linux-trackpad-driver-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/aaronroquefonseca/linux-trackpad-driver/releases/download/v$pkgver/linux-trackpad-driver-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('cac6d2285b1eb6eb26c8923e5ead5968851681874909ab05aecd6b199ec7c150')
-sha256sums_aarch64=('139ff8d8793d20ccf3a3ccbe33acdcdd153551aa8d4e6e5813f50051a6ae9fa1')
+sha256sums_x86_64=('702a6b99a22e78e95a82c1aa42b40cda8fc6ddfd65fe365013da9e683e330b94')
+sha256sums_aarch64=('109e7812b76e38378515286c8faf441aec4e2a6b5186ae5b41591b48dcfe443c')
 
 package() {
   cd "linux-trackpad-driver-v${pkgver}-${CARCH}-unknown-linux-gnu"
