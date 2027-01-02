@@ -33,7 +33,7 @@ prepare() {
 
 build() {
   cd "$srcdir/cli"
-  cargo build --frozen --release
+  cargo build --locked --release
 }
 
 package() {
