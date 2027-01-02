@@ -3,7 +3,7 @@
 
 pkgname=larpcity-bin
 _pkgbase=larpcity
-pkgver=1.4rc3
+pkgver=1.4.4
 pkgrel=1
 pkgdesc='Xbox Series compatibility layer that runs the title through Wine/Proton (LarpCity, Linux/Proton build)'
 arch=('x86_64')
@@ -35,15 +35,13 @@ source=(
   'larpcity.svg'
   'larpcity-256.png'
 )
-sha256sums=(
-  '64575c5360f0e36368c69114643c394faf5f88088a3dbe25aa0573cc6a3f3bec'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-  'SKIP'
-)
+sha256sums=('bfc0eeb725b4636fe48921cc0229360ba08d21327249b7a791a041768010ac19'
+            'da92fbf1b40ca75f142c202e5f37e313752130d1996aa1f109ad377418d2d927'
+            '61d30d390322bd004e698813df8e686f6494788688e8786cdbae1bdaad1cc28c'
+            '0a1eeb1fed3763cba3e4a4880b3b31147bcc5ba28469b109db9e1dc20849b0d8'
+            '7c71edd69aa281b6b20b3001fa25fd623dfce58068c4bae0f9f24bc11394452c'
+            'ce2f621ba32b20817613918780c136517231b0ff42565b104f27d5e34386105d'
+            '446cadbd7b2e07da41d2c9ceefb730617b0c77f2dda507e3ed237f49847da327')
 
 package() {
   install -dm755 "$pkgdir/opt/$_pkgbase"
