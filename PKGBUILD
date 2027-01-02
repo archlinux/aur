@@ -1,7 +1,7 @@
 # Maintainer: Jan Bauerdick <code@janb209.de>
 
 pkgname=wyrmclock
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Simple timer with global shortcuts and racetime.gg race support'
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
   'python-fonttools: create digits from a font with font_to_svg.py'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e527feed4d642380ab8b6dc5b7593b5f7ba53d78dee3f8a4e5587e78062c5787')
+sha256sums=('a0ca0fa8fa0c5f83f2602a73ebec6f1e364d17e0ac64d3731bcd68465b0f7469')
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build \
