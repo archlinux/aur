@@ -1,6 +1,6 @@
 # Maintainer: Omni <team@omni.dev>
 pkgname=omnidotdev-terminal-bin
-pkgver=0.4.7
+pkgver=0.4.9
 pkgrel=1
 pkgdesc="GPU-accelerated terminal emulator built to run everywhere (pre-built)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ package() {
   tic -sx -o "$pkgdir/usr/share/terminfo" "$pkgname-$pkgver.terminfo"
   install -Dm644 "$pkgname-$pkgver-NOTICE" "$pkgdir/usr/share/doc/$pkgname/NOTICE"
 }
-sha256sums=('9c9392702f82ede64ec7de1c3bad5d136091bc6c45c5f45da60c1c56c21b6434'
+sha256sums=('30803255bfd52b2562d6f989fd6d479529d9ec58f8c3fcb9b11ea72f2741a5d7'
             'b9887bfd7879525cefd1df7eaf19eb0caab3429e886a4f9ee3752103335fd82e'
             'f1e389bb95778e9e8fdba238f5b57a9385a32049de00b867b44805693825e9fc'
             '0e2aa06d215a73ec5c073b39ddab21a33a187cc7a9df3c92e11a03ef3fa1aa84'
