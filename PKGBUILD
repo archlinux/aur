@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-autocomplete
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Text completion helpers and widgets'
 arch=('x86_64')
@@ -30,7 +30,7 @@ provides=('kcompletion')
 conflicts=('kcompletion')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('74da7d7cba14724d231a3709f829f2a006c408e02722f8f17ab3a2d970a47a07')
+sha256sums=('28839e85bdf81a9f1fc4dd370f39e3263f36e176aab92e4a01a23cbc90623919')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
