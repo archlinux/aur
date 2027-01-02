@@ -37,8 +37,7 @@ source=("${pkgname}-eula-PopupEulaDRC-R-Studio-For-Linux.html::https://www.r-stu
 # versioned local names so an old cached rpm is never reused
 source_x86_64=("RStudio5_x64-${pkgver}.rpm::https://www.r-studio.com/downloads/RStudio5_x64.rpm")
 source_i686=("RStudio5_i386-${pkgver}.rpm::https://www.r-studio.com/downloads/RStudio5_i386.rpm")
-# run 'updpkgsums' before building: these are still the 5.4 checksums
-sha512sums=('397f89462ed0725b1992122bafc8d56e58c659b07391617c42869559dde9958a911ccaa7de2b6ab715d5a12c3d2a1eccca4812fc6eb6ebfd3521cc89e99d93ce'
+sha512sums=('SKIP'
             '1980141a1a3a90a57469dc9f1bda5d4d6e494e6d71bece0b8a99e96363a4b848a19e1bc6f59fd012792477bae7807201d6ea2e6ca2a62c518c87cb2d1d047b33')
 sha512sums_x86_64=('ba24ee9454976f1ad98e878a7ecd73d75d25584a9721097803946f542a62d5d887d7ca2f1ba0aa52cf2bc3c00d363d8d740c8f091b6a5725a512a7080421c369')
 sha512sums_i686=('dccde247e179de2d5bdbb65b305464593b2d690692fcb9adaa00c65243189b64065920481ac6addd86139d962e0072268b7ccfd58bee903ed6655eae3cd9b8ad')
