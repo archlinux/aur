@@ -7,7 +7,7 @@ _execname=${_appname//-/_}
 pkgname=${_appname}
 pkgdesc="A lightweight, multi-layer Linux sandbox for secure, auditable code execution"
 
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ provides=("${_execname}")
 options=('!strip')
 
 source=("git+${url}.git#tag=${_gitversion}")
-sha256sums=('72a4b1d89da487b12af2eb7b20e2220af9304b2ac50cea2524191904033dd992')
+sha256sums=('25bac40bedfaf9b9773db6e970fe8925722d33a7f0aa6ffaac6945d9fb5b62f0')
 
 
 build() {
