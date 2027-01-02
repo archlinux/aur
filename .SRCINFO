@@ -1,6 +1,6 @@
 pkgbase = cockpit-navigator
 	pkgdesc = A Featureful File Browser for Cockpit.
-	pkgver = 0.6.0
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/45Drives/cockpit-navigator
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = cockpit-navigator
 	depends = python
 	depends = rsync
 	depends = zip
-	source = cockpit-navigator-0.6.0.tar.gz::https://github.com/45Drives/cockpit-navigator/archive/refs/tags/v0.6.0.tar.gz
-	b2sums = 52a0e2e6c0925b831669cc03e0b4e295795afb2ddbe242c6c30223890f2222800793aacec273a93dd526b45a08dec27275f8798554f1c8ef88c99ba2c8b7bf7c
+	source = cockpit-navigator-0.6.2.tar.gz::https://github.com/45Drives/cockpit-navigator/archive/refs/tags/v0.6.2.tar.gz
+	b2sums = 032826ec07f9a26239f0aa035d32bb5c4527939a3925e51db8f4ecef616bb79ab0e583b42fd2145602275bed0058a3738ebe212f990c88c9a7620c14e978cff0
 
 pkgname = cockpit-navigator

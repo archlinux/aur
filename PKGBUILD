@@ -3,7 +3,7 @@
 # Contributor: PumpkinCheshire <me at pumpkincheshire dot com>
 
 pkgname=cockpit-navigator
-pkgver=0.6.0
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='A Featureful File Browser for Cockpit.'
 url="https://github.com/45Drives/cockpit-navigator"
@@ -12,7 +12,7 @@ license=('GPL-3.0')
 depends=('cockpit' 'python' 'rsync' 'zip')
 source=("cockpit-navigator-${pkgver}.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
     
-b2sums=('52a0e2e6c0925b831669cc03e0b4e295795afb2ddbe242c6c30223890f2222800793aacec273a93dd526b45a08dec27275f8798554f1c8ef88c99ba2c8b7bf7c')
+b2sums=('032826ec07f9a26239f0aa035d32bb5c4527939a3925e51db8f4ecef616bb79ab0e583b42fd2145602275bed0058a3738ebe212f990c88c9a7620c14e978cff0')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
