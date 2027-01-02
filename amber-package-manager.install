@@ -7,6 +7,9 @@ post_install() {
     systemctl enable apm-daily-update || true
     systemctl start apm-daily-update || true
     systemctl restart apparmor.service || true
+    systemctl enable apm-gc.timer || true
+    systemctl start apm-gc.timer || true
+
 
     if [ -f /usr/lib/sysctl.d/apm.conf ]; then
         sysctl -p /usr/lib/sysctl.d/apm.conf 2>/dev/null || true
@@ -45,6 +48,8 @@ pre_remove() {
     
     systemctl stop apm-daily-update 2>/dev/null || true
     systemctl disable apm-daily-update 2>/dev/null || true
+    systemctl stop apm-gc.timer 2>/dev/null || true
+    systemctl disable apm-gc.timer 2>/dev/null || true
 }
 
 post_remove() {
