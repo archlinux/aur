@@ -1,6 +1,6 @@
 pkgbase = slit-scan-bin
 	pkgdesc = Streaming tunnels of light from images, videos and a camera (binary release)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/flajann2/slit-scan-cpp
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = slit-scan-bin
 	depends = opencv
 	depends = yaml-cpp
 	depends = libzip
+	depends = librsvg
 	depends = ffmpeg
 	depends = freetype2
 	depends = glibmm-2.68
@@ -16,12 +17,12 @@ pkgbase = slit-scan-bin
 	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
-	provides = slit-scan=0.3.0
+	provides = slit-scan=0.4.0
 	conflicts = slit-scan
 	conflicts = slit-scan-git
 	options = !strip
 	options = !debug
-	source = slit-scan-0.3.0-1-x86_64.tar.zst::https://github.com/flajann2/slit-scan-cpp/releases/download/v0.3.0/slit-scan-0.3.0-1-x86_64.tar.zst
-	sha256sums = d061dcd1caf028da018f88128535b889fd0cd9f2b11dfc7e856267f86cf46603
+	source = slit-scan-0.4.0-1-x86_64.tar.zst::https://github.com/flajann2/slit-scan-cpp/releases/download/v0.4.0/slit-scan-0.4.0-1-x86_64.tar.zst
+	sha256sums = 71e62f36df975190f75344042ba145c73d718b31dde16d90c7149d2555d1e06e
 
 pkgname = slit-scan-bin
