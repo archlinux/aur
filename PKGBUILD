@@ -2,8 +2,8 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-theme-sdk
-pkgver=6.8.0
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='Applications useful for SonicDE development'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-theme-sdk'
@@ -11,7 +11,6 @@ license=('LGPL-2.0-or-later')
 depends=(
 	'glibc'
 	'libstdc++'
-	'qt6-5compat'
 	'qt6-base'
 	'qt6-declarative'
 	'sh'
@@ -35,9 +34,9 @@ depends=(
 	'sonic-frameworks-text-editor'
 	'sonic-frameworks-widgets-addons'
 	'sonic-interface-libraries'
-	'sonic-plasma5-support-library'
 )
 makedepends=(
+	'qt6-svg'
 	'sonic-frameworks-cmake-modules'
 	'sonic-frameworks-doctools'
 )
@@ -45,7 +44,7 @@ provides=('plasma-sdk')
 conflicts=('plasma-sdk')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('27f75234c162dcb75a033adba48a63a16b06056ceb58a0d966b2743805751e30')
+sha256sums=('9b1200849203de0663fa07baff3bed3ce4180c75da5a35e5f3340b96efad33bc')
 
 build() {
 	cmake -B build  -S $pkgname-$pkgver \
