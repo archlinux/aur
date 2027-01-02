@@ -1,6 +1,6 @@
 pkgbase = deeporg-bin
 	pkgdesc = DeepORG (formerly GraphJin) one AI agent for your whole organization: databases, APIs, files, and code over MCP
-	pkgver = 4.0.16
+	pkgver = 4.0.21
 	pkgrel = 1
 	url = https://github.com/dosco/deeporg
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = deeporg-bin
 	provides = deeporg
 	conflicts = deeporg
 	options = !debug
-	source_x86_64 = deeporg-bin-4.0.16-x86_64.tar.gz::https://github.com/dosco/deeporg/releases/download/v4.0.16/deeporg_4.0.16_linux_amd64.tar.gz
-	sha256sums_x86_64 = 36e67a0a30469bdd82c363f13aba587da035acae43ed189d067d9fdd0e7e31e3
-	source_aarch64 = deeporg-bin-4.0.16-aarch64.tar.gz::https://github.com/dosco/deeporg/releases/download/v4.0.16/deeporg_4.0.16_linux_arm64.tar.gz
-	sha256sums_aarch64 = 57e21f163e90c9863415981be02becfe0d903aa0f1cf9f605765b2b188fca0e1
+	source_x86_64 = deeporg-bin-4.0.21-x86_64.tar.gz::https://github.com/dosco/deeporg/releases/download/v4.0.21/deeporg_4.0.21_linux_amd64.tar.gz
+	sha256sums_x86_64 = 86cd62b50c79f8240ba60a69fec1071a2c6074d1174bdeeca97ed870101cca6a
+	source_aarch64 = deeporg-bin-4.0.21-aarch64.tar.gz::https://github.com/dosco/deeporg/releases/download/v4.0.21/deeporg_4.0.21_linux_arm64.tar.gz
+	sha256sums_aarch64 = fb651584dc0454f3c5141043aa74e8cacf898ba91b7405f194bf221ad3ffc296
 
 pkgname = deeporg-bin
