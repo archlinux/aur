@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <aur@esd.cc>
 
 pkgname=platypus
-pkgver=2.11.0
+pkgver=2.13.0
 pkgrel=1
 pkgdesc="A modern multiple reverse shell sessions manager written in go"
 arch=("x86_64" "i686")
@@ -10,7 +10,7 @@ license=("LGPL3")
 depends=("glibc")
 makedepends=("go" "yarn" "go-bindata" "python" "nodejs-lts-erbium")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('6d4ff6a8b066a41fac82d02a4f071edb90480fdcd40f2ce54086259ef598cbbd')
+sha256sums=('68aa2d16bf169af420d86773d2a7dcf2bdb350a5d81b1b5d72e740c52c258402')
 
 build() {
   cd Platypus-${pkgver}

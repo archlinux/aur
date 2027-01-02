@@ -1,6 +1,6 @@
 pkgbase = platypus
 	pkgdesc = A modern multiple reverse shell sessions manager written in go
-	pkgver = 2.11.0
+	pkgver = 2.13.0
 	pkgrel = 1
 	url = https://github.com/WangYihang/Platypus
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = platypus
 	makedepends = python
 	makedepends = nodejs-lts-erbium
 	depends = glibc
-	source = platypus-2.11.0.tar.gz::https://github.com/WangYihang/Platypus/archive/v2.11.0.tar.gz
-	sha256sums = 6d4ff6a8b066a41fac82d02a4f071edb90480fdcd40f2ce54086259ef598cbbd
+	source = platypus-2.13.0.tar.gz::https://github.com/WangYihang/Platypus/archive/v2.13.0.tar.gz
+	sha256sums = 68aa2d16bf169af420d86773d2a7dcf2bdb350a5d81b1b5d72e740c52c258402
 
 pkgname = platypus
