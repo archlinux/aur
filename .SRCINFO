@@ -1,13 +1,25 @@
 pkgbase = ghdl
-	pkgdesc = VHDL 2008/93/87 simulator - mcode backend
 	pkgver = 6.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ghdl/ghdl
 	arch = x86_64
 	license = GPL-2.0-or-later
-	depends = gcc-ada
-	optdepends = python-pyghdl: python bindings and utilities
+	makedepends = gcc-ada
 	source = ghdl-6.1.0.tar.gz::https://github.com/ghdl/ghdl/archive/refs/tags/v6.1.0.tar.gz
 	sha256sums = 23af8b19f0e6e6a88229abd3714f4444ba89b18de46610833870dc0a6dcddce9
 
 pkgname = ghdl
+	pkgdesc = VHDL 2008/93/87 simulator - mcode backend
+	depends = bash
+	depends = glibc
+	depends = libgcc
+	depends = zlib
+	optdepends = libghdl: shared library for external tools
+	optdepends = python-pyghdl: python bindings and utilities
+
+pkgname = libghdl
+	pkgdesc = GHDL shared library
+	depends = gcc-ada
+	depends = ghdl=6.1.0
+	depends = glibc
+	depends = libgcc
