@@ -3,7 +3,7 @@
 pkgname=bc250-control-center-git
 # pkgver() rewrites this from the cloned main branch on every build; the
 # value here is only what the AUR shows until publish-aur.sh refreshes it.
-pkgver=2.0.1.r160.g1a44d67
+pkgver=2.0.2.r163.g7878311
 pkgrel=1
 pkgdesc='BC-250 monitoring, tuning and recovery control center'
 arch=('x86_64')
