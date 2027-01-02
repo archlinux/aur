@@ -1,7 +1,7 @@
 # Maintainer: Nitin Shankar Madhu
 pkgname=runecord-git
 _pkgname=runecord
-pkgver=0.5.7.r139.gfa295cb
+pkgver=0.5.8.r293.g1c2a803
 pkgrel=1
 pkgdesc='Unofficial Discord client for Linux built on the Rune GPU UI (user-token client; may violate Discord ToS)'
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('gnome-keyring: store the login token in the system keyring'
             'kwallet: store the login token in the system keyring'
             'xdg-desktop-portal: attach files with the file picker (needs a FileChooser backend such as xdg-desktop-portal-gtk)'
             'gst-plugins-good: play video and audio link previews, use a camera, share an X11 screen'
-            'gst-plugins-base: play Ogg audio previews, share a screen'
+            'gst-plugins-base: play Ogg audio previews, share a screen or camera'
             'gst-libav: play H.264 video and AAC audio previews'
             'gst-plugins-bad: share a screen or camera'
             'gst-plugins-ugly: share a screen or camera'
