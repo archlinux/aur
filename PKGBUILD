@@ -1,6 +1,6 @@
 # Maintainer: imcb <irismessage@protonmail.com>
 pkgname='altirra'
-pkgver=4.40
+pkgver=4.50
 pkgrel=1
 pkgdesc='An 8-bit Atari computer emulator, on Wine'
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ sha256sums=('f6bebc7d367d59dd1789fd17450c9a4eb329c27a5b5345f42d4854f412a45221'
             '713b375c8467da838f4c4c9f1eca2a947aecc6c429161bc67eeedecc7c81b620'
             '5319fd88751fa886683d955976ed74eb266e9ea462ae77431b6a6c457ce42dc1'
             'cd3a40e290d999912767a70ffc8e4185019290251b350f887f4a2fa972b6c96b')
-sha256sums_x86_64=('8b0be7d81211a97d4633d6c8fdb85f446aa874ebd1e2d82f3aa6b7e41eb42c87')
-sha256sums_aarch64=('f85562886d885f5a6b5d5073d1536a374cc0dd427aa8ccd40b2235a3cb9da63d')
+sha256sums_x86_64=('b23a426923fa9d82595afcf76c8888e107fa433353da774fabedc1c671f977e9')
+sha256sums_aarch64=('e42d4c4d1bb9c9e7ea80eb1b2615abc777ea35c5f2f910baece4184b070358a4')
 
 package() {
     _dest="${pkgdir}/opt/${pkgname}"
