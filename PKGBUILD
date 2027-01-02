@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rsvelte-bin
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="Rust-powered Svelte compiler and tooling"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/basebal
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rsvelte-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rsvelte-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('04c19e133e48dab0970673da2ae83eed4ebbd7b511a5ff380fc184b8d8368ba0')
-sha256sums_x86_64=('851e938780ec46cac654cd260abb5ea8bc81a7b1a1f1477390ff5b80108a2978')
-sha256sums_aarch64=('782cd177cbb88b2fd6e64ef1bbbb5409c8233ffceb0c897f0777fc28983d5452')
+sha256sums_x86_64=('4daa6f2b4756e9fd19a03352017fc8f8a2233504795f3195a63258a951b52aaa')
+sha256sums_aarch64=('54b0b6a377805dedd085e277bec0a25c5f96d93a90b081666a23892983b2d5bd')
 
 package() {
   install -Dm755 "./rsvelte" "${pkgdir}/usr/bin/rsvelte"
