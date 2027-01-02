@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-idle-tracker
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='User activity monitoring framework for SonicDE'
 arch=('x86_64')
@@ -31,7 +31,7 @@ provides=('kidletime')
 conflicts=('kidletime')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('91bcd85f10b690083413695c3199fd53ecf7c7a55266be508a18d528946a8ec4')
+sha256sums=('a708545fe5bd24880fbee81c133d575cb17c72751beb289c6aa48e54535f68f6')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-idle-tracker
 	pkgdesc = User activity monitoring framework for SonicDE
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-idle-tracker
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = sonic-frameworks-idle-tracker
 	depends = qt6-base
 	provides = kidletime
 	conflicts = kidletime
-	source = sonic-frameworks-idle-tracker-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-idle-tracker/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 91bcd85f10b690083413695c3199fd53ecf7c7a55266be508a18d528946a8ec4
+	source = sonic-frameworks-idle-tracker-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-idle-tracker/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = a708545fe5bd24880fbee81c133d575cb17c72751beb289c6aa48e54535f68f6
 
 pkgname = sonic-frameworks-idle-tracker
