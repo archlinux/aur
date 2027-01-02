@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A fast, feature-rich system information fetcher written in Rust"
 
-pkgver=0.37.9
+pkgver=0.38.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,11 +31,11 @@ source=("MAN-${pkgver}.1::${_ghurl}/releases/download/${_gitversion}/${_appname}
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('8895ea9eba138e8be6eacfe54133e942026cd58462a71a1020e481360df1da07'
-            '098c95c8f65fae808689df239c055838063354000b4ce6af2436d8e3ace23280'
+sha256sums=('59e123ff1f3458b9d96facfb1448cce46c3bac34a9b0bea10f04805516c178bf'
+            'f351064c583bfabe8ea1991362ad7e6f4a3abcf5d1f04853ae71e12a49f810e7'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('4dee07dd489eea178e52104129ece4381d18f1e9b731c70af4cc10e1b5efe555')
-sha256sums_aarch64=('aaf234bde171021304e9f34474d6e2a8cf66e32bb30637b268747139e4632da1')
+sha256sums_x86_64=('989e9034cf1f9e8f28c43205242681364592b4ec4ee4c9547787b962fa61d078')
+sha256sums_aarch64=('76182d85f0fe25cac26ce1e730e45bd44e2431f245ee15bbf02c1ac7c00ab9e3')
 
 
 prepare() {
