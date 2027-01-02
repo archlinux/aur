@@ -1,2 +1,4 @@
 *.tar*
 pengvin/*
+src/
+pkg/
