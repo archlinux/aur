@@ -1,6 +1,6 @@
 pkgbase = absotui-bin
 	pkgdesc = A fast, keyboard-driven TUI client for Audiobookshelf (self-hosted audiobook/podcast server)
-	pkgver = 0.16.2
+	pkgver = 0.16.4
 	pkgrel = 1
 	url = https://github.com/pdwaldrop/absotui
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = absotui-bin
 	provides = absotui
 	conflicts = absotui
 	options = !debug
-	source = absotui-bin-0.16.2-LICENSE::https://raw.githubusercontent.com/pdwaldrop/absotui/v0.16.2/LICENSE
+	source = absotui-bin-0.16.4-LICENSE::https://raw.githubusercontent.com/pdwaldrop/absotui/v0.16.4/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = absotui-bin-0.16.2-x86_64.tar.gz::https://github.com/pdwaldrop/absotui/releases/download/v0.16.2/absotui-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = f445fedac048cf7e6b615d104775bac7704df48793e53764313d6457c050a83c
-	source_aarch64 = absotui-bin-0.16.2-aarch64.tar.gz::https://github.com/pdwaldrop/absotui/releases/download/v0.16.2/absotui-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = afb0183eeb25153815e5601af9aa8a32a296ab892ff813852a2187a736694678
+	source_x86_64 = absotui-bin-0.16.4-x86_64.tar.gz::https://github.com/pdwaldrop/absotui/releases/download/v0.16.4/absotui-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 0827b73eda3f68ddcc875fb1f2364f3728b4920d6cc5890e1be114275c61a183
+	source_aarch64 = absotui-bin-0.16.4-aarch64.tar.gz::https://github.com/pdwaldrop/absotui/releases/download/v0.16.4/absotui-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 4c12ca4e726c731f4bf89b045de7bb99b67b43582ea5c9703b82f4c6e6cad65f
 
 pkgname = absotui-bin
