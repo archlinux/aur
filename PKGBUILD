@@ -2,7 +2,7 @@
 
 _plugin=comp
 pkgname=vsview-${_plugin}
-pkgver=0.18.0
+pkgver=0.18.1
 pkgrel=1
 pkgdesc="A vsview plugin to make comparison backed by Slowpoke Pics"
 arch=("x86_64")
@@ -27,7 +27,7 @@ makedepends=(
     "python-hatch-sbom"
 )
 source=("${pkgname}::git+${url}.git#tag=${_plugin}/v${pkgver}")
-sha256sums=('50a002abe6f94c104947a0a99f3bfadae0e1249d0dde1019c4dd6899967bb241')
+sha256sums=('9e5643ce9f849d18b8a0b10d6c45f7ec7e42f19e7384629951a117d391f2d1a1')
 
 package() {
     cd "${pkgname}/src/plugins/${_plugin}" || exit
