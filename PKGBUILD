@@ -42,7 +42,7 @@ conflicts=(
 source=(
     'dopeIPTV::git+https://github.com/slimture/dopeIPTV.git'
 )
-i
+
 sha256sums=('SKIP')
 
 pkgver() {
