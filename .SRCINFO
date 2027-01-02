@@ -1,17 +1,16 @@
 pkgbase = bato
 	pkgdesc = A program to send battery level notifications
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/doums/bato
 	arch = x86_64
 	license = MPL-2.0
-	makedepends = rust
 	makedepends = cargo
 	depends = glibc
-	provides = bato
-	conflicts = bato
+	depends = libgcc
+	depends = systemd-libs
 	options = !debug
-	source = bato-0.3.1.tar.gz::https://github.com/doums/bato/archive/refs/tags/v0.3.1.tar.gz
-	sha256sums = d67851706442e7836d45e90d180d0d8a86cdde29f189d7550983cb14dbb571e9
+	source = bato-0.3.2.tar.gz::https://github.com/doums/bato/archive/refs/tags/v0.3.2.tar.gz
+	sha256sums = 2f1ba0d748f5d5fb97f56dc2dc298818160546c25b48f410916d5c5ce87f8586
 
 pkgname = bato
