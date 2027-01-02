@@ -6,8 +6,8 @@
 : "${USE_SYSTEMD:=1}"
 
 pkgname=sonic-desktop-interface
-pkgver=6.8.0.3
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='Sonic Desktop Interface'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-desktop-interface'
@@ -30,8 +30,10 @@ depends=(
 	'sdl2'
 	'sonic-activities'
 	'sonic-activities-stats'
+	'sonic-daemon'
 	'sonic-frameworks-addons-downloader'
 	'sonic-frameworks-app-info'
+	'sonic-frameworks-auth'
 	'sonic-frameworks-autocomplete'
 	'sonic-frameworks-bookmarks'
 	'sonic-frameworks-core-addons'
@@ -40,12 +42,13 @@ depends=(
 	'sonic-frameworks-data-views'
 	'sonic-frameworks-dbus'
 	'sonic-frameworks-device-integration'
-	'sonic-frameworks-file-search'
 	'sonic-frameworks-gui-addons'
 	'sonic-frameworks-icon-themes'
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
+	'sonic-frameworks-ipc'
 	'sonic-frameworks-keybind'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-notification-settings'
 	'sonic-frameworks-notifications'
 	'sonic-frameworks-open-collab'
@@ -67,7 +70,7 @@ depends=(
 	'sonic-interface-libraries'
 	'sonic-launcher-menu-edit'
 	'sonic-pipewire'
-	'sonic-plasma5-support-library'
+	'sonic-polkit'
 	'sonic-polkit-agent'
 	'sonic-power-management'
 	'sonic-system-monitor-library'
@@ -92,10 +95,15 @@ makedepends=(
 	'intltool'
 	'libibus'
 	'packagekit-qt6'
+	'qt6-shadertools'
+	'qt6-svg'
 	'scim'
 	'sonic-accounts-integration'
 	'sonic-frameworks-cmake-modules'
 	'sonic-frameworks-doctools'
+	'sonic-qt-accounts-library'
+	'sonic-win'
+	'xcb-util-image'
 	'xf86-input-evdev'
 	'xf86-input-libinput'
 	'xf86-input-synaptics'
@@ -113,7 +121,7 @@ source=(
 	"$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
 	'0001-add-explicit-input-backend-options.patch'
 )
-sha256sums=('fa79b80cb7d7e55484b40c498ccc9d39a794c62029b72182dc3b1973be5be211'
+sha256sums=('79484e793903bdbd0503b645c1d23011beac47221c8ca73e982ca2a3113c6e95'
             '63afec950ae88f89fcf206b8e40aab3dcc4f5a4df6f456b31ad3ebf20158f440')
 
 prepare() {
