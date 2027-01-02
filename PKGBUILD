@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=ryl
-pkgver=0.31.0
+pkgver=0.32.0
 pkgrel=1
 pkgdesc='Fast YAML linter and formatter'
 arch=('x86_64' 'aarch64' 'armv7h' 'powerpc64le')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8634083cf8f198c9e9cc1a7d46873823f190f4d3eb35037996c75624c4f5b15e')
+sha256sums=('182d6bddebc08d269d132f4261f9dafdf0aa34946f5ac04a452d61159a0f8a26')
 
 prepare() {
   cd "${pkgname}-${pkgver}"

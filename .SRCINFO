@@ -1,6 +1,6 @@
 pkgbase = ryl
 	pkgdesc = Fast YAML linter and formatter
-	pkgver = 0.31.0
+	pkgver = 0.32.0
 	pkgrel = 1
 	url = https://github.com/owenlamont/ryl
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = ryl
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = ryl-0.31.0.tar.gz::https://github.com/owenlamont/ryl/archive/refs/tags/v0.31.0.tar.gz
-	sha256sums = 8634083cf8f198c9e9cc1a7d46873823f190f4d3eb35037996c75624c4f5b15e
+	source = ryl-0.32.0.tar.gz::https://github.com/owenlamont/ryl/archive/refs/tags/v0.32.0.tar.gz
+	sha256sums = 182d6bddebc08d269d132f4261f9dafdf0aa34946f5ac04a452d61159a0f8a26
 
 pkgname = ryl
