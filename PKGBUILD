@@ -2,8 +2,8 @@
 # Contributor: ston <2424284164@qq.com>
 
 pkgname=auto-editor-bin
-pkgver=31.13.0
-pkgrel=2
+pkgver=31.14.0
+pkgrel=1
 pkgdesc="A command line application for automatically editing video and audio."
 url="https://auto-editor.com/"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
   'yt-dlp: download and use URLs as inputs'
   'xdg-utils: automatically open completed files with xdg-open')
 source=("auto-editor-$pkgver-bin::https://github.com/WyattBlue/auto-editor/releases/download/${pkgver}/auto-editor-linux-${CARCH}")
-sha256sums=('33a15cb39186e97739013fc03d4618bd01272fc2b3ab67796227a72a9a482b23')
+sha256sums=('1d9204c3f701f464303beea4dfbbdf181c967a7135beda57d478ef5df4ae8022')
 
 options=(!debug)
 

@@ -1,7 +1,7 @@
 pkgbase = auto-editor-bin
 	pkgdesc = A command line application for automatically editing video and audio.
-	pkgver = 31.13.0
-	pkgrel = 2
+	pkgver = 31.14.0
+	pkgrel = 1
 	url = https://auto-editor.com/
 	arch = x86_64
 	license = Unlicense
@@ -13,7 +13,7 @@ pkgbase = auto-editor-bin
 	provides = auto-editor
 	conflicts = auto-editor
 	options = !debug
-	source = auto-editor-31.13.0-bin::https://github.com/WyattBlue/auto-editor/releases/download/31.13.0/auto-editor-linux-x86_64
-	sha256sums = 33a15cb39186e97739013fc03d4618bd01272fc2b3ab67796227a72a9a482b23
+	source = auto-editor-31.14.0-bin::https://github.com/WyattBlue/auto-editor/releases/download/31.14.0/auto-editor-linux-x86_64
+	sha256sums = 1d9204c3f701f464303beea4dfbbdf181c967a7135beda57d478ef5df4ae8022
 
 pkgname = auto-editor-bin
