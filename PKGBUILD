@@ -5,7 +5,7 @@
 # Contributor: Alexandre `Zopieux` Macabies <web+aur@zopieux.com>
 
 pkgname=ffdec-git
-pkgver=26.3.0.r9143.8e9e591
+pkgver=26.7.0.r9723.96152c3
 pkgrel=1
 pkgdesc="Open Source Flash SWF decompiler and editor, git version"
 arch=('any')
@@ -16,6 +16,7 @@ conflicts=('ffdec')
 depends=(
   'java-runtime>=8'
   'bash'
+  'hicolor-icon-theme'
 )
 makedepends=(
   'ant'
@@ -34,7 +35,7 @@ b2sums=(
 pkgver() {
   cd ffdec
   local _tag="$(git tag --list 'version*' | sort -V | tail -1 | sed 's/^version//')"
-  printf "%s.r%s.%s" "$_tag" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  printf "%s.r%s.g%s" "$_tag" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
@@ -53,24 +54,20 @@ check() {
 }
 
 package() {
+  install -Dm0644 ffdec.desktop -t "$pkgdir/usr/share/applications"
+  
   cd ffdec
-  local _f
 
-  install -Dm0644 "dist/ffdec.jar" -t "$pkgdir/usr/share/java/ffdec"
-  for _f in lib/*.jar; do
-    install -Dm0644 "$_f" -t "$pkgdir/usr/share/java/ffdec/lib"
-  done
+  install -Dm0644 dist/*.jar -t "$pkgdir/usr/share/java/ffdec"
+  install -Dm0644 lib/*.jar -t "$pkgdir/usr/share/java/ffdec/lib"
 
-  install -Dm0755 "dist/ffdec.sh" "$pkgdir/usr/bin/ffdec"
+  install -Dm0755 dist/ffdec.sh "$pkgdir/usr/bin/ffdec"
 
-  install -Dm0644 "../ffdec.desktop" -t "$pkgdir/usr/share/applications"
-  install -Dm0644 "resources/icon.png" "$pkgdir/usr/share/pixmaps/ffdec.png"
-  install -Dm0644 "resources/icon.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/ffdec.png"
+  install -Dm0644 resources/common/icon.png "$pkgdir/usr/share/pixmaps/ffdec.png"
+  install -Dm0644 resources/common/icon.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/ffdec.png"
 
-  for _f in lib/*.license.txt; do
-    install -Dm0644 "$_f" -t "$pkgdir/usr/share/licenses/$pkgname"
-  done
-  install -Dm0644 "resources/license.txt" -t "$pkgdir/usr/share/licenses/$pkgname"
-  install -Dm0644 "dist/com.jpexs.decompiler.flash.metainfo.xml" -t "$pkgdir/usr/share/metainfo"
+  install -Dm0644 license.txt lib/*.license.txt lib/*.license -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm0644 resources/common/com.jpexs.decompiler.flash.metainfo.xml -t "$pkgdir/usr/share/metainfo"
 }
+
 # vim: ts=2 sw=2 et:
