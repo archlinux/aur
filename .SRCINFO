@@ -1,6 +1,6 @@
 pkgbase = dataexplorer
 	pkgdesc = Graphical tool to analyze data, gathered from various hardware devices.
-	pkgver = 3.9.9
+	pkgver = 4.0.8
 	pkgrel = 1
 	url = http://savannah.nongnu.org/projects/dataexplorer
 	install = dataexplorer.install
@@ -8,10 +8,10 @@ pkgbase = dataexplorer
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = ant
-	makedepends = java-environment-openjdk=17
-	depends = java-runtime-openjdk=17
+	makedepends = java-environment-openjdk=21
+	depends = java-runtime-openjdk=21
 	depends = sh
-	noextract = dataexplorer-3.9.9-src.tar.gz.sig
+	noextract = dataexplorer-4.0.8-src.tar.gz.sig
 	noextract = 40-FTDI.rules
 	noextract = 40-FTDI.rules.sig
 	noextract = 40-MosChip.rules
@@ -20,8 +20,8 @@ pkgbase = dataexplorer
 	noextract = 40-ProfilicTechnology.rules.sig
 	noextract = 40-SiliconLabs.rules
 	noextract = 40-SiliconLabs.rules.sig
-	source = http://download.savannah.gnu.org/releases/dataexplorer/dataexplorer-3.9.9-src.tar.gz
-	source = http://download.savannah.gnu.org/releases/dataexplorer/dataexplorer-3.9.9-src.tar.gz.sig
+	source = http://download.savannah.gnu.org/releases/dataexplorer/dataexplorer-4.0.8-src.tar.gz
+	source = http://download.savannah.gnu.org/releases/dataexplorer/dataexplorer-4.0.8-src.tar.gz.sig
 	source = http://download.savannah.gnu.org/releases/dataexplorer/udev_rules/40-FTDI.rules
 	source = http://download.savannah.gnu.org/releases/dataexplorer/udev_rules/40-FTDI.rules.sig
 	source = http://download.savannah.gnu.org/releases/dataexplorer/udev_rules/40-MosChip.rules
@@ -33,7 +33,7 @@ pkgbase = dataexplorer
 	source = dataexplorer.sh
 	source = deviceproperties-editor.sh
 	validpgpkeys = 3F0CC709ECF91C5CC0BE9E601D295C19C9C06AF6
-	sha256sums = 1395e00feec0a10a5c96d9afb68fa4fb6b3815e9b7e7144479032a6ccd2f6800
+	sha256sums = 86758eec233fb2486b5003c1b848c3cccfdd78996b25cfa5ed73d2ce18767fe5
 	sha256sums = SKIP
 	sha256sums = 921296ed5e3bcbee584ade948ccdbf25088767c0a7ee1acb7e35ba2c106d1dc2
 	sha256sums = SKIP
@@ -43,7 +43,7 @@ pkgbase = dataexplorer
 	sha256sums = SKIP
 	sha256sums = 4639f8a2910afcf1e254899b0425ad1a5726ab605fdb999242ca3df6058062ea
 	sha256sums = SKIP
-	sha256sums = 179549d36caaecb82afee52d9263314e8d7e3d7f0925e8403c6bafd60d82e21e
-	sha256sums = 8115ea0c76b591b66d6fc7a66bad3c673f5e8d1eb3a717872725a5bfc4b8fd86
+	sha256sums = 8ffbfa23820323b3a7f167faf89fefa0f3596d0f4041b0650a9b232820d8e571
+	sha256sums = 3ba0cff362e4c6e9da478ec72eec24fd13956c258f4dbeff29f5cecc0fce077c
 
 pkgname = dataexplorer

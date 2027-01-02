@@ -3,7 +3,7 @@
 
 _pkgname=dataexplorer
 pkgname="${_pkgname}"
-pkgver=3.9.9
+pkgver=4.0.8
 pkgrel=1
 pkgdesc="Graphical tool to analyze data, gathered from various hardware devices."
 url="http://savannah.nongnu.org/projects/dataexplorer"
@@ -13,11 +13,11 @@ install="${_pkgname}.install"
 makedepends=(
   #"apache-ant"
   "ant"
-  "java-environment-openjdk=17"
+  "java-environment-openjdk=21"
   #"java-environment"
 )
 depends=(
-  "java-runtime-openjdk=17"
+  "java-runtime-openjdk=21"
   #"java-runtime"
   "sh"
 )
@@ -47,7 +47,7 @@ noextract=(
   "40-SiliconLabs.rules.sig"
 )
 sha256sums=(
-  '1395e00feec0a10a5c96d9afb68fa4fb6b3815e9b7e7144479032a6ccd2f6800'  # dataexplorer-$pkgver-src.tar.gz
+  '86758eec233fb2486b5003c1b848c3cccfdd78996b25cfa5ed73d2ce18767fe5'  # dataexplorer-$pkgver-src.tar.gz
   'SKIP'
   '921296ed5e3bcbee584ade948ccdbf25088767c0a7ee1acb7e35ba2c106d1dc2'  # 40-FTDI.rules
   'SKIP'
@@ -57,8 +57,8 @@ sha256sums=(
   'SKIP'
   '4639f8a2910afcf1e254899b0425ad1a5726ab605fdb999242ca3df6058062ea'  # 40-SiliconLabs.rules
   'SKIP'
-  '179549d36caaecb82afee52d9263314e8d7e3d7f0925e8403c6bafd60d82e21e'  # dataexplorer.sh
-  '8115ea0c76b591b66d6fc7a66bad3c673f5e8d1eb3a717872725a5bfc4b8fd86'  # deviceproperties-editor.sh
+  '8ffbfa23820323b3a7f167faf89fefa0f3596d0f4041b0650a9b232820d8e571'  # dataexplorer.sh
+  '3ba0cff362e4c6e9da478ec72eec24fd13956c258f4dbeff29f5cecc0fce077c'  # deviceproperties-editor.sh
 )
 validpgpkeys=("3F0CC709ECF91C5CC0BE9E601D295C19C9C06AF6") # Winfried Bruegmann
 
@@ -69,12 +69,12 @@ build() {
     ln -s "thirdparty/rxtx-2.2pre2" "RXTXcomm"
   fi
 
-  # Check if we have openjdk17 installed
-  if [ -d /usr/lib/jvm/java-17-openjdk ]; then
-    export JAVA_HOME="/usr/lib/jvm/java-17-openjdk"
+  # Check if we have openjdk21 installed
+  if [ -d /usr/lib/jvm/java-21-openjdk ]; then
+    export JAVA_HOME="/usr/lib/jvm/java-21-openjdk"
     export PATH="${JAVA_HOME}/bin/:$PATH"
   else
-    error "You do not seem to have java-runtime-openjdk=17 installed."
+    error "You do not seem to have java-runtime-openjdk=21 installed."
     return 11
   fi
 
@@ -86,12 +86,12 @@ build() {
 package() {
   cd "$srcdir/$_pkgname-$pkgver"
 
-  # Check if we have openjdk17 installed
-  if [ -d /usr/lib/jvm/java-17-openjdk ]; then
-    export JAVA_HOME="/usr/lib/jvm/java-17-openjdk"
+  # Check if we have openjdk21 installed
+  if [ -d /usr/lib/jvm/java-21-openjdk ]; then
+    export JAVA_HOME="/usr/lib/jvm/java-21-openjdk"
     export PATH="${JAVA_HOME}/bin/:$PATH"
   else
-    error "You do not seem to have java-runtime-openjdk=17 installed."
+    error "You do not seem to have java-runtime-openjdk=21 installed."
     return 11
   fi
 
