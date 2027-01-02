@@ -1,7 +1,7 @@
 # Maintainer: Hong Shick Pak <hong@hspak.com>
 
 pkgname=zur
-pkgver=0.9.4
+pkgver=0.9.5
 pkgrel=1
 pkgdesc="An AUR helper written in Zig"
 arch=("x86_64")
@@ -12,7 +12,7 @@ makedepends=("zig>=0.17.1" "git")
 provides=("$pkgname")
 conflicts=("$pkgname" "$pkgname-git")
 source=("https://github.com/hspak/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=("5012c162a253bf2e5a99650f9a2bed804f12b988d5865ff8453530ab58f7a5bb")
+sha256sums=("d06f5ae293bacdca09fa82caca4670646331f1b01351e9bcdf04f47358efdf09")
 
 build() {
   cd "${pkgname}-${pkgver}"
