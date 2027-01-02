@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-io-extras
-pkgver=26.08.2
+pkgver=26.12.0
 pkgrel=1
 pkgdesc='Additional components to increase the functionality of sonic-frameworks-io'
 arch=(x86_64)
@@ -25,7 +25,6 @@ depends=(
 	'libxcursor'
 	'qt6-base'
 	'qt6-svg'
-	'ripgrep-all'
 	'sh'
 	'smbclient'
 	'sonic-activities'
@@ -37,6 +36,7 @@ depends=(
 	'sonic-frameworks-device-integration'
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-notifications'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-settings-utils'
@@ -55,10 +55,14 @@ makedepends=(
 	'taglib'
 )
 optdepends=(
+	'fd: faster filename searches'
 	'libappimage: AppImage thumbnails'
 	'openexr: EXR format thumbnails'
 	'perl: info kioslave'
+	'plocate: indexed filename searches across the system'
 	'qt6-imageformats: thumbnails for additional image formats'
+	'ripgrep: faster file content searches'
+	'ripgrep-all: search content in additional file formats'
 	'sonic-activities-stats: recently used kioslave'
 	'sonic-frameworks-image-formats: thumbnails for additional image formats'
 	'taglib: audio file thumbnails'
@@ -67,7 +71,7 @@ provides=('kio-extras')
 conflicts=('kio-extras')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('e513ed748d190c2493fdf43dd6cde4934cc458d1fa17b9eb26ac5b26d039adf2')
+sha256sums=('e0dc28cb596a1d72f378acb892d18f8d0840e53636e8d5a7aa780afa997391f7')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
