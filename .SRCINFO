@@ -1,6 +1,6 @@
 pkgbase = vsection-bin
 	pkgdesc = Reproducible, zero-Nix, rootless Linux FHS workspaces for coding agents
-	pkgver = 0.0.4
+	pkgver = 0.0.5
 	pkgrel = 1
 	url = https://github.com/cinderflaer/Vsection
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = vsection-bin
 	conflicts = vsection
 	options = !strip
 	options = !debug
-	source_x86_64 = vsection-bin-0.0.4-x86_64.tar.gz::https://github.com/cinderflaer/Vsection/releases/download/v0.0.4/vsection-v0.0.4-linux-x86_64.tar.gz
-	sha256sums_x86_64 = cc8e856497a9bdc8c4fbf0f6430dc85886bf72bdabfc9246e3749825d7287738
-	source_aarch64 = vsection-bin-0.0.4-aarch64.tar.gz::https://github.com/cinderflaer/Vsection/releases/download/v0.0.4/vsection-v0.0.4-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 7544615ce9e0c982c54207d72b85aa438d2d7b70d997b333a0b53ac704e2c371
+	source_x86_64 = vsection-bin-0.0.5-x86_64.tar.gz::https://github.com/cinderflaer/Vsection/releases/download/v0.0.5/vsection-v0.0.5-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 8358e057b1096f458cf404ca384f7a0c5b6eaebc9920f1fa2fd043a72e77b462
+	source_aarch64 = vsection-bin-0.0.5-aarch64.tar.gz::https://github.com/cinderflaer/Vsection/releases/download/v0.0.5/vsection-v0.0.5-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 8ca5baaac83decba3dce44d27d4af8060bf2289e38bf456492b266bbc278b2db
 
 pkgname = vsection-bin
