@@ -1,0 +1,21 @@
+pkgbase = leno-bin
+	pkgdesc = Fast, local-first notes and personal knowledge management app (Rust + SQLite + Tauri)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/n0vella/leno
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = openssl
+	depends = hicolor-icon-theme
+	optdepends = libnotify: desktop notifications for scheduled tasks
+	optdepends = hunspell: spell checking
+	provides = leno
+	conflicts = leno
+	options = !strip
+	source_x86_64 = leno-bin-0.1.0.deb::https://github.com/n0vella/leno/releases/download/v0.1.0/Leno_0.1.0_amd64.deb
+	sha256sums_x86_64 = SKIP
+
+pkgname = leno-bin
