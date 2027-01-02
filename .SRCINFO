@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-auth
 	pkgdesc = Abstraction to system policy and authentication features
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-auth
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = sonic-frameworks-auth
 	depends = sonic-polkit
 	provides = kauth
 	conflicts = kauth
-	source = sonic-frameworks-auth-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-auth/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 4d37317614cbc51a2c01db016c843d0240a4d400b81933e5a7491a82e1da12ae
+	source = sonic-frameworks-auth-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-auth/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 7d2c9703feafe579ea688002c570053f6374e62d148a1d51f4dfb1ffc8300575
 
 pkgname = sonic-frameworks-auth

@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-auth
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Abstraction to system policy and authentication features'
 arch=('x86_64')
@@ -30,7 +30,7 @@ provides=('kauth')
 conflicts=('kauth')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('4d37317614cbc51a2c01db016c843d0240a4d400b81933e5a7491a82e1da12ae')
+sha256sums=('7d2c9703feafe579ea688002c570053f6374e62d148a1d51f4dfb1ffc8300575')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
