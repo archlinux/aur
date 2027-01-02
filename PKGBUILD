@@ -2,8 +2,8 @@
 
 pkgname=beluga-git
 _pkgname=beluga
-pkgver=1.5.0_r1_g02125bb
-pkgrel=2
+pkgver=1.6.0_r1_g1d32fe4
+pkgrel=1
 pkgdesc='File manager written with plain GTK 4, a rewrite of KDE Dolphin without Qt or KDE Frameworks (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/TheElevatedOne/beluga'
