@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-decoration
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Plugin based library to create window decorations'
 arch=('x86_64')
@@ -15,13 +15,14 @@ depends=(
 	'libstdc++'
 	'qt6-base'
 	'sonic-frameworks-internationalization'
+	'sonic-frameworks-logging'
 )
 makedepends=('sonic-frameworks-cmake-modules')
 provides=('kdecoration')
 conflicts=('kdecoration')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('67b1becbc7497650251f08b72f5323043abe678ae0756bfd5101ac58a8ed9d52')
+sha256sums=('25de802b92ea5dfab650c7ba0ce3f4bf3d6fd800cba07856b126017b109f78c0')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
