@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-gui-addons
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Addons to QtGui'
 arch=('x86_64')
@@ -37,7 +37,7 @@ provides=('kguiaddons')
 conflicts=('kguiaddons')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('3b6b97b996b393ff693aa3f140c0dd31cb5fa8eca5e4695328cbc5b9824c000a')
+sha256sums=('46cddda8ab7bd35c5392e64ae51c3184ae95a67ec744fc8b4dea7c82ac33bcb8')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
