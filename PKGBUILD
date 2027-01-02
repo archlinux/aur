@@ -1,14 +1,14 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=sda-gtk4-bin
 _pkgname=sda-gtk4
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Choose which application opens which type of file: a GTK 4 rewrite of selectdefaultapplication (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/selectdefaultapplication-gtk4'
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc' 'glib2' 'gtk4' 'shared-mime-info')
+depends=('libgcc' 'libstdc++' 'glibc' 'glib2' 'gtk4' 'shared-mime-info')
 optdepends=('desktop-file-utils: mimeinfo.cache, the order of applications that are nobody'"'"'s default')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")

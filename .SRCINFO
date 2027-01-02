@@ -1,11 +1,12 @@
 pkgbase = sda-gtk4-bin
 	pkgdesc = Choose which application opens which type of file: a GTK 4 rewrite of selectdefaultapplication (prebuilt)
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/TheElevatedOne/selectdefaultapplication-gtk4
 	arch = x86_64
 	license = GPL-3.0-or-later
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = glib2
 	depends = gtk4
