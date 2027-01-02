@@ -1,6 +1,6 @@
 pkgbase = duop
 	pkgdesc = Dual-pane terminal file manager for Linux
-	pkgver = 3.11.2
+	pkgver = 3.12.0
 	pkgrel = 1
 	url = https://github.com/BlackKostia/duop
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = duop
 	options = !buildflags
 	options = !lto
 	options = !debug
-	source = duop-3.11.2.tgz::https://github.com/BlackKostia/duop/archive/v3.11.2.tar.gz
-	sha256sums = cdffcc0243091ab48e7e3df4faa9890912eee7adeadf71e13a1fda3b5b5a5392
+	source = duop-3.12.0.tgz::https://github.com/BlackKostia/duop/archive/v3.12.0.tar.gz
+	sha256sums = 3d59d4282a29d88abd5cad39170c4f9cda62fce537cb4dfb9b77725b6c911816
 
 pkgname = duop
