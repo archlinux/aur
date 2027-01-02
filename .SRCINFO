@@ -1,6 +1,6 @@
 pkgbase = libsafec
 	pkgdesc = Implementation of C11 Annex K + ISO TR24731 Bounds Checking Interface
-	pkgver = 3.16
+	pkgver = 3.17
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/rurban/safeclib
@@ -11,7 +11,7 @@ pkgbase = libsafec
 	makedepends = doxygen
 	depends = perl
 	provides = libsafec.so=3-64
-	source = libsafec-3.16.tar.xz::https://github.com/rurban/safeclib/releases/download/v3.16/safeclib-3.16.tar.xz
-	sha256sums = 5786404126d8570233d34980b29c6f1b0d96f8d7a2f1547e67982872ab7ec267
+	source = libsafec-3.17.tar.xz::https://github.com/rurban/safeclib/releases/download/v3.17/safeclib-3.17.tar.xz
+	sha256sums = ef79c74df695f0a5c25596aed377bd11944aec79ef66d485695f5a49cecbcd92
 
 pkgname = libsafec
