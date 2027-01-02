@@ -1,6 +1,6 @@
 pkgbase = ai-sysdoc-git
 	pkgdesc = AI-assisted diagnosis of Linux crashes and failed systemd units (Claude Code, Codex)
-	pkgver = 0.1.0.r14.gb53f67e
+	pkgver = 0.1.0.r24.g3e9c205
 	pkgrel = 1
 	url = https://github.com/aomogol/ai-sysdoc
 	install = ai-sysdoc-git.install
@@ -18,7 +18,8 @@ pkgbase = ai-sysdoc-git
 	optdepends = debuginfod: symbol information for backtraces
 	optdepends = claude-code: Claude Code agent
 	optdepends = openai-codex: Codex agent
-	optdepends = bubblewrap: read-only filesystem for the Codex agent in readonly mode
+	optdepends = bubblewrap: read-only filesystem for agents in readonly mode
+	optdepends = socat: Claude Code Bash sandbox in readonly mode
 	optdepends = opencode: OpenCode agent
 	optdepends = ollama: local model agent
 	provides = ai-sysdoc
