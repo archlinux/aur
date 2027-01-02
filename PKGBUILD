@@ -3,19 +3,19 @@
 pkgname=localsend-gtk-git
 _pkgname=localsend-gtk
 pkgver=1.19.2_r2_g5558a12
-pkgrel=1
+pkgrel=2
 pkgdesc='Share files to nearby devices, GTK 4 rewrite of the LocalSend desktop app (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/TheElevatedOne/localsend-gtk'
 license=('Apache-2.0')
 depends=(
-  'gcc-libs'
   'gdk-pixbuf2'
   'glib2'
   'glibc'
   'graphene'
   'gtk4'
   'hicolor-icon-theme'
+  'libgcc'
 )
 makedepends=('cargo' 'git')
 provides=("$_pkgname" 'localsend')
