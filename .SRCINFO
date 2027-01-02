@@ -1,6 +1,6 @@
 pkgbase = zteplus
 	pkgdesc = Zero-flash enhancement for stock ZTE routers
-	pkgver = 2.4.8
+	pkgver = 2.4.9
 	pkgrel = 1
 	url = https://github.com/MiohalationM/zteplus
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = zteplus
 	options = !debug
 	options = !strip
 	options = !lto
-	source = zteplus::git+https://github.com/MiohalationM/zteplus.git#tag=v2.4.8
-	sha256sums = fb42621143efbee60213512d59e71cc2d903e1c1e4830fb9174208a00dbb923d
+	source = zteplus::git+https://github.com/MiohalationM/zteplus.git#tag=v2.4.9
+	sha256sums = e4075c23c3e7ba0a6af1f3bb24441f9727b23e7e2615c38ee6c5c686bcc77e64
 
 pkgname = zteplus

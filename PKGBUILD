@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=zteplus
-pkgver=2.4.8
+pkgver=2.4.9
 pkgrel=1
 pkgdesc="Zero-flash enhancement for stock ZTE routers"
 arch=($CARCH)
@@ -19,7 +19,7 @@ optdepends=()
 backup=()
 options=(!debug !strip !lto)
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('fb42621143efbee60213512d59e71cc2d903e1c1e4830fb9174208a00dbb923d')
+sha256sums=('e4075c23c3e7ba0a6af1f3bb24441f9727b23e7e2615c38ee6c5c686bcc77e64')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
