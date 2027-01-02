@@ -5,15 +5,15 @@
 
 pkgname=tkimg
 _pkgname=Img
-pkgver=2.1.2
-pkgrel=2
+pkgver=2.2.0
+pkgrel=1
 pkgdesc='Provides the handling of several image formats beyond the standard formats in Tk'
 url='https://wiki.tcl-lang.org/page/Img'
 arch=('x86_64')
 license=('TCL')
 depends=('zlib' 'libjpeg-turbo' 'libpng' 'libtiff' 'tcl' 'tk' 'tcllib')
 source=("https://downloads.sourceforge.net/${pkgname}/${_pkgname}-${pkgver}.tar.gz")
-sha256sums=('932d386142e5aaff74add63da283d0547f0515d6155b9a2b69b433f9c353271a')
+sha256sums=('83db7ab9310ff373293bf868161a968e1ed2c6416c42f6cf89b3948cd1fd485c')
 
 build() {
   cd "${_pkgname}-${pkgver}"
