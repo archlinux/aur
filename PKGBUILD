@@ -38,7 +38,8 @@ prepare() {
   npm ci --ignore-scripts --no-audit --no-fund --cache "$srcdir/npm-cache"
 
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc --print host-tuple)" --manifest-path src-tauri/Cargo.toml
+  # Without --target: cargo-about needs the crates of all systems
+  cargo fetch --locked --manifest-path src-tauri/Cargo.toml
 }
 
 build() {
