@@ -3,7 +3,7 @@
 
 pkgname=sonic-silver-sound-theme
 pkgdesc='Ocean Sound Theme for SonicDE'
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 arch=('any')
 url='https://github.com/Sonic-DE/sonic-silver-sound-theme'
@@ -18,7 +18,7 @@ conflicts=('ocean-sound-theme')
 options=('!debug')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('8071bd7a1c4723c95fb0127607341f72f7fc5695ce3ec4e51253a85a9c0a10f2')
+sha256sums=('0fa62f054b339b8b8cc199fb6fe106a143dd9088ee508aa8fe1435cb234def2a')
 
 build() {
 	cmake -B build -S $pkgname-$pkgver
