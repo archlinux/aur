@@ -4,7 +4,7 @@
 pkgname=prefixer
 pkgdesc="Modern Proton Prefix management tool"
 
-pkgver=1.4.3
+pkgver=1.4.4
 pkgrel=1
 
 arch=('any')
@@ -16,7 +16,7 @@ depends=('python>=3.13' 'python-vdf' 'python-json5' 'python-requests' 'python-cl
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/wojtmic/prefixer/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('8b4ae95f7edc6b4a3191bedce04939a5144398d59ec3d1cd627d2147bcdeab81')
+sha256sums=('b3b995e1c505f0923a8fac0d8f2d59402eed575e838803febc3af39180ae8b12')
 
 build() {
   cd "$srcdir/prefixer-${pkgver}"
