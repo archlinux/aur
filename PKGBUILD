@@ -3,12 +3,12 @@
 pkgname=sda-gtk4-git
 _pkgname=sda-gtk4
 pkgver=0.1.0_r2_g33cd27d
-pkgrel=1
+pkgrel=2
 pkgdesc='Choose which application opens which type of file: a GTK 4 rewrite of selectdefaultapplication (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/TheElevatedOne/selectdefaultapplication-gtk4'
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc' 'glib2' 'gtk4' 'shared-mime-info')
+depends=('libgcc' 'libstdc++' 'glibc' 'glib2' 'gtk4' 'shared-mime-info')
 makedepends=('git' 'cmake' 'pkgconf')
 optdepends=('desktop-file-utils: mimeinfo.cache, the order of applications that are nobody'"'"'s default')
 provides=('sda-gtk4')
