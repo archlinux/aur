@@ -1,6 +1,6 @@
 pkgbase = movo-bin
 	pkgdesc = Wayland client for HDRezka (prebuilt)
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/sachesi/movo
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = movo-bin
 	optdepends = vulkan-icd-loader: client-side rendering on Wayland
 	provides = movo
 	conflicts = movo
-	source = movo-0.8.2-1-x86_64.pkg.tar.zst::https://github.com/zsh-ncursed/movo-bin/releases/download/v0.8.2/movo-0.8.2-1-x86_64.pkg.tar.zst
-	sha256sums = 1340cfe43fc80e1fe4bef32bf40827a0fbe0eed761ca11e89d79c227715c0d88
+	source = movo-0.8.3-1-x86_64.pkg.tar.zst::https://github.com/zsh-ncursed/movo-bin/releases/download/v0.8.3/movo-0.8.3-1-x86_64.pkg.tar.zst
+	sha256sums = a9cfe6500d2cda503a0544894e4b44e1740a5192d9282f883ef2fd2787c381f2
 
 pkgname = movo-bin
