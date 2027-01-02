@@ -1,7 +1,7 @@
 pkgbase = mingw-w64-wxmsw
 	pkgdesc = Win32 implementation of wxWidgets API for GUI (mingw-w64)
 	pkgver = 3.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://wxwidgets.org
 	arch = any
 	license = custom:wxWindows

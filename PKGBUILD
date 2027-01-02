@@ -4,7 +4,7 @@
 
 pkgname=mingw-w64-wxmsw
 pkgver=3.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Win32 implementation of wxWidgets API for GUI (mingw-w64)"
 arch=(any)
 url="https://wxwidgets.org"
@@ -87,8 +87,15 @@ package() {
     ${_arch}-strip --strip-unneeded "$pkgdir"/usr/${_arch}/bin/*.dll
     ${_arch}-strip -g "$pkgdir"/usr/${_arch}/lib/*.a
 
-    ln -s "/usr/${_arch}/lib/wx/config/${_arch}-msw-unicode-${pkgver%.*}" \
+    ln -s "/usr/${_arch}/lib/wx/config/msw-unicode-${pkgver%.*}" \
        "$pkgdir/usr/bin/${_arch}-wx-config"
+    ln -s "/usr/${_arch}/lib/wx/config/msw-unicode-static-${pkgver%.*}" \
+       "$pkgdir/usr/bin/${_arch}-wx-config-static"
+
+    ln -sf "../lib/wx/config/msw-unicode-${pkgver%.*}" \
+       "$pkgdir/usr/${_arch}/bin/wx-config"
+    ln -s "../lib/wx/config/msw-unicode-static-${pkgver%.*}" \
+       "$pkgdir/usr/${_arch}/bin/wx-config-static"
 
     install -Dm644 "${srcdir}/wxWidgets-${pkgver}/wxwin.m4" -t "$pkgdir"/usr/${_arch}/share/aclocal
   done
