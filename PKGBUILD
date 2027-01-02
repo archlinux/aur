@@ -1,6 +1,6 @@
 # Maintainer: toxdes <hi@toxdes.com>
 pkgname=vylk
-pkgver=3.1.7
+pkgver=3.1.8
 pkgrel=1
 pkgdesc="Lightweight, low-resource single-binary markdown notes editor"
 arch=('x86_64' 'aarch64')
@@ -23,4 +23,6 @@ package() {
   cd "$srcdir/vylk"
   install -Dm755 vylk "$pkgdir/usr/bin/vylk"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/acknowledgements" acknowledgements/*.txt
 }
