@@ -1,0 +1,11 @@
+post_install() {
+  echo ">>> ryface installed. PAM was not changed."
+  echo ">>> Next: ryface setup   (or: ryface enroll, then sudo ryface pam enable sudo polkit-1)"
+}
+
+pre_remove() {
+  # Take ryface out of every PAM file before the module disappears.
+  if [ -x /usr/bin/ryface ]; then
+    /usr/bin/ryface --quiet pam disable --all || true
+  fi
+}

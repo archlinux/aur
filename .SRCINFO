@@ -1,0 +1,22 @@
+pkgbase = ryface-bin
+	pkgdesc = Windows Hello-style face login in pure Rust: IR liveness, neural recognition on the CPU (prebuilt)
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/rylos/ryface
+	install = ryface.install
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	depends = pam
+	depends = dbus
+	depends = polkit
+	depends = libgcc
+	depends = glibc
+	optdepends = systemd: sandboxed service unit, sysusers and tmpfiles
+	provides = ryface=1.0.1
+	conflicts = ryface
+	options = !strip
+	options = !debug
+	source = https://github.com/rylos/ryface/releases/download/v1.0.1/ryface-1.0.1-1-x86_64.pkg.tar.zst
+	sha256sums = 9d27991a87bbfb198d73cc5b1a826cbdea1782e46fd8112c42d1de91485e3571
+
+pkgname = ryface-bin
