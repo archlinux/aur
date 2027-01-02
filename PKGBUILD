@@ -3,7 +3,7 @@
 # Contributor: archlinuxbits <archlinuxbits at proton.me>
 
 : ${_snap_id:=nJdITJ6ZJxdvfu8Ch7n5kH5P99ClzBYV}
-: ${_snap_rev:=76}
+: ${_snap_rev:=77}
 
 : ${_use_system_electron:=false}
 
@@ -11,7 +11,7 @@ DLAGENTS=("${DLAGENTS[@]//curl/curl -L}") # for redirect
 
 _pkgname="tradingview"
 pkgname="$_pkgname"
-pkgver=3.5.1
+pkgver=4.0.0
 pkgrel=1
 pkgdesc='Charting platform for traders and investors'
 arch=('x86_64')
@@ -36,7 +36,7 @@ source=(
   "$_terms_of_use.html"::"https://www.tradingview.com/policies/"
 )
 sha256sums=(
-  '2ac163d8472dce037b923982d96d699389eb32f566a74deacd4cb0109cb817d2'
+  'd70ad79105c6a52ae4cd5bfcb1132e4a6434856c3ea96c48f6b2b85c14af2d30'
   'SKIP'
 )
 
