@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=leankg-bin
-pkgver=0.44.0
+pkgver=0.45.3
 pkgrel=1
 pkgdesc="Lean code knowledge graph for AI agents that saves tokens"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/FreePea
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tgz::${_dl}/leankg-linux-amd64.tgz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tgz::${_dl}/leankg-linux-arm64.tgz")
 sha256sums=('431e055b00bd929b2f5ea93082396d76fce779a2bb1173b8fc738dc82683463d')
-sha256sums_x86_64=('f47b18c20d4ad7df8ecb03e1545671343ab56867345890e6d78719b195cef2c0')
-sha256sums_aarch64=('309e9cb8e90b601a43d19ad7339b6bc2f43f4ddb4fc2d16d962dc9892cb42403')
+sha256sums_x86_64=('495dd784208fc973a2a98b28a0885c14f2d311856fe1cd8e741a37b415c75635')
+sha256sums_aarch64=('bd2bc7c3413a1372cfa980834636e42f19f593323a628fdf3d8e8eca7fdbd2fa')
 
 package() {
   install -Dm755 "leankg" "${pkgdir}/usr/bin/leankg"
