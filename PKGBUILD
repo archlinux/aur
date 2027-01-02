@@ -12,7 +12,7 @@ pkgrel=6
 epoch=1
 pkgdesc="Library for accessing a shoutcast/icecast server (32-bit)"
 arch=('x86_64')
-depends=('lib32-libvorbis' 'lib32-libtheora' 'lib32-speex' 'lib32-openssl' 'libshout')
+depends=('lib32-libvorbis' 'lib32-libtheora' 'lib32-speex' 'lib32-openssl' "libshout>=$epoch:$pkgver")
 makedepends=('git')
 url="https://www.icecast.org/"
 options=('!emptydirs')

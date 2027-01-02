@@ -11,7 +11,7 @@ pkgbase = lib32-libshout
 	depends = lib32-libtheora
 	depends = lib32-speex
 	depends = lib32-openssl
-	depends = libshout
+	depends = libshout>=1:2.4.6
 	options = !emptydirs
 	source = git+https://gitlab.xiph.org/xiph/icecast-libshout.git#tag=v2.4.6
 	source = git+https://gitlab.xiph.org/xiph/icecast-common.git
