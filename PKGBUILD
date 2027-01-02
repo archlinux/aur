@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=meron-bin
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Email client with chat and kanban views"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/nonbili/meron/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/meron-linux-amd64.tar.gz")
 sha256sums=('2a090ec3daca676845095889878e14700186d7ed3c5930d6812e8a8bdfedcb98')
-sha256sums_x86_64=('f489be804adb126c14afd73c222f50ae455c5183ac2c2be10818ba6049129e40')
+sha256sums_x86_64=('ad8fed433d917a240fbd07b507db57d1f0364a5a02c080abfe964241f283b463')
 
 package() {
   install -Dm755 "meron" "${pkgdir}/usr/bin/meron"
