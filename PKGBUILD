@@ -4,7 +4,7 @@ pkgname=pilauncher-bin
 _pkgname=pilauncher
 _appname=PiLauncher
 pkgver=0.1.59
-pkgrel=1
+pkgrel=2
 pkgdesc='Modern gamepad-friendly Minecraft launcher built with Tauri (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/MrShellad/pilauncher'
@@ -20,7 +20,7 @@ source=(
 noextract=("${_appname}_${pkgver}_amd64.AppImage")
 sha256sums=(
   '0b08fefcd006b46150962a87a3e4c3b52342ceeaa7b4706fb15e8c6bdc688f87'
-  '7157f59f7e954221b7d3d5754c2f963881620ec0490152720493133ea0afb6f8'
+  '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
 )
 
 package() {
