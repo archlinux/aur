@@ -1,14 +1,14 @@
 pkgbase = keet-bin
 	pkgdesc = Peer-to-Peer encrypted text & video chat
-	pkgver = 4.19.0
+	pkgver = 4.28.3
 	pkgrel = 1
 	url = https://keet.io
 	arch = x86_64
 	license = custom
-	provides = keet=4.19.0
+	provides = keet=4.28.3
 	conflicts = keet
 	options = !strip
-	source = Keet-4.19.0.tar.gz::https://static.keet.io/downloads/4.19.0/Keet-x64.tar.gz
-	sha256sums = 4c94507b351cd97d1fd5ae2d9a95b0a6c08306d8ba8d6390e363110f56f0975a
+	source = Keet-4.28.3.tar.gz::https://static.keet.io/downloads/4.28.3/Keet-x64.tar.gz
+	sha256sums = 33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b
 
 pkgname = keet-bin
