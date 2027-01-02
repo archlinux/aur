@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Car Mod Maker
+Comment=Make car mods for GT3 Revisited and GT4 Revisited from a 3D model
+Exec=car-mod-maker
+Icon=car-mod-maker
+Terminal=false
+Categories=Graphics;3DGraphics;
+Keywords=Gran Turismo;GT3;GT4;mod;car;

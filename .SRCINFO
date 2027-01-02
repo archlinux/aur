@@ -1,0 +1,28 @@
+pkgbase = car-mod-maker-bin
+	pkgdesc = Make car mods for GT3 Revisited and GT4 Revisited from a 3D model, by pointing and clicking
+	pkgver = 0.1.8
+	pkgrel = 1
+	url = https://github.com/sxdot/car-mod-maker
+	arch = x86_64
+	license = LGPL-3.0-or-later
+	license = MIT
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = xdg-utils
+	optdepends = blender: make new cars from 3D models (4.2 or newer)
+	optdepends = gt3-revisited-bin: gt3tool, for donor cars and building GT3 mods
+	optdepends = gt4-revisited-bin: gt4tool, for donor cars and building GT4 mods
+	optdepends = ffmpeg: engine sounds from files other than plain WAV
+	optdepends = chromium: show the app in a window of its own
+	provides = car-mod-maker=0.1.8
+	conflicts = car-mod-maker
+	options = !strip
+	options = !debug
+	source = https://github.com/sxdot/car-mod-maker/releases/download/v0.1.8/car-mod-maker-0.1.8-linux-x86_64.tar.gz
+	source = car-mod-maker-0.1.8.svg::https://raw.githubusercontent.com/sxdot/car-mod-maker/v0.1.8/carmaker/web/icon.svg
+	source = car-mod-maker.desktop
+	sha256sums = 59cb0a751761c4c3bd80e2b5153a1e8155b9a45c998d4640666e44c8805c2766
+	sha256sums = 7ad842033e4c292c7cb04369caa14d260075334103b2a211ea78ad994b682f5a
+	sha256sums = f3da7367543530681e05188c8778a066c50100c927a3b0f493978091f50054cc
+
+pkgname = car-mod-maker-bin
