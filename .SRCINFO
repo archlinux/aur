@@ -1,6 +1,6 @@
 pkgbase = tca-calendar-bin
 	pkgdesc = Desktop calendar for CalDAV with clocko:do time tracking
-	pkgver = 0.14.3
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/hrzlgnm/tca
 	arch = x86_64
@@ -23,13 +23,13 @@ pkgbase = tca-calendar-bin
 	options = !strip
 	options = !emptydirs
 	validpgpkeys = 030E86C19549819CB9BA36B8A97DB931AA7EFF13
-	source_x86_64 = https://github.com/hrzlgnm/tca/releases/download/v0.14.3/tca_0.14.3_amd64.deb
-	source_x86_64 = tca_0.14.3_amd64.deb.sig::https://github.com/hrzlgnm/tca/releases/download/v0.14.3/tca_0.14.3_amd64.deb.asc
-	source_x86_64 = https://github.com/hrzlgnm/tca/releases/download/v0.14.3/tca_linux_x64
-	source_x86_64 = tca_linux_x64.sig::https://github.com/hrzlgnm/tca/releases/download/v0.14.3/tca_linux_x64.asc
-	sha256sums_x86_64 = cfd5c0affc91565807e9ebfc6972a273e3ea6a465583fd48bf005c6f660fa977
+	source_x86_64 = https://github.com/hrzlgnm/tca/releases/download/v0.15.0/tca_0.15.0_amd64.deb
+	source_x86_64 = tca_0.15.0_amd64.deb.sig::https://github.com/hrzlgnm/tca/releases/download/v0.15.0/tca_0.15.0_amd64.deb.asc
+	source_x86_64 = https://github.com/hrzlgnm/tca/releases/download/v0.15.0/tca_linux_x64
+	source_x86_64 = tca_linux_x64.sig::https://github.com/hrzlgnm/tca/releases/download/v0.15.0/tca_linux_x64.asc
+	sha256sums_x86_64 = 530245d26828605f2eff1f2335e5c6741ec2e1ef3650d6ac38f3c81e38a024aa
 	sha256sums_x86_64 = SKIP
-	sha256sums_x86_64 = 14a481276408d5003148037f24974fa3371932e89bc582d6a5161fd0e1d6d246
+	sha256sums_x86_64 = c6426bcd18eeb14e9ffc392594029402ce57222d8f632ef66b955efbd2ac716f
 	sha256sums_x86_64 = SKIP
 
 pkgname = tca-calendar-bin
