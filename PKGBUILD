@@ -2,7 +2,7 @@
 
 pkgname=yurigram-bin
 _pkgname=yurigram
-pkgver=7.5.3
+pkgver=7.6.0
 pkgrel=1
 pkgdesc='Yet another unofficial tdesktop client'
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ optdepends=('crow-translate: translation provider'
 source_x86_64=("$_pkgname-$pkgver-$pkgrel-x86_64.tar.gz::${url}/releases/download/$pkgver-$pkgrel/$_pkgname-$pkgver-$pkgrel-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-$pkgrel-aarch64.tar.gz::${url}/releases/download/$pkgver-$pkgrel/$_pkgname-$pkgver-$pkgrel-aarch64.tar.gz")
 
-sha256sums_x86_64=('cb514c661b751945f68722c4ef34c7e2e04d33ab139cf27e84d705a0ab1248b0')
-sha256sums_aarch64=('02f1fac2a43c3c4401203df2144cd632e56e8abecc4502266a442144b983c619')
+sha256sums_x86_64=('8f48a8b4e018c182e287c8b61428adf348b62d746a43aa3ab5dd988d25ce872b')
+sha256sums_aarch64=('433041b4921f6bec30a32a974a971737a2ab8a6b594b902c8e86f766e47d15b0')
 
 package() {
 
