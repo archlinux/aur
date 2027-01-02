@@ -3,14 +3,14 @@
 pkgname=cc-manager-git
 _pkgname=cc-manager
 pkgver=0.3.1_r2_gc6b6d04
-pkgrel=1
+pkgrel=2
 pkgdesc='Terminal dashboard that runs all your Claude Code sessions in one terminal, hosted by tmux (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/TheElevatedOne/cc-manager'
 license=('GPL-3.0-or-later')
 depends=(
-  'gcc-libs'
   'glibc'
+  'libgcc'
   'tmux'
 )
 makedepends=('cargo' 'git')
