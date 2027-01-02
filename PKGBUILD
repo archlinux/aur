@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-thunderbolt
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='SonicDE integration for controlling Thunderbolt devices'
 arch=('x86_64')
@@ -27,7 +27,7 @@ provides=('plasma-thunderbolt')
 conflicts=('plasma-thunderbolt')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('634ef4982e5e2d104c9f46ae7f570a82da18b31ab3663a3eb7c2ad6e4ba68278')
+sha256sums=('33ade3e8e2d967a3c88c4dee46ca7f85db11211863206e7d714663f192cb40b7')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
