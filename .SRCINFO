@@ -1,6 +1,6 @@
 pkgbase = zensical-bin
 	pkgdesc = A modern static site generator designed to simplify building and maintaining project documentation (prebuilt)
-	pkgver = 0.1.8
+	pkgver = 0.1.9
 	pkgrel = 1
 	url = https://github.com/zensical/zensical
 	arch = x86_64
@@ -31,14 +31,14 @@ pkgbase = zensical-bin
 	optdepends = python-pandas: table_reader extension
 	optdepends = python-tabulate: table_reader extension
 	optdepends = python-traitlets: mkdocs-jupyter plugin
-	provides = zensical=0.1.8
+	provides = zensical=0.1.9
 	conflicts = zensical
-	noextract = zensical-0.1.8-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-	noextract = zensical-0.1.8-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+	noextract = zensical-0.1.9-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+	noextract = zensical-0.1.9-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
 	options = !debug
-	source_x86_64 = https://files.pythonhosted.org/packages/cp311/z/zensical/zensical-0.1.8-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-	sha256sums_x86_64 = 852ad7d2bb03344fd8a281e62042274090eeae1ef02dc6f7d02684ae6072febe
-	source_aarch64 = https://files.pythonhosted.org/packages/cp311/z/zensical/zensical-0.1.8-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
-	sha256sums_aarch64 = f15fe726fd24910142ec4b98e6087ecb75f32cacf7e02a81e6e5e28de44170cb
+	source_x86_64 = https://files.pythonhosted.org/packages/cp311/z/zensical/zensical-0.1.9-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+	sha256sums_x86_64 = ea82863a5de3021f69a8b15cb3178afde47fc2deb583958d52a85b9cb38c3938
+	source_aarch64 = https://files.pythonhosted.org/packages/cp311/z/zensical/zensical-0.1.9-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+	sha256sums_aarch64 = 8864e23ff7ef0183d48d7ab65b69154fd8ddff30ac45e994113381202e93f6b5
 
 pkgname = zensical-bin
