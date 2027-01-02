@@ -2,9 +2,9 @@
 # Installs the prebuilt soroi-chat binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-chat-bin
 _app=soroi-chat
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Chat: channels and direct messages of your Soroi workspace, live in a native window (prebuilt binary)"
+pkgdesc="Chat: personal chats and channels of all your Soroi workspaces, live in a native window (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
@@ -15,7 +15,7 @@ provides=('soroi-chat')
 conflicts=('soroi-chat')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('d32c35583706d8bc409909dd04aa445da3707ad447e1b6300351d11f1e87492f')
+sha256sums_x86_64=('f35955866172d23d388ea58cfc49b9e01eb4bf26d92b8dbf4692ad9324f56348')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
