@@ -5,7 +5,7 @@
 
 pkgname=seerr
 pkgver=3.5.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Request management and media discovery tool for the Plex ecosystem'
 arch=(x86_64 aarch64)
 url='https://github.com/seerr-team/seerr'
@@ -62,6 +62,7 @@ build() {
   export CYPRESS_INSTALL_BINARY=0
   # See: https://aur.archlinux.org/packages/jellyseerr#comment-998270
   export SHARP_IGNORE_GLOBAL_LIBVIPS=1
+  export CI=1
   export COMMIT_TAG=${pkgver}
   pnpm build
   pnpm prune --prod --ignore-scripts
