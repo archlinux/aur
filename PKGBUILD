@@ -1,7 +1,7 @@
 
   pkgname=ferrumpix-bin
-  pkgver=1.0.9
-  pkgrel=2
+  pkgver=1.0.10
+  pkgrel=1
   pkgdesc='A powerful image editor with layers, RAW processing, image viewing and photo gallery features'
   arch=('x86_64')
   url='https://github.com/Bitpainter75/FerrumPix'
@@ -20,7 +20,7 @@
           "io.github.Bitpainter75.FerrumPix.desktop"
           "io.github.Bitpainter75.FerrumPix.png")
   noextract=("FerrumPix-${pkgver}-${pkgrel}-linux-x64.zip")
-sha256sums=('48fe1777dbf28fbf0a7af082bd20069d41358953cf56b100395384f68e6ab1c9'
+sha256sums=('fd841bf4373999042ba194bdc1f24488c7c4a392721d7f9d9530615627964e9e'
             '652900c1b3d0442d543be326fc6484b3f8a0eb24e4fbf864233f48bcc6ac24e0'
             '27b9941afcef5738a56f6bd520ab88b9407754c766f5338d67375063510e7b1c')
 
