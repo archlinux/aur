@@ -1,6 +1,6 @@
 pkgbase = pipelock-bin
 	pkgdesc = Firewall for AI agents covering MCP security and network egress
-	pkgver = 3.9.0
+	pkgver = 3.10.0
 	pkgrel = 1
 	url = https://github.com/pipelab-org/pipelock
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = pipelock-bin
 	provides = pipelock
 	conflicts = pipelock
 	options = !debug
-	source_x86_64 = pipelock-bin-3.9.0-x86_64.tar.gz::https://github.com/pipelab-org/pipelock/releases/download/v3.9.0/pipelock_3.9.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 44b9651a8a26f3b1a488959d9168644cdc0b0d18b5efd509e4db4f6ca983b31c
-	source_aarch64 = pipelock-bin-3.9.0-aarch64.tar.gz::https://github.com/pipelab-org/pipelock/releases/download/v3.9.0/pipelock_3.9.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4177ed8bcec9199383c933abc09aef23ef4944e213ad3105dc65f04e62e0e5c1
+	source_x86_64 = pipelock-bin-3.10.0-x86_64.tar.gz::https://github.com/pipelab-org/pipelock/releases/download/v3.10.0/pipelock_3.10.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = a1c650ede58cc876b8ea1a0178c615de586498b515f5b5d6bf8937cc9ff2d85c
+	source_aarch64 = pipelock-bin-3.10.0-aarch64.tar.gz::https://github.com/pipelab-org/pipelock/releases/download/v3.10.0/pipelock_3.10.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 58d2667baf21e31f22073c4ec1d145589e14faea7249196faea63ec92346f868
 
 pkgname = pipelock-bin
