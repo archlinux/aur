@@ -1,12 +1,14 @@
 post_install() {
   cat <<'EOF'
-==> wlq installed.
+==> wlq installed (wlqd daemon + wlq client).
   Server (Omarchy / Hyprland host):
     systemctl --user enable --now wlq.service
     sudo ufw allow 4433/udp
 
   Client (remote laptop / desktop):
-    wlq-connect user@your-omarchy
+    wlq user@your-omarchy            # native X11/Wayland client
+    wlq --web user@your-omarchy      # tunnel & open embedded browser client
+    wlq --host host --key ~/.ssh/id_ed25519
 
   Controls:
     Mod+f / F11           Toggle fullscreen (locks all keys only while fullscreen)
@@ -14,7 +16,7 @@ post_install() {
     Ctrl+Shift+Esc        Instant exit fullscreen and unlock input
     Ctrl+Shift+Q          Close window (when windowed)
 
-  Managed cloud desktop option: wlq-connect --cloud
+  Managed cloud desktop option: wlq --cloud
 EOF
 }
 
