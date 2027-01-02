@@ -1,6 +1,6 @@
 pkgbase = vize-bin
 	pkgdesc = Fast Vue.js toolchain
-	pkgver = 1.0.0alpha.4
+	pkgver = 1.0.0alpha.5
 	pkgrel = 1
 	url = https://github.com/ubugeeei-prod/vize
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = vize-bin
 	provides = vize
 	conflicts = vize
 	options = !debug
-	source = vize-bin-1.0.0alpha.4-LICENSE::https://raw.githubusercontent.com/ubugeeei-prod/vize/v1.0.0-alpha.4/LICENSE
+	source = vize-bin-1.0.0alpha.5-LICENSE::https://raw.githubusercontent.com/ubugeeei-prod/vize/v1.0.0-alpha.5/LICENSE
 	sha256sums = 4e599bb8d73f48717952dab7ac683101cb21cb0584ab7bb3b851d80be82d726f
-	source_x86_64 = vize-bin-1.0.0alpha.4-x86_64.tar.gz::https://github.com/ubugeeei-prod/vize/releases/download/v1.0.0-alpha.4/vize-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 9c03b2931bf5f831ae9c78d480fe5dd4539a21ef6b10ef54fabd1ea53467e32c
-	source_aarch64 = vize-bin-1.0.0alpha.4-aarch64.tar.gz::https://github.com/ubugeeei-prod/vize/releases/download/v1.0.0-alpha.4/vize-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 23f17beb8605e59a6f1d6561dc0629c31f7df6f029e937f2aba4476d0534852b
+	source_x86_64 = vize-bin-1.0.0alpha.5-x86_64.tar.gz::https://github.com/ubugeeei-prod/vize/releases/download/v1.0.0-alpha.5/vize-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = bec736a7b19cec68b06deff00498efa98ad79c11a41b5ec16f94170bdf3b2238
+	source_aarch64 = vize-bin-1.0.0alpha.5-aarch64.tar.gz::https://github.com/ubugeeei-prod/vize/releases/download/v1.0.0-alpha.5/vize-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 072924310443a4e237d0f4adde0a769e7291c9bcd902789cf22854f6ce78c0f6
 
 pkgname = vize-bin
