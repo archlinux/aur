@@ -1,6 +1,6 @@
 pkgbase = plim-bin
 	pkgdesc = A minimal, single-purpose command-line audio player
-	pkgver = 0.5.4
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/pglockner/plim
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = plim-bin
 	provides = plim
 	conflicts = plim
 	options = !strip
-	source_x86_64 = plim-x86_64-0.5.4.tgz::https://github.com/pglockner/plim/releases/download/v0.5.4/plim-v0.5.4-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ba843057e08ce474ce48ab8a13a52ffac293456cefa909801b7a9628f8428b68
-	source_aarch64 = plim-aarch64-0.5.4.tgz::https://github.com/pglockner/plim/releases/download/v0.5.4/plim-v0.5.4-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 128b95f7c1b7635d9ab6e55e18dbe4de42d9a81885250c46b6ae80b2ec164a93
+	source_x86_64 = plim-x86_64-0.6.0.tgz::https://github.com/pglockner/plim/releases/download/v0.6.0/plim-v0.6.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9debd6112a6544bab53b2a2cdf70b6d26d627733f614ffaee09dd5bc2fb2e471
+	source_aarch64 = plim-aarch64-0.6.0.tgz::https://github.com/pglockner/plim/releases/download/v0.6.0/plim-v0.6.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 806dc736ee7b77ffab2cf0e5c3dd9a866faac13ab26f45260262ab3501c1ab4c
 
 pkgname = plim-bin

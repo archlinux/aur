@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A minimal, single-purpose command-line audio player"
 
-pkgver=0.5.4
+pkgver=0.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ba843057e08ce474ce48ab8a13a52ffac293456cefa909801b7a9628f8428b68')
-sha256sums_aarch64=('128b95f7c1b7635d9ab6e55e18dbe4de42d9a81885250c46b6ae80b2ec164a93')
+sha256sums_x86_64=('9debd6112a6544bab53b2a2cdf70b6d26d627733f614ffaee09dd5bc2fb2e471')
+sha256sums_aarch64=('806dc736ee7b77ffab2cf0e5c3dd9a866faac13ab26f45260262ab3501c1ab4c')
 
 
 
