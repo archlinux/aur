@@ -1,6 +1,6 @@
 pkgbase = sonic-win
 	pkgdesc = An easy to use, but flexible, X Window Manager
-	pkgver = 6.8.0.2
+	pkgver = 6.8.4.1
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-win
 	install = sonic-win.install
@@ -42,7 +42,9 @@ pkgbase = sonic-win
 	depends = sonic-frameworks-data-models
 	depends = sonic-frameworks-gui-addons
 	depends = sonic-frameworks-internationalization
+	depends = sonic-frameworks-ipc
 	depends = sonic-frameworks-keybind
+	depends = sonic-frameworks-logging
 	depends = sonic-frameworks-notifications
 	depends = sonic-frameworks-package
 	depends = sonic-frameworks-qml-bridge
@@ -64,7 +66,7 @@ pkgbase = sonic-win
 	depends = xcb-util-wm
 	provides = kwin-x11
 	conflicts = kwin-x11
-	source = sonic-win-6.8.0.2.tar.gz::https://github.com/Sonic-DE/sonic-win/archive/refs/tags/6.8.0.2.tar.gz
-	sha256sums = fcd4d0165b415a0e47e664d8d227967c8c5726bbee37c2716eedd2228651a8e8
+	source = sonic-win-6.8.4.1.tar.gz::https://github.com/Sonic-DE/sonic-win/archive/refs/tags/6.8.4.1.tar.gz
+	sha256sums = 9ec33e80bba6b5bd5180be2f616ce68ce3d6abfe6a031df19995af0a5b41325c
 
 pkgname = sonic-win
