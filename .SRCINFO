@@ -1,0 +1,17 @@
+pkgbase = degenview-bin
+	pkgdesc = TradingView alternative with Pine Script & MT5 Support (release candidate binary, x86_64)
+	pkgver = v.6.0.rc.64
+	pkgrel = 1
+	url = https://degenview.app/download/
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	license = OFL-1.1-no-RFN
+	depends = gtk3
+	provides = degenview={$pkgver}
+	conflicts = degenview
+	options = !lto
+	options = !strip
+	source = https://github.com/degenview/degenview/releases/download/v0.6.0-rc.64/DegenView-v0.6.0-rc.64-linux-x64.tar.gz
+	sha256sums = a90698ad19df549fc09c4de164c380b064174b7f0f7606ad7ac831b9104e10b8
+
+pkgname = degenview-bin
