@@ -4,8 +4,8 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-screen
-pkgver=6.8.0
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='SonicDE screen management software'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-screen'
@@ -30,7 +30,6 @@ depends=(
 	'sonic-frameworks-svg'
 	'sonic-frameworks-windowsystem'
 	'sonic-interface-libraries'
-	'sonic-plasma5-support-library'
 	'sonic-screen-library'
 )
 makedepends=('sonic-frameworks-cmake-modules')
@@ -38,7 +37,7 @@ provides=('kscreen')
 conflicts=('kscreen')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('18b84570b7a1d40e43a0f2f91887814e14328a0f1a200b8d799aca56d10baefe')
+sha256sums=('cc2d818785d7520197bf430b8a97ae71f354fb74daa008d4b6eec907929104c6')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

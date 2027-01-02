@@ -1,7 +1,7 @@
 pkgbase = sonic-screen
 	pkgdesc = SonicDE screen management software
-	pkgver = 6.8.0
-	pkgrel = 2
+	pkgver = 6.8.4
+	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-screen
 	arch = x86_64
 	groups = sonicde
@@ -26,11 +26,10 @@ pkgbase = sonic-screen
 	depends = sonic-frameworks-svg
 	depends = sonic-frameworks-windowsystem
 	depends = sonic-interface-libraries
-	depends = sonic-plasma5-support-library
 	depends = sonic-screen-library
 	provides = kscreen
 	conflicts = kscreen
-	source = sonic-screen-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-screen/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = 18b84570b7a1d40e43a0f2f91887814e14328a0f1a200b8d799aca56d10baefe
+	source = sonic-screen-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-screen/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = cc2d818785d7520197bf430b8a97ae71f354fb74daa008d4b6eec907929104c6
 
 pkgname = sonic-screen
