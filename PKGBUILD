@@ -1,7 +1,7 @@
 # Maintainer: wingsummer <wing-summer@qq.com>
 
 pkgname=winghexexplorer2
-pkgver=3.0.0
+pkgver=3.1.0
 pkgrel=1
 pkgdesc='一个自由强大跨平台的十六进制编辑器 / A free, powerful, cross-platform hex editor'
 arch=(x86_64 aarch64 riscv64)
@@ -18,7 +18,16 @@ options=(!strip)
 
 prepare() {
     cd "$srcdir/WingHexExplorer2"
-    git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive
+    sed -i 's|git@github.com:|https://github.com/|g' .gitmodules
+    git submodule sync
+    git submodule update --init
+    git submodule foreach --recursive "
+        if [ -f .gitmodules ]; then
+            sed -i 's|git@github.com:|https://github.com/|g' .gitmodules
+            git submodule sync
+        fi
+    "
+    git submodule update --init --recursive
     if [[ $CARCH == riscv64 ]]; then
         # The generator's bundled libclang has no RISC-V wheel.
         python -m venv "$srcdir/codegen"
