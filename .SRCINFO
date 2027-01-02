@@ -1,6 +1,6 @@
 pkgbase = sunshine-beta-bin
 	pkgdesc = A self-hosted game stream host for Moonlight
-	pkgver = 2027.101.220041
+	pkgver = 2027.102.154328
 	pkgrel = 1
 	url = https://app.lizardbyte.dev
 	install = sunshine-beta-bin.install
@@ -47,10 +47,10 @@ pkgbase = sunshine-beta-bin
 	conflicts = sunshine-git
 	conflicts = sunshine-bin
 	replaces = sunshine-bin
-	source = sunshine-beta-bin-2027.101.220041.pkg.tar.zst::https://github.com/SunshineStream/Sunshine/releases/download/v2027.101.220041/sunshine-2027.101.220041-1-x86_64.pkg.tar.zst
+	source = sunshine-beta-bin-2027.102.154328.pkg.tar.zst::https://github.com/SunshineStream/Sunshine/releases/download/v2027.102.154328/sunshine-2027.102.154328-1-x86_64.pkg.tar.zst
 	source = sunshine-capabilities.hook
 	source = sunshine-beta-bin.install
-	sha256sums = 58973dd788097987e03dd5cf5589ff8ca53a29f504f40647b0fe342abad1ace2
+	sha256sums = a7b69804a3335856648b0a56efc2596ccc3b9a9b9829ce72924dd4e8d680849b
 	sha256sums = f0ec806b7922e48bb7127046cf4b72f907220fb5ad136b72cdb1af3239c3a963
 	sha256sums = 7d135a13d5690569080ab7eb5553580cc6bd115586f6a0d4bb7324a3a22c87d9
 
