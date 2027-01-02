@@ -1,6 +1,6 @@
 pkgbase = iphone-control
 	pkgdesc = Controls iPhones and iPads over USB or Wi-Fi
-	pkgver = 0.6.3
+	pkgver = 0.6.4
 	pkgrel = 1
 	url = https://github.com/Derrors/iphone-control
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = iphone-control
 	conflicts = iphone-control-bin
 	options = !debug
 	options = !lto
-	source = https://github.com/Derrors/iphone-control/archive/refs/tags/v0.6.3.tar.gz
-	sha256sums = 2e78a63d577856e516e76aa2d16cc9c9defe56ad9a56981002c98ee0afaea009
+	source = https://github.com/Derrors/iphone-control/archive/refs/tags/v0.6.4.tar.gz
+	sha256sums = fdd29decdb26174244e26d3322ecd84644b5b6bccf3664df1fcd0e3e924c63ba
 
 pkgname = iphone-control
