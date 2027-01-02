@@ -1,6 +1,6 @@
 pkgbase = sonic-workspace-wallpapers
 	pkgdesc = Additional wallpapers for the Sonic Workspace
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-workspace-wallpapers
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = sonic-workspace-wallpapers
 	makedepends = qt6-base
 	makedepends = sonic-frameworks-cmake-modules
 	options = !debug
-	source = sonic-workspace-wallpapers-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-workspace-wallpapers/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = 43d598d82b51fb6fec062ee4576a7582302381008fff4ecaf2ba31f1f4657981
+	source = sonic-workspace-wallpapers-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-workspace-wallpapers/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = b904444ec93c6831502836698f0d74c470216045038c3910ea7fae4da9279454
 
 pkgname = sonic-workspace-wallpapers

@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-workspace-wallpapers
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Additional wallpapers for the Sonic Workspace'
 arch=('any')
@@ -17,7 +17,7 @@ makedepends=(
 options=('!debug')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('43d598d82b51fb6fec062ee4576a7582302381008fff4ecaf2ba31f1f4657981')
+sha256sums=('b904444ec93c6831502836698f0d74c470216045038c3910ea7fae4da9279454')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
