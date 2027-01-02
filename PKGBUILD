@@ -6,7 +6,7 @@
 # optional sudo approval service (docs/sudo-approver.md).
 # pacman updates them: they are built without the tag direct_download.
 pkgname=workfort
-pkgver=0.197.0
+pkgver=0.197.1
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -29,14 +29,16 @@ depends=('webkit2gtk-4.1' 'gtk3' 'libsoup3' 'glib2' 'cairo' 'pango'
 optdepends=('xdg-utils: open sign-in in the default browser'
             'libnotify: desktop notification daemon client'
             'sudo: approve the root commands of agents from the desktop')
-makedepends=('go' 'nodejs' 'pnpm' 'pkg-config')
+# go: the version in go/scope/go.mod (check:aur-go-version), with the epoch of Arch's
+# package. GOTOOLCHAIN=local below can't fetch a newer one.
+makedepends=('go>=2:1.27.5' 'nodejs' 'pnpm' 'pkg-config')
 # makepkg's default lto option adds -flto=auto to CFLAGS, which breaks the C code
 # in Go packages.
 options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bc04500d90e2000ed7d6edebfc4989a5306af4f09176dbaa2e9efaf24f813e07')
+sha256sums=('6e60c94aeee7eb1077c8f768487021fb9be87bb774ca1fec8b0c713fcd5c0748')
 
 # User tool managers (mise) put shims ahead of /usr/bin, which would build with
 # other versions, or fail on config files they don't trust. Build with the Arch
