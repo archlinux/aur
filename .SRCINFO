@@ -1,0 +1,16 @@
+pkgbase = vectorfrost-terminator
+	pkgdesc = Dark Terminator color profile with a single interactive Zsh pane
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://github.com/obriante/VectorFrost-Terminator
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = python
+	checkdepends = python-configobj
+	depends = terminator
+	depends = zsh
+	depends = adwaita-fonts
+	source = https://github.com/obriante/VectorFrost-Terminator/releases/download/v1.0.2/VectorFrost-Terminator-1.0.2.tar.gz
+	sha256sums = 374ac477d796c47033e30bdc20b20243f8bfa6c308954487d9afd7385876bd85
+
+pkgname = vectorfrost-terminator
