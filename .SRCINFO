@@ -1,12 +1,13 @@
 pkgbase = gt4-rspec-bin
 	pkgdesc = GT4 R-Spec (formerly GT4 SpecII Revisited): native reimplementation of Gran Turismo 4 Spec II, using your own disc image
-	pkgver = 1.2.0rc1
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/sxdot/GT4-SpecII-Revisited
 	arch = x86_64
 	license = MIT
 	depends = glibc
 	depends = gcc-libs
+	depends = curl
 	depends = zlib
 	depends = hicolor-icon-theme
 	depends = vulkan-icd-loader
@@ -29,7 +30,7 @@ pkgbase = gt4-rspec-bin
 	replaces = gt4-specii-revisited-bin
 	options = !strip
 	options = !debug
-	source = gt4-rspec-bin-1.2.0rc1-x86_64.tar.gz::https://github.com/sxdot/GT4-SpecII-Revisited/releases/download/v1.2.0-rc1/gt4-r-spec-linux-x86_64.tar.gz
-	sha256sums = 0d9cbbdd08537f394ccd28e8ae095454ec31ac718e5df862aca678768cdc0c79
+	source = gt4-rspec-bin-1.3.0-x86_64.tar.gz::https://github.com/sxdot/GT4-SpecII-Revisited/releases/download/v1.3.0/gt4-r-spec-linux-x86_64.tar.gz
+	sha256sums = 37d358b9315c5e7fcefe9ba5b94fb196a0b540fd482a568b21eb47e4db898d61
 
 pkgname = gt4-rspec-bin
