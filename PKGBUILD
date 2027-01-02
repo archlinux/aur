@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=openscience-bin
-pkgver=2.0.157
+pkgver=2.0.158
 pkgrel=1
 pkgdesc="The open-source AI workbench for scientific research"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/synthet
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/openscience-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/openscience-linux-arm64.tar.gz")
 sha256sums=('d8ac5e917b2099e5cbe2999f297b56e2cc946e545f39aebc1e1aa91dd5cb0e9f')
-sha256sums_x86_64=('17a2849e498beea8510c964906abc489a90e56c1a207bce8d47714657436409c')
-sha256sums_aarch64=('898cc259fe42520d38e0b9cbb2515e9701d8e9d3995e83e23c2db4d7cd6bc473')
+sha256sums_x86_64=('02de546d8b65d48bf233c9f5343bd52586657dafde9fcfa152af7fb69ea72cc1')
+sha256sums_aarch64=('99850a16cd81986dc4fd2313dc0f328e80a4d657c757179755e9b8ea7ab6de85')
 
 package() {
   install -Dm755 "openscience" "${pkgdir}/usr/bin/openscience"
