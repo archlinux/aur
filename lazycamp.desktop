@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=lazycamp
+Comment=lazygit-style keyboard terminal UI for Basecamp 5
+Exec=lazycamp
+Icon=lazycamp
+Terminal=true
+Type=Application
+Categories=Office;ProjectManagement;
+StartupNotify=false
