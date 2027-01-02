@@ -1,7 +1,7 @@
 # Maintainer: Felix Weilbach <fweilbach@proton.me>
 pkgname=puppetxr-bin
 _pkgname=puppetxr
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='OpenXR simulator runtime: simulated headset and controllers driven by keyboard and mouse (prebuilt)'
 arch=('x86_64')
@@ -24,7 +24,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 install=$_pkgname.install
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('8bf8646e84fb09d86b0f27409a2a8bf881dd0a13b126b1f542338fec631246a0')
+sha256sums=('24b0ac5785365364bf16fb96862755fb448d56f4183d97a80ab6dd8449111ed9')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x86_64"
