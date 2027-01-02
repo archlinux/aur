@@ -1,7 +1,7 @@
 pkgbase = sonic-polkit
 	pkgdesc = A library that allows developers to access PolicyKit API with a nice Qt-style API
 	pkgver = 0.201.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Sonic-DE/sonic-polkit
 	arch = x86_64
 	groups = sonicde

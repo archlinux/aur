@@ -5,7 +5,7 @@
 
 pkgname=sonic-polkit
 pkgver=0.201.2
-pkgrel=1
+pkgrel=2
 pkgdesc='A library that allows developers to access PolicyKit API with a nice Qt-style API'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-polkit'
