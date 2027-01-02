@@ -1,6 +1,6 @@
 # Maintainer: Sasha Marie te Rehorst <sasha.marieterehorst@gmail.com>
 pkgname=opencode-desktop-git
-pkgver=2.7.0.dev.r7242.ga3597c4
+pkgver=2.7.0.dev.r7243.gae03b65
 pkgrel=1
 upstream_base='2.7.0'
 pkgdesc='OpenCode desktop client (dev branch)'
