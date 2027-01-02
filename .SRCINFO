@@ -1,6 +1,6 @@
 pkgbase = nmlinux
 	pkgdesc = A unified network toolkit for Linux and macOS — SSH, WinRM, topology, 29 modules
-	pkgver = 1.7.15
+	pkgver = 1.7.17
 	pkgrel = 1
 	url = https://github.com/thongor77/nmlinux
 	arch = any
@@ -29,7 +29,7 @@ pkgbase = nmlinux
 	optdepends = openssl: TLS Inspector certificate chain
 	optdepends = avahi: Topology — mDNS device type detection (printers, phones, NAS…)
 	optdepends = iperf3: Speed Test — LAN tab
-	source = https://github.com/thongor77/nmlinux/archive/refs/tags/v1.7.15.tar.gz
-	sha256sums = 67dbe16be10298b755dd546c427f4b4f426e75e50956786a415b8b3799fb9272
+	source = https://github.com/thongor77/nmlinux/archive/refs/tags/v1.7.17.tar.gz
+	sha256sums = 71bf470004b2f990127b9e2cab98967a4a1778933ee1df05a882c43ec1ebd542
 
 pkgname = nmlinux

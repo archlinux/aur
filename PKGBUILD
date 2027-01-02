@@ -1,6 +1,6 @@
 # Maintainer: thongor77 <magetriste@proton.me>
 pkgname=nmlinux
-pkgver=1.7.15
+pkgver=1.7.17
 pkgrel=1
 pkgdesc="A unified network toolkit for Linux and macOS — SSH, WinRM, topology, 29 modules"
 arch=('any')
@@ -33,7 +33,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-hatchling')
 source=("https://github.com/thongor77/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('67dbe16be10298b755dd546c427f4b4f426e75e50956786a415b8b3799fb9272')
+sha256sums=('71bf470004b2f990127b9e2cab98967a4a1778933ee1df05a882c43ec1ebd542')
 
 build() {
     cd "${pkgname}-${pkgver}"
