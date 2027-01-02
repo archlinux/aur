@@ -1,5 +1,5 @@
 pkgbase = hyprseat-git
-	pkgver = 1.0.0beta.1.r13.gcb347fb
+	pkgver = 1.0.0beta.1.r18.gda331c3
 	pkgrel = 1
 	url = https://github.com/hyprseat/hyprseat
 	arch = x86_64
@@ -68,7 +68,7 @@ pkgbase = hyprseat-git
 pkgname = hyprseat-git
 	pkgdesc = Seats on one computer: lend a monitor and a keyboard from your Hyprland desktop to another user (main branch)
 	install = hyprseat.install
-	depends = hyprseat-compositor-git=1.0.0beta.1.r13.gcb347fb
+	depends = hyprseat-compositor-git>=1.0.0beta.1.r18.gda331c3
 	depends = cairo
 	depends = glib2
 	depends = glibc

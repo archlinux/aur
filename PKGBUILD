@@ -6,7 +6,7 @@
 
 pkgbase=hyprseat-git
 pkgname=(hyprseat-git hyprseat-compositor-git)
-pkgver=1.0.0beta.1.r13.gcb347fb
+pkgver=1.0.0beta.1.r18.gda331c3
 pkgrel=1
 _hyprland=0.57.2
 _aquamarine=0.16.0
@@ -80,7 +80,8 @@ package_hyprseat-git() {
 	pkgdesc='Seats on one computer: lend a monitor and a keyboard from your Hyprland desktop to another user (main branch)'
 	provides=("hyprseat=${pkgver%%.r*}")
 	conflicts=(hyprseat)
-	depends=("hyprseat-compositor-git=$pkgver" cairo glib2 glibc hicolor-icon-theme libbpf libbpf.so libgcc libnotify pam pango pipewire pipewire-pulse polkit quickshell
+	# not "=": yay installs the compositor first, by itself, and pacman would refuse it
+	depends=("hyprseat-compositor-git>=$pkgver" cairo glib2 glibc hicolor-icon-theme libbpf libbpf.so libgcc libnotify pam pango pipewire pipewire-pulse polkit quickshell
 	         sddm systemd ttf-material-symbols-variable wayland wireplumber)
 	optdepends=('hyprlock: hyprseat lock at a seat'
 	            'cryptsetup: unlock encrypted sticks'
