@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-feeds
 	pkgdesc = RSS/Atom parser library
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-feeds
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = sonic-frameworks-feeds
 	depends = sonic-frameworks-text-codec
 	provides = syndication
 	conflicts = syndication
-	source = sonic-frameworks-feeds-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-feeds/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = ff56f827104d0c05f037f8b55123791c4c70fa65785dfcff7256f75a6bdde443
+	source = sonic-frameworks-feeds-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-feeds/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = ad67bbb7b74b066b31185e3c263f677b96eefffbb4ba6c70d0a0ce03224c779b
 
 pkgname = sonic-frameworks-feeds

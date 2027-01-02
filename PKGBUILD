@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-feeds
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='RSS/Atom parser library'
 arch=('x86_64')
@@ -27,7 +27,7 @@ provides=('syndication')
 conflicts=('syndication')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('ff56f827104d0c05f037f8b55123791c4c70fa65785dfcff7256f75a6bdde443')
+sha256sums=('ad67bbb7b74b066b31185e3c263f677b96eefffbb4ba6c70d0a0ce03224c779b')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
