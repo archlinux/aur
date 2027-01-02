@@ -1,0 +1,22 @@
+pkgbase = bruh-bin
+	pkgdesc = A coding agent: terminal UI, web UI, script mode and MCP, for many model providers
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/birdayz/bruh
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	optdepends = firefox: the browser tool
+	optdepends = ripgrep: fast search from the shell tool
+	optdepends = git: repository-aware features and code review
+	provides = bruh
+	conflicts = bruh
+	conflicts = bruh-git
+	options = !strip
+	options = !debug
+	source_x86_64 = bruh-0.1.0-linux-amd64.tar.gz::https://github.com/birdayz/bruh/releases/download/v0.1.0/bruh_v0.1.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 6e5fa9134ef714c1bf129b3d5575212dc1411906eb5df02043311a674c86dc12
+	source_aarch64 = bruh-0.1.0-linux-arm64.tar.gz::https://github.com/birdayz/bruh/releases/download/v0.1.0/bruh_v0.1.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = e543141e04bab13ed32289916deebae317469757d6283d90eae52263a64dbd58
+
+pkgname = bruh-bin
