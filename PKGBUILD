@@ -2,7 +2,7 @@
 
 _pkgname=joplin
 pkgname=${_pkgname}-bin
-pkgver=3.7.27
+pkgver=3.7.28
 pkgrel=1
 pkgdesc="Note Taking App. Debian Package."
 arch=('x86_64')
@@ -25,4 +25,4 @@ package() {
     ln -s "/opt/Joplin/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 }
 
-sha256sums_x86_64=('10738ea27c45ab2fb5d5ddb9ce7bfbc548f95b735dfa85476f6c3a4bd6419a8b')
+sha256sums_x86_64=('26dd28787b0750586cb7ea11a8af8970d69fb60b089315ae36f3a79ab43ab7ae')
