@@ -1,6 +1,6 @@
 pkgbase = maia-bin
 	pkgdesc = Fast, keyboard-first file manager with split panels, tabs, previews and git support
-	pkgver = 0.8.8
+	pkgver = 0.8.9
 	pkgrel = 1
 	url = https://github.com/yappologistic/Maia
 	arch = x86_64
@@ -27,10 +27,10 @@ pkgbase = maia-bin
 	optdepends = libreoffice-fresh: Office document previews
 	provides = maia
 	conflicts = maia
-	noextract = maia-0.8.8-1-x86_64.pkg.tar.zst
+	noextract = maia-0.8.9-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = maia-0.8.8-1-x86_64.pkg.tar.zst::https://github.com/yappologistic/Maia/releases/download/v0.8.8/maia-0.8.8-1-x86_64.pkg.tar.zst
-	sha256sums = 5ebff93f44808f5670e7f6474fe979c90fa15f416fb8c4c3c2ffb17c84c6a08c
+	source = maia-0.8.9-1-x86_64.pkg.tar.zst::https://github.com/yappologistic/Maia/releases/download/v0.8.9/maia-0.8.9-1-x86_64.pkg.tar.zst
+	sha256sums = 1b15fa3595e0ff6fdb22b785b6a2ff88ffbf123524b3855d814570af2ca4658c
 
 pkgname = maia-bin
