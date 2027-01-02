@@ -1,5 +1,5 @@
 diff --git a/tools/start.py b/tools/start.py
-index 5920195..9ef6a94 100644
+index 947d18f..837925f 100644
 --- a/tools/start.py
 +++ b/tools/start.py
 @@ -1,9 +1,9 @@
@@ -27,16 +27,16 @@ index 5920195..9ef6a94 100644
  # Only nicer names for the log. A model that is not listed here works too.
  MODELS = {"nemochonk": "NemoChonk Nano 95B MXFP4_MOE", "qwen4": "Qwen4 35B-A3B UD-Q8_K_XL", "qwen4-4bit": "Qwen4 35B-A3B UD-Q4_K_XL", "qwen4-3bit": "Qwen4 35B-A3B UD-Q3_K_XL", "qwen4-unbound": "Qwen4 35B-A3B Unbound v2.0 Q4_K_M-Paired",
            "muse": "Muse Glimmer 1.5 30B Q4_K_M", "muse-int4": "Muse Glimmer 1.5 30B INT4", "muse-3bit": "Muse Glimmer 1.5 30B GSQ-RCO IQ3_XXS",
-@@ -56,7 +57,7 @@ def chosen(name, given):
+@@ -57,7 +58,7 @@ def chosen(name, given):
      """The options from settings.json, without those on the command line. Only known names and plain values get through."""
      have = {x.split("=")[0] for x in given}
      try:
 -        with open(os.path.join(ROOT, "settings.json"), encoding="utf-8-sig") as f: mine = json.load(f).get(name) or {}
 +        with open(os.path.join(HOME, "settings.json"), encoding="utf-8-sig") as f: mine = json.load(f).get(name) or {}
-         return [x for o, v in mine.items() if o in KNOWN and "--" + o not in have and re.fullmatch(r"\w[\w.-]*(,\w[\w.-]*)*" if o == "hosts" else r"[\w.]+", str(v)) and (o != "kv-window" or mine.get("kv-spill")) for x in ("--" + o, str(v))]
+         return [x for o, v in mine.items() if o in KNOWN and "--" + o not in have and re.fullmatch({"hosts": r"\w[\w.-]*(,\w[\w.-]*)*", "lora": r"\w[\w.-]*"}.get(o, r"[\w.]+"), str(v)) and (o not in NEEDS or mine.get(NEEDS[o])) for x in ("--" + o, str(v))]
      except FileNotFoundError: return []
      except (OSError, ValueError, AttributeError): say(name, "settings.json cannot be read and is ignored"); return []
-@@ -145,7 +146,7 @@ def start(name, model, given, again):
+@@ -146,7 +147,7 @@ def start(name, model, given, again):
          if os.path.exists(f"{LOGS}/{f}.log"): os.replace(f"{LOGS}/{f}.log", f"{LOGS}/{f}.prev.log")
      say(name, f"starting Pyroclast ({MODELS.get(model, model)}) on http://{host}:{port}/v1" + (f", options: {shown(opts + given)}" if opts or given else ""))
      with open(f"{LOGS}/server.log", "wb") as out, open(f"{LOGS}/engine.log", "wb") as err:  # a session of its own: closing the terminal does not end it
@@ -45,7 +45,7 @@ index 5920195..9ef6a94 100644
      with open(os.open(NOTE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf8") as f: json.dump(dict(pid=p.pid, env=env, name=name, model=model, args=given), f)
      open_page(name, env, line)
      for i in range(300):
-@@ -162,7 +163,7 @@ def start(name, model, given, again):
+@@ -163,7 +164,7 @@ def start(name, model, given, again):
  
  def parse_args():
      """(command, name, model, options for the engine)"""
@@ -54,7 +54,7 @@ index 5920195..9ef6a94 100644
                                   description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
      ap.add_argument("command", choices=("start", "stop", "status", "restart"))
      ap.add_argument("-m", "--model", help="any model name or path the engine accepts")
-@@ -199,4 +200,4 @@ def main():
+@@ -200,4 +201,4 @@ def main():
  
  if __name__ == "__main__":
      try: sys.exit(main())

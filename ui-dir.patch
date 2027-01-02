@@ -1,29 +1,27 @@
 diff --git a/src/ui/mod.rs b/src/ui/mod.rs
-index 1940748..41ac4fc 100644
+index 41a56fb..0f0bd5d 100644
 --- a/src/ui/mod.rs
 +++ b/src/ui/mod.rs
-@@ -200,7 +200,15 @@ fn begin(door: Door, engine: Vec<u16>, api: String, key: Option<Key>, typed: Typ
+@@ -201,7 +201,13 @@ pub fn data() -> Option<PathBuf> { std::env::var_os("PYROCLAST_DATA").filter(|d|
+ fn root() -> Result<PathBuf, String> {
+     if let Some(d) = data() { return Ok(d); }
      let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-     let root = match data() {
-         Some(d) => { std::fs::create_dir_all(&d).map_err(|e| format!("PYROCLAST_DATA={}: {e}", d.display()))?; d }
--        None => exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).or(exe.parent()).unwrap_or(&exe).to_path_buf(),
-+        None => {
-+            let home = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast"));
-+            let root = home
-+                .or_else(|| exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).map(|d| d.to_path_buf()))
-+                .or_else(|| exe.parent().map(|d| d.to_path_buf()))
-+                .unwrap_or_else(|| exe.clone());
-+            let _ = std::fs::create_dir_all(&root);
-+            root
-+        },
-     };
-     let (kept, link) = (Kept::load(&root), connect::Link::load(&root));
-     hub::use_mirror(mirror(&kept)?);
+-    Ok(exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).or(exe.parent()).unwrap_or(&exe).to_path_buf())
++    let home = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".pyroclast"));
++    let root = home
++        .or_else(|| exe.ancestors().find(|d| d.join("pyroclast.ps1").is_file() || d.join("pyroclast.sh").is_file()).map(|d| d.to_path_buf()))
++        .or_else(|| exe.parent().map(|d| d.to_path_buf()))
++        .unwrap_or_else(|| exe.clone());
++    let _ = std::fs::create_dir_all(&root);
++    Ok(root)
+ }
+ /// The key that was saved on the page. A file that is there but cannot be read is an error: without one, everybody would be let in.
+ pub fn saved_key() -> Result<Option<Key>, String> { key_in(&root()?) }
 diff --git a/src/ui/models.rs b/src/ui/models.rs
-index 88ff97e..a957f50 100644
+index 5358635..3f9e826 100644
 --- a/src/ui/models.rs
 +++ b/src/ui/models.rs
-@@ -60,7 +60,11 @@ impl Found {
+@@ -62,7 +62,11 @@ impl Found {
  }
  
  /// The folders `models` that --model NAME looks into: beside the program and beside every folder above it.
