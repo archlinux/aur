@@ -17,7 +17,7 @@ depends=(
   lib32-libsodium
   lib32-libpgm
   lib32-gcc-libs
-  zeromq
+  "zeromq>=$pkgver"
 )
 makedepends=(
   git
