@@ -4,15 +4,14 @@
 : "${USE_SYSTEMD:=1}"
 
 pkgname=sonic-tv-interface
-pkgver=6.8.0
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='SonicDE interface for TVs'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-tv-interface'
 license=('GPL-2.0-or-later')
 depends=(
 	'glibc'
-	'kdeconnect'
 	'libcec'
 	'libgcc'
 	'libstdc++'
@@ -25,6 +24,7 @@ depends=(
 	'sdl3'
 	'sh'
 	'sonic-activities'
+	'sonic-connect'
 	'sonic-file-search-ui'
 	'sonic-frameworks-app-info'
 	'sonic-frameworks-bluetooth'
@@ -47,7 +47,9 @@ depends=(
 	'sonic-frameworks-svg'
 	'sonic-frameworks-windowsystem'
 	'sonic-interface-libraries'
+	'sonic-keyboard'
 	'sonic-screen-library'
+	'sonic-silver'
 	'sonic-workspace'
 )
 makedepends=('sonic-frameworks-cmake-modules')
@@ -60,7 +62,7 @@ provides=('plasma-bigscreen')
 conflicts=('plasma-bigscreen')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('143091666dba8d26ec286b43b8cc7fb469a744e9bab6bc81f785b1d9feb6b69d')
+sha256sums=('33a48ea89433bfbe38766c678e5392aae0d0ac0c77f0a99b4eadcd489eb104d1')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
