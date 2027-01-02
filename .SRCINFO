@@ -1,6 +1,6 @@
 pkgbase = deskstream
 	pkgdesc = Share your screen to a browser at a high frame rate, through your own server
-	pkgver = 0.1.32
+	pkgver = 0.1.33
 	pkgrel = 1
 	url = https://github.com/GhaziAlibi/Deskstream
 	arch = x86_64
@@ -20,14 +20,14 @@ pkgbase = deskstream
 	depends = libxkbcommon-x11
 	depends = opus
 	depends = pipewire
-	depends = sdl3
 	depends = wayland
 	optdepends = xdg-desktop-portal: capture the screen on Wayland, with the backend of your desktop
 	optdepends = xdg-utils: open another machine with "deskstream view", and links from the window
+	optdepends = deskstream-view: watch other computers without a browser
 	optdepends = polkit: share the login screen from the window
 	options = !lto
 	options = !debug
-	source = deskstream-0.1.32.tar.gz::https://github.com/GhaziAlibi/Deskstream/archive/refs/tags/v0.1.32.tar.gz
-	sha256sums = f5a1d819c70a55f4acf6af8a2fc7c6e79cc0dc627dd8bf937f1c96a0f6ae21ee
+	source = deskstream-0.1.33.tar.gz::https://github.com/GhaziAlibi/Deskstream/archive/refs/tags/v0.1.33.tar.gz
+	sha256sums = 9d894af89b253c08499c452124dd0ca415cd9681d4980ee7ea728630f810c8ef
 
 pkgname = deskstream
