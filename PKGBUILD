@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=plays-bin
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='Video and audio player that plays many files at once (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ options=(!strip !debug)
 _release="$url/releases/download/$pkgver"
 source_x86_64=("Plays-$pkgver-linux-x86_64.tar.gz::$_release/Plays-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("Plays-$pkgver-linux-aarch64.tar.gz::$_release/Plays-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('25019e178c01682866a3d11670df65e160c4db198ab7e4790fd8433612eaec2f')
-sha256sums_aarch64=('a1d41dec4434ad11265925cfa11f4ebac5b6c5b462d950988f9ac846ae799d32')
+sha256sums_x86_64=('efc4c9d34f3c20f316b1422f978f44c6b310cf4667d86bf98795b0867bcda783')
+sha256sums_aarch64=('84576ce0f93b0f775150dedc6616680715702974ed5ab38deca145b0b30a47a7')
 
 package() {
   cd "$srcdir/Plays-$pkgver-linux-$CARCH"
