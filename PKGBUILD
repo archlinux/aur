@@ -7,7 +7,7 @@
 # computer that a Fort manages (docs/workfort-device.md).
 # pacman updates them: they are built without the tag direct_download.
 pkgname=workfort
-pkgver=0.207.0
+pkgver=0.208.0
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('12cae9283ac61734153564eb2917e2c06264d0a0cb790e41228385315657408b')
+sha256sums=('3d12511564db149145de52d2ec61288be7c3c849d1bb4661e250899c992363bb')
 
 # User tool managers (mise) put shims ahead of /usr/bin, which would build with
 # other versions, or fail on config files they don't trust. Build with the Arch
