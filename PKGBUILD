@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-silver
-pkgver=6.8.0.1
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Artwork, styles and assets for the Silver visual style for SonicDE'
 arch=('x86_64')
@@ -22,6 +22,7 @@ depends=(
 	'sonic-frameworks-gui-addons'
 	'sonic-frameworks-icon-themes'
 	'sonic-frameworks-internationalization'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-qt-integration'
 	'sonic-frameworks-quick-ui'
 	'sonic-frameworks-settings'
@@ -41,7 +42,7 @@ conflicts=(
 )
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('5d66e71b0de0d3a264f3ca86bafeb99d759a40f13ed7a3531d2cceec7dfbd947')
+sha256sums=('198b243230dd5538211392e1930dba11a2c282783a32ffbfd86a85c83a843498')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
