@@ -2,7 +2,7 @@
 
 pkgname=textadept-gtk3
 _basename=textadept
-pkgver=13.1
+pkgver=13.2
 pkgrel=1
 pkgdesc="Fast, minimalist, and remarkably extensible cross-platform text editor"
 arch=(i686 x86_64 aarch64)
@@ -13,7 +13,7 @@ makedepends=(wget unzip cmake)
 provides=($pkgname)
 conflicts=(${_basename} ${_basename}-gtk2)
 source=("$url/archive/${_basename}_$pkgver.tar.gz")
-sha256sums=('7446ab98f1bec8ae65bfdc6c1c3a46fa0c734dae00a250f62fa0d4589372c6e2')
+sha256sums=('ff404f3121544760eef635e008c458f85a1faed4d10eaaae64a14e268a44288e')
 
 
 build() {
