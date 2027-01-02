@@ -1,6 +1,6 @@
 pkgbase = tsflow-bin
 	pkgdesc = Network flow visualizer for Tailscale
-	pkgver = 1.7.1
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/rajsinghtech/tsflow
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = tsflow-bin
 	provides = tsflow
 	conflicts = tsflow
 	options = !debug
-	source_x86_64 = tsflow-bin-1.7.1-x86_64.tar.gz::https://github.com/rajsinghtech/tsflow/releases/download/v1.7.1/tsflow-v1.7.1-linux-amd64.tar.gz
-	sha256sums_x86_64 = b9fd618d65b8ed630cf87d96db3304b50ee559127f7c51267f207f7a83653ec9
-	source_aarch64 = tsflow-bin-1.7.1-aarch64.tar.gz::https://github.com/rajsinghtech/tsflow/releases/download/v1.7.1/tsflow-v1.7.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = 2ae9fdb9e861cebe0fb08c6b0bf68e393aad3090c811e5eb62f3ed8b70806488
+	source_x86_64 = tsflow-bin-1.8.0-x86_64.tar.gz::https://github.com/rajsinghtech/tsflow/releases/download/v1.8.0/tsflow-v1.8.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 4c1c050ca0ca6f7725d1691a1bed6a90b4afe8dab8d82c9c90aa7d9fd6b1b92e
+	source_aarch64 = tsflow-bin-1.8.0-aarch64.tar.gz::https://github.com/rajsinghtech/tsflow/releases/download/v1.8.0/tsflow-v1.8.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 5881bbd66ee2db81b98b14c843e780ac7c1d3654b8e5b50a661b212b60bddc48
 
 pkgname = tsflow-bin
