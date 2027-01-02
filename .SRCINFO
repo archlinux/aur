@@ -1,6 +1,6 @@
 pkgbase = nextpnr-ice40-nightly
 	pkgdesc = nextpnr portable FPGA place and route tool - for ice40
-	pkgver = 20270101_nextpnr_0.11.1_266_g4f840b1d
+	pkgver = 20270102_nextpnr_0.11.1_268_g77c7f3e4
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/YosysHQ/nextpnr
@@ -24,7 +24,7 @@ pkgbase = nextpnr-ice40-nightly
 	conflicts = nextpnr-git
 	conflicts = nextpnr-all-nightly
 	options = !strip
-	source = nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=4f840b1d
+	source = nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=77c7f3e4
 	sha256sums = SKIP
 
 pkgname = nextpnr-ice40-nightly
