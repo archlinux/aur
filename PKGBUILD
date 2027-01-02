@@ -1,6 +1,6 @@
 # Maintainer: Rotko Networks <ops@rotko.net>
 pkgname=agy-recursive-delegate-git
-pkgver=0.1.0.r1.g2de4a8a
+pkgver=0.1.0.r0.g0000000
 pkgrel=1
 pkgdesc="Antigravity plugin for recursive subagent delegation & multi-browser CDP (Note: spends Antigravity quotas/credits faster)"
 arch=('any')
