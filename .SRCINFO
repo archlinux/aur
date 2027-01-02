@@ -1,7 +1,7 @@
 pkgbase = panoramax_cli
 	pkgdesc = CLI tool for uploading your pictures to Panoramax
 	pkgver = 1.4.3
-	pkgrel = 2
+	pkgrel = 1
 	url = https://gitlab.com/panoramax/clients/cli
 	arch = any
 	license = MIT
@@ -9,7 +9,7 @@ pkgbase = panoramax_cli
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	makedepends = python-flit-core3
+	makedepends = python-flit-core
 	depends = python>=3.9
 	depends = python-geo-picture-tag-reader
 	depends = python-httpx

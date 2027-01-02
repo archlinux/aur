@@ -1,13 +1,13 @@
 _pyname=panoramax_cli
 pkgname=${_pyname}
 pkgver=1.4.3
-pkgrel=2
+pkgrel=1
 pkgdesc="CLI tool for uploading your pictures to Panoramax"
 arch=(any)
 url="https://gitlab.com/panoramax/clients/cli"
 license=('MIT')
 depends=('python>=3.9' 'python-geo-picture-tag-reader' 'python-httpx' 'python-packaging' 'python-qrcode' 'python-rich' 'python-tenacity' 'python-tomli' 'python-tomli-w' 'python-typer')
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'python-flit-core3')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'python-flit-core')
 optdepends=()
 conflicts=()
 source=("https://gitlab.com/panoramax/clients/cli/-/archive/${pkgver}/cli-${pkgver}.tar.gz")
