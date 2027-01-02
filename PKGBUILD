@@ -9,7 +9,7 @@
 
 _pkgname=Flexget
 pkgname=${_pkgname,,}
-pkgver=3.25.2
+pkgver=3.25.3
 pkgrel=1
 pkgdesc="Automate downloading and processing RSS feeds and web content"
 arch=(any)
@@ -117,7 +117,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         "${pkgname}.user.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('747aaed5d83a68d49fb503c20e4c9cbf4276ff7f021f43136d3671a9a054952d'
+sha256sums=('c5920f9af0fc7569d49a76ae95fd31ce8015661fb103367963043aa42f57099a'
             '40d126a9177f7f2938987dbf84bc51f166a21346cd9ae9b93288a73a85490116'
             'a79330c58603e606511164d9f033fc3b5758144b8df072aead87b70fe510d28d'
             'f9564d79e62b9e4d078e2695ebe062772c89b3f135b25abc6c73bdcd5124fdee'
