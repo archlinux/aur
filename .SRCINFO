@@ -1,7 +1,7 @@
 pkgbase = hyphy3
 	pkgdesc = Differentiable molecular evolution and selection analysis on genetic sequences
-	pkgver = 0.3.1
-	pkgrel = 2
+	pkgver = 0.3.2
+	pkgrel = 1
 	url = https://github.com/veg/hyphy-3
 	arch = x86_64
 	arch = aarch64
@@ -17,9 +17,9 @@ pkgbase = hyphy3
 	depends = sqlite
 	options = !debug
 	options = !lto
-	source = hyphy3-0.3.1.tar.gz::https://github.com/veg/hyphy-3/archive/refs/tags/v0.3.1.tar.gz
+	source = hyphy3-0.3.2.tar.gz::https://github.com/veg/hyphy-3/archive/refs/tags/v0.3.2.tar.gz
 	source = https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
-	sha256sums = b8734c4a351711d4ac29e39a3ca335f1823ab4410c5c3438577acaf45edfae19
+	sha256sums = 646d9039b9fb13212a7a6272791c521dc4285996f5711c0007d736ed17072a6f
 	sha256sums = 8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72
 
 pkgname = hyphy3

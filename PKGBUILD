@@ -1,8 +1,8 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=hyphy3
-pkgver=0.3.1
-pkgrel=2
+pkgver=0.3.2
+pkgrel=1
 _eigenver=3.4.0
 pkgdesc="Differentiable molecular evolution and selection analysis on genetic sequences"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('clang' 'cmake' 'ninja')
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "https://gitlab.com/libeigen/eigen/-/archive/${_eigenver}/eigen-${_eigenver}.tar.gz")
-sha256sums=('b8734c4a351711d4ac29e39a3ca335f1823ab4410c5c3438577acaf45edfae19'
+sha256sums=('646d9039b9fb13212a7a6272791c521dc4285996f5711c0007d736ed17072a6f'
             '8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72')
 
 build() {
