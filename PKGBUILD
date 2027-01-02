@@ -1,6 +1,6 @@
 # Maintainer: Basecamp <support@basecamp.com>
 pkgname=basecamp-cli
-pkgver=0.36.0
+pkgver=0.37.0
 pkgrel=1
 pkgdesc="CLI for Basecamp project management"
 arch=('x86_64' 'aarch64')
@@ -13,10 +13,10 @@ optdepends=(
   'zsh: for zsh shell completions'
   'fish: for fish shell completions'
 )
-source_x86_64=("https://github.com/basecamp/basecamp-cli/releases/download/v0.36.0/basecamp_${pkgver}_linux_amd64.tar.gz")
-source_aarch64=("https://github.com/basecamp/basecamp-cli/releases/download/v0.36.0/basecamp_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('446e86fa2d9091e4aa0b0e847cdde9604e4095943fddeab233ec5092d53b562e')
-sha256sums_aarch64=('ed6670e19e01126441aec598770534adf041f8011d58370d6fbdac56f5cdea13')
+source_x86_64=("https://github.com/basecamp/basecamp-cli/releases/download/v0.37.0/basecamp_${pkgver}_linux_amd64.tar.gz")
+source_aarch64=("https://github.com/basecamp/basecamp-cli/releases/download/v0.37.0/basecamp_${pkgver}_linux_arm64.tar.gz")
+sha256sums_x86_64=('1ada716c1cd5e2e9d0de8df7a1a58a114cf952dc17a38da356ed12acfd04bcf5')
+sha256sums_aarch64=('8af99ee6e5b57e26a0cfc122cdd7c6fc6571da0124280bde63e5ad106acdfb85')
 
 package() {
   install -Dm755 "basecamp" "${pkgdir}/usr/bin/basecamp"
