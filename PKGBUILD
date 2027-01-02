@@ -1,7 +1,7 @@
 # Maintainer: pika02 <pikakolendo02 at gmail dot com>
 
 pkgname=workbabby-cn-bin
-pkgver=5.2.0.26
+pkgver=5.2.0.27
 pkgrel=1
 pkgdesc='WorkBabby CN standalone desktop panel for WorkBuddy CN (Linux DEB repack)'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ noextract=("WorkBabby-CN_${pkgver}_amd64.deb" "WorkBabby-CN_${pkgver}_arm64.deb"
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("WorkBabby-CN_${pkgver}_amd64.deb::${_dl}/WorkBabby-CN_${pkgver}_amd64.deb")
 source_aarch64=("WorkBabby-CN_${pkgver}_arm64.deb::${_dl}/WorkBabby-CN_${pkgver}_arm64.deb")
-sha256sums_x86_64=('94259729a2d36cadd6e93a30d436be4caa59235d992974c694a1628e25e7f282')
-sha256sums_aarch64=('0b191c04fe589fb5e6897f92a473ae765698468e00b02de804fd4d638d4d8925')
+sha256sums_x86_64=('92ca08fd18eb7ca3f62f3b7ef2300c43d0e51dc9f686112f25185f45c000a31b')
+sha256sums_aarch64=('022bc6dfde3fed521dc991260f097a90da755e06d67dd6e6672e310745cb5bda')
 
 package() {
   local _deb

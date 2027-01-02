@@ -1,6 +1,6 @@
 pkgbase = workbabby-cn-bin
 	pkgdesc = WorkBabby CN standalone desktop panel for WorkBuddy CN (Linux DEB repack)
-	pkgver = 5.2.0.26
+	pkgver = 5.2.0.27
 	pkgrel = 1
 	url = https://github.com/M87shaonv/WorkBabby
 	arch = x86_64
@@ -34,13 +34,13 @@ pkgbase = workbabby-cn-bin
 	replaces = workbabby-cn-m87-bin
 	replaces = workdaddy-cn-m87-bin
 	replaces = workdaddy-m87-bin
-	noextract = WorkBabby-CN_5.2.0.26_amd64.deb
-	noextract = WorkBabby-CN_5.2.0.26_arm64.deb
+	noextract = WorkBabby-CN_5.2.0.27_amd64.deb
+	noextract = WorkBabby-CN_5.2.0.27_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = WorkBabby-CN_5.2.0.26_amd64.deb::https://github.com/M87shaonv/WorkBabby/releases/download/v5.2.0.26/WorkBabby-CN_5.2.0.26_amd64.deb
-	sha256sums_x86_64 = 94259729a2d36cadd6e93a30d436be4caa59235d992974c694a1628e25e7f282
-	source_aarch64 = WorkBabby-CN_5.2.0.26_arm64.deb::https://github.com/M87shaonv/WorkBabby/releases/download/v5.2.0.26/WorkBabby-CN_5.2.0.26_arm64.deb
-	sha256sums_aarch64 = 0b191c04fe589fb5e6897f92a473ae765698468e00b02de804fd4d638d4d8925
+	source_x86_64 = WorkBabby-CN_5.2.0.27_amd64.deb::https://github.com/M87shaonv/WorkBabby/releases/download/v5.2.0.27/WorkBabby-CN_5.2.0.27_amd64.deb
+	sha256sums_x86_64 = 92ca08fd18eb7ca3f62f3b7ef2300c43d0e51dc9f686112f25185f45c000a31b
+	source_aarch64 = WorkBabby-CN_5.2.0.27_arm64.deb::https://github.com/M87shaonv/WorkBabby/releases/download/v5.2.0.27/WorkBabby-CN_5.2.0.27_arm64.deb
+	sha256sums_aarch64 = 022bc6dfde3fed521dc991260f097a90da755e06d67dd6e6672e310745cb5bda
 
 pkgname = workbabby-cn-bin
