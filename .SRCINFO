@@ -1,6 +1,6 @@
 pkgbase = dumbproxy-bin
 	pkgdesc = Simple, scriptable, secure HTTP and SOCKS5 forward proxy
-	pkgver = 1.52.6
+	pkgver = 1.53.0
 	pkgrel = 1
 	url = https://github.com/SenseUnit/dumbproxy
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = dumbproxy-bin
 	provides = dumbproxy
 	conflicts = dumbproxy
 	options = !debug
-	source = dumbproxy-bin-1.52.6-LICENSE::https://raw.githubusercontent.com/SenseUnit/dumbproxy/v1.52.6/LICENSE
+	source = dumbproxy-bin-1.53.0-LICENSE::https://raw.githubusercontent.com/SenseUnit/dumbproxy/v1.53.0/LICENSE
 	sha256sums = c038c0837a6bd409247675e6bca6bbe153c8c7103c077dc25d317c4b7717f807
-	source_x86_64 = dumbproxy-bin-1.52.6-x86_64::https://github.com/SenseUnit/dumbproxy/releases/download/v1.52.6/dumbproxy.linux-amd64
-	sha256sums_x86_64 = fc60c420a0bd69a242e7c0794de6b7a3a7ff4be3a1cb1ef0b5355a7a45e49cdf
-	source_aarch64 = dumbproxy-bin-1.52.6-aarch64::https://github.com/SenseUnit/dumbproxy/releases/download/v1.52.6/dumbproxy.linux-arm64
-	sha256sums_aarch64 = 52cf32951e6f8a7025eab4dbaabf00de5bd199b10678bd526240d56e7a25338f
+	source_x86_64 = dumbproxy-bin-1.53.0-x86_64::https://github.com/SenseUnit/dumbproxy/releases/download/v1.53.0/dumbproxy.linux-amd64
+	sha256sums_x86_64 = 943ba68ab748fcb95830e23c8ba0e941e0c4ed3a03e4ac91be000a8afff9c098
+	source_aarch64 = dumbproxy-bin-1.53.0-aarch64::https://github.com/SenseUnit/dumbproxy/releases/download/v1.53.0/dumbproxy.linux-arm64
+	sha256sums_aarch64 = e44d9bde52d0b748d44fe1cbc8de5f6c5fa1e68fabb80eba0889d51cf20f7c55
 
 pkgname = dumbproxy-bin
