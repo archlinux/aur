@@ -2,7 +2,7 @@
 
 pkgname=astra-wormhole-git
 _pkgname=Wormhole
-pkgver=1.1.0.r0.g60ef90b
+pkgver=1.1.1.r0.gd4a0974
 pkgrel=1
 pkgdesc='Material 3 Expressive xdg-desktop-portal backend for Hyprland (git version)'
 arch=('x86_64' 'aarch64')
