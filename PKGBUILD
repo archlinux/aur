@@ -4,7 +4,7 @@ _pkgname=pkl-lsp
 
 pkgname=$_pkgname
 pkgver=0.10.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Language Server Protocol implementation for Pkl"
 arch=('x86_64' 'aarch64')
 url="https://github.com/apple/pkl-lsp"
@@ -114,6 +114,12 @@ build() {
 
   export _JAVA_OPTIONS="-Xmx6g"
 
+  local _arch_flags=()
+  # Upstream's linuxExecutableAarch64 task sets PageSize=65536.
+  if [[ "${CARCH}" == "aarch64" ]]; then
+    _arch_flags+=(-H:PageSize=65536)
+  fi
+
   native-image \
     -J--enable-native-access=ALL-UNNAMED \
     -march=compatibility \
@@ -129,6 +135,7 @@ build() {
     -H:IncludeResources='org/pkl/.*' \
     -H:IncludeResources='META-INF/services/.*' \
     -H:IncludeResourceBundles=org.pkl.lsp.errorMessages \
+    "${_arch_flags[@]}" \
     -H:-UnlockExperimentalVMOptions \
     -R:MaxHeapSize=1g \
     -jar "${JAR}" \
