@@ -2,7 +2,7 @@
 # Maintainer: Ted Naleid <contact@naleid.com>
 
 pkgname='ganda-bin'
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc='fast cmd-line app that quickly requests millions of urls and saves/echoes the results'
 url='https://github.com/tednaleid/ganda'
@@ -13,10 +13,10 @@ conflicts=('ganda')
 depends=('glibc')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/tednaleid/ganda/releases/download/v${pkgver}/ganda_Linux_arm64.tar.gz")
-sha256sums_aarch64=('711a873ba7f74862f9dc13b927cf38358ff3060b988360a78ac2223ef1e6415b')
+sha256sums_aarch64=('93f179e17efc95fd9bc9bd03a286363ec813de2bf9618781387c5b53449476ac')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/tednaleid/ganda/releases/download/v${pkgver}/ganda_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('397f0c9501bb69a1a8b68c92e13e3d23730d3ce0a5eada9f3fbf210cc73186ea')
+sha256sums_x86_64=('8984317cea87e4289528612837c73f8237ad782beea8a2409ccfb69b7481ba9f')
 
 package() {
   install -Dm755 ganda "${pkgdir}/usr/bin/ganda"
