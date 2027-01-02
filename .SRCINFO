@@ -1,6 +1,6 @@
 pkgbase = ghorg-bin
 	pkgdesc = Quickly clone or backup an entire org/users repositories into one directory
-	pkgver = 1.11.22
+	pkgver = 1.11.23
 	pkgrel = 1
 	url = https://github.com/gabrie30/ghorg
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = ghorg-bin
 	license = Apache-2.0
 	provides = ghorg
 	conflicts = ghorg
-	source_x86_64 = ghorg-x86_64-1.11.22.tar.gz::https://github.com/gabrie30/ghorg/releases/download/v1.11.22/ghorg_1.11.22_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 9408ef0192216f3f04defee1029aaf41dd6df9405d2fa93b56f6622171abc579
-	source_i686 = ghorg-i686-1.11.22.tar.gz::https://github.com/gabrie30/ghorg/releases/download/v1.11.22/ghorg_1.11.22_Linux_i386.tar.gz
-	sha256sums_i686 = b16617951dea525a7daaede303b5e599fd06f42532b3d7d407f69b755a9e61dc
-	source_aarch64 = ghorg-aarch64-1.11.22.tar.gz::https://github.com/gabrie30/ghorg/releases/download/v1.11.22/ghorg_1.11.22_Linux_arm64.tar.gz
-	sha256sums_aarch64 = e3d9099a54475ff900d2d9682ff67c130e1bd6cbc9a60c5a223a03af0bf400ae
+	source_x86_64 = ghorg-x86_64-1.11.23.tar.gz::https://github.com/gabrie30/ghorg/releases/download/v1.11.23/ghorg_1.11.23_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 0871a7d300ccee27e59e211001347dba9c693c3de1f8791eeef5eb4dafa5004d
+	source_i686 = ghorg-i686-1.11.23.tar.gz::https://github.com/gabrie30/ghorg/releases/download/v1.11.23/ghorg_1.11.23_Linux_i386.tar.gz
+	sha256sums_i686 = 9eca4b23e17f28c1fc58c7a38e8b40d48378e3e5593e4f92990dc4df818909c9
+	source_aarch64 = ghorg-aarch64-1.11.23.tar.gz::https://github.com/gabrie30/ghorg/releases/download/v1.11.23/ghorg_1.11.23_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 60a792251e99e555e749467d6c824a44f90d8249f67cb6be2f65964bd9ed0627
 
 pkgname = ghorg-bin
