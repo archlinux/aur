@@ -1,0 +1,16 @@
+pkgbase = sonic-frameworks-logging
+	pkgdesc = Logging library for SonicDE with per-program log files and journald support
+	pkgver = 6.33.0
+	pkgrel = 1
+	url = https://github.com/Sonic-DE/sonic-frameworks-logging
+	arch = x86_64
+	groups = sonicde-frameworks
+	license = GPL-2.0-or-later
+	makedepends = sonic-frameworks-cmake-modules
+	depends = glibc
+	depends = libstdc++
+	depends = qt6-base
+	source = sonic-frameworks-logging-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-logging/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 0c6c65bf2f80a57784359771744789271b8667f734d5457447dea7a2f10bcd75
+
+pkgname = sonic-frameworks-logging
