@@ -1,6 +1,6 @@
 pkgbase = nautix
 	pkgdesc = Fast, lightweight, keyboard-first native Linux GUI file manager written in Rust
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/Mimogu/nautix
 	arch = x86_64
@@ -31,7 +31,7 @@ pkgbase = nautix
 	optdepends = zstd: .tar.zst archive compression and extraction
 	optdepends = 7zip: .7z archive compression, extraction, and peek
 	optdepends = git: repository branch pill and file status badges
-	source = nautix-0.1.7.tar.gz::https://github.com/Mimogu/nautix/archive/refs/tags/v0.1.7.tar.gz
-	sha256sums = d970dbe0ff88c05412380f341fa54e7eeadb2a19ff4989f82d1c9786693da3c8
+	source = nautix-0.1.8.tar.gz::https://github.com/Mimogu/nautix/archive/refs/tags/v0.1.8.tar.gz
+	sha256sums = cdb61fb20b0de9a86ff46b1ba6d9f941da9a1876295a4b376c8c5184a8452a44
 
 pkgname = nautix
