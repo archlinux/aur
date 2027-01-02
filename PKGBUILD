@@ -1,6 +1,6 @@
 # Maintainer: flouda <tnd@flouda.io>
 pkgname=lull
-pkgver=1.2.1
+pkgver=1.3
 pkgrel=1
 pkgdesc="A calm markdown editor with vim keys"
 arch=('any')
@@ -18,7 +18,7 @@ depends=(
     'hicolor-icon-theme'    # the icon folders the logo goes into
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('e4bb0b84bfdf228a62f9c2ef9546d2db371cb189571a5d06f7df46d110365762')
+sha256sums=('347872c2b3eeaf35946f825c8f5a26d2a7b04ce81021aba20c74d7eb2b204873')
 
 package() {
     cd "$srcdir/$pkgname"
