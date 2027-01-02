@@ -1,6 +1,6 @@
 pkgbase = chromium-material-icons-for-github-bin
 	pkgdesc = Browser Addon that enhances file browsers of version controls with material icons.
-	pkgver = 1.19.0
+	pkgver = 1.19.1
 	pkgrel = 1
 	url = https://github.com/material-extensions/material-icons-browser-extension
 	install = chromium-material-icons-for-github.install
@@ -14,7 +14,7 @@ pkgbase = chromium-material-icons-for-github-bin
 	optdepends = brave
 	optdepends = ungoogled-chromium
 	provides = chromium-material-icons-for-github
-	source = chromium-material-icons-for-github-bin-1.19.0.zip::https://github.com/material-extensions/material-icons-browser-extension/releases/download/v1.19.0/github-material-icons-chrome-extension.zip
-	sha256sums = 99f9710861b4df17bf982f578d2d06932195d390e30b1f5a79a9df7e9bf8f8c4
+	source = chromium-material-icons-for-github-bin-1.19.1.zip::https://github.com/material-extensions/material-icons-browser-extension/releases/download/v1.19.1/github-material-icons-chrome-extension.zip
+	sha256sums = 7f96e175d48a4f46f806da6830f8b8769436387f993a1a47db6e0c454173e375
 
 pkgname = chromium-material-icons-for-github-bin

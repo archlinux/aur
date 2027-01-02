@@ -1,7 +1,7 @@
 # Maintainer: justbispo <aur.fyxy0@slmail.me>
 
 pkgname=chromium-material-icons-for-github-bin
-pkgver=1.19.0
+pkgver=1.19.1
 pkgrel=1
 pkgdesc='Browser Addon that enhances file browsers of version controls with material icons.'
 arch=(any)
@@ -12,7 +12,7 @@ optdepends=(chromium vivaldi google-chrome opera brave ungoogled-chromium)
 provides=(chromium-material-icons-for-github)
 install=chromium-material-icons-for-github.install
 source=("$pkgname-$pkgver.zip::$url/releases/download/v$pkgver/github-material-icons-chrome-extension.zip")
-sha256sums=('99f9710861b4df17bf982f578d2d06932195d390e30b1f5a79a9df7e9bf8f8c4')
+sha256sums=('7f96e175d48a4f46f806da6830f8b8769436387f993a1a47db6e0c454173e375')
 
 build() {
     cd "$srcdir"/"$_dirname"
