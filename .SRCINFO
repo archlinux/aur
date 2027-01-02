@@ -1,6 +1,6 @@
 pkgbase = trashy-git
 	pkgdesc = a cli system trash manager, alternative to rm and trash-cli
-	pkgver = 1.0.3.r46.c95b22c
+	pkgver = 1.0.3.r47.8621895
 	pkgrel = 1
 	url = https://github.com/oberblastmeister/trashy
 	arch = i686
@@ -15,10 +15,11 @@ pkgbase = trashy-git
 	makedepends = git
 	makedepends = cargo
 	makedepends = binutils
+	depends = glibc
+	depends = libgcc
 	provides = trashy
 	conflicts = trashy
 	source = git+https://github.com/oberblastmeister/trashy.git
 	sha256sums = SKIP
-	depends_x86_64 = gcc-libs
 
 pkgname = trashy-git

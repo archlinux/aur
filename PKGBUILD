@@ -3,13 +3,13 @@
 # https://hisbaan.com
 
 pkgname=trashy-git
-pkgver=1.0.3.r47.8621895
+pkgver=1.0.3.r48.7c48827
 pkgrel=1
 pkgdesc='a cli system trash manager, alternative to rm and trash-cli'
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64')
 url='https://github.com/oberblastmeister/trashy'
 license=('MIT' 'Apache')
-depends_x86_64=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('git' 'cargo' 'binutils')
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
