@@ -1,16 +1,16 @@
 pkgbase = verdictan-bin
 	pkgdesc = Self-hosted AI gateway and CLI for policy enforcement and provider routing
-	pkgver = 0.6.109
+	pkgver = 0.6.111
 	pkgrel = 1
 	url = https://verdictan.com
 	arch = x86_64
 	license = LicenseRef-Proprietary
 	depends = glibc
 	depends = gcc-libs
-	provides = verdictan=0.6.109
+	provides = verdictan=0.6.111
 	conflicts = verdictan
 	options = !strip
-	source = verdictan-0.6.109-x86_64.tar.gz::https://github.com/verdictan/packages/releases/download/v0.6.109/verdictan-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 55c621c626f2124eaf3bf01e13850d3f1e81a683fba6c35720f71ed0b692e47c
+	source = verdictan-0.6.111-x86_64.tar.gz::https://github.com/verdictan/packages/releases/download/v0.6.111/verdictan-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = ac9201e9bebdd6aae6a75ead624fd2b9f2540ffb6c041bf5f1398ce73b1e25a3
 
 pkgname = verdictan-bin
