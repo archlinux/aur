@@ -1,15 +1,15 @@
 pkgbase = omnidotdev-eden-bin
 	pkgdesc = Developer onboarding preflight checks (pre-built)
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://eden.omni.dev
 	arch = x86_64
-	license = MIT
+	license = Apache-2.0
 	provides = omnidotdev-eden
 	conflicts = omnidotdev-eden
-	source = https://github.com/omnidotdev/eden-cli/releases/download/v0.2.0/eden-x86_64-unknown-linux-gnu.tar.gz
-	source = LICENSE::https://raw.githubusercontent.com/omnidotdev/eden-cli/v0.2.0/LICENSE.md
-	sha256sums = SKIP
-	sha256sums = f6d51cfddf65fd0c0c60882e14d5d3a6621e58634e6ef4d59a1a48bc23f243fd
+	source = omnidotdev-eden-bin-0.2.1.tar.gz::https://github.com/omnidotdev/eden-cli/releases/download/v0.2.1/eden-x86_64-unknown-linux-gnu.tar.gz
+	source = omnidotdev-eden-bin-0.2.1-LICENSE::https://raw.githubusercontent.com/omnidotdev/eden-cli/v0.2.1/LICENSE.md
+	sha256sums = 83214a5fda309861dfd02e30f2131f795ca50e184c78be66a7f186b0f909b7bb
+	sha256sums = 64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92
 
 pkgname = omnidotdev-eden-bin
