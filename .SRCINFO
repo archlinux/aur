@@ -1,6 +1,6 @@
 pkgbase = sonic-gtk-theme-bridge
 	pkgdesc = Syncs SonicDE settings to GTK applications
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-gtk-theme-bridge
 	arch = x86_64
@@ -20,6 +20,7 @@ pkgbase = sonic-gtk-theme-bridge
 	depends = sonic-frameworks-core-addons
 	depends = sonic-frameworks-dbus
 	depends = sonic-frameworks-gui-addons
+	depends = sonic-frameworks-logging
 	depends = sonic-frameworks-settings
 	depends = sonic-frameworks-windowsystem
 	depends = xdg-desktop-portal-gtk
@@ -27,7 +28,7 @@ pkgbase = sonic-gtk-theme-bridge
 	optdepends = gtk3: GTK3 apps support
 	provides = kde-gtk-config
 	conflicts = kde-gtk-config
-	source = sonic-gtk-theme-bridge-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-gtk-theme-bridge/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = 2d6cdda4940a2995377fedac4db23cbbf667541e527dc2ebd1b88167289a12aa
+	source = sonic-gtk-theme-bridge-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-gtk-theme-bridge/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = 2bbdd23b0446094fc894f0d446525a8ea5189c873809e609d5840b2e38cebfa9
 
 pkgname = sonic-gtk-theme-bridge

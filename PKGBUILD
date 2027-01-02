@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-gtk-theme-bridge
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Syncs SonicDE settings to GTK applications'
 arch=('x86_64')
@@ -22,6 +22,7 @@ depends=(
 	'sonic-frameworks-core-addons'
 	'sonic-frameworks-dbus'
 	'sonic-frameworks-gui-addons'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-windowsystem'
 	'xdg-desktop-portal-gtk'
@@ -37,7 +38,7 @@ provides=('kde-gtk-config')
 conflicts=('kde-gtk-config')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('2d6cdda4940a2995377fedac4db23cbbf667541e527dc2ebd1b88167289a12aa')
+sha256sums=('2bbdd23b0446094fc894f0d446525a8ea5189c873809e609d5840b2e38cebfa9')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
