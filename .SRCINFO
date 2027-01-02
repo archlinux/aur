@@ -1,6 +1,6 @@
 pkgbase = mornye-bin
 	pkgdesc = Desktop music player and library manager built with Flutter and Rust
-	pkgver = 5.6.0
+	pkgver = 5.6.7
 	pkgrel = 1
 	url = https://github.com/mornyeapp/Mornye
 	arch = x86_64
@@ -37,9 +37,9 @@ pkgbase = mornye-bin
 	conflicts = mornye
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/mornyeapp/Mornye-Desktop/releases/download/v5.6.0/Mornye-v5.6.0-linux-amd64.deb
-	sha256sums_x86_64 = d5d43273232021936703864bd956282301673e04e4c6e499eaee94ac27858636
-	source_aarch64 = https://github.com/mornyeapp/Mornye-Desktop/releases/download/v5.6.0/Mornye-v5.6.0-linux-arm64.deb
-	sha256sums_aarch64 = a95b1b3bb9293b60ed8a72ec04a9768c7179d143e164c7b230f7a6d4c4a4bb73
+	source_x86_64 = https://github.com/mornyeapp/Mornye-Desktop/releases/download/v5.6.7/Mornye-v5.6.7-linux-amd64.deb
+	sha256sums_x86_64 = fbd3174420f764e1bcb95dce552d411ea198937740d7ae0f0e161413802f762b
+	source_aarch64 = https://github.com/mornyeapp/Mornye-Desktop/releases/download/v5.6.7/Mornye-v5.6.7-linux-arm64.deb
+	sha256sums_aarch64 = a3b7b0c15d019e4bd6572a6bdbedda419ee9086cf81087029efcfd964cbbb2ec
 
 pkgname = mornye-bin
