@@ -1,0 +1,17 @@
+pkgbase = vanity-cuda
+	pkgdesc = CUDA-accelerated vanity public key generator for WireGuard
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/inflation/vanity-cuda
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	makedepends = cuda
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = nvidia-utils
+	source = git+https://github.com/inflation/vanity-cuda.git#commit=5c249635fa7f9048531f242acd347e578bc3412b
+	sha256sums = SKIP
+
+pkgname = vanity-cuda
