@@ -1,6 +1,6 @@
 pkgbase = astra-atlas-git
 	pkgdesc = Fast, lightweight Material Design 3 file manager (git version)
-	pkgver = 3.3.0.r0.g45d9f00
+	pkgver = 3.4.0.r0.g31b3d9c
 	pkgrel = 1
 	url = https://github.com/AstraSuite/Atlas
 	arch = x86_64
