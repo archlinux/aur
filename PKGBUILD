@@ -1,7 +1,7 @@
 # Maintainer: outrage
 
 pkgname=horizon-atlas-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='Offline launcher for Horizon, a Minecraft: Java Edition 26.3 rewrite in Rust (prebuilt release)'
 arch=('x86_64')
@@ -23,7 +23,7 @@ source=(
   "horizon-256.png::https://raw.githubusercontent.com/nezbut/horizon-atlas/${_tag}/docs/media/icon-256.png"
   "LICENSE::https://raw.githubusercontent.com/nezbut/horizon-atlas/${_tag}/LICENSE"
 )
-sha256sums=('3b83b858de38fb0a16821b4b64f4847710ea02b7284693b45f559d5a6dfb538f'
+sha256sums=('3ed72043cb2581230186f4b60a54fefbd085d27c71e18e5ebdca84edf41a468d'
             '5eae71e2917033db6841a604ec9a061386b279fd37cc978c12a2a0a0a2c555b4'
             '2a8c0871ae8a1fc4d3be47c8ce187ee5411d9553da241411ddd7e75c61373eb3'
             'ea0342f288a76d3c4a767dbae77fcb72463d0e6850fe3bd4cbe01384054d50e0'
