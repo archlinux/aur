@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach-dockapp-gflayout
-pkgver=1.0.31
+pkgver=1.0.32
 pkgrel=1
-_tag=1.0.31
+_tag=1.0.32
 pkgdesc='Window Maker-style keyboard layout indicator dockapp for Gefach'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -12,7 +12,7 @@ depends=('gefach')
 makedepends=('rust')
 options=('!lto')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('74112640378918a8d048002f2a2ce5866a6f893035be84aee716a2e85d83b9fd')
+sha256sums=('0b68afa7b5765725a310b01ecd2347d783abe20504656148d92434170dad3008')
 
 prepare() {
   cd "Gefach-${_tag#v}"
