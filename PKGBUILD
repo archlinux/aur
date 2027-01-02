@@ -1,7 +1,7 @@
 # Maintainer: MasketLP
 pkgname=shan-shui-wallpaper-bin
 _pkgname=shan-shui-wallpaper
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Endless Chinese landscape painting that slowly scrolls across your Wayland desktop (release binary)'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=("$_pkgname")
 options=('!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-linux.tar.gz")
-sha256sums_x86_64=('cd2e06906fb3307693219f120490262356173bde479721fb7d2c81c21d98d987')
-sha256sums_aarch64=('1eea8f91262ecd1489368026ce5fb7862e1fb7cba8053825ddabfba3251881a6')
+sha256sums_x86_64=('b978d97bc5fed7303015a5398bdcff8712f793effd3ca33c7b2c72a4877608df')
+sha256sums_aarch64=('09c62c3b1b9ec64d8012111cc152fe58c8b8dee667347317c4d72c290adcd013')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-linux"
