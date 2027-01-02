@@ -1,6 +1,6 @@
 pkgbase = clawhip-bin
 	pkgdesc = Event-to-channel notification router for AI agents
-	pkgver = 0.6.20
+	pkgver = 0.6.21
 	pkgrel = 1
 	url = https://github.com/Yeachan-Heo/clawhip
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = clawhip-bin
 	provides = clawhip
 	conflicts = clawhip
 	options = !debug
-	source_x86_64 = clawhip-bin-0.6.20-x86_64.tar.xz::https://github.com/Yeachan-Heo/clawhip/releases/download/v0.6.20/clawhip-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = b6fb7c9c79475bbf0b08a6b6c0eeb248d3eb00c05119546d4eea3e535cb79130
-	source_aarch64 = clawhip-bin-0.6.20-aarch64.tar.xz::https://github.com/Yeachan-Heo/clawhip/releases/download/v0.6.20/clawhip-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = f919f5b8793046e764916875809654e66f887a6debb33d35d245f9ab134d2ccc
+	source_x86_64 = clawhip-bin-0.6.21-x86_64.tar.xz::https://github.com/Yeachan-Heo/clawhip/releases/download/v0.6.21/clawhip-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = f3dcb97937a22c6b22c5c85f77d44c1a28edac232c54ce063ca44c214c3e783b
+	source_aarch64 = clawhip-bin-0.6.21-aarch64.tar.xz::https://github.com/Yeachan-Heo/clawhip/releases/download/v0.6.21/clawhip-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = d5560cefc05f74b8fd797482bb8cead5bea64dd6b7724938b85b81fb3a5437ae
 
 pkgname = clawhip-bin
