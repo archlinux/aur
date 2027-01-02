@@ -9,7 +9,7 @@ _basename=util-linux
 pkgbase=util-linux-aes
 pkgname=(util-linux-aes util-linux-libs-aes)
 _pkgmajor=2.42
-_realver=${_pkgmajor}.2
+_realver=${_pkgmajor}.4
 pkgver=${_realver/-/}
 pkgrel=1
 pkgdesc='Miscellaneous system utilities for Linux, with loop-AES support'
@@ -48,10 +48,10 @@ source=("https://www.kernel.org/pub/linux/utils/util-linux/v${_pkgmajor}/${_base
         '60-rfkill.rules'
         'rfkill-unblock_.service'
         'rfkill-block_.service')
-sha256sums=('03a05d3adf9602ef128f2da05b84b3205ce60c351e5737c0370f74000679ce8a'
+sha256sums=('fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec'
             'SKIP'
             '6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a'
-            '49c158013141086912c22e8db72cb4a1a0ccb2204b4a8cb80dc3b9d48ef00cc7'
+            '6110cde0f972bdd97d152078fdd25c9a26a4eb26377edcdfb264cefbf1e71950'
             'ee917d55042f78b8bb03f5467e5233e3e2ddc2fe01e302bc53b218003fe22275'
             '57e057758944f4557762c6def939410c04ca5803cbdd2bfa2153ce47ffe7a4af'
             '8bfbee453618ba44d60ba7fb00eced6c62edebfc592f2e75dede08e769ed8931'
