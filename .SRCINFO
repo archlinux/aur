@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-text-editor
 	pkgdesc = Advanced embeddable text editor
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-text-editor
 	arch = x86_64
@@ -26,6 +26,7 @@ pkgbase = sonic-frameworks-text-editor
 	depends = sonic-frameworks-gui-addons
 	depends = sonic-frameworks-internationalization
 	depends = sonic-frameworks-io
+	depends = sonic-frameworks-logging
 	depends = sonic-frameworks-settings
 	depends = sonic-frameworks-settings-ui
 	depends = sonic-frameworks-spell-check
@@ -37,7 +38,7 @@ pkgbase = sonic-frameworks-text-editor
 	optdepends = git: git integration
 	provides = ktexteditor
 	conflicts = ktexteditor
-	source = sonic-frameworks-text-editor-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-text-editor/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = b0ed0a0ca055e15fa222f38fde38d8b049c40e640d04490037fb072b64992c58
+	source = sonic-frameworks-text-editor-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-text-editor/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 428fffb99e1b2a537f7dc6d73b439b0eb56454378b3b395b8571658f4debdd1b
 
 pkgname = sonic-frameworks-text-editor

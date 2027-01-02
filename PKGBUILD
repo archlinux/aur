@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-text-editor
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Advanced embeddable text editor'
 arch=('x86_64')
@@ -30,6 +30,7 @@ depends=(
 	'sonic-frameworks-gui-addons'
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-settings-ui'
 	'sonic-frameworks-spell-check'
@@ -49,7 +50,7 @@ provides=('ktexteditor')
 conflicts=('ktexteditor')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('b0ed0a0ca055e15fa222f38fde38d8b049c40e640d04490037fb072b64992c58')
+sha256sums=('428fffb99e1b2a537f7dc6d73b439b0eb56454378b3b395b8571658f4debdd1b')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
