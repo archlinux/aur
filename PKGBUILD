@@ -1,57 +1,65 @@
 # Maintainer: Ismet Togay <ismet.togay at gmail dot com>
+
 pkgname=auggie
-_npmname=@augmentcode/auggie
 pkgver=1.3.1
-pkgrel=1
-pkgdesc="Augment Code's agentic AI CLI for context-aware code analysis and automation"
+pkgrel=2
+pkgdesc="Agentic AI coding CLI from Augment Code with codebase-aware context"
 arch=('any')
-url="https://www.augmentcode.com"
+url="https://github.com/augmentcode/auggie"
 license=('LicenseRef-auggie')
-depends=('nodejs>=20.6.0')
-makedepends=('npm')
-provides=('auggie-bin')
+# Without fd and ripgrep, prebuilt copies are downloaded from GitHub at runtime
+depends=(
+  'bash'
+  'fd'
+  'nodejs>=22.19.0'
+  'ripgrep'
+)
+optdepends=(
+  'git: repository detection, worktrees and git-hosted extensions'
+  'github-cli: pull request status'
+  'libnotify: desktop notifications'
+  'npm: install extensions from the npm registry (needs a user-writable npm prefix)'
+  'which: needed with wl-clipboard to copy text on Wayland'
+  'wl-clipboard: clipboard support on Wayland'
+  'xclip: clipboard support on X11'
+  'xdg-utils: open the sign-in page in a browser'
+)
+# Former name of this package
 conflicts=('auggie-bin')
 replaces=('auggie-bin')
-source=("https://registry.npmjs.org/${_npmname}/-/${pkgname}-${pkgver}.tgz"
-        "auggie.js")
-noextract=("${pkgname}-${pkgver}.tgz")
-b2sums=('5551ea895a799b5a3a69a161afd7bddab33d5c20344a213c76453e03bb7fcca851f9cf3970d83492beb25f850ee6769ea347043f5084ab040cbd353cf19ba260'
-        '2c8f1a5c09118a74bac9f426dd5602652c71325e61a001198753b64337567e5696a44ba29d6cea3ee344842d71ad89b5f71137f017166f3a2bd140d2295a7308')
+source=("https://registry.npmjs.org/@augmentcode/$pkgname/-/$pkgname-$pkgver.tgz"
+        "$pkgname.sh")
+# The tarball's sum is the registry's dist.integrity value, hex-encoded
+sha512sums=('da18e6e3fd36da658950f10212dc58ae3ee7b687218fc697a5fcdd1c1c5eb08240d00813b9c4f7707bcaca574a8e0116a9864d0902541d21ed52d44dd27fe2a8'
+            '7b799a260418d78d2de3559a746d938214994d7079e35e13b26c1c8641d494be3af5f39b05e887e950fdf61bef607e3c828dc795fb452173a0f79ffce0a5121f')
 
 check() {
-  local _tmpdir="${srcdir}/check-src"
-  mkdir -p "${_tmpdir}"
-  tar -xf "${srcdir}/${pkgname}-${pkgver}.tgz" -C "${_tmpdir}"
-  local _ver
-  _ver="$(node "${_tmpdir}/package/auggie-v2.mjs" --version)"
-  [[ "${_ver}" == "${pkgver}"* ]]
+  cd package
 
-  # Wrapper must refuse self-upgrade without contacting the npm registry
-  local _out
-  _out="$(node "${srcdir}/auggie.js" upgrade --skip-confirmation 2>&1)" && return 1
-  [[ "${_out}" == *"AUR helper"* ]]
-  _out="$(node "${srcdir}/auggie.js" --quiet upgrade 2>&1)" && return 1
-  [[ "${_out}" == *"AUR helper"* ]]
+  # Ignore the builder's home and settings such as PI_OFFLINE or NODE_OPTIONS
+  local _out _auggie=(env -i PATH="$PATH" HOME="$srcdir/home" node auggie-v2.mjs)
+  mkdir -p "$srcdir/home"
+
+  _out="$("${_auggie[@]}" --version)"
+  [[ "${_out%%$'\n'*}" == "$pkgver" ]]
+  "${_auggie[@]}" --check-indexing-worker
+
+  # Outside node_modules, upstream refuses to self-upgrade over pacman's files
+  if _out="$("${_auggie[@]}" upgrade --skip-confirmation 2>&1)"; then
+    echo "self-upgrade was not refused: $_out" >&2
+    return 1
+  fi
+  [[ "$_out" == *"Couldn't safely update this installation"* ]]
 }
 
 package() {
-  # Keep npm cache out of $HOME
-  npm install -g --prefix "${pkgdir}/usr" \
-    --cache "${srcdir}/npm-cache" \
-    --userconfig /dev/null \
-    --offline --ignore-scripts \
-    --no-audit --no-fund \
-    "${srcdir}/${pkgname}-${pkgver}.tgz"
+  install -Dm755 "$pkgname.sh" "$pkgdir/usr/bin/$pkgname"
 
-  # npm may chmod dirs 777 (https://github.com/npm/npm/issues/9359)
-  find "${pkgdir}/usr" -type d -exec chmod 755 {} +
+  # Copy the whole tree so that files added by new releases are not missed.
+  # The optional native modules are left out: koffi is only used on Windows, and
+  # node-pty only for remote terminals in 'auggie daemon'
+  install -d "$pkgdir/usr/lib"
+  cp -R package "$pkgdir/usr/lib/$pkgname"
 
-  # Drop optional node-pty ELF prebuilds (invalid with arch=any)
-  rm -rf "${pkgdir}/usr/lib/node_modules/${_npmname}/node_modules"
-
-  # Block npm self-upgrade (AUGMENT_DISABLE_AUTO_UPDATE only disables the version check)
-  install -Dm755 "${srcdir}/auggie.js" "${pkgdir}/usr/bin/auggie"
-
-  install -Dm644 "${pkgdir}/usr/lib/node_modules/${_npmname}/LICENSE.md" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.md"
+  install -Dm644 package/LICENSE.md -t "$pkgdir/usr/share/licenses/$pkgname/"
 }

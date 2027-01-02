@@ -1,19 +1,27 @@
 pkgbase = auggie
-	pkgdesc = Augment Code's agentic AI CLI for context-aware code analysis and automation
+	pkgdesc = Agentic AI coding CLI from Augment Code with codebase-aware context
 	pkgver = 1.3.1
-	pkgrel = 1
-	url = https://www.augmentcode.com
+	pkgrel = 2
+	url = https://github.com/augmentcode/auggie
 	arch = any
 	license = LicenseRef-auggie
-	makedepends = npm
-	depends = nodejs>=20.6.0
-	provides = auggie-bin
+	depends = bash
+	depends = fd
+	depends = nodejs>=22.19.0
+	depends = ripgrep
+	optdepends = git: repository detection, worktrees and git-hosted extensions
+	optdepends = github-cli: pull request status
+	optdepends = libnotify: desktop notifications
+	optdepends = npm: install extensions from the npm registry (needs a user-writable npm prefix)
+	optdepends = which: needed with wl-clipboard to copy text on Wayland
+	optdepends = wl-clipboard: clipboard support on Wayland
+	optdepends = xclip: clipboard support on X11
+	optdepends = xdg-utils: open the sign-in page in a browser
 	conflicts = auggie-bin
 	replaces = auggie-bin
-	noextract = auggie-1.3.1.tgz
 	source = https://registry.npmjs.org/@augmentcode/auggie/-/auggie-1.3.1.tgz
-	source = auggie.js
-	b2sums = 5551ea895a799b5a3a69a161afd7bddab33d5c20344a213c76453e03bb7fcca851f9cf3970d83492beb25f850ee6769ea347043f5084ab040cbd353cf19ba260
-	b2sums = 2c8f1a5c09118a74bac9f426dd5602652c71325e61a001198753b64337567e5696a44ba29d6cea3ee344842d71ad89b5f71137f017166f3a2bd140d2295a7308
+	source = auggie.sh
+	sha512sums = da18e6e3fd36da658950f10212dc58ae3ee7b687218fc697a5fcdd1c1c5eb08240d00813b9c4f7707bcaca574a8e0116a9864d0902541d21ed52d44dd27fe2a8
+	sha512sums = 7b799a260418d78d2de3559a746d938214994d7079e35e13b26c1c8641d494be3af5f39b05e887e950fdf61bef607e3c828dc795fb452173a0f79ffce0a5121f
 
 pkgname = auggie

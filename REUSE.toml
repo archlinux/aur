@@ -6,7 +6,7 @@ path = [
     ".SRCINFO",
     ".gitignore",
     "nvchecker.toml",
-    "auggie.js",
+    "auggie.sh",
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"

@@ -5,6 +5,9 @@ src/
 # Source archives
 *.tgz
 
+# devtools logs
+*.log
+
 # Package files
 *.pkg.tar.*
 
