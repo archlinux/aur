@@ -1,11 +1,11 @@
 pkgbase = mdcng
 	pkgdesc = MDC next generation - Yet another Movie Data Capture tool
-	pkgver = 1.50.11
+	pkgver = 1.50.12
 	pkgrel = 1
 	url = https://github.com/mdc-ng/mdc-ng
 	arch = x86_64
 	arch = aarch64
-	license = Unknown
+	license = LicenseRef-MDC-NG
 	makedepends = crane
 	optdepends = flaresolverr: for bypassing Cloudflare protection
 	optdepends = deeplx: for translation engine
@@ -15,10 +15,12 @@ pkgbase = mdcng
 	source = mdcng.service
 	source = mdcng.user.service
 	source = mdcng.sysusers
+	source = LICENSE-STATUS.txt
 	sha256sums = 6c0a3b72986007db8814a88f3d841fc14127b472ee42fc3a428861381fb6dcc3
 	sha256sums = 6e6003e90989ef87def289c640aec95a5ca49c53d2fa51361a6c99b6ccda118e
 	sha256sums = 66ebda6ad744ff8b083c1874ade00013a33ccd6ff18f469e9d835b534c8fbe97
 	sha256sums = 3bc76b2a929056e227aef20f43b2d7cdee385042a2fc0d309bae2f087a2c16f0
+	sha256sums = a1f5a79121def2e115ba664642de2988e2b4db66b75fec2d7b0b380619bd3f6b
 
 pkgname = mdcng
 	depends = curl-impersonate
