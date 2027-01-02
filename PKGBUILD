@@ -1,6 +1,6 @@
 # Maintainer: Rotko Networks <ops@rotko.net>
 pkgname=agy-recursive-delegate-git
-pkgver=0.1.0.r0.g0000000
+pkgver=0.2.0.r4.g27b5333
 pkgrel=1
 pkgdesc="Antigravity plugin for recursive subagent delegation & multi-browser CDP (Note: spends Antigravity quotas/credits faster)"
 arch=('any')
@@ -23,7 +23,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "${srcdir}/${pkgname}"
-  printf "0.1.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "0.2.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 package() {
@@ -39,5 +39,5 @@ package() {
   install -d "${dest}/skills/recursive-delegate/scripts"
   install -m644 skills/recursive-delegate/SKILL.md "${dest}/skills/recursive-delegate/"
   install -m644 skills/recursive-delegate/references/*.md "${dest}/skills/recursive-delegate/references/"
-  install -m755 skills/recursive-delegate/scripts/launch-cdp-browser.sh "${dest}/skills/recursive-delegate/scripts/"
+  install -m755 skills/recursive-delegate/scripts/*.sh "${dest}/skills/recursive-delegate/scripts/"
 }

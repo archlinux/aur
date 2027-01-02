@@ -1,6 +1,6 @@
 pkgbase = agy-recursive-delegate-git
 	pkgdesc = Antigravity plugin for recursive subagent delegation & multi-browser CDP (Note: spends Antigravity quotas/credits faster)
-	pkgver = 0.1.0.r0.g0000000
+	pkgver = 0.2.0.r4.g27b5333
 	pkgrel = 1
 	url = https://github.com/rotkonetworks/agy-recursive-delegate
 	install = agy-recursive-delegate-git.install
