@@ -1,6 +1,6 @@
 pkgbase = safe-migrate-bin
 	pkgdesc = Check PostgreSQL migrations for operations that would take dangerous locks
-	pkgver = 0.17.1
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/dsecurity49/safe-migrate
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = safe-migrate-bin
 	provides = safe-migrate
 	conflicts = safe-migrate
 	options = !debug
-	source = safe-migrate-bin-0.17.1-LICENSE::https://raw.githubusercontent.com/dsecurity49/safe-migrate/v0.17.1/LICENSE-APACHE
+	source = safe-migrate-bin-0.18.0-LICENSE::https://raw.githubusercontent.com/dsecurity49/safe-migrate/v0.18.0/LICENSE-APACHE
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = safe-migrate-bin-0.17.1-x86_64.tar.gz::https://github.com/dsecurity49/safe-migrate/releases/download/v0.17.1/safe-migrate-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 2215644cc6cccee8d9a0723bd81cc0565aed4882b11affea51c0a9b88e255c10
-	source_aarch64 = safe-migrate-bin-0.17.1-aarch64.tar.gz::https://github.com/dsecurity49/safe-migrate/releases/download/v0.17.1/safe-migrate-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 2ef2551e22239a0d89d4dd4591427fa2d2849570e42c635033198fc450d7a2dd
+	source_x86_64 = safe-migrate-bin-0.18.0-x86_64.tar.gz::https://github.com/dsecurity49/safe-migrate/releases/download/v0.18.0/safe-migrate-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = c851a0f29465f5f22068127f1edc49a70dbd08e25df9fad93b53638ad0047641
+	source_aarch64 = safe-migrate-bin-0.18.0-aarch64.tar.gz::https://github.com/dsecurity49/safe-migrate/releases/download/v0.18.0/safe-migrate-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = b8b165ca5ab42bd43b13138c2026d11e129012fbfce7f95f7c90409b772dd830
 
 pkgname = safe-migrate-bin
