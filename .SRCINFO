@@ -1,6 +1,6 @@
 pkgbase = soroi-matinee-bin
 	pkgdesc = A video and audio player: every format mpv plays, resume, subtitles and keyboard control (prebuilt binary)
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = soroi-matinee-bin
 	provides = soroi-matinee
 	conflicts = soroi-matinee
 	options = !debug
-	source_x86_64 = matinee-0.2.2-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/matinee-v0.2.2/matinee-v0.2.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 95f45ffe7948c7859d0c07a3b34b2bc1488d741df6bf600169f3461bd4f64cd5
+	source_x86_64 = matinee-0.2.3-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/matinee-v0.2.3/matinee-v0.2.3-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e7971cc0e07cf22696168990bef8b067941d4d6c0362daf8d93302b1e9e3c74d
 
 pkgname = soroi-matinee-bin
