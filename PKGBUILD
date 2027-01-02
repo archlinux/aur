@@ -1,6 +1,6 @@
 # Maintainer: lucinhu <lucinhu@qq.com>
 pkgname=nano-j2me-git
-pkgver=0.5.2.r0.gbea5022
+pkgver=0.6.5.r1.gc2ef602
 pkgrel=1
 pkgdesc="J2ME (CLDC 1.1 / MIDP 2.0) runtime and desktop emulator client (git master)"
 arch=('x86_64' 'aarch64')
