@@ -13,7 +13,14 @@ md5sums=('SKIP')
 
 pkgver() {
     cd "$srcdir/laser"
-    git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
+    git fetch --tags
+    git tag --list 'v[0-9]*' --sort=-version:refname | head -n1 | sed 's/^v//'
+}
+
+prepare() {
+    cd "$srcdir/laser"
+    git fetch --tags
+    git checkout "v$(git tag --list 'v[0-9]*' --sort=-version:refname | head -n1 | sed 's/^v//')"
 }
 
 build() {
