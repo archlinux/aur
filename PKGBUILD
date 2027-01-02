@@ -3,16 +3,18 @@
 pkgname=audio.cpp-hip-git
 _pkgname=audio.cpp
 pkgver=r357.df6e948
-pkgrel=1
+pkgrel=2
 pkgdesc='All-in-one C++ audio inference engine on ggml with AMD ROCm/HIP support (git version)'
 arch=('x86_64')
 url='https://github.com/0xShug0/audio.cpp'
 license=('Apache-2.0')
 depends=(
-  'gcc-libs'
   'glibc'
   'hip-runtime-amd'
   'hipblas'
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'python'
   'rocblas'
 )
