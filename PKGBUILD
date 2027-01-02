@@ -4,19 +4,20 @@
 
 pkgname=lxqt_wallet-git
 _pkgname="${pkgname%-git}"
-pkgver=4.0.2.r0.gda39cb3
-pkgrel=2
+pkgver=4.1.0.r0.g10c8eeb
+pkgrel=1
 pkgdesc='Secure information storage for LXQt'
 arch=(x86_64)
 url='https://github.com/lxqt/lxqt_wallet'
 license=('BSD-2-Clause')
 depends=(
-  gcc-libs
   glib2
-  glibc
-  libgcrypt
   libglvnd
-  qt6-base
+  glibc     # libc.so.6
+  libgcc    # libgcc_s.so.1
+  libgcrypt # libgcrypt.so.20
+  libstdc++ # libstdc++.so.6
+  qt6-base  # libQt6Core.so.6, libQt6Gui.so.6, libQt6Widgets.so.6
 )
 makedepends=(
   cmake
@@ -24,10 +25,11 @@ makedepends=(
   kwallet
   libsecret
   qt6-tools
+  vulkan-headers
 )
 optdepends=(
-  'libsecret: support for Gnome libsecret password storage'
-  'kwallet: support for KDE wallet storage'
+  'libsecret: support for Gnome libsecret password storage' # libsecret-1.so.0
+  'kwallet: support for KDE wallet storage'                 # libKF6Wallet.so.6
 )
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
@@ -49,7 +51,7 @@ build() {
     -DNOSECRETSUPPORT=false \
     -DNOKDESUPPORT=false \
     -DCMAKE_INSTALL_LIBDIR='lib' \
-    -Wno-dev
+    -Wno-author
   cmake --build build
 }
 
