@@ -1,6 +1,6 @@
 pkgbase = bloody-zap
 	pkgdesc = Unofficial desktop client for WhatsApp, written in Blood
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/othavi0/bloody-zap
 	arch = x86_64
@@ -48,9 +48,9 @@ pkgbase = bloody-zap
 	optdepends = pipewire-audio: sound and echo cancellation
 	optdepends = enchant: spell checking
 	options = !debug
-	source = bloody-zap-0.1.0.tar.gz::https://github.com/othavi0/bloody-zap/archive/refs/tags/v0.1.0.tar.gz
+	source = bloody-zap-0.2.0.tar.gz::https://github.com/othavi0/bloody-zap/archive/refs/tags/v0.2.0.tar.gz
 	source = https://github.com/anomalyco/blood/releases/download/v0.0.30/blood-0.0.30-linux-x86_64.tar.gz
-	sha256sums = 340423342955a7f7a6ce3315a76902c04d5a5f2a18fe09949a2669e35608b3c6
+	sha256sums = f251147fe442880b8ce434391129a2be9791e8bcc2b1463b1c381311816f9ab9
 	sha256sums = 634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab
 
 pkgname = bloody-zap
