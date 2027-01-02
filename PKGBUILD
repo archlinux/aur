@@ -1,13 +1,13 @@
-# Maintainer: ChoiHaram <altitudinem@google.com>
+# Maintainer: ChoiHaram <altitudinem@gmail.com>
 pkgname=libhitaki-git
-pkgver=0.2.1.r0.g123456
+pkgver=0.2.1.r2.gbc59548
 pkgrel=1
 pkgdesc="GObject introspection library for ALSA FireWire stack (Git version)"
 arch=('x86_64')
 url="https://github.com/alsa-project/libhitaki"
-license=('MIT')
-depends=('libhinawa' 'alsa-lib')
-makedepends=('meson' 'gobject-introspection' 'git')
+license=('LGPL-2.1-or-later')
+depends=('glib2' 'glibc')
+makedepends=('meson' 'gobject-introspection' 'glib2-devel' 'git')
 provides=("libhitaki")
 conflicts=("libhitaki")
 source=("git+https://github.com/alsa-project/libhitaki.git")
@@ -25,5 +25,5 @@ build() {
 
 package() {
   meson install -C build --destdir "$pkgdir"
-  install -Dm644 "libhitaki/COPYING" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "libhitaki/COPYING.LESSER" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
