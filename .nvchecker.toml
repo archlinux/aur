@@ -1,0 +1,10 @@
+[__config__]
+oldver = "oldver.json"
+newver = "newver.json"
+
+# Upstream is a monorepo: only desktop-v* tags belong to this package
+[cline-desktop]
+source = "git"
+git = "https://github.com/cline/cline.git"
+include_regex = "desktop-v[0-9.]+"
+prefix = "desktop-v"

@@ -1,160 +1,149 @@
-# Maintainer: Gianluca Mazza <info@gianlucamazza.it>
-#
-# Unofficial Linux package of Cline for Desktop (upstream: cline/cline).
-# Not affiliated with Cline. Upstream GitHub releases currently ship macOS and
-# Windows only (https://cline.bot/desktop); this PKGBUILD builds the same
-# tagged source (Tauri 2 + Bun sidecar) for Linux. In-app auto-update is
-# disabled so pacman/yay own upgrades.
+# Maintainer: Ismet Togay <ismet.togay at gmail dot com>
+# Contributor: Gianluca Mazza <info at gianlucamazza dot it>
 
 pkgname=cline-desktop
-pkgver=0.0.43
+pkgver=0.0.52
 pkgrel=1
-pkgdesc="Cline coding agent as a native desktop app (unofficial Linux build)"
-arch=('x86_64' 'aarch64')
+# Keep in sync with engines.bun in upstream's package.json: the build aborts on any
+# other version, and this runtime is embedded in the CLI that the app ships.
+_bunver=1.4.2
+pkgdesc="AI coding agent that reads code, edits files and runs commands"
+arch=('x86_64')
 url="https://cline.bot/desktop"
 license=('Apache-2.0')
+# libayatana-appindicator is dlopen()ed for the tray icon; the app panics without it
 depends=(
   'cairo'
-  'gcc-libs'
+  'dbus'
   'gdk-pixbuf2'
   'glib2'
   'glibc'
   'gtk3'
   'hicolor-icon-theme'
+  'libayatana-appindicator'
+  'libgcc'
   'libsoup3'
-  'openssl'
   'webkit2gtk-4.1'
+  'xdg-utils'
 )
 makedepends=(
-  'bun'
   'cargo'
-  'git'
-  'pkgconf'
-  'python'
-  'imagemagick'
+  'nodejs'
 )
 optdepends=(
-  'github-cli: pull-request status in the composer'
-  'libappindicator: system tray icon'
-  'libayatana-appindicator: system tray icon (Ayatana)'
-  'xdg-desktop-portal-gtk: native file picker on Wayland'
+  'git: repository status, diffs and worktrees'
+  'github-cli: pull request status'
+  'openssh: run tasks on remote hosts'
+  'ripgrep: faster file indexing and code search'
 )
-# Bun --compile binaries store the JS payload after the ELF. makepkg's strip
-# removes it and the sidecar becomes a bare bun CLI ("bun --help"), so Sign in
-# fails with get_desktop_backend_endpoint / "exited before publishing".
-options=('!lto' '!debug' '!strip')
+# !strip: strip discards the JavaScript payload Bun appends to its executables
+# !lto: the ring crate fails to link when its C code is built with GCC LTO
+options=('!strip' '!debug' '!lto')
+_bunurl="https://github.com/oven-sh/bun/releases/download/bun-v$_bunver"
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/cline/cline/archive/refs/tags/desktop-v$pkgver.tar.gz"
-  'cline-desktop.desktop'
+  "bun-$_bunver-linux-x64-baseline.zip::$_bunurl/bun-linux-x64-baseline.zip"
+  "bun-$_bunver-linux-aarch64.zip::$_bunurl/bun-linux-aarch64.zip"
+  "$pkgname.desktop"
 )
-sha256sums=('f31a22000bb95e77a06925b98432fb225c8528b0ece3d3d495a41a780453d45a'
-            '307529a42da15c37969fe995736e6b40bcfd46818efb2d44fb7f8919dd2771e7')
+sha256sums=('71ec62483f0f68332470dfb2d4415a076e0275e40df2b96159f00279845baa89'
+            'c678040f14fe0440eb839d37cbd0ce4c051a32da72806ac97de6a6aab6bf728f'
+            '54328bbc2d9c8e0c9f892c544d66c57a83b84139e34909e5ee81758f1ac8fda7'
+            '2398c88c29e8abc09548392674cc1f2e899de181cc397f52e7f5d5ea41d36790')
 
 _srcdir="cline-desktop-v$pkgver"
 _appdir="apps/examples/desktop-app"
+_target="$CARCH-unknown-linux-gnu"
 
-prepare() {
-  cd "$srcdir/$_srcdir"
-
-  python - <<'PY'
-import json
-from pathlib import Path
-
-path = Path("apps/examples/desktop-app/src-tauri/tauri.conf.json")
-cfg = json.loads(path.read_text())
-cfg["mainBinaryName"] = "cline-desktop"
-cfg.setdefault("bundle", {})["targets"] = ["deb"]
-plugins = cfg.setdefault("plugins", {})
-updater = plugins.setdefault("updater", {})
-# Empty endpoints disable the in-app updater (see updates_enabled() in main.rs).
-updater["endpoints"] = []
-path.write_text(json.dumps(cfg, indent=2) + "\n")
-PY
-
-  bun install --frozen-lockfile
-
-  cd "$_appdir/src-tauri"
+_setenv() {
+  export PATH="$srcdir/bun-linux-x64-baseline:$PATH"
+  export BUN_INSTALL_CACHE_DIR="$srcdir/bun-cache"
   export CARGO_HOME="$srcdir/cargo-home"
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
+  export NEXT_TELEMETRY_DISABLED=1
+  export DO_NOT_TRACK=1
+}
+
+prepare() {
+  _setenv
+  cd "$_srcdir"
+
+  # Seed the runtimes that "bun build --compile" would otherwise download unverified
+  local _arch
+  mkdir -p "$BUN_INSTALL_CACHE_DIR"
+  for _arch in x64-baseline aarch64; do
+    install -m755 "$srcdir/bun-linux-$_arch/bun" \
+      "$BUN_INSTALL_CACHE_DIR/bun-linux-$_arch-v$_bunver"
+  done
+
+  # Both CPUs: the app bundles an x86_64 and an aarch64 CLI for SSH remotes
+  bun install --frozen-lockfile --ignore-scripts --os=linux --cpu=x64 --cpu=arm64
+
+  cargo fetch --locked --target "$_target" --manifest-path "$_appdir/src-tauri/Cargo.toml"
 }
 
 build() {
-  cd "$srcdir/$_srcdir"
+  _setenv
+  export CARGO_NET_OFFLINE=true
+  export CARGO_PROFILE_RELEASE_STRIP=symbols
+  export RUSTFLAGS+=" --remap-path-prefix=$srcdir=/usr/src/$pkgname"
+  cd "$_srcdir"
 
-  export CARGO_HOME="$srcdir/cargo-home"
-  export RUSTUP_TOOLCHAIN=stable
-  export BUN_INSTALL_CACHE_DIR="$srcdir/bun-cache"
-
-  # Same order as .github/workflows/desktop-publish.yml: SDK packages (including
-  # @cline/shared/browser) must exist before Tauri's beforeBuildCommand builds @cline/ui.
+  # The webview imports SDK packages that must exist before Tauri's own build hook runs
   bun run build:sdk
 
+  # No updater endpoints: this is upstream's switch for turning off self-updates
   cd "$_appdir"
-  bun run build:binary -- --bundles deb
+  bun run build:binary --no-bundle \
+    --config '{"mainBinaryName":"cline-desktop","plugins":{"updater":{"endpoints":[]}}}' \
+    -- --frozen
+}
+
+check() {
+  _setenv
+  export CARGO_NET_OFFLINE=true
+  export RUSTFLAGS+=" --remap-path-prefix=$srcdir=/usr/src/$pkgname"
+  cd "$_srcdir/$_appdir"
+
+  cargo test --frozen --release --manifest-path src-tauri/Cargo.toml
+
+  # Upstream's release smoke test: starts the built CLI and backend against a private hub
+  CLINE_TEST_DESKTOP_CLI_BIN="src-tauri/bin/cline-cli-$_target" \
+  CLINE_TEST_DESKTOP_BACKEND_BUNDLE="src-tauri/bin/desktop-backend/index.js" \
+    bun test scripts/desktop-startup.test.ts
 }
 
 package() {
-  cd "$srcdir/$_srcdir"
+  cd "$_srcdir/$_appdir/src-tauri"
 
-  local deb data
-  deb="$(find "$_appdir/src-tauri/target/release/bundle/deb" -maxdepth 1 -name '*.deb' -print -quit)"
-  if [[ -z "$deb" ]]; then
-    echo "error: Tauri did not produce a .deb under src-tauri/target/release/bundle/deb" >&2
-    return 1
-  fi
+  # Tauri looks for its resources in /usr/lib/<productName>
+  local _libdir="$pkgdir/usr/lib/Cline"
 
-  data="$(bsdtar -tf "$deb" | grep -E '^data\.tar\.' | head -1)"
-  if [[ -z "$data" ]]; then
-    echo "error: no data.tar.* inside $deb" >&2
-    return 1
-  fi
-  bsdtar -xOf "$deb" "$data" | bsdtar -x -C "$pkgdir"
+  install -Dm755 target/release/cline-desktop -t "$pkgdir/usr/bin/"
+  install -Dm644 icons/app/*.png -t "$_libdir/icons/app/"
+  install -Dm644 bin/THIRD_PARTY_NOTICES.txt -t "$_libdir/bin/"
+  # Not the whole directory: the smoke test in check() leaves a probe file in it
+  install -Dm644 bin/desktop-backend/index.js -t "$_libdir/bin/desktop-backend/"
+  cp -R --no-preserve=ownership bin/desktop-backend/plugin-runtime "$_libdir/bin/desktop-backend/"
+  install -Dm755 bin/remote-helpers/* -t "$_libdir/bin/remote-helpers/"
 
-  # Stable launcher name, regardless of what the deb called the binary.
-  if [[ -x "$pkgdir/usr/bin/cline-desktop" ]]; then
-    :
-  elif [[ -x "$pkgdir/usr/bin/cline-app" ]]; then
-    mv "$pkgdir/usr/bin/cline-app" "$pkgdir/usr/bin/cline-desktop"
-  else
-    local bin
-    bin="$(find "$pkgdir/usr/bin" -type f -executable -print -quit)"
-    if [[ -z "$bin" ]]; then
-      echo "error: no executable installed under /usr/bin" >&2
-      return 1
-    fi
-    mv "$bin" "$pkgdir/usr/bin/cline-desktop"
-  fi
+  # The app runs the cline-cli next to its own binary. It is the same build as the
+  # x86_64 remote helper, so link it instead of shipping 160 MB twice.
+  cmp "bin/cline-cli-$_target" "bin/remote-helpers/cline-$_target"
+  ln -s "../lib/Cline/bin/remote-helpers/cline-$_target" "$pkgdir/usr/bin/cline-cli"
 
-  install -Dm644 "$srcdir/cline-desktop.desktop" \
-    "$pkgdir/usr/share/applications/cline-desktop.desktop"
-  find "$pkgdir/usr/share/applications" -name '*.desktop' ! -name 'cline-desktop.desktop' -delete
+  install -Dm644 "$srcdir/$pkgname.desktop" -t "$pkgdir/usr/share/applications/"
+  install -Dm644 linux/metainfo/stable/bot.cline.app.metainfo.xml -t "$pkgdir/usr/share/metainfo/"
+  sed -i "s|Cline\.desktop</launchable>|$pkgname.desktop</launchable>|" \
+    "$pkgdir/usr/share/metainfo/bot.cline.app.metainfo.xml"
 
-  # Tauri's deb ships 32/128 plus a 256x256@2 HiDPI path that Qt/Vicinae never
-  # look up. Install the usual hicolor sizes + pixmaps so launchers resolve Icon=.
-  rm -rf "$pkgdir/usr/share/icons/hicolor/"*"@2"
-  local src_icon=""
-  local f
-  for f in \
-      "$_appdir/src-tauri/icons/icon.png" \
-      "$_appdir/src-tauri/icons/128x128.png" \
-      "$pkgdir/usr/share/icons/hicolor/128x128/apps/"*.png
-  do
-    [[ -f "$f" ]] && src_icon="$f" && break
+  local _icon _size
+  for _icon in 32x32 64x64 128x128 128x128@2x:256x256 icon:512x512; do
+    _size="${_icon#*:}"
+    install -Dm644 "icons/${_icon%:*}.png" \
+      "$pkgdir/usr/share/icons/hicolor/$_size/apps/$pkgname.png"
   done
-  if [[ -z "$src_icon" ]]; then
-    echo "error: no source icon to install" >&2
-    return 1
-  fi
-  local sz
-  for sz in 16 24 32 48 64 128 256 512; do
-    magick "$src_icon" -resize "${sz}x${sz}" "$srcdir/cline-desktop-${sz}.png"
-    install -Dm644 "$srcdir/cline-desktop-${sz}.png" \
-      "$pkgdir/usr/share/icons/hicolor/${sz}x${sz}/apps/cline-desktop.png"
-  done
-  install -Dm644 "$srcdir/cline-desktop-128.png" \
-    "$pkgdir/usr/share/pixmaps/cline-desktop.png"
 
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 "$_appdir/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -d "$pkgdir/usr/share/licenses/$pkgname"
+  ln -s /usr/lib/Cline/bin/THIRD_PARTY_NOTICES.txt -t "$pkgdir/usr/share/licenses/$pkgname/"
 }

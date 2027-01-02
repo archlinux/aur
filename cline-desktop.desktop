@@ -2,11 +2,11 @@
 Type=Application
 Name=Cline
 GenericName=AI Coding Agent
-Comment=Cline coding agent as a native desktop app
-Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 cline-desktop %U
+Comment=AI coding agent that reads code, edits files and runs commands
+Exec=cline-desktop
 Icon=cline-desktop
 Terminal=false
-Categories=Development;IDE;
-Keywords=ai;coding;agent;assistant;cline;
-StartupWMClass=cline-desktop
+Categories=Development;
+Keywords=ai;agent;coding;assistant;
 StartupNotify=true
+StartupWMClass=cline-desktop
