@@ -9,8 +9,8 @@
 # Contributor: Marijan Smetko <msmetko@msmetko.xyz>
 
 pkgname=android-studio-canary
-pkgver=2026.3.2.2
-pkgrel=2
+pkgver=2026.3.2.3
+pkgrel=1
 pkgdesc="The Official Android IDE (Canary branch)"
 arch=('x86_64')
 url="https://developer.android.com/studio/preview"
@@ -25,9 +25,9 @@ optdepends=('gtk2: GTK+ look and feel'
             'ncurses5-compat-libs: native debugger support'
             'vulkan-icd-loader: Vulkan acceleration for Gemini local models')
 options=('!strip')
-source=("https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.3.2.2/android-studio-stingray2-canary2-linux.tar.gz"
+source=("https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.3.2.3/android-studio-stingray2-canary3-linux.tar.gz"
         "$pkgname.desktop")
-sha256sums=('f80e12b791a9e40e2a3e67e8d64c997938d8f9d074b9a999e34e747eb8d969ae'
+sha256sums=('56f058dc3fa81643400351c701a467099981c89e26418cfa980d73ae9710c033'
             '12ff377490cff386ba7b3ab9c94adfc2ca99515fdfad4773813268217dcd56b7')
 
 package() {
