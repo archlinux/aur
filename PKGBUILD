@@ -1,12 +1,12 @@
 # Maintainer: Aaron Roque Fonseca <https://github.com/aaronroquefonseca>
 # TEMPLATE for AUR `linux-trackpad-driver-app` (Trackpad Studio, source build).
 #
-# DO NOT publish this file directly. render-aur.sh fills 0.1.13 and
-# 53932af88c4f27a9a51ebc8d6f6e68dad14b49a9f1e710ba41b9ea10b33b4483, from the same tag tarball as `linux-trackpad-driver`. See
+# DO NOT publish this file directly. render-aur.sh fills 0.1.14 and
+# 3ce4856676bb770c95ff58965339867354f257addd61bfdd6428fd3219d95be4, from the same tag tarball as `linux-trackpad-driver`. See
 # packaging/arch/README.md for the contract.
 
 pkgname=linux-trackpad-driver-app
-pkgver=0.1.13
+pkgver=0.1.14
 pkgrel=1
 pkgdesc="Trackpad Studio, an optional settings app for linux-trackpad-driver"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ license=('MIT' 'Apache-2.0')
 depends=('cairo' 'glib2' 'glibc' 'graphene' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libgcc' 'linux-trackpad-driver>=0.1.7' 'pango')
 makedepends=('cargo')
 source=("linux-trackpad-driver-$pkgver.tar.gz::https://github.com/aaronroquefonseca/linux-trackpad-driver/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('53932af88c4f27a9a51ebc8d6f6e68dad14b49a9f1e710ba41b9ea10b33b4483')
+sha256sums=('3ce4856676bb770c95ff58965339867354f257addd61bfdd6428fd3219d95be4')
 
 prepare() {
   cd "linux-trackpad-driver-$pkgver/app"
