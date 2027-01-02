@@ -1,0 +1,20 @@
+pkgbase = stremio-lazy-git
+	pkgdesc = On-demand Stremio Web launcher with an idle auto-close watchdog (git)
+	pkgver = 1.0.0.r0.gb8df340
+	pkgrel = 1
+	url = https://github.com/carlinhoshk/stremio-lazy
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = stremio-web
+	depends = stremio-service-bin
+	optdepends = jq: detect the active Stremio tab and focus through hyprctl
+	optdepends = wtype: reload an existing Stremio tab when the backend was restarted
+	optdepends = libnotify: desktop notification when the idle shutdown happens
+	optdepends = hyprland: window focus and title detection through hyprctl
+	provides = stremio-lazy
+	conflicts = stremio-lazy
+	source = stremio-lazy-git::git+https://github.com/carlinhoshk/stremio-lazy.git
+	sha256sums = SKIP
+
+pkgname = stremio-lazy-git
