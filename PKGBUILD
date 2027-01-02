@@ -1,6 +1,6 @@
 # Maintainer: Mimogu <https://github.com/Mimogu>
 pkgname=nautix
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=1
 pkgdesc="Fast, lightweight, keyboard-first native Linux GUI file manager written in Rust"
 arch=('x86_64' 'aarch64')
@@ -38,7 +38,7 @@ optdepends=(
   'git: repository branch pill and file status badges'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('54100e655489bc02f524df01604c1d3557a32cc738f3529aeaf821f074d0fd1a')
+sha256sums=('d159d1856db7cd46b91e426d4889816d6d2e78d1e5885447c9e729726919d2d1')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
