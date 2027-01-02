@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-image-formats
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Image format plugins for Qt 6'
 arch=('x86_64')
@@ -18,6 +18,7 @@ depends=(
 	'libgcc'
 	'libstdc++'
 	'qt6-base'
+	'sonic-frameworks-logging'
 )
 makedepends=(
 	'jxrlib'
@@ -45,7 +46,7 @@ provides=('kimageformats')
 conflicts=('kimageformats')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('01645074425dec983aa0e28673e5ed88845f5487b918adfa7a1b207831f9ed14')
+sha256sums=('a1b97675f161c9aa2a68cf371fd0d8d76c8f7c6d840fd65388021f8b831252a6')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

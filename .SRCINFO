@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-image-formats
 	pkgdesc = Image format plugins for Qt 6
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-image-formats
 	arch = x86_64
@@ -20,6 +20,7 @@ pkgbase = sonic-frameworks-image-formats
 	depends = libgcc
 	depends = libstdc++
 	depends = qt6-base
+	depends = sonic-frameworks-logging
 	optdepends = imath: EXR format support
 	optdepends = jxrlib: JXR format support
 	optdepends = libavif: AVIF format support
@@ -31,7 +32,7 @@ pkgbase = sonic-frameworks-image-formats
 	optdepends = sonic-frameworks-archive: plugin for Krita and OpenRaster images
 	provides = kimageformats
 	conflicts = kimageformats
-	source = sonic-frameworks-image-formats-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-image-formats/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 01645074425dec983aa0e28673e5ed88845f5487b918adfa7a1b207831f9ed14
+	source = sonic-frameworks-image-formats-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-image-formats/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = a1b97675f161c9aa2a68cf371fd0d8d76c8f7c6d840fd65388021f8b831252a6
 
 pkgname = sonic-frameworks-image-formats
