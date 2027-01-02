@@ -1,6 +1,6 @@
 # ttf-kerberos-variable
 
-[Kerberos](https://jul-sh.github.io/Kerberos/) 1.4.1, a serif font family for
+[Kerberos](https://jul-sh.github.io/Kerberos/) is a serif font family for
 long-form reading. This package installs the upright and italic variable TTFs
 from the pinned upstream release, without modifying them.
 
@@ -23,7 +23,7 @@ styles instead. The two packages conflict and cannot be installed together.
 | Axis | Range | Purpose |
 | --- | --- | --- |
 | `wght` | 300–700 | Weight |
-| `opsz` | 8–72 | Optical size |
+| `opsz` | 6–72 | Optical size |
 | `GRAD` | -50–100 | Grade, without changing advance widths |
 | `YTLC` | 500–550 | Lowercase height |
 
