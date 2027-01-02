@@ -1,6 +1,6 @@
 pkgbase = proto
 	pkgdesc = Pluggable multi-language version manager
-	pkgver = 0.65.3
+	pkgver = 0.66.0
 	pkgrel = 1
 	url = https://github.com/moonrepo/proto
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = proto
 	depends = gzip
 	depends = xz
 	optdepends = rustup: support for Rust toolchains
-	source = proto-0.65.3.tar.gz::https://github.com/moonrepo/proto/archive/v0.65.3.tar.gz
-	sha256sums = a8b848888abd1a0e644db728de917e9666996e47af9386b2acf18d39cfc04148
+	source = proto-0.66.0.tar.gz::https://github.com/moonrepo/proto/archive/v0.66.0.tar.gz
+	sha256sums = 0da156d80de8242c1586394d4a5c17173439a8fc7ee05ba75dacd6656161a0bc
 
 pkgname = proto

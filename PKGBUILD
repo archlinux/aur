@@ -3,7 +3,7 @@
 # Auto Upgrade: https://github.com/phnx47/pkgbuilds
 
 pkgname=proto
-pkgver=0.65.3
+pkgver=0.66.0
 pkgrel=1
 pkgdesc='Pluggable multi-language version manager'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ depends=('glibc' 'libgcc' 'git' 'unzip' 'gzip' 'xz')
 optdepends=('rustup: support for Rust toolchains')
 makedepends=('cargo' 'cmake')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('a8b848888abd1a0e644db728de917e9666996e47af9386b2acf18d39cfc04148')
+sha256sums=('0da156d80de8242c1586394d4a5c17173439a8fc7ee05ba75dacd6656161a0bc')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
