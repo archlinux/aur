@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Multiplayer terminal multiplexer where multiple users and machines can connect to a same session"
 
-pkgver=0.1.17
+pkgver=0.1.18
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
 sha256sums=('51902173ccbf22f9806d2739f6784689b172701734f662f32dff05fdf60fc005'
             '5519ced3c2efd392b25ccfd59c9cc9ba8c67d2348d53115a7881a4276c988018')
-sha256sums_x86_64=('43718483240245836e697fbe9f145aea9ecf529316a0ceed369e828a6dc87c68')
-sha256sums_aarch64=('41a6e43f6f0b03bcc7277ad8095855b7c6165c9653db78a5ccb59d145ddae22c')
+sha256sums_x86_64=('b51254ee6e42c3e4dd0bc02ba8ef8c8cc57238962db64fae5de340372f04fefc')
+sha256sums_aarch64=('27e8584e0dcc3360b5c1c2d21aa985ea862a3430cc2cc1e7b9ad2a68f6bdee06')
 
 
 package() {
