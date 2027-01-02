@@ -3,7 +3,7 @@
 
 pkgname=dsnet
 _pkgname=${pkgname}
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Simple command to manage a centralised wireguard VPN."
 arch=(x86_64)
@@ -15,7 +15,7 @@ provides=(${_pkgname})
 conflicts=(${_pkgname})
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         "systemd.patch")
-sha256sums=('f474001a9da2d54ae96ea1c49463a70653eeb9439c090ada1300382f93723553'
+sha256sums=('578955b72bc808babe28f829182807782ae86ebb9aa6c69fc4d184a896169a72'
             'c6df08c39903daf29dc03cda1b0723690ec40c85b75b8f5f9a736ba1189002cd')
 
 
