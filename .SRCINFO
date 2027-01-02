@@ -22,7 +22,6 @@ pkgbase = dopeiptv-git
 	optdepends = vlc: external VLC playback
 	provides = dopeiptv
 	conflicts = dopeiptv
-	conflicts = dopeiptv-bin
 	source = dopeIPTV::git+https://github.com/slimture/dopeIPTV.git
 	sha256sums = SKIP
 
