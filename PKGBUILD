@@ -36,11 +36,14 @@ build() {
   done
   archs+=("${_cuda_archs[-1]}-virtual")
 
+  # Compile the architectures of one file in parallel: the largest kernels take
+  # several minutes per architecture.
   cmake -S "Strata-${pkgver}/engine" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_CUDA_COMPILER=/opt/cuda/bin/nvcc \
     -DCUDAToolkit_ROOT=/opt/cuda \
     "-DCMAKE_CUDA_ARCHITECTURES=$(IFS=';'; printf '%s' "${archs[*]}")" \
+    "-DCMAKE_CUDA_FLAGS=${CUDAFLAGS:-} --threads=${#_cuda_archs[@]}" \
     -DCMAKE_SKIP_RPATH=ON \
     -DSTRATA_BUILD_TESTS=OFF \
     -DSTRATA_ENABLE_CUDA=ON \
