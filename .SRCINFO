@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-xml-gui
 	pkgdesc = User configurable main windows
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-xml-gui
 	arch = x86_64
@@ -23,13 +23,14 @@ pkgbase = sonic-frameworks-xml-gui
 	depends = sonic-frameworks-icon-themes
 	depends = sonic-frameworks-internationalization
 	depends = sonic-frameworks-keybind
+	depends = sonic-frameworks-logging
 	depends = sonic-frameworks-settings
 	depends = sonic-frameworks-settings-ui
 	depends = sonic-frameworks-widgets-addons
 	optdepends = sonic-pyside6: Python bindings
 	provides = kxmlgui
 	conflicts = kxmlgui
-	source = sonic-frameworks-xml-gui-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-xml-gui/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = f5aad5cc47da1ea478fea166551acb823f840a65e6d9638216a48bce229f9bd5
+	source = sonic-frameworks-xml-gui-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-xml-gui/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = f51f6dd8404c369cb16a8dcd3c89bcd01ff2b2aaa6c80abc35ccbad6c705b2c0
 
 pkgname = sonic-frameworks-xml-gui

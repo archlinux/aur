@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-xml-gui
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='User configurable main windows'
 arch=('x86_64')
@@ -23,6 +23,7 @@ depends=(
 	'sonic-frameworks-icon-themes'
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-keybind'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-settings-ui'
 	'sonic-frameworks-widgets-addons'
@@ -41,7 +42,7 @@ provides=('kxmlgui')
 conflicts=('kxmlgui')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f5aad5cc47da1ea478fea166551acb823f840a65e6d9638216a48bce229f9bd5')
+sha256sums=('f51f6dd8404c369cb16a8dcd3c89bcd01ff2b2aaa6c80abc35ccbad6c705b2c0')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
