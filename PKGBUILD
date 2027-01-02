@@ -1,6 +1,6 @@
 # Maintainer: Igor Tolmachev <me@igorek.dev>
 pkgname=v2rs-bin
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A small CLI for managing xray proxy"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("v2rs=$pkgver")
 conflicts=('v2rs')
 install=v2rs.install
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/linux-x86-64.tar.gz")
-sha256sums_x86_64=('cdffffb201f7d2baf1e573d3a0091cf08e5b18949fe003141ae8a68f2a4779ce')
+sha256sums_x86_64=('3b6ba87d6afbf1bae2651428d9db9c0f18030da5e1789edac12db2d3f06b0b85')
 
 package() {
 	install -Dm755 "$srcdir/v2rs" "$pkgdir/usr/bin/v2rs"
