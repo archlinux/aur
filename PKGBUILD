@@ -2,8 +2,8 @@
 # Maintainer: Mikhail Babynichev <i@kotrik.ru>
 
 pkgname=tosu
-pkgver=4.27.0
-pkgrel=2
+pkgver=4.27.1
+pkgrel=1
 pkgdesc="Eponymous software for reading osu! memory"
 arch=(x86_64)
 url="https://github.com/tosuapp/tosu"
@@ -22,7 +22,7 @@ changelog=
 source=("https://github.com/tosuapp/${pkgname}/releases/download/v${pkgver}/${pkgname}-linux-v${pkgver}.zip"
 	"tosu-bin.sh"        
 )
-sha256sums=("26041edb88bf16b56fc51cdacb44c079856f1140555c9dc8261ba90141c1ac67"
+sha256sums=("310fb9c2799d3700fc44ce162bdb6a7b4a15ef2343bd96f893f4de1f0393c68a"
 	"ada3abbdb7bd09dea02e8149a63dc3a730bd300186ac3a136d624acaaa9d225f"
 )
 validpgpkeys=()
