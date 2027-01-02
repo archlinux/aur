@@ -1,7 +1,7 @@
 # Maintainer: dekart811 <mail@dekart811.net>
 
 pkgname=arkha
-pkgver=1.3.1
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='A fast graphical file manager'
 arch=('x86_64' 'aarch64')
@@ -24,6 +24,7 @@ optdepends=(
   'bubblewrap: thumbnailers in a sandbox (recommended)'
   'ffmpegthumbnailer: video thumbnails'
   'ffmpeg: video thumbnails without ffmpegthumbnailer'
+  'xdg-desktop-portal: file dialogs for other programs'
   'mediainfo: the Media Info tab in Properties'
   'gvfs-mtp: phones and media players over MTP'
   'gvfs-gphoto2: cameras'
@@ -39,7 +40,7 @@ options=('!debug')
 # The release's sources, as GitHub packs the tag v$pkgver. The checksum is
 # set for each release (updpkgsums, then makepkg --printsrcinfo > .SRCINFO).
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2c5d37be13942645666332ed4dbca973d7d999a0551b378317ba02a9ac627a10')
+sha256sums=('33bb621d7e8a27e66b96341ae187ebee404781a255f29217ab839de07dac302d')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -67,6 +68,9 @@ package() {
   install -Dm644 arkha.desktop "$pkgdir/usr/share/applications/arkha.desktop"
   install -Dm644 data/arkha.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/arkha.svg"
   install -Dm644 data/io.github.dekart811.Arkha.metainfo.xml "$pkgdir/usr/share/metainfo/io.github.dekart811.Arkha.metainfo.xml"
+  # Its file dialogs for other programs, through the desktop's portal.
+  install -Dm644 packaging/portal/arkha.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/arkha.portal"
+  install -Dm644 packaging/portal/org.freedesktop.impl.portal.desktop.arkha.service "$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.arkha.service"
   # The translations build.rs made from po/*.po.
   for mo in target/release/locale/*/LC_MESSAGES/arkha.mo; do
     install -Dm644 "$mo" "$pkgdir/usr/share/locale/${mo#target/release/locale/}"
