@@ -1,9 +1,9 @@
 # Maintainer: Shawn Yeager <shawn@upshiftco.com>
 
 pkgname=lazycamp-bin
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
-pkgdesc="A lazygit-style, keyboard-first terminal cockpit for Basecamp 5"
+pkgdesc="A lazygit-style, keyboard-first terminal cockpit for Basecamp"
 arch=('x86_64')
 url="https://github.com/shawnyeager/lazycamp"
 license=('MIT')
@@ -20,7 +20,7 @@ source=(
   "lazycamp.desktop"
 )
 sha256sums=(
-  '70fde54f9701025e626c7648a3d156ffdabce56398bb9cfe6df55d8a93fa6b57'
+  '2a95d5f42ffcb83f9c51ed8ed8326f72e2fd147d44549d3ca37e29646ccf6a17'
   '6944bc13fdcfa6781455b6517742feb1299e5230a7bb5fc2cb7afa2afc0fafc7'
 )
 
