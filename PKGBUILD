@@ -5,8 +5,8 @@
 # 三个程序要在同一个目录里，旧的命令 litemiyu 是指到 mi 的链接；联网的脚本 web，程序在 /usr/bin 旁边的 ../share/mi-agent/tools 里找。
 
 pkgname=mi-agent-bin
-_version=2027.1.0
-pkgver=2027.1.0
+_version=2027.1.1
+pkgver=2027.1.1
 pkgrel=1
 pkgdesc='Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.'
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ options=('!strip' '!debug')
 install=mi-agent-bin.install
 source_x86_64=("mi-agent-${_version}-linux-x86_64.tar.gz::${url}/releases/download/v${_version}/mi-agent-${_version}-linux-x86_64.tar.gz")
 source_aarch64=("mi-agent-${_version}-linux-aarch64.tar.gz::${url}/releases/download/v${_version}/mi-agent-${_version}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('f5a1219ee22b6455586d4776b982bbd10c1eb9318f8e28f82d25f1beeaf9a31a')
-sha256sums_aarch64=('e464f0748ab7eefb824bca6d85797a8cd3e9ac65185eefabc0744f618deae9e4')
+sha256sums_x86_64=('e55efa0d9ce4c7b74d585ce1130c85c2e797b683329ea5026b4a52dd709ca37c')
+sha256sums_aarch64=('45cc179a620e1de5d0f2a42697b005f951a136f4b64a2c52da7ea67097be2a8b')
 
 package() {
   cd "mi-agent-${_version}-linux-${CARCH}"

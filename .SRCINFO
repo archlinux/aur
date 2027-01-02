@@ -1,14 +1,14 @@
 pkgbase = mi-agent-bin
 	pkgdesc = Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.
-	pkgver = 2027.1.0
+	pkgver = 2027.1.1
 	pkgrel = 1
 	url = https://github.com/miyu-agent/mi
 	install = mi-agent-bin.install
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-or-later
-	provides = mi-agent=2027.1.0
-	provides = litemiyu=2027.1.0
+	provides = mi-agent=2027.1.1
+	provides = litemiyu=2027.1.1
 	conflicts = litemiyu
 	conflicts = mi-agent<2026.12.4
 	conflicts = python-model-index
@@ -16,9 +16,9 @@ pkgbase = mi-agent-bin
 	replaces = litemiyu-bin
 	options = !strip
 	options = !debug
-	source_x86_64 = mi-agent-2027.1.0-linux-x86_64.tar.gz::https://github.com/miyu-agent/mi/releases/download/v2027.1.0/mi-agent-2027.1.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = f5a1219ee22b6455586d4776b982bbd10c1eb9318f8e28f82d25f1beeaf9a31a
-	source_aarch64 = mi-agent-2027.1.0-linux-aarch64.tar.gz::https://github.com/miyu-agent/mi/releases/download/v2027.1.0/mi-agent-2027.1.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = e464f0748ab7eefb824bca6d85797a8cd3e9ac65185eefabc0744f618deae9e4
+	source_x86_64 = mi-agent-2027.1.1-linux-x86_64.tar.gz::https://github.com/miyu-agent/mi/releases/download/v2027.1.1/mi-agent-2027.1.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = e55efa0d9ce4c7b74d585ce1130c85c2e797b683329ea5026b4a52dd709ca37c
+	source_aarch64 = mi-agent-2027.1.1-linux-aarch64.tar.gz::https://github.com/miyu-agent/mi/releases/download/v2027.1.1/mi-agent-2027.1.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 45cc179a620e1de5d0f2a42697b005f951a136f4b64a2c52da7ea67097be2a8b
 
 pkgname = mi-agent-bin
