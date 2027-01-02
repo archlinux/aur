@@ -1,7 +1,7 @@
 # Maintainer: Fabien Devaux <fdev31@gmail.com>
 # Contributor: Fabien Devaux <fdev31@gmail.com>
 pkgname=pyprland
-pkgver=3.4.6
+pkgver=3.4.7
 pkgrel=0
 pkgdesc="Enhance your Desktop with menus, easy monitor layout and other extensions (powerful hyprland scratchpads)"
 arch=(any)
@@ -18,7 +18,7 @@ backup=()
 options=()
 noextract=()
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('bf75e9ad8e4222988ef5e632555e09ce5d00f0fbb2763e40741c41e791673258')
+sha256sums=('1e0433bca1a94c60cd458b78c8668b4e1398e1a8c27c9f5438bc6381900d4c74')
 
 build() {
     cd $pkgname-$pkgver

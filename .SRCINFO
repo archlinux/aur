@@ -1,6 +1,6 @@
 pkgbase = pyprland
 	pkgdesc = Enhance your Desktop with menus, easy monitor layout and other extensions (powerful hyprland scratchpads)
-	pkgver = 3.4.6
+	pkgver = 3.4.7
 	pkgrel = 0
 	url = https://github.com/hyprland-community/pyprland
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = pyprland
 	optdepends = python-questionary: for pypr-quickstart to work
 	provides = pyprland
 	conflicts = pyprland
-	source = pyprland-3.4.6.tar.gz::https://github.com/hyprland-community/pyprland/archive/refs/tags/3.4.6.tar.gz
-	sha256sums = bf75e9ad8e4222988ef5e632555e09ce5d00f0fbb2763e40741c41e791673258
+	source = pyprland-3.4.7.tar.gz::https://github.com/hyprland-community/pyprland/archive/refs/tags/3.4.7.tar.gz
+	sha256sums = 1e0433bca1a94c60cd458b78c8668b4e1398e1a8c27c9f5438bc6381900d4c74
 
 pkgname = pyprland
