@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=uniscrcpy
+GenericName=Phone Screen Mirroring
+Comment=Screen mirroring and remote control for Android, iOS, and HarmonyOS NEXT
+Comment[zh_CN]=安卓 · iOS · 鸿蒙 NEXT 三端实时投屏与键鼠远控
+Exec=uniscrcpy
+Icon=uniscrcpy
+Terminal=false
+Categories=Network;RemoteAccess;
+StartupWMClass=com.uniscrcpy.App
