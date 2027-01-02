@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-terminal-tools
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Tools based on SonicDE Frameworks to better interact with the system'
 arch=('x86_64')
@@ -38,7 +38,7 @@ provides=('kde-cli-tools')
 conflicts=('kde-cli-tools')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('d91294df276e1bbcfdd540f8e5b203e03e59e1c4119ad5ae4dd9d96fc0e920a4')
+sha256sums=('13b415442f1f1986ac6d941e002b05927778577aa6f926d4818e64b89bb75096')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
