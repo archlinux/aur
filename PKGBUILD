@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-keyring
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Secure and unified container for user passwords'
 arch=('x86_64')
@@ -28,6 +28,8 @@ depends=(
 	'sonic-frameworks-crash-handler'
 	'sonic-frameworks-dbus'
 	'sonic-frameworks-internationalization'
+	'sonic-frameworks-ipc'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-notifications'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-widgets-addons'
@@ -40,7 +42,7 @@ makedepends=(
 	'sonic-frameworks-cmake-modules'
 	'sonic-frameworks-doctools'
 )
-optdepends=('kwalletmanager: Configuration GUI')
+optdepends=('sonic-keyring-manager: Configuration GUI')
 provides=(
 	'kwallet'
 	'org.freedesktop.secrets'
@@ -48,7 +50,7 @@ provides=(
 conflicts=('kwallet')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('cb14ce3aa35193377834f8ffae19f934cee2da619432e7a3b5e84c3e53cdec4b')
+sha256sums=('9ef4d984ad867f84598fd3458a55199f5781cbbd52519501fe25e35479dcb296')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
