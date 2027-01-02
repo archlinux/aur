@@ -1,6 +1,6 @@
 pkgbase = muxflow-teejer-git
 	pkgdesc = Graphical IDE for local and remote tmux sessions (Teejer fork, source build)
-	pkgver = 0.1.58.r2022.g035a9769
+	pkgver = 0.1.59.r2055.g8635292a
 	pkgrel = 1
 	url = https://github.com/Teejer/muxflow
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = muxflow-teejer-git
 	conflicts = muxflow
 	options = !lto
 	options = !debug
-	source = muxflow::git+https://github.com/Teejer/muxflow#tag=v0.1.58-2
+	source = muxflow::git+https://github.com/Teejer/muxflow#tag=v0.1.59-1
 	sha256sums = SKIP
 
 pkgname = muxflow-teejer-git

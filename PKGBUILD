@@ -1,8 +1,9 @@
 # Maintainer: Teejer <teej.d.man@gmail.com>
 # Builds Muxflow from the Teejer/muxflow fork, which carries the fork's own
-# work (the AI assistant panel, the desktop workspace restore, the host-side
-# workspace restore) on top of upstream gal064/muxflow. Point _gitroot at
-# gal064/muxflow for the upstream-only build.
+# work (the AI assistant panel, chat and terminal pane swapping, the Black
+# theme, the DeepSeek Harness and Freehand adapters, and delegated child
+# chats) on top of upstream gal064/muxflow. Point _gitroot at gal064/muxflow
+# for the upstream-only build.
 #
 # Difference from the release tarballs: upstream ships the host helper built
 # in a Debian 12 container so old SSH hosts accept it; this package builds it
@@ -10,7 +11,7 @@
 # the uploaded helper.
 _pkgname=muxflow
 pkgname=muxflow-teejer-git
-pkgver=0.1.58.r2022.g035a9769
+pkgver=0.1.59.r2055.g8635292a
 pkgrel=1
 pkgdesc='Graphical IDE for local and remote tmux sessions (Teejer fork, source build)'
 url='https://github.com/Teejer/muxflow'
@@ -22,7 +23,7 @@ provides=('muxflow')
 conflicts=('muxflow')
 options=('!lto' '!debug') # the repo's own Cargo profile controls LTO
 _gitroot='https://github.com/Teejer/muxflow'
-_gitref='v0.1.58-2'
+_gitref='v0.1.59-1'
 source=("${_pkgname}::git+${_gitroot}#tag=${_gitref}")
 sha256sums=('SKIP')
 
