@@ -1,6 +1,6 @@
 pkgbase = meridian-picture-loader
 	pkgdesc = Decodes one picture for Meridian, shut off from everything but its input and output
-	pkgver = 0.12.1
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/hexmoss-dev/meridian
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = meridian-picture-loader
 	depends = glibc
 	optdepends = libde265: H.265/HEVC (HEIC) decoding
 	optdepends = dav1d: AV1/AVIF decoding
-	source = meridian-picture-loader-0.12.1.crate::https://static.crates.io/crates/meridian-picture-loader/meridian-picture-loader-0.12.1.crate
-	sha256sums = 936b55a23b7a976d3ad1d3c76bccbb212605210c08b4e631e9bd8881854ccac1
+	source = meridian-picture-loader-0.13.0.crate::https://static.crates.io/crates/meridian-picture-loader/meridian-picture-loader-0.13.0.crate
+	sha256sums = 2146511897c9d1ee219140324860cc4c2e5ec9d4bf2ab4bd1fabd3117f2fb6cd
 
 pkgname = meridian-picture-loader
