@@ -3,7 +3,7 @@
 # pkgver is rewritten from the release tag, and checksums by updpkgsums, by
 # packaging/aur/publish.sh on every release.
 pkgname=mlp
-pkgver=0.8.1
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='Encrypt and decrypt files with AES-256-GCM using an auto-managed keyfile'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ depends=('glibc')
 makedepends=('go')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c0d9beb69d9b61905ab7e5af30e041338a647dbd689230434d6f575643039e6d')
+sha256sums=('7cf0a0638e154192ed1f12388366a2efafefc0f26b9dfdfff615861eef318d43')
 
 prepare() {
   cd "mask-decryption-$pkgver"
