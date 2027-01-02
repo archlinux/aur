@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-settings
 	pkgdesc = Configuration system
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-settings
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = sonic-frameworks-settings
 	depends = qt6-declarative
 	provides = kconfig
 	conflicts = kconfig
-	source = sonic-frameworks-settings-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-settings/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 845977f05939d8a22ccec2cec65feb295cdfd9dbea1eb97c3d54e839376a7a09
+	source = sonic-frameworks-settings-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-settings/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 4548c8614218bd6a85f241286cc2218bc0346e9fe518334da1e6e648ac09b0cf
 
 pkgname = sonic-frameworks-settings

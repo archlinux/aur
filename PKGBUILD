@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-settings
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Configuration system'
 arch=('x86_64')
@@ -28,7 +28,7 @@ provides=('kconfig')
 conflicts=('kconfig')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('845977f05939d8a22ccec2cec65feb295cdfd9dbea1eb97c3d54e839376a7a09')
+sha256sums=('4548c8614218bd6a85f241286cc2218bc0346e9fe518334da1e6e648ac09b0cf')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
