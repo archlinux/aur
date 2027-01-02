@@ -1,6 +1,6 @@
 pkgbase = paca-bin
 	pkgdesc = Non-profit, community-owned and free forever: an AI-native, open-source alternative to Jira, Trello, ClickUp & Monday, where humans and AI agents work as equals on the same Scrum board
-	pkgver = 0.24.0
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/Paca-AI/paca
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = paca-bin
 	provides = paca
 	conflicts = paca
 	options = !debug
-	source = paca-bin-0.24.0-LICENSE::https://raw.githubusercontent.com/Paca-AI/paca/v0.24.0/LICENSE
+	source = paca-bin-0.25.0-LICENSE::https://raw.githubusercontent.com/Paca-AI/paca/v0.25.0/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = paca-bin-0.24.0-x86_64.tar.gz::https://github.com/Paca-AI/paca/releases/download/v0.24.0/paca-acp-bridge_0.24.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 563078184fa7f2cf48b38a3f9491db6c2574e6b44379d77f763b2f490842115d
-	source_aarch64 = paca-bin-0.24.0-aarch64.tar.gz::https://github.com/Paca-AI/paca/releases/download/v0.24.0/paca-acp-bridge_0.24.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 9247bff9fa17ae253437004756901225c6581ea8f1a2eebeb3bb03f9cce77937
+	source_x86_64 = paca-bin-0.25.0-x86_64.tar.gz::https://github.com/Paca-AI/paca/releases/download/v0.25.0/paca_0.25.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = aaf31b72f3c9c3d7686319951cf045bed1bb5581fa031b7e0226ca946bc91adf
+	source_aarch64 = paca-bin-0.25.0-aarch64.tar.gz::https://github.com/Paca-AI/paca/releases/download/v0.25.0/paca_0.25.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 73bc8e77962824e33153742e8003997f1a46ef3ab5a805d44483f62a64637b85
 
 pkgname = paca-bin
