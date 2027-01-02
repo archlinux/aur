@@ -1,6 +1,6 @@
 pkgbase = pipewright-bin
 	pkgdesc = Self-hosted CI/CD, deployment and ops platform in one binary
-	pkgver = 2.8.0
+	pkgver = 2.9.0
 	pkgrel = 1
 	url = https://github.com/huangchengsir/pipewright
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = pipewright-bin
 	provides = pipewright
 	conflicts = pipewright
 	options = !debug
-	source_x86_64 = pipewright-bin-2.8.0-x86_64.tar.gz::https://github.com/huangchengsir/pipewright/releases/download/v2.8.0/pipewright_2.8.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 94044a635fff4659431120e44939219f691ae690f7ac97b4949942de93efb207
-	source_aarch64 = pipewright-bin-2.8.0-aarch64.tar.gz::https://github.com/huangchengsir/pipewright/releases/download/v2.8.0/pipewright_2.8.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 97497be7ed57863d64ba280a64c05ec0585bea1f2dffad31c9740f9a5d531877
+	source_x86_64 = pipewright-bin-2.9.0-x86_64.tar.gz::https://github.com/huangchengsir/pipewright/releases/download/v2.9.0/pipewright_2.9.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 001f677e0f9cbbbd2af129c41d7d4c2eb91398a4bdc043e84794b68678e4abc5
+	source_aarch64 = pipewright-bin-2.9.0-aarch64.tar.gz::https://github.com/huangchengsir/pipewright/releases/download/v2.9.0/pipewright_2.9.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0e397163fcca2ddfa4edb09434198b30a42b12eab171d7daec25a8a5015d0fd0
 
 pkgname = pipewright-bin
