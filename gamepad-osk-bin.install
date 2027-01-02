@@ -12,12 +12,17 @@ post_install() {
   echo "  Toggle visibility:  gamepad-osk --toggle"
   echo "  Toggle combo:       Set toggle_combo in config (e.g. guide+a) for built-in show/hide"
   echo ""
-  echo ":: Your user must be in the 'input' group for gamepad access:"
-  echo "   sudo usermod -aG input \$USER"
-  echo ":: Log out and back in for the group change to take effect."
+  echo ":: First install: restart the computer, then connect your pad and check with"
+  echo "   gamepad-osk --setup"
   echo ""
 }
 
 post_upgrade() {
-  post_install
+  if grep -qs '^KERNEL=="event' /etc/udev/rules.d/[78]0-gamepad-osk.rules; then
+    echo ":: An old gamepad-osk rule is in /etc and may let programs read your keyboard."
+    echo "   Remove it: sudo gamepad-osk --setup --install"
+  fi
+  if [ "$(vercmp "$2" 3.0.1)" -lt 0 ]; then
+    echo ":: gamepad-osk has a new udev rule. Restart the computer once."
+  fi
 }

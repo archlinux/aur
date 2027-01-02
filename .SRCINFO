@@ -1,6 +1,6 @@
 pkgbase = gamepad-osk-bin
 	pkgdesc = Gamepad-controlled on-screen keyboard for Linux
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/0x90shell/gamepad-osk
 	install = gamepad-osk-bin.install
@@ -14,9 +14,9 @@ pkgbase = gamepad-osk-bin
 	provides = gamepad-osk
 	conflicts = gamepad-osk
 	conflicts = gamepad-osk-git
-	source = gamepad-osk-3.0.0.bin::https://github.com/0x90shell/gamepad-osk/releases/download/v3.0.0/gamepad-osk
-	source = https://github.com/0x90shell/gamepad-osk/archive/refs/tags/v3.0.0.tar.gz
-	sha256sums = c728bc467ae688979b95eac381f620412faf722d8cfa4528b797aab5b3b4feff
-	sha256sums = 6bb2f7e18096b1b0309ae244a881582d5d683628ae8c61e4836ee702f504fb83
+	source = gamepad-osk-3.0.1.bin::https://github.com/0x90shell/gamepad-osk/releases/download/v3.0.1/gamepad-osk
+	source = https://github.com/0x90shell/gamepad-osk/archive/refs/tags/v3.0.1.tar.gz
+	sha256sums = a332e5e54334bff68952efec87f8ff9a68e9e12730224615f9c2cfb271e53855
+	sha256sums = 72af0f476e6a22f39bc1d5aaa7fde1372d04b682c24f1d7bfc29bbb7653b3fd6
 
 pkgname = gamepad-osk-bin
