@@ -1,7 +1,7 @@
 # Maintainer: ivlev.dev <ai@itegroup.ru>
 
 pkgname=rustyclam-bin
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Antivirus for Linux desktop powered by ClamAV (prebuilt binary package)"
 arch=('x86_64' 'aarch64')
@@ -42,14 +42,14 @@ _detect_variant() {
 _variant="$(_detect_variant)"
 if [ "${CARCH:-$(uname -m)}" = "aarch64" ]; then
   _asset="rustyclam-${pkgver}-aarch64_arm64.pkg.tar.zst"
-  _sha256="5b9f8be9920483638d274d22fdf3e74e3c5c3050a151cdf2be60d897d87ddee8"
+  _sha256="7c9295a57cf4506e9cbdc5e87c5d5186770b8b6f6458067385854aabdedd2ad2"
 else
   _asset="rustyclam-${pkgver}-x86_64_${_variant}.pkg.tar.zst"
   case "$_variant" in
-    v1) _sha256="4e1967f42e219aac726ddd0b665431d96b566bbb57a88c778ee093f5c69638c3" ;;
-    v2) _sha256="d73c8ad8fbc732534bc8407b0fb2b4969e8d7b80ef876cdf213b575eb6fd2758" ;;
-    v3) _sha256="86998c034156e931f96e2ac7418c839f172cb6c9f6799568ed31cf8caa9f562d" ;;
-    v4) _sha256="38ed91adecb19671d51440f13cdc9586baab225536ab489bf5d4996190abdf65" ;;
+    v1) _sha256="ca12354bd6c6b706e828971499c57f491064393c4d1e0f9d7dc3432d3e77e518" ;;
+    v2) _sha256="671f2376ec19ac3d872b586a92d156693bcc886dfb952d3e76d1327076b653e7" ;;
+    v3) _sha256="d750d23bf2168ec0956fc273d5b0654b92fb5b161fbaf85226a060b08808733d" ;;
+    v4) _sha256="d6daf839786184e1919ef06a8aeb504a0bc88bb1030e47fc07370d6273743485" ;;
   esac
 fi
 
