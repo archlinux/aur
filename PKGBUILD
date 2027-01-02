@@ -1,6 +1,6 @@
 # Maintainer: Boris Brock <gabrielborisbrock@gmail.com>
 pkgname=rawpower-bin
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Fast RAW photo editor that develops photos on the graphics card (prebuilt)'
 arch=('x86_64')
@@ -14,13 +14,13 @@ provides=('rawpower')
 conflicts=('rawpower')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/RawPower-$pkgver-linux-x64.tar.gz")
-sha256sums=('7f7e338620ab938866fd0ff1fcf432496a577cd0aacd982147f75f8cf06f53e0')
+sha256sums=('ef2a57b127551c6dae922360dc44dae277fe2c6fa96d66f7331f9481c06aa9f2')
 
 package() {
   cd "RawPower-$pkgver-linux-x64"
   # The app looks for the library in its own folder.
   install -Dm755 raw-power -t "$pkgdir/usr/lib/raw-power"
-  install -Dm644 libwebgpu_dawn.so -t "$pkgdir/usr/lib/raw-power"
+  install -Dm644 libonnxruntime.so.1 -t "$pkgdir/usr/lib/raw-power"
   install -d "$pkgdir/usr/bin"
   ln -s /usr/lib/raw-power/raw-power "$pkgdir/usr/bin/raw-power"
   install -Dm644 raw-power.desktop -t "$pkgdir/usr/share/applications"
