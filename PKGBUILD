@@ -1,6 +1,6 @@
 # Maintainer: Jahroots <jahroots972@gmail.com>
 pkgname=sanderling-bin
-_tag=0.1.0-preview.30
+_tag=0.1.0-preview.31
 pkgver=${_tag/-/}  # 0.1.0preview.25 sorts before 0.1.0
 pkgrel=1
 pkgdesc='Web browser written in Rust on the Servo engine, with built-in ad blocking (preview)'
@@ -35,7 +35,7 @@ provides=('sanderling')
 conflicts=('sanderling')
 options=('!strip' '!debug')
 source=("$_repo/releases/download/v$_tag/sanderling-$_tag-linux-x64.tar.xz")
-sha256sums=('a6a9902997eb767a7739d1d5a3a4f2c75cea6a7673bbad898decb43d46261960')
+sha256sums=('bceb35f1d5f9da22b57dc98c84f41bcc9cd302f385fca62accf59e7aeffa1342')
 
 package() {
   cd "sanderling-$_tag-linux-x64"
