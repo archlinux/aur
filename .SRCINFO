@@ -1,0 +1,21 @@
+pkgbase = acemusic-v1-flash-bin
+	pkgdesc = ACE Music V1 Flash: text to whole songs on your own computer (prebuilt binary)
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/ACE-Music/ACE-Music-V1-Flash
+	arch = x86_64
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = hicolor-icon-theme
+	depends = xdg-utils
+	provides = acemusic
+	conflicts = acemusic
+	options = !strip
+	options = !debug
+	source = acemusic-linux-x86_64.tar.gz::https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/download/v0.5.0/acemusic-linux-x86_64.tar.gz
+	source = acemusic.png
+	sha256sums = 18c667f4dda826b607d6a63b0c9fc77d96eb96348a46732e1e4828f76bf5c960
+	sha256sums = SKIP
+
+pkgname = acemusic-v1-flash-bin
