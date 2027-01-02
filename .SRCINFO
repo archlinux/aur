@@ -1,6 +1,6 @@
 pkgbase = files-gpd
 	pkgdesc = Terminal file manager built on ctui
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/goabonga/files-gpd
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = files-gpd
 	depends = libgcc
 	depends = libstdc++
 	options = !debug
-	source = files-gpd-0.1.0.tar.gz::https://github.com/goabonga/files-gpd/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 1c38619801570474320f37fa23c93f25ef0f4c099fb2550ef5a84110cb1c3e68
+	source = files-gpd-0.2.0.tar.gz::https://github.com/goabonga/files-gpd/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = d1839ff34371342a03f52ba49c626a49c53acc7e5f142c4e3ae9d597a4580369
 
 pkgname = files-gpd

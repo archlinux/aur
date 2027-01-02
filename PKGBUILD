@@ -1,7 +1,7 @@
 # Maintainer: Chris <goabonga@pm.me>
 
 pkgname=files-gpd
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Terminal file manager built on ctui'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ checkdepends=('python')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # First release: run updpkgsums once v$pkgver is published on GitHub.
-sha256sums=('1c38619801570474320f37fa23c93f25ef0f4c099fb2550ef5a84110cb1c3e68')
+sha256sums=('d1839ff34371342a03f52ba49c626a49c53acc7e5f142c4e3ae9d597a4580369')
 
 build() {
   cd "$pkgname-$pkgver"
