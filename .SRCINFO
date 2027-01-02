@@ -1,15 +1,15 @@
 pkgbase = omnidotdev-can-opener-bin
 	pkgdesc = Open source anything (pre-built)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://canopener.omni.dev
 	arch = x86_64
 	license = Apache-2.0
 	provides = omnidotdev-can-opener
 	conflicts = omnidotdev-can-opener
-	source = omnidotdev-can-opener-bin-0.3.0.tar.gz::https://github.com/omnidotdev/can-opener/releases/download/v0.3.0/can-opener-x86_64-unknown-linux-gnu.tar.gz
-	source = omnidotdev-can-opener-bin-0.3.0-LICENSE::https://raw.githubusercontent.com/omnidotdev/can-opener/v0.3.0/LICENSE.md
-	sha256sums = d326db448f50922f660dfa58a1a932503039d67f858790f4996947ea3e676248
+	source = omnidotdev-can-opener-bin-0.4.0.tar.gz::https://github.com/omnidotdev/can-opener/releases/download/v0.4.0/can-opener-x86_64-unknown-linux-gnu.tar.gz
+	source = omnidotdev-can-opener-bin-0.4.0-LICENSE::https://raw.githubusercontent.com/omnidotdev/can-opener/v0.4.0/LICENSE.md
+	sha256sums = 56cd5ce2b3d60e0e2c9203f932b4bf3bdae0b5159c6add18531866b2c89df294
 	sha256sums = 64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92
 
 pkgname = omnidotdev-can-opener-bin
