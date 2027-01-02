@@ -88,37 +88,6 @@ prepare() {
         sed -i 's/const std::string subFull = hid ? std::string() : std::string(tr(m.sub));/const std::string subFull = (hid || !m.sub) ? std::string() : std::string(tr(m.sub));/' "$src/app/ui/ui2_shell.cpp"
         grep -qF 'const std::string subFull = (hid || !m.sub)' "$src/app/ui/ui2_shell.cpp" || return 1
     fi
-    # DVB-S/S2 timing filter non-FMA paths (upstream adswill/OnAir-SDR#1060):
-    # target("...no-fma") breaks GCC 16 always_inline intrinsic inlining when
-    # global flags enable FMA (-march=native / -march=x86-64-v3). Drop "no-fma"
-    # from target() and keep FP contraction off only on those functions via
-    # GCC optimize("fp-contract=off") instead of global -mno-fma, so all other
-    # code (and the FMA timing paths) keeps FMA. Skip once upstream fixes it.
-    local simd="$src/core/src/dvbs/dvbs_simd.h"
-    local dsp="$src/core/src/dvbs/dvbs_dsp.cpp"
-    if grep -qE '^#define DVBS_AVX512_NOFMA .*no-fma|target\([^)]*no-fma' "$simd" "$dsp"; then
-        sed -i '/^#if defined(__clang__)/,/^#endif/ {
-            s|^#define DVBS_AVX512_NOFMA "avx512f,avx512vl,no-fma"$|#define DVBS_AVX512_NOFMA "avx512f,avx512vl"\n#define DVBS_NOFMA_OPT __attribute__((optimize("fp-contract=off")))|g
-            s|^#define DVBS_AVX512_NOFMA "avx512f,avx512vl"$|#define DVBS_AVX512_NOFMA "avx512f,avx512vl"\n#define DVBS_NOFMA_OPT|g
-        }' "$simd"
-        sed -i \
-            -e 's|__attribute__((target("avx2,no-fma"))) DECT2_SIMD_BODY void dot4Avx2(|__attribute__((target("avx2"))) DVBS_NOFMA_OPT DECT2_SIMD_BODY void dot4Avx2(|g' \
-            -e 's|__attribute__((target("avx2,no-fma"))) DECT2_SIMD_BODY void dot2NoFmaAvx2(|__attribute__((target("avx2"))) DVBS_NOFMA_OPT DECT2_SIMD_BODY void dot2NoFmaAvx2(|g' \
-            -e 's|__attribute__((target(DVBS_AVX512_NOFMA))) DECT2_SIMD_BODY void dot4Avx512(|__attribute__((target(DVBS_AVX512_NOFMA))) DVBS_NOFMA_OPT DECT2_SIMD_BODY void dot4Avx512(|g' \
-            -e 's|__attribute__((target(DVBS_AVX512_NOFMA))) DECT2_SIMD_BODY void dot2NoFmaAvx512(|__attribute__((target(DVBS_AVX512_NOFMA))) DVBS_NOFMA_OPT DECT2_SIMD_BODY void dot2NoFmaAvx512(|g' \
-            "$simd"
-        sed -i \
-            -e 's|__attribute__((target("avx2,no-fma"))) void SymbolTimer::processAvx2(|__attribute__((target("avx2"))) DVBS_NOFMA_OPT void SymbolTimer::processAvx2(|g' \
-            -e 's|__attribute__((target(DVBS_AVX512_NOFMA))) void SymbolTimer::processAvx512(|__attribute__((target(DVBS_AVX512_NOFMA))) DVBS_NOFMA_OPT void SymbolTimer::processAvx512(|g' \
-            "$dsp"
-        if ! grep -q '#define DVBS_NOFMA_OPT' "$simd" || \
-           grep -qE '^#define DVBS_AVX512_NOFMA .*no-fma|target\([^)]*no-fma' "$simd" "$dsp" || \
-           grep -E 'target\(DVBS_AVX512_NOFMA\)' "$simd" "$dsp" | grep -qv 'DVBS_NOFMA_OPT'; then
-            echo 'onair: failed to apply #1060 non-FMA timing filter patch cleanly; upstream changed, please review' >&2
-            return 1
-        fi
-    fi
-
     grep -rq 'install-udev-rules' "$src/app" "$src/core" --include='*.cpp' --include='*.h' || {
         echo 'onair: no dangling udev-script hints found, nothing to rewrite'
         return 0
