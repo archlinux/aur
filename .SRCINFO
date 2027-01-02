@@ -1,12 +1,11 @@
 pkgbase = sonic-frameworks-color-scheme
 	pkgdesc = Classes to read and interact with KColorScheme
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-color-scheme
 	arch = x86_64
 	groups = sonicde-frameworks
-	license = LGPL-2.0-only
-	license = LGPL-3.0-only
+	license = GPL-2.0-or-later
 	makedepends = doxygen
 	makedepends = qt6-tools
 	makedepends = sonic-frameworks-cmake-modules
@@ -18,7 +17,7 @@ pkgbase = sonic-frameworks-color-scheme
 	depends = sonic-frameworks-settings
 	provides = kcolorscheme
 	conflicts = kcolorscheme
-	source = sonic-frameworks-color-scheme-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-color-scheme/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 48d183f95f376d59404fa14811260c1a797b83fecf4050b10f9cf88d0b77f16e
+	source = sonic-frameworks-color-scheme-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-color-scheme/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = c4869bccd9c75ea530771a564b1d8c1b38ff335f76a5e5aa73eb2fb67f3ea24d
 
 pkgname = sonic-frameworks-color-scheme

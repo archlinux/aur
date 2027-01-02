@@ -2,15 +2,12 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-color-scheme
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Classes to read and interact with KColorScheme'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-frameworks-color-scheme'
-license=(
-	'LGPL-2.0-only'
-	'LGPL-3.0-only'
-)
+license=('GPL-2.0-or-later')
 depends=(
 	'glibc'
 	'libstdc++'
@@ -28,7 +25,7 @@ provides=('kcolorscheme')
 conflicts=('kcolorscheme')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('48d183f95f376d59404fa14811260c1a797b83fecf4050b10f9cf88d0b77f16e')
+sha256sums=('c4869bccd9c75ea530771a564b1d8c1b38ff335f76a5e5aa73eb2fb67f3ea24d')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
