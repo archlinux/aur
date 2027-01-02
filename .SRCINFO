@@ -1,6 +1,6 @@
 pkgbase = computer-use-linux
 	pkgdesc = Control a real Linux desktop from any MCP host (AT-SPI, portals, multi-compositor window targeting)
-	pkgver = 0.7.81
+	pkgver = 0.7.83
 	pkgrel = 1
 	url = https://github.com/agent-sh/computer-use-linux
 	arch = x86_64
@@ -9,8 +9,8 @@ pkgbase = computer-use-linux
 	checkdepends = dbus
 	checkdepends = python-gobject
 	makedepends = cargo
-	source = computer-use-linux-0.7.81.tar.gz::https://github.com/agent-sh/computer-use-linux/archive/refs/tags/v0.7.81.tar.gz
-	sha256sums = c1d466e394a462975b62a26f0ac48316cbc7dd554d9e3cc15a42cb601c86a33e
+	source = computer-use-linux-0.7.83.tar.gz::https://github.com/agent-sh/computer-use-linux/archive/refs/tags/v0.7.83.tar.gz
+	sha256sums = 2747a8cbd92026c6f9cdfd38a79042b7e574e9c500fe75e0c6eacb455d938d75
 
 pkgname = computer-use-linux
 	depends = at-spi2-core
