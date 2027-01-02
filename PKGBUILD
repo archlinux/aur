@@ -1,8 +1,8 @@
 # Maintainer: temidaradev <temidaradev@proton.me>
 pkgname=kopuz-nightly
 # pkgver cannot hold the tag's "-", so the release's own version rides in _version.
-_version=1.5.0-nightly.20270101.2
-pkgver=1.5.0_nightly.20270101.2
+_version=1.5.0-nightly.20270102.2
+pkgver=1.5.0_nightly.20270102.2
 pkgrel=1
 pkgdesc="A modern music player, built nightly from the latest development code"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
 options=('!lto')
 source=("kopuz-nightly-$_version.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v$_version/kopuz-$_version-src.tar.gz")
 # Filled in at publish time from the tag's source tarball.
-sha256sums=('584f1af0c47faafa32cf0a11508599d1b62c72ab30d75a7dfb78b75d3cdbef0e')
+sha256sums=('04c8d8970dd49a4f43fe3d064ce6a4cb4365b12ab1348b898f93b5014be8d915')
 
 prepare() {
     cd "kopuz-$_version"
