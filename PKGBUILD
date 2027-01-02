@@ -4,12 +4,17 @@
 pkgname=clash-verge-rev-bin
 _pkgname=clash-verge-rev
 pkgver=2.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Continuation of Clash Verge | A Clash Meta GUI based on Tauri"
 arch=('x86_64' 'aarch64' 'armv7h')
 url="https://github.com/clash-verge-rev/clash-verge-rev"
-license=('GPL3')
-depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'rav1e')
+license=('GPL-3.0-only')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator')
+optdepends=(
+    'polkit: for installing/uninstalling service mode via GUI'
+    'which: for GUI service uninstallation privilege escalation detection'
+)
+provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-alpha" "$_pkgname-alpha-bin" "$_pkgname-git" "clash-verge" "clash-verge-bin")
 options=(!strip)
 install=.install
@@ -23,6 +28,5 @@ sha512sums_aarch64=('e3ad617a6db99fb7f6c428bb9e5eb4dece484576a1e56f78786506748f5
 sha512sums_armv7h=('689cbcaa9af76e44131fe4ba0d6d020709355797215726a4da5d75eb0ed9cef74a5ff1af6345bbffdacf916a1d83db2740cd04ba2faf86c75198313dad999cdb')
 
 package() {
-    tar xpf data.tar.gz -C ${pkgdir}
-    #chown -R root:root ${pkgdir}
+    bsdtar -xpf data.tar.* -C "${pkgdir}"
 }

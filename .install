@@ -1,25 +1,38 @@
 # Colored makepkg-like functions
+_all_off=''
+_bold=''
+_blue=''
+_yellow=''
+if [ -t 1 ] && command -v tput >/dev/null 2>&1; then
+    _all_off="$(tput sgr0 2>/dev/null || true)"
+    _bold="${_all_off}$(tput bold 2>/dev/null || true)"
+    _blue="${_bold}$(tput setaf 4 2>/dev/null || true)"
+    _yellow="${_bold}$(tput setaf 3 2>/dev/null || true)"
+fi
+
 note() {
     printf "${_blue}==>${_yellow} NOTE:${_bold} %s${_all_off}\n" "$1"
 }
 
-_all_off="$(tput sgr0)"
-_bold="${_all_off}$(tput bold)"
-_blue="${_bold}$(tput setaf 4)"
-_yellow="${_bold}$(tput setaf 3)"
-
 post_upgrade() {
-    # Now let us reload Clash Verge service automatically.
-    #if systemctl is-active --quiet clash-verge-service.service; then
-    #    systemctl restart clash-verge-service.service
-    #fi
-
-    note 'After upgrading Clash Verge Rev, it is recommended to restart Clash Verge Rev, and run "systemctl restart clash-verge-service".'
-    note 'If there are some issues related to TUN mode after upgrading, please try to run "sudo clash-verge-service-uninstall",'
-    note '  then reinstall TUN service in app.'
+    note 'After upgrading Clash Verge Rev, please restart the Clash Verge Rev application.'
+    note 'If you use Service Mode (TUN), the service copy in /var/lib/clash-verge-service/ is not updated by pacman;'
+    note '  reinstall the service in-app (or run "sudo clash-verge-service-install" from your user session) to sync it.'
 }
 
 pre_remove() {
-    # Remove service file silently, as official Debian package does
-    /usr/bin/clash-verge-service-uninstall
+    # Only run the uninstaller when service artifacts exist, so non-service users
+    # do not get /var/lib/clash-verge-service/bin/.repair.lock created on removal.
+    if [ -f /etc/systemd/system/clash-verge-service.service ] \
+        || [ -f /etc/init.d/clash-verge-service ] \
+        || [ -e /var/lib/clash-verge-service/bin/clash-verge-service ] \
+        || [ -d /var/lib/clash-verge-service/cores ]; then
+        /usr/bin/clash-verge-service-uninstall
+    fi
+}
+
+post_remove() {
+    if [ -d /var/lib/clash-verge-service ]; then
+        note 'Residual service state/logs remain in /var/lib/clash-verge-service; remove it manually if no longer needed.'
+    fi
 }
