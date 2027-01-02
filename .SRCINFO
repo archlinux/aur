@@ -1,7 +1,7 @@
 pkgbase = ferric
 	pkgdesc = RDP connection manager for Hyprland/Niri/KDE Wayland (xfreerdp3), in Rust
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/auditor3d/ferric
 	arch = x86_64
 	arch = aarch64
@@ -19,6 +19,6 @@ pkgbase = ferric
 	provides = rdp-connect
 	conflicts = rdp-connect
 	source = ferric-0.2.0.tar.gz::https://github.com/auditor3d/ferric/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = 54868a5da23c2671d7881705917732d35fff3d8b8b3ecfb6baeba331d83becde
+	sha256sums = fa71129af50936812ceca91916947289b6587852d9465f112e119e1372daaa3f
 
 pkgname = ferric
