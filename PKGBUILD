@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=lazytrivy-bin
-pkgver=1.4.3
+pkgver=1.4.5
 pkgrel=1
 pkgdesc="TUI for Trivy vulnerability scanning"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/owenrum
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/lazytrivy-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/lazytrivy-linux-arm64")
 sha256sums=('2b254cb4d9ffc0206152d3448f7782af2cc71faee98f3aaeebfa21b8ca1af243')
-sha256sums_x86_64=('efdbfda82850d5b042da6d4ec487176f8318722458ec4e0c31809f22bff46ceb')
-sha256sums_aarch64=('b65cd5235bde95bfb37c60841bb41ccc93b1710aa050bafeea85bd76be863feb')
+sha256sums_x86_64=('f4b4c5de0ffe5d45810738521b144d948640ca81f215e61a595d0aabb27a4c9a')
+sha256sums_aarch64=('08e5ed0af737e5e2999aa830b4f3ae2525b9333efd1b7f0123e8913c4a57c56c')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/lazytrivy"

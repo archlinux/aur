@@ -1,6 +1,6 @@
 pkgbase = lazytrivy-bin
 	pkgdesc = TUI for Trivy vulnerability scanning
-	pkgver = 1.4.3
+	pkgver = 1.4.5
 	pkgrel = 1
 	url = https://github.com/owenrumney/lazytrivy
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = lazytrivy-bin
 	provides = lazytrivy
 	conflicts = lazytrivy
 	options = !debug
-	source = lazytrivy-bin-1.4.3-LICENSE::https://raw.githubusercontent.com/owenrumney/lazytrivy/v1.4.3/LICENSE
+	source = lazytrivy-bin-1.4.5-LICENSE::https://raw.githubusercontent.com/owenrumney/lazytrivy/v1.4.5/LICENSE
 	sha256sums = 2b254cb4d9ffc0206152d3448f7782af2cc71faee98f3aaeebfa21b8ca1af243
-	source_x86_64 = lazytrivy-bin-1.4.3-x86_64::https://github.com/owenrumney/lazytrivy/releases/download/v1.4.3/lazytrivy-linux-amd64
-	sha256sums_x86_64 = efdbfda82850d5b042da6d4ec487176f8318722458ec4e0c31809f22bff46ceb
-	source_aarch64 = lazytrivy-bin-1.4.3-aarch64::https://github.com/owenrumney/lazytrivy/releases/download/v1.4.3/lazytrivy-linux-arm64
-	sha256sums_aarch64 = b65cd5235bde95bfb37c60841bb41ccc93b1710aa050bafeea85bd76be863feb
+	source_x86_64 = lazytrivy-bin-1.4.5-x86_64::https://github.com/owenrumney/lazytrivy/releases/download/v1.4.5/lazytrivy-linux-amd64
+	sha256sums_x86_64 = f4b4c5de0ffe5d45810738521b144d948640ca81f215e61a595d0aabb27a4c9a
+	source_aarch64 = lazytrivy-bin-1.4.5-aarch64::https://github.com/owenrumney/lazytrivy/releases/download/v1.4.5/lazytrivy-linux-arm64
+	sha256sums_aarch64 = 08e5ed0af737e5e2999aa830b4f3ae2525b9333efd1b7f0123e8913c4a57c56c
 
 pkgname = lazytrivy-bin
