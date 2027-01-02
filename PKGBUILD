@@ -7,7 +7,7 @@
 
 _pkgname="inspircd"
 pkgname="$_pkgname"
-pkgver=4.12.1
+pkgver=4.13.0
 pkgrel=1
 pkgdesc='Modular Internet Relay Chat (IRC) server'
 url="https://github.com/inspircd/inspircd"
@@ -41,7 +41,7 @@ install='inspircd.install'
 _pkgsrc="$_pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"https://github.com/inspircd/inspircd/archive/v$pkgver.$_pkgext")
-sha256sums=('d88d16014349c572776d5dc0a55e4b28e61caba857b5fbee47c3a49ca1591fef')
+sha256sums=('a0c58ddcc6302167c49dda8b70a54ea4e5f0932de0a0b2c051e07c9959841f65')
 
 build() {
   local _config_opts=(
