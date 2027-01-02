@@ -1,6 +1,6 @@
 pkgbase = lody
 	pkgdesc = Lody Desktop - run AI coding agents in parallel with isolated Git worktrees, live diff review and GitHub integration
-	pkgver = 0.127.0
+	pkgver = 0.128.0
 	pkgrel = 1
 	url = https://lody.ai/home
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = lody
 	depends = util-linux-libs
 	depends = libsecret
 	optdepends = libappindicator: system tray support
-	source = Lody-0.127.0-amd64.deb::https://updates.lody.ai/production/Lody-0.127.0-amd64.deb
-	sha256sums = 204a838151059f1899c796927ce4c29f7407dcf8759447b050fb6895d75e90ef
+	source = Lody-0.128.0-amd64.deb::https://updates.lody.ai/production/Lody-0.128.0-amd64.deb
+	sha256sums = f583567f7c96966306662ae72af85110c1dc2a62359a2ea21dbd65f1151f4969
 
 pkgname = lody
