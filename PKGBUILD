@@ -1,6 +1,6 @@
 # Maintainer: itzlassejlv <hello@lassejlv.dk>
 pkgname=arego
-_version='1.2.5'
+_version='1.2.6'
 _releases='https://releases.arego.design'
 pkgver=${_version//-/_}
 pkgrel=1
@@ -13,10 +13,10 @@ optdepends=('vulkan-driver: GPU rendering (mesa provides one)'
             'xdg-desktop-portal-impl: open and save dialogs (from your desktop, or xdg-desktop-portal-gtk)'
             'org.freedesktop.secrets: keep your session in a keyring and remember your Figma token (gnome-keyring, kwallet, keepassxc)')
 options=('!strip' '!debug')
-source_x86_64=("Arego-$_version-linux-x86_64.tar.gz::${_releases}/v$_version/Arego-$_version-linux-x86_64.tar.gz")
-sha256sums_x86_64=('e8699e6e786d080a08734355a614b75b6eae575faa32a5285955b8ad7b47f05c')
-source_aarch64=("Arego-$_version-linux-arm64.tar.gz::${_releases}/v$_version/Arego-$_version-linux-arm64.tar.gz")
-sha256sums_aarch64=('96013380661a723867190131ea50693f2dc356cde166eadbc7136ffe86bdb3d8')
+source_x86_64=("Arego-$_version-linux-x86_64.tar.xz::${_releases}/v$_version/Arego-$_version-linux-x86_64.tar.xz")
+sha256sums_x86_64=('c7ebd44f87dd7f218066d94e739272b80a9faaffb63be097476283217fab6d04')
+source_aarch64=("Arego-$_version-linux-arm64.tar.xz::${_releases}/v$_version/Arego-$_version-linux-arm64.tar.xz")
+sha256sums_aarch64=('9731ad709137f6f2e87687cce40bf04ab657fc36ac5b737bd932eaa61c895bdc')
 
 package() {
     case "$CARCH" in
