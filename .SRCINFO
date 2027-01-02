@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-qt-integration
 	pkgdesc = Framework providing components to allow applications to integrate with a SonicDE Workspace
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-qt-integration
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = sonic-frameworks-qt-integration
 	optdepends = packagekit-qt6: dependency resolving via AppStream
 	provides = frameworkintegration
 	conflicts = frameworkintegration
-	source = sonic-frameworks-qt-integration-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-qt-integration/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 5f6feb53310013f5a0daa7cef74732d4ae0ce57aae439a0ebe709d49de6134ae
+	source = sonic-frameworks-qt-integration-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-qt-integration/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = b771478d088638b2356e0a71784fb6f6af754159fd9e51d1eefc92cb41eb7d78
 
 pkgname = sonic-frameworks-qt-integration
