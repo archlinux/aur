@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=miabi-bin
-pkgver=1.10.40
+pkgver=1.10.41
 pkgrel=1
 pkgdesc="Self-hosted platform-as-a-service with GitOps, registry and monitoring"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/miabi_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/miabi_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('b4990234848008bcafd168921164a8c3d668891eb3ac9336cc0cfd0543f213c7')
-sha256sums_aarch64=('32ce58af91a9feb0874b16c3945259ec6b866c09a034d63e7b22bde12d10f464')
+sha256sums_x86_64=('4b56e6954f0bdbdfa75b6b1f0e7dc63a55e996cfc587a872dece6f4e3b6c49dc')
+sha256sums_aarch64=('f522bfe8900269e94457171466b44ec38b0748efa39dfa83811a491fc14b2754')
 
 package() {
   install -Dm755 "miabi" "${pkgdir}/usr/bin/miabi"
