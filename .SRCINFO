@@ -1,0 +1,14 @@
+pkgbase = apograph
+	pkgdesc = Moves the curated part of a media library to another, renaming, carrying metadata and verifying on the way
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Anastylosis/Apograph
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = go>=1.26
+	depends = glibc
+	source = apograph-0.1.0.tar.gz::https://github.com/Anastylosis/Apograph/archive/v0.1.0.tar.gz
+	sha256sums = 8b9fbe4ec70cd9c2274a13cfb5d008c5c82f71142864b43ca9859a4cf8cd0500
+
+pkgname = apograph
