@@ -3,10 +3,10 @@
 
 pkgname=reaparr-bin
 pkgver=1.1.1 # renovate: datasource=github-releases depName=Reaparr/Reaparr versioning=semver-coerced extractVersion=^v?(?<version>[0-9]+\.[0-9]+\.[0-9]+)$
-pkgrel=1
-pkgdesc="Plex media downloader that brings content from any server to yours!"
+pkgrel=2
+pkgdesc="Plex media downloader with library comparison and Sonarr/Radarr support (stable)"
 arch=('x86_64')
-url="https://github.com/Reaparr/Reaparr"
+url="https://www.reaparr.rocks/?ref=aur-stable&utm_source=aur.archlinux.org&utm_medium=referral&utm_campaign=distribution&utm_content=stable"
 license=('GPL-3.0-or-later')
 depends=('fuse2')
 optdepends=('xdg-utils: open external URLs from the desktop environment')
