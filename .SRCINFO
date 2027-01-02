@@ -1,6 +1,6 @@
 pkgbase = klang
 	pkgdesc = Music player for Navidrome with many ways of listening
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/shrippen/klang
 	arch = x86_64
@@ -29,9 +29,10 @@ pkgbase = klang
 	optdepends = layer-shell-qt: the miniplayer beside the panel on Wayland
 	optdepends = libfdk-aac: HE-AAC and AAC with more than two channels
 	optdepends = pipewire-alsa: sound beside other programs
+	optdepends = libpulse: an equalizer for each output behind the default device
 	options = !lto
 	options = !debug
-	source = klang-0.1.0.tar.gz::https://github.com/shrippen/klang/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 5a1f00079241ee41c4f65627a72b018f4b85983a769ff7d5397639ba6c87f891
+	source = klang-0.2.0.tar.gz::https://github.com/shrippen/klang/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 26f67953f2c62bdbc479b35f6c83464206bd7e6f9c32e2db4afb5b5e018ce28e
 
 pkgname = klang

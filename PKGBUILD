@@ -3,7 +3,7 @@
 # klang from a release's tag. klangd and Steam Audio's library lie beside the app: it starts
 # the service from there, and both find the library by `$ORIGIN`.
 pkgname=klang
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Music player for Navidrome with many ways of listening"
 arch=(x86_64)
@@ -15,11 +15,12 @@ makedepends=(cargo clang cmake curl git pkgconf python qt6-shadertools vulkan-he
 optdepends=('kwallet: keeps the password (or another Secret Service)'
             'layer-shell-qt: the miniplayer beside the panel on Wayland'
             'libfdk-aac: HE-AAC and AAC with more than two channels'
-            'pipewire-alsa: sound beside other programs')
+            'pipewire-alsa: sound beside other programs'
+            'libpulse: an equalizer for each output behind the default device')
 # makepkg's LTO flags turn the C parts of crates into bitcode that Rust's link cannot read.
 options=(!lto !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5a1f00079241ee41c4f65627a72b018f4b85983a769ff7d5397639ba6c87f891')
+sha256sums=('26f67953f2c62bdbc479b35f6c83464206bd7e6f9c32e2db4afb5b5e018ce28e')
 
 prepare() {
   cd "$pkgname-$pkgver"
