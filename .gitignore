@@ -1,14 +1,11 @@
-src/
-pkg/
-*.pkg.tar.zst
-*.pkg.tar.xz
-*.tar.gz
-*.AppImage
-*.log
-
-codenomad-bin.LICENSE
-codenomad-bin.THIRD_PARTY_NOTICES
-
-oldver.json
-newver.json
-oldver.json~
+# Ignore everything except the package sources.
+*
+!.gitignore
+!.nvchecker.toml
+!.SRCINFO
+!PKGBUILD
+!LICENSE
+!LICENSES/
+!LICENSES/0BSD.txt
+!REUSE.toml
+!codenomad.desktop

@@ -1,11 +1,12 @@
 [Desktop Entry]
+Type=Application
 Name=CodeNomad
-Comment=The AI Coding Cockpit for OpenCode
+GenericName=AI Coding Client
+Comment=Work with the OpenCode AI coding agent
 Exec=codenomad
 Icon=codenomad
 Terminal=false
-Type=Application
 Categories=Development;IDE;
-Keywords=opencode;ai;coding;assistant;
+Keywords=opencode;ai;agent;coding;assistant;
 StartupNotify=true
 StartupWMClass=codenomad
