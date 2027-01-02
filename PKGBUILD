@@ -1,18 +1,17 @@
 # Maintainer: Boris Brock <gabrielborisbrock@gmail.com>
 pkgname=rawpower
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Fast RAW photo editor that develops photos on the graphics card'
 arch=('x86_64')
 url='https://github.com/BorisBrock/RawPower'
-license=('AGPL-3.0-only' 'MIT' 'LGPL-2.1-only' 'BSD-3-Clause')
+license=('AGPL-3.0-only' 'MIT' 'LGPL-2.1-only' 'BSD-3-Clause' 'CC-BY-SA-3.0')
 depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libx11' 'libxcursor' 'libxi' 'libxkbcommon'
          'libxkbcommon-x11' 'openssl' 'vulkan-icd-loader' 'wayland' 'xdg-desktop-portal')
 makedepends=('cargo' 'cmake' 'curl')
-optdepends=('lensfun: database for the correction of lenses')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4a96e04c6c104c707bbe7089bcc946c018dc83665ff66b641aeb9caa78e367fd')
+sha256sums=('d354885144906631b920e5a34e0c7aa1b13e8ee2627f9f99afeb12c3d1c9910a')
 
 prepare() {
   cd "RawPower-$pkgver"
