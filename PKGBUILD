@@ -8,7 +8,7 @@ pkgbase=hyprseat
 pkgname=(hyprseat hyprseat-compositor)
 _tag=1.0.0-beta.1
 pkgver=${_tag//-/}
-pkgrel=1
+pkgrel=2
 _hyprland=0.57.2
 _aquamarine=0.16.0
 arch=(x86_64)
@@ -72,7 +72,8 @@ check() {
 
 package_hyprseat() {
 	pkgdesc='Seats on one computer: lend a monitor and a keyboard from your Hyprland desktop to another user'
-	depends=("hyprseat-compositor=$pkgver" cairo glib2 glibc hicolor-icon-theme libgcc pam pango pipewire polkit quickshell
+	# not "=": yay installs the compositor first, by itself, and pacman would refuse it
+	depends=("hyprseat-compositor>=$pkgver" cairo glib2 glibc hicolor-icon-theme libgcc pam pango pipewire polkit quickshell
 	         sddm systemd ttf-material-symbols-variable wayland wireplumber)
 	optdepends=('uwsm: starts the user services with your Hyprland session'
 	            'hyprlock: hyprseat lock at a seat'

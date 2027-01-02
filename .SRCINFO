@@ -1,6 +1,6 @@
 pkgbase = hyprseat
 	pkgver = 1.0.0beta.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/hyprseat/hyprseat
 	arch = x86_64
 	license = BSD-3-Clause
@@ -65,7 +65,7 @@ pkgbase = hyprseat
 pkgname = hyprseat
 	pkgdesc = Seats on one computer: lend a monitor and a keyboard from your Hyprland desktop to another user
 	install = hyprseat.install
-	depends = hyprseat-compositor=1.0.0beta.1
+	depends = hyprseat-compositor>=1.0.0beta.1
 	depends = cairo
 	depends = glib2
 	depends = glibc
