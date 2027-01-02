@@ -1,6 +1,6 @@
 pkgbase = t1000-bin
 	pkgdesc = Browser for AI agents over MCP that people can watch and take over
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/t1000
 	install = t1000-bin.install
@@ -42,11 +42,11 @@ pkgbase = t1000-bin
 	depends = ffmpeg
 	optdepends = nvidia-utils: draw pages on graphics cards from NVIDIA (not tried yet)
 	optdepends = python: the examples in /usr/share/doc/t1000
-	provides = t1000=0.1.2
+	provides = t1000=0.1.3
 	conflicts = t1000
 	options = !strip
 	options = !debug
-	source = https://github.com/atmosphera-dev/t1000/releases/download/v0.1.2/t1000-0.1.2-linux-x64.tar.zst
-	sha256sums = a1f43a70cacc2c744ebe2f851f71cc87144c2cf3d69a8e1fafa6e323b899dfca
+	source = https://github.com/atmosphera-dev/t1000/releases/download/v0.1.3/t1000-0.1.3-linux-x64.tar.zst
+	sha256sums = f9b56e6061a1a18ee562f5769933b4a91b56706c4be5384bed8c06e35ae2d0bb
 
 pkgname = t1000-bin
