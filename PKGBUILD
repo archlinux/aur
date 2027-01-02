@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-settings-utils
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Utilities for interacting with the Sonic configuration system'
 arch=('x86_64')
@@ -24,6 +24,7 @@ depends=(
 	'sonic-frameworks-gui-addons'
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-quick-ui'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-settings-ui'
@@ -39,7 +40,7 @@ provides=('kcmutils')
 conflicts=('kcmutils')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('e682d1e3ce25ac66d991161afa319b24b5bda413a20050c8efd76a61625653ef')
+sha256sums=('27f0207467d3575dd918efd17c39bb59e6f7982fce60be8f70e5e7c7b2bba3e4')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

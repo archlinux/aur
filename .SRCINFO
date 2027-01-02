@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-settings-utils
 	pkgdesc = Utilities for interacting with the Sonic configuration system
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-settings-utils
 	arch = x86_64
@@ -20,6 +20,7 @@ pkgbase = sonic-frameworks-settings-utils
 	depends = sonic-frameworks-gui-addons
 	depends = sonic-frameworks-internationalization
 	depends = sonic-frameworks-io
+	depends = sonic-frameworks-logging
 	depends = sonic-frameworks-quick-ui
 	depends = sonic-frameworks-settings
 	depends = sonic-frameworks-settings-ui
@@ -27,7 +28,7 @@ pkgbase = sonic-frameworks-settings-utils
 	depends = sonic-frameworks-xml-gui
 	provides = kcmutils
 	conflicts = kcmutils
-	source = sonic-frameworks-settings-utils-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-settings-utils/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = e682d1e3ce25ac66d991161afa319b24b5bda413a20050c8efd76a61625653ef
+	source = sonic-frameworks-settings-utils-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-settings-utils/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 27f0207467d3575dd918efd17c39bb59e6f7982fce60be8f70e5e7c7b2bba3e4
 
 pkgname = sonic-frameworks-settings-utils
