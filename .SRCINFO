@@ -1,6 +1,6 @@
 pkgbase = net-merge-bin
 	pkgdesc = Use all your internet connections at once on Windows, macOS, Linux and Android: per-connection load balancing over Wi-Fi, Ethernet, mobile data and phone tethers
-	pkgver = 0.4.8
+	pkgver = 0.4.9
 	pkgrel = 1
 	url = https://github.com/net-merge/net-merge
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = net-merge-bin
 	provides = net-merge
 	conflicts = net-merge
 	options = !debug
-	source_x86_64 = net-merge-bin-0.4.8-x86_64.tar.gz::https://github.com/net-merge/net-merge/releases/download/v0.4.8/net-merge-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 8716208bf27a077a1f31eb9b4fb8ec31b43fa97e8be86bf585759395f102cb33
-	source_aarch64 = net-merge-bin-0.4.8-aarch64.tar.gz::https://github.com/net-merge/net-merge/releases/download/v0.4.8/net-merge-linux-aarch64.tar.gz
-	sha256sums_aarch64 = acdfb5fec119ad18a824c7b5492b65e4724f91bbba09b2919b1d8f4390e55ef9
+	source_x86_64 = net-merge-bin-0.4.9-x86_64.tar.gz::https://github.com/net-merge/net-merge/releases/download/v0.4.9/net-merge-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 2c6602a353cd09c35c2ca603c345746e399521305bbf538e9929f7e637a7e77f
+	source_aarch64 = net-merge-bin-0.4.9-aarch64.tar.gz::https://github.com/net-merge/net-merge/releases/download/v0.4.9/net-merge-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 63144c216589e470c1fe303c4828467e43ed66eb9f6b5e1d523caa08c4c73461
 
 pkgname = net-merge-bin
