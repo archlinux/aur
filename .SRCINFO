@@ -1,14 +1,15 @@
 pkgbase = greetd-drmgreet-git
 	pkgdesc = DRM/KMS greeter for greetd
-	pkgver = r164.gd3823d14364b
+	pkgver = r175.g5e8f6f687d54
 	pkgrel = 1
 	url = https://github.com/McbeEringi/drmgreet
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
+	makedepends = coreutils
 	makedepends = git
 	makedepends = pkgconf
-	depends = coreutils
+	depends = dbus
 	depends = fontconfig
 	depends = glibc
 	depends = greetd
