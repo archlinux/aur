@@ -1,18 +1,19 @@
 pkgbase = klog
 	pkgdesc = A multiplatform free hamradio logger
-	pkgver = 2.6
+	pkgver = 2.6.1
 	pkgrel = 1
 	url = https://github.com/ea4k/klog
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = qt6-tools
+	depends = hicolor-icon-theme
 	depends = qt6-base
 	depends = qt6-charts
 	depends = qt6-declarative
 	depends = qt6-location
 	depends = qt6-serialport
 	depends = hamlib
-	source = klog-2.6.tar.gz::https://github.com/ea4k/klog/archive/refs/tags/2.6.tar.gz
-	sha256sums = c4419963f9d5cfb87fd0aaf78524ae21534c77f07c50fc7979142496ca13c102
+	source = klog-2.6.1.tar.gz::https://github.com/ea4k/klog/archive/refs/tags/2.6.1.tar.gz
+	sha256sums = 3445da93abc8db024799e670186df0395a031c0aa0ea47e0f87c514287fad4b2
 
 pkgname = klog
