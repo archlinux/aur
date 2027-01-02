@@ -32,7 +32,7 @@
 #   Native media playback uses GStreamer; install gst-plugins-good, gst-plugins-bad and gst-libav for the common codecs.
 pkgname='mydouyin-bin'
 pkgver='0.3.49'
-pkgrel=1
+pkgrel=2
 pkgdesc='Native Douyin and Hongguo short-drama desktop client (prebuilt Debian binary)'
 arch=('x86_64')
 url='https://github.com/margbug01/MyDouyin'
