@@ -1,6 +1,6 @@
 _pkgname=rhash
 pkgname=mingw-w64-${_pkgname}
-pkgver=1.4.6
+pkgver=1.4.7
 pkgrel=1
 pkgdesc="Utility for verifying hash sums of files (mingw-w64)"
 arch=(any)
@@ -14,7 +14,7 @@ options=(
   !buildflags
 )
 source=(RHash-${pkgver}.tar.gz::https://github.com/rhash/RHash/archive/v${pkgver}.tar.gz)
-b2sums=('15ee0bc55745937a3e2f7d7e7b4193a19691e2678cdbc0a2caf19f16a7742100174e283edfef0449854fd24624e708078877643ce062c3babbc9b57992f73b81')
+b2sums=('28ab87dec70541565aab5a0ebae787cb5ecbde75f595cf5294c82dceaca6258160c05cc8e40ff3f0efb634f82abb8aa3a3c7006440b2a0cfddf671643bf3ffe7')
 _prefix=/usr
 _srcdir="RHash-${pkgver}"
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
