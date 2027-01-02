@@ -1,9 +1,9 @@
 # Maintainer: BlucherSKK <rus.bondarenko2007@gmail.com>
 
 pkgname=gefach-dockapp-gfsystemtray
-pkgver=1.0.29
+pkgver=1.0.30
 pkgrel=1
-_tag=1.0.29
+_tag=1.0.30
 pkgdesc='Window Maker-style system tray dockapp (wrapping hex-offset gradient) for Gefach'
 arch=('x86_64')
 url='https://github.com/BlucherSKK/Gefach'
@@ -12,7 +12,7 @@ depends=('gefach')
 makedepends=('rust')
 options=('!lto')
 source=("${pkgname}-${_tag}.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('187568f9a5ad1f91bade898cfaf51280a81fc57be592ce3def4ac1f379bcb5e8')
+sha256sums=('8433e7d4572e9bd5f52f4c834769dd2f622939cb20ebb580512f34ee7e1668e1')
 
 prepare() {
   cd "Gefach-${_tag#v}"
