@@ -3,7 +3,7 @@
 pkgname=pollen-git
 _repo=pollen
 pkgver=0.1.0.r1102.g6e0cd62d3
-pkgrel=3
+pkgrel=4
 pkgdesc="A Linux desktop that's easy to learn and yours to shape"
 arch=('x86_64' 'aarch64')
 url='https://github.com/noctalia-dev/pollen'
@@ -24,6 +24,9 @@ makedepends=('git' 'meson' 'nlohmann-json' 'stb' 'wayland-protocols')
 optdepends=(
   'kitty: terminal opened by the default shortcut'
   'accountsservice: manage user accounts in Settings'
+  'gnome-keyring: unlock GNOME Keyring at login'
+  'kwallet-pam: unlock KDE Wallet at login'
+  'oo7: unlock the oo7 keyring at login'
   'bluez: Bluetooth'
   'networkmanager: network controls'
   'power-profiles-daemon: power profiles'
