@@ -1,7 +1,7 @@
 pkgbase = sonic-quick-image-editor
 	pkgdesc = QML image editing components with SonicDE defaults
 	pkgver = 0.7.0.1
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/Sonic-DE/sonic-quick-image-editor
 	arch = x86_64
 	groups = sonicde
