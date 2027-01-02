@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-data-models
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Models for Qt Model/View system'
 arch=('x86_64')
@@ -29,7 +29,7 @@ provides=('kitemmodels')
 conflicts=('kitemmodels')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('fa825205e659fd1061f325407d9d6736f000243d7d139048633e7a6297632fb7')
+sha256sums=('465cbf0abe626967a58a1f43c9babb6c134027f485b0736aee1f9b26527d92e3')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-data-models
 	pkgdesc = Models for Qt Model/View system
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-data-models
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = sonic-frameworks-data-models
 	optdepends = qt6-declarative: QML bindings
 	provides = kitemmodels
 	conflicts = kitemmodels
-	source = sonic-frameworks-data-models-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-data-models/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = fa825205e659fd1061f325407d9d6736f000243d7d139048633e7a6297632fb7
+	source = sonic-frameworks-data-models-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-data-models/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 465cbf0abe626967a58a1f43c9babb6c134027f485b0736aee1f9b26527d92e3
 
 pkgname = sonic-frameworks-data-models
