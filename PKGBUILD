@@ -7,7 +7,7 @@ _cfgdir=/etc/openresty
 _logdir=/var/log/openresty
 pkgname=openresty
 pkgver=1.31.11.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A Fast and Scalable Web Platform by Extending NGINX with Lua"
 arch=('x86_64' 'armv6h')
 url="https://openresty.org/"
@@ -32,7 +32,7 @@ source=(https://openresty.org/download/$pkgname-$pkgver.tar.gz{,.asc}
         )
 sha256sums=('3409d5dff5ced55f5eb8cf14b5f714795823a0299321ddb6161714c517d08952'
             'SKIP'
-            'ae83ec473566e99f4d32bd08164e99f7aff3ea618b458e740338503f19199215'
+            'ce92c7b8f06f99a0ca2a38a697bb83cdd7fda2540b3ecd957853f570034dc836'
             'ba158bbf82d3479a99215457e7ac6d1e4dc3548d9f92f7c240634df7215d85e9'
             '355050d54afe13855e37eef2be2820bf32b5522da15ad64570f36b09c75b5116'
             'bf628aa47fb85f036f250416f13900be61dccac89736434498a80989b16ae85a'

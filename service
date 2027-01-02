@@ -1,5 +1,5 @@
 [Unit]
-Description=Arch's official nginx service policy adapted to OpenResty
+Description=OpenResty - A Fast and Scalable Web Platform by Extending NGINX with Lua
 After=network-online.target remote-fs.target nss-lookup.target
 Wants=network-online.target
 
