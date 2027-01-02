@@ -1,0 +1,15 @@
+pkgbase = ttf-maplemono-nf-cn
+	pkgdesc = Maple Mono Nerd Font + CN (round corners, ligatures, static TTF)
+	pkgver = 8.1
+	pkgrel = 1
+	url = https://github.com/subframe7536/maple-font
+	arch = any
+	license = OFL-1.1
+	conflicts = ttf-maplemono-nf-cn-vf
+	noextract = ttf-maplemono-nf-cn-8.1-1.zip
+	options = !strip
+	options = !debug
+	source = ttf-maplemono-nf-cn-8.1-1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMono-NF-CN.zip
+	b2sums = 21af5f5d04d575fa208664f233fc6bea3fbf94410454d2e5bfa8ec00792993fcbc85313a0dbacbde89d7cdfe84285f21372fcfe9749c542da070d98cdbc40e57
+
+pkgname = ttf-maplemono-nf-cn
