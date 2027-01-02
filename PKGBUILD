@@ -7,7 +7,7 @@
 # wasm 回退（见上游 issue #1490 / #1504）。本包只改变分发形态。
 
 pkgname=dsh-tauri-desktop-appimage
-pkgver=0.40.0
+pkgver=0.40.1
 pkgrel=1
 pkgdesc='Native desktop application for DeepSeek Harness (official AppImage repack)'
 arch=('x86_64')
@@ -74,7 +74,7 @@ sha256sums=(
 )
 # 使用上游 GitHub 发布资产公布的 SHA-256 校验 AppImage。
 source_x86_64=("${url}/releases/download/v${pkgver}/Deepseek.Harness.Desktop_${pkgver}_amd64.AppImage")
-sha256sums_x86_64=('03a0c13621a1b90bc1a91fec8daf34d00ce659303eb623287166ee223366e093')
+sha256sums_x86_64=('22f24a39ba5711557ba4208f32d2d3d0c190a910f730e5511189c8af0c5cad94')
 
 prepare() {
   chmod +x "${srcdir}/Deepseek.Harness.Desktop_${pkgver}_amd64.AppImage"
