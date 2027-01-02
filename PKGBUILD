@@ -1,6 +1,6 @@
 # Maintainer: kc01-8 <kc01-8@users.noreply.github.com>
 pkgname=aide-git
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc='Run Claude Code agents side by side, latest code (not the intrusion detection tool)'
 arch=('x86_64')
