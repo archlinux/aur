@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cc-pane-bin
-pkgver=0.13.13
+pkgver=0.14.1
 pkgrel=1
 pkgdesc="Web version of CC-Panes, a multi-instance split-pane manager for Claude Code"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/wuxiran
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/cc-panes-web_${pkgver}_linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/cc-panes-web_${pkgver}_linux-aarch64.tar.gz")
 sha256sums=('4e2b851b4f15c6ae5e92074b5019d25a4df77458dec9eed43747c052fc4bd385')
-sha256sums_x86_64=('0d4d6a86952758b8bf49e7850bed2e56222e988f2019c25a82ee9a67ea8c4840')
-sha256sums_aarch64=('52156836339a72053b55519a7c81cff5737ad411e5225cbd0f55a1bf8a68570e')
+sha256sums_x86_64=('e079c5ae146eef25aa1d371177ca832de78053b6701bffdeeb3c87fdbd869126')
+sha256sums_aarch64=('455204dbb8f33fd84e192b5aedfb056f192cb38fa963cd38f0d1c578f4c7e97e')
 
 package() {
   local _dir
