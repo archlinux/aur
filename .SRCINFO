@@ -1,6 +1,6 @@
 pkgbase = x86sim
 	pkgdesc = iPhone, iPad, Mac, Apple TV, Apple Watch and Vision Pro on your Linux PC
-	pkgver = 0.24.2
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/x86sim/x86sim
 	arch = x86_64
@@ -90,7 +90,7 @@ pkgbase = x86sim
 	options = !strip
 	options = !debug
 	options = !lto
-	source = git+https://github.com/x86sim/x86sim.git#tag=v0.24.2
-	sha256sums = e7100304ef0c88e7643df3ad6d6600a15715a72214b4a884dca0fbdae150dd79
+	source = git+https://github.com/x86sim/x86sim.git#tag=v0.25.0
+	sha256sums = e2cdd77cf1cc71b79cec665719922c2c0a7db750f7b553bb4d56aa5f57bee361
 
 pkgname = x86sim

@@ -1,5 +1,5 @@
 pkgname=x86sim
-pkgver=0.24.2
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="iPhone, iPad, Mac, Apple TV, Apple Watch and Vision Pro on your Linux PC"
 arch=('x86_64')
@@ -38,7 +38,7 @@ conflicts=(x86sim-bin x86sim-git)
 # Darling reads the symbols that remain after upstream strips the binaries.
 options=(!strip !debug !lto)
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('e7100304ef0c88e7643df3ad6d6600a15715a72214b4a884dca0fbdae150dd79')
+sha256sums=('e2cdd77cf1cc71b79cec665719922c2c0a7db750f7b553bb4d56aa5f57bee361')
 
 prepare() {
   cd x86sim
