@@ -1,7 +1,7 @@
 pkgbase = sonic-network-manager
 	pkgdesc = SonicDE applet written in QML for managing network connections
-	pkgver = 6.8.0
-	pkgrel = 2
+	pkgver = 6.8.4
+	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-network-manager
 	arch = x86_64
 	groups = sonicde
@@ -13,6 +13,7 @@ pkgbase = sonic-network-manager
 	depends = glibc
 	depends = libnm
 	depends = libstdc++
+	depends = mobile-broadband-provider-info
 	depends = openssl
 	depends = qcoro
 	depends = qt6-base
@@ -47,7 +48,7 @@ pkgbase = sonic-network-manager
 	optdepends = qt6-webengine: Cisco AnyConnect VPN plugin
 	provides = plasma-nm
 	conflicts = plasma-nm
-	source = sonic-network-manager-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-network-manager/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = 007a3fc1d0138d1648648fe5a2440d3c92d243ef12f9a53dd5185afd4e9de4bf
+	source = sonic-network-manager-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-network-manager/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = cbb3320dcb3b8dabeba8a6d0a5d4c8440aff9daa91b974993dd265e9d0269c1e
 
 pkgname = sonic-network-manager

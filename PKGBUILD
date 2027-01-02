@@ -6,8 +6,8 @@
 : "${USE_SYSTEMD:=1}"
 
 pkgname=sonic-network-manager
-pkgver=6.8.0
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='SonicDE applet written in QML for managing network connections'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-network-manager'
@@ -17,6 +17,7 @@ depends=(
 	'glibc'
 	'libnm'
 	'libstdc++'
+	'mobile-broadband-provider-info'
 	'openssl'
 	'qcoro'
 	'qt6-base'
@@ -64,7 +65,7 @@ provides=('plasma-nm')
 conflicts=('plasma-nm')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('007a3fc1d0138d1648648fe5a2440d3c92d243ef12f9a53dd5185afd4e9de4bf')
+sha256sums=('cbb3320dcb3b8dabeba8a6d0a5d4c8440aff9daa91b974993dd265e9d0269c1e')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
