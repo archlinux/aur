@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-cmake-modules
 	pkgdesc = Extra modules and scripts for CMake
-	pkgver = 6.31.0
+	pkgver = 6.33.0.1
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-cmake-modules
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = sonic-frameworks-cmake-modules
 	provides = extra-cmake-modules
 	conflicts = extra-cmake-modules
 	options = !debug
-	source = sonic-frameworks-cmake-modules-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-cmake-modules/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 5b38480d00cfce6a86537a6a7581103e9973161627c49cd97a06c9824cb5e69e
+	source = sonic-frameworks-cmake-modules-6.33.0.1.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-cmake-modules/archive/refs/tags/6.33.0.1.tar.gz
+	sha256sums = eacac1dfad592b69082605d9ff2f556d779a43726c715ca1c83d90595cc88cab
 
 pkgname = sonic-frameworks-cmake-modules

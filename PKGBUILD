@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-cmake-modules
-pkgver=6.31.0
+pkgver=6.33.0.1
 pkgrel=1
 pkgdesc='Extra modules and scripts for CMake'
 arch=('any')
@@ -26,7 +26,7 @@ conflicts=('extra-cmake-modules')
 options=('!debug')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('5b38480d00cfce6a86537a6a7581103e9973161627c49cd97a06c9824cb5e69e')
+sha256sums=('eacac1dfad592b69082605d9ff2f556d779a43726c715ca1c83d90595cc88cab')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
