@@ -1,6 +1,6 @@
 pkgbase = connected-rails-nightly-bin
 	pkgdesc = Train simulator with editors for lines, vehicles and signal kits (nightly builds of main, untested)
-	pkgver = 0.1.0nightly202612310152
+	pkgver = 0.1.0nightly202701020212
 	pkgrel = 1
 	url = https://connected-rails.org
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = connected-rails-nightly-bin
 	conflicts = connected-rails
 	options = !strip
 	options = !debug
-	source = train-sim-nightly-20261230-9ec9f17-x86_64-unknown-linux-gnu.tar.gz::https://cdn.connected-rails.org/releases/nightly-20261230-9ec9f17/train-sim-nightly-20261230-9ec9f17-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = a9f2484db699f862f49982585a0a901c147b9db8496bfba4adcdb9d13ab17705
+	source = train-sim-nightly-20270102-e9d5bab-x86_64-unknown-linux-gnu.tar.gz::https://cdn.connected-rails.org/releases/nightly-20270102-e9d5bab/train-sim-nightly-20270102-e9d5bab-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 62cd3f1532e243d0b4fa10ec70dbd0623b9e01a040c5d08fd0421f18b4fa0cb1
 
 pkgname = connected-rails-nightly-bin
