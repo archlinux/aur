@@ -1,13 +1,16 @@
 pkgbase = otf-manrope
-	pkgdesc = Manrope font – modern geometric sans-serif
-	pkgver = 4.5
-	pkgrel = 5
+	pkgdesc = Manrope V5 Font – modern geometric sans-serif
+	pkgver = 5
+	pkgrel = 1
 	url = https://www.shimmer.cloud/manrope
+	install = otf-manrope.install
 	arch = any
-	license = custom:OFL
-	source = https://www.shimmer.cloud/assets/manrope/manrope.zip
-	source = OFL.txt
-	sha256sums = 55df46e6c66a7dce193f234001327d94f4bc9e972b8499d11ba9c2eefcc9f4d9
-	sha256sums = ce243fd4a62b1b76c959ffba6ec16a7a3146b2362d441ae4f9f7f32fc3750d6c
+	license = custom:Manrope-V5
+	source = manrope-5.zip::https://www.shimmer.cloud/assets/manrope/manrope.zip
+	source = LICENSE.txt
+	source = 30-manrope-v5.conf
+	sha256sums = 33f99585cd27c8589271f6790a825e7c832d1c657e142872df43c3a4d82606e0
+	sha256sums = 11223d795d4da68ce8d0674e9ed3a4b11e003b188546487af5771c5642959c9b
+	sha256sums = 39c1fec09b3297ba02a6993ff50d194a22a8424cfc0d8770584441bb0d75f76b
 
 pkgname = otf-manrope

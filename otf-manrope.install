@@ -1,0 +1,7 @@
+post_upgrade() {
+  if [ "$(vercmp "$2" 5)" -lt 0 ]; then
+    echo "==> The font family has been renamed from 'Manrope' to 'Manrope V5'."
+    echo "==> A fontconfig rule maps 'Manrope' to 'Manrope V5', but some applications"
+    echo "==> may still need their configuration updated to the new name."
+  fi
+}
