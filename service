@@ -1,16 +1,23 @@
 [Unit]
-Description=OpenResty - A Fast and Scalable Web Platform by Extending NGINX with Lua
-After=syslog.target network.target
+Description=Arch's official nginx service policy adapted to OpenResty
+After=network-online.target remote-fs.target nss-lookup.target
+Wants=network-online.target
 
 [Service]
 Type=forking
 PIDFile=/run/openresty/nginx.pid
 RuntimeDirectory=openresty
 LogsDirectory=openresty
+PrivateDevices=yes
+SyslogLevel=err
+
 ExecStartPre=/opt/openresty/nginx/sbin/nginx -t -q
 ExecStart=/opt/openresty/nginx/sbin/nginx
-ExecReload=/bin/kill -s HUP $MAINPID
-ExecStop=/bin/kill -s QUIT $MAINPID
+ExecReload=/opt/openresty/nginx/sbin/nginx -s reload
+Restart=on-failure
+KillMode=mixed
+KillSignal=SIGQUIT
+TimeoutStopSec=5
 
 [Install]
 WantedBy=multi-user.target

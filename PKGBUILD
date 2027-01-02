@@ -6,13 +6,14 @@
 _cfgdir=/etc/openresty
 _logdir=/var/log/openresty
 pkgname=openresty
-pkgver=1.31.9.1
+pkgver=1.31.11.1
 pkgrel=1
 pkgdesc="A Fast and Scalable Web Platform by Extending NGINX with Lua"
 arch=('x86_64' 'armv6h')
 url="https://openresty.org/"
 license=('BSD-2-Clause')
-depends=('perl>=5.6.1' 'readline' 'pcre')
+depends=('curl' 'glibc' 'groff' 'gzip' 'libxcrypt' 'openssl' 'pcre2'
+         'perl' 'readline' 'tar' 'zlib')
 makedepends=('geoip')
 optdepends=('geoip: GeoIP HTTP and stream modules')
 install=$pkgname.install
@@ -29,11 +30,11 @@ source=(https://openresty.org/download/$pkgname-$pkgver.tar.gz{,.asc}
         nginx.conf
         nginx.vh.default.conf
         )
-sha256sums=('71d49935bdc186dafc1f4b0a8ba44dba1bf4abc8ca52d4621f2039ec8fdcc95f'
+sha256sums=('3409d5dff5ced55f5eb8cf14b5f714795823a0299321ddb6161714c517d08952'
             'SKIP'
-            '67dedde2ca4c660f856641522bae70b856ee30ddeb08c14fdaff37ac22ab6b5c'
+            'ae83ec473566e99f4d32bd08164e99f7aff3ea618b458e740338503f19199215'
             'ba158bbf82d3479a99215457e7ac6d1e4dc3548d9f92f7c240634df7215d85e9'
-            '037e04e77de171a3d7dd709c40b138ec9b44a20a6f274266d98e53863cfb7250'
+            '355050d54afe13855e37eef2be2820bf32b5522da15ad64570f36b09c75b5116'
             'bf628aa47fb85f036f250416f13900be61dccac89736434498a80989b16ae85a'
             'ba90b0afde3d6ed13232289d4dd66d6232e1dc6d884aa79921ef797f6a38d1eb'
             '2981bdc8401f7061a300589869e6ac85ff75ae4f4542329de150b058bd7c0661')
@@ -59,6 +60,8 @@ build() {
     --http-log-path=$_logdir/access.log \
     --error-log-path=$_logdir/error.log \
     --user=http --group=http \
+    --with-cc-opt="$CFLAGS $CPPFLAGS -DNGX_LUA_ABORT_AT_PANIC" \
+    --with-ld-opt="$LDFLAGS" \
     --with-compat \
     --with-threads \
     --with-file-aio \
@@ -81,7 +84,11 @@ build() {
     --with-http_v3_module \
     --with-http_iconv_module \
     --with-luajit \
+    --with-luajit-xcflags='-DLUAJIT_NUMMODE=2 -DLUAJIT_ENABLE_LUA52COMPAT' \
     --with-pcre-jit \
+    --with-stream \
+    --with-stream_geoip_module=dynamic \
+    --with-stream_realip_module \
     --with-stream_ssl_module \
     --with-stream_ssl_preread_module \
     --without-http_rds_json_module \
