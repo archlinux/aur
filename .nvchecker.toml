@@ -1,0 +1,4 @@
+[neovim-render-markdown]
+source = "git"
+git = "https://github.com/MeanderingProgrammer/render-markdown.nvim.git"
+prefix = "v"

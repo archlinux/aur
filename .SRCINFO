@@ -1,0 +1,17 @@
+pkgbase = neovim-render-markdown
+	pkgdesc = Improve viewing Markdown in Neovim
+	pkgver = 8.15.0
+	pkgrel = 1
+	url = https://github.com/MeanderingProgrammer/render-markdown.nvim
+	arch = any
+	groups = neovim-plugins
+	license = MIT
+	makedepends = git
+	makedepends = openssh
+	source = neovim-render-markdown::git+https://github.com/MeanderingProgrammer/render-markdown.nvim#tag=v8.15.0
+	source = MeanderingProgrammer.keys
+	sha256sums = 40d4a46a352d40efdd5c314042623710df54921ce41c98250a566f96b0d48a1e
+	sha256sums = 39608ca8d2fd74b1b9993f0c803e5bc70002784468ef0d93791187a0963233fd
+
+pkgname = neovim-render-markdown
+	depends = neovim
