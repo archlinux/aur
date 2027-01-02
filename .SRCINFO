@@ -1,6 +1,6 @@
 pkgbase = gravecord-git
 	pkgdesc = Unofficial native Discord client written in Rust on GPUI (git source build)
-	pkgver = 0.7.2.r3544.g2a963b6
+	pkgver = 0.8.0.r3579.g0bfe899
 	pkgrel = 1
 	url = https://github.com/LoreanXavier/gravecord
 	arch = x86_64
@@ -32,6 +32,7 @@ pkgbase = gravecord-git
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = speech-dispatcher
+	depends = ttf-font
 	depends = vulkan-driver
 	depends = vulkan-icd-loader
 	depends = wayland
