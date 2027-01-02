@@ -2,7 +2,7 @@
 
 pkgname=headroom-ai-bin
 _pyname=headroom_ai
-pkgver=0.46.0
+pkgver=0.47.0
 pkgrel=1
 pkgdesc="Context optimization layer for LLM applications - cut token costs by 50-90% (binary wheel, Python 3.12)"
 arch=('x86_64')
@@ -34,7 +34,7 @@ _pytag=cp310-abi3-manylinux_2_28_x86_64
 _wheel="$_pyname-$pkgver-$_pytag.whl"
 source=("$_wheel::https://files.pythonhosted.org/packages/${_pytag%%-*}/${_pyname:0:1}/$_pyname/$_wheel")
 noextract=("$_wheel")
-sha256sums=('1302146234c4f8ba4c533b3d70bcfc200ecbf001d7197563545d77ed443c574c')
+sha256sums=('1136b671ddb1addb69588579f74337be544d9ac2e207d3de46e288916e1650d2')
 
 build() {
   rm -rf venv

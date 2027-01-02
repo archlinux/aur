@@ -1,18 +1,18 @@
 pkgbase = headroom-ai-bin
 	pkgdesc = Context optimization layer for LLM applications - cut token costs by 50-90% (binary wheel, Python 3.12)
-	pkgver = 0.46.0
+	pkgver = 0.47.0
 	pkgrel = 1
 	url = https://github.com/chopratejas/headroom
 	arch = x86_64
 	license = Apache-2.0
 	depends = python312
 	depends = ast-grep
-	provides = headroom-ai=0.46.0
+	provides = headroom-ai=0.47.0
 	conflicts = headroom-ai
-	noextract = headroom_ai-0.46.0-cp310-abi3-manylinux_2_28_x86_64.whl
+	noextract = headroom_ai-0.47.0-cp310-abi3-manylinux_2_28_x86_64.whl
 	options = !strip
 	options = !debug
-	source = headroom_ai-0.46.0-cp310-abi3-manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/cp310/h/headroom_ai/headroom_ai-0.46.0-cp310-abi3-manylinux_2_28_x86_64.whl
-	sha256sums = 1302146234c4f8ba4c533b3d70bcfc200ecbf001d7197563545d77ed443c574c
+	source = headroom_ai-0.47.0-cp310-abi3-manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/cp310/h/headroom_ai/headroom_ai-0.47.0-cp310-abi3-manylinux_2_28_x86_64.whl
+	sha256sums = 1136b671ddb1addb69588579f74337be544d9ac2e207d3de46e288916e1650d2
 
 pkgname = headroom-ai-bin
