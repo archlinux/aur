@@ -1,6 +1,6 @@
 pkgbase = mcp-inspector
 	pkgdesc = Visual testing tool for MCP servers
-	pkgver = 2.21.0
+	pkgver = 2.22.0
 	pkgrel = 1
 	url = https://github.com/modelcontextprotocol/inspector
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = mcp-inspector
 	depends = glibc
 	depends = libgcc
 	depends = nodejs
-	source = https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.21.0.tgz
-	source = mcp-inspector-2.21.0-package-lock.json::https://raw.githubusercontent.com/modelcontextprotocol/inspector/2.21.0/package-lock.json
-	sha256sums = bfd2ed668812a2eff3da1bc56d976128e4097e761bb03d710df32e67c35b6f17
-	sha256sums = 2aeae0ba3c54d392915c267c7707552c0d100fec973ec9e8abbc9ebcd1904b56
+	source = https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.22.0.tgz
+	source = mcp-inspector-2.22.0-package-lock.json::https://raw.githubusercontent.com/modelcontextprotocol/inspector/2.22.0/package-lock.json
+	sha256sums = 71bdf277142ff886403f244897a4238209a2d39b1c7eeec2abbb2fce2858161d
+	sha256sums = 8f12da305e923db5c79b4d2848b846f61e6071f9d4dfe3b9f089485697abe222
 
 pkgname = mcp-inspector
