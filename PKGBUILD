@@ -1,7 +1,7 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
-_srcdir=meo-kde-fc6f2066cd556a1fd5b6a54782a08f2b07a30655
+_srcdir=meo-kde-460fbe612ac0bb760e3467e4e147039b398e524e
 pkgname=meo-desktop-beta
-pkgver=0.5.1beta5
+pkgver=0.5.1beta7
 pkgrel=1
 pkgdesc="Meo Desktop integration for MeoArch, powered by KDE Plasma (Beta channel)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('meo-plasma-login-manager: MeoArch login experience; the Meo session
             'prelockd: optional bounded desktop memory locking (disabled by default)'
             'fcitx5-configtool: advanced Fcitx configuration fallback')
 options=('!debug')
-provides=('meo-kde-runtime=0.5.0' 'meo-desktop=0.5.1beta5')
+provides=('meo-kde-runtime=0.5.0' 'meo-desktop=0.5.1beta7')
 conflicts=('meo-kde-runtime' 'meo-desktop')
 replaces=('meo-kde-runtime')
 install=meo-desktop.install
@@ -33,8 +33,8 @@ install=meo-desktop.install
 # pacman writes the reviewed package payload as .pacnew and the install hook
 # below atomically adopts it during the same transaction.
 backup=('usr/lib/qt6/plugins/org.kde.kdecoration3/org.meo.decoration.so')
-source=('meo-kde-fc6f2066cd556a1fd5b6a54782a08f2b07a30655.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/fc6f2066cd556a1fd5b6a54782a08f2b07a30655')
-sha256sums=('653ea50c4f138a201e475f5c15b13f83531e5de97c57bb2e70469155ca15d6a5')
+source=('meo-kde-460fbe612ac0bb760e3467e4e147039b398e524e.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/460fbe612ac0bb760e3467e4e147039b398e524e')
+sha256sums=('e8cbb7d37f187c529b1f014ceb6486ed3c4ee2d21ec11d1a3a5df17a2fe98471')
 
 # The release renderer supplies a pinned source tree as $srcdir/$_srcdir. This
 # recipe intentionally never reads a developer sibling checkout.
