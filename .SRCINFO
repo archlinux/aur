@@ -1,6 +1,6 @@
 pkgbase = capture-studio-bin
 	pkgdesc = Record and edit product demos: cut pauses, add zooms and captions (upstream Flatpak bundle)
-	pkgver = 0.1.56
+	pkgver = 0.1.57
 	pkgrel = 1
 	url = https://tenzen.studio
 	arch = x86_64
@@ -18,10 +18,10 @@ pkgbase = capture-studio-bin
 	provides = capture-studio
 	conflicts = capture-studio
 	conflicts = tenzen-studio-bin
-	noextract = Capture-Studio-0.1.56-linux-x64.flatpak
+	noextract = Capture-Studio-0.1.57-linux-x64.flatpak
 	options = !strip
 	options = !debug
-	source = Capture-Studio-0.1.56-linux-x64.flatpak::https://downloads.tenzen.studio/desktop/stable/linux/0.1.56/Capture-Studio-0.1.56-linux-x64.flatpak
-	sha256sums = 6f6c7cf16ed8baf7b042318026433b31b20804c5b491017029ee701c4e0f7739
+	source = Capture-Studio-0.1.57-linux-x64.flatpak::https://downloads.tenzen.studio/desktop/stable/linux/0.1.57/Capture-Studio-0.1.57-linux-x64.flatpak
+	sha256sums = 10b8447e43c62ba6a8e7b38a1a545aa651f65f8018970e116734aee1efe47989
 
 pkgname = capture-studio-bin
