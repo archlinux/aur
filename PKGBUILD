@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="pipelex"
-pkgver=0.156.0
+pkgver=0.157.0
 pkgrel=1
 pkgdesc="Open-source language for AI Agents to create and run repeatable AI workflows"
 
@@ -14,11 +14,11 @@ _pypi_version=${pkgver}
 
 provides=("${_pypi_package}")
 makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer' 'python-hatchling')
-depends=('python' 'python-tomlkit' 'python-anthropic' 'python-rich' 'python-instructor' 'python-opentelemetry-sdk' 'python-boto3' 'python-httpcore' 'python-pillow' 'python-pypdfium2' 'python-kajson' 'python-httpx' 'python-typing_extensions' 'python-json2html' 'python-tenacity' 'python-semantic-version' 'python-shortuuid' 'python-polyfactory' 'python-pytest' 'python-google-auth' 'python-annotated-types' 'python-google-genai' 'python-pydantic-core' 'python-aiofiles' 'python-huggingface-hub' 'pipelex' 'python-typer' 'python-opentelemetry-api' 'python-dotenv' 'python-click' 'python-openai' 'python-opentelemetry-semantic-conventions' 'python-yaml' 'python-fal-client' 'python-tomli' 'python-aioboto3' 'python-jinja' 'python-pydantic' 'python-filetype' 'python-botocore' 'python-posthog' 'python-google-api-core' 'python-mthds' 'python-pipelex-tools')
+depends=('python' 'python-tomlkit' 'python-anthropic' 'python-rich' 'python-instructor' 'python-opentelemetry-sdk' 'python-boto3' 'python-httpcore' 'python-pillow' 'python-pypdfium2' 'python-kajson' 'python-httpx' 'python-typing_extensions' 'python-json2html' 'python-tenacity' 'python-semantic-version' 'python-shortuuid' 'python-polyfactory' 'python-pytest' 'python-pytest-mock' 'python-google-auth' 'python-annotated-types' 'python-google-genai' 'python-pydantic-core' 'python-aiofiles' 'python-huggingface-hub' 'pipelex' 'python-typer' 'python-opentelemetry-api' 'python-dotenv' 'python-click' 'python-openai' 'python-opentelemetry-semantic-conventions' 'python-yaml' 'python-fal-client' 'python-tomli' 'python-aioboto3' 'python-jinja' 'python-pydantic' 'python-filetype' 'python-botocore' 'python-posthog' 'python-google-api-core' 'python-openpyxl' 'python-reportlab' 'python-mthds' 'python-pipelex-tools')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('d0781e22540a5d223fb5acb8e307989bcfdb18c4efade0b5940e09cc549ef983')
+sha256sums=('b9affa753ede7b7a02c3f73108aa4167e9dde6025a9ad1d41a53d416892cf0cf')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/"
