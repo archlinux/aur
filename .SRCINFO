@@ -1,6 +1,6 @@
 pkgbase = wizardchat-bin
 	pkgdesc = Simple, Secure, Magical Matrix client
-	pkgver = 26.12.12
+	pkgver = 26.12.13
 	pkgrel = 1
 	url = https://wizardchat.org
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = wizardchat-bin
 	provides = wizardchat
 	conflicts = wizardchat
 	options = !debug
-	source = https://gitlab.com/api/v4/projects/wizardchat%2Fwizardchat/packages/generic/wizardchat-desktop/v26.12.12/wizardchat-26.12.12-linux-x86_64.tar.gz
-	sha256sums = 22a834dcf90a6fb3e9e241cb2ee5950f3cd451eef8ff1f689e6e8b208bd03c96
+	source = https://gitlab.com/api/v4/projects/wizardchat%2Fwizardchat/packages/generic/wizardchat-desktop/v26.12.13/wizardchat-26.12.13-linux-x86_64.tar.gz
+	sha256sums = e245b66356ff7838caf0a9817d450817a3f2a032e0cccc478e054c1c1eb66365
 
 pkgname = wizardchat-bin

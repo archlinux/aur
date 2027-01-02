@@ -1,9 +1,9 @@
 # Maintainer: fox1e <git@work.fox1e.dev>
 
 pkgname=wizardchat-bin
-_tag=v26.12.12
-_version=26.12.12
-pkgver=26.12.12
+_tag=v26.12.13
+_version=26.12.13
+pkgver=26.12.13
 pkgrel=1
 pkgdesc='Simple, Secure, Magical Matrix client'
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('wizardchat')
 conflicts=('wizardchat')
 options=('!debug')
 source=("https://gitlab.com/api/v4/projects/wizardchat%2Fwizardchat/packages/generic/wizardchat-desktop/${_tag}/wizardchat-${_version}-linux-x86_64.tar.gz")
-sha256sums=('22a834dcf90a6fb3e9e241cb2ee5950f3cd451eef8ff1f689e6e8b208bd03c96')
+sha256sums=('e245b66356ff7838caf0a9817d450817a3f2a032e0cccc478e054c1c1eb66365')
 
 package() {
   install -d "${pkgdir}/usr"
