@@ -1,6 +1,6 @@
 pkgbase = purpleflow-bin
 	pkgdesc = Desktop orchestrator that runs Claude Code and Codex through plan, implement, verify and review stages
-	pkgver = 0.18.3
+	pkgver = 0.18.4
 	pkgrel = 1
 	url = https://github.com/PurpleSchool/purpleflow
 	arch = x86_64
@@ -22,12 +22,12 @@ pkgbase = purpleflow-bin
 	optdepends = openai-codex: Codex agent backend
 	provides = purpleflow
 	conflicts = purpleflow
-	noextract = purpleflow-0.18.3.deb
+	noextract = purpleflow-0.18.4.deb
 	options = !strip
 	options = !debug
-	source = purpleflow-0.18.3.deb::https://github.com/PurpleSchool/purpleflow/releases/download/0.18.3/PurpleFlow-0.18.3-amd64.deb
-	source = LICENSE-0.18.3::https://raw.githubusercontent.com/PurpleSchool/purpleflow/0.18.3/LICENSE
-	sha256sums = ec645648b276225d8beafcd895188426170a39fa6c779a3f0e580b482f940333
+	source = purpleflow-0.18.4.deb::https://github.com/PurpleSchool/purpleflow/releases/download/0.18.4/PurpleFlow-0.18.4-amd64.deb
+	source = LICENSE-0.18.4::https://raw.githubusercontent.com/PurpleSchool/purpleflow/0.18.4/LICENSE
+	sha256sums = 9387a4b61bfd37b4ea8551f1e0d134eb636391e45a30ab9307d77637603558a2
 	sha256sums = 5c60d39c2712b48e0b5a9679d838a1ca126f0386e3f6390831ffb5d416c2faf8
 
 pkgname = purpleflow-bin
