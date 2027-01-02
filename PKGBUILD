@@ -1,6 +1,6 @@
 # Maintainer: injiniero <sslapp at gmail dot com>
 pkgname=scid-vs-qt-git
-pkgver=5.03.r312.f163b82
+pkgver=5.04.1.r438.23f7f57
 pkgrel=1
 pkgdesc="Chess database and analysis program, a Qt 6 version of Scid vs PC"
 arch=(x86_64)
