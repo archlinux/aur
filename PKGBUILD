@@ -1,6 +1,6 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 pkgname=slack-export-viewer
-pkgver=4.0.6
+pkgver=4.0.7
 pkgrel=1
 pkgdesc="A Slack Export archive viewer"
 arch=(any)
@@ -22,7 +22,7 @@ makedepends=(
 optdepends=('python-frozen-flask: support static HTML output')
 checkdepends=(python-pytest)
 source=($pkgname-$pkgver.tar.gz::https://github.com/hfaran/$pkgname/archive/refs/tags/$pkgver.tar.gz)
-b2sums=('565124bd2bbab520a9b049f9208f0d482f2e7b1ff9e296c678855cc3af3888ba4f868629a3819b3abdfdfdf133568529950d81c489357554c785e8cf895ec300')
+b2sums=('d4fc57ed18cefa2dfee0898e84cafb2fece3bf32d84a5c4035a3b8e6c91b3ea4139595818d5124697dbc6d6afb4708b2dfaba85374af51599b0e706e1198ea83')
 
 build() {
     cd $pkgname-$pkgver

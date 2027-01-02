@@ -1,6 +1,6 @@
 pkgbase = slack-export-viewer
 	pkgdesc = A Slack Export archive viewer
-	pkgver = 4.0.6
+	pkgver = 4.0.7
 	pkgrel = 1
 	url = https://github.com/hfaran/slack-export-viewer
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = slack-export-viewer
 	depends = python-markdown2
 	depends = python-werkzeug
 	optdepends = python-frozen-flask: support static HTML output
-	source = slack-export-viewer-4.0.6.tar.gz::https://github.com/hfaran/slack-export-viewer/archive/refs/tags/4.0.6.tar.gz
-	b2sums = 565124bd2bbab520a9b049f9208f0d482f2e7b1ff9e296c678855cc3af3888ba4f868629a3819b3abdfdfdf133568529950d81c489357554c785e8cf895ec300
+	source = slack-export-viewer-4.0.7.tar.gz::https://github.com/hfaran/slack-export-viewer/archive/refs/tags/4.0.7.tar.gz
+	b2sums = d4fc57ed18cefa2dfee0898e84cafb2fece3bf32d84a5c4035a3b8e6c91b3ea4139595818d5124697dbc6d6afb4708b2dfaba85374af51599b0e706e1198ea83
 
 pkgname = slack-export-viewer
