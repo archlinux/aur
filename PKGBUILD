@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=mcy-nightly
-pkgver=20270101_v0.72
+pkgver=20270102_v0.72
 pkgrel=1
 epoch=1
 pkgdesc="Mutation Cover with Yosys"
