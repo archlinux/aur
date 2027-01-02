@@ -1,16 +1,16 @@
 pkgname=gitmun-shell-core
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Shared menu library and launcher for Gitmun file manager extensions'
 arch=(x86_64)
 url='https://github.com/cst8t/gitmun-shell'
 license=(GPL-3.0-only)
-depends=(glibc libgcc hicolor-icon-theme)
+depends=(glibc libgcc hicolor-icon-theme libnotify)
 optdepends=('gitmun: desktop application, also available as an AppImage')
 makedepends=(cargo cmake)
 checkdepends=(git)
 source=("gitmun-shell-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3c758485cd5a9794a4b515b2e34c6982b622aca178ebcf40c01d8d861b334a98')
+sha256sums=('a8beec94d24c8089eb8eb9795db87040d67d2f88316287137fef94d7f7500297')
 
 prepare() {
   cd "gitmun-shell-$pkgver"
