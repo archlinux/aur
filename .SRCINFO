@@ -1,6 +1,6 @@
 pkgbase = gajae-code-bin
 	pkgdesc = External coding-agent harness with deep-interview, ralplan, and ultragoal workflows (prebuilt binary)
-	pkgver = 0.24.3
+	pkgver = 0.24.5
 	pkgrel = 1
 	url = https://github.com/Yeachan-Heo/gajae-code
 	arch = x86_64
@@ -9,20 +9,20 @@ pkgbase = gajae-code-bin
 	depends = glibc
 	optdepends = tmux: tmux-backed leader sessions and team workers
 	optdepends = git: workflow integration and worktree isolation
-	provides = gajae-code=0.24.3
+	provides = gajae-code=0.24.5
 	provides = gjc
 	conflicts = gajae-code
 	conflicts = gjc
 	options = !strip
 	options = !debug
 	options = !lto
-	source = gajae-code-bin-0.24.3-LICENSE::https://raw.githubusercontent.com/Yeachan-Heo/gajae-code/0e47a6bfbf7b214c3325938d01cf5780f0836332/LICENSE
-	source = gajae-code-bin-0.24.3-NOTICE.md::https://raw.githubusercontent.com/Yeachan-Heo/gajae-code/0e47a6bfbf7b214c3325938d01cf5780f0836332/NOTICE.md
+	source = gajae-code-bin-0.24.5-LICENSE::https://raw.githubusercontent.com/Yeachan-Heo/gajae-code/dc551b6febcad6fcb89b633a3ac6081c6272b72f/LICENSE
+	source = gajae-code-bin-0.24.5-NOTICE.md::https://raw.githubusercontent.com/Yeachan-Heo/gajae-code/dc551b6febcad6fcb89b633a3ac6081c6272b72f/NOTICE.md
 	sha256sums = a6625a82edf7b97e90ccd713c16fc6a3cee8cd8978752b638b34a488154cb0f1
-	sha256sums = ff623c85b0e2b7f60d5da71fac587f1c137bf39d7bda47d289a9c59034e837cf
-	source_x86_64 = gajae-code-bin-0.24.3-x86_64::https://github.com/Yeachan-Heo/gajae-code/releases/download/v0.24.3/gjc-linux-x64
-	sha256sums_x86_64 = c11aaa826ee102db17e4855bf96f17eb7c37d2cfe5e85fa095e9cf4bb3f1e8ec
-	source_aarch64 = gajae-code-bin-0.24.3-aarch64::https://github.com/Yeachan-Heo/gajae-code/releases/download/v0.24.3/gjc-linux-arm64
-	sha256sums_aarch64 = 94220f7d6dffbe5dfad9f72f00b3236dd88ece2edd47a993800a309cf3c7d5f5
+	sha256sums = 39b71cb49cb7eb8a2513ca7e9f11317d6f27efc1be63177e4c2a4e92b755a549
+	source_x86_64 = gajae-code-bin-0.24.5-x86_64::https://github.com/Yeachan-Heo/gajae-code/releases/download/v0.24.5/gjc-linux-x64
+	sha256sums_x86_64 = 5d5f2dfc8822b3f2631eb781b4574e1044d0a5e87eb9330f4edc07e2f167b8de
+	source_aarch64 = gajae-code-bin-0.24.5-aarch64::https://github.com/Yeachan-Heo/gajae-code/releases/download/v0.24.5/gjc-linux-arm64
+	sha256sums_aarch64 = 21c7d382031d943e5322ff2e2baa85bc1c3410cd8b7d13fc490f9b88003e21ec
 
 pkgname = gajae-code-bin
