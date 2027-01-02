@@ -1,6 +1,6 @@
 pkgbase = player-gpd
 	pkgdesc = Terminal audio and video player
-	pkgver = 0.1.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/goabonga/player-gpd
 	arch = x86_64
@@ -12,12 +12,17 @@ pkgbase = player-gpd
 	depends = ctui>=0.2.0
 	depends = ncurses
 	depends = json-c
+	depends = ffmpeg
+	depends = sdl2-compat
+	depends = alsa-lib
+	depends = chafa
+	depends = glib2
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
 	options = !debug
 	options = !lto
-	source = player-gpd-0.1.0.tar.gz::https://github.com/goabonga/player-gpd/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 4a42601a6016c7bfcff27dbcff868ccc5708441a92673073bcdcd57d16c6735a
+	source = player-gpd-0.4.0.tar.gz::https://github.com/goabonga/player-gpd/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 0f1184bf7fe0e125825c9754e6c8e75b866dbc8e059b3f7e431608f421cb8634
 
 pkgname = player-gpd
