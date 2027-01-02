@@ -1,6 +1,6 @@
 pkgbase = isolait-git
 	pkgdesc = Rootless sandbox for AI coding agents, on bubblewrap (builds from git)
-	pkgver = r240.g6e89f94
+	pkgver = r246.g0952e5e
 	pkgrel = 1
 	url = https://github.com/H3mul/isolait
 	arch = x86_64
