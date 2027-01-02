@@ -1,0 +1,16 @@
+diff -wbBur dovewarden-0.1.1.org/internal/queue/doveadm_handler.go dovewarden-0.1.1/internal/queue/doveadm_handler.go
+--- dovewarden-0.1.1.org/internal/queue/doveadm_handler.go	2026-02-01 18:44:45.000000000 +0300
++++ dovewarden-0.1.1/internal/queue/doveadm_handler.go	2027-01-02 17:58:48.527807837 +0300
+@@ -37,6 +37,12 @@
+ 
+ 	h.logger.Info("Syncing user via dsync", "username", username, "destination", h.destination, "has_state", state != "")
+ 
++	if len(state) > 32000 {
++		h.logger.Warn("State too large for doveadm HTTP API, doing full sync",
++			"username", username, "length", len(state))
++		state = ""
++	}
++
+ 	resp, err := h.client.Sync(ctx, username, h.destination, state)
+ 	if err != nil {
+ 		h.logger.Error("dsync failed", "username", username, "error", err)

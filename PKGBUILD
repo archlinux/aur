@@ -1,6 +1,6 @@
 pkgname=dovewarden
 pkgver=0.1.1
-pkgrel=2
+pkgrel=3
 pkgdesc="a Dovecot replication controller, bringing back replication to Dovecot 2.4+ servers"
 arch=(x86_64)
 url="https://github.com/dovewarden/dovewarden"
@@ -10,10 +10,19 @@ makedepends=('go')
 backup=('etc/conf.d/dovewarden')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dovewarden/dovewarden/archive/refs/tags/$pkgver.tar.gz"
 	"dovewarden.conf.d"
-	"dovewarden.service")
+	"dovewarden.service"
+	"json-size-workaround.patch")
 sha256sums=('bc717b5020e4565dda03a20be40044a175ffb91c98a412e1702f5a146f988c64'
             'd79af8005d7772fd1883c3778375ac7e281c4d3544d4d31f9a82d19bceb86d58'
-            'cb57bdf9c4fa8aa3b72a84727cf1ba70017c3c2f61192f0aa959c1c4e0241e4d')
+            'cb57bdf9c4fa8aa3b72a84727cf1ba70017c3c2f61192f0aa959c1c4e0241e4d'
+            '25ea5dfa7da0f274c68d0b43d8b09e8dc179546b0019855af5aeba2071e6cfc9')
+
+export https_proxy=http://sergej.pupykin:akoiwuax,5@proxy.den.dsr-corporation.com:3129
+
+prepare() {
+	cd "$pkgname-$pkgver"
+	patch -p1 -i "$srcdir"/json-size-workaround.patch
+}
 
 build() {
 	cd "$pkgname-$pkgver"
