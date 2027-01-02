@@ -1,0 +1,37 @@
+pkgbase = blik
+	pkgdesc = Fast keyboard-driven culling viewer for pictures and videos (vibecoded)
+	pkgver = 0.8.13
+	pkgrel = 1
+	url = https://github.com/Pulecz/blik
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = cargo
+	makedepends = rust-wasm
+	depends = glibc
+	depends = libgcc
+	depends = hicolor-icon-theme
+	depends = wayland
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	depends = libjpeg-turbo
+	depends = libheif>=1.20
+	depends = libwebp
+	depends = libdeflate
+	depends = libjxl
+	depends = libarchive
+	depends = mpv
+	depends = libglvnd
+	optdepends = vulkan-driver: [perf] renderer = "vulkan", the default of a build without videos
+	optdepends = vulkan-swrast: blik --no-gpu, which draws with the processor
+	optdepends = libxcursor: a desktop on X11
+	optdepends = libxi: a desktop on X11
+	optdepends = libxkbcommon-x11: a desktop on X11
+	optdepends = wl-clipboard: copy a picture or its path
+	optdepends = desktop-file-utils: another of the three icons
+	options = !debug
+	options = !lto
+	source = git+https://github.com/Pulecz/blik.git#tag=v0.8.13
+	sha256sums = 718d7b0dc7a4a7798b1d359c2d3a27ee316d4256dd8858a246720a84c453a5db
+
+pkgname = blik
