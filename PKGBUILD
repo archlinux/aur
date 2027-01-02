@@ -20,7 +20,7 @@ _pkgname=ws
 _upstream=3.3.0
 _build=270102
 pkgver=${_upstream}.${_build}
-pkgrel=1
+pkgrel=2
 pkgdesc="WS - Digital Mode Suite (formerly WSJT-X Improved) by DG2YCB - Amateur Radio weak-signal communication (FT8, JT9, JT65, ...) - Widescreen Layout Version"
 arch=('i686' 'x86_64' 'aarch64')
 url="https://sourceforge.net/projects/wsjt-x-improved/"
@@ -54,8 +54,8 @@ install=wsjtx-improved.install
 provides=('wsjtx')
 conflicts=('wsjtx')
 source=("https://downloads.sourceforge.net/project/wsjt-x-improved/WS_v$_upstream/Source%20code/$_pkgname-${_upstream}_widescreen_${_build}.tgz")
-md5sums=('213fc7a936f126ddd62c69e9c7f4bc8e')
-sha1sums=('01123fc43ca1598f53ff2c61df4d2c7acb4d51e9')
+md5sums=('a4bbf536249cea70c7962258462ffe6a')
+sha1sums=('765fdb549fc16936f0daba029208e9e23dd99611')
 
 options=(!lto)
 
