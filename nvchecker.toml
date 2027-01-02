@@ -1,7 +1,0 @@
-[__config__]
-oldver = "oldver.json"
-newver = "newver.json"
-
-[taste]
-source = "npm"
-npm = "taste"

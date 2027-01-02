@@ -5,7 +5,8 @@ path = [
     "PKGBUILD",
     ".SRCINFO",
     ".gitignore",
-    "nvchecker.toml",
+    ".nvchecker.toml",
+    "taste.sh",
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"

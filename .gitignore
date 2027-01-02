@@ -1,5 +1,13 @@
+# makepkg build trees
+/pkg/
+/src/
 
-# nvchecker local version records (not committed)
-oldver.json
+# Downloaded sources, built packages and logs
+*.tgz
+*.pkg.tar*
+*.log
+
+# Local nvchecker state
 newver.json
+oldver.json
 oldver.json~
