@@ -3,7 +3,7 @@
 
 pkgname=astra-atlas-bin
 _pkgname=astra-atlas
-pkgver=3.2.2
+pkgver=3.3.0
 pkgrel=1
 pkgdesc='Fast, lightweight Material Design 3 file manager (prebuilt binary)'
 arch=('x86_64')
@@ -56,7 +56,7 @@ source=(
 	"atlas-${pkgver}.svg::${_raw}/assets/atlas.svg"
 	"LICENSE-${pkgver}::${_raw}/LICENSE"
 )
-sha256sums=('16c64f83854e499e83be72c1c10b7cd18c7e046323fb34725ca93d3ab2029c9c'
+sha256sums=('ce7e157cb8c9b7b6f6a9583f36de7a96e9d7977bab2c4502971b06bf4dbd5d6a'
             '49435787e8a7f10352282942a390bbc9ed8f66145cae97d596a9ccec285cc1e3'
             'f3fd75df97a5d8d5b971161c0300e894e15fbfac86097c88489781f34199bee5'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
