@@ -1,6 +1,6 @@
 pkgbase = diffslicer-desktop-git
 	pkgdesc = Desktop front-end for diffslicer — review and refine AI-assisted code changes in git repositories
-	pkgver = r150.gfd109c8
+	pkgver = r151.g93f3e61
 	pkgrel = 1
 	url = https://github.com/diffslicer/diffslicer
 	arch = x86_64
