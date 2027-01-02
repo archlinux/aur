@@ -1,0 +1,30 @@
+pkgbase = arke-rc-bin
+	pkgdesc = GPU-rendered file manager written in Rust (release candidates, unofficial package)
+	pkgver = 0.16.0rc.2
+	pkgrel = 1
+	url = https://github.com/Koimsurai/Arke
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libarchive
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = vulkan-driver: GPU rendering
+	optdepends = libglvnd: rendering through EGL where Vulkan is missing
+	optdepends = gst-plugins-base: playing videos in Quick Look
+	optdepends = gst-plugins-good: playing more kinds of video
+	optdepends = gst-libav: playing more kinds of video (H.264, H.265...)
+	optdepends = polkit: changing files as administrator
+	provides = arke=0.16.0rc.2
+	conflicts = arke
+	options = !strip
+	options = !debug
+	source = https://github.com/Koimsurai/Arke/releases/download/v0.16.0-rc.2/arke-0.16.0-rc.2-linux-x86_64.pkg.tar.zst
+	sha256sums = 514bda37c9170eb4ff1d734ead3c75bd442089144be57539a169e8f5051ebcbd
+
+pkgname = arke-rc-bin
