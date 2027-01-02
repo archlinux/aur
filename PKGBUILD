@@ -1,6 +1,6 @@
 # Maintainer: Taha YVR <https://github.com/tahayvr>
 pkgname=omarchist-bin
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="A GUI app for Omarchy Linux."
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ options=('!debug')
 source_x86_64=("omarchist-linux-x86_64-${pkgver}.tar.gz::https://github.com/tahayvr/omarchist/releases/download/v${pkgver}/omarchist-linux-x86_64.tar.gz")
 source_aarch64=("omarchist-linux-aarch64-${pkgver}.tar.gz::https://github.com/tahayvr/omarchist/releases/download/v${pkgver}/omarchist-linux-aarch64.tar.gz")
 
-sha256sums_x86_64=('22887f3439a0cad0993dce12b2b895c7127a2cfd7cc2a7b5dd77ec3b30df25e8')
-sha256sums_aarch64=('d2cbe91227dcf3e4ff79fa46784aab6aea1e85ff207f3d238b711116400ef362')
+sha256sums_x86_64=('38e0bfd0ab16fa7ad2e46087a4a41e4891ce71f8d339c14bce71255e35ad24e4')
+sha256sums_aarch64=('01be81e1c4804411679f22f5266bd6c663f3e3ceea90b9e52e45284a3ce4f85d')
 
 package() {
     install -Dm755 omarchist                    "${pkgdir}/usr/bin/omarchist"
