@@ -2,8 +2,8 @@
 # Contributor:Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-drawing-tablet
-pkgver=6.8.0
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='GUI for Wacom Linux drivers that supports different button/pen layout profiles'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-drawing-tablet'
@@ -31,7 +31,6 @@ depends=(
 	'sonic-frameworks-windowsystem'
 	'sonic-frameworks-xml-gui'
 	'sonic-interface-libraries'
-	'sonic-plasma5-support-library'
 	'xf86-input-wacom'
 )
 makedepends=(
@@ -46,7 +45,7 @@ conflicts=(
 replaces=('kcm-wacomtablet')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('42a2af80c784b13f5de36030a6dfc2496d61d1ecfeb65b28be3e797bb75caf0b')
+sha256sums=('994ffdafa64e24ceca32f04288069bf833370c80d97250b9ddfa82fa92813833')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
