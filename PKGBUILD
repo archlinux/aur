@@ -1,4 +1,4 @@
-# Maintainer: Based on core/glibc, synced on 2026-12-29
+# Maintainer: Based on core/glibc, synced on 2027-01-02
 export LDFLAGS+=" -Wl,--hash-style=both"
 
 # toolchain build order: linux-api-headers->glibc->binutils->gcc->glibc->binutils->gcc
@@ -6,8 +6,8 @@ export LDFLAGS+=" -Wl,--hash-style=both"
 
 pkgbase=glibc-eac
 pkgname=(glibc-eac lib32-glibc-eac)
-pkgver=2.44+r95+ga19add984c22
-_commit=a19add984c222ca8da3a788990126a05e358b97f
+pkgver=2.44+r118+gac9a357efef1
+_commit=ac9a357efef1c82ab0fac2e06929fdf20e44b3af
 pkgrel=1
 arch=(x86_64 aarch64)
 url='https://www.gnu.org/software/libc'
@@ -44,7 +44,7 @@ source=(
 )
 validpgpkeys=(7273542B39962DF7B299931416792B4EA25340F8 # Carlos O'Donell
               BC7C7372637EC10C57D7AA6579C43DFBF1CF2187) # Siddhesh Poyarekar
-b2sums=('a0e774064afca5d19e2663585bb8cc6539e8a55082d70844f3cb1e6fefebcc23616de89dd3b81786cd7b047face2ae29f629d68e72ac488e5f2ad3c89e266e26'
+b2sums=('05a90542148d8e3121ae0460b29872aea66deaa048c9eedb0df6e00c339dbcb57448a1e4decadfc357ec3d6cd35769c71a189696cd6860151bddab8f8effd134'
         '3cb6d8d2c639f96ae9850f45d56815adcd22769aa9ad90d6fadabd0315620e227d2813fc1624be63ad592272f6ef123882915511f6643964a244c3773ed107c8'
         '8e2af9214f6537267b7f7ce7573be285fc3e88a151354477361fb58f7ea73ff6a9dac4c5206b79deab14424c679640be7675d487b7f05c06e7e57171c5c95f92'
         '7c265e6d36a5c0dff127093580827d15519b6c7205c2e1300e82f0fb5b9dd00b6accb40c56581f18179c4fbbc95bd2bf1b900ace867a83accde0969f7b609f8a'
