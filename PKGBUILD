@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Dual-pane terminal file manager for Linux"
 
-pkgver=3.12.0
+pkgver=3.13.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,10 +28,10 @@ source=("HOTKEYS-${pkgver}.md::${_ghurlraw}/docs/HOTKEYS.md"
 		"USER_GUIDE-${pkgver}.md::${_ghurlraw}/docs/USER_GUIDE.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}.tar.gz")
-sha256sums=('e5564e1b33db2a23297ac47b125ddc9e523b8b6ba53471db6932d812bac2162b'
-            'd4d1835cc8ac00eeec3befd4f768f81b546f0d85d23ba24a94062de441517480')
-sha256sums_x86_64=('bae20e6db3fff74a98feac9c6ca15761c21ad72a40f1962ac569e3c1e36ed96a')
-sha256sums_aarch64=('2ed62081ad1f83d7becb80a66d7e8b8b04bcb24ee498a03b597896535d9d09b6')
+sha256sums=('307faa5ec1ae5c2c4cbae9304988681648156f4cd1b92fd2ea173d364b4c1706'
+            '02febdabeefeadcb2aaff1fa2704a5970a104fd4f5d6c458868865d958261672')
+sha256sums_x86_64=('031eddba7e041c04d4f8e024aeb1af5f2fa238fea663a7e693720214bc0d3b14')
+sha256sums_aarch64=('cf94a117766518dda831e9b9f9354dc92224250aa230f811fabac042805cc40f')
 
 
 case ${CARCH} in
