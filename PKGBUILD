@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-doctools
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Documentation generation from docbook'
 arch=('x86_64')
@@ -21,6 +21,7 @@ depends=(
 	'libxslt'
 	'qt6-base'
 	'sonic-frameworks-archive'
+	'sonic-frameworks-logging'
 )
 makedepends=(
 	'doxygen'
@@ -33,7 +34,7 @@ provides=('kdoctools')
 conflicts=('kdoctools')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('5aa6352150a4ca25729512d4038df19b8dbd0de1c4b9d32d0efb5e678fcfcde8')
+sha256sums=('cd18e601e3a7ea9d6eab54264f3fae37956e16118d2668fc5fe68e3f07e026d5')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
