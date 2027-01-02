@@ -1,6 +1,6 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 pkgname=videofm-bin
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Listen to Bilibili and YouTube videos and Bilibili live streams, with playlists, favorites and a command line'
 arch=('x86_64')
@@ -20,7 +20,7 @@ provides=("videofm=$pkgver")
 conflicts=('videofm')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/videofm-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('d76b6e5ef4f98d3a31a979ad575c78b75a0bf5c3b8c40ac77b072ed2dbba6e65')
+sha256sums=('cf2355ee55e8fbe0fec1b9840c128de024d860f4e4547b3841c9aa5092e4dacc')
 
 package() {
   cd "videofm-$pkgver-linux-x86_64"
