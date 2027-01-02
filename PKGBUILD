@@ -5,7 +5,7 @@
 # systemd units and the service account. Built from release assets alone.
 # packaging/aur.sh sets pkgver and sha256sums for each release.
 pkgname=whatson-bin
-pkgver=2.0.97
+pkgver=2.0.99
 pkgrel=1
 pkgdesc='Television broadcast station emulator: channels from a local media library, with a program guide, a browser client and native clients'
 arch=('x86_64')
@@ -27,7 +27,7 @@ source=("${_release}/${_server}"
         'whatson.sysusers'
         'whatson.tmpfiles')
 noextract=("${_server}" "${_linux}" "${_windows}")
-sha256sums=('17a00d76601e8e4b0826ded6057cf974b9be2a61cad0355587cfa480c7dce535' 'b546cc424a1265490c51c71fcf9a24d89c370d5abcce93e1b08193ac251da4ef' '22506a8a9c8b30e6de41b3bbd11fe2e10e39cdef4eda26152d9a3f31b2f29bb4' '8a4a4428b375d1117c78f5135fbeb7e6fc3a8a7c0e3eec4e0ca51b905a57291c' '2d546af65fde9161881d10e3cb2239b73e938a831af84d95c7574df8ffda8089')
+sha256sums=('a868c8c1fac31a807613ee843ca6901379d6a2a0015c40ed431a2c402c024b50' 'f9931e3dce6611d6abca36ada8008732984469632adc9688b4286b2624575784' 'be6032f503ce8c246efe7e0f366f1abd8de8877ad4d4ef42118335598de84e64' '8a4a4428b375d1117c78f5135fbeb7e6fc3a8a7c0e3eec4e0ca51b905a57291c' '2d546af65fde9161881d10e3cb2239b73e938a831af84d95c7574df8ffda8089')
 
 prepare() {
     rm -rf "${srcdir}/server"
