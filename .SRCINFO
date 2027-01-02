@@ -1,7 +1,7 @@
 pkgbase = sonic-welcome-center
 	pkgdesc = A friendly onboarding wizard for SonicDE
-	pkgver = 6.8.0
-	pkgrel = 2
+	pkgver = 6.8.4
+	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-welcome-center
 	arch = x86_64
 	groups = sonicde
@@ -29,10 +29,9 @@ pkgbase = sonic-welcome-center
 	depends = sonic-frameworks-windowsystem
 	depends = sonic-interface-libraries
 	depends = sonic-network-manager
-	depends = sonic-plasma5-support-library
 	provides = plasma-welcome
 	conflicts = plasma-welcome
-	source = sonic-welcome-center-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-welcome-center/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = 675f9397febe1913cd541345fa5d0dfb328af176d1aa04dda347ce4272989ca0
+	source = sonic-welcome-center-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-welcome-center/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = f029cc290cb3601d332294bd234d360fd0be69b71fd4f6977c7d719d8ed98895
 
 pkgname = sonic-welcome-center
