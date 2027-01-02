@@ -1,6 +1,6 @@
 pkgbase = twilightmc-bolide-bin
 	pkgdesc = TwilightMC launcher (Bolide alpha)
-	pkgver = 0.1.0~a8
+	pkgver = 0.2.1~a1
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/BlackCatOfficialytb/TwilightMC-OSS
@@ -20,9 +20,9 @@ pkgbase = twilightmc-bolide-bin
 	provides = twilightmc-bin
 	conflicts = twilightmc
 	conflicts = twilightmc-bin
-	source = twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.1.0a8/twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst
+	source = twilight-v0.2.1a1-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.2.1a1/twilight-v0.2.1a1-linux-gcc-x86_64.tar.zst
 	source = logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true
-	sha256sums = 48ab0b74c24ea481188a2d36081e12ab2cb289a84e2f7f4325b68e7329eab494
+	sha256sums = 00a620f75df29e450e577a885b51709c88057452c3c22eda1ee3c681bc5c6240
 	sha256sums = SKIP
 
 pkgname = twilightmc-bolide-bin
