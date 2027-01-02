@@ -4,8 +4,8 @@
 # Contributor: Frank Carlyle McLaughlin <frank@frankspace.com>
 
 pkgname=worker
-pkgver=6.0.0
-pkgrel=2
+pkgver=6.1.0
+pkgrel=1
 pkgdesc="A file manager for the X Window System"
 arch=('i686' 'x86_64')
 license=('GPL')
@@ -15,8 +15,8 @@ optdepends=('imlib2: image display in show image mode')
 makedepends=('libxt')
 source=(http://www.boomerangsworld.de/cms/${pkgname}/downloads/${pkgname}-${pkgver}.tar.bz2
         http://www.boomerangsworld.de/cms/${pkgname}/downloads/${pkgname}-${pkgver}.tar.bz2.asc)
-sha512sums=('e179fd7a81350e67a8f7ec67202b255e426be3342e19bfbbbeef4884f53c9301b7f41b615df812dd1f423a5403f56d97230f4b0623cb60e0f6ce15e1f09f1b6d'
-		    'e6cc95185cb802c2e4b032a263b0adf821d2fa4760e784bd375b131bc3b1b6c26c5509b387f688d248cfcab6c921fc4c34e90de19029002f46b81d576ceaf7aa')
+sha512sums=('482c735e4eea3fce4e6772209a492b6c07ab5e2ded96489a8937c85bc2f453c360ee75bfa9ba4402ceebcc95834ee5c540a441c6c77e0a16ad86f62896d578f8'
+		    'bf3705d51a2df9879b7ae20185c05628e43cb9b58add30d17fcbf28214221a64666ff997c59c786fa27ca9648faaaae13e04e42d8b9b085776e0f3b63bf3e83b')
 
 validpgpkeys=('F9299EE90A729029E71AF26B667132D0FBC52B37') # Ralf Hoffmann
 
