@@ -1,0 +1,5 @@
+# vi: ft=gitignore
+*
+!.gitignore
+!.SRCINFO
+!PKGBUILD

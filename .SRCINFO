@@ -1,0 +1,15 @@
+pkgbase = r-multiwayvcov
+	pkgdesc = Multi-Way Standard Error Clustering
+	pkgver = 1.2.3
+	pkgrel = 1
+	url = https://cran.r-project.org/package=multiwayvcov
+	arch = any
+	license = BSD-2-Clause
+	checkdepends = r-lmtest
+	depends = r>=3.0.0
+	depends = r-sandwich
+	optdepends = r-lmtest
+	source = https://cran.r-project.org/src/contrib/multiwayvcov_1.2.3.tar.gz
+	b2sums = 7ea4a4b6cee960251df93614c073c1afc6a8dad9938bda3bbf00ba78c4fbb0c2c388d86114fd1c4016d022205a013db23417f843199778c782688050ffaf46e8
+
+pkgname = r-multiwayvcov
