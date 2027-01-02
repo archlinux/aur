@@ -5,7 +5,7 @@
 # Contributor: Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
 
 pkgname=sonic-frameworks-package
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Framework that lets applications manage user installable packages of non-binary assets'
 arch=('x86_64')
@@ -32,7 +32,7 @@ provides=('kpackage')
 conflicts=('kpackage')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('68d743017437d901f50f873cfe770f512e96584cf5664647e1f79c8823358616')
+sha256sums=('8b7abdc046aef4b72aaf7491303ed75b7f91c2a536989bc250f8467d8fc02496')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
