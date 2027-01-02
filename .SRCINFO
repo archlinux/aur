@@ -1,7 +1,7 @@
 pkgbase = mobarust-git
 	pkgdesc = Terminal and remote sessions over SSH, SFTP, RDP and VNC (git version)
 	pkgver = 0.3.1.r0.g8266e55
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/OthmaneBlial/MobaRust
 	arch = x86_64
 	arch = aarch64

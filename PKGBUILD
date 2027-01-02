@@ -2,7 +2,7 @@
 
 pkgname=mobarust-git
 pkgver=0.3.1.r0.g8266e55
-pkgrel=1
+pkgrel=2
 pkgdesc='Terminal and remote sessions over SSH, SFTP, RDP and VNC (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/OthmaneBlial/MobaRust'
@@ -80,7 +80,7 @@ build() {
   install -Dm755 target/release/mobarust-rdp-helper \
     apps/desktop/src-tauri/helpers/mobarust-rdp-helper
 
-  cargo build --frozen --release -p mobarust
+  cargo build --frozen --release -p mobarust --features tauri/custom-protocol
 }
 
 package() {
