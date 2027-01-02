@@ -1,8 +1,8 @@
-# Maintainer: Adam Mlady <adam.mlady@elevated.ovh>
+# Maintainer: Adam Mlady <adam.mlady@elevated.red>
 
 pkgname="booruflow-bin"
 pkgdesc="An open-source, cross-platform booru browser and image downloader."
-pkgrel=1
+pkgrel=2
 pkgver=0.16.0
 
 url="https://github.com/normalllll/BooruFlow"
@@ -10,7 +10,7 @@ arch=('x86_64')
 license=('GPL-3.0-or-later')
 provides=('booruflow')
 conflicts=('booruflow')
-depends=('gtk3' 'gcc-libs')
+depends=('gtk3' 'libgcc' 'libstdc++')
 option=('!strip')
 
 source=(

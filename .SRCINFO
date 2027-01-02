@@ -1,12 +1,13 @@
 pkgbase = booruflow-bin
 	pkgdesc = An open-source, cross-platform booru browser and image downloader.
 	pkgver = 0.16.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/normalllll/BooruFlow
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = gtk3
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	provides = booruflow
 	conflicts = booruflow
 	source = https://github.com/normalllll/BooruFlow/releases/download/v0.16.0%2B45/linux_amd64.deb
