@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ordewell-bin
-pkgver=0.20.0
+pkgver=0.20.6
 pkgrel=1
 pkgdesc="Turn one goal into a plan graph run by parallel coding agents"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/ordewel
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/ordewell-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/ordewell-linux-arm64.tar.gz")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('7fa5ec0671da6d7f031e68ddfc48f0120a175161e4f14f425aa9780e03afe27a')
-sha256sums_aarch64=('542b56f5d6ada530aebe7fb03b66e7f37f76c1391865388e6514be4f1b06deed')
+sha256sums_x86_64=('17c5b7ab2c3875b793e36e68454883981908bcef2dd46436048c59e3b9489ea8')
+sha256sums_aarch64=('d6d760c0865c03a723dd6fc98f7d1d30f7ae71c92fe9b436fb38624cad511658')
 
 package() {
   install -Dm755 "ordewell" "${pkgdir}/usr/bin/ordewell"
