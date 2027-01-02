@@ -2,7 +2,7 @@
 
 pkgname=arkha-git
 _pkgname=arkha
-pkgver=1.3.1.r255.g1ad4ed2
+pkgver=1.4.0.r261.g9c6d241
 pkgrel=1
 pkgdesc='A fast graphical file manager (development version from master)'
 arch=('x86_64' 'aarch64')
