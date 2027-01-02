@@ -1,6 +1,6 @@
 pkgbase = taladb-bin
 	pkgdesc = Embedded vector and document database for local-first AI applications
-	pkgver = 0.13.4
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/taladb/taladb
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = taladb-bin
 	provides = taladb
 	conflicts = taladb
 	options = !debug
-	source = taladb-bin-0.13.4-LICENSE::https://raw.githubusercontent.com/taladb/taladb/v0.13.4/LICENSE-APACHE
+	source = taladb-bin-0.14.0-LICENSE::https://raw.githubusercontent.com/taladb/taladb/v0.14.0/LICENSE-APACHE
 	sha256sums = 58e11a20b7b3739f069c4705e9d7d5bd5cb9d34805572c8c6e996658f7f49ef4
-	source_x86_64 = taladb-bin-0.13.4-x86_64.tar.gz::https://github.com/taladb/taladb/releases/download/v0.13.4/taladb-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 8d7fb155b1fbc25532f91ba94ec6878b17f2064993afc19a13b8e39aa87ebe31
+	source_x86_64 = taladb-bin-0.14.0-x86_64.tar.gz::https://github.com/taladb/taladb/releases/download/v0.14.0/taladb-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 7355dfe96f4cf0c9528d02458f5b45d85b7d1746da65045ad1bade6db35e371e
 
 pkgname = taladb-bin
