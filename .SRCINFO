@@ -1,6 +1,6 @@
 pkgbase = vedi-bin
 	pkgdesc = Fast pager for reading, selecting and copying text with the keyboard or mouse
-	pkgver = 2.23.1
+	pkgver = 2.24.0
 	pkgrel = 1
 	url = https://vedi.dlh.dev/
 	license = GPL-3.0-only
@@ -9,10 +9,10 @@ pkgbase = vedi-bin
 	conflicts = vedi
 	provides = vedi
 	arch = aarch64
-	source_aarch64 = vedi-bin_2.23.1_aarch64.tar.gz::https://github.com/dlh/vedi/releases/download/v2.23.1/vedi_2.23.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = f48e492d1e06f72be5c36e980fdf1c4c2ed998cb05316b57b3570973d2470d16
+	source_aarch64 = vedi-bin_2.24.0_aarch64.tar.gz::https://github.com/dlh/vedi/releases/download/v2.24.0/vedi_2.24.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 6e41e0888d9d3d53cd227071b4366a2b167e92bf70e47bc08b87f87e9c7fd32b
 	arch = x86_64
-	source_x86_64 = vedi-bin_2.23.1_x86_64.tar.gz::https://github.com/dlh/vedi/releases/download/v2.23.1/vedi_2.23.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 956668e38b21d32a82e809c35d53dd56cc4389d7b0f6b561de4078df503fbddb
+	source_x86_64 = vedi-bin_2.24.0_x86_64.tar.gz::https://github.com/dlh/vedi/releases/download/v2.24.0/vedi_2.24.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 47794e090f3746cdb5edd3d6bfc14effe6f07dc2cf32d0487e6daf0983981cba
 	
 pkgname = vedi-bin
