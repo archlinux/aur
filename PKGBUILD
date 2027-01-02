@@ -1,7 +1,7 @@
 # Maintainer: Srinivasan Rangarajan <srinivasanr at gmail dot com>
 pkgname=raea-bin
 _pkgname=raea
-pkgver=0.2.0
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Render Anything Engine: videos, motion graphics, 3D and games as React and TypeScript, rendered on your GPU"
 arch=('x86_64')
@@ -12,6 +12,7 @@ depends=(
   'glibc'
   'alsa-lib'
   'fontconfig'
+  'ffmpeg'
   'systemd-libs'
   'vulkan-icd-loader'
   'libxkbcommon-x11'
@@ -31,14 +32,14 @@ options=('!strip' '!debug')
 install=$pkgname.install
 source=("$_pkgname-$pkgver-linux-x86_64.tar.gz::https://github.com/shinyobjectz/raea/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/shinyobjectz/raea/v$pkgver/LICENSE")
-sha256sums=('276fb2038eb6878d42549f0c2d14052ba86fc6fb2ae676980c6d87e545e99bc4'
+sha256sums=('07b111971ae84d7d84d582ee4151ce9af5fd464a2b5a16fca110f71d67d8ab10'
             'fe3ce8198545420f93b83a2fd02e6fff4a4414ffcb2309df50878adf39d1c392')
 
 package() {
   # raea finds its share/ relative to its own executable, so keep the release layout intact under /opt
   install -d "$pkgdir/opt/$_pkgname"
   cp -a "$srcdir/$_pkgname/bin" "$srcdir/$_pkgname/share" "$pkgdir/opt/$_pkgname/"
-  install -Dm644 "$srcdir/$_pkgname/README" "$pkgdir/usr/share/doc/$_pkgname/README"
+  install -Dm644 "$srcdir/$_pkgname/README.txt" "$pkgdir/usr/share/doc/$_pkgname/README.txt"
 
   install -d "$pkgdir/usr/bin"
   local b
