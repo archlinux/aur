@@ -10,7 +10,7 @@ pkgname=(
 )
 pkgbase=python-nab
 _name=${pkgbase#python-}
-pkgver=0.0.35
+pkgver=0.0.36
 pkgrel=1
 pkgdesc="PubGrub-based dependency resolver for Python packages."
 arch=('any')
@@ -23,7 +23,7 @@ makedepends=(
   'python-wheel'
 )
 source=("${_name}-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('22cd660c9f9c32bbb8823f29ae7ea8a902df84ac5d4aaf0e9cced64303e379f4')
+sha256sums=('d77e7f3a7bf49c5387248284e7534f74a4f7542e307bfa6513109bbe00733c68')
 
 build() {
   cd "${_name}-$pkgver"
@@ -49,10 +49,10 @@ package_python-nab() {
     'python-nab-candidates'
     'python-nab-index'
     'python-nab-markersets'
-    'python-packaging'
     'python-nab-project'
     'python-nab-provider'
     'python-nab-resolver'
+    'python-packaging'
     'python-tomli'
   )
 
@@ -103,14 +103,14 @@ package_python-nab-markersets() {
 package_python-nab-project() {
   pkgdesc="Python project resolution, lockfiles and downloads for nab"
   depends=(
+    'python-installer'
     'python-nab-candidates'
     'python-nab-index'
-    'python-installer'
     'python-nab-markersets'
-    'python-packaging'
     'python-nab-provider'
-    'python-pyproject-hooks'
     'python-nab-resolver'
+    'python-packaging'
+    'python-pyproject-hooks'
     'python-tomli'
     'python-urllib3'
   )

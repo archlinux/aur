@@ -1,6 +1,6 @@
 pkgbase = python-nab
 	pkgdesc = PubGrub-based dependency resolver for Python packages.
-	pkgver = 0.0.35
+	pkgver = 0.0.36
 	pkgrel = 1
 	url = https://github.com/notatallshaw/nab
 	arch = any
@@ -9,17 +9,17 @@ pkgbase = python-nab
 	makedepends = python-hatchling
 	makedepends = python-installer
 	makedepends = python-wheel
-	source = nab-0.0.35.tar.gz::https://github.com/notatallshaw/nab/archive/refs/tags/v0.0.35.tar.gz
-	sha256sums = 22cd660c9f9c32bbb8823f29ae7ea8a902df84ac5d4aaf0e9cced64303e379f4
+	source = nab-0.0.36.tar.gz::https://github.com/notatallshaw/nab/archive/refs/tags/v0.0.36.tar.gz
+	sha256sums = d77e7f3a7bf49c5387248284e7534f74a4f7542e307bfa6513109bbe00733c68
 
 pkgname = python-nab
 	depends = python-nab-candidates
 	depends = python-nab-index
 	depends = python-nab-markersets
-	depends = python-packaging
 	depends = python-nab-project
 	depends = python-nab-provider
 	depends = python-nab-resolver
+	depends = python-packaging
 	depends = python-tomli
 
 pkgname = python-nab-candidates
@@ -40,14 +40,14 @@ pkgname = python-nab-markersets
 
 pkgname = python-nab-project
 	pkgdesc = Python project resolution, lockfiles and downloads for nab
+	depends = python-installer
 	depends = python-nab-candidates
 	depends = python-nab-index
-	depends = python-installer
 	depends = python-nab-markersets
-	depends = python-packaging
 	depends = python-nab-provider
-	depends = python-pyproject-hooks
 	depends = python-nab-resolver
+	depends = python-packaging
+	depends = python-pyproject-hooks
 	depends = python-tomli
 	depends = python-urllib3
 	conflicts = python-nab-python
