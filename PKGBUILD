@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-bolt-avx2-bin
-pkgver=1.7.4
+pkgver=1.7.5
 pkgrel=1
 pkgdesc='Pi coding agent compiled ahead of time to native code (prebuilt binary, x86-64 with AVX2)'
 arch=('x86_64')
@@ -29,7 +29,7 @@ _payload=pi-bolt-linux-x64
 _label=linux-x64
 
 source_x86_64=("${_payload}-${pkgver}.tar.xz::${_release_url}/${_payload}.tar.xz")
-sha256sums_x86_64=('3982eee5a3f8dd7cf5c0fbf5870d59adb99edee45d202705a78c833e520edaa9')
+sha256sums_x86_64=('9ad663bf33c90777a739a560654973679bd82b331710ee8dbe6bd24deafeaf6c')
 
 latestver() {
   # Match any prefix ending in "bolt" instead of one literal string, so a tag
