@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=iamlive-bin
-pkgver=1.1.28
+pkgver=1.1.29
 pkgrel=1
 pkgdesc="Generate IAM policies from AWS, Azure or GCP calls"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/iamlive_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/iamlive_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('aef1d41d27c5b9a513f0b96b9ff5ed0fc9c076cea5b024d50311e6a76aae13f7')
-sha256sums_aarch64=('1cf213838f4e6bdc9091e3ae1e516643d11bb011e64ec6480f3a3b6dd3bb15ff')
+sha256sums_x86_64=('ab3710aa351b203a4d09ac65d54da29e0032606a03a56993826acdae99db2ce2')
+sha256sums_aarch64=('cee55c745a55025008477e29738a937df456a88633b4cc9dcff81f7544801070')
 
 package() {
   install -Dm755 "iamlive" "${pkgdir}/usr/bin/iamlive"
