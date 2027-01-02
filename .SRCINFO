@@ -1,6 +1,6 @@
 pkgbase = hyprtoolkit-lua-git
 	pkgdesc = Hyprtoolkit Lua bindings
-	pkgver = 0.1.0.r0.g63cf20c
+	pkgver = 0.1.0.r35.g5f9dbf0
 	pkgrel = 1
 	url = https://github.com/hyprwm/hyprtoolkit-lua
 	arch = x86_64
@@ -9,10 +9,11 @@ pkgbase = hyprtoolkit-lua-git
 	makedepends = cmake
 	makedepends = git
 	makedepends = ninja
-	depends = gcc-libs
 	depends = glibc
 	depends = hyprtoolkit-git
 	depends = libdrm
+	depends = libgcc
+	depends = libstdc++
 	depends = lua
 	provides = hyprtoolkit-lua=0.1.0
 	conflicts = hyprtoolkit-lua

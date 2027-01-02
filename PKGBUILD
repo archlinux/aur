@@ -2,7 +2,7 @@
 
 _pkgname="hyprtoolkit-lua"
 pkgname="$_pkgname-git"
-pkgver=0.1.0.r0.g63cf20c
+pkgver=0.1.0.r35.g5f9dbf0
 pkgrel=1
 pkgdesc="Hyprtoolkit Lua bindings"
 arch=('x86_64' 'aarch64')
@@ -10,10 +10,11 @@ url="https://github.com/hyprwm/hyprtoolkit-lua"
 license=('BSD-3-Clause')
 
 depends=(
-  gcc-libs
   glibc
   hyprtoolkit-git
   libdrm
+  libgcc
+  libstdc++
   lua
 )
 makedepends=(
