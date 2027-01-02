@@ -3,7 +3,7 @@
 # Mainrainer: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-modemmanager
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Qt wrapper for ModemManager DBus API'
 arch=('x86_64')
@@ -27,7 +27,7 @@ provides=('modemmanager-qt')
 conflicts=('modemmanager-qt')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('fec4762013ea060bbcd2d9d57e673b96ff3de415994d45a7912fae313d7aaf83')
+sha256sums=('b249c0c5da6d3bd2d6ddd19977b54b5613e7668e4c6a6b8c94773f39cb082687')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
