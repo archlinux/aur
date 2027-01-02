@@ -1,6 +1,6 @@
 pkgbase = astra-atlas
 	pkgdesc = Fast, lightweight Material Design 3 file manager
-	pkgver = 3.3.0
+	pkgver = 3.4.0
 	pkgrel = 1
 	url = https://github.com/AstraSuite/Atlas
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = astra-atlas
 	conflicts = astra-atlas-bin
 	conflicts = astra-atlas-git
 	options = !lto
-	source = https://github.com/AstraSuite/Atlas/releases/download/v3.3.0/astra-atlas-3.3.0.tar.gz
-	sha256sums = 117e4aa6a339bdedebe2ddba3f5712131e4af5775e7ad0bbefc96ecc92fc25c2
+	source = https://github.com/AstraSuite/Atlas/releases/download/v3.4.0/astra-atlas-3.4.0.tar.gz
+	sha256sums = 95ef078ca5fc782e88a74bff0ce8a2fff402a6345ff891111d2611fe9b816a19
 
 pkgname = astra-atlas
