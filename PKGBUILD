@@ -2,7 +2,7 @@
 
 _pkgname="nchat"
 pkgname="$_pkgname-bin"
-pkgver=5.21.36
+pkgver=5.22.9
 pkgrel=1
 pkgdesc="Terminal-based messaging client for Linux and macOS with Telegram, WhatsApp and Signal support (prebuilt)"
 url="https://github.com/d99kris/nchat"
@@ -19,8 +19,8 @@ depends=(
 source_x86_64=("https://github.com/d99kris/nchat/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64-glibc.tar.gz")
 source_aarch64=("https://github.com/d99kris/nchat/releases/download/v$pkgver/$_pkgname-$pkgver-linux-arm64-glibc.tar.gz")
 
-sha256sums_x86_64=('1485d1c24a458c31e97ce146b617110a6edeb0b8e16b232ad2006a5fbac8d0a7')
-sha256sums_aarch64=('83b1572eab97d05065dc45e6edd0914334bc5b1757948bed256b12b35daa0d67')
+sha256sums_x86_64=('1d25ee0d34d9bb27cfa7cc4f83f18fc66674912aef7a3b4506c80c21e088dbf2')
+sha256sums_aarch64=('4421dbbda60a93c5edde544915ef267959c021649fad4d6ae7d24dff32614ee5')
 
 package() {
   local _dir="$_pkgname-$pkgver-linux-${CARCH/aarch64/arm64}-glibc"
