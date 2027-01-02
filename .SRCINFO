@@ -1,6 +1,6 @@
 pkgbase = python-autopwn-suite
 	pkgdesc = Automated vulnerability scanning and exploitation tool
-	pkgver = 2.14.0
+	pkgver = 2.15.0
 	pkgrel = 1
 	url = https://github.com/GamehunterKaan/AutoPWN-Suite
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = python-autopwn-suite
 	depends = python-rich
 	depends = python-urllib3
 	depends = python-werkzeug
-	source = https://files.pythonhosted.org/packages/source/a/autopwn_suite/autopwn_suite-2.14.0.tar.gz
-	sha256sums = 87eb0505761bc93b4d415c8c6726ffe66c98101857517aea57e3bf00603be548
+	source = https://files.pythonhosted.org/packages/source/a/autopwn_suite/autopwn_suite-2.15.0.tar.gz
+	sha256sums = abb15d299510210e6b28fa1da297ad1da66629c010f1a7495c2f6088995207ff
 
 pkgname = python-autopwn-suite
