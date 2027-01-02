@@ -1,0 +1,10 @@
+post_install() {
+  cat <<'EOF'
+==> Wayriety Noctalia plugin quick start:
+  - Register the packaged plugin source and enable ald/wayriety:
+      noctalia msg plugins source add wayriety path /usr/share/noctalia-plugin-wayriety
+      noctalia msg plugins enable ald/wayriety
+  - Ensure wayrietyd is running:
+      systemctl --user enable --now wayrietyd.service
+EOF
+}
