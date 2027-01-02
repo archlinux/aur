@@ -1,6 +1,6 @@
 pkgbase = dtlspipe-bin
 	pkgdesc = Generic DTLS wrapper for UDP sessions
-	pkgver = 1.9.1
+	pkgver = 1.9.2
 	pkgrel = 1
 	url = https://github.com/SenseUnit/dtlspipe
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = dtlspipe-bin
 	provides = dtlspipe
 	conflicts = dtlspipe
 	options = !debug
-	source = dtlspipe-bin-1.9.1-LICENSE::https://raw.githubusercontent.com/SenseUnit/dtlspipe/v1.9.1/LICENSE
+	source = dtlspipe-bin-1.9.2-LICENSE::https://raw.githubusercontent.com/SenseUnit/dtlspipe/v1.9.2/LICENSE
 	sha256sums = d0e15af2688f9ee3db8b4cf033b04fc1dcae804b671cbb8bd86a756dab2d6cb6
-	source_x86_64 = dtlspipe-bin-1.9.1-x86_64::https://github.com/SenseUnit/dtlspipe/releases/download/v1.9.1/dtlspipe.linux-amd64
-	sha256sums_x86_64 = b361e1c48369304fe1ea704fb88b48f47cd7a8edc37c285ab98f21fa63f8ce4f
-	source_aarch64 = dtlspipe-bin-1.9.1-aarch64::https://github.com/SenseUnit/dtlspipe/releases/download/v1.9.1/dtlspipe.linux-arm64
-	sha256sums_aarch64 = 96e958df6f16ea2ebc6fb3b1a3f342cb1ce4f3908f089da6d9e67a6c2772f352
+	source_x86_64 = dtlspipe-bin-1.9.2-x86_64::https://github.com/SenseUnit/dtlspipe/releases/download/v1.9.2/dtlspipe.linux-amd64
+	sha256sums_x86_64 = 6f9634eea3a200a51f6910f9fdcc5fc380a29b02268dfbd9e5490a54ecf1f95d
+	source_aarch64 = dtlspipe-bin-1.9.2-aarch64::https://github.com/SenseUnit/dtlspipe/releases/download/v1.9.2/dtlspipe.linux-arm64
+	sha256sums_aarch64 = 8d811e532c93b591d6f15dc11e297d4ee1c80a0e5972719ff91496fd00d480ba
 
 pkgname = dtlspipe-bin
