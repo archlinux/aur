@@ -1,6 +1,6 @@
 pkgname=nekokolpa2
 pkgver=3.0.3+620
-pkgrel=1
+pkgrel=2
 _flutter_version=3.47.2
 pkgdesc='Cross-platform eSIM management app for working with local eUICCs, external readers, and remote reader endpoints'
 arch=(any)
@@ -18,10 +18,9 @@ if [[ $CARCH == x86_64 ]]; then
     sha256sums+=('0711679659eca417001d885f8fc054da55db53b1a295a410f15b7444ea13469a')
 else
     source+=("https://github.com/iebb/NekokoLPA2/archive/refs/tags/v${pkgver}.tar.gz"
-            "git+https://github.com/flutter/flutter.git#tag=${_flutter_version}")
+            "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${_flutter_version}-stable.tar.xz")
     sha256sums+=('88e345f1178f65a27a542f7878ee0d819889affd4c9067150325fc08c39609e5'
-                'SKIP')
-    makedepends+=(git)
+                 '447878859d01ca9bfdb99a85f245af07ed8a15fedcd9d189c4749e8e92d1f185')
 fi
 
 _GM_PSK_URL='https://key.9esim.com/psk'

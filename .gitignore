@@ -5,3 +5,4 @@ nekokolpa2-*.pkg.tar.zst
 .dart_tool/
 flutter/
 *.png
+*.tar.xz
