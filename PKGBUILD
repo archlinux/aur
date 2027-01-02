@@ -4,9 +4,9 @@
 # tools/aur_update.sh VERSION after a release is published, then copy this file and .SRCINFO to the AUR repository.
 
 pkgname=blite-bin
-pkgver=2.2.1
+pkgver=2.3.0
 pkgrel=1
-pkgdesc='A console text editor with the keys and behavior of BRIEF 3.1, the DOS programmer'"'"'s editor'
+pkgdesc='A supercharged, portable BRIEF-style console editor in a single file'
 arch=('x86_64' 'aarch64')
 url='https://brief-editor.org'
 # The home page above is not where the releases are: they are on GitHub.
@@ -19,8 +19,8 @@ optdepends=('wl-clipboard: share the scrap with the clipboard on Wayland'
 options=('!strip' '!debug')
 source_x86_64=("$_releases/v$pkgver/blite-$pkgver-linux-x64.tar.gz")
 source_aarch64=("$_releases/v$pkgver/blite-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('591ed22e04d7fb2b6efef357b1d7dd61c3bf4ecd571821410c9e08c36cae5711')
-sha256sums_aarch64=('a60c20617c3f566089f9778ab3b5e211ed3bac7b8e5b6ee11a1f8f9f157dc528')
+sha256sums_x86_64=('16bc41d796483cca04dfd8def2c65fa32803d09104086c511c0e674b53ee2474')
+sha256sums_aarch64=('ed714c47dd342ab6e319e56965ab07bbd73514d555603d035d3eada7133c7b6f')
 
 package()
 {
