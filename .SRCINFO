@@ -1,6 +1,6 @@
 pkgbase = parrot-tts-bin
 	pkgdesc = A free, offline, private AI text-to-speech desktop app built on Rust 🦜
-	pkgver = 26.12.4
+	pkgver = 27.1.1
 	pkgrel = 1
 	url = https://github.com/rishiskhare/parrot
 	arch = x86_64
@@ -23,11 +23,11 @@ pkgbase = parrot-tts-bin
 	depends = libayatana-appindicator
 	provides = parrot-tts
 	conflicts = parrot-tts
-	source = LICENSE_26.12.4::https://raw.githubusercontent.com/rishiskhare/parrot/refs/tags/v26.12.4/LICENSE
+	source = LICENSE_27.1.1::https://raw.githubusercontent.com/rishiskhare/parrot/refs/tags/v27.1.1/LICENSE
 	sha256sums = 568d7ad8cb341b4926f7e4038c2bf8b6a9a0e69569cb6ee9f191f4e106e71cd0
-	source_x86_64 = parrot-tts-bin-26.12.4-.deb::https://github.com/rishiskhare/parrot/releases/download/v26.12.4/Parrot_26.12.4_.deb
-	sha256sums_x86_64 = 23604d617c6cb6343fd4aac6ff4031403a7991ef531ab0abffca8eadd3989a60
-	source_aarch64 = parrot-tts-bin-26.12.4-.deb::https://github.com/rishiskhare/parrot/releases/download/v26.12.4/Parrot_26.12.4_.deb
-	sha256sums_aarch64 = 23604d617c6cb6343fd4aac6ff4031403a7991ef531ab0abffca8eadd3989a60
+	source_x86_64 = parrot-tts-bin-27.1.1-.deb::https://github.com/rishiskhare/parrot/releases/download/v27.1.1/Parrot_27.1.1_.deb
+	sha256sums_x86_64 = 9c3eb8c927614e700c3c0303836a6eda225f2e90ae9a5f51975f2da9ad4e4ec8
+	source_aarch64 = parrot-tts-bin-27.1.1-.deb::https://github.com/rishiskhare/parrot/releases/download/v27.1.1/Parrot_27.1.1_.deb
+	sha256sums_aarch64 = 9c3eb8c927614e700c3c0303836a6eda225f2e90ae9a5f51975f2da9ad4e4ec8
 
 pkgname = parrot-tts-bin
