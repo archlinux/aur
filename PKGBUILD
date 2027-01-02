@@ -3,7 +3,7 @@
 _name=kernels
 pkgname=python-$_name
 pkgver=0.19.3
-pkgrel=2
+pkgrel=3
 pkgdesc="Download compute kernels from the Hugging Face Hub."
 arch=('x86_64' 'aarch64')
 _repo='https://github.com/huggingface/kernels'
@@ -50,10 +50,10 @@ sha256sums=('e5571de52714b0257040f3708d1a26a9889166e28fd93a2fba19e327727c3fb3')
 
 prepare() {
   cd "$_name-$pkgver/$_name"
-  # Use the maturin version shipped by Arch
-  sed -i '/^requires = /s/"maturin[<>=!~][^"]*"/"maturin"/' pyproject.toml
   # Use httpx2 shipped with huggingface-hub 2 instead of httpx
   sed -i 's/^import httpx$/import httpx2 as httpx/' tests/test_cli_describe_api.py tests/test_trust_remote_code.py
+  # Lock a kernels-community/relu revision with builds for python-pytorch 2.16
+  sed -i 's/4f593f99ef250e10e9377b5c10109351b418f318/c270c99911be8a0926e01dd5ca9152baba281bff/' tests/kernel_locking/kernels.lock
 }
 
 build() {
