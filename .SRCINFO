@@ -1,6 +1,6 @@
 pkgbase = stemkit-bin
 	pkgdesc = Split any YouTube song into stems
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/danielravina/stemkit
 	arch = x86_64
@@ -38,11 +38,11 @@ pkgbase = stemkit-bin
 	depends = hicolor-icon-theme
 	conflicts = stemkit
 	options = !strip
-	source = README-0.4.0.md::https://raw.githubusercontent.com/danielravina/stemkit/v0.4.0/README.md
-	source = LICENSE-0.4.0::https://raw.githubusercontent.com/danielravina/stemkit/v0.4.0/LICENSE
+	source = README-0.4.1.md::https://raw.githubusercontent.com/danielravina/stemkit/v0.4.1/README.md
+	source = LICENSE-0.4.1::https://raw.githubusercontent.com/danielravina/stemkit/v0.4.1/LICENSE
 	sha256sums = 65a2c76ff774f4e2bb12623c7aecc1d1b228519e0dfa067cbe2cbc215e41b291
 	sha256sums = acd462c0d190620860abbd07aa158091d2b8db7083b9fb193c4e243faf9a05de
-	source_x86_64 = StemKit-x86_64-0.4.0.deb::https://github.com/danielravina/stemkit/releases/download/v0.4.0/StemKit-0.4.0-linux-amd64.deb
-	sha256sums_x86_64 = 76e1a04b4cb0f4ec7108552bf05f140b71b17210528648c7c7bff2e1566ee9f8
+	source_x86_64 = StemKit-x86_64-0.4.1.deb::https://github.com/danielravina/stemkit/releases/download/v0.4.1/StemKit-0.4.1-linux-amd64.deb
+	sha256sums_x86_64 = c62ebdc64c17c64b9faa5245c3b3456b8057ff67e3e365027355eb7161945d3a
 
 pkgname = stemkit-bin
