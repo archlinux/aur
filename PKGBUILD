@@ -2,7 +2,7 @@
 # Maintainer: alcxyz <alcxyz@users.noreply.github.com>
 
 pkgname='paperflow-bin'
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='File organizer and Paperless-ngx ingestion tool'
 url='https://github.com/alcxyz/paperflow'
@@ -13,10 +13,10 @@ conflicts=('paperflow')
 depends=('libnotify')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/alcxyz/paperflow/releases/download/v${pkgver}/paperflow_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('99a93108cfdfa8ede58e58fc869d94dd7c0d304357c6b6b9f969d18ad2484c74')
+sha256sums_aarch64=('46ebf7b0e6b6a5f39a2124e7e9a8e47fea8b742b522f7a19a90638253d1df174')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/alcxyz/paperflow/releases/download/v${pkgver}/paperflow_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('9033f73f57d4c95549d1e77e393ebf44e9dcd6e33726d863012f554fe7ea3330')
+sha256sums_x86_64=('e94559af4d89f83d99eab202bb4e02b2a686dc1718ddc2b9ebe77954128ff990')
 
 package() {
   install -Dm755 "./paperflow" "${pkgdir}/usr/bin/paperflow"
