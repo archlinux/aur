@@ -1,9 +1,12 @@
 pkgbase = obar-bin
 	pkgdesc = Lightweight native Go Wayland status bar with interactive cards, notifications, and OSD
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/vyrx-dev/obar
 	license = MIT
+	optdepends = xdg-utils: open links in the default browser
+	optdepends = ai-usagebar-bin: AI plan quota tracking in the ai module
+	optdepends = libpulse: audio change events and device lists via pactl
 	optdepends = swaybg: apply wallpapers from the wallpaper picker
 	optdepends = imagemagick: fast thumbnail caching for the wallpaper picker
 	optdepends = wireplumber: volume control and audio device switcher
@@ -18,7 +21,7 @@ pkgbase = obar-bin
 	conflicts = obar
 	provides = obar
 	arch = x86_64
-	source_x86_64 = obar-bin_0.1.0_x86_64.tar.gz::https://github.com/vyrx-dev/obar/releases/download/v0.1.0/obar_0.1.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 03fe052275a258c5fdc8c55664743822bfe8dbbeacde4a0dc134010357cd87bf
+	source_x86_64 = obar-bin_0.1.1_x86_64.tar.gz::https://github.com/vyrx-dev/obar/releases/download/v0.1.1/obar_0.1.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 53e10fe35366a591e3a65f503fe0d0887c41e8c3870b0c4cb60fdab6f39d1ebc
 	
 pkgname = obar-bin

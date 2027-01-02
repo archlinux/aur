@@ -2,7 +2,7 @@
 # Maintainer: vyrx-dev <dev@vyrx.dev>
 
 pkgname='obar-bin'
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Lightweight native Go Wayland status bar with interactive cards, notifications, and OSD'
 url='https://github.com/vyrx-dev/obar'
@@ -11,10 +11,10 @@ license=('MIT')
 provides=('obar')
 conflicts=('obar')
 depends=('freetype2' 'fontconfig' 'libxkbcommon')
-optdepends=('swaybg: apply wallpapers from the wallpaper picker' 'imagemagick: fast thumbnail caching for the wallpaper picker' 'wireplumber: volume control and audio device switcher' 'power-profiles-daemon: power mode switcher in the battery card' 'networkmanager: Wi-Fi status and network switcher' 'bluez: Bluetooth status and device switcher' 'upower: battery percentage and charging status' 'github-cli: GitHub notifications and activity module')
+optdepends=('xdg-utils: open links in the default browser' 'ai-usagebar-bin: AI plan quota tracking in the ai module' 'libpulse: audio change events and device lists via pactl' 'swaybg: apply wallpapers from the wallpaper picker' 'imagemagick: fast thumbnail caching for the wallpaper picker' 'wireplumber: volume control and audio device switcher' 'power-profiles-daemon: power mode switcher in the battery card' 'networkmanager: Wi-Fi status and network switcher' 'bluez: Bluetooth status and device switcher' 'upower: battery percentage and charging status' 'github-cli: GitHub notifications and activity module')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/vyrx-dev/obar/releases/download/v${pkgver}/obar_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('03fe052275a258c5fdc8c55664743822bfe8dbbeacde4a0dc134010357cd87bf')
+sha256sums_x86_64=('53e10fe35366a591e3a65f503fe0d0887c41e8c3870b0c4cb60fdab6f39d1ebc')
 
 package() {
   install -Dm755 "./obar" "${pkgdir}/usr/bin/obar"
