@@ -1,6 +1,6 @@
 pkgbase = tarpi
 	pkgdesc = Roleplay from the command line.
-	pkgver = 0.28.3
+	pkgver = 0.28.4
 	pkgrel = 1
 	url = https://github.com/qxb3/tarpi
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = tarpi
 	depends = glibc
 	depends = gcc-libs
 	conflicts = tarpi-bin
-	source = tarpi-0.28.3.tar.gz::https://github.com/qxb3/tarpi/archive/refs/tags/v0.28.3.tar.gz
-	sha256sums = ebaa4f7f852beeab1b091af2c2ebc3e2c641cd2d0eeaecf903ae4380a963fb33
+	source = tarpi-0.28.4.tar.gz::https://github.com/qxb3/tarpi/archive/refs/tags/v0.28.4.tar.gz
+	sha256sums = 7da8f37ad1871de2915728bf2060fd426533bf5983ce003788c767f77265714d
 
 pkgname = tarpi
