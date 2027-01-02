@@ -1,0 +1,51 @@
+pkgbase = linux-salkim-zen3-bin
+	pkgdesc = Linux Salkim kernel with AMDGPU and ntsync IOCP improvements (prebuilt for AMD Zen 3)
+	pkgver = 7.4.0
+	pkgrel = 7
+	url = https://github.com/Adiker/linux-salkim
+	arch = x86_64
+	license = GPL-2.0-only
+	noextract = linux-salkim-zen3-7.4.0-7-x86_64.pkg.tar.zst
+	noextract = linux-salkim-zen3-headers-7.4.0-7-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	options = !lto
+	source_x86_64 = https://github.com/Adiker/linux-salkim/releases/download/zen3-v7.4.0-7-35ed890f18bd9b5c/linux-salkim-zen3-7.4.0-7-x86_64.pkg.tar.zst
+	source_x86_64 = https://github.com/Adiker/linux-salkim/releases/download/zen3-v7.4.0-7-35ed890f18bd9b5c/linux-salkim-zen3-headers-7.4.0-7-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 1ee5e7dbf0500a2f436cfea00fe4cc835f5fd93978ee340882ca7b596d41fcf6
+	sha256sums_x86_64 = 6fa7d14b73f966cdfee9175d5afbba01272b89187e16b60bc76b24e78a8005ec
+
+pkgname = linux-salkim-zen3-bin
+	pkgdesc = The Linux Salkim kernel and modules with AMDGPU and ntsync IOCP improvements (prebuilt for AMD Zen 3)
+	depends = coreutils
+	depends = kmod
+	depends = initramfs
+	optdepends = wireless-regdb: to set the correct wireless channels of your country
+	optdepends = linux-firmware: firmware images needed for some devices
+	optdepends = modprobed-db: Keeps track of EVERY kernel module that has ever been probed - useful for those of us who make localmodconfig
+	optdepends = scx-scheds: to use sched-ext schedulers
+	provides = VIRTUALBOX-GUEST-MODULES
+	provides = WIREGUARD-MODULE
+	provides = KSMBD-MODULE
+	provides = NTSYNC-MODULE
+	provides = linux-salkim-zen3=7.4.0-7
+	conflicts = linux-salkim-zen3
+
+pkgname = linux-salkim-zen3-headers-bin
+	pkgdesc = Headers and scripts for building modules for the Linux Salkim kernel (prebuilt for AMD Zen 3)
+	depends = binutils
+	depends = clang
+	depends = glibc
+	depends = libelf
+	depends = libgcc
+	depends = lld
+	depends = llvm
+	depends = openssl
+	depends = pahole
+	depends = xxhash
+	depends = zlib
+	depends = zstd
+	depends = linux-salkim-zen3-bin=7.4.0-7
+	provides = LINUX-HEADERS
+	provides = linux-salkim-zen3-headers=7.4.0-7
+	conflicts = linux-salkim-zen3-headers
