@@ -1,12 +1,12 @@
 # Maintainer: Peter Justin <peter.justin@outlook.com>
 pkgname=appimage-integrator
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Integrate AppImages into the desktop"
 arch=(x86_64 aarch64)
 url="https://github.com/sh4nks/appimage-integrator"
 license=(MIT)
-depends=(gcc-libs glibc qt6-base qt6-declarative)
+depends=(glibc libgcc libstdc++ qt6-base qt6-declarative)
 makedepends=(cargo)
 optdepends=(
   'libnotify: desktop notifications for available updates'

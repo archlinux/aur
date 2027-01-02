@@ -1,14 +1,15 @@
 pkgbase = appimage-integrator
 	pkgdesc = Integrate AppImages into the desktop
 	pkgver = 0.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sh4nks/appimage-integrator
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
-	depends = gcc-libs
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = qt6-base
 	depends = qt6-declarative
 	optdepends = libnotify: desktop notifications for available updates
