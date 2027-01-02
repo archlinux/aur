@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=sower-bin
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Cross-platform transparent proxy"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/sower-p
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/sower-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/sower-linux-arm64.tar.gz")
 sha256sums=('815ce12a7b01d1634356e74d364e57c24434dc270f2f837332dafd9c3e9ed3d5')
-sha256sums_x86_64=('6a114c045c22197cb669a4309848d5aa73d7850f3c427571d4790b4af95c409c')
-sha256sums_aarch64=('66d9b98aab4828fe793db66ab50d1eafd3de1444859e19afde5aa827118c17f0')
+sha256sums_x86_64=('54937ae6bd2bccbf5c70fde9e39a901b17482ccbd2a245c66984859a01feae0d')
+sha256sums_aarch64=('8a84fdd2a76c19f188de4c82ee450d6d61752f55e2d7a841f445dfcd37eca87b')
 
 package() {
   install -Dm755 "sower" "${pkgdir}/usr/bin/sower"
