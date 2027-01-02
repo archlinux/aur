@@ -1,0 +1,37 @@
+# For kubidm-unixd-clients and kubidm-unixd-clients-bin. It only prints: the PAM and NSS
+# configuration belongs to the administrator.
+_book=https://pando85.github.io/kubidm/master/integrations/pam_and_nsswitch.html
+
+_saved_configuration() {
+    local file
+    for file in /etc/kanidm/unixd /etc/kanidm/config; do
+        if [[ -e "$file.pacsave" && ! -e "$file" ]]; then
+            echo "==> pacman saved $file as $file.pacsave, and this host still uses it. Move it back:"
+            echo "      mv $file.pacsave $file"
+        fi
+    done
+}
+
+post_install() {
+    echo "==> This package changes no PAM or nsswitch file, and starts nothing. Follow:"
+    echo "      $_book#arch-linux"
+    _saved_configuration
+}
+
+post_upgrade() {
+    echo "==> Restart the daemons now. They talk to the PAM and NSS modules, which changed too:"
+    echo "      systemctl restart kubidm-unixd"
+}
+
+post_remove() {
+    # Made by our tmpfiles entry. The daemon of upstream Kanidm can't start while it is there.
+    if [[ "$(readlink /run/kanidm-unixd)" == /run/kubidm-unixd ]]; then
+        rm -f /run/kanidm-unixd
+    fi
+}
+
+pre_remove() {
+    echo "==> If you remove this for good, put the whole PAM file and nsswitch.conf back first. Don't delete"
+    echo "    single lines of the PAM file:"
+    echo "      $_book#undo-it-on-arch-linux"
+}
