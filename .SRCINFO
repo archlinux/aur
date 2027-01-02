@@ -1,7 +1,7 @@
 pkgbase = rutawave-qt-bin
 	pkgdesc = Native Qt client for YouTube Music with a Plasma widget (prebuilt)
 	pkgver = 0.0.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/NoJustify/ruta-wave-qt
 	arch = x86_64
 	license = MIT
@@ -19,10 +19,10 @@ pkgbase = rutawave-qt-bin
 	optdepends = plasma-workspace: the Plasma widget
 	provides = rutawave-qt=0.0.7
 	conflicts = rutawave-qt
-	noextract = rutawave-qt-0.0.7-1-x86_64.pkg.tar.zst
+	noextract = rutawave-qt-0.0.7-2-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/NoJustify/ruta-wave-qt/releases/download/v0.0.7/rutawave-qt-0.0.7-1-x86_64.pkg.tar.zst
-	sha256sums = 649532167aa541c1cb21b8cc987b60d8e76e1af92f802ae9e913197ba41f6e76
+	source = https://github.com/NoJustify/ruta-wave-qt/releases/download/v0.0.7-2/rutawave-qt-0.0.7-2-x86_64.pkg.tar.zst
+	sha256sums = c96e293b5c0742c62299b7cc2bab35ed33908a88ee32951016b1e7f14cf10429
 
 pkgname = rutawave-qt-bin

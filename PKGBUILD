@@ -1,8 +1,10 @@
-# The AUR package with the binary of the release. A release fills in pkgver and sha256sums and pushes it (see the aur job in build.yml).
+# The AUR package with the binary of the release. A release fills in the numbers and sha256sums and pushes it (see the aur job in build.yml).
 # Maintainer: Bohdan Shtoiko <nojustify.dev@gmail.com>
 pkgname=rutawave-qt-bin
+# _release is the number of the release with its build: 0.0.7-1 has the tag v0.0.7, 0.0.7-2 the tag v0.0.7-2.
+_release=0.0.7-2
 pkgver=0.0.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Native Qt client for YouTube Music with a Plasma widget (prebuilt)'
 arch=(x86_64)
 url='https://github.com/NoJustify/ruta-wave-qt'
@@ -13,11 +15,11 @@ optdepends=('chromium: signing in; Chrome, Brave, Edge or Vivaldi work too'
 provides=("rutawave-qt=$pkgver")
 conflicts=(rutawave-qt)
 options=(!strip !debug)
-source=("$url/releases/download/v$pkgver/rutawave-qt-$pkgver-1-x86_64.pkg.tar.zst")
-noextract=("rutawave-qt-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('649532167aa541c1cb21b8cc987b60d8e76e1af92f802ae9e913197ba41f6e76')
+source=("$url/releases/download/v${_release%-1}/rutawave-qt-$_release-x86_64.pkg.tar.zst")
+noextract=("rutawave-qt-$_release-x86_64.pkg.tar.zst")
+sha256sums=('c96e293b5c0742c62299b7cc2bab35ed33908a88ee32951016b1e7f14cf10429')
 
 package() {
-  bsdtar -xf "rutawave-qt-$pkgver-1-x86_64.pkg.tar.zst" -C "$pkgdir" usr
+  bsdtar -xf "rutawave-qt-$_release-x86_64.pkg.tar.zst" -C "$pkgdir" usr
   mv "$pkgdir/usr/share/licenses/rutawave-qt" "$pkgdir/usr/share/licenses/$pkgname"
 }
