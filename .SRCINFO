@@ -1,7 +1,7 @@
 pkgbase = iriunwebcam-bin
 	pkgdesc = Use your phone's camera as a wireless webcam in your PC
-	pkgver = 2.9.3
-	pkgrel = 2
+	pkgver = 2.9.4
+	pkgrel = 1
 	url = https://iriun.com/
 	arch = x86_64
 	license = LicenseRef-Iriun
@@ -10,9 +10,9 @@ pkgbase = iriunwebcam-bin
 	conflicts = iriunwebcam
 	options = !emptydirs
 	options = !debug
-	source = iriunwebcam-2.9.3.deb::http://iriun.gitlab.io/iriunwebcam-2.9.3.deb
+	source = iriunwebcam-2.9.4.deb::http://iriun.gitlab.io/iriunwebcam-2.9.4.deb
 	source = LICENSE.iriun.txt
-	sha256sums = 3635363ec642788aca1e5a3fd45ee978ab6f69ac0a0d2ab5d68ae11bc4a80cc9
+	sha256sums = 5f948d7802a5620fcc03ca2d11b7ce2218dd4bff1d9968caf1579b981a5fb361
 	sha256sums = eb2ba875d0b419ab7d6327a933d619d1b9eed51f89d49e55ed789bf8f37f75be
 
 pkgname = iriunwebcam-bin
