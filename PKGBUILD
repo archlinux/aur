@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=nutriterm-bin
-pkgver=1.0.1 # renovate: datasource=github-releases depName=Nutriterm/nutriterm
+pkgver=1.0.2 # renovate: datasource=github-releases depName=Nutriterm/nutriterm
 pkgrel=1
 pkgdesc="A terminal-based TUI calorie and nutrition tracker"
 arch=('x86_64')
@@ -22,4 +22,4 @@ package() {
         THIRD_PARTY_LICENSES.txt RUST-COPYRIGHT.html
 }
 
-sha256sums_x86_64=('afdd7f9a5559c88cdc41a5c7747ca2931beeb95d65cec58b97a6b68a15edb135')
+sha256sums_x86_64=('2aa4922145a4e826c81fca9395dcab92ac9bc7ccd00138437d7fda1fc56bd64d')
