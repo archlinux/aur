@@ -1,6 +1,6 @@
 pkgbase = quill-bin
-	pkgdesc = Fast, keyboard-driven terminal email client with conversations, a unified inbox and a real address book (prebuilt binary)
-	pkgver = 0.1.0
+	pkgdesc = Fast, keyboard-driven terminal email client with multi-account support, conversations and a real address book (prebuilt binary)
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/samibr/quill
 	install = quill-bin.install
@@ -12,11 +12,11 @@ pkgbase = quill-bin
 	depends = zlib
 	depends = brotli
 	depends = zstd
-	provides = quill=0.1.0
+	provides = quill=0.1.1
 	conflicts = quill
 	options = !strip
 	options = !debug
-	source = quill-0.1.0-x86_64-linux.tar.gz::https://github.com/samibr/quill/releases/download/v0.1.0/quill-0.1.0-x86_64-linux.tar.gz
-	sha256sums = 4b89bc7b81b136d8d1e3d5dd65ffdfeb3ed877cbdc4ec815fab17c7c641d06b5
+	source = quill-0.1.1-x86_64-linux.tar.gz::https://github.com/samibr/quill/releases/download/v0.1.1/quill-0.1.1-x86_64-linux.tar.gz
+	sha256sums = 39a8a118a2959ef4f0830e01bf7eafab75cff8c8f592704cbadbb7bb03166b89
 
 pkgname = quill-bin

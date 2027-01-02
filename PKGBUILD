@@ -9,9 +9,9 @@ _pkgname=quill
 _upstream="https://github.com/samibr/quill"
 
 pkgname=quill-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
-pkgdesc="Fast, keyboard-driven terminal email client with conversations, a unified inbox and a real address book (prebuilt binary)"
+pkgdesc="Fast, keyboard-driven terminal email client with multi-account support, conversations and a real address book (prebuilt binary)"
 arch=('x86_64')
 url="$_upstream"
 license=('MIT')
@@ -23,7 +23,7 @@ options=('!strip' '!debug')
 
 _asset="quill-$pkgver-x86_64-linux.tar.gz"
 source=("$_asset::$_upstream/releases/download/v$pkgver/$_asset")
-sha256sums=('4b89bc7b81b136d8d1e3d5dd65ffdfeb3ed877cbdc4ec815fab17c7c641d06b5')
+sha256sums=('39a8a118a2959ef4f0830e01bf7eafab75cff8c8f592704cbadbb7bb03166b89')
 
 package() {
   cd "$srcdir/quill-$pkgver-x86_64-linux"
