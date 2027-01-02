@@ -5,7 +5,7 @@
 
 pkgname=metrolist-desktop-nightly-bin
 epoch=1
-pkgver=14.2.1.r457.g2b1dee2
+pkgver=14.2.1.r478.g5d18948
 pkgrel=1
 pkgdesc="YouTube Music client for desktop (Nightly)"
 arch=('x86_64')
