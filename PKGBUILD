@@ -4,7 +4,7 @@
 : "${USE_SYSTEMD:=1}"
 
 pkgname=sonic-system-stats
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='A plugin based system monitoring daemon'
 arch=('x86_64')
@@ -34,7 +34,7 @@ provides=('ksystemstats')
 conflicts=('ksystemstats')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('e627e2242ad46659f4cb776c55f8ec59d6a1af3103dc8b210ac9eb1abe01833c')
+sha256sums=('e3d14867a9568638a6909b9d3e9ce554b311ef5af80b1e5102ce2c505def0213')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
