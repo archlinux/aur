@@ -1,7 +1,7 @@
 pkgbase = python-apache-tvm-ffi
 	pkgdesc = TVM Foreign Function Interface - core bindings for Apache TVM
 	pkgver = 0.1.16
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/apache/tvm-ffi
 	arch = x86_64
 	license = Apache-2.0

@@ -4,7 +4,7 @@ pkgname=python-apache-tvm-ffi
 _pkgname=tvm-ffi
 pkgver=0.1.16
 _srcver=${pkgver/.post/-post}
-pkgrel=1
+pkgrel=2
 pkgdesc="TVM Foreign Function Interface - core bindings for Apache TVM"
 arch=('x86_64')
 url="https://github.com/apache/tvm-ffi"
@@ -65,6 +65,27 @@ prepare() {
     # The upstream C++ suite fetches GoogleTest during configuration.
     # Use Arch's packaged copy so check() stays fully offline.
     patch -Np1 -i "$srcdir/use-system-gtest.patch"
+
+    # NumPy 2.6 scalars implement DLPack. Dispatch numeric scalars before
+    # probing tensor protocols, while keeping zero-dimensional arrays as tensors.
+    patch -Np1 <<'PATCH'
+--- a/python/tvm_ffi/cython/function.pxi
++++ b/python/tvm_ffi/cython/function.pxi
+@@ -841,6 +841,13 @@
+         out.func = TVMFFIPyArgSetterFFIObjectProtocol_
+         return 0
++    if numpy is not None and isinstance(arg, numpy.generic):
++        if isinstance(arg, Integral):
++            out.func = TVMFFIPyArgSetterIntegral_
++            return 0
++        if isinstance(arg, Real):
++            out.func = TVMFFIPyArgSetterReal_
++            return 0
+     if os.environ.get("TVM_FFI_SKIP_DLPACK_C_EXCHANGE_API", "0") != "1":
+         # Check for DLPackExchangeAPI struct (new approach)
+         # This is checked on the CLASS, not the instance
+         if hasattr(arg_class, "__dlpack_c_exchange_api__"):
+PATCH
 }
 
 build() {
