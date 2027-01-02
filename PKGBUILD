@@ -29,7 +29,7 @@ _supported_linux=
 #	linux vanilla could be called "pkgname=linux-vanilla  ;provides=(linux)"
 
 # official release . commit pull stepping . patching stepping
-pkgver=3.10.19.7
+pkgver=3.10.19.8
 # do not flag out-of-date unless it is incompatible with latest kernel version, or an important upstream commit as been pushed
 
 # increase pkgrel as you customize this package, 0 worked well so far (should be 1 officially)
@@ -132,9 +132,11 @@ package_scst-dkms() {
   install -Dm755 smart-build "${pkgdir}"/usr/lib/${pkgname}/smart-build
   install -Dm755 clean-build "${pkgdir}"/usr/lib/${pkgname}/clean-build
   # set script's /var/path names
-  sed -i "s/@_PKGPATH@/${pkgname}/ ;s/@_PKGVER@/${_scstver}/" "${pkgdir}"/usr/lib/${pkgname}/{smart,clean}-build
+  sed -i "s/@_PKGPATH@/${pkgname}/ ;s/@_PKGVER@/${pkgver}/" "${pkgdir}"/usr/lib/${pkgname}/{smart,clean}-build
 
-  dkmsdir="${pkgdir}"/usr/src/${pkgname%-*}-modules-${_scstver}
+  # ${pkgname%-*} = ${_pkgbase} here
+        dkmsprefix="/usr/src/${pkgname%-*}-modules-${_scstver}"
+  dkmsdir="${pkgdir}${dkmsprefix}"
   # Copy dkms.conf
   install -Dm644 dkms-scst.conf "${dkmsdir}"/dkms.conf
   ln -s "/usr/lib/${pkgname}/smart-build" "${dkmsdir}"/smart-build
@@ -158,6 +160,9 @@ package_scst-dkms() {
   cp -r ${_pkgbase}/scst/include "${dkmsdir}"/
   cp -r ${_pkgbase}/scst/src/* "${dkmsdir}"/
   cp ${_pkgbase}/scst/README "${dkmsdir}"/
+
+  # create through releases stable link to scst-dkms base srource directory
+  ln -s "${dkmsprefix}" "${pkgdir}"/usr/src/${pkgname%-*}-modules-${pkgver}
 }
 
 package_scst-local-dkms() {
@@ -184,7 +189,7 @@ package_scst-local-dkms() {
   # Copy source files (including Makefile)
   find -H ${_pkgbase}/scst_local -mindepth 1 -maxdepth 1 -type f -exec cp {} "${dkmsdir}"/ \;
   # Use scst-dkms base source directory
-  ln -s "/usr/src/$_pkgbase-modules-${_scstver}/" "${dkmsdir}"/scst
+  ln -s "/usr/src/$_pkgbase-modules-${pkgver}/" "${dkmsdir}"/scst
 }
 
 package_scst-fc-dkms() {
@@ -211,7 +216,7 @@ package_scst-fc-dkms() {
   # Copy source files (including Makefile)
   find -H ${_pkgbase}/fcst -mindepth 1 -maxdepth 1 -type f -exec cp {} "${dkmsdir}"/ \;
   # Use scst-dkms base source directory
-  ln -s "/usr/src/$_pkgbase-modules-${_scstver}/" "${dkmsdir}"/scst
+  ln -s "/usr/src/$_pkgbase-modules-${pkgver}/" "${dkmsdir}"/scst
 }
 
 package_scst-rdma-dkms() {
@@ -245,7 +250,7 @@ package_scst-rdma-dkms() {
   cp ${_pkgbase}/srpt/README "${dkmsdir}"/
   cp ${_pkgbase}/srpt/LICENSE "${dkmsdir}"/
   # Use scst-dkms base source directory
-  ln -s "/usr/src/$_pkgbase-modules-${_scstver}/" "${dkmsdir}"/scst
+  ln -s "/usr/src/$_pkgbase-modules-${pkgver}/" "${dkmsdir}"/scst
 }
 
 package_scst-qla2x-dkms() {
@@ -281,7 +286,7 @@ package_scst-qla2x-dkms() {
   #rm "${dkmsdir}"/generate-in-tree-patches
   rm "${dkmsdir}"/Makefile_in-tree
   # Use scst-dkms base source directory
-  ln -s "/usr/src/$_pkgbase-modules-${_scstver}/" "${dkmsdir}"/scst
+  ln -s "/usr/src/$_pkgbase-modules-${pkgver}/" "${dkmsdir}"/scst
 }
 
 
@@ -332,7 +337,7 @@ package_scst-iscsi-dkms() {
   cp ${_pkgbase}/iscsi-scst/README "${dkmsdir}"/
   cp ${_pkgbase}/iscsi-scst/README.iser "${dkmsdir}"/
   # Use scst-dkms base source directory
-  ln -s "/usr/src/$_pkgbase-modules-${_scstver}/" "${dkmsdir}"/scst
+  ln -s "/usr/src/$_pkgbase-modules-${pkgver}/" "${dkmsdir}"/scst
 
   ## compile iscsi-scst daemon
   # remove obsolete code path

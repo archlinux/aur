@@ -1,6 +1,6 @@
 pkgbase = scst-dkms
 	pkgdesc = Generic SCSI Target Subsystem For Linux
-	pkgver = 3.10.19.7
+	pkgver = 3.10.19.8
 	pkgrel = 0
 	url = https://github.com/SCST-project/scst
 	arch = x86_64
@@ -34,52 +34,52 @@ pkgname = scst-dkms
 	pkgdesc = Generic SCSI Target Subsystem For Linux (SCST) kernel modules (dkms)
 	license = GPL-2.0-only
 	depends = dkms
-	provides = scst=3.10.19.7
+	provides = scst=3.10.19.8
 	conflicts = scst
 
 pkgname = scst-local-dkms
 	pkgdesc = SCST local target support kernel module (dkms)
 	license = GPL-2.0-or-later
-	depends = scst-dkms=3.10.19.7
+	depends = scst-dkms=3.10.19.8
 	depends = dkms
-	provides = scst-local=3.10.19.7
+	provides = scst-local=3.10.19.8
 	conflicts = scst-local
 
 pkgname = scst-fc-dkms
 	pkgdesc = SCST fibre-channel target support kernel module (dkms)
 	license = GPL-2.0-only
-	depends = scst-dkms=3.10.19.7
+	depends = scst-dkms=3.10.19.8
 	depends = dkms
-	provides = scst-fc=3.10.19.7
+	provides = scst-fc=3.10.19.8
 	conflicts = scst-fc
 
 pkgname = scst-iscsi-dkms
 	pkgdesc = SCST iscsi/iser target support kernel modules (dkms) and daemon
 	license = GPL-2.0-only
-	depends = scst-dkms=3.10.19.7
+	depends = scst-dkms=3.10.19.8
 	depends = dkms
-	provides = scst-iscsi=3.10.19.7
+	provides = scst-iscsi=3.10.19.8
 	conflicts = scst-iscsi
 
 pkgname = scst-rdma-dkms
 	pkgdesc = SCST rdma srp target support kernel module (dkms)
 	license = GPL-2.0-only
-	depends = scst-dkms=3.10.19.7
+	depends = scst-dkms=3.10.19.8
 	depends = dkms
-	provides = scst-rdma=3.10.19.7
+	provides = scst-rdma=3.10.19.8
 	conflicts = scst-rdma
 
 pkgname = scst-qla2x-dkms
 	pkgdesc = SCST qla2x00 appliance target support kernel modules (dkms)
 	license = GPL-2.0-only
-	depends = scst-dkms=3.10.19.7
+	depends = scst-dkms=3.10.19.8
 	depends = dkms
-	provides = scst-qla2x=3.10.19.7
+	provides = scst-qla2x=3.10.19.8
 	conflicts = scst-qla2x
 
 pkgname = scst-admin-util
 	pkgdesc = SCST scstadmin administration utility
 	license = GPL-2.0-only
-	depends = scst=3.10.19.7
+	depends = scst=3.10.19.8
 	depends = perl
 	conflicts = scst-admin-util
