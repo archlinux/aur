@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=openasr-bin
-pkgver=0.2.10
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Local-first speech-to-text with no cloud or telemetry"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/openasr-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/openasr-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('e78d3565a98021c20407c42d08b11ce083556b682a0e24f5621c792df9619908')
-sha256sums_aarch64=('6c0533f1fb0cd646b84ffdc9c24b628eb8d77ea3dc33c257eb7414c7cf9bcec1')
+sha256sums_x86_64=('ebaeb1fa119fe1b367e5f10b9b075d5e60f9fe83ba06751ea57978a5edfdb726')
+sha256sums_aarch64=('3986bb4131763788bad15393e387d6ccaab973a1f246cf9fab5def56339d8ea9')
 
 package() {
   local _dir
