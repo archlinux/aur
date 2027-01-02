@@ -4,8 +4,8 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-file-search-ui
-pkgver=6.8.0
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='A dedicated search application for SonicDE'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-file-search-ui'
@@ -16,21 +16,19 @@ depends=(
 	'qt6-base'
 	'qt6-declarative'
 	'sonic-frameworks-core-addons'
+	'sonic-frameworks-internationalization'
 	'sonic-frameworks-quick-ui'
 	'sonic-frameworks-runner'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-svg'
 	'sonic-interface-libraries'
 )
-makedepends=(
-	'sonic-frameworks-cmake-modules'
-	'sonic-frameworks-doctools'
-)
+makedepends=('sonic-frameworks-cmake-modules')
 provides=('milou')
 conflicts=('milou')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7d9fd9d3fadddb62c56e1938dadf4522fc129a43d50963e7afb7a5f5df9ca9ab')
+sha256sums=('9aa7d197ea37a4af05f84a9d40d0b04af6bfe686cf878ec514ef351156cc0738')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
