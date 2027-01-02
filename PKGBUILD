@@ -4,7 +4,7 @@
 # Contributor: neilotoole <neilotoole@apache.org>
 
 pkgname='sq-bin'
-pkgver=0.63.0
+pkgver=0.63.1
 pkgrel=1
 pkgdesc='sq data wrangler'
 url='https://sq.io'
@@ -14,10 +14,10 @@ provides=('sq')
 conflicts=('sq')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/neilotoole/sq/releases/download/v${pkgver}/sq-${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('6f0476e66a9fadc5d7fde3e3f47631e61b53a2e940457cb1ccec6f634bddff12')
+sha256sums_aarch64=('92ecfde82aef26526cc49ee75980f9a46bc01cdad37ba9a7d8a2b45f3c08bbb7')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/neilotoole/sq/releases/download/v${pkgver}/sq-${pkgver}-linux-amd64.tar.gz")
-sha256sums_x86_64=('e100db70182fae706ffecfdfe89729ecb559de855535e303cdb4c78aba1537ea')
+sha256sums_x86_64=('08d45100255c7bab18e4ca5baef926cde7ffc2b6da081198aeb85e92ba3325fc')
 
 package() {
   # bin
