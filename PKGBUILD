@@ -3,7 +3,7 @@
 # release (pkgver + checksums refreshed, then pushed to the AUR). It installs
 # the official prebuilt, statically linked musl binary from GitHub Releases.
 pkgname=kache-bin
-pkgver=2.6.1
+pkgver=2.7.0
 pkgrel=1
 pkgdesc='Content-addressed zero-copy build cache for Rust, C/C++ and more (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ provides=('kache')
 conflicts=('kache')
 source_x86_64=("kache-$pkgver-x86_64.tar.gz::https://github.com/kunobi-ninja/kache/releases/download/v$pkgver/kache-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("kache-$pkgver-aarch64.tar.gz::https://github.com/kunobi-ninja/kache/releases/download/v$pkgver/kache-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('3a7632357b7eaa6f470bd6ed157cab92be81681c56999d5a966d721c390a9e03')
-sha256sums_aarch64=('7ca3eb864b2ae61a72d4ee1067c512002d77380300b14360d3bd8b942a9e63bd')
+sha256sums_x86_64=('767148653d9562090e9eb564f09e606b361c3f8d23ab7c751350c7700e100af2')
+sha256sums_aarch64=('723e9e5ca6f91ea4c33b9e688542acb363960235cf3992a71349fcdac401a3a1')
 
 package() {
   cd "$srcdir"
