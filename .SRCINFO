@@ -1,9 +1,10 @@
 pkgbase = coderview-bin
 	pkgdesc = Desktop coding assistant with private screen capture and bring-your-own-key AI
-	pkgver = 1.4.1
+	pkgver = 1.4.3
 	pkgrel = 1
 	url = https://coderview.app
 	arch = x86_64
+	arch = aarch64
 	license = LicenseRef-Proprietary
 	depends = alsa-lib
 	depends = at-spi2-core
@@ -38,7 +39,9 @@ pkgbase = coderview-bin
 	conflicts = coderview
 	options = !strip
 	options = !debug
-	source = CoderView-1.4.1-linux-x64.deb::https://coderview.app/download/v1.4.1/linux-x64-deb
-	sha256sums = 4e69bed0e732dca5cb76271cff99f070b71188f349e2708b5f725b6770aeedd3
+	source_x86_64 = CoderView-1.4.3-linux-x64.deb::https://coderview.app/download/v1.4.3/linux-x64-deb
+	sha256sums_x86_64 = 4d131a493ae132cec548280da18b892ddf5b6b1c95ae41cf61bab7c188757043
+	source_aarch64 = CoderView-1.4.3-linux-arm64.deb::https://coderview.app/download/v1.4.3/linux-arm64-deb
+	sha256sums_aarch64 = d6dc453f658cc996706978f85199589706cbbfcec32b105a5fab31e47ceacd76
 
 pkgname = coderview-bin
