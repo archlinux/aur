@@ -1,6 +1,6 @@
 pkgbase = flowrs-bin
 	pkgdesc = TUI for Apache Airflow
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/jvanbuel/flowrs
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = flowrs-bin
 	provides = flowrs
 	conflicts = flowrs
 	options = !debug
-	source_x86_64 = flowrs-bin-0.20.0-x86_64.tar.xz::https://github.com/jvanbuel/flowrs/releases/download/flowrs-tui-v0.20.0/flowrs-tui-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 01484c035f58ba877f3d71bca390493406836b19d9a7a142c4cc347a2f3255ac
+	source_x86_64 = flowrs-bin-0.21.0-x86_64.tar.xz::https://github.com/jvanbuel/flowrs/releases/download/flowrs-tui-v0.21.0/flowrs-tui-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 7565cd35a947cf36ba9a64a9ef68e8f3f2295b82e14d0d5d82ec984680a5dbce
 
 pkgname = flowrs-bin
