@@ -1,5 +1,7 @@
+# Maintainer: noraj <printf %s 'YWxleGFuZHJlLnphbm5pQGV1cm9wZS5jb20='|base64 -d>
+
 pkgname=sdns
-pkgver=1.9.2
+pkgver=1.9.4
 pkgrel=1
 pkgdesc='Recursive DNS resolver server with DNSSEC support, focused on preserving privacy.'
 arch=('x86_64')
@@ -10,7 +12,7 @@ makedepends=('go')
 provides=("$pkgname")
 conflicts=("$pkgname-git" "$pkgname-bin")
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=('0d0ffeee3817005fc10dfbe33a62e1505eb31850fea94d690727365dbc575491a13363b7d856dfbacb13249a2a2e4c4652b3c8b6cfe346f1383d331be0721635')
+sha512sums=('79b4ae3a5f8578dc8de263d1bca449a2ebb8cf4ca9608c4f1e1db819ec225cb7ca7a611cdb7f71f96243b8fae297d4e41aac09c5ad912673a08dffbacc287dfd')
 
 build() {
   cd "$pkgname-$pkgver"
