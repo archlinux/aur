@@ -1,10 +1,11 @@
 pkgbase = eez-studio-bin
 	pkgdesc = Cross-platform low-code GUI and automation (Prebuilt binary)
-	pkgver = 0.29.0
+	pkgver = 0.30.1
 	pkgrel = 1
 	url = https://github.com/eez-open/studio
 	arch = x86_64
 	license = GPL-3.0-only
+	makedepends = rpm-tools
 	depends = nss
 	depends = atkmm
 	depends = cups
@@ -13,7 +14,7 @@ pkgbase = eez-studio-bin
 	depends = python
 	conflicts = eez-studio-appimage
 	options = !strip
-	source = https://github.com/eez-open/studio/releases/download/v0.29.0/eezstudio-0.29.0.x86_64.rpm
-	sha256sums = 20e7f0bad7aa0aff434fb90b6c8d43a4943de43669616d21eb3ee93136034e4f
+	source = https://github.com/eez-open/studio/releases/download/v0.30.1/eezstudio-0.30.1.x86_64.rpm
+	sha256sums = c1033a8168ad6483d4a5ee75c1d90e9e4a71e7c141254650803849cb0f5d314b
 
 pkgname = eez-studio-bin
