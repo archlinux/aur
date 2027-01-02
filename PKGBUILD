@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-background
-pkgver=0.4.29
+pkgver=0.4.30
 pkgrel=1
 pkgdesc='Run long commands in the background and wake the Pi coding agent when they finish'
 arch=('any')
@@ -14,7 +14,7 @@ _piname=pi-background
 _npmname=pi-background
 
 source=("${_npmname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${pkgver}.tgz")
-sha256sums=('c4069dfdfbaaeb11b0f914dffa3a5aad30c7a7ac57630be724e3b2cee1470f3d')
+sha256sums=('7da17ab61b3de80782eabc19356b46e326b76498a0dbd492136df291e2e8e2a2')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'
