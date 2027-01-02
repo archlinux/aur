@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Live performance for Android apps, in your terminal and your CI"
 
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('494f8dd0317f470ed77b8a61d770bd25c7e450143c7e1d0b33bf6ab015c4380e')
-sha256sums_aarch64=('dea81cf8015aca53cb2ea62d0894b0ca529cd1c9bd33b410fc68800192ef977d')
+sha256sums_x86_64=('ec9dae586996f989657ab532b0e18ee621ee149cd8b1521c143bcb3df963bf2a')
+sha256sums_aarch64=('9a9da7f3e876d770a89b0ec6d6efb502e66e430b5d997d14a9712ab38ea39f32')
 
 
 case ${CARCH} in
