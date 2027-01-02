@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-progress-ui
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Widgets for tracking KJob instances'
 arch=('x86_64')
@@ -35,7 +35,7 @@ provides=('kjobwidgets')
 conflicts=('kjobwidgets')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('82a2d7957583ff741963d646caf7be7b89eae74bfa9a8bf7a3bef9e65e2fcac4')
+sha256sums=('feeb5b1d0c637e0e34bd6311f1ec99cdf561f42ac01d54e9605f2b7bf5a0d662')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
