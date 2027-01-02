@@ -1,6 +1,6 @@
 pkgbase = arkha-bin
 	pkgdesc = A fast graphical file manager (prebuilt binary)
-	pkgver = 1.3.1
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/dekart811/arkha
 	arch = x86_64
@@ -18,6 +18,7 @@ pkgbase = arkha-bin
 	optdepends = bubblewrap: thumbnailers in a sandbox (recommended)
 	optdepends = ffmpegthumbnailer: video thumbnails
 	optdepends = ffmpeg: video thumbnails without ffmpegthumbnailer
+	optdepends = xdg-desktop-portal: file dialogs for other programs
 	optdepends = mediainfo: the Media Info tab in Properties
 	optdepends = gvfs-mtp: phones and media players over MTP
 	optdepends = gvfs-gphoto2: cameras
@@ -30,7 +31,7 @@ pkgbase = arkha-bin
 	provides = arkha
 	conflicts = arkha
 	options = !debug
-	source_x86_64 = https://github.com/dekart811/arkha/releases/download/v1.3.1/arkha-1.3.1-x86_64.tar.gz
-	sha256sums_x86_64 = 935ffb9017a1b83ac5ad06b2b04837629c1c32f462736bb3c4070590ee78d170
+	source_x86_64 = https://github.com/dekart811/arkha/releases/download/v1.4.0/arkha-1.4.0-x86_64.tar.gz
+	sha256sums_x86_64 = ac68ee98129f28567e06d16a39d8d044aaa04f585523f962f6dffa656d57b862
 
 pkgname = arkha-bin
