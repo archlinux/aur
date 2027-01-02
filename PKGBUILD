@@ -9,7 +9,7 @@ pkgname=(
 	'sonic-oxygen-cursors'
 )
 pkgdesc='SonicDE Oxygen style'
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-oxygen'
@@ -42,7 +42,7 @@ provides=('oxygen')
 conflicts=('oxygen')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('e90f4020e7247d2d12774b795fe6cdcd0ee6c58ec44745f54fa950da26a140b7')
+sha256sums=('8fc898b8304448d4b13f0109a022dee4bc4de39acf1ac7eeb85efb67e2f40792')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
