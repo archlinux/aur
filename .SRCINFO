@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-keybind
 	pkgdesc = Add support for global workspace shortcuts
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-keybind
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = sonic-frameworks-keybind
 	depends = qt6-base
 	provides = kglobalaccel
 	conflicts = kglobalaccel
-	source = sonic-frameworks-keybind-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-keybind/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = e72b6843ec8661a1694f7868077d658dbfb5a7890c52482a8c2d99094da6e148
+	source = sonic-frameworks-keybind-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-keybind/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 0e2c8add99cbd8a1fa914acf796a6a1f93ec7d034f26a459ffb81a86f0147733
 
 pkgname = sonic-frameworks-keybind

@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-keybind
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Add support for global workspace shortcuts'
 arch=('x86_64')
@@ -27,7 +27,7 @@ provides=('kglobalaccel')
 conflicts=('kglobalaccel')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('e72b6843ec8661a1694f7868077d658dbfb5a7890c52482a8c2d99094da6e148')
+sha256sums=('0e2c8add99cbd8a1fa914acf796a6a1f93ec7d034f26a459ffb81a86f0147733')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
