@@ -1,8 +1,8 @@
 pkgbase = simple-notes-desktop-bin
 	pkgdesc = Cross-platform note-taking app with WebDAV sync, built with Tauri
-	pkgver = 0.18.1
+	pkgver = 0.18.2
 	pkgrel = 1
-	url = https://github.com/inventory69/simple-notes-desktop
+	url = https://github.com/notedav/notedav-desktop
 	arch = x86_64
 	license = AGPL-3.0-only
 	depends = webkit2gtk-4.1
@@ -14,9 +14,9 @@ pkgbase = simple-notes-desktop-bin
 	conflicts = simple-notes-desktop
 	conflicts = simple-notes-desktop-git
 	options = !strip
-	source = simple-notes-desktop-bin-0.18.1.deb::https://github.com/inventory69/simple-notes-desktop/releases/download/v0.18.1/Simple.Notes.Desktop_0.18.1_amd64.deb
+	source = simple-notes-desktop-bin-0.18.2.deb::https://github.com/notedav/notedav-desktop/releases/download/v0.18.2/Simple.Notes.Desktop_0.18.2_amd64.deb
 	source = LICENSE
-	sha256sums = 9f29625986eedc7a6dbfcadd50c473a3421d7197b5687ad5a639c81e2a2bde17
+	sha256sums = 852af58aafd4cfae1f191a49dd6a27db9b781ad3752ad771febab6b5b44713ad
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 
 pkgname = simple-notes-desktop-bin
