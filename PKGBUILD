@@ -5,7 +5,7 @@
 # Contributor: schuay <jakob.gruber@gmail.com>
 
 pkgname=sonic-ssh-password-prompt
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='ssh-add helper that uses the Sonic keyring and kpassworddialog'
 url='https://github.com/Sonic-DE/sonic-ssh-password-prompt'
@@ -33,7 +33,7 @@ conflicts=('ksshaskpass')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
 install=$pkgname.install
-sha256sums=('5b0ab24ae6a44f4d2622c1f77a873f0ecb0e2b9bb83d8a69df78ad227807c8c4')
+sha256sums=('318749cb1644b05f56186db6e22dac27c2040e6883a27a51ffbe4b9c099b5020')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
