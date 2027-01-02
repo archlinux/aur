@@ -1,11 +1,12 @@
 pkgbase = httpdirfs-git
 	pkgdesc = A filesystem which allows you to mount HTTP directory listings
-	pkgver = r603.b274dd8
+	pkgver = r937.6e274c6
 	pkgrel = 1
 	url = https://github.com/fangfufu/httpdirfs
 	arch = x86_64
 	arch = aarch64
 	license = GPL
+	makedepends = git
 	makedepends = meson
 	makedepends = help2man
 	makedepends = doxygen
@@ -19,6 +20,8 @@ pkgbase = httpdirfs-git
 	provides = httpdirfs
 	conflicts = httpdirfs
 	source = httpdirfs-git::git+https://github.com/fangfufu/httpdirfs.git
+	source = httpdirfs.patch
 	md5sums = SKIP
+	md5sums = 068486cabbb5818ba1e019976f2ed340
 
 pkgname = httpdirfs-git
