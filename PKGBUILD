@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-user-feedback
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Framework for collecting user feedback for applications via telemetry and surveys'
 arch=('x86_64')
@@ -37,7 +37,7 @@ conflicts=(
 replaces=('kuserfeedback5')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('bf40e82c34536d05de42725038b17453b52a203b3c90765d5ee6c79df3618498')
+sha256sums=('2a1a65d14836d500751654fefd3d59e79c2e159abeab6a15980360e70e0a9987')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
