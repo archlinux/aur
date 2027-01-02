@@ -2,7 +2,7 @@
 # Generator  : CPANPLUS::Dist::Arch 1.32
 
 pkgname='perl-extutils-builder-compiler'
-pkgver='0.038'
+pkgver='0.039'
 pkgrel='1'
 pkgdesc="An interface around different compilers."
 arch=('any')
@@ -12,8 +12,8 @@ depends=('perl-extutils-builder>=0.016' 'perl-extutils-config>=0.007' 'perl-extu
 makedepends=()
 url='https://metacpan.org/pod/ExtUtils::Builder::Compiler'
 source=("http://search.cpan.org/CPAN/authors/id/L/LE/LEONT/ExtUtils-Builder-Compiler-$pkgver.tar.gz")
-md5sums=('090a06aa617ae1c02ad2d59c2718129f')
-sha512sums=('00ad39312b101468c757003cddf454f9e2f0bb4347f05a4971077d469b67289ea94c63db2e18a30ae95cb13680e07232cc5f9631e1f6ec3b425e27e28e24e2b3')
+md5sums=('b40538238103e5e3afee2d417eecf5a1')
+sha512sums=('d920d156f9d5fd38786cae7771f886cacb90e58696dd77acdd1ad205f575fc54b4b8e6ea56a186bbf87c4a62f34a908497d5ce4444a4e2111f14618b02c670ab')
 _distdir="ExtUtils-Builder-Compiler-$pkgver"
 
 build() {
