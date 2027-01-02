@@ -1,0 +1,19 @@
+pkgbase = vectorfrost-gnome-terminal
+	pkgdesc = Dark color profile for GNOME Terminal with per-user import and removal
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://github.com/obriante/VectorFrost-GNOME-Terminal
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = python
+	checkdepends = dbus
+	depends = gnome-terminal
+	depends = glib2
+	depends = dconf
+	depends = bash
+	depends = coreutils
+	depends = diffutils
+	source = https://github.com/obriante/VectorFrost-GNOME-Terminal/releases/download/v1.0.2/VectorFrost-GNOME-Terminal-1.0.2.tar.gz
+	sha256sums = 7d2e7cb8e4b39059527f9c88a18f76e98939f56ee4bf63812750d77fe278fd2a
+
+pkgname = vectorfrost-gnome-terminal
