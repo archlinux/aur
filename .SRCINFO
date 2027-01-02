@@ -1,6 +1,6 @@
 pkgbase = ears-stt-bin
 	pkgdesc = OpenAI-compatible speech-to-text server for ears, backed by whisper.cpp
-	pkgver = 0.7.1
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/dvjn/ears
 	install = ears-stt-bin.install
@@ -17,7 +17,7 @@ pkgbase = ears-stt-bin
 	provides = ears-stt
 	conflicts = ears-stt
 	options = !debug
-	source = https://github.com/dvjn/ears/releases/download/v0.7.1/ears-stt-0.7.1-x86_64.tar.gz
-	sha256sums = a127e6ed4090965643cb5176d3f3902fb54654e18871965b3023e522bc10ee30
+	source = https://github.com/dvjn/ears/releases/download/v0.7.2/ears-stt-0.7.2-x86_64.tar.gz
+	sha256sums = 7951aea1165e1c23c3473295c485e65966504694fe1b3934f7fcc5547a530fbb
 
 pkgname = ears-stt-bin

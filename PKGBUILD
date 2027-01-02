@@ -1,6 +1,6 @@
 # Maintainer: dvjn <git@dvjn.dev>
 pkgname=ears-stt-bin
-pkgver=0.7.1 # x-release-please-version
+pkgver=0.7.2 # x-release-please-version
 pkgrel=1
 pkgdesc="OpenAI-compatible speech-to-text server for ears, backed by whisper.cpp"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('ears-stt')
 options=('!debug')
 install=ears-stt-bin.install
 source=("$url/releases/download/v$pkgver/ears-stt-$pkgver-x86_64.tar.gz")
-sha256sums=('a127e6ed4090965643cb5176d3f3902fb54654e18871965b3023e522bc10ee30')
+sha256sums=('7951aea1165e1c23c3473295c485e65966504694fe1b3934f7fcc5547a530fbb')
 
 package() {
     cd "ears-stt-$pkgver-x86_64"
