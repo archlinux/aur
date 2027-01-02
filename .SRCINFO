@@ -1,6 +1,6 @@
 pkgbase = margo-git
 	pkgdesc = Rust/Smithay Wayland tiling compositor with a first-party GTK4 desktop shell (mshell)
-	pkgver = r3437.7ae8b7e5
+	pkgver = r3440.8b96c93f
 	pkgrel = 1
 	url = https://github.com/kenanpelit/margo
 	install = margo-git.install
@@ -114,6 +114,7 @@ pkgbase = margo-git
 	optdepends = neovim: launcher `nv` provider (reopen Neovim sessions / projects)
 	optdepends = wtype: launcher typing (pass type/autotype, case convert Ctrl+Enter)
 	optdepends = whisper-cpp: mdikte's speech recognition on this computer (whisper-server)
+	optdepends = ggml-vulkan: whisper-cpp and llama-cpp on the graphics chip, many times faster
 	optdepends = llama-cpp: mdikte's editing by a model on this computer (llama-server)
 	optdepends = wlr-randr: mlayout monitor apply / capture
 	optdepends = git: mdots repositories, mtm plugins
@@ -125,10 +126,10 @@ pkgbase = margo-git
 	optdepends = cliphist: mtm clip's clipboard-history backend
 	optdepends = gst-libav: mtune playback of AAC / M4A / ALAC / WMA and other ffmpeg-only codecs
 	optdepends = gst-plugins-bad: mtune playback of extra containers / codecs (M4A via faad, etc.) and HLS radio streams
-	provides = margo=r3437.7ae8b7e5
+	provides = margo=r3440.8b96c93f
 	provides = wayland-compositor
-	provides = mshell=r3437.7ae8b7e5
-	provides = margo-mshell-git=r3437.7ae8b7e5
+	provides = mshell=r3440.8b96c93f
+	provides = margo-mshell-git=r3440.8b96c93f
 	conflicts = margo
 	conflicts = margo-mshell-git
 	conflicts = mshell

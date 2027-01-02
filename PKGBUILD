@@ -23,7 +23,7 @@
 # bar can simply not run mshell; the helpers stay useful on their own.
 
 pkgname=margo-git
-pkgver=r3437.7ae8b7e5
+pkgver=r3440.8b96c93f
 pkgrel=1
 pkgdesc="Rust/Smithay Wayland tiling compositor with a first-party GTK4 desktop shell (mshell)"
 url="https://github.com/kenanpelit/margo"
@@ -183,6 +183,7 @@ optdepends=(
   "wtype: launcher typing (pass type/autotype, case convert Ctrl+Enter)"
   # mdikte (dictation)
   "whisper-cpp: mdikte's speech recognition on this computer (whisper-server)"
+  "ggml-vulkan: whisper-cpp and llama-cpp on the graphics chip, many times faster"
   "llama-cpp: mdikte's editing by a model on this computer (llama-server)"
   # mlayout (per-tag layout profiles)
   "wlr-randr: mlayout monitor apply / capture"
