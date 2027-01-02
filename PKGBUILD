@@ -4,8 +4,8 @@
 : "${USE_SYSTEMD:=1}"
 
 pkgname=sonic-login-manager
-pkgver=6.8.0.3
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 arch=('x86_64')
 pkgdesc='Sonic Login Manager'
 url='https://github.com/Sonic-DE/sonic-login-manager'
@@ -22,8 +22,11 @@ depends=(
 	'sonic-frameworks-auth'
 	'sonic-frameworks-core-addons'
 	'sonic-frameworks-dbus'
+	'sonic-frameworks-init-info'
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
+	'sonic-frameworks-ipc'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-package'
 	'sonic-frameworks-quick-silver-style'
 	'sonic-frameworks-quick-ui'
@@ -50,7 +53,7 @@ provides=('plasma-login-manager')
 conflicts=('plasma-login-manager')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('d0b6e6598ae3dfa864474594021fa010a3c03b16df34c48ec60e0c80cdaf10ea')
+sha256sums=('5402bdf4eeb097e2951c9039e0e8054dcd97882abdf429d48320fe9df9442815')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
