@@ -1,6 +1,6 @@
 pkgbase = gefach-dockapp-gfeyes
 	pkgdesc = Window Maker-style cursor-tracking eyes dockapp for Gefach
-	pkgver = 1.0.28
+	pkgver = 1.0.29
 	pkgrel = 1
 	url = https://github.com/BlucherSKK/Gefach
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gefach-dockapp-gfeyes
 	makedepends = rust
 	depends = gefach
 	options = !lto
-	source = gefach-dockapp-gfeyes-1.0.28.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.28.tar.gz
-	sha256sums = 15e6257cff7807765c74412910fe6f10c3cae35e21542dbfc8b5f68ea27580e8
+	source = gefach-dockapp-gfeyes-1.0.29.tar.gz::https://github.com/BlucherSKK/Gefach/archive/refs/tags/1.0.29.tar.gz
+	sha256sums = 187568f9a5ad1f91bade898cfaf51280a81fc57be592ce3def4ac1f379bcb5e8
 
 pkgname = gefach-dockapp-gfeyes
