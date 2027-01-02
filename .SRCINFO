@@ -1,0 +1,22 @@
+pkgbase = lazyvirt-bin
+	pkgdesc = Terminal UI for libvirt/KVM virtual machines, local or over SSH
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/NPCmillionaire/lazyvirt
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	optdepends = libvirt: manage VMs on this machine
+	optdepends = openssh: manage remote hosts and ssh into VMs
+	provides = lazyvirt
+	conflicts = lazyvirt
+	options = !debug
+	options = !strip
+	source = LICENSE-0.3.0::https://raw.githubusercontent.com/NPCmillionaire/lazyvirt/v0.3.0/LICENSE
+	sha256sums = e2b5375c14ef17d7d7b50a16d5745f8e53f20eb0eeb2089779f7b103472e9c0b
+	source_x86_64 = lazyvirt-0.3.0-x86_64::https://github.com/NPCmillionaire/lazyvirt/releases/download/v0.3.0/lazyvirt-linux-amd64
+	sha256sums_x86_64 = 4d48974fc1b4c3fe8258443e8754e6864417cd5ce57328732b3634c0e05380f6
+	source_aarch64 = lazyvirt-0.3.0-aarch64::https://github.com/NPCmillionaire/lazyvirt/releases/download/v0.3.0/lazyvirt-linux-arm64
+	sha256sums_aarch64 = aa2948bf785bcf63aaedda2db08c7bfe960eb60199c27ad3a439686b031dc1c6
+
+pkgname = lazyvirt-bin
