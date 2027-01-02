@@ -1,6 +1,6 @@
 pkgbase = open-audioctl-omarchy
 	pkgdesc = Audio mixer and open-audioctl device controls for the Omarchy bar
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/open-audioctl/ui-omarchy
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = open-audioctl-omarchy
 	depends = jq
 	depends = dbus
 	depends = systemd
-	source = open-audioctl-omarchy-1.2.1.tar.gz::https://github.com/open-audioctl/ui-omarchy/releases/download/v1.2.1/open-audioctl-omarchy-1.2.1.tar.gz
-	sha256sums = 6fc65ef9509a017ba5fec7bded06b76ee256068683c6bbffae7dbab20acd2906
+	source = open-audioctl-omarchy-1.2.2.tar.gz::https://github.com/open-audioctl/ui-omarchy/releases/download/v1.2.2/open-audioctl-omarchy-1.2.2.tar.gz
+	sha256sums = fd7bc4b7c13578b3b62f3df0bb6444a90922159d81001b3a43c5c2667c47cf0d
 
 pkgname = open-audioctl-omarchy
