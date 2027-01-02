@@ -1,16 +1,16 @@
 pkgbase = msgviewer-lolo101
 	pkgdesc = A program to view msg file from outlook (forked version by lolo101)
-	pkgver = 1.9.1
-	pkgrel = 2
+	pkgver = 1.9.2
+	pkgrel = 1
 	url = https://github.com/lolo101/MsgViewer/
 	arch = any
 	license = GPLv3
 	makedepends = jdk17-openjdk
 	depends = java-runtime>=17
 	conflicts = msgviewer
-	source = https://github.com/lolo101/MsgViewer/archive/refs/tags/msgviewer-1.9.1.tar.gz
+	source = https://github.com/lolo101/MsgViewer/archive/refs/tags/msgviewer-1.9.2.tar.gz
 	source = msgviewer
-	sha256sums = 687a14a787d21c69e48ca2533ca8d0f172872c0ce19c39c1ffb7c742e6308a6f
+	sha256sums = b77420cc873299ce2f7259b9df866400f43d124538a352a3142140ae4dd2ee95
 	sha256sums = 3196fb7a19b3867663bc7cc22eaae3d725af1e7d17005cdb7fa6da2d13036521
 
 pkgname = msgviewer-lolo101
