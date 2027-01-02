@@ -1,7 +1,7 @@
 # Maintainer: Ruslan Osmanov <608192+rosmanov@users.noreply.github.com>
 
 pkgname=beectl
-pkgver=1.5.3
+pkgver=1.5.4
 pkgrel=1
 pkgdesc="Native Messaging Host for the Bee Browser Extension <https://github.com/rosmanov/chrome-bee>"
 arch=('x86_64' 'aarch64' 'i686' 'pentium4' 'armv7h' 'ppc64le')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('libuv' 'cjson')
 makedepends=('cmake' 'pkgconf')
 source=("https://github.com/rosmanov/bee-host/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('0122fa8de07feb32fbd9d9119e281d9cd4963b261a70578373ecdb1cd5b2ff91')
+sha256sums=('b7c57446b6f134ffa7d8bb8b4331a0fae30a9e5c67315f9e40446f161189ff11')
 
 build() {
   cmake -B build -S "$srcdir/bee-host-${pkgver}" \
