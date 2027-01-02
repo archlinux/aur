@@ -7,7 +7,7 @@
 # until the first publish. Verification harness: packaging/aur/check.sh.
 
 pkgname=nenya
-pkgver=0.23.1
+pkgver=0.24.0
 pkgrel=1
 pkgdesc='Nenya is a lightweight, highly secure AI API Gateway/Proxy written in Go. Transparent middleware between AI coding clients and upstream LLM providers.'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ makedepends=('go')
 conflicts=('nenya-bin' 'nenya-git')
 options=('!strip')
 source=("https://github.com/gumieri/nenya/releases/download/v$pkgver/nenya-$pkgver.tar.gz")
-sha256sums=('cf3e1501016cbbae0b5ea14eed8f3203969e13245875b20d210868259ceed04d')
+sha256sums=('c42b454a73aad10e4a31ef7389f7bd32bc56309410579e44ee2e6f77a3f75367')
 
 # Release-equivalent build flags: static binary, trimpath, no VCS stamping
 # (the build tree is an extracted archive), and no toolchain auto-download —
@@ -33,8 +33,8 @@ export GOTOOLCHAIN=local
 
 # Provenance stamped by the publisher from the release tag; placeholders keep
 # the committed PKGBUILD lint-clean without pretending to know the values.
-_commit='174d5f57d38c5a33670c17e9cedf64fdea68afe7'
-_buildtime='2026-12-27T00:45:33Z'
+_commit='f634447d619d64522f7c440ec413d4a7bf0809cf'
+_buildtime='2027-01-02T15:39:52Z'
 
 build() {
 	export GOCACHE="$srcdir/gocache" GOPATH="$srcdir/gopath" GOMODCACHE="$srcdir/gomodcache"
