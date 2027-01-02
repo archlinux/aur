@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-screen-library
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='SonicDE screen management library'
 arch=('x86_64')
@@ -16,6 +16,7 @@ depends=(
 	'libstdc++'
 	'libxcb'
 	'qt6-base'
+	'sonic-frameworks-logging'
 )
 makedepends=(
 	'qt6-tools'
@@ -25,7 +26,7 @@ provides=('libkscreen')
 conflicts=('libkscreen')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('70bb6cfa1e308883917a1c1b6c327d2fc3a35d6c1e18412e39d7a0dc86e27002')
+sha256sums=('cc08a33b13eef181640a8457b34d84b6cd4dfb056417a2a6752a3defa5150a66')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
