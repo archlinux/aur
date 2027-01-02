@@ -17,7 +17,7 @@
 # checksums when it publishes the package.
 
 pkgname=mcpp-m
-pkgver=2026.12.31.2
+pkgver=2027.1.2.1
 pkgrel=1
 _mcppver=2026.12.26.1
 pkgdesc="Modern C++ build & package management tool (built from source)"
@@ -36,7 +36,7 @@ options=('!strip' '!debug' '!lto')
 source=("$url/releases/download/v${pkgver}/mcpp-${pkgver}.tar.gz"
         "$url/releases/download/v${_mcppver}/mcpp-${_mcppver}-openkal-bundle.tar.gz"
         "mcpp.sh")
-sha256sums=('0dbb38c5be08427fb2a0c85ca0fec78bc5acc502b9c08964912bf164285f8c19'
+sha256sums=('96e411ae92bba3ab8304594f72caa26c0b43ad73b134fcc16bf99c53b4e349fb'
             'cf9021d968dfc663e2c8629e6f493e1a8ab35032a1a65911df4bfc1ed1170523'
             'SKIP')
 
