@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-pipewire
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Components relating to pipewire use in SonicDE'
 arch=('x86_64')
@@ -28,7 +28,7 @@ provides=('kpipewire')
 conflicts=('kpipewire')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('d062fb8b84b25fba8e6f52a6d1876118bf8ac7961972fa037f038eddc27767dc')
+sha256sums=('094fc4f3151965f353274facaa24348ba62feed50e6359cf1641741c3ff02650')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
