@@ -3,8 +3,8 @@
 
 _name=passwords
 pkgname=nextcloud-app-passwords
-pkgver=2026.11.10
-_pkgver=2026.11.0
+pkgver=2026.12.10
+_pkgver=2026.12.0
 pkgrel=1
 pkgdesc='Easy to use yet feature-rich and secure password manager for Nextcloud'
 arch=('any')
@@ -13,7 +13,7 @@ license=('AGPL3')
 makedepends=('nextcloud' 'yq')
 options=('!strip')
 source=("${pkgname}-${pkgver}.tar.gz::https://git.mdns.eu/api/v4/projects/45/packages/generic/${_name}/${_pkgver}/passwords-lsr-81.tar.gz")
-sha512sums=('596001ad006a9f243abb368cc93b5921b70b80ff51363a6a7c1568f9a4d0a578bc7360faf2b005a18cb86e98179f150fc981934a8bc5a2165130a90062c22b75')
+sha512sums=('d7a99762614a0de2be25a3df23698ab13b47ff0ef2dade26540b41315be811ab25c6971c4c116fb32cf46925cc7c158f0e571e88bf114154d52cdc2a6381cdc3')
 
 
 # BEGIN boilerplate nextcloud app version clamping, see also other packages in group

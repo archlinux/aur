@@ -1,6 +1,6 @@
 pkgbase = nextcloud-app-passwords
 	pkgdesc = Easy to use yet feature-rich and secure password manager for Nextcloud
-	pkgver = 2026.11.10
+	pkgver = 2026.12.10
 	pkgrel = 1
 	url = https://apps.nextcloud.com/apps/passwords
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = nextcloud-app-passwords
 	makedepends = nextcloud
 	makedepends = yq
 	options = !strip
-	source = nextcloud-app-passwords-2026.11.10.tar.gz::https://git.mdns.eu/api/v4/projects/45/packages/generic/passwords/2026.11.0/passwords-lsr-81.tar.gz
-	sha512sums = 596001ad006a9f243abb368cc93b5921b70b80ff51363a6a7c1568f9a4d0a578bc7360faf2b005a18cb86e98179f150fc981934a8bc5a2165130a90062c22b75
+	source = nextcloud-app-passwords-2026.12.10.tar.gz::https://git.mdns.eu/api/v4/projects/45/packages/generic/passwords/2026.12.0/passwords-lsr-81.tar.gz
+	sha512sums = d7a99762614a0de2be25a3df23698ab13b47ff0ef2dade26540b41315be811ab25c6971c4c116fb32cf46925cc7c158f0e571e88bf114154d52cdc2a6381cdc3
 
 pkgname = nextcloud-app-passwords
