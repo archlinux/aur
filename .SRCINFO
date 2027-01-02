@@ -1,6 +1,6 @@
 pkgbase = dardo-bin
 	pkgdesc = Computer-use agent that carries out typed tasks with your mouse and keyboard, via Claude Code or a model of your own
-	pkgver = 0.6.2
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://heydardo.com
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = dardo-bin
 	provides = dardo
 	conflicts = dardo
 	options = !debug
-	source = dardo-bin-0.6.2.tar.gz::https://github.com/manurueda/dardo/releases/download/v0.6.2/Dardo-for-Linux.tar.gz
-	source = dardo-0.6.2.svg::https://raw.githubusercontent.com/manurueda/dardo/v0.6.2/linux/packaging/dardo.svg
-	sha256sums = 8fa2166fbaca7044a2447a0aad545191078cd66ae53ddf65bf23c6cb35dae909
+	source = dardo-bin-0.7.0.tar.gz::https://github.com/manurueda/dardo/releases/download/v0.7.0/Dardo-for-Linux.tar.gz
+	source = dardo-0.7.0.svg::https://raw.githubusercontent.com/manurueda/dardo/v0.7.0/linux/packaging/dardo.svg
+	sha256sums = 442642f01f454d86deba1baf796f8bec970f0777bc6084afdf366c8203a86074
 	sha256sums = 332329890c762c592ecc1a08f748246cf9fd8534147a397a0131e41025cc9318
 
 pkgname = dardo-bin
