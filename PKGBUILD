@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 pkgname=android-dex-bin
 _pkgname=android-dex
-pkgver=1.7
+pkgver=1.8
 pkgrel=1
 pkgdesc='Transform Android devices into a desktop experience (prebuilt Linux bundle)'
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=(
 provides=('android-dex')
 conflicts=('android-dex')
 options=('!strip' '!lto')
-source=("${_pkgname}-${pkgver}.zip::https://github.com/Shrey113/Android-Dex/releases/download/Android-Dex-v.1.7/Android_Dex_Linux_x64.zip")
+source=("${_pkgname}-${pkgver}.zip::https://github.com/Shrey113/Android-Dex/releases/download/Android-Dex-v.1.8/Android_Dex_Linux_x64.zip")
 noextract=("${_pkgname}-${pkgver}.zip")
 sha256sums=('bb5ca15bf7b85de070270c70181561c94391a089ad4ae4cdd32ad9a68594e083')
 
