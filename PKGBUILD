@@ -1,10 +1,10 @@
-# Maintainer: Jon Graeter
+# Maintainer: toroid contributors
 # Source is the GitHub release tarball for tag v$pkgver;
 # sha256sums finalized from that tarball with updpkgsums and
 # test-built from it.
 pkgname=toroid
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Radio programming bench for the Baofeng UV-5R and Xindalong/Quansheng UV-K5, in Rust (CHIRP driver port)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/auditor3d/toroid"
@@ -16,7 +16,7 @@ optdepends=(
 makedepends=('cargo')
 install=toroid.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/auditor3d/toroid/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2f2332a89152e0842b6a3774df30b60ec1b9b7dfa35aa842fb4d055fe0918091')
+sha256sums=('7e206fa283747373378186a3d742275c68a6d849b3273d6391e09050531c49ba')
 
 build() {
   cd "$pkgname-$pkgver"
