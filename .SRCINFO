@@ -1,8 +1,8 @@
 pkgbase = lenovo-legion-linux-toolkit-beta
 	pkgdesc = Lenovo Legion Linux Toolkit - for Lenovo Legion laptops
-	pkgver = 2.34.0.beta.5
+	pkgver = 2.34.0.beta.6
 	pkgrel = 1
-	url = git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.34.0.beta.5
+	url = git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.34.0.beta.6
 	install = default.install
 	arch = x86_64
 	license = GPL-2.0-only
@@ -22,7 +22,7 @@ pkgbase = lenovo-legion-linux-toolkit-beta
 	optdepends = nvidia-utils: NVIDIA GPU (NVML module: clocks, power, temperature, clock offsets)
 	conflicts = lenovo-legion-linux-toolkit
 	conflicts = lenovo-legion-linux-toolkit-release
-	source = lenovo-legion-linux-toolkit-beta-2.34.0.beta.5::git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.34.0.beta.5
+	source = lenovo-legion-linux-toolkit-beta-2.34.0.beta.6::git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.34.0.beta.6
 	sha256sums = SKIP
 
 pkgname = lenovo-legion-linux-toolkit-beta

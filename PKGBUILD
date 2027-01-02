@@ -3,7 +3,7 @@ pkgname=lenovo-legion-linux-toolkit-beta
 srcname=LenovoLegion
 # Development package of the current state of the repository (the release package is lenovo-legion-linux-toolkit-release
 # in the AUR, built from the tag release/<version>), version by pkgver(): <last release>.r<commits>.g<commit>
-pkgver=2.34.0.beta.5
+pkgver=2.34.0.beta.6
 pkgrel=1
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
@@ -73,6 +73,8 @@ package() {
   cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Agent/lenovo-legion-agent.desktop $pkgdir/etc/xdg/autostart/
   cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Daemon/lenovo-legion-setup.sh $pkgdir/opt/$pkgname-$pkgver/
   chmod 755 $pkgdir/opt/$pkgname-$pkgver/lenovo-legion-setup.sh
+  cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Daemon/lenovo-legion-cleanup.sh $pkgdir/opt/$pkgname-$pkgver/
+  chmod 755 $pkgdir/opt/$pkgname-$pkgver/lenovo-legion-cleanup.sh
 
   #kde menu entry
   cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Application/LenovoLegion.desktop $pkgdir/usr/share/applications/

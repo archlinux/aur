@@ -52,6 +52,12 @@ post_upgrade() {
   echo "Please run 'systemctl status lenovo-legion-daemon.service' to check the status of the service"
 }
 
+pre_remove() {
+  # The changes of the system which stay without the toolkit undone while the daemon and the kernel modules still run
+  # (the drop-ins of the toolkit, the iGPU mode of the firmware back to Default)
+  /opt/LenovoLegion/lenovo-legion-cleanup.sh || true
+}
+
 post_remove() {
   notify_previous_versions
 }
