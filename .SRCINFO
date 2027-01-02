@@ -1,7 +1,7 @@
 pkgbase = owlbox
 	pkgdesc = Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself)
 	pkgver = 0.13.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/SoleSoul/owlbox
 	arch = x86_64
 	arch = aarch64
@@ -29,6 +29,7 @@ pkgbase = owlbox
 	optdepends = foot: a terminal emulator (or any other, set TERMINAL)
 	optdepends = fuzzel: the launcher tapping Super shows
 	optdepends = waybar: the panels (see /usr/share/owlbox/examples)
+	optdepends = otf-font-awesome: the icons in Owlbox's Waybar, Fuzzel and swaync configurations
 	optdepends = swaybg: a wallpaper
 	optdepends = mako: notifications (or swaync, dunst)
 	optdepends = libnotify: the volume, brightness and screenshot notifications
