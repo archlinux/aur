@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-system-settings
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='SonicDE system manager for hardware, software, and workspaces'
 arch=('x86_64')
@@ -44,7 +44,7 @@ provides=('systemsettings')
 conflicts=('systemsettings')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('10145e708380da7e2f6c3e2b5df988fcc6c288c7dffa6bcd59d8683772d64c44')
+sha256sums=('7c4c9feb7389cca4cf142fb899ad2b61c16522cb63bc6b2bc68d10287d0b2375')
 
 build() {
 	cmake -B build  -S $pkgname-$pkgver \
