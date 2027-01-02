@@ -1,14 +1,14 @@
 pkgbase = dotenv-diff
 	pkgdesc = Check .env files against environment variable usage in a codebase
-	pkgver = 3.6.2
+	pkgver = 3.6.3
 	pkgrel = 1
 	url = https://github.com/Chrilleweb/dotenv-diff
 	arch = any
 	license = MIT
 	makedepends = npm
 	depends = nodejs
-	noextract = dotenv-diff-3.6.2.tgz
-	source = dotenv-diff-3.6.2.tgz::https://registry.npmjs.org/dotenv-diff/-/dotenv-diff-3.6.2.tgz
-	sha256sums = e462046e58d432ea33ec3884647817a57347d8841365a44e4027187cba730393
+	noextract = dotenv-diff-3.6.3.tgz
+	source = dotenv-diff-3.6.3.tgz::https://registry.npmjs.org/dotenv-diff/-/dotenv-diff-3.6.3.tgz
+	sha256sums = 9de282299cfc07ac0d6dafe1444b17983f0017725f8a6ee9fc686bf14ecd9577
 
 pkgname = dotenv-diff
