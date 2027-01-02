@@ -1,6 +1,6 @@
 pkgbase = piliplus-bin
 	pkgdesc = A Bilibili third-party client built with Flutter. | 使用Flutter开发的BiliBili第三方客户端
-	pkgver = 2.2.2pre3
+	pkgver = 2.2.2
 	pkgrel = 1
 	url = https://github.com/bggRGjQaUbCoE/PiliPlus
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = piliplus-bin
 	conflicts = piliplus-git
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_linux_2.2.2%2B5765_amd64.tar.gz
-	source_x86_64 = com.example.piliplus-2.2.2pre3.desktop::https://raw.githubusercontent.com/bggRGjQaUbCoE/PiliPlus/2.2.2-pre3/assets/linux/com.example.piliplus.desktop
-	sha256sums_x86_64 = 1295766404781e9b35f68c35e763fed5acd393ac32d81aaa83ba0c8fd9c33b81
+	source_x86_64 = https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2/PiliPlus_linux_2.2.2%2B5791_amd64.tar.gz
+	source_x86_64 = com.example.piliplus-2.2.2.desktop::https://raw.githubusercontent.com/bggRGjQaUbCoE/PiliPlus/2.2.2/assets/linux/com.example.piliplus.desktop
+	sha256sums_x86_64 = 82888c52eaf108588e1db1f41043ce249bf8599d6b315bbe7621da6b01156bed
 	sha256sums_x86_64 = 32521513b992fde85900decae049b92245d877a1658611a00d0d1567ee05e68a
 
 pkgname = piliplus-bin
