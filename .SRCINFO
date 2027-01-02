@@ -1,0 +1,17 @@
+pkgbase = podwright
+	pkgdesc = iPod manager in Rust: browse, export and safely write classic iPods (gtkpod alternative)
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/auditor3d/podwright
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	optdepends = quickshell: graphical interface
+	optdepends = libgpod: hash58 Classic database writes (dlopened at runtime)
+	optdepends = hfsprogs: fsck.hfsplus for journaled HFS+ iPods
+	optdepends = udisks2: automount and eject
+	source = podwright-0.4.0.tar.gz::https://github.com/auditor3d/podwright/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = eaf3477edc5e4f5212c1063607c0556e97cd932014e817a775796738d3491d4a
+
+pkgname = podwright
