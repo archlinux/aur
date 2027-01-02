@@ -1,18 +1,18 @@
-pkgbase = echo-music-player-bin
+pkgbase = echoapp-bin
 	pkgdesc = Just a music player.
-	pkgver = 1.1.1
-	pkgrel = 5
+	pkgver = 1.2.0
+	pkgrel = 1
 	url = https://github.com/brahmkshatriya/echo
 	arch = x86_64
 	license = GPL-3.0
-	depends = sdl3
-	provides = echo-music-player
-	conflicts = echo-music-player-git
+	provides = echoapp
+	conflicts = echoapp-git
+	conflicts = echoapp
 	noextract = *.AppImage
 	options = !strip
-	source = Echo-1.1.1.zip::https://nightly.link/brahmkshatriya/echo/workflows/nightly/main/echo-linux-x64.zip
-	source = echo-music-player
+	source = Echo-1.2.0.zip::https://nightly.link/brahmkshatriya/echo/workflows/nightly/main/echo-linux-x64.zip
+	source = echoapp
 	sha256sums = SKIP
 	sha256sums = SKIP
 
-pkgname = echo-music-player-bin
+pkgname = echoapp-bin
