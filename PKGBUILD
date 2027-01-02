@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=vtui-bin
-pkgver=0.2.10
+pkgver=0.2.11
 pkgrel=1
 pkgdesc="Explore vSphere in style, with vCenter and ESXi both included"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/vtui-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/vtui-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('111c0b77c6f80432ce5df89c09718935b1a2aff923cc18c7ad22479dfbea9fa5')
-sha256sums_aarch64=('d9912f6ac667d21ab24699e2533a0273af5243e21ea65a330b5825bd704a1708')
+sha256sums_x86_64=('a850ee2859d0c589fb8e83b1c12d4be33be7c9e5bf6de4edf3679cd88ccc6d80')
+sha256sums_aarch64=('8287712a250a1dd7cead4b42e10c26e6a421c3c769c11762c228b99c200d515c')
 
 package() {
   local _dir
