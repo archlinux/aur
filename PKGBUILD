@@ -1,101 +1,101 @@
 # Maintainer: Nix24 <nix24nya@gmail.com>
 
 pkgname=hyperclix
-pkgver=1.1.1
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='Unofficial Linux cross-device interconnect client compatible with Xiaomi HyperConnect'
 arch=('x86_64')
 url='https://github.com/ZeroFormStudio/HyperClix'
 license=('MIT')
-keywords=('hyperconnect' 'xiaomi' 'screen-mirroring' 'clipboard-sync' 'cross-device' 'wayland' 'x11')
 depends=(
-    'alsa-lib'
-    'dbus'
     'ffmpeg'
-    'gtk3'
+    'glibc'
     'hicolor-icon-theme'
-    'iw'
     'libpipewire'
-    'librsvg'
-    'openssl'
-    'polkit'
-    'wayland'
-    'webkit2gtk-4.1'
-    'wpa_supplicant'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
 )
 makedepends=(
-    'cargo'
     'clang'
-    'nodejs'
+    'fontconfig'
+    'freetype2'
+    'libva'
     'pkgconf'
-    'pnpm'
     'protobuf'
     'rust'
 )
 optdepends=(
     'bluez: Pairing-free Bluetooth LE device discovery'
-    'libva: VA-API hardware video decoding'
+    'intel-media-driver: VA-API hardware video decoding for newer Intel GPUs'
+    'iw: Concurrent Wi-Fi Direct capability probing'
+    'libva-intel-driver: VA-API hardware video decoding for older Intel GPUs'
+    'mesa: VA-API hardware video decoding for AMD GPUs'
     'networkmanager: Automatic unmanaged-interface rules for Wi-Fi Direct'
-    'pipewire: Virtual webcam output from phone camera'
+    'pipewire: Audio playback and virtual webcam output'
+    'polkit: Desktop authorization for the Wi-Fi Direct helper'
     'ufw: Firewall profile for inbound screen-mirroring media'
+    'vulkan-intel: Vulkan rendering backend for Intel GPUs'
+    'vulkan-radeon: Vulkan rendering backend for AMD GPUs'
+    'wpa_supplicant: Concurrent Wi-Fi Direct peer-to-peer connection'
     'xdg-desktop-portal: Native desktop file picker dialogs'
 )
 provides=('hyperclix')
 conflicts=('hyperclix')
 install=hyperclix.install
-# Ring ships GCC-incompatible assembly/LTO objects; makepkg's -flto=auto in
-# CFLAGS/LDFLAGS makes the final rust-lld link lose ring's symbols.
+# rustls pulls ring, whose assembly/LTO objects are incompatible with
+# makepkg's -flto=auto in CFLAGS/LDFLAGS.
 options=('!debug' '!lto')
 source=(
     "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
     'ufw-hyperclix'
 )
-sha256sums=('fa94b7fb75b6ddd90ae1eb5e5f31b85a57c2cdf1282056fc9ec6f208b99c8245'
+sha256sums=('838d07aa0c95b7162804473512637b3b770b938f379229990e00f2d41f964306'
     '61551fc68df1bf8da705cd7d379ff577ed00017a6a326db261e212d9a8f67c7a')
-
-prepare() {
-    cd "HyperClix-$pkgver" || exit 1
-    pnpm --dir ui install --frozen-lockfile
-}
 
 build() {
     cd "HyperClix-$pkgver" || exit 1
-
-    # Tailwind v4's automatic source detection scans nothing in a source tree
-    # without .git (as makepkg extracts it), so it emits no utility classes and
-    # the UI renders unstyled. Point the scanner at the UI sources explicitly.
-    grep -q '@source "./src"' ui/src/index.css ||
-        printf '\n@source "./src";\n' >>ui/src/index.css
-
-    pnpm --dir ui build
-
-    # Upstream pins rust-version 1.100; Arch's stable toolchain may lag behind it.
-    cargo build --release --workspace --bins --locked --ignore-rust-version
+    cargo build --release --workspace --bins --locked
 }
 
 package() {
     cd "HyperClix-$pkgver" || exit 1
 
-    # The repository installer arranges binaries, services and assets on a
-    # filesystem root; BIN_DIR points at the freshly built release artifacts.
-    DESTDIR="$pkgdir" BIN_DIR="$srcdir/HyperClix-$pkgver/target/release" \
-        LICENSE_DIR="/usr/share/licenses/$pkgname" bash packaging/install.sh
-
+    install -Dm755 target/release/hyperclix-app "$pkgdir/usr/bin/hyperclix"
     # Arch FHS: keep the unprivileged helper out of /usr/libexec.
-    install -Dm755 "$pkgdir/usr/libexec/hyperclix-p2pd" "$pkgdir/usr/lib/hyperclix/hyperclix-p2pd"
-    rm -rf -- "${pkgdir:?}/usr/libexec"
+    install -Dm755 target/release/hyperclix-p2pd "$pkgdir/usr/lib/hyperclix/hyperclix-p2pd"
+
+    install -Dm644 packaging/p2pd/hyperclix-p2pd.service \
+        "$pkgdir/usr/lib/systemd/system/hyperclix-p2pd.service"
+    install -Dm644 packaging/p2pd/xyz.zeroform.HyperClix.P2P.service \
+        "$pkgdir/usr/share/dbus-1/system-services/xyz.zeroform.HyperClix.P2P.service"
     sed -i 's|/usr/libexec/hyperclix-p2pd|/usr/lib/hyperclix/hyperclix-p2pd|g' \
         "$pkgdir/usr/lib/systemd/system/hyperclix-p2pd.service" \
         "$pkgdir/usr/share/dbus-1/system-services/xyz.zeroform.HyperClix.P2P.service"
 
-    # The GTK window reports the Wayland app_id "hyperclix-ui" (derived from the
-    # binary name, not Tauri's identifier), so launchers only bind the icon when
-    # the desktop entry's file id and StartupWMClass match it. Upstream ships the
-    # reverse-DNS identifier on both, which leaves the window iconless.
-    mv "$pkgdir/usr/share/applications/xyz.zeroform.HyperClix.desktop" \
-        "$pkgdir/usr/share/applications/hyperclix-ui.desktop"
-    sed -i 's/^StartupWMClass=.*/StartupWMClass=hyperclix-ui/' \
-        "$pkgdir/usr/share/applications/hyperclix-ui.desktop"
+    install -Dm644 packaging/p2pd/hyperclix-p2p.sysusers.conf \
+        "$pkgdir/usr/lib/sysusers.d/hyperclix-p2p.conf"
+    install -Dm644 packaging/p2pd/90-hyperclix-unmanaged.conf \
+        "$pkgdir/usr/lib/NetworkManager/conf.d/90-hyperclix-unmanaged.conf"
+    install -Dm644 packaging/p2pd/xyz.zeroform.HyperClix.P2P.conf \
+        "$pkgdir/usr/share/dbus-1/system.d/xyz.zeroform.HyperClix.P2P.conf"
+    install -Dm644 packaging/p2pd/xyz.zeroform.hyperclix.policy \
+        "$pkgdir/usr/share/polkit-1/actions/xyz.zeroform.hyperclix.policy"
+    install -Dm644 packaging/p2pd/50-xyz.zeroform.hyperclix.rules \
+        "$pkgdir/usr/share/polkit-1/rules.d/50-xyz.zeroform.hyperclix.rules"
+
+    install -Dm644 packaging/io.hyperclix.App.desktop \
+        "$pkgdir/usr/share/applications/io.hyperclix.App.desktop"
+    install -Dm644 crates/hyperclix-app/assets/icons/32x32.png \
+        "$pkgdir/usr/share/icons/hicolor/32x32/apps/io.hyperclix.App.png"
+    install -Dm644 crates/hyperclix-app/assets/icons/128x128.png \
+        "$pkgdir/usr/share/icons/hicolor/128x128/apps/io.hyperclix.App.png"
+    install -Dm644 crates/hyperclix-app/assets/icons/icon.png \
+        "$pkgdir/usr/share/icons/hicolor/256x256/apps/io.hyperclix.App.png"
+    install -Dm644 crates/hyperclix-app/assets/icons/icon.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.hyperclix.App.svg"
+
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
     # ufw application profile for the phone-initiated RTP/RTCP media stream.
     install -Dm644 "$srcdir/ufw-hyperclix" "$pkgdir/etc/ufw/applications.d/hyperclix"

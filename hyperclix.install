@@ -4,6 +4,11 @@ _reload_networkmanager() {
   fi
 }
 
+_reload_dbus() {
+  systemctl daemon-reload 2>/dev/null || true
+  systemctl reload dbus.service 2>/dev/null || true
+}
+
 _ufw_active() {
   command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q '^Status: active'
 }
@@ -44,22 +49,27 @@ _ufw_remove() {
 
 post_install() {
   _reload_networkmanager
+  _reload_dbus
   _ufw_apply
   cat <<'EOF'
-==> HyperClix keeps background connectivity through a user session daemon:
-    systemctl --user daemon-reload
-    systemctl --user enable --now hyperclixd.service
+==> HyperClix runs as a single desktop process; the hyperclix-p2pd helper is
+    D-Bus activated on demand for concurrent Wi-Fi Direct connections.
 EOF
 }
 
 post_upgrade() {
   _reload_networkmanager
+  _reload_dbus
   _ufw_apply
   systemctl try-restart hyperclix-p2pd.service 2>/dev/null || true
-  cat <<'EOF'
-==> Restart the user session daemon to finish the upgrade:
-    systemctl --user daemon-reload && systemctl --user restart hyperclixd.service
+  if [ "${2%%.*}" = 1 ]; then
+    cat <<'EOF'
+==> HyperClix v2 is a rewrite with a new account directory; sign in again via
+    QR code. The v1 hyperclixd user service is no longer used; disable and
+    remove it if you had enabled it:
+    systemctl --user disable --now hyperclixd.service
 EOF
+  fi
 }
 
 pre_remove() {
