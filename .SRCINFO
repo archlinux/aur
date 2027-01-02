@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-internationalization
 	pkgdesc = Advanced internationalization framework
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-internationalization
 	arch = x86_64
@@ -16,10 +16,11 @@ pkgbase = sonic-frameworks-internationalization
 	depends = libstdc++
 	depends = qt6-base
 	depends = qt6-declarative
+	depends = sonic-frameworks-logging
 	optdepends = python: to compile .ts files
 	provides = ki18n
 	conflicts = ki18n
-	source = sonic-frameworks-internationalization-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-internationalization/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 3ceea02ec3d8d705a65a29966c33309eb2de8f0cf3870a9a8dcde143710dc2a3
+	source = sonic-frameworks-internationalization-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-internationalization/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 833f7132faa325822ccfbb14a79eb4488721f945b95cfeb843654c307165b383
 
 pkgname = sonic-frameworks-internationalization

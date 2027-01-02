@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-internationalization
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Advanced internationalization framework'
 arch=('x86_64')
@@ -19,6 +19,7 @@ depends=(
 	'libstdc++'
 	'qt6-base'
 	'qt6-declarative'
+	'sonic-frameworks-logging'
 )
 makedepends=(
 	'doxygen'
@@ -31,7 +32,7 @@ provides=('ki18n')
 conflicts=('ki18n')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('3ceea02ec3d8d705a65a29966c33309eb2de8f0cf3870a9a8dcde143710dc2a3')
+sha256sums=('833f7132faa325822ccfbb14a79eb4488721f945b95cfeb843654c307165b383')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
