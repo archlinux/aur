@@ -7,7 +7,7 @@
 # computer that a Fort manages (docs/workfort-device.md).
 # pacman updates them: they are built without the tag direct_download.
 pkgname=workfort
-pkgver=0.206.0
+pkgver=0.207.0
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e7919b9490ed6de7474e7e1786ae4b91b240ebc0efa7b34626cd3d7cf15cd4dc')
+sha256sums=('12cae9283ac61734153564eb2917e2c06264d0a0cb790e41228385315657408b')
 
 # User tool managers (mise) put shims ahead of /usr/bin, which would build with
 # other versions, or fail on config files they don't trust. Build with the Arch
@@ -81,7 +81,7 @@ build() {
     ./.mise/tasks/build/go-web
 
     local flags=(-trimpath -buildmode=pie -mod=readonly
-        -ldflags "-linkmode=external -X main.version=v${pkgver}")
+        -ldflags "-linkmode=external -X main.version=v${pkgver} -X main.channel=aur")
     export CGO_CPPFLAGS="${CPPFLAGS}" CGO_CFLAGS="${CFLAGS}" CGO_LDFLAGS="${LDFLAGS}"
     # cgo is a must for the sudo approval service: it looks up accounts through the
     # system (NSS), and without cgo it refuses to look any up.
