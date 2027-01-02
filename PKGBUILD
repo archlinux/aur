@@ -1,7 +1,7 @@
 # Maintainer: Viachaslau Khalikin <viachaslavic'at'outlook'dot'com>
 
 pkgname=icecat-ublock-origin
-pkgver=1.77.4
+pkgver=1.78.2
 pkgrel=1
 pkgdesc='Efficient blocker add-on for various browsers. Fast, potent, and lean'
 arch=('any')
@@ -10,7 +10,7 @@ license=('GPL-3.0-or-later')
 groups=('icecat-addons')
 makedepends=('git' 'npm' 'python' 'strip-nondeterminism' 'zip')
 source=("git+$url.git#commit=$pkgver?signed")
-b2sums=('24eb6ac9fa25f3a135ed4177927a663695a5206c46ba851d597a905ae192c74820cef88f3beaa19c6a4d15147dcc4d94b7cac71b10d6c10b2c39b75426eb0308')
+b2sums=('57eb5a6cccc539f2d29b1788bd6ab31346f3444ca7bf53f16c2d8b68ac1fcff8b9144593167abe7a1952569fcc412f930ac907dc2c7a7467c7af37f34fd699ec')
 validpgpkeys=('91BFC93FDEC1D00C365C061EF5630CAE62A14316')  # Raymond Hill <rhill@raymondhill.net>
 
 build() {

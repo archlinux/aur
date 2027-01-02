@@ -1,6 +1,6 @@
 pkgbase = icecat-ublock-origin
 	pkgdesc = Efficient blocker add-on for various browsers. Fast, potent, and lean
-	pkgver = 1.77.4
+	pkgver = 1.78.2
 	pkgrel = 1
 	url = https://github.com/gorhill/uBlock
 	arch = any
@@ -11,8 +11,8 @@ pkgbase = icecat-ublock-origin
 	makedepends = python
 	makedepends = strip-nondeterminism
 	makedepends = zip
-	source = git+https://github.com/gorhill/uBlock.git#commit=1.77.4?signed
+	source = git+https://github.com/gorhill/uBlock.git#commit=1.78.2?signed
 	validpgpkeys = 91BFC93FDEC1D00C365C061EF5630CAE62A14316
-	b2sums = 24eb6ac9fa25f3a135ed4177927a663695a5206c46ba851d597a905ae192c74820cef88f3beaa19c6a4d15147dcc4d94b7cac71b10d6c10b2c39b75426eb0308
+	b2sums = 57eb5a6cccc539f2d29b1788bd6ab31346f3444ca7bf53f16c2d8b68ac1fcff8b9144593167abe7a1952569fcc412f930ac907dc2c7a7467c7af37f34fd699ec
 
 pkgname = icecat-ublock-origin
