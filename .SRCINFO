@@ -1,6 +1,6 @@
 pkgbase = megabasterd
 	pkgdesc = Yet another unofficial (and ugly) cross-platform MEGA downloader/uploader/streaming suite
-	pkgver = 1.0.38
+	pkgver = 1.0.39
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/tonikelope/megabasterd
@@ -38,13 +38,13 @@ pkgbase = megabasterd
 	conflicts = megabasterd-bin
 	conflicts = megabasterd-jar
 	options = !strip
-	source_x86_64 = https://github.com/tonikelope/megabasterd/releases/download/1.0.38/MegaBasterd2-1.0.38-Linux-x64.zip
-	source_x86_64 = app-spade.png::https://raw.githubusercontent.com/tonikelope/megabasterd/1.0.38/src/ui/assets/app-spade.png
-	sha256sums_x86_64 = 7a311d8862be7de3443b1b3caa3c26612be2a8c46e87497c9149ad1518180072
+	source_x86_64 = https://github.com/tonikelope/megabasterd/releases/download/1.0.39/MegaBasterd2-1.0.39-Linux-x64.zip
+	source_x86_64 = app-spade.png::https://raw.githubusercontent.com/tonikelope/megabasterd/1.0.39/src/ui/assets/app-spade.png
+	sha256sums_x86_64 = c46e1633192f248208bfddb5ce2b393aa927a2b87ecf646719faf604f5990e9e
 	sha256sums_x86_64 = 6faba3d4922d09118ac8677b1d044726f57e13d0aa061885130638c3624ee193
-	source_aarch64 = https://github.com/tonikelope/megabasterd/releases/download/1.0.38/MegaBasterd2-1.0.38-Linux-arm64.zip
-	source_aarch64 = app-spade.png::https://raw.githubusercontent.com/tonikelope/megabasterd/1.0.38/src/ui/assets/app-spade.png
-	sha256sums_aarch64 = f9d4e02a92f82a3a3e7ba90b41a3ea70da29e1c6ed7343e333a96bbd4eb7a509
+	source_aarch64 = https://github.com/tonikelope/megabasterd/releases/download/1.0.39/MegaBasterd2-1.0.39-Linux-arm64.zip
+	source_aarch64 = app-spade.png::https://raw.githubusercontent.com/tonikelope/megabasterd/1.0.39/src/ui/assets/app-spade.png
+	sha256sums_aarch64 = 66caeb488d2a4f9b4259349d4b81f1bb459def282bdb01bb88eca31d7c1795f0
 	sha256sums_aarch64 = 6faba3d4922d09118ac8677b1d044726f57e13d0aa061885130638c3624ee193
 
 pkgname = megabasterd
