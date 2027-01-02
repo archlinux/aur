@@ -1,0 +1,27 @@
+pkgbase = python-utmosv2
+	pkgdesc = Predict speech quality with the UTokyo-SaruLab mean opinion score model
+	pkgver = 1.3.0
+	pkgrel = 1
+	url = https://github.com/sarulab-speech/UTMOSv2
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-soundfile
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-numpy>=1.24.4
+	depends = python-pytorch>=2.1.1
+	depends = python-timm>=1.0.7
+	depends = python-librosa>=0.10.2
+	depends = python-tqdm>=4.66.4
+	depends = python-transformers>=4.42.4
+	depends = python-typing_extensions
+	depends = python-torchvision
+	depends = python-torchaudio
+	source = python-utmosv2-1.3.0.tar.gz::https://github.com/sarulab-speech/UTMOSv2/archive/refs/tags/v1.3.0.tar.gz
+	sha256sums = 6ada8810dfcd89f9cc81f74ad34adb69d6b8c620aff2695252a5f4a6333e1d0a
+
+pkgname = python-utmosv2
