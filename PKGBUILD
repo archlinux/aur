@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=witty-bin
-pkgver=0.0.16
+pkgver=0.0.17
 pkgrel=1
 pkgdesc="Fast, native terminal built for humans and AI agents, written in V (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -29,9 +29,9 @@ provides=('witty')
 conflicts=('witty')
 options=('!debug' '!strip')
 source_x86_64=("witty-${pkgver}-linux-x86_64.tar.gz::https://github.com/witty-terminal/witty/releases/download/${pkgver}/witty-linux-x86_64.tar.gz")
-sha256sums_x86_64=('c8bafb57c507138a94693cb287d9d886de4354e182181557f5e7fa9e79b4167a')
+sha256sums_x86_64=('f46a660058fa967f3c03b96e9b76f7859768b415f235ec0ab4dd528df7291789')
 source_aarch64=("witty-${pkgver}-linux-aarch64.tar.gz::https://github.com/witty-terminal/witty/releases/download/${pkgver}/witty-linux-aarch64.tar.gz")
-sha256sums_aarch64=('7a705d5888076c170e5829fd28e460904d3d28a2dd22c6ef6cf73463020b094f')
+sha256sums_aarch64=('c66b304e4caa280638c454e7d1d5b75c10831c624889d5dbe9e69dec0c979897')
 
 package() {
   local root="${srcdir}/witty"
