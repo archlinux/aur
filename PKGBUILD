@@ -1,13 +1,13 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=autofilm
-_tagname=2.0.1
+_tagname=4.1.0
 pkgver="${_tagname//-/+}"
 pkgrel=1
 pkgdesc="A small project to provide Strm direct-link playback for Emby and Jellyfin servers, recommended for use with MediaWarp."
 arch=($CARCH)
-url="https://github.com/Akimio521/AutoFilm"
-license=('AGPL-3.0-only')
+url="https://github.com/zian-yan/AutoFilm"
+license=('LicenseRef-AutoFilm')
 provides=(${pkgname})
 conflicts=(${pkgname})
 #replaces=(${pkgname})
@@ -24,48 +24,32 @@ optdepends=(
     'emby-server: Bring together your videos, music, photos, and live television'
     'jellyfin-server: Jellyfin server backend'
 )
-backup=(etc/${pkgname}/config.yaml)
+backup=(etc/${pkgname}/config.yaml etc/${pkgname}/web.yaml)
 options=('!strip' '!debug' '!lto')
 # install=${pkgname}.install
 source=(
-    "${pkgname}::git+${url}.git"
-    "alist-client-rs::git+https://github.com/AkimioJR/alist-client-rs.git"
+    "${pkgname}::git+${url}.git#tag=v${pkgver}"
     "${pkgname}.service"
 )
-sha256sums=('SKIP'
-            'SKIP'
-            '17a27a4544f1b7db4a14c971425ae2be9c48db57e8410513e5df187070ebe7f3')
+sha256sums=('9993a61647a1ce603f6b609861285caf9c150b724ddb44a49de9dbe408d1e3f3'
+            'c11956132e0b6d715eaeb24e732a0634779ef24b5ed409de21afdbc05df9e508')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
-    cd "${srcdir}/${pkgname}"
-    git submodule init
-    git config submodule.alist-client-rs.url "$srcdir/alist-client-rs"
-    git -c protocol.file.allow=always submodule update
-    sed -i -e 's|/fonts/ch.ttf|/usr/share/fonts/TTF/FZFengYaSongS-GB.ttf|g' \
-        -e 's|/fonts/en.otf|/usr/share/fonts/OTF/Melete-UltraLight.otf|g' \
-        config/config.example.yaml
-  
-    cargo fetch --locked --target host-tuple
-    cargo fetch --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {
-    export RUSTUP_TOOLCHAIN=stable
-    export CARGO_TARGET_DIR=target
+    cd "${srcdir}/${pkgname}/autofilm"
 
-    cd "${srcdir}/${pkgname}"
-
-    cargo build  --release --all-features
+    cargo build --release --locked
 }
 
 package() {
     cd "${srcdir}/${pkgname}"
-   
-    install -vDm755 "target/release/${pkgname}" -t "$pkgdir/usr/bin/"
-    install -vDm644 "config/config.example.yaml" "${pkgdir}/etc/${pkgname}/config.yaml"
-    install -vDm644 fonts/ch.ttf ${pkgdir}/usr/share/fonts/TTF/FZFengYaSongS-GB.ttf
-    install -vDm644 fonts/en.otf ${pkgdir}/usr/share/fonts/OTF/Melete-UltraLight.otf
-    install -vDm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+
+    install -vDm755 "autofilm/target/release/${pkgname}" -t "$pkgdir/usr/bin/"
+    install -vDm644 "autofilm/config/config.example.yaml" "${pkgdir}/etc/${pkgname}/config.yaml"
+    install -vDm644 "autofilm/config/web.example.yaml" "${pkgdir}/etc/${pkgname}/web.yaml"
+    install -vDm644 "autofilm/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
     install -vDm644 "${srcdir}/${pkgname}.service" -t "${pkgdir}/usr/lib/systemd/system/"
 }

@@ -1,10 +1,10 @@
 pkgbase = autofilm
 	pkgdesc = A small project to provide Strm direct-link playback for Emby and Jellyfin servers, recommended for use with MediaWarp.
-	pkgver = 2.0.1
+	pkgver = 4.1.0
 	pkgrel = 1
-	url = https://github.com/Akimio521/AutoFilm
+	url = https://github.com/zian-yan/AutoFilm
 	arch = x86_64
-	license = AGPL-3.0-only
+	license = LicenseRef-AutoFilm
 	makedepends = git
 	makedepends = rust
 	depends = libgcc_s.so
@@ -18,11 +18,10 @@ pkgbase = autofilm
 	options = !debug
 	options = !lto
 	backup = etc/autofilm/config.yaml
-	source = autofilm::git+https://github.com/Akimio521/AutoFilm.git
-	source = alist-client-rs::git+https://github.com/AkimioJR/alist-client-rs.git
+	backup = etc/autofilm/web.yaml
+	source = autofilm::git+https://github.com/zian-yan/AutoFilm.git#tag=v4.1.0
 	source = autofilm.service
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = 17a27a4544f1b7db4a14c971425ae2be9c48db57e8410513e5df187070ebe7f3
+	sha256sums = 9993a61647a1ce603f6b609861285caf9c150b724ddb44a49de9dbe408d1e3f3
+	sha256sums = c11956132e0b6d715eaeb24e732a0634779ef24b5ed409de21afdbc05df9e508
 
 pkgname = autofilm
