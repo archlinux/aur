@@ -3,7 +3,7 @@
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=sonic-frameworks-syntax-highlighting
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Syntax highlighting engine for structured text and code'
 arch=('x86_64')
@@ -25,7 +25,7 @@ provides=('syntax-highlighting')
 conflicts=('syntax-highlighting')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7f4fae2e60d203de1fd24a77c709073bad2407aa7c198154a263c6caea6fcd91')
+sha256sums=('3c9844428b47311356fed536dba499a3296782ac53a5a5b3297b6a6f350d0c67')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
