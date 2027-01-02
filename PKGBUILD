@@ -1,42 +1,51 @@
 # Maintainer: Alex S. <shantanna_at_hotmail_dot_com>
 
 pkgname=americas-army-2.5
-_pkgname=25Assist
-pkgver=22.03.11
+_pkgname=AA25Assist
+pkgver=0.9.0.beta.109
 pkgrel=1
-pkgdesc='A GUI client application for Downloading Installing and Playing Americas Army 2.5'
-arch=('any')
+pkgdesc="America's Army 2.5 Assist — launcher for downloading, installing and playing AA 2.5"
+arch=('x86_64')
 groups=("games")
-url="http://aao25.com/"
+url="https://github.com/AAO25/25assist-launcher-releases"
 license=('EULA - ARMY GAME LICENSING AGREEMENT')
-depends=('mesa' 'lib32-gtk2' 'lib32-libcanberra' 'lib32-gnome-themes-extra' 'lib32-gtk-engine-murrine')
-source=("https://downloads.sourceforge.net/project/aa25assist/Binaries/25Assist-Linux.zip"
-		"Americasarmy-logo.svg")
-md5sums=('67aa89388ba92fb160ce98b8dc1f0af1'
-	    'f56dd64907c29a5ec3cdf19484043c1c')
+depends=('gcc-libs' 'fontconfig' 'freetype2' 'expat' 'bzip2' 'brotli' 'libpng')
+options=(!strip)
+_appimage="AA25Assist-beta-linux.AppImage"
+_tagver="${pkgver/.beta./-beta.}"
+source=("${_appimage}::https://github.com/AAO25/25assist-launcher-releases/releases/download/v${_tagver}/${_appimage}")
+sha256sums=('76aeb0f8adc10cfb2623e88e678e6d3080c7b724482b0aa5037da49b1ade74ce')
+
+prepare() {
+  cd "${srcdir}"
+  chmod +x "${_appimage}"
+  "./${_appimage}" --appimage-extract >/dev/null 2>&1
+}
 
 package() {
-	mkdir -p "${pkgdir}/opt/${_pkgname}"
+  cd "${srcdir}"
 
-	msg2 "Extracting library archives..."
-	cd "${pkgdir}" || exit
-	unzip "${srcdir}/$_pkgname-Linux.zip" -d "${pkgdir}/opt/${_pkgname}"
-	cp "${srcdir}/Americasarmy-logo.svg" "${pkgdir}/opt/${_pkgname}/$_pkgname.svg"
+  install -d "${pkgdir}/opt/${_pkgname}"
+  cp -a squashfs-root/. "${pkgdir}/opt/${_pkgname}/"
+  chmod -R a+rX "${pkgdir}/opt/${_pkgname}"
 
-	msg2 "Creating launchers..."
-	cd "${srcdir}" || exit
-	cat > "${srcdir}/Americas Army.desktop" << EOF
-[Desktop Entry]
-Name=Americas Army
-Comment=Game
-Exec=/opt/${_pkgname}/$_pkgname
-Icon=/opt/${_pkgname}/$_pkgname.svg
-Terminal=false
-Type=Application
-Categories=Game
+  # The AppImage's AppRun put usr/bin on PATH and exec'd the launcher named in
+  # the .desktop file; replicate that for the installed copy.
+  install -d "${pkgdir}/usr/bin"
+  cat > "${pkgdir}/usr/bin/AA25Assist" <<'EOF'
+#!/bin/sh
+export PATH="/opt/AA25Assist/usr/bin${PATH:+:$PATH}"
+exec /opt/AA25Assist/usr/bin/25Assist.Launcher "$@"
 EOF
+  chmod 755 "${pkgdir}/usr/bin/AA25Assist"
 
-	install -Dm644 "${srcdir}/Americas Army.desktop" "${pkgdir}/usr/share/applications/Americas Army.desktop"
+  install -Dm644 squashfs-root/usr/share/icons/hicolor/scalable/apps/AA25Assist.png \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/AA25Assist.png"
 
-	msg2 "Done!"
+  # Desktop entry from the AppImage, Exec pointed at the wrapper, AppImage
+  # version marker dropped.
+  install -d "${pkgdir}/usr/share/applications"
+  sed -e 's|^Exec=.*|Exec=AA25Assist|' -e '/^X-AppImage-Version=/d' \
+    squashfs-root/AA25Assist.desktop > "${pkgdir}/usr/share/applications/AA25Assist.desktop"
+  chmod 644 "${pkgdir}/usr/share/applications/AA25Assist.desktop"
 }
