@@ -1,17 +1,17 @@
 pkgbase = mcb-migrate
 	pkgdesc = Inspect sealed backups and rehearse isolated migrations into mcb Vault
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/MCB-SMART-BOY/mcb-mail
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
-	depends = mcb=0.9.0
+	depends = mcb=0.10.0
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = https://github.com/MCB-SMART-BOY/mcb-mail/releases/download/v0.10.0/mcb-mail-0.10.0-source.tar.gz
-	sha256sums = 8543d4330936ec0c6cd824a9673622ab2f10960999884e8beeae86bbd0543b28
+	source = https://github.com/MCB-SMART-BOY/mcb-mail/releases/download/v0.11.0/mcb-mail-0.11.0-source.tar.gz
+	sha256sums = 0c0359c42b03ab00d002dcbb5b0f76617fae48a261be0c30c55dc512656a0d85
 
 pkgname = mcb-migrate

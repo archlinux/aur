@@ -1,16 +1,16 @@
 # Maintainer: MCB-SMART-BOY <177301053+MCB-SMART-BOY@users.noreply.github.com>
 pkgname=mcb-migrate
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Inspect sealed backups and rehearse isolated migrations into mcb Vault'
 arch=('x86_64' 'aarch64')
 url='https://github.com/MCB-SMART-BOY/mcb-mail'
 license=('Apache-2.0')
-depends=('mcb=0.9.0' 'glibc' 'libgcc')
+depends=('mcb=0.10.0' 'glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("$url/releases/download/v$pkgver/mcb-mail-$pkgver-source.tar.gz")
-sha256sums=('8543d4330936ec0c6cd824a9673622ab2f10960999884e8beeae86bbd0543b28')
+sha256sums=('0c0359c42b03ab00d002dcbb5b0f76617fae48a261be0c30c55dc512656a0d85')
 
 build() {
   cd "$srcdir/mcb-mail"
