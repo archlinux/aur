@@ -2,7 +2,7 @@
 # Maintainer: John Mylchreest <jmylchreest@gmail.com>
 
 pkgname='tinct-bin'
-pkgver=0.6.6
+pkgver=0.6.7
 pkgrel=1
 pkgdesc='Generate colour palettes from images and apply system-wide theming'
 url='https://github.com/jmylchreest/tinct'
@@ -12,13 +12,13 @@ provides=('tinct')
 conflicts=('tinct')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/jmylchreest/tinct/releases/download/v${pkgver}/tinct_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('b3ab1a3ff1370a405ea323d505b49d965a9e6786adaaed6c1897ff0906b2edd9')
+sha256sums_aarch64=('9cfb219d364c614730b8870ab9ade8c176292bd1fb57209958065777ccd6ff36')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/jmylchreest/tinct/releases/download/v${pkgver}/tinct_${pkgver}_Linux_armv7.tar.gz")
-sha256sums_armv7h=('ce2595ad38404f26e85955b0628d3e7f9a1eee4f1b0e77a6c2cc57c8b5b9e872')
+sha256sums_armv7h=('15127139b35d238fd334090345ce99702bfe5224ea467f2662e2d2122a5d0f86')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/jmylchreest/tinct/releases/download/v${pkgver}/tinct_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('f987dbe8e14ab0279ffa9e19df6758868114d64d4032cf1b387b2b349b078716')
+sha256sums_x86_64=('0e54558f8355a3beea5e80f0d4e2dca47ab2eed601527247d360398063d7a321')
 
 package() {
   # bin
