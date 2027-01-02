@@ -1,0 +1,15 @@
+pkgbase = ttf-maplemono
+	pkgdesc = Maple Mono monospace font (round corners, ligatures, static TTF)
+	pkgver = 8.1
+	pkgrel = 1
+	url = https://github.com/subframe7536/maple-font
+	arch = any
+	license = OFL-1.1
+	conflicts = ttf-maplemono-vf
+	noextract = ttf-maplemono-8.1-1.zip
+	options = !strip
+	options = !debug
+	source = ttf-maplemono-8.1-1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMono-TTF.zip
+	b2sums = 85716b1107556c6e8682c0ef1e01ae09ed2a838eba2a08e6e31e970a2ef8e5af7f0d15d1756772b3f5aaec70c256e5f6b35e75395e6e8979a83a303e85bb854d
+
+pkgname = ttf-maplemono
