@@ -1,6 +1,6 @@
 pkgbase = krunner-yubikey-oath
 	pkgdesc = YubiKey and Nitrokey OATH (TOTP/HOTP) codes in KRunner, for KDE Plasma 6.8 and newer
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/jkolo/yubikey-oath-krunner
 	install = krunner-yubikey-oath.install
@@ -26,7 +26,7 @@ pkgbase = krunner-yubikey-oath
 	depends = plasma-workspace>=6.8
 	depends = qqc2-desktop-style
 	depends = zxing-cpp
-	source = krunner-yubikey-oath-3.0.0.tar.gz::https://github.com/jkolo/yubikey-oath-krunner/archive/v3.0.0.tar.gz
-	sha256sums = 4456038b67e3f26af667973977b1b67374ecd5c057a2f12413d15dc21aecd245
+	source = krunner-yubikey-oath-3.0.1.tar.gz::https://github.com/jkolo/yubikey-oath-krunner/archive/v3.0.1.tar.gz
+	sha256sums = 6158791e59af97deaca2be81874580c5b972723d01a1502b0a2c8568422b9aab
 
 pkgname = krunner-yubikey-oath

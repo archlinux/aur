@@ -1,6 +1,6 @@
 # Maintainer: Jurek Kołosowski <jurek@kolosowscy.pl>
 pkgname=krunner-yubikey-oath
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="YubiKey and Nitrokey OATH (TOTP/HOTP) codes in KRunner, for KDE Plasma 6.8 and newer"
 arch=('x86_64')
@@ -32,7 +32,7 @@ makedepends=(
 )
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/jkolo/yubikey-oath-krunner/archive/v${pkgver}.tar.gz")
-sha256sums=('4456038b67e3f26af667973977b1b67374ecd5c057a2f12413d15dc21aecd245')
+sha256sums=('6158791e59af97deaca2be81874580c5b972723d01a1502b0a2c8568422b9aab')
 
 build() {
     cd "${srcdir}/yubikey-oath-krunner-${pkgver}"
