@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hotkey Hub
+Comment=Control other PCs with hotkeys
+Exec=hotkey-hub
+Icon=hotkey-hub
+Terminal=true
+Categories=Utility;
