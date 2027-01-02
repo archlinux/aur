@@ -1,0 +1,4 @@
+post_install() {
+  echo 'Restart Dolphin if it is open. If it still shows no SWF thumbnails, tick'
+  echo '"Shockwave Flash file" in Configure Dolphin > Interface > Previews.'
+}

@@ -1,0 +1,20 @@
+pkgbase = swf-thumbnailer
+	pkgdesc = Flash (SWF) thumbnails for Dolphin, Nautilus and other file managers, via Ruffle
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/utku-helvaci/swf_thumbnailer_ruffle
+	install = swf-thumbnailer.install
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	makedepends = java-runtime-headless
+	depends = glibc
+	depends = libgcc
+	depends = vulkan-icd-loader
+	optdepends = libglvnd: OpenGL rendering where no Vulkan driver works
+	options = !debug
+	source = swf-thumbnailer-0.1.0.tar.gz::https://github.com/utku-helvaci/swf_thumbnailer_ruffle/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 1bc9c1407038c1d44a9ce6e5119f8de7f43a78c9f6833b9be412df972a7e1997
+
+pkgname = swf-thumbnailer
