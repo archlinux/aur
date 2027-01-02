@@ -1,6 +1,6 @@
 pkgbase = anodizer-bin
 	pkgdesc = A Rust-native release automation tool
-	pkgver = 0.31.4
+	pkgver = 0.32.0
 	pkgrel = 1
 	url = https://github.com/tj-smith47/anodizer
 	license = MIT
@@ -10,10 +10,10 @@ pkgbase = anodizer-bin
 	conflicts = anodizer
 	provides = anodizer
 	arch = aarch64
-	source_aarch64 = anodizer-bin_0.31.4_aarch64.tar.gz::https://github.com/tj-smith47/anodizer/releases/download/v0.31.4/anodizer-0.31.4-linux-arm64.tar.gz
-	sha256sums_aarch64 = efb99807048c9054c8e79281359985a5d5088d4115238b64d2ece8d2246117f4
+	source_aarch64 = anodizer-bin_0.32.0_aarch64.tar.gz::https://github.com/tj-smith47/anodizer/releases/download/v0.32.0/anodizer-0.32.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = f062e96123a4a50690b634ca29a39dfe557a12dd7865c26c63598d0f52eb58bb
 	arch = x86_64
-	source_x86_64 = anodizer-bin_0.31.4_x86_64.tar.gz::https://github.com/tj-smith47/anodizer/releases/download/v0.31.4/anodizer-0.31.4-linux-amd64.tar.gz
-	sha256sums_x86_64 = 52a119f6d6b658f84417e41fdace037f475152d542a4e0bfc7573c80cd9ec347
+	source_x86_64 = anodizer-bin_0.32.0_x86_64.tar.gz::https://github.com/tj-smith47/anodizer/releases/download/v0.32.0/anodizer-0.32.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 82e66c5e338eceb0b18d6136e6eadce31bbdbfa2b859ad186895082fdde64b95
 
 pkgname = anodizer-bin
