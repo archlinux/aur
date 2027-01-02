@@ -1,15 +1,15 @@
 pkgbase = o-pi-remote-worker-git
 	pkgdesc = Remote worker for o-pi
-	pkgver = r782.g6c9b5acf
-	pkgrel = 2
+	pkgver = r823.g8458c8e7
+	pkgrel = 1
 	url = https://github.com/Orion-zhen/o-pi
 	arch = x86_64
 	license = AGPL-3.0-only
 	depends = bash
-	depends = bun>=1.4.0
+	depends = bun
 	depends = git
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = icu
 	optdepends = o-pi: o-pi TUI
 	optdepends = o-pi-web: o-pi WebUI
