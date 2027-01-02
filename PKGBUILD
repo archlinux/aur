@@ -4,7 +4,7 @@
 
 pkgname=tcping-go
 pkgver=3.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A cross-platform ping program for TCP ports inspired by the Linux's ping utility."
 arch=('x86_64' 'aarch64')
 url='https://github.com/pouriyajamshidi/tcping'
@@ -25,7 +25,7 @@ build() {
     export CGO_CPPFLAGS="${CPPFLAGS}"
     export GOPATH="${srcdir}"
 
-    go build -o ./tcping -ldflags "-s -w -X main.version=${pkgver}"
+    go build -ldflags="-X main.version=${pkgver}" -o tcping ./cmd/tcping
 }
 
 package() {

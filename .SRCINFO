@@ -1,7 +1,7 @@
 pkgbase = tcping-go
 	pkgdesc = A cross-platform ping program for TCP ports inspired by the Linux's ping utility.
 	pkgver = 3.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/pouriyajamshidi/tcping
 	arch = x86_64
 	arch = aarch64
