@@ -1,0 +1,27 @@
+pkgbase = nfc-gpd
+	pkgdesc = Terminal view of the NFC readers and of the tags put on them: a PC/SC daemon and its client
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/goabonga/nfc-gpd
+	install = nfc-gpd.install
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = pkgconf
+	makedepends = toml11
+	depends = ctui>=0.2.0
+	depends = ncurses
+	depends = json-c
+	depends = pcsclite
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = ccid: driver of the USB CCID readers, for pcscd
+	optdepends = acsccid: driver of the ACS readers such as the ACR122U, for pcscd
+	optdepends = ttf-nerd-fonts-symbols: Powerline glyphs of the tab and status bars
+	conflicts = tlp
+	options = !debug
+	source = nfc-gpd-0.2.0.tar.gz::https://github.com/goabonga/nfc-gpd/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 38f3eaaa13cc79fb911d706e86d2915e949f352d760e61030cdb20bf7ebcf2cd
+
+pkgname = nfc-gpd

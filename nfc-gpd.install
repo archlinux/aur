@@ -1,0 +1,39 @@
+# Package hooks run as root: never choose or impersonate a session user.
+# The service, its account (sysusers.d) and its polkit rule are installed
+# under /usr and picked up by the systemd hooks and by polkit; nothing is
+# enabled or started here, and no kernel module is touched.
+post_install() {
+  cat <<'MSG'
+==> nfc-gpd installed. The daemon runs as the nfc-gpd account that the
+    package creates, and finds the readers through pcscd, which needs a
+    driver for them: ccid, or acsccid for the readers of ACS. A polkit
+    rule of the package lets that account, and nobody else, use pcscd.
+    As root, start the daemon (its unit asks for pcscd.socket):
+      systemctl enable --now nfc-daemon
+    and for each user of nfc, so that it may use the daemon's socket in
+    /run/nfc-gpd and read the tags put on the readers:
+      usermod -aG nfc-gpd <user>
+    then log in again and run: nfc
+    A reader the kernel holds (pn533_usb takes the ACR122U) stays unseen
+    until that module is blacklisted: see nfc-daemon(8). The package
+    never does it for you.
+MSG
+}
+
+post_upgrade() {
+  cat <<'MSG'
+==> A running daemon keeps the previous version until it is restarted:
+      systemctl try-restart nfc-daemon
+MSG
+}
+
+pre_remove() {
+  systemctl disable --now nfc-daemon.service 2>/dev/null || true
+}
+
+post_remove() {
+  cat <<'MSG'
+==> The user and group nfc-gpd are kept: remove them by hand if you do
+    not need them.
+MSG
+}
