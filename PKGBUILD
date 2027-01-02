@@ -5,8 +5,9 @@ _upstream_name=fsel
 _execname=fsel
 
 pkgname=fsel-bin
+_pkgname=fsel
 pkgver=4.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast TUI app launcher and fuzzy finder for GNU/Linux and *BSD (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/${_upstream_author}/${_upstream_name}"

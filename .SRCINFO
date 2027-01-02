@@ -1,7 +1,7 @@
 pkgbase = fsel-bin
 	pkgdesc = Fast TUI app launcher and fuzzy finder for GNU/Linux and *BSD (prebuilt binary)
 	pkgver = 4.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Mjoyufull/fsel
 	arch = x86_64
 	arch = aarch64
