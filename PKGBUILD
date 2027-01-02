@@ -5,8 +5,8 @@
 # Regenerate checksums and .SRCINFO for a release with scripts/linux/gen-aur.sh.
 pkgname=creel-bin
 _pkgname=creel
-_tag=0.1.0-alpha18
-pkgver=0.1.0alpha18
+_tag=0.1.0-alpha19
+pkgver=0.1.0alpha19
 pkgrel=1
 pkgdesc='Modern file manager, unofficial Linux port of Files by the Files Community (was LinuxFiles), prebuilt binaries'
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=('polkit: authenticated root actions'
             'mpv: audio and video playback in the preview pane'
             'webkit2gtk-4.1: rendered HTML previews')
 provides=("$_pkgname")
-# linuxfiles-bin from 0.1.0alpha18 on is an empty package that depends on this one.
+# linuxfiles-bin from 0.1.0alpha18 on is an empty package that points to this one.
 conflicts=("$_pkgname" 'linuxfiles' 'linuxfiles-bin<0.1.0alpha18')
 replaces=('linuxfiles-bin')
 options=('!strip' '!debug')  # stripping breaks the self-contained .NET binaries
@@ -30,7 +30,7 @@ _base="$url/releases/download/linux-v$_tag"
 source=("$pkgname-$pkgver.tar.gz::$_base/creel-linux-x64.tar.gz"
         "$pkgname-packaging-$pkgver.tar.gz::$_base/creel-packaging.tar.gz")
 noextract=("$pkgname-$pkgver.tar.gz" "$pkgname-packaging-$pkgver.tar.gz")
-sha256sums=('26a431244991470f663ba46c9193c93c5e64b89a7489ec3b3eb88137621d19ec' 'cb043fa920fa3c6d709b8addedcb6e723d83038249f3ab3f8b8e7ab6ac81cbf4')
+sha256sums=('ff020fae0032f9b784171595e0b048e3d247652d86bd3e51cea488a66ea2b8c7' '9bf02faa405241b993bfcafeefe735a85d8e938578e49e6faad0cd048bdd945b')
 
 prepare() {
   mkdir -p app packaging

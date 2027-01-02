@@ -1,6 +1,6 @@
 pkgbase = creel-bin
 	pkgdesc = Modern file manager, unofficial Linux port of Files by the Files Community (was LinuxFiles), prebuilt binaries
-	pkgver = 0.1.0alpha18
+	pkgver = 0.1.0alpha19
 	pkgrel = 1
 	url = https://github.com/MemerGamer/Creel
 	arch = x86_64
@@ -30,13 +30,13 @@ pkgbase = creel-bin
 	conflicts = linuxfiles
 	conflicts = linuxfiles-bin<0.1.0alpha18
 	replaces = linuxfiles-bin
-	noextract = creel-bin-0.1.0alpha18.tar.gz
-	noextract = creel-bin-packaging-0.1.0alpha18.tar.gz
+	noextract = creel-bin-0.1.0alpha19.tar.gz
+	noextract = creel-bin-packaging-0.1.0alpha19.tar.gz
 	options = !strip
 	options = !debug
-	source = creel-bin-0.1.0alpha18.tar.gz::https://github.com/MemerGamer/Creel/releases/download/linux-v0.1.0-alpha18/creel-linux-x64.tar.gz
-	source = creel-bin-packaging-0.1.0alpha18.tar.gz::https://github.com/MemerGamer/Creel/releases/download/linux-v0.1.0-alpha18/creel-packaging.tar.gz
-	sha256sums = 26a431244991470f663ba46c9193c93c5e64b89a7489ec3b3eb88137621d19ec
-	sha256sums = cb043fa920fa3c6d709b8addedcb6e723d83038249f3ab3f8b8e7ab6ac81cbf4
+	source = creel-bin-0.1.0alpha19.tar.gz::https://github.com/MemerGamer/Creel/releases/download/linux-v0.1.0-alpha19/creel-linux-x64.tar.gz
+	source = creel-bin-packaging-0.1.0alpha19.tar.gz::https://github.com/MemerGamer/Creel/releases/download/linux-v0.1.0-alpha19/creel-packaging.tar.gz
+	sha256sums = ff020fae0032f9b784171595e0b048e3d247652d86bd3e51cea488a66ea2b8c7
+	sha256sums = 9bf02faa405241b993bfcafeefe735a85d8e938578e49e6faad0cd048bdd945b
 
 pkgname = creel-bin
