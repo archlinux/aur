@@ -1,6 +1,6 @@
 # Maintainer: Daniel Kuehn <daniel@kuehn.foo>
 pkgname=wordgen
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc='A CLI random word generator.'
 arch=('x86_64')
@@ -8,7 +8,7 @@ url='https://github.com/wordgen/cli'
 license=('AGPL-3.0-or-later')
 makedepends=('go')
 source=("$url/archive/v$pkgver.tar.gz")
-sha256sums=('e741e272f89a70e0ea514a920e598a831f58c73e5f97abfc4a3429db3e8c5a87')
+sha256sums=('e0ff0ab3042d7ef0882b0c88d706821db8ab882e90713d296928410c1b4613bc')
 
 check() {
   cd "$srcdir/cli-$pkgver"
