@@ -3,12 +3,12 @@
 pkgname=k86-software-git
 _pkgname=k86-software
 pkgver=0.2.1.r3.g62f3ce9
-pkgrel=1
+pkgrel=2
 pkgdesc='Configuration software for the Attack Shark K86 keyboard (CLI, GTK 3 GUI and C library, git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/TheElevatedOne/K86-Software-Linux'
 license=('GPL-3.0-only')
-depends=('gcc-libs' 'glibc' 'gtk3' 'libayatana-appindicator')
+depends=('libgcc' 'libstdc++' 'glibc' 'gtk3' 'libayatana-appindicator')
 makedepends=('git' 'cmake' 'pkgconf')
 provides=("$_pkgname" 'libk86.so')
 conflicts=("$_pkgname" 'attackshark-k86')
