@@ -5,7 +5,7 @@
 
 pkgname=sonic-crypto-library
 pkgver=2.3.12
-pkgrel=2
+pkgrel=3
 pkgdesc='SonicDE cryptographic library'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-crypto-library'
