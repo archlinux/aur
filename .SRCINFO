@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-es-cl
 	pkgdesc = Spanish (Chile) language pack for Firefox Nightly
-	pkgver = 164.0a1.20270101.095048
+	pkgver = 164.0a1.20270101.213945
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-es-cl
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-es-CL-164.0a1.20270101.095048.xpi
-	source = firefox-nightly-i18n-es-CL-164.0a1.20270101.095048.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.es-CL.langpack.xpi
-	sha256sums = 50722213280028f019d030d403f1d3c1137f2abc57d474aa7ddddb395076688d
+	noextract = firefox-nightly-i18n-es-CL-164.0a1.20270101.213945.xpi
+	source = firefox-nightly-i18n-es-CL-164.0a1.20270101.213945.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.es-CL.langpack.xpi
+	sha256sums = 44dfdba9b98da659b13105703d0bde0dd4fb6c75583717fcbea68ef0fdf6fae3
 
 pkgname = firefox-nightly-i18n-es-cl
