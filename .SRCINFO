@@ -1,6 +1,6 @@
 pkgbase = ears-llm-bin
 	pkgdesc = OpenAI-compatible transcript clean-up server for ears, backed by llama.cpp
-	pkgver = 0.7.1
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/dvjn/ears
 	install = ears-llm-bin.install
@@ -16,7 +16,7 @@ pkgbase = ears-llm-bin
 	provides = ears-llm
 	conflicts = ears-llm
 	options = !debug
-	source = https://github.com/dvjn/ears/releases/download/v0.7.1/ears-llm-0.7.1-x86_64.tar.gz
-	sha256sums = bad47dd43ff6475f548fc36264734f0792ee4a7dd37f1c73236ea9452451f6e4
+	source = https://github.com/dvjn/ears/releases/download/v0.7.2/ears-llm-0.7.2-x86_64.tar.gz
+	sha256sums = 2374366aac21a32448b9c2d490894326f3e063a26ce029fd79bab38ceff2ddb1
 
 pkgname = ears-llm-bin

@@ -1,6 +1,6 @@
 # Maintainer: dvjn <git@dvjn.dev>
 pkgname=ears-llm-bin
-pkgver=0.7.1 # x-release-please-version
+pkgver=0.7.2 # x-release-please-version
 pkgrel=1
 pkgdesc="OpenAI-compatible transcript clean-up server for ears, backed by llama.cpp"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('ears-llm')
 options=('!debug')
 install=ears-llm-bin.install
 source=("$url/releases/download/v$pkgver/ears-llm-$pkgver-x86_64.tar.gz")
-sha256sums=('bad47dd43ff6475f548fc36264734f0792ee4a7dd37f1c73236ea9452451f6e4')
+sha256sums=('2374366aac21a32448b9c2d490894326f3e063a26ce029fd79bab38ceff2ddb1')
 
 package() {
     cd "ears-llm-$pkgver-x86_64"
