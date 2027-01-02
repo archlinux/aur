@@ -14,18 +14,18 @@ pkgname=(
   openjdk-wakefield-src
 )
 # on a majorver change, don't forget to update the misc files that come along this PKGBUILD
-_majorver=25
-_minorver=0
-_securityver=1
-_updatever=36
-pkgver=25.0.1.36.r344.g0bf2bd4
+_majorver=27
+_minorver=
+_securityver=
+_updatever=
+pkgver=27.0.0.0.r1.g15949ca
 pkgrel=1
 _git_tag=jdk-${_majorver}.${_minorver}.${_securityver}+${_updatever}
 arch=('x86_64')
 url='https://openjdk.org/projects/wakefield/'
 license=('LicenseRef-Java')
 makedepends=(
-  'java-environment>=22'
+  'java-environment>=25'
   alsa-lib
   bash
   cpio
@@ -60,7 +60,7 @@ optdepends=(
 )
 # options=(!lto)
 source=(
-  "git+https://github.com/openjdk/wakefield.git#branch=jdk25-wayland"
+  "git+https://github.com/openjdk/wakefield.git#branch=master-wayland"
   freedesktop-java.desktop
   freedesktop-jconsole.desktop
   freedesktop-jshell.desktop
@@ -91,25 +91,29 @@ _nonheadless=(
 _commondeps=(
   'java-runtime-common>=3'
   ca-certificates-utils
-  freetype2
-  gcc-libs
-  glibc
-  harfbuzz
-  lcms2
-  libfreetype.so
-  libharfbuzz.so
-  libjpeg-turbo
-  libjpeg.so
-  liblcms2.so
   libnet
   nss
-  wayland
+  freetype2     # libfreetype.so.6
+  giflib        # libgif.so.7
+  glibc         # ld-linux-x86-64.so.2, libc.so.6, libm.so.6
+  harfbuzz      # libharfbuzz.so.0
+  lcms2         # liblcms2.so.2
+  libgcc        # libgcc_s.so.1
+  libjpeg-turbo # libjpeg.so.8
+  libpng        # libpng16.so.16
+  libstdc++     # libstdc++.so.6
+  libxkbcommon  # libxkbcommon.so.0
+  wayland       # libwayland-client.so.0, libwayland-cursor.so.0
+  zlib          # libz.so.1
 )
 
 pkgver() {
   cd ${_jdkdir}
 
-  printf "${_majorver}.${_minorver}.${_securityver}.${_updatever}.r%s.g%s" "$(git rev-list --count e961b13cd68bc352b86af17c7e53df8537519beb..HEAD)" "$(git rev-parse --short=7 HEAD)"
+  source make/conf/version-numbers.conf
+
+  # printf "${_majorver}.${_minorver}.${_securityver}.${_updatever}.r%s.g%s" "$(git rev-list --count e961b13cd68bc352b86af17c7e53df8537519beb..HEAD)" "$(git rev-parse --short=7 HEAD)"
+  printf "${DEFAULT_VERSION_FEATURE}.${DEFAULT_VERSION_INTERIM}.${DEFAULT_VERSION_UPDATE}.${DEFAULT_VERSION_PATCH}.r%s.g%s" "$(git rev-list --count 90eebaa344d3db6dd92ed6f0531a7dd30c311d67..HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
@@ -261,9 +265,11 @@ package_jre-openjdk-wakefield() {
   pkgdesc="OpenJDK Java ${_majorver} wayland full runtime environment"
   depends=(
     "${_commondeps[@]}"
-    giflib
-    libgif.so
-    libpng
+    libx11     # libX11.so.6
+    libxext    # libXext.so.6
+    libxi      # libXi.so.6
+    libxrender # libXrender.so.1
+    libxtst    # libXtst.so.6
   )
   optdepends=(
     'alsa-lib: for basic sound support'
@@ -346,21 +352,13 @@ package_jdk-openjdk-wakefield() {
   depends=(
     "${_commondeps[@]}"
     'java-environment-common=3'
-    ca-certificates-utils
-    freetype2
-    harfbuzz
     hicolor-icon-theme
-    lcms2
     libelf
-    libfreetype.so
-    libgif.so
-    libharfbuzz.so
-    libjpeg-turbo
-    libjpeg.so
-    liblcms2.so
-    libnet
-    libpng
-    nss
+    libx11     # libX11.so.6
+    libxext    # libXext.so.6
+    libxi      # libXi.so.6
+    libxrender # libXrender.so.1
+    libxtst    # libXtst.so.6
   )
   optdepends=(
     'java-rhino: for some JavaScript support'

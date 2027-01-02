@@ -1,10 +1,10 @@
 pkgbase = java-openjdk-wakefield
-	pkgver = 25.0.1.36.r344.g0bf2bd4
+	pkgver = 27.0.0.0.r1.g15949ca
 	pkgrel = 1
 	url = https://openjdk.org/projects/wakefield/
 	arch = x86_64
 	license = LicenseRef-Java
-	makedepends = java-environment>=22
+	makedepends = java-environment>=25
 	makedepends = alsa-lib
 	makedepends = bash
 	makedepends = cpio
@@ -34,7 +34,7 @@ pkgbase = java-openjdk-wakefield
 	makedepends = wayland-protocols
 	makedepends = zip
 	optdepends = gvfs: open links e.g. hyperlinks
-	source = git+https://github.com/openjdk/wakefield.git#branch=jdk25-wayland
+	source = git+https://github.com/openjdk/wakefield.git#branch=master-wayland
 	source = freedesktop-java.desktop
 	source = freedesktop-jconsole.desktop
 	source = freedesktop-jshell.desktop
@@ -44,51 +44,44 @@ pkgbase = java-openjdk-wakefield
 	sha256sums = cd83d0a053954ea46a37b057e73668d5933deac873630aeaca06dc072c532413
 
 pkgname = jdk-openjdk-wakefield
-	pkgdesc = OpenJDK Java 25 wayland development kit
+	pkgdesc = OpenJDK Java 27 wayland development kit
 	install = install_jdk-openjdk.sh
 	depends = java-runtime-common>=3
 	depends = ca-certificates-utils
+	depends = libnet
+	depends = nss
 	depends = freetype2
-	depends = gcc-libs
+	depends = giflib
 	depends = glibc
 	depends = harfbuzz
 	depends = lcms2
-	depends = libfreetype.so
-	depends = libharfbuzz.so
+	depends = libgcc
 	depends = libjpeg-turbo
-	depends = libjpeg.so
-	depends = liblcms2.so
-	depends = libnet
-	depends = nss
-	depends = wayland
-	depends = java-environment-common=3
-	depends = ca-certificates-utils
-	depends = freetype2
-	depends = harfbuzz
-	depends = hicolor-icon-theme
-	depends = lcms2
-	depends = libelf
-	depends = libfreetype.so
-	depends = libgif.so
-	depends = libharfbuzz.so
-	depends = libjpeg-turbo
-	depends = libjpeg.so
-	depends = liblcms2.so
-	depends = libnet
 	depends = libpng
-	depends = nss
+	depends = libstdc++
+	depends = libxkbcommon
+	depends = wayland
+	depends = zlib
+	depends = java-environment-common=3
+	depends = hicolor-icon-theme
+	depends = libelf
+	depends = libx11
+	depends = libxext
+	depends = libxi
+	depends = libxrender
+	depends = libxtst
 	optdepends = java-rhino: for some JavaScript support
 	optdepends = alsa-lib: for basic sound support
 	optdepends = gtk3: for the Gtk+ 3 look and feel - desktop usage
-	provides = java-environment=25
-	provides = java-environment-openjdk=25
-	provides = jdk25-openjdk-wakefield=25.0.1.36.r344.g0bf2bd4-1
-	provides = java-runtime=25
-	provides = java-runtime-openjdk=25
-	provides = jre25-openjdk-wakefield=25.0.1.36.r344.g0bf2bd4-1
-	provides = java-runtime-headless=25
-	provides = java-runtime-headless-openjdk=25
-	provides = jre25-openjdk-wakefield-headless=25.0.1.36.r344.g0bf2bd4-1
+	provides = java-environment=27
+	provides = java-environment-openjdk=27
+	provides = jdk27-openjdk-wakefield=27.0.0.0.r1.g15949ca-1
+	provides = java-runtime=27
+	provides = java-runtime-openjdk=27
+	provides = jre27-openjdk-wakefield=27.0.0.0.r1.g15949ca-1
+	provides = java-runtime-headless=27
+	provides = java-runtime-headless-openjdk=27
+	provides = jre27-openjdk-wakefield-headless=27.0.0.0.r1.g15949ca-1
 	conflicts = jre-openjdk-wakefield
 	conflicts = jre-openjdk-wakefield-headless
 	backup = etc/java-openjdk-wakefield/logging.properties
@@ -107,34 +100,37 @@ pkgname = jdk-openjdk-wakefield
 	backup = etc/java-openjdk-wakefield/sound.properties
 
 pkgname = jre-openjdk-wakefield
-	pkgdesc = OpenJDK Java 25 wayland full runtime environment
+	pkgdesc = OpenJDK Java 27 wayland full runtime environment
 	install = install_jre-openjdk.sh
 	depends = java-runtime-common>=3
 	depends = ca-certificates-utils
+	depends = libnet
+	depends = nss
 	depends = freetype2
-	depends = gcc-libs
+	depends = giflib
 	depends = glibc
 	depends = harfbuzz
 	depends = lcms2
-	depends = libfreetype.so
-	depends = libharfbuzz.so
+	depends = libgcc
 	depends = libjpeg-turbo
-	depends = libjpeg.so
-	depends = liblcms2.so
-	depends = libnet
-	depends = nss
-	depends = wayland
-	depends = giflib
-	depends = libgif.so
 	depends = libpng
+	depends = libstdc++
+	depends = libxkbcommon
+	depends = wayland
+	depends = zlib
+	depends = libx11
+	depends = libxext
+	depends = libxi
+	depends = libxrender
+	depends = libxtst
 	optdepends = alsa-lib: for basic sound support
 	optdepends = gtk3: for the Gtk+ 3 look and feel - desktop usage
-	provides = java-runtime=25
-	provides = java-runtime-openjdk=25
-	provides = jre25-openjdk-wakefield=25.0.1.36.r344.g0bf2bd4-1
-	provides = java-runtime-headless=25
-	provides = java-runtime-headless-openjdk=25
-	provides = jre25-openjdk-wakefield-headless=25.0.1.36.r344.g0bf2bd4-1
+	provides = java-runtime=27
+	provides = java-runtime-openjdk=27
+	provides = jre27-openjdk-wakefield=27.0.0.0.r1.g15949ca-1
+	provides = java-runtime-headless=27
+	provides = java-runtime-headless-openjdk=27
+	provides = jre27-openjdk-wakefield-headless=27.0.0.0.r1.g15949ca-1
 	conflicts = jdk-openjdk-wakefield
 	conflicts = jre-openjdk-wakefield-headless
 	backup = etc/java-openjdk-wakefield/logging.properties
@@ -153,27 +149,28 @@ pkgname = jre-openjdk-wakefield
 	backup = etc/java-openjdk-wakefield/sound.properties
 
 pkgname = jre-openjdk-wakefield-headless
-	pkgdesc = OpenJDK Java 25 wayland headless runtime environment
+	pkgdesc = OpenJDK Java 27 wayland headless runtime environment
 	install = install_jre-openjdk-headless.sh
 	depends = java-runtime-common>=3
 	depends = ca-certificates-utils
+	depends = libnet
+	depends = nss
 	depends = freetype2
-	depends = gcc-libs
+	depends = giflib
 	depends = glibc
 	depends = harfbuzz
 	depends = lcms2
-	depends = libfreetype.so
-	depends = libharfbuzz.so
+	depends = libgcc
 	depends = libjpeg-turbo
-	depends = libjpeg.so
-	depends = liblcms2.so
-	depends = libnet
-	depends = nss
+	depends = libpng
+	depends = libstdc++
+	depends = libxkbcommon
 	depends = wayland
+	depends = zlib
 	optdepends = java-rhino: for some JavaScript support
-	provides = java-runtime-headless=25
-	provides = java-runtime-headless-openjdk=25
-	provides = jre25-openjdk-wakefield-headless=25.0.1.36.r344.g0bf2bd4-1
+	provides = java-runtime-headless=27
+	provides = java-runtime-headless-openjdk=27
+	provides = jre27-openjdk-wakefield-headless=27.0.0.0.r1.g15949ca-1
 	conflicts = jdk-openjdk-wakefield
 	conflicts = jre-openjdk-wakefield
 	backup = etc/java-openjdk-wakefield/logging.properties
@@ -192,11 +189,11 @@ pkgname = jre-openjdk-wakefield-headless
 	backup = etc/java-openjdk-wakefield/sound.properties
 
 pkgname = openjdk-wakefield-doc
-	pkgdesc = OpenJDK Java 25 wayland documentation
-	depends = jdk25-openjdk-wakefield=25.0.1.36.r344.g0bf2bd4-1
-	provides = openjdk25-doc=25.0.1.36.r344.g0bf2bd4-1
+	pkgdesc = OpenJDK Java 27 wayland documentation
+	depends = jdk27-openjdk-wakefield=27.0.0.0.r1.g15949ca-1
+	provides = openjdk27-doc=27.0.0.0.r1.g15949ca-1
 
 pkgname = openjdk-wakefield-src
-	pkgdesc = OpenJDK Java 25 wayland sources
-	depends = jdk25-openjdk-wakefield=25.0.1.36.r344.g0bf2bd4-1
-	provides = openjdk25-src=25.0.1.36.r344.g0bf2bd4-1
+	pkgdesc = OpenJDK Java 27 wayland sources
+	depends = jdk27-openjdk-wakefield=27.0.0.0.r1.g15949ca-1
+	provides = openjdk27-src=27.0.0.0.r1.g15949ca-1
