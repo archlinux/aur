@@ -1,12 +1,12 @@
 pkgbase = nuclei-templates
 	pkgdesc = Templates for the nuclei engine to find security vulnerabilities
-	pkgver = 10.5.5
+	pkgver = 10.5.7
 	pkgrel = 1
 	url = https://github.com/projectdiscovery/nuclei-templates
 	arch = any
 	license = MIT
 	options = !strip
-	source = nuclei-templates-10.5.5.tar.gz::https://github.com/projectdiscovery/nuclei-templates/archive/v10.5.5.tar.gz
-	sha256sums = 8c822cc932e5d61bc43ebd5802347c027ed47260067d55671d8c32e5e8c069fa
+	source = nuclei-templates-10.5.7.tar.gz::https://github.com/projectdiscovery/nuclei-templates/archive/v10.5.7.tar.gz
+	sha256sums = 121066e536e2337ab68d7f2b91893b914b63cd5f1853d29fcfe8a1b5b008250e
 
 pkgname = nuclei-templates
