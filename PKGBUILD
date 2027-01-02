@@ -4,8 +4,8 @@
 # Contributor: Krut Patel <kroot.patel@gmail.com>
 
 pkgname=sioyek-git
-pkgver=2.0.0.r1170.g1e2f8037
-pkgrel=2
+pkgver=3.alpha1.r1.geb92653e
+pkgrel=1
 pkgdesc="PDF viewer for research papers and technical books."
 arch=(x86_64)
 license=(GPL3)
@@ -20,7 +20,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "sioyek"
-  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  git describe --long --tags | sed 's/^v//;s/^sioyek//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
