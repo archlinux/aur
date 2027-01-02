@@ -1,6 +1,6 @@
 pkgbase = waha-tui
 	pkgdesc = Terminal UI for WhatsApp through a WAHA server
-	pkgver = 1.7.5
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/muhammedaksam/waha-tui
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = waha-tui
 	license = MIT
 	makedepends = npm
 	depends = nodejs
-	noextract = waha-tui-1.7.5.tgz
-	source = waha-tui-1.7.5.tgz::https://registry.npmjs.org/@muhammedaksam/waha-tui/-/waha-tui-1.7.5.tgz
-	sha256sums = 34edea7c5b2c9fcf6cf70b3d9d7c6cda587c03ba18c90697c5509cb31d8ccffc
+	noextract = waha-tui-1.8.0.tgz
+	source = waha-tui-1.8.0.tgz::https://registry.npmjs.org/@muhammedaksam/waha-tui/-/waha-tui-1.8.0.tgz
+	sha256sums = cc01a5df35ee0c3a8e49e14b9499f5054e360daa55cf82c50112be3a7a681017
 
 pkgname = waha-tui
