@@ -1,7 +1,7 @@
 # Maintainer: amgsk <y.amgsk@gmail.com>
 pkgname=meguri-bin
 _appname=Meguri
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Local video, image, and audio browser with thumbnails, search, and playback"
 arch=('x86_64')
@@ -14,7 +14,7 @@ _appimage="${_appname}-${pkgver}-linux-x86_64.AppImage"
 source=("${_appimage}::${url}/releases/download/v${pkgver}/${_appimage}"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/zabuton-app/meguri/v${pkgver}/LICENSE")
 noextract=("${_appimage}")
-sha256sums=('2eef5682768e824eaa5eb65e736ed8d5ba7cce2eae843fe1bccd6db7fe270cb6'
+sha256sums=('17f2af7933c8c4e8db565a7ace0e7e2a54922ebeb13b41384e745a8a4461caf5'
             '34899600608d60479abff088841cd9d60a8552ff3017965da268efc5cffc5178')
 
 prepare() {
