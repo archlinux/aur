@@ -1,0 +1,20 @@
+pkgbase = degenview-git
+	pkgdesc = TradingView alternative with Pine Script & MT5 support (developer build)
+	pkgver = v0.6.0.rc.64.r1.g9bd9a89
+	pkgrel = 1
+	url = https://github.com/degenview/degenview
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = cargo
+	makedepends = zstd
+	makedepends = sqlite
+	makedepends = git
+	makedepends = jq
+	provides = degenview=${pkgver}
+	conflicts = degenview
+	options = !lto
+	options = !strip
+	source = degenview::git+https://github.com/degenview/degenview.git
+	sha256sums = SKIP
+
+pkgname = degenview-git
