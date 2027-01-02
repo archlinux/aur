@@ -1,12 +1,12 @@
-# Maintainer: ChoiHaram <altitudinem@google.com>
+# Maintainer: ChoiHaram <altitudinem@gmail.com>
 pkgname=snd-firewire-ctl-services-git
-pkgver=0.2.0.r0.g123456
+pkgver=0.2.0.r99.gfb921725
 pkgrel=1
 pkgdesc="ALSA FireWire control services (User space drivers) (Git version)"
 arch=('x86_64')
 url="https://github.com/alsa-project/snd-firewire-ctl-services"
-license=('GPL3')
-depends=('libhitaki' 'glib2')
+license=('GPL-3.0-or-later')
+depends=('libhinawa' 'libhitaki' 'alsa-gobject' 'glib2' 'glibc' 'libgcc')
 makedepends=('cargo' 'git' 'clang')
 provides=("snd-firewire-ctl-services")
 conflicts=("snd-firewire-ctl-services")
