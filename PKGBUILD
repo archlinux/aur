@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname="webhookd"
-pkgver=1.22.2
+pkgver=1.23.0
 pkgrel=1
 pkgdesc="A very simple webhook server launching scripts."
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64' 'riscv64')
@@ -12,9 +12,9 @@ backup=("etc/default/${pkgname}")
 source=("${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/v${pkgver}.zip"
         "${pkgname}.service"
         "${pkgname}.user.service")
-sha256sums=('67064790d4c53d26483ae906794451e68e52da82e827702eb04f0de8b342e11f'
-            '245ea528ce9217ae6255c2b6f2f61ad91d22544822a43e2d4f652f5aef4d65e6'
-            'b2fb27f5082b9442ff8aea858f6e5fbe3392bb63299e5debd34e4f9c34fc54f2')
+sha256sums=('7da3253dd788917b3d63877050b3b626a840093d658783deb4825ab5b9cbd4a3'
+            '7af5b5ad64cb1c094d00e4c2308d9676824a5bcc110b6a6b9bf1cc287683446f'
+            'a1fee1e86abad4e00d88dd88a408fd7b5fd29fda35a480b77077db37eea63021')
 
 build() {
     export CGO_CFLAGS="${CFLAGS}"

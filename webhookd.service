@@ -3,8 +3,11 @@ Description=A very simple webhook server launching scripts.
 After=network-online.target
 
 [Service]
+StateDirectory=webhookd
+WorkingDirectory=/var/lib/webhookd
 EnvironmentFile=-/etc/default/webhookd
 ExecStart=/usr/bin/webhookd
+Restart=on-failure
 RestartSec=5
 
 [Install]

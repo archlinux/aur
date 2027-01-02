@@ -3,9 +3,11 @@ Description=A very simple webhook server launching scripts.
 After=network-online.target
 
 [Service]
+ConfigurationDirectory=webhookd
 WorkingDirectory=%h
 EnvironmentFile=-%E/webhookd/webhookd.env
 ExecStart=/usr/bin/webhookd
+Restart=on-failure
 RestartSec=5
 
 [Install]
