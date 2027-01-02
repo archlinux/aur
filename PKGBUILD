@@ -2,7 +2,7 @@
 # Installs the prebuilt rove binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-rove-bin
 _app=rove
-pkgver=0.13.2
+pkgver=0.13.3
 pkgrel=1
 _cef=158.0.7-1
 pkgdesc="Chromium browser that blocks ads and cookie banners, and that AI apps can use over MCP (prebuilt binary)"
@@ -17,7 +17,7 @@ conflicts=('soroi-rove')
 options=('!debug' '!strip')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz"
   "$url/releases/download/rove-cef-$_cef/rove-cef-$_cef-x86_64.tar.xz")
-sha256sums_x86_64=('627d73cac6e68ca23f453a0d4bcbf3ff69d1b9ce2fd41c1c7f2ffe183a041cb7'
+sha256sums_x86_64=('d247ae5ee27d3eabdcf7c8f1c98f5408854ed052631afd9eb66ac66cf13a1cdf'
                    '6378c4cb778a9af46384bfb98e373c8e3147c4e1789c5ad4d731750fcb917d00')
 
 package() {
