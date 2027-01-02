@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=agentboard
-pkgver=0.1.16
+pkgver=0.1.17
 pkgrel=1
 pkgdesc='Tiny realtime kanban board for AI agents and the humans watching them'
 arch=('any')
@@ -46,7 +46,7 @@ EOF
         "${pkgdir}/usr/lib/systemd/system/${pkgname}.service"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
-sha256sums=('98753c6455bfb33f08122d6f3546449ba70e1ddd0a06e7817fb4ed7c0d515705'
+sha256sums=('c3ac08ec4f9298a7f81db07c16a2ae27748cc61593c7665ffd5e7d139821e8a4'
             '3237f5ecac432f99453e6d8d345b6e4764a22f1781c96e02dc9e89777b9c23c1'
             'de40f3bdd7bd3bfbd51f696ef04cb32f868839c18c666f75e8c10090d784c497'
             '458b9129ebdf51ad8d8734f0e433a02f792e9804890e749e25de0a109a51401f')
