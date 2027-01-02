@@ -3,7 +3,7 @@
 
 pkgname=onedev-tod
 _pkgname=tod
-pkgver=5.0.0
+pkgver=5.0.1
 pkgrel=1
 _pkgsrc="${_pkgname}-${pkgver}"
 pkgdesc='TheOneDev CLI: OneDev issues, pull requests, builds and CI/CD jobs against local changes'
@@ -16,7 +16,7 @@ makedepends=('go')
 conflicts=('tod')
 # The GitHub mirror carries the release tags the updater tracks.
 source=("${_pkgsrc}.tar.gz::https://github.com/theonedev/tod/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('2366c87397dd46d31be35df5c41ca41ba04799ef930ad922ccbc70309434b3940150e45149c82d243c7de0a90777c33aaf088718a1de16e181d33559736d0950')
+b2sums=('ed17f02715459aa22a3959ba644c9e920da4b94622ec3205c5079df9a12f237364f972d192eccf0be4de6e81180cf7c1a69d25489bcf9f430b217d4d0242b596')
 
 prepare() {
   cd "${_pkgsrc}"
