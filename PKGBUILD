@@ -1,5 +1,5 @@
 pkgname=agent-lx-music
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="A terminal-native music CLI replacing lx-music-desktop, powered by Agentic intelligence."
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ license=('MIT')
 depends=('alsa-lib' 'mpv')
 makedepends=('cargo' 'pkgconf' 'clang')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Xuepoo/agent-lx-music/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('18f9b52d142b1d83209584ea6f7afba860cf1dc8f13b499ef1fcbe512aeb4368')
+sha256sums=('555bb509066667e5d7aaffc2f00eaa04c4f7e06686cbe346346392d715b5e5ed')
 
 build() {
   cd "$pkgname-$pkgver"

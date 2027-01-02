@@ -1,6 +1,6 @@
 pkgbase = agent-lx-music
 	pkgdesc = A terminal-native music CLI replacing lx-music-desktop, powered by Agentic intelligence.
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/Xuepoo/agent-lx-music
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = agent-lx-music
 	makedepends = clang
 	depends = alsa-lib
 	depends = mpv
-	source = agent-lx-music-0.4.1.tar.gz::https://github.com/Xuepoo/agent-lx-music/archive/refs/tags/v0.4.1.tar.gz
-	sha256sums = 18f9b52d142b1d83209584ea6f7afba860cf1dc8f13b499ef1fcbe512aeb4368
+	source = agent-lx-music-0.5.0.tar.gz::https://github.com/Xuepoo/agent-lx-music/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 555bb509066667e5d7aaffc2f00eaa04c4f7e06686cbe346346392d715b5e5ed
 
 pkgname = agent-lx-music
