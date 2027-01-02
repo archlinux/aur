@@ -2,7 +2,7 @@
 # Installs the prebuilt roundtrip binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-roundtrip-bin
 _app=roundtrip
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="See a project's HTTP API: endpoints, inputs to try and flows, kept up to date by your AI agent (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-roundtrip')
 conflicts=('soroi-roundtrip')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('6f02fafa02560050a09cbf826e0ed7e56025c463b3f000cdbf4bc8dfc69e17c4')
+sha256sums_x86_64=('45b8c3962d3f68e7d653850143285147fe339e16ba5d502cc5d36064894d8da9')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
