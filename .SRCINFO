@@ -1,6 +1,6 @@
 pkgbase = dxde
 	pkgdesc = Program pro vedeni danove evidence (for czech tax records)
-	pkgver = 1.50.0
+	pkgver = 1.50.1
 	pkgrel = 1
 	url = https://dxde.dxsolutions.org
 	install = dxde.install
@@ -12,7 +12,7 @@ pkgbase = dxde
 	depends = openssl
 	depends = fontconfig
 	depends = curl
-	source = https://files.dxsolutions.org/dxde-1.50.0.tar.gz
-	md5sums = 42529da86959a0c20bb75ff5654fdcef
+	source = https://files.dxsolutions.org/dxde-1.50.1.tar.gz
+	md5sums = 6f98677a28a73023e8a11a84c815ee61
 
 pkgname = dxde
