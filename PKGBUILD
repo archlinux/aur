@@ -2,9 +2,9 @@
 # Builds soroi-chat from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-chat
 _app=soroi-chat
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Chat: channels and direct messages of your Soroi workspace, live in a native window"
+pkgdesc="Chat: personal chats and channels of all your Soroi workspaces, live in a native window"
 arch=('x86_64' 'aarch64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
@@ -13,7 +13,7 @@ optdepends=('xdg-utils: open links, files and the Soroi sign-in'
             'zenity: pick files with the attach button')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('b499e6ac39b587064ffd34691ad3d8993b33e564d9ace52852394717d39fbe28')
+sha256sums=('5c719028fe76aa1c78ee94c2d1051469b80db8385ccdc5cd91e7822d5ea90d2a')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
