@@ -1,6 +1,6 @@
 pkgbase = dns_tools
 	pkgdesc = DNSSEC Tools (aka dnssec made easy)
-	pkgver = 6.0.1
+	pkgver = 6.1.0
 	pkgrel = 1
 	url = https://github.com/gene-git/dns_tools
 	arch = any
@@ -15,15 +15,15 @@ pkgbase = dns_tools
 	depends = python>=3.14
 	depends = python-cryptography
 	depends = python-dnspython
-	depends = python-lockmgr
+	depends = python-lockmgr>=2.4
 	depends = python-pyconcurrent
 	depends = python-rich
 	depends = python-rich-argparse
 	depends = python-ruamel-yaml
 	optdepends = dnst: alternative and successor to ldns
 	optdepends = bind: alternative to ldns
-	source = git+https://github.com/gene-git/dns_tools#tag=6.0.1
+	source = git+https://github.com/gene-git/dns_tools#tag=6.1.0
 	validpgpkeys = 7CCA1BA66669F3273DB52678E5B81343AB9809E1
-	sha512sums = ba5385da48270a80eb536b964ccb75d6cd0b34435c630c048db0542e4e2b4f48f6f3f9453399c2efea830d37d690c24781d4777e516bf668b5a538951ac29211
+	sha512sums = 40c798542c14fff857fef78573b5c985fb473097a738acb40ecd49a1ab3387d265af96b199c653268f66942170653afe8eba18e917221a17843f1b85c475d93b
 
 pkgname = dns_tools

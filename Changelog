@@ -1,16 +1,20 @@
 -------------------------------------------------------
  Changelog    : dns_tools
- Tags         : 5.3.3 ➙ 6.0.1
-              : 2026-10-08 ➙ 2027-01-01
+ Tags         : 5.4.0 ➙ 6.1.0
+              : 2026-10-26 ➙ 2027-01-02
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2027-01-01   : 6.0.1
+ 2027-01-02   : 6.1.0
+              - **6.1.0**
+                * Use python-lockmgr (version >= 2.4) to choose the lockfile path.
+
+ 2027-01-01   : 6.0.1, origin/master
               - add ruff.toml for devel
               - **6.0.1**
                 * Reduce font size in html output
 
- 2027-01-01   : 6.0.0, origin/master
+ 2027-01-01   : 6.0.0
               - **6.0.0**
             
                 This version is pretty much a ground up re-write and significantly better than earlier versions.
@@ -37,6 +41,3 @@
  2026-10-26   : 5.4.0
               - **5.4.0**
                 * Update to use lockmgr 2.1.0 new API
-
- 2026-10-08   : 5.3.3
-              - 5.3.3 Readme update

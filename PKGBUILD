@@ -10,7 +10,7 @@ pkgname='dns_tools'
 pkgdesc='DNSSEC Tools (aka dnssec made easy)'
 _gitname='dns_tools'
 
-pkgver="6.0.1"
+pkgver="6.1.0"
 pkgrel=1
 url="https://github.com/gene-git/dns_tools"
 
@@ -29,7 +29,7 @@ depends=(
     'python>=3.14' 
     python-cryptography
     python-dnspython
-    python-lockmgr
+    'python-lockmgr>=2.4'
     python-pyconcurrent
     python-rich
     python-rich-argparse
@@ -67,7 +67,7 @@ validpgpkeys=( '7CCA1BA66669F3273DB52678E5B81343AB9809E1')   # Gene C
 
 #source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}?signed")
 source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}")
-sha512sums=('ba5385da48270a80eb536b964ccb75d6cd0b34435c630c048db0542e4e2b4f48f6f3f9453399c2efea830d37d690c24781d4777e516bf668b5a538951ac29211')
+sha512sums=('40c798542c14fff857fef78573b5c985fb473097a738acb40ecd49a1ab3387d265af96b199c653268f66942170653afe8eba18e917221a17843f1b85c475d93b')
 
 build() {
     cd "${_gitname}"
