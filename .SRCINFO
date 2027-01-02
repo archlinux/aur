@@ -1,0 +1,22 @@
+pkgbase = agy-recursive-delegate-git
+	pkgdesc = Antigravity plugin for recursive subagent delegation & multi-browser CDP (Note: spends Antigravity quotas/credits faster)
+	pkgver = 0.1.0.r1.g2de4a8a
+	pkgrel = 1
+	url = https://github.com/rotkonetworks/agy-recursive-delegate
+	install = agy-recursive-delegate-git.install
+	arch = any
+	license = MIT
+	license = Apache-2.0
+	makedepends = git
+	depends = bash
+	optdepends = google-chrome: Google Chrome CDP browser backend
+	optdepends = chromium: Chromium CDP browser backend
+	optdepends = brave-bin: Brave CDP browser backend
+	optdepends = microsoft-edge-stable-bin: Microsoft Edge CDP browser backend
+	optdepends = gamb: optional local sandboxed MCP offload to stretch Antigravity quotas
+	provides = agy-recursive-delegate
+	conflicts = agy-recursive-delegate
+	source = agy-recursive-delegate-git::git+https://github.com/rotkonetworks/agy-recursive-delegate.git
+	sha256sums = SKIP
+
+pkgname = agy-recursive-delegate-git

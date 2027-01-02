@@ -1,0 +1,21 @@
+post_install() {
+  cat <<'EOF'
+==> agy-recursive-delegate installed to /usr/share/agy-recursive-delegate
+==>
+==> QUOTA NOTICE:
+==>   Recursive parallel subagents intentionally spend Antigravity 5-hour/weekly
+==>   quotas (or PAYG / AI credits) faster in exchange for parallel throughput.
+==>   To stretch quota, copy mcp_config.example.json to mcp_config.json after
+==>   installing an optional local gamb / ACP server.
+==>
+==> Activate in Antigravity (CLI, App, and IDE extensions):
+==>   agy plugin install /usr/share/agy-recursive-delegate
+==>
+==> Optional Linux CDP browser launcher (Chrome, Chromium, Brave, Edge):
+==>   /usr/share/agy-recursive-delegate/skills/recursive-delegate/scripts/launch-cdp-browser.sh
+EOF
+}
+
+post_upgrade() {
+  post_install
+}
