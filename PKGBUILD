@@ -3,7 +3,7 @@
 # Contributor: Donald Webster <fryfrog@gmail.com>
 
 pkgname=jackett
-pkgver=0.25.407
+pkgver=0.25.436
 pkgrel=1
 pkgdesc='Use many torrent trackers with software that supports torznab/potato feeds.'
 arch=(x86_64 aarch64 armv7h)
@@ -31,7 +31,7 @@ source=(
   jackett.tmpfiles
 )
 
-sha256sums=('f304be6ead594cef906b226acf43433ceb2317d613dc87f1be964448e3edaead'
+sha256sums=('62f5bae71c3fb0f91531b236a73f6e9337ee9d048f68df6b63d13f6c3f62d342'
             '41fbd667538c84662757f923b440d8b250ee3819cd333bd5dd561094d4ef5c3c'
             'f865c06ffd21a12d37bf05953d9b483819c0f4e43d243a56db33986113fc40e4'
             '64022e15565a609f449090f02d53ee90ef95cffec52ae14f99e4e2132b6cffe1')
