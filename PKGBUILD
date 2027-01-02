@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-root-shell
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Integration with su for elevated privileges'
 arch=('x86_64')
@@ -32,7 +32,7 @@ provides=('kdesu')
 conflicts=('kdesu')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('9f233f88160c91d7c4e8c14fe1f241b49f54b174a8324eba3fcead12d1348c69')
+sha256sums=('b72d9f50bde4f61b0522daf6f087c8f182f898c0f355b160e9b70e8901ad28f9')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
