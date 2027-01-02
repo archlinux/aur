@@ -1,7 +1,7 @@
 # Maintainer: mengh04 <mengh04@users.noreply.github.com>
 pkgname=shotori-bin
 _pkgname=shotori
-pkgver=0.23.0
+pkgver=0.23.1
 pkgrel=1
 pkgdesc="Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -21,15 +21,22 @@ depends=(
 )
 optdepends=(
     'vulkan-driver: GPU rendering backend'
-    'xdg-desktop-portal: native Save As file dialog'
+    'xdg-desktop-portal: native Save As dialog and portal recording'
+    'ffmpeg: export a recording as GIF'
+    'gstreamer: portal recording pipeline tools'
+    'gst-plugin-pipewire: portal recording source'
+    'gst-plugin-va: portal recording with a VA hardware encoder'
+    'gst-plugins-base-libs: portal recording video rate and audio conversion'
+    'gst-plugins-good: portal recording MP4 muxer and PulseAudio input'
+    'gst-plugins-bad: portal recording codec parsers and FDK AAC audio'
 )
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v${pkgver}/shotori-v${pkgver}-x86_64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v${pkgver}/shotori-v${pkgver}-aarch64.tar.gz")
-sha256sums_x86_64=('b2797d0dd3d7353c9fcdb227dfdbc63c05b6918bfb64db43a5398f2e54b0460b')
-sha256sums_aarch64=('670903a4c5745503a8d519b7da6e223bbba2297dee55082638e7e45dada222b2')
+sha256sums_x86_64=('be72128c238a95878184d1b84afbe321d35fa748d390595cd98516756f43b313')
+sha256sums_aarch64=('d42b36a63490db734a73fa0abcffd06403c839a6d1e410e036ee59fc457f9d1c')
 
 package() {
     install -Dm0755 "${srcdir}/${_pkgname}" -t "${pkgdir}/usr/bin/"

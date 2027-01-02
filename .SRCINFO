@@ -1,6 +1,6 @@
 pkgbase = shotori-bin
 	pkgdesc = Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR (prebuilt binary)
-	pkgver = 0.23.0
+	pkgver = 0.23.1
 	pkgrel = 1
 	url = https://shotori.mengh04.top
 	arch = x86_64
@@ -17,14 +17,21 @@ pkgbase = shotori-bin
 	depends = vulkan-icd-loader
 	depends = wayland
 	optdepends = vulkan-driver: GPU rendering backend
-	optdepends = xdg-desktop-portal: native Save As file dialog
-	provides = shotori=0.23.0
+	optdepends = xdg-desktop-portal: native Save As dialog and portal recording
+	optdepends = ffmpeg: export a recording as GIF
+	optdepends = gstreamer: portal recording pipeline tools
+	optdepends = gst-plugin-pipewire: portal recording source
+	optdepends = gst-plugin-va: portal recording with a VA hardware encoder
+	optdepends = gst-plugins-base-libs: portal recording video rate and audio conversion
+	optdepends = gst-plugins-good: portal recording MP4 muxer and PulseAudio input
+	optdepends = gst-plugins-bad: portal recording codec parsers and FDK AAC audio
+	provides = shotori=0.23.1
 	conflicts = shotori
 	options = !strip
 	options = !debug
-	source_x86_64 = shotori-0.23.0-x86_64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v0.23.0/shotori-v0.23.0-x86_64.tar.gz
-	sha256sums_x86_64 = b2797d0dd3d7353c9fcdb227dfdbc63c05b6918bfb64db43a5398f2e54b0460b
-	source_aarch64 = shotori-0.23.0-aarch64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v0.23.0/shotori-v0.23.0-aarch64.tar.gz
-	sha256sums_aarch64 = 670903a4c5745503a8d519b7da6e223bbba2297dee55082638e7e45dada222b2
+	source_x86_64 = shotori-0.23.1-x86_64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v0.23.1/shotori-v0.23.1-x86_64.tar.gz
+	sha256sums_x86_64 = be72128c238a95878184d1b84afbe321d35fa748d390595cd98516756f43b313
+	source_aarch64 = shotori-0.23.1-aarch64.tar.gz::https://github.com/shotori-screenshot/shotori/releases/download/v0.23.1/shotori-v0.23.1-aarch64.tar.gz
+	sha256sums_aarch64 = d42b36a63490db734a73fa0abcffd06403c839a6d1e410e036ee59fc457f9d1c
 
 pkgname = shotori-bin
