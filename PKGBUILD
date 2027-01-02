@@ -1,12 +1,12 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname=asgi-webdav
-pkgver=2.4.0
-pkgrel=2
-pkgdesc="An asynchronous WebDAV server implementation, Support multi-provider, multi-account and permission control."
+pkgver=2.4.1
+pkgrel=1
+pkgdesc="Asynchronous WebDAV server with multi-provider and permission control"
 arch=("any")
 url="https://github.com/rexzhang/${pkgname}"
-license=('MIT')
+license=("MIT")
 backup=("etc/${pkgname}/"{${pkgname}.env,config.json})
 install="${pkgname}.install"
 provides=("python-${pkgname}")
@@ -25,14 +25,12 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "${pkgname}.service"
         "${pkgname}.user.service"
         "${pkgname}.sysusers"
-        "${pkgname}.tmpfiles"
         "config.json")
-sha256sums=('a6c9ab781b378b8b1f4c39c97e1e7b586457b15275acc8ff3272b94b7dd0300d'
+sha256sums=('8714e01aff3057359602a593c0f728924f9973efb4815fdf10a699fc62d944cb'
             '323b0abc7b6e632f63ccf0fe65e36b6d3c16e1d12e778a3d77d6e26df35e6660'
-            '630e27672920d13d01270406e74bed0efbd12e057a763e6db36cf44d2af193b1'
-            'dab0f4739380e998ca714a6167d68b10be26df9c6638d7f801b891749e998bbd'
+            'e21bb1d4536f7357a0e68d357c8c99f08e345244504d9806d33d16471c88a0b7'
+            '1e9c22437357e84737f7f581cdfdb2706203a5d6b7bb8061f486095331c7fd02'
             'd230496ce61436b709d34078273df5e4b6036eab316b5c9f54f5d261a5c61ea8'
-            '2bd803c67278fbe9e0575df00e4c41d85ee1cd75e2fa6078d2747b024ecc038f'
             'd10c0e9cafc0e1df19a842d78b0e6d537369752ee00e3d33c87ae8579b3d336c')
 
 build() {
@@ -49,7 +47,6 @@ package() {
     install -Dm644 "${pkgname}.service"      "${pkgdir}/usr/lib/systemd/system/${pkgname}.service"
     install -Dm644 "${pkgname}.user.service" "${pkgdir}/usr/lib/systemd/user/${pkgname}.service"
     install -Dm644 "${pkgname}.sysusers"     "${pkgdir}/usr/lib/sysusers.d/${pkgname}.conf"
-    install -Dm644 "${pkgname}.tmpfiles"     "${pkgdir}/usr/lib/tmpfiles.d/${pkgname}.conf"
     install -Dm644 "${pkgname}.env"          "${pkgdir}/etc/${pkgname}/${pkgname}.env"
     install -Dm644 "config.json"             "${pkgdir}/etc/${pkgname}/config.json"
 

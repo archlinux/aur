@@ -6,8 +6,9 @@ Wants=network-online.target
 After=network-online.target
 
 [Service]
+ConfigurationDirectory=asgi-webdav
 Restart=on-failure
-ExecStartPre=/usr/bin/mkdir -p "%E/asgi-webdav" ; /usr/bin/touch "%E/asgi-webdav/config.json"
+ExecStartPre=/usr/bin/sh -c 'test -f "%E/asgi-webdav/config.json" || /usr/bin/touch "%E/asgi-webdav/config.json"'
 ExecStart=/usr/bin/asgi-webdav serve --host 0.0.0.0 --port 8000 --config "%E/asgi-webdav/config.json"
 TimeoutStopSec=10
 

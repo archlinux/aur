@@ -6,6 +6,8 @@ Wants=network-online.target
 After=network-online.target
 
 [Service]
+StateDirectory=asgi-webdav
+ConfigurationDirectory=asgi-webdav
 User=asgi-webdav
 Restart=on-failure
 EnvironmentFile=/etc/asgi-webdav/asgi-webdav.env
