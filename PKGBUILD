@@ -1,8 +1,8 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=booru-grabber-bin
 _pkgname=booru-grabber
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Imageboard/booru downloader with powerful file naming (prebuilt)'
 arch=('x86_64')
@@ -44,7 +44,7 @@ backup=('etc/booru-grabber/settings.ini')
 options=('!debug' '!strip')
 # Release tags have no "v" prefix; the tarball is laid out for /usr
 source_x86_64=("$url/releases/download/$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
-sha256sums_x86_64=('337ce7e54809580e1f434f84697ab3990da5e4202b3ccb0e4b22fe36ff64446e')
+sha256sums_x86_64=('b27a373f358e9108d034ab0435deb84074205c66746c069c2cdcb1208f7f21cb')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x86_64"

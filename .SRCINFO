@@ -1,6 +1,6 @@
 pkgbase = booru-grabber-bin
 	pkgdesc = Imageboard/booru downloader with powerful file naming (prebuilt)
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/booru-grabber
 	arch = x86_64
@@ -30,12 +30,12 @@ pkgbase = booru-grabber-bin
 	optdepends = gst-plugins-good: WebM (VP8/VP9) video playback
 	optdepends = imagemagick: image format conversion
 	optdepends = perl-image-exiftool: write tags and metadata into downloaded files
-	provides = booru-grabber=1.0.1
+	provides = booru-grabber=1.1.0
 	conflicts = booru-grabber
 	options = !debug
 	options = !strip
 	backup = etc/booru-grabber/settings.ini
-	source_x86_64 = https://github.com/TheElevatedOne/booru-grabber/releases/download/1.0.1/booru-grabber-1.0.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 337ce7e54809580e1f434f84697ab3990da5e4202b3ccb0e4b22fe36ff64446e
+	source_x86_64 = https://github.com/TheElevatedOne/booru-grabber/releases/download/1.1.0/booru-grabber-1.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = b27a373f358e9108d034ab0435deb84074205c66746c069c2cdcb1208f7f21cb
 
 pkgname = booru-grabber-bin
