@@ -1,0 +1,26 @@
+pkgbase = wlq-git
+	pkgdesc = Remote into your Omarchy / Hyprland Wayland desktop over WebTransport/QUIC (server + native X11/Wayland client)
+	pkgver = 0.1.0.r0.g0000000
+	pkgrel = 1
+	url = https://github.com/rotkonetworks/wlq
+	install = wlq-git.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	makedepends = pkgconf
+	depends = opus
+	depends = gcc-libs
+	optdepends = openssh: SSH wlq.info bootstrap for wlq-connect
+	optdepends = pipewire: desktop audio streaming via pw-record
+	optdepends = hyprland: Wayland compositor (Omarchy default)
+	optdepends = sway: alternative wlroots Wayland compositor
+	provides = wlq
+	conflicts = wlq
+	conflicts = wlq-bin
+	source = wlq-git::git+https://github.com/rotkonetworks/wlq.git
+	sha256sums = SKIP
+
+pkgname = wlq-git
