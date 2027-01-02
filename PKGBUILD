@@ -4,7 +4,7 @@
 # the Arch nonfree packaging guidelines the -bin suffix must not be used.
 # See docs/aur-packaging-rules.md in the source repository.
 pkgname=photon-studio
-pkgver=0.1.99
+pkgver=0.1.101
 pkgrel=1
 pkgdesc='Offline image editor with Photoshop-equivalent capabilities and native PSD support'
 arch=('x86_64' 'aarch64')
@@ -62,8 +62,8 @@ sha256sums=(
   '3dbdf2ebbc5979699219a3d332245a19ab0409f21185a886efd92f8bcdc65969'
   'd49bb3c106257c1f75995fa793737113dc87418be5bec19388e6a523ffaafc18'
 )
-sha256sums_x86_64=('29abfd0484f466ccb48c9782b189dc395ebe5b6884b3d9fbd4721e79d46853e2')
-sha256sums_aarch64=('444c23ad6364328bbd623ef4f4bc4e666dd26123967914c87b549d8686b22df0')
+sha256sums_x86_64=('62282a9b06636e21c84b625f198773ec40e0c84c3d7ddc1f7758e9a4a5e7f6f1')
+sha256sums_aarch64=('ed35f1b776134d749e873c2676f7218a8847da323dd0fa3e4d0c3964cf211bae')
 
 package() {
   cd "${srcdir}"
