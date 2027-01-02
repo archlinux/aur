@@ -4,7 +4,7 @@
 : "${USE_SYSTEMD:=1}"
 
 pkgname=sonic-dr-robotnik
-pkgver=6.8.0.1
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='The SonicDE crash handler'
 arch=('x86_64')
@@ -30,7 +30,9 @@ depends=(
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
 	'sonic-frameworks-keyring'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-notifications'
+	'sonic-frameworks-progress-ui'
 	'sonic-frameworks-quick-ui'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-settings-utils'
@@ -50,7 +52,7 @@ provides=('drkonqi')
 conflicts=('drkonqi')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('e20edcfa970d81e706baf5d384db5363a62626b66ae7797c8527f41d0de7fe4d')
+sha256sums=('46bf1c385ed444b18743468d795667a63b3537921f3566879da434996b16f549')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

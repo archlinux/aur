@@ -1,6 +1,6 @@
 pkgbase = sonic-dr-robotnik
 	pkgdesc = The SonicDE crash handler
-	pkgver = 6.8.0.1
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-dr-robotnik
 	arch = x86_64
@@ -26,7 +26,9 @@ pkgbase = sonic-dr-robotnik
 	depends = sonic-frameworks-internationalization
 	depends = sonic-frameworks-io
 	depends = sonic-frameworks-keyring
+	depends = sonic-frameworks-logging
 	depends = sonic-frameworks-notifications
+	depends = sonic-frameworks-progress-ui
 	depends = sonic-frameworks-quick-ui
 	depends = sonic-frameworks-settings
 	depends = sonic-frameworks-settings-utils
@@ -38,7 +40,7 @@ pkgbase = sonic-dr-robotnik
 	depends = systemd-libs
 	provides = drkonqi
 	conflicts = drkonqi
-	source = sonic-dr-robotnik-6.8.0.1.tar.gz::https://github.com/Sonic-DE/sonic-dr-robotnik/archive/refs/tags/6.8.0.1.tar.gz
-	sha256sums = e20edcfa970d81e706baf5d384db5363a62626b66ae7797c8527f41d0de7fe4d
+	source = sonic-dr-robotnik-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-dr-robotnik/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = 46bf1c385ed444b18743468d795667a63b3537921f3566879da434996b16f549
 
 pkgname = sonic-dr-robotnik
