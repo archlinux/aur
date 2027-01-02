@@ -1,6 +1,6 @@
 pkgbase = hyprlayer-bin
 	pkgdesc = CLI for managing thoughts for AI coding agents
-	pkgver = 1.6.6
+	pkgver = 1.6.7
 	pkgrel = 1
 	url = https://github.com/BrightBlock/hyprlayer-cli
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = hyprlayer-bin
 	license = AGPL-3.0-only
 	provides = hyprlayer
 	conflicts = hyprlayer
-	source_x86_64 = hyprlayer-bin-1.6.6-x86_64::https://github.com/BrightBlock/hyprlayer-cli/releases/download/v1.6.6/hyprlayer-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = aa33fb9ac1f1d538de819e3ca15e6c5fd71e4b1be85328b7ed44e29b1b339f8a
-	source_aarch64 = hyprlayer-bin-1.6.6-aarch64::https://github.com/BrightBlock/hyprlayer-cli/releases/download/v1.6.6/hyprlayer-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = babe105553a535de82f866b49c0f07a5442620dab1081a8a814dedd2ede701c3
+	source_x86_64 = hyprlayer-bin-1.6.7-x86_64::https://github.com/BrightBlock/hyprlayer-cli/releases/download/v1.6.7/hyprlayer-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = af7153beb4c3204d60a80959f71eac27fadb1cbad3c5947902260b4901c1e3a7
+	source_aarch64 = hyprlayer-bin-1.6.7-aarch64::https://github.com/BrightBlock/hyprlayer-cli/releases/download/v1.6.7/hyprlayer-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = 275660a361b349beb1531c666f3e3aec4970d51f4f6d23f79c262d6b49d517b2
 
 pkgname = hyprlayer-bin

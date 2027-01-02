@@ -1,6 +1,6 @@
 # Maintainer: Jon Tsiros <jon@brightblock.ai>
 pkgname=hyprlayer-bin
-pkgver=1.6.6
+pkgver=1.6.7
 pkgrel=1
 pkgdesc="CLI for managing thoughts for AI coding agents"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ provides=('hyprlayer')
 conflicts=('hyprlayer')
 source_x86_64=("${pkgname}-${pkgver}-x86_64::https://github.com/BrightBlock/hyprlayer-cli/releases/download/v${pkgver}/hyprlayer-x86_64-unknown-linux-gnu")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://github.com/BrightBlock/hyprlayer-cli/releases/download/v${pkgver}/hyprlayer-aarch64-unknown-linux-gnu")
-sha256sums_x86_64=('aa33fb9ac1f1d538de819e3ca15e6c5fd71e4b1be85328b7ed44e29b1b339f8a')
-sha256sums_aarch64=('babe105553a535de82f866b49c0f07a5442620dab1081a8a814dedd2ede701c3')
+sha256sums_x86_64=('af7153beb4c3204d60a80959f71eac27fadb1cbad3c5947902260b4901c1e3a7')
+sha256sums_aarch64=('275660a361b349beb1531c666f3e3aec4970d51f4f6d23f79c262d6b49d517b2')
 
 package() {
     if [[ "$CARCH" == "x86_64" ]]; then
