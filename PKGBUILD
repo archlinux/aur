@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=devtui-bin
-pkgver=0.37.0
+pkgver=0.38.0
 pkgrel=1
 pkgdesc="Collection of developer tools in one TUI"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/devtui_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/devtui_Linux_arm64.tar.gz")
-sha256sums_x86_64=('72de286819fcfcd472d74f11e1350d5feca3365939ad599df1d1d16b3449c630')
-sha256sums_aarch64=('cdbb73530eb27af43121b8ad0c1cae3fb36a1f9ccdc09ddf930d721ae1613087')
+sha256sums_x86_64=('5b9b5f75c4ad87ca8df690d48419ff8876173564d2c335a5096bff2ae8197abc')
+sha256sums_aarch64=('4ae6fda7bc566a4e39c83004bb3994419d51608f4f560aab6bc555dbac7836fe')
 
 package() {
   install -Dm755 "devtui" "${pkgdir}/usr/bin/devtui"
