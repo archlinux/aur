@@ -27,6 +27,7 @@ makedepends=(
   'python'
 )
 optdepends=(
+  # it's a strong depend, the whole thing is a bit pointless without it!
   'bluez: Bluetooth LE smart trainer, heart rate, and sensor support'
 )
 options=('!lto')
