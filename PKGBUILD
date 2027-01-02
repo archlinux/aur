@@ -1,17 +1,17 @@
 # Maintainer: MCB-SMART-BOY <177301053+MCB-SMART-BOY@users.noreply.github.com>
 pkgname=mcb-mail
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='IMAP and SMTP mail client with offline mail import for mcb'
 arch=('x86_64' 'aarch64')
 url='https://github.com/MCB-SMART-BOY/mcb-mail'
 license=('Apache-2.0')
-depends=('mcb=0.9.0' 'glibc' 'libgcc')
+depends=('mcb=0.10.0' 'glibc' 'libgcc')
 makedepends=('cargo')
 optdepends=('libsecret: store account credentials via secret-tool and a Secret Service provider')
 options=('!lto')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('8543d4330936ec0c6cd824a9673622ab2f10960999884e8beeae86bbd0543b28')
+sha256sums=('0c0359c42b03ab00d002dcbb5b0f76617fae48a261be0c30c55dc512656a0d85')
 
 build() {
   cd "$srcdir/$pkgname"
