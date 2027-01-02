@@ -44,7 +44,7 @@
 #   Electron's logs path follows the product name TwinDesk; the app falls back to MacShare/logs when that path is unavailable, so both are listed.
 #   The default Drive folder is $HOME/TwinDesk Drive; photo backup writes to the XDG pictures directory, and virtual camera support needs v4l2loopback-dkms.
 pkgname='twindesk-fullkvm-bin'
-pkgver='3.6.5'
+pkgver='4.0.1'
 pkgrel=3
 pkgdesc='TwinDesk FullKVM (Professional) edition: share screen, mouse, keyboard, clipboard, files and sound'
 arch=('x86_64')
@@ -59,9 +59,9 @@ replaces=()
 options=('!strip' '!debug')
 backup=()
 install='twindesk-fullkvm-bin.install'
-source=('TwinDesk-FullKVM-3.6.5-x86_64.AppImage::https://github.com/InukaAsith/TwinDesk/releases/download/v3.6.5/TwinDesk-FullKVM-3.6.5-x86_64.AppImage')
-sha256sums=('215fd69ecb629ba542389b2370f225ce7d164efc942b4dc4ead4e99331520b6e')
-noextract=('TwinDesk-FullKVM-3.6.5-x86_64.AppImage')
+source=('TwinDesk-FullKVM-4.0.1-x86_64.AppImage::https://github.com/InukaAsith/TwinDesk/releases/download/v4.0.1/TwinDesk-FullKVM-4.0.1-x86_64.AppImage')
+sha256sums=('c0612f5dcaf632afc06349c69c21d8d613385ab8e9ea3bd8cdb4fc794951096c')
+noextract=('TwinDesk-FullKVM-4.0.1-x86_64.AppImage')
 
 prepare() {
 cd "$srcdir"
