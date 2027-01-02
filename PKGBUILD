@@ -1,8 +1,8 @@
 # Maintainer: Jahroots <216443+Jahroots@users.noreply.github.com>
 pkgname=waywarden
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="Fill Bitwarden logins into the focused window on Sway, Hyprland and niri"
+pkgdesc="Fill Bitwarden logins into the focused window on Sway, Hyprland, niri, KDE Plasma and GNOME"
 arch=('x86_64')
 url="https://github.com/Jahroots/waywarden"
 license=('MIT')
@@ -16,11 +16,11 @@ depends=(
 )
 makedepends=('cargo')
 optdepends=(
-    'fuzzel: menu (fuzzel or rofi is required)'
+    'fuzzel: menu (fuzzel or rofi is required), not on GNOME'
     'rofi: menu (fuzzel or rofi is required)'
 )
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('d4a40f0a33b9c8c22a74a7ca71b49def188677c0fde5a6f386ef2beb29d0df1c')
+sha256sums=('498acfe3ea813fbfc603bfd78b95e37c1ea68637d2c18437c3cddddb78de10e4')
 
 prepare() {
     cd "$pkgname-$pkgver"
@@ -44,5 +44,6 @@ package() {
     cd "$pkgname-$pkgver"
     install -Dm755 -t "$pkgdir/usr/bin" "target/release/$pkgname"
     install -Dm644 -t "$pkgdir/usr/share/applications" "assets/$pkgname.desktop"
+    install -Dm644 -t "$pkgdir/usr/share/gnome-shell/extensions/$pkgname@jahroots.github.io" assets/gnome-extension/*
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE
 }
