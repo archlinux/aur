@@ -1,18 +1,16 @@
 pkgbase = milcheck
 	pkgdesc = A CLI to get pacman mirrorlist status and the Arch Linux latest news
-	pkgver = 0.3.7
+	pkgver = 0.3.8
 	pkgrel = 1
 	url = https://github.com/doums/milcheck
 	arch = x86_64
 	license = MPL-2.0
-	makedepends = rust
 	makedepends = cargo
+	depends = glibc
+	depends = libgcc
 	depends = openssl
-	depends = gcc-libs
-	provides = milcheck
-	conflicts = milcheck
 	options = !debug
-	source = milcheck-0.3.7.tar.gz::https://github.com/doums/milcheck/archive/refs/tags/v0.3.7.tar.gz
-	sha256sums = e5f80ef7001dc1f837eaba878c5f0297b3231b2f19e653e750d9e2fabbe2540a
+	source = milcheck-0.3.8.tar.gz::https://github.com/doums/milcheck/archive/refs/tags/v0.3.8.tar.gz
+	sha256sums = d23ddf18026564a73e91a3be71dd6f51e181cc15d969014ed575b488dc01b6ac
 
 pkgname = milcheck
