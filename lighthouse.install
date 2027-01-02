@@ -1,0 +1,16 @@
+_install_info() {
+	cat <<'EOF'
+*** This is an unofficial version of Lighthouse and
+*** is not supported by the Harbour Masters team.
+***
+*** Your data directory is located at $HOME/.local/share/lighthouse
+EOF
+}
+
+post_install() {
+	_install_info
+}
+
+post_upgrade() {
+	_install_info
+}
