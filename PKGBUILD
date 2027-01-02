@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-file-metadata
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='A library for extracting file metadata'
 arch=('x86_64')
@@ -25,6 +25,7 @@ depends=(
 	'sonic-frameworks-archive'
 	'sonic-frameworks-core-addons'
 	'sonic-frameworks-internationalization'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-settings'
 	'sonic-frameworks-text-codec'
 	'taglib'
@@ -46,7 +47,7 @@ provides=('kfilemetadata')
 conflicts=('kfilemetadata')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('cab416de326aa64c0ff77f7198fc361db5337ec545732b79b9924ea9a9421b8e')
+sha256sums=('9e4ca613101feff05bbde2b0a63108288220bcfa5d2e519d6ef0bbdb8a2813da')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

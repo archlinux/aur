@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-file-metadata
 	pkgdesc = A library for extracting file metadata
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-file-metadata
 	arch = x86_64
@@ -24,6 +24,7 @@ pkgbase = sonic-frameworks-file-metadata
 	depends = sonic-frameworks-archive
 	depends = sonic-frameworks-core-addons
 	depends = sonic-frameworks-internationalization
+	depends = sonic-frameworks-logging
 	depends = sonic-frameworks-settings
 	depends = sonic-frameworks-text-codec
 	depends = taglib
@@ -32,7 +33,7 @@ pkgbase = sonic-frameworks-file-metadata
 	optdepends = libappimage: AppImage extractor
 	provides = kfilemetadata
 	conflicts = kfilemetadata
-	source = sonic-frameworks-file-metadata-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-file-metadata/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = cab416de326aa64c0ff77f7198fc361db5337ec545732b79b9924ea9a9421b8e
+	source = sonic-frameworks-file-metadata-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-file-metadata/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 9e4ca613101feff05bbde2b0a63108288220bcfa5d2e519d6ef0bbdb8a2813da
 
 pkgname = sonic-frameworks-file-metadata
