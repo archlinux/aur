@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-qml-bridge
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Provides integration of QML and SonicDE Frameworks'
 arch=('x86_64')
@@ -34,7 +34,7 @@ provides=('kdeclarative')
 conflicts=('kdeclarative')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('ef004ec9fb7fddbdd35862f107024116aa87bdc4b7a6c4b4b377e9f05abbbda5')
+sha256sums=('b7e994bc910424b86667b07b1887deda7a51c0faa23449d9041b1427f17c82a7')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

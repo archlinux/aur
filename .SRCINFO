@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-qml-bridge
 	pkgdesc = Provides integration of QML and SonicDE Frameworks
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-qml-bridge
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = sonic-frameworks-qml-bridge
 	depends = sonic-frameworks-widgets-addons
 	provides = kdeclarative
 	conflicts = kdeclarative
-	source = sonic-frameworks-qml-bridge-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-qml-bridge/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = ef004ec9fb7fddbdd35862f107024116aa87bdc4b7a6c4b4b377e9f05abbbda5
+	source = sonic-frameworks-qml-bridge-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-qml-bridge/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = b7e994bc910424b86667b07b1887deda7a51c0faa23449d9041b1427f17c82a7
 
 pkgname = sonic-frameworks-qml-bridge
