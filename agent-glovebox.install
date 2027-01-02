@@ -20,6 +20,8 @@ set -e
 if [ -d /run/systemd/system ]; then
   # The runtime still runs. systemd keeps a deleted unit loaded until the reload.
   systemctl stop 'gb-*' 'glovebox*'
+  # A crash can leave this table. nft can be gone.
+  nft 'table inet gb_runtime; delete table inet gb_runtime' || :
   systemctl daemon-reload
 fi
 # `glovebox setup` made these links. systemctl disables no unit whose file is gone.
@@ -82,6 +84,8 @@ finish:*)
   if test "$active"; then
     echo "glovebox: a session runs, so setup restarts no service. To change the cluster or repair the sandbox disk pool, end every session, then run: glovebox setup" >&2
   elif test -d "$systemd"; then
+    # k3s unpacks missing programs, never empty ones.
+    rm --recursive --force /var/lib/glovebox/k3s/data
     systemctl daemon-reload
     /usr/lib/systemd/systemd-sysctl gb-vmm.conf
     # try-restart silently skips a masked target.

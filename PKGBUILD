@@ -6,7 +6,7 @@
 # makepkg supplies srcdir/pkgdir and consumes the metadata checked in below.
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=agent-glovebox
-pkgver=0.131.0
+pkgver=0.132.0
 pkgrel=1
 pkgdesc='Hardware-isolated, firewalled microVM sandbox for AI agent evals and coding'
 arch=('x86_64')
@@ -22,8 +22,8 @@ install=agent-glovebox.install
 package() {
   cp --archive "$srcdir"/{etc,usr} "$pkgdir"
 }
-source=("$url/releases/download/v$pkgver/agent-glovebox-0.131.0-1-x86_64.pkg.tar.zst")
-sha256sums=('42f02d67a84b15721ba11f453c0e3177f277f4513e2dcd1c1e133d2ada1a9ef9')
+source=("$url/releases/download/v$pkgver/agent-glovebox-0.132.0-1-x86_64.pkg.tar.zst")
+sha256sums=('b3020b4ea622a017e095e57c313f9a7dc69dacebcf7fabfe8b0870143265bb1b')
 depends=('bash>=5'
 'systemd'
 'git'
