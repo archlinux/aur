@@ -1,11 +1,40 @@
 -------------------------------------------------------
  Changelog    : lockmgr
- Tags         : 1.10.2 ➙ 2.1.0
-              : 2026-09-09 ➙ 2026-10-26
+ Tags         : 2.0.0 ➙ 2.4.0
+              : 2026-09-09 ➙ 2027-01-02
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2026-10-26   : 2.1.0
+ 2027-01-02   : 2.4.0
+              - **2.4.0**
+                * LockMgr : Now chooses the lockfile path.
+            
+                  Especially helpful for applicatins started by systemd with ProtectSystem=strict,
+                  where /run is read-only.
+            
+                  This is now the preferred approach. For example:
+            
+                    lockmgr = LockMgr(parent_dir="my-app-name", instance="")
+            
+                  If an application is using multiple separate locks, they can be distinguished creating
+                  each LockMgr using a different *instance* parameter. Otherwise leave it off; it is optional.
+                  The instance parameter changes the filename - the parent directory is set by the
+                  parent_dir parameter.
+            
+                  The path of the lockfile is now avalable as a property:
+            
+                    lockmgr.lockpath : Path | None
+            
+                  The full path will be:
+            
+                    /path-to/<parent-dir>/<lockfile-name>
+            
+                  For details on how directory is chosen, please see the LockPath section in the manual.
+            
+                  To ensure backward compatibility, a lockfile parameter may still be passed to the LockMgr class.
+                  However, we encourage updating code and let LockMgr do it instead.
+
+ 2026-10-26   : 2.1.0, origin/master
               - **2.1.0**
             
                 * Update and improve code.
@@ -19,7 +48,7 @@
                 * Improved timeout handler
                 * Add support for context blocks (with LockMgr(...) as lockmgr)
 
- 2026-10-08   : 2.0.2, origin/master
+ 2026-10-08   : 2.0.2
               - 2.0.2 Tweak for readthedocs
               - readthedocs drop un-needed hawkmoth
 
@@ -31,8 +60,3 @@
             
                 * Rename Arch package to python-lockmgr (Arch naming convention)
                 * No functional change.
-
- 2026-09-09   : 1.10.2
-              - **1.10.2**
-            
-                * Use meson parallel test capability instead of bash script

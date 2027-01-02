@@ -1,6 +1,6 @@
 pkgbase = python-lockmgr
 	pkgdesc = Python Lock Manager Class
-	pkgver = 2.1.0
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/gene-git/lockmgr
 	arch = any
@@ -10,11 +10,11 @@ pkgbase = python-lockmgr
 	makedepends = meson-python
 	makedepends = rsync
 	depends = python>3.14
-	provides = lockmgr=2.1.0
+	provides = lockmgr=2.4.0
 	conflicts = lockmgr
 	replaces = lockmgr
-	source = git+https://github.com/gene-git/lockmgr#tag=2.1.0
+	source = git+https://github.com/gene-git/lockmgr#tag=2.4.0
 	validpgpkeys = 7CCA1BA66669F3273DB52678E5B81343AB9809E1
-	sha512sums = SKIP
+	sha512sums = d11a59554784e39a2a5886a6f91de3580c570c86cf2a4949ac0e7accd2fce38abbb343cbc70cbb80e16c857c60a508d132fb4c0737ebf38c7feb76504ccac84d
 
 pkgname = python-lockmgr

@@ -10,7 +10,7 @@ pkgname='python-lockmgr'
 pkgdesc='Python Lock Manager Class'
 _gitname='lockmgr'
 
-pkgver="2.1.0"
+pkgver="2.4.0"
 pkgrel=1
 url="https://github.com/gene-git/lockmgr"
 
@@ -48,7 +48,7 @@ validpgpkeys=( '7CCA1BA66669F3273DB52678E5B81343AB9809E1')   # Gene C
 
 #source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}?signed")
 source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}")
-sha512sums=('SKIP')
+sha512sums=('d11a59554784e39a2a5886a6f91de3580c570c86cf2a4949ac0e7accd2fce38abbb343cbc70cbb80e16c857c60a508d132fb4c0737ebf38c7feb76504ccac84d')
 
 build() {
     cd "${_gitname}"
