@@ -4,12 +4,12 @@
 
 pkgname=vectorfrost-icon-theme
 pkgver=1.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Scalable GNOME icons for applications, folders and file types'
 arch=('any')
 url='https://github.com/obriante/VectorFrost-Icons'
 license=('GPL-3.0-or-later')
-depends=('adwaita-icon-theme' 'hicolor-icon-theme')
+depends=('adwaita-icon-theme')
 optdepends=('vectorfrost-gtk-theme: matching GTK 3 and GTK 4 application styles'
             'vectorfrost-gnome-shell-theme: matching GNOME Shell panel and Quick Settings'
             'vectorfrost-cursors: matching Xcursor pointers')
