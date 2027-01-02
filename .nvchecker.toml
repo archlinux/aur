@@ -1,0 +1,3 @@
+[playwright]
+source = "npm"
+npm = "playwright"
