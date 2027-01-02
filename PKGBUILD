@@ -1,5 +1,5 @@
 pkgname=privli-bin
-pkgver=4.0.1
+pkgver=4.1.0
 pkgrel=1
 pkgdesc='Private AirDrop-style file and clipboard sharing with iPhone, Android, Mac and Windows (Quick Share compatible)'
 arch=('x86_64')
@@ -21,11 +21,11 @@ optdepends=(
   'usbmuxd: share the keyboard and mouse with an iPhone or iPad over USB'
 )
 source=(
-  'Privli-4.0.1-linux-x86_64.tar.gz::https://github.com/Local1stDotApp/paste_share_open_source/releases/download/latest/Privli-4.0.1-linux-x86_64.tar.gz'
+  'Privli-4.1.0-linux-x86_64.tar.gz::https://github.com/Local1stDotApp/paste_share_open_source/releases/download/latest/Privli-4.1.0-linux-x86_64.tar.gz'
   'LICENSE.privli'
 )
 sha256sums=(
-  '5887ecfdda0a6e37f400dd1e38ede9a387d1e5da30d00509169a7ae7698ef1f5'
+  'd4bdd5aeb92a96c746553d008eb2277aeddb16a441d2ef2cbf7544bab1e78ee2'
   'SKIP'
 )
 
@@ -34,7 +34,7 @@ package() {
 
   rm -rf "${bundle_dir}"
   mkdir -p "${bundle_dir}"
-  bsdtar -xpf "${srcdir}/Privli-4.0.1-linux-x86_64.tar.gz" -C "${bundle_dir}"
+  bsdtar -xpf "${srcdir}/Privli-4.1.0-linux-x86_64.tar.gz" -C "${bundle_dir}"
 
   install -dm755 "${pkgdir}/opt/privli"
   cp -a "${bundle_dir}/." "${pkgdir}/opt/privli/"
@@ -47,6 +47,9 @@ package() {
 
   install -Dm644 "${bundle_dir}/resources/app_icon.png"     "${pkgdir}/usr/share/icons/hicolor/512x512/apps/privli.png"
   install -Dm644 "${srcdir}/LICENSE.privli"     "${pkgdir}/usr/share/licenses/privli/LICENSE"
+  if [[ -f "${bundle_dir}/LICENSES.txt" ]]; then
+    install -Dm644 "${bundle_dir}/LICENSES.txt"       "${pkgdir}/usr/share/licenses/privli/THIRD_PARTY"
+  fi
   # "Send with Privli" in Files; inert unless nautilus-python is installed.
   if [[ -f "${bundle_dir}/integration/nautilus/privli.py" ]]; then
     install -Dm644 "${bundle_dir}/integration/nautilus/privli.py"       "${pkgdir}/usr/share/nautilus-python/extensions/privli.py"
