@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=python-zxing-cpp
 _name=${pkgname#python-}
-pkgver=3.2.2
+pkgver=3.2.3
 pkgrel=1
 pkgdesc="Python bindings for zxing-cpp"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ makedepends=(
   'python-wheel'
 )
 source=("https://github.com/zxing-cpp/zxing-cpp/releases/download/v$pkgver/$_name-$pkgver.tar.gz")
-sha256sums=('b862b3207e482f9259be0f9bde70c009e632969d0caf35807143c80153182dfb')
+sha256sums=('9942cf0a8fafe2c706017cd7a98eaf861852cc51c7d6fc813a15c7ea07265e69')
 
 build() {
   cd "$_name-$pkgver/wrappers/python"
