@@ -1,6 +1,6 @@
 pkgbase = lean-ctx-bin
 	pkgdesc = LeanCTX Engine — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths. (pre-built binary)
-	pkgver = 3.12.32
+	pkgver = 3.12.33
 	pkgrel = 1
 	url = https://leanctx.com
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = lean-ctx-bin
 	depends = onnxruntime
 	provides = lean-ctx
 	conflicts = lean-ctx
-	source_x86_64 = lean-ctx-3.12.32-x86_64.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.32/lean-ctx-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 155d9baea993684d0561cc39149a9da2d0522e57e33e35cd46251811e3c6d070
-	source_aarch64 = lean-ctx-3.12.32-aarch64.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.32/lean-ctx-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 8eaf29b6db68df9974dddc92a54f188d667a4dcd94accbeee86d39744a9effdd
+	source_x86_64 = lean-ctx-3.12.33-x86_64.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.33/lean-ctx-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 261a5885adaf9dfc1782d6edb831f2c483e2de1dfebe3295e10de5b617b21b37
+	source_aarch64 = lean-ctx-3.12.33-aarch64.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.33/lean-ctx-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 680f6f3f81cb590cd4d760b888de255cffeac44d51436f906e1e09addf5995f5
 
 pkgname = lean-ctx-bin
