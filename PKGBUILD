@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-text-widgets
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Advanced text editing widgets'
 arch=('x86_64')
@@ -33,7 +33,7 @@ provides=('ktextwidgets')
 conflicts=('ktextwidgets')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a93dae591de1a21ea6b3a71b6dd1e58cc49cb02a9116e92d3f42c5bfb38a7e08')
+sha256sums=('41d16fcb665098bea25482a5d706609767b6dcc958969b878745f6a2483402b4')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
