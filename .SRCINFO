@@ -1,18 +1,18 @@
 pkgbase = agentmemory
 	pkgdesc = Persistent memory for AI coding agents based on real-world benchmarks
-	pkgver = 0.9.40
+	pkgver = 0.9.41
 	pkgrel = 1
 	url = https://github.com/rohitg00/agentmemory
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs>=20
-	noextract = agentmemory-0.9.40.tgz
+	noextract = agentmemory-0.9.41.tgz
 	options = !strip
 	options = !debug
-	source = agentmemory-0.9.40.tgz::https://registry.npmjs.org/@agentmemory/agentmemory/-/agentmemory-0.9.40.tgz
-	source = LICENSE-agentmemory-0.9.40::https://raw.githubusercontent.com/rohitg00/agentmemory/v0.9.40/LICENSE
-	sha1sums = 5150acc20c9b50fa4d9d37e0498c57f4631a59ba
+	source = agentmemory-0.9.41.tgz::https://registry.npmjs.org/@agentmemory/agentmemory/-/agentmemory-0.9.41.tgz
+	source = LICENSE-agentmemory-0.9.41::https://raw.githubusercontent.com/rohitg00/agentmemory/v0.9.41/LICENSE
+	sha1sums = 1d3cc887c01cc9d8b04341e7d693c43f46820f88
 	sha1sums = 828dcdad822eadebbf9b29e4412b2e7e4b1f68b4
 
 pkgname = agentmemory
