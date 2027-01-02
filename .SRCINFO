@@ -1,14 +1,13 @@
 pkgbase = quarkuscli-bin
 	pkgdesc = Create projects, manage extensions and perform build and development tasks for Quarkus, the Kubernetes Native Java stack tailored for OpenJDK HotSpot and GraalVM.
-	pkgver = 4.0.2
+	pkgver = 4.0.2.1
 	pkgrel = 1
 	url = https://github.com/quarkusio/quarkus
-	arch = x86_64
-	license = Apache
-	depends = java-runtime
+	arch = any
+	license = Apache-2.0
+	depends = java-runtime>=21
 	provides = quarkus
-	options = !strip
-	source_x86_64 = https://github.com/quarkusio/quarkus/releases/download/4.0.2/quarkus-cli-4.0.2.tar.gz
-	sha256sums_x86_64 = 3d3af198891f3ff918596ae4d188d66dcd0934ab2b6444c80aecfa7608e8d380
+	source = https://github.com/quarkusio/quarkus/releases/download/4.0.2.1/quarkus-cli-4.0.2.1.tar.gz
+	sha256sums = 6bf1535e688a18d9ccaa365c625bcf8908fc0db99ad43622aa527422e0817679
 
 pkgname = quarkuscli-bin
