@@ -1,6 +1,6 @@
 pkgbase = rwpm
 	pkgdesc = Separate RimWorld profiles, each with its own saves, settings and mod list
-	pkgver = 1.20.1
+	pkgver = 1.21.0
 	pkgrel = 1
 	url = https://github.com/keyz182/rimworld-profile-manager
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = rwpm
 	conflicts = rwpm-bin
 	options = !lto
 	options = !strip
-	source = rwpm-1.20.1.tar.gz::https://github.com/keyz182/rimworld-profile-manager/archive/refs/tags/v1.20.1.tar.gz
-	sha256sums = 373b2a2d06dce5984350759fa6955f3ffa8c64de391bfa36fecce61236cc0b67
+	source = rwpm-1.21.0.tar.gz::https://github.com/keyz182/rimworld-profile-manager/archive/refs/tags/v1.21.0.tar.gz
+	sha256sums = 7c356d595b9c36fb09ec2cda2766309b506704ac93193ceeec04735df41e3489
 
 pkgname = rwpm

@@ -1,7 +1,7 @@
 # Maintainer: Kieran David Evans <keyz182 at gmail dot com>
 
 pkgname=rwpm
-pkgver=1.20.1
+pkgver=1.21.0
 pkgrel=1
 pkgdesc='Separate RimWorld profiles, each with its own saves, settings and mod list'
 arch=('x86_64')
@@ -24,7 +24,7 @@ conflicts=('rwpm-bin')
 # !strip: makepkg would strip Valve's libsteam_api.so, which must stay as shipped.
 options=('!lto' '!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('373b2a2d06dce5984350759fa6955f3ffa8c64de391bfa36fecce61236cc0b67')
+sha256sums=('7c356d595b9c36fb09ec2cda2766309b506704ac93193ceeec04735df41e3489')
 
 _src() { echo "$srcdir/rimworld-profile-manager-$pkgver"; }
 
