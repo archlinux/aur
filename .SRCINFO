@@ -1,6 +1,6 @@
 pkgbase = redumper
 	pkgdesc = Low level CD dumper utility
-	pkgver = 794
+	pkgver = 795
 	pkgrel = 1
 	url = https://github.com/superg/redumper
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = redumper
 	makedepends = git
 	depends = libc++
 	depends = libc++abi
-	source = redumper-794.tar.gz::https://github.com/superg/redumper/archive/refs/tags/b794.tar.gz
-	sha256sums = a712cd74bf3722a26eda9b230f10b9a861c74bdd0ed2f38fad5078ac867aa70d
+	source = redumper-795.tar.gz::https://github.com/superg/redumper/archive/refs/tags/b795.tar.gz
+	sha256sums = 53c73cee7a060e2067cbb40fd40b1eb5e9f519fb44efe53dfb3d6dbeca5f0d10
 
 pkgname = redumper
