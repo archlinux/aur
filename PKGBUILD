@@ -1,5 +1,5 @@
 pkgname=gnome-shell-extension-vicinae
-pkgver=1.8.2
+pkgver=1.8.3
 pkgrel=1
 pkgdesc="Companion GNOME extension for the Vicinae launcher with clipboard monitoring and window management APIs"
 arch=('any')
@@ -10,7 +10,7 @@ conflicts=("${pkgname}-git")
 _uuid='vicinae@dagimg-dot'
 source=("${url}/releases/download/v${pkgver}/${_uuid}.shell-extension-v${pkgver}.zip")
 noextract=("${_uuid}.shell-extension-v${pkgver}.zip")
-sha256sums=('768ac1e9b959f07c29c8bce5a1abf5a34496c56960105f74e8b9395fffa35b24')
+sha256sums=('ed960181a335eaf67bc497dc52aef399c2c63962faf1ccb7e28c0bb1f8852deb')
 
 package() {
   local extension_dir="${pkgdir}/usr/share/gnome-shell/extensions/${_uuid}"
