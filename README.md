@@ -1,6 +1,6 @@
 # ttf-kerberos
 
-[Kerberos](https://jul-sh.github.io/Kerberos/) 1.4.1, a serif font family for
+[Kerberos](https://jul-sh.github.io/Kerberos/) is a serif font family for
 long-form reading. This package installs the six unmodified static TTFs from
 the pinned upstream release: Light, Regular, and Bold, each upright and italic.
 

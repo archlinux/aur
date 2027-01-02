@@ -1,8 +1,8 @@
 # Maintainer: William Varmus <0@willvar.tw>
 
 pkgname=ttf-kerberos
-pkgver=1.5.0
-pkgrel=2
+pkgver=1.6.6
+pkgrel=1
 pkgdesc='Serif font family for long-form reading on paper and screens'
 arch=('any')
 url='https://jul-sh.github.io/Kerberos/'
@@ -11,7 +11,7 @@ conflicts=('ttf-kerberos-variable')
 source=(
   "${pkgname}-${pkgver}-${pkgrel}.zip::https://github.com/jul-sh/Kerberos/releases/download/v${pkgver}/Kerberos-${pkgver}.zip"
 )
-sha256sums=('4e7f31ea9e7f6b98b7f233f158cd793c5b1f93f13b3ca57c91f8167b229d2929')
+sha256sums=('366e494b1939dff3d1b45b6465e961f59c2447dcdd6b8392cdb98bdc45b9fc3c')
 
 package() {
   install -Dm644 "${srcdir}/Kerberos-${pkgver}/static/"*.ttf \
