@@ -1,6 +1,6 @@
 # Maintainer: FrogSnot
 pkgname=solidcraft-bin
-pkgver=0.80.0
+pkgver=0.81.0
 pkgrel=1
 pkgdesc='Open-source parametric 3D CAD (binary release)'
 arch=(x86_64 aarch64)
@@ -38,8 +38,8 @@ sha256sums=('9a1421b1e7edd22f8cb2e699a3128db60b7dabd2f47c6f3672c85bd038204139'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
 source_x86_64=("https://github.com/tangency-labs/solidcraft/releases/download/v$pkgver/solidcraft-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/tangency-labs/solidcraft/releases/download/v$pkgver/solidcraft-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('a48ef15749f2df57cfca549b9ed5a9f7547a5b94bbb9633d5568683f3f85d272')
-sha256sums_aarch64=('9511ea2f2afd86858f2712302675f13fb4d59f45e2ebbc86187a9559ae859f0d')
+sha256sums_x86_64=('d3f23d73dc1151894c859821f64e4d4cff666ab438439367e83ad9e07ca79f88')
+sha256sums_aarch64=('f4a0b2126908007eb2a10a0966b9defe9d06a103eb8bcf1abeb0c37c82a2cfca')
 
 package() {
   cd "solidcraft-$pkgver-linux-$CARCH"
