@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-exiv2-library
-pkgver=26.08.2
+pkgver=26.12.0
 pkgrel=1
 pkgdesc='A library to manipulate pictures metadata'
 url='https://github.com/Sonic-DE/sonic-exiv2-library'
@@ -25,7 +25,7 @@ provides=('libkexiv2')
 conflicts=('libkexiv2')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('cc2135570f0649a5ec3e2d03663470674ae9822d50419cca97891d5f15a3cfb8')
+sha256sums=('1470880e961efc473fc2da91c9b7236b73a20d7f286cb63da870a8f473167305')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
