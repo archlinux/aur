@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cloudemu-bin
-pkgver=2.17.0
+pkgver=2.18.0
 pkgrel=1
 pkgdesc="Local cloud provider simulator"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/cloudemu_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/cloudemu_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('535269f2b881cd284079af74a2a0792e2b213fc594225f49ec15053db5ca59c7')
-sha256sums_aarch64=('698f614c0bf90fce5b8286d695da308264d95850ca844484a45fcd3b1423f33f')
+sha256sums_x86_64=('ce0f5ec6c3fdf6da0d1e6f1aa07b4ed8b3dcb75790fae91cf7e7f242e5043045')
+sha256sums_aarch64=('73cb2dfd72acce8a67b30fdc0ddf1d1fb80a5dd2564a599837dcd96f201ecfc1')
 
 package() {
   install -Dm755 "cloudemu" "${pkgdir}/usr/bin/cloudemu"
