@@ -3,10 +3,11 @@
 #
 # WorkFort desktop app (Go + WebKitGTK) at /usr/bin/workfort, plus the headless
 # service shell/proxy (scope-server) at /usr/bin/workfort-server and the
-# optional sudo approval service (docs/sudo-approver.md).
+# optional sudo approval service (docs/sudo-approver.md) and the service of a
+# computer that a Fort manages (docs/workfort-device.md).
 # pacman updates them: they are built without the tag direct_download.
 pkgname=workfort
-pkgver=0.203.0
+pkgver=0.204.0
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -28,6 +29,7 @@ depends=('webkit2gtk-4.1' 'gtk3' 'libsoup3' 'glib2' 'cairo' 'pango'
          'bubblewrap' 'xdg-dbus-proxy')
 optdepends=('xdg-utils: open sign-in in the default browser'
             'libnotify: desktop notification daemon client'
+            'polkit: let a Fort manage this computer from the desktop'
             'sudo: approve the root commands of agents from the desktop')
 # go: the version in go/scope/go.mod (check:aur-go-version), with the epoch of Arch's
 # package. GOTOOLCHAIN=local below can't fetch a newer one.
@@ -38,7 +40,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bfd5c4759d25fb43664447cacddb995e90bc41a7f1df1329ca1e6c698ab93a07')
+sha256sums=('8f2b14af6714527671dd1a4b5320e5e063204a6c59bed89e59748cd272525f6f')
 
 # User tool managers (mise) put shims ahead of /usr/bin, which would build with
 # other versions, or fail on config files they don't trust. Build with the Arch
@@ -87,7 +89,7 @@ build() {
     (cd go/scope &&
         go build "${flags[@]}" -tags desktop,embed_web -o ../../bin/workfort ./cmd/scope-desktop &&
         go build "${flags[@]}" -tags embed_web -o ../../bin/workfort-server ./cmd/scope-server &&
-        go build "${flags[@]}" -o ../../bin/ ./cmd/workfort-sudo-approver ./cmd/workfort-sudo-approve)
+        go build "${flags[@]}" -o ../../bin/ ./cmd/workfort-sudo-approver ./cmd/workfort-sudo-approve ./cmd/workfort-device)
 }
 
 package() {
@@ -111,6 +113,15 @@ package() {
         "${pkgdir}/usr/share/doc/${pkgname}/sudo-approver.example.toml"
     install -Dm644 docs/sudo-approver.md \
         "${pkgdir}/usr/share/doc/${pkgname}/sudo-approver.md"
+    # Off until somebody enrolls this computer in a Fort:
+    # sudo workfort-device enroll
+    install -Dm755 bin/workfort-device "${pkgdir}/usr/bin/workfort-device"
+    install -Dm644 packaging/device/workfort-device.service \
+        "${pkgdir}/usr/lib/systemd/system/workfort-device.service"
+    install -Dm644 packaging/device/app.workfort.device.policy \
+        "${pkgdir}/usr/share/polkit-1/actions/app.workfort.device.policy"
+    install -Dm644 docs/workfort-device.md \
+        "${pkgdir}/usr/share/doc/${pkgname}/workfort-device.md"
     local size src
     for size in 32 64 128 256 512; do
         case "${size}" in
