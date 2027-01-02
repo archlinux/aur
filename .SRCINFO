@@ -1,0 +1,23 @@
+pkgbase = uzip2-bin
+	pkgdesc = 7-Zip frontend with a graphical and a command line interface
+	pkgver = 3.13.3
+	pkgrel = 1
+	url = https://github.com/pingod/UZIP2
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = gcc-libs
+	depends = 7zip
+	depends = fontconfig
+	depends = freetype2
+	depends = libice
+	depends = libsm
+	provides = uzip2
+	conflicts = uzip2
+	noextract = uzip2-3.13.3-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = uzip2-3.13.3-1-x86_64.pkg.tar.zst::https://github.com/pingod/UZIP2/releases/download/v3.13.3/uzip2-3.13.3-1-x86_64.pkg.tar.zst
+	sha256sums = 6077e5d4953950730b9ada270828a3fd64c6b27db62308d6151604a3e74d1073
+
+pkgname = uzip2-bin
