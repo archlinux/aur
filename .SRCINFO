@@ -1,0 +1,19 @@
+pkgbase = python-ghapi
+	pkgdesc = Python client for the GitHub API
+	pkgver = 2.1.18
+	pkgrel = 1
+	url = https://github.com/fastai/ghapi
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-fastcore>=2.2.23
+	depends = python-fastspec>=0.2.21
+	depends = python-fasttransport>=0.0.9
+	source = python-ghapi-2.1.18.tar.gz::https://github.com/fastai/ghapi/archive/refs/tags/2.1.18.tar.gz
+	sha256sums = 1afe185e061431636869bd0eee4520dd48855661a591f92639ec131e39c82f15
+
+pkgname = python-ghapi
