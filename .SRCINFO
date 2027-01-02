@@ -1,7 +1,7 @@
 pkgbase = termite-git
 	pkgdesc = A simple VTE-based terminal
 	pkgver = 16.17.r0.g8f34a03
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/BarbUk/termite
 	arch = x86_64
 	license = LGPL-2.0-or-later

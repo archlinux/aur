@@ -2,7 +2,7 @@
 
 pkgname="termite-git"
 pkgver=16.17.r0.g8f34a03
-pkgrel=1
+pkgrel=2
 pkgdesc='A simple VTE-based terminal'
 url="https://github.com/BarbUk/termite"
 license=('LGPL-2.0-or-later')
