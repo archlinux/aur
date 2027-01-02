@@ -47,8 +47,12 @@ prepare() {
 check() {
     local _root="${srcdir}/pkgroot"
     local _desktop="${_root}/usr/share/applications/any-listen.desktop"
+    local _output
 
-    desktop-file-validate "${_desktop}"
+    if ! _output=$(desktop-file-validate "${_desktop}" 2>&1); then
+        printf '%s\n' "${_output}" >&2
+        return 1
+    fi
     test -x "${_root}/opt/any-listen/any-listen"
     test -f "${_root}/opt/any-listen/resources/licenses/license_en.txt"
     grep -q '^Exec=/usr/bin/any-listen' "${_desktop}"
