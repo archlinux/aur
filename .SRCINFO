@@ -1,7 +1,7 @@
 pkgbase = cc-manager-git
 	pkgdesc = Terminal dashboard that runs all your Claude Code sessions in one terminal, hosted by tmux (git version)
-	pkgver = 0.3.1_r2_gc6b6d04
-	pkgrel = 2
+	pkgver = 0.3.1_r3_g3e275f4
+	pkgrel = 1
 	url = https://github.com/TheElevatedOne/cc-manager
 	arch = x86_64
 	arch = aarch64
