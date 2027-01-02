@@ -1,7 +1,7 @@
 # Maintainer: Renarin Kholin <renarinkholin4 at proton dot me>
 
 pkgname=whatup-bin
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Unofficial native client for WhatsApp, with voice and video calls"
 arch=(x86_64)
@@ -32,7 +32,7 @@ conflicts=(whatup)
 # It is stripped already, which leaves nothing for a debug package.
 options=(!strip !debug)
 source=("$url/releases/download/v$pkgver/whatup-$pkgver-linux-$CARCH.tar.gz")
-sha256sums=('9f7b2b5def5debb8ce92653507064dba0a6752907d65080e75013655c2f763c1')
+sha256sums=('21bc0a4c0a5969abc7d041f9e854e505f49a55274a3be217f2d3490e1144612f')
 
 package() {
     cd "whatup-$pkgver-linux-$CARCH"
