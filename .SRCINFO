@@ -1,6 +1,6 @@
 pkgbase = alchitry-labs-nightly-bin
 	pkgdesc = Alchitry Labs - Write, build, and load projects for Alchitry FPGA development boards (Nightly Binary Release)
-	pkgver = 2.1.0.9
+	pkgver = 2.1.0.10
 	pkgrel = 1
 	url = https://github.com/alchitry/Alchitry-Labs-V2-Nightly
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = alchitry-labs-nightly-bin
 	provides = alchitry-labs-nightly
 	conflicts = alchitry-labs-nightly
 	options = !strip
-	source = alchitry-labs-nightly-bin-2.1.0.9.tar.gz::https://github.com/alchitry/Alchitry-Labs-V2-Nightly/releases/download/2.1.0.9/alchitry-labs-nightly-2.1.0.9-linux-amd64.tar.gz
-	sha256sums = dd41216bd78ff24a8e118020ca41ed1b48558a7e603c7702f74e63fc64a75ed7
+	source = alchitry-labs-nightly-bin-2.1.0.10.tar.gz::https://github.com/alchitry/Alchitry-Labs-V2-Nightly/releases/download/2.1.0.10/alchitry-labs-nightly-2.1.0.10-linux-amd64.tar.gz
+	sha256sums = d3a12fc9eb524c084a0e18cd8e70f0b497474ca34fa33ff257b569289f9dae64
 
 pkgname = alchitry-labs-nightly-bin

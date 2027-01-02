@@ -3,7 +3,7 @@
 
 pkgname=alchitry-labs-nightly-bin
 _pkgname=alchitry-labs-nightly
-pkgver=2.1.0.9
+pkgver=2.1.0.10
 pkgrel=1
 pkgdesc='Alchitry Labs - Write, build, and load projects for Alchitry FPGA development boards (Nightly Binary Release)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=('glibc' 'gcc-libs' 'systemd-libs' 'libxcb' 'libxkbcommon' 'libxkbcommon
 options=('!strip')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/alchitry/Alchitry-Labs-V2-Nightly/releases/download/$pkgver/alchitry-labs-nightly-$pkgver-linux-amd64.tar.gz")
-sha256sums=("dd41216bd78ff24a8e118020ca41ed1b48558a7e603c7702f74e63fc64a75ed7")
+sha256sums=("d3a12fc9eb524c084a0e18cd8e70f0b497474ca34fa33ff257b569289f9dae64")
 
 package() {
     local _appdir="/usr/lib/alchitry/${_pkgname}"
