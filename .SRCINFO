@@ -1,0 +1,21 @@
+pkgbase = deskstream-view
+	pkgdesc = Watch and control computers shared with Deskstream, in a window without a browser
+	pkgver = 0.1.33
+	pkgrel = 1
+	url = https://github.com/GhaziAlibi/Deskstream
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = ffmpeg
+	depends = glibc
+	depends = libgcc
+	depends = libva
+	depends = opus
+	depends = sdl3
+	conflicts = deskstream<0.1.33
+	options = !lto
+	options = !debug
+	source = deskstream-view-0.1.33.tar.gz::https://github.com/GhaziAlibi/Deskstream/archive/refs/tags/v0.1.33.tar.gz
+	sha256sums = 9d894af89b253c08499c452124dd0ca415cd9681d4980ee7ea728630f810c8ef
+
+pkgname = deskstream-view
