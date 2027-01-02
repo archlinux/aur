@@ -2,8 +2,8 @@
 
 pkgname=audio-tagger-git
 _pkgname=audio-tagger
-pkgver=0.1.0_r2_g52109cf
-pkgrel=2
+pkgver=0.1.0_r3_g85453cb
+pkgrel=1
 pkgdesc='Tag editor for audio files in the style of Mp3tag, with a command line tool (git version)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/TheElevatedOne/audio-tagger'
