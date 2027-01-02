@@ -1,6 +1,6 @@
 pkgbase = pentest-swarm-ai-bin
 	pkgdesc = Open-source autonomous AI pentester (the open-source XBOW alternative)
-	pkgver = 0.4.10
+	pkgver = 0.4.13
 	pkgrel = 1
 	url = https://github.com/Armur-Ai/Pentest-Swarm-AI
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = pentest-swarm-ai-bin
 	provides = pentest-swarm-ai
 	conflicts = pentest-swarm-ai
 	options = !debug
-	source = pentest-swarm-ai-bin-0.4.10-LICENSE::https://raw.githubusercontent.com/Armur-Ai/Pentest-Swarm-AI/v0.4.10/LICENSE
+	source = pentest-swarm-ai-bin-0.4.13-LICENSE::https://raw.githubusercontent.com/Armur-Ai/Pentest-Swarm-AI/v0.4.13/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = pentest-swarm-ai-bin-0.4.10-x86_64::https://github.com/Armur-Ai/Pentest-Swarm-AI/releases/download/v0.4.10/pentestswarm-linux-amd64
-	sha256sums_x86_64 = b6a692bc92dc710f19222d880e321a1270129af37b9ff9c4fea0d6ca7cdd2737
-	source_aarch64 = pentest-swarm-ai-bin-0.4.10-aarch64::https://github.com/Armur-Ai/Pentest-Swarm-AI/releases/download/v0.4.10/pentestswarm-linux-arm64
-	sha256sums_aarch64 = b5273bcf8ae9898754a413caf31a3ffa0d0723c8d6d93991224081ac49055048
+	source_x86_64 = pentest-swarm-ai-bin-0.4.13-x86_64::https://github.com/Armur-Ai/Pentest-Swarm-AI/releases/download/v0.4.13/pentestswarm-linux-amd64
+	sha256sums_x86_64 = 2c5c66eddff8bfdba5d997d003ee5192216eb70f4b7b0c73552cc66d984db98d
+	source_aarch64 = pentest-swarm-ai-bin-0.4.13-aarch64::https://github.com/Armur-Ai/Pentest-Swarm-AI/releases/download/v0.4.13/pentestswarm-linux-arm64
+	sha256sums_aarch64 = ad5a7db667de4fe00ab7a1450a30c701f43400e9e4e8261a32b8325362a753d5
 
 pkgname = pentest-swarm-ai-bin
