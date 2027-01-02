@@ -9,7 +9,7 @@
 pkgname=douyin-spider-git
 _commit='cfcfe0994dcb2ca5d2171f2dfbb24ba0ab7c3284'
 pkgver=r149.cfcfe09
-pkgrel=1
+pkgrel=2
 pkgdesc='Douyin (TikTok China) data crawler: works/comments/search, live-room monitoring, private messaging and creator publishing'
 arch=('any')
 url='https://github.com/cv-cat/DouYin_Spider'
@@ -31,7 +31,7 @@ depends=(
   'python-urllib3'
   'python-websocket-client'
   'python-websockets'
-  'python-jsbeautifier=2.0.3'
+  'python-jsbeautifier>=2.0.3'
   'python-rocksdict=0.3.29'
   # shadow package in this umbrella repo (PyPI `retry`; not in official
   # repos, do not confuse with AUR python-retryrequests)

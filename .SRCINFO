@@ -1,7 +1,7 @@
 pkgbase = douyin-spider-git
 	pkgdesc = Douyin (TikTok China) data crawler: works/comments/search, live-room monitoring, private messaging and creator publishing
 	pkgver = r149.cfcfe09
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cv-cat/DouYin_Spider
 	arch = any
 	license = LicenseRef-Proprietary
@@ -20,7 +20,7 @@ pkgbase = douyin-spider-git
 	depends = python-urllib3
 	depends = python-websocket-client
 	depends = python-websockets
-	depends = python-jsbeautifier=2.0.3
+	depends = python-jsbeautifier>=2.0.3
 	depends = python-rocksdict=0.3.29
 	depends = python-retry
 	depends = nodejs
