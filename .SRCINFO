@@ -1,0 +1,18 @@
+pkgbase = python-fastspec
+	pkgdesc = Generate Python API clients from OpenAPI and GraphQL specifications
+	pkgver = 0.2.21
+	pkgrel = 1
+	url = https://github.com/AnswerDotAI/fastspec
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-fastcore>=2.3.33
+	depends = python-fasttransport>=0.0.9
+	source = python-fastspec-0.2.21.tar.gz::https://github.com/AnswerDotAI/fastspec/archive/refs/tags/0.2.21.tar.gz
+	sha256sums = 6b180210483ec224859d4ad69b41d4617cb615feedb4039f7cf988a99e5d510a
+
+pkgname = python-fastspec
