@@ -1,11 +1,12 @@
 pkgbase = beluga-bin
 	pkgdesc = File manager written with plain GTK 4, a rewrite of KDE Dolphin without Qt or KDE Frameworks (prebuilt)
 	pkgver = 1.5.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/TheElevatedOne/beluga
 	arch = x86_64
 	license = GPL-2.0-or-later
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = glib2
 	depends = gtk4

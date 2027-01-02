@@ -1,14 +1,14 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=beluga-bin
 _pkgname=beluga
 pkgver=1.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc='File manager written with plain GTK 4, a rewrite of KDE Dolphin without Qt or KDE Frameworks (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/beluga'
 license=('GPL-2.0-or-later')
-depends=('gcc-libs' 'glibc' 'glib2' 'gtk4' 'gdk-pixbuf2' 'pango' 'cairo' 'libarchive' 'ffmpeg')
+depends=('libgcc' 'libstdc++' 'glibc' 'glib2' 'gtk4' 'gdk-pixbuf2' 'pango' 'cairo' 'libarchive' 'ffmpeg')
 optdepends=('udisks2: drives and partitions in the Places panel'
             'tumbler: previews of videos and documents'
             'gvfs: network locations such as sftp:// and smb://'
