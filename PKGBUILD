@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=nutriterm
-pkgver=1.0.1 # renovate: datasource=github-releases depName=Nutriterm/nutriterm
+pkgver=1.0.2 # renovate: datasource=github-releases depName=Nutriterm/nutriterm
 pkgrel=1
 pkgdesc="A terminal-based TUI calorie and nutrition tracker"
 url="https://github.com/Nutriterm/nutriterm"
@@ -36,4 +36,4 @@ package() {
     LICENSE LICENSE-APACHE LICENSING.md NOTICE THIRD_PARTY_NOTICES.md
 }
 
-sha512sums=('8449b5bd4411d5cd615531756f78d64ed8bf80e79daccc2ad329ecc4bcef36049899d2839ee5bf26b358758297258e67a1ab1fb55040e95533e236c4140bde01')
+sha512sums=('5b69d0c3cf3a426c0fac7583b141fd2b8ef6ea8add60c99bc881d0a94722544f8b77b308ac3957c0104080009efb69b4ce850038aec24e28411f8ddd598e6fd2')
