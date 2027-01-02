@@ -1,8 +1,8 @@
 # Maintainer: chadsr <git at ross dot ch>
 
 pkgname=px0
-pkgver=0.1.21 # renovate: datasource=github-releases depName=px0-ai/px0
-pkgrel=2
+pkgver=0.1.22 # renovate: datasource=github-releases depName=px0-ai/px0
+pkgrel=1
 pkgdesc="Review workbench and speed-first IDE built for AI-generated code"
 arch=('x86_64' 'aarch64')
 url='https://github.com/px0-ai/px0'
@@ -13,7 +13,7 @@ checkdepends=('git')
 optdepends=('git')
 conflicts=("$pkgname-bin")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('644153ed7097a9389bec6c7399fc01d75f277a09ce4f3c8706ce7446ae27f26ad59185d34414223975bfcade23d243b20064f3216acbb44543bf0564f8da84a6')
+b2sums=('978c9d92a8b81c7492b6d5478cb3eb02526648594e5357fc3f0b263aca6e27f42394c48c3057738fe7c2d70e9f246dd5718fb0bd9c2cf4ffda1babff00a7b0aa')
 
 prepare() {
 	cd "$pkgname-$pkgver"
