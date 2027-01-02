@@ -1,5 +1,5 @@
-# Maintainer: Your Name <you@example.com>
-pkgname=ig-now
+# Maintainer: TheJesterrrr
+pkgname=ig-now-bin
 pkgver=2.5.7
 pkgrel=1
 pkgdesc="Desktop client for Instagram (Electron + Rust ig-now-backend on Linux)"
