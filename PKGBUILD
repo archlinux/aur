@@ -1,7 +1,7 @@
 # Maintainer: mengh04 <mengh04@users.noreply.github.com>
 pkgname=shotori-git
 _pkgname=shotori
-pkgver=0.21.2.r0.gd47279a
+pkgver=0.23.1.r0.g46489ae
 pkgrel=1
 pkgdesc="Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR (git)"
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,14 @@ makedepends=(
 )
 optdepends=(
     'vulkan-driver: GPU rendering backend'
-    'xdg-desktop-portal: native Save As file dialog'
+    'xdg-desktop-portal: native Save As dialog and portal recording'
+    'ffmpeg: export a recording as GIF'
+    'gstreamer: portal recording pipeline tools'
+    'gst-plugin-pipewire: portal recording source'
+    'gst-plugin-va: portal recording with a VA hardware encoder'
+    'gst-plugins-base-libs: portal recording video rate and audio conversion'
+    'gst-plugins-good: portal recording MP4 muxer and PulseAudio input'
+    'gst-plugins-bad: portal recording codec parsers and FDK AAC audio'
 )
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
