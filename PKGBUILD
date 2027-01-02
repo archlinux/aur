@@ -7,7 +7,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Drop-in OpenAI API Replacement for Local LLMs"
 
-pkgver=2.6.7
+pkgver=2.7.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -41,25 +41,24 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[0]}")
 #source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}")
-sha256sums=('b5763e264156819a593ca9f2586f7a022bdfcaf691c647fcc61bcdcfcb65f7d7'
-            'd206f1adb23d2c74d4e765c983506d1d59c0c848a7368ba2e9595532d83dfd21'
+sha256sums=('ad5cbb34118f6e7a92858a7169ecd388f216d024f02c3fcca03c5db0abcfd3a2'
+            '93bc3b8cab6b165acf06d3a438e7161627daa3575cc55ee237a736c310b83682'
             '5f45f7afc8556322771be18b626645d3f382d0ca75083b0989f7dc83ec39d7fd'
-            'f69732721b3cad62fa607f532acf9ab4bdf7e2239b5c4046f196db1792cad6e7'
-            '8f39a0b972fa6c2d1308277d54b2faf5e4a7aaff5fe8a9920f71af4208abe311'
+            '7ae6fa9230d7dab640a9a52af2a373b950fbe21aafa95cfdc9485a14b8530130'
+            '9990fa1f568c3468757e25b8ef487091bf9589d9fc3367cddb306f55957bf594'
             '73aa9be73473a812e75fc54051331076822098405ffd239254162db513c7af54'
-            '775b626349def4d58678648cf8ba8f25f0f352f7e9a42512c8aab51ab9b3d7c4'
+            '968370205c18aebba2ff0be8abd2d7d9e0b1ce5877310624c5653e0a2b0c80fe'
             '6a98e046adc06e8979bc67a3b4aaedbd43a81c0babc4a90c286acf172c78abcb'
-            'cf718c1286d546c6a131f029fd081adb305cae27e49a844efbc955dd1d98481b'
+            '78af9de532246dc7a5f53e1d98ec4369211b98dd6a600258852b1585775a6df9'
             'e17b82ab91ef9646b2aa2d0ea4b800a949a9e7cc94273c6e03ebe82bb3f8ffd1'
-            '6aaee8689ba6646ab160cbf983e5c55efd2dd895ff2fd7220d8dfede8b1798ec'
-            '78b421cc245814033c42cdd8e95f36ee26410885b91a5482d294950c1f70a0aa'
+            'a6aa6a09147f8962d0d070c68c777781afddd230f80166c666c586c80ce2f34d'
+            'f1dec7fadcbaa82c9981d9459de6f02054bf93cd767dfc8b9e224822e7dcff00'
             '13407a4bf45d95fb4c3db4e62d85e0d400a0891113172942ae436ed9b3e9ae85')
-sha256sums_x86_64=('e61fc645e2ef8bcc61b69249b254124bb728bf70f0673908191557a97d5337d9')
+sha256sums_x86_64=('2d9d77290b69e742892aa6ea036874731478cf5345b432a1c5d02add9939534f')
 #sha256sums_aarch64=('107a5a394367a1661e6b6e7a059ff0ad9f4145e707a02cf0572fea5de803582d')
 
 
 package() {
-	cd "${srcdir}/" || exit
 
 	install -Dm755 "${_appname}-${CARCH}-${pkgver}" "${pkgdir}/usr/bin/${_appname}"
 
