@@ -1,0 +1,30 @@
+pkgbase = foldmesh
+	pkgdesc = Keeps folders identical in both directions, on this machine and over SSH
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/inanagyuz/foldmesh
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	checkdepends = openssh
+	makedepends = go
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	options = !debug
+	source = foldmesh-0.1.0.tar.gz::https://github.com/inanagyuz/foldmesh/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 768d5a188214f70e711421052be80ff64e3f5b3a121b0b68853470b6fe9f33a3
+
+pkgname = foldmesh
+	depends = openssh
+	optdepends = foldmesh-ui: window and tray icon
+
+pkgname = foldmesh-ui
+	pkgdesc = Window and tray icon of Foldmesh
+	arch = any
+	depends = foldmesh=0.1.0-1
+	depends = hicolor-icon-theme
+	depends = pyside6
+	depends = python
+	depends = qt6-svg
