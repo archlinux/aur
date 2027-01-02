@@ -1,6 +1,6 @@
 pkgbase = gravecord-nightly-bin
 	pkgdesc = Unofficial native Discord client written in Rust on GPUI (nightly binary release)
-	pkgver = 0.7.2.nightly.202701011816
+	pkgver = 0.8.0.nightly.202701021428
 	pkgrel = 1
 	url = https://github.com/LoreanXavier/gravecord
 	arch = x86_64
@@ -25,6 +25,7 @@ pkgbase = gravecord-nightly-bin
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = speech-dispatcher
+	depends = ttf-font
 	depends = vulkan-driver
 	depends = vulkan-icd-loader
 	depends = wayland
