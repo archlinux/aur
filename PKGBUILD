@@ -3,7 +3,7 @@
 
 pkgname=astra-atlas-git
 _pkgname=Atlas
-pkgver=3.4.1.r0.gbf64158
+pkgver=3.4.2.r0.g86a4e7c
 pkgrel=1
 pkgdesc='Fast, lightweight Material Design 3 file manager (git version)'
 arch=('x86_64' 'aarch64')
