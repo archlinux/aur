@@ -1,7 +1,7 @@
 pkgname=clash-party-git
 _pkgname=${pkgname%-git}
 _realname=mihomo-party
-pkgver=2.0.6.r11.g8f3165a
+pkgver=2.0.6.r42.g847643f
 pkgrel=1
 pkgdesc="Another Mihomo GUI."
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=(
   'polkit: Authorize privileged helper and profile operations.'
   'sudo: Alternative helper authorization.'
 )
-makedepends=('git' 'nodejs' 'pnpm' 'rust' 'jq' 'libxcrypt-compat')
+makedepends=('git' 'nodejs' 'pnpm' 'rust' 'jq' 'libatomic' 'libxcrypt-compat')
 source=("git+$url.git")
 sha256sums=("SKIP")
 options=('!lto')
