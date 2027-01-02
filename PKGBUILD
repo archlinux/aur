@@ -2,7 +2,7 @@
 
 pkgname=rats-search
 pkgver=2.3.8
-pkgrel=1
+pkgrel=2
 pkgdesc="BitTorrent P2P search engine with an integrated torrent client"
 arch=('x86_64')
 url="https://github.com/librats/rats-search"
@@ -23,7 +23,8 @@ makedepends=(
   'qt6-tools'
 )
 
-_librats_commit=364169f06d9ed38abdf95c6b000855849302eb78
+_librats_commit=5b548b34d77537418aa30d13def9cd360f9ed964
+_libdegitx_commit=344dd135671aba954e47833a4e76e2a132a69524
 
 # Search is backed by a Manticore daemon. Upstream pins its own prebuilt
 # searchd through the imports/ submodule; the application itself is built from
@@ -34,12 +35,14 @@ _manticore_license_commit=9d4cd4df2d8a3758099dd77009394003f809c615
 source=(
   "$pkgname::git+$url.git#tag=v$pkgver"
   "librats::git+https://github.com/librats/librats.git#commit=$_librats_commit"
+  "libdegitx::git+https://github.com/DEgITx/libdegitx.git#commit=$_libdegitx_commit"
   "searchd::https://raw.githubusercontent.com/DEgITx/manticore-binary/$_manticore_commit/linux/x64/searchd"
   "manticore-LICENSE::https://raw.githubusercontent.com/manticoresoftware/manticoresearch/$_manticore_license_commit/LICENSE"
   "0001-disable-startup-update-check.patch"
 )
 sha256sums=('32622d61440f33eebd876245a5460fc72d0ab09f0277d35215f88e916b7d52e1'
-            '4346c1c686f12e9dbaf52eabef934165d234e46e5be55596329c74d7069bd01a'
+            'e8dc44dc6d5ffcf3d38e6cf589e8ad72d3d8da1d8a64df545084b027181a32ab'
+            'dab2656ac2e8bd61de89aab092e384f5d11cfb707c9f1b238b239f225577f373'
             'a9e138c95e621442a2240f8af65ea230de260885d2b12a51ad280644e3041337'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '4f91f3e63ad7714206f96715601b7908b71fe8ff530cda021936495317dc5401')
@@ -64,7 +67,8 @@ build() {
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DRATS_SEARCH_BUILD_TESTS=ON \
-    -DRATS_SEARCH_USE_SYSTEM_LIBRATS=OFF
+    -DRATS_SEARCH_USE_SYSTEM_LIBRATS=OFF \
+    -DRATS_DEGITX_SOURCE_DIR="$srcdir/libdegitx"
 
   cmake --build "$srcdir/build"
 }
