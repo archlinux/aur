@@ -1,7 +1,7 @@
 # Maintainer: Hugh Whelan <brickhousedevelopers@gmail.com>
 pkgname=scidcommunity
 pkgver=5.1.5.03
-pkgrel=1
+pkgrel=2
 pkgdesc="Enhanced fork of Scid chess database with Chess.com/Lichess integration, tablebase lookup, improved search, and additional training features"
 arch=('x86_64')
 url="https://github.com/whelanh/scidCommunity"
@@ -23,9 +23,9 @@ noextract=("scid-web-frontend-${pkgver}.tar.gz")
 build() {
   cd "${srcdir}/scidCommunity-${_commit}"
   
-  # Set version via environment variable (configure script checks this)
-  # The version must match what's in tcl/start.tcl (scidVere526c4680f20f79e4f7f36e84bac50017bf2c796sionExpected = "5.1.1")
-  export SCIDCOMMUNITY_VERSION="5.1.1"
+  # The version compiled into the program (configure and CMake read this). The
+  # update check compares it with the latest release, so it must be the full one.
+  export SCIDCOMMUNITY_VERSION="$pkgver"
   
   # Configure with runtime paths
   ./configure BINDIR=/usr/bin SHAREDIR=/usr/share/scid
