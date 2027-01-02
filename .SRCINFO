@@ -1,6 +1,6 @@
 pkgbase = franko
 	pkgdesc = Lean, fast IMAP mail client
-	pkgver = 0.14.2
+	pkgver = 0.14.3
 	pkgrel = 1
 	url = https://franko-mail.org/
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = franko
 	optdepends = hunspell-en_us: English dictionary for spell checking
 	options = !debug
 	options = !lto
-	source = franko-0.14.2.tar.gz::https://github.com/rellit/franko/archive/refs/tags/v0.14.2.tar.gz
-	sha256sums = 85a25a7ed7e96090ce727097a46a451bb0ef5cf62740fc2584bad2ff6e335d75
+	source = franko-0.14.3.tar.gz::https://github.com/rellit/franko/archive/refs/tags/v0.14.3.tar.gz
+	sha256sums = 0f16d1ddfe4867d7e5e1a4973b62477cdcfc3b88bbd30a178c204476add86f72
 
 pkgname = franko
