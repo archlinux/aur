@@ -1,6 +1,6 @@
 pkgbase = nautix-bin
 	pkgdesc = Fast, lightweight, keyboard-first native Linux GUI file manager written in Rust (prebuilt binary)
-	pkgver = 0.1.9
+	pkgver = 0.1.10
 	pkgrel = 1
 	url = https://github.com/Mimogu/nautix
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = nautix-bin
 	conflicts = nautix
 	options = !strip
 	options = !debug
-	source = nautix-0.1.9-linux-x86_64.tar.gz::https://github.com/Mimogu/nautix/releases/download/v0.1.9/nautix-0.1.9-linux-x86_64.tar.gz
-	sha256sums = b89a7a5c6907c7caf53a63fb71c7e61e7b3f0ca21012e841f192064625beb567
+	source = nautix-0.1.10-linux-x86_64.tar.gz::https://github.com/Mimogu/nautix/releases/download/v0.1.10/nautix-0.1.10-linux-x86_64.tar.gz
+	sha256sums = 9ae2acadff69ce8ee3c3b5d8c80b52652e402fedbcd4b3dfe6db04dba246978a
 
 pkgname = nautix-bin
