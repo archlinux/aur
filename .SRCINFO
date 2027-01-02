@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-ui-components
 	pkgdesc = Document centric plugin system
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-ui-components
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = sonic-frameworks-ui-components
 	depends = sonic-frameworks-xml-gui
 	provides = kparts
 	conflicts = kparts
-	source = sonic-frameworks-ui-components-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-ui-components/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 10ea1d1b80b52c3245587f3d55969597a737b7578f1b3e2bb1f5242668525098
+	source = sonic-frameworks-ui-components-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-ui-components/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 5f987865be8fb91c4fe1d14713ab2cf1e6129a253bed032dfa0086cd81db1ff7
 
 pkgname = sonic-frameworks-ui-components

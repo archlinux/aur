@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-ui-components
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Document centric plugin system'
 arch=('x86_64')
@@ -33,7 +33,7 @@ provides=('kparts')
 conflicts=('kparts')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('10ea1d1b80b52c3245587f3d55969597a737b7578f1b3e2bb1f5242668525098')
+sha256sums=('5f987865be8fb91c4fe1d14713ab2cf1e6129a253bed032dfa0086cd81db1ff7')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
