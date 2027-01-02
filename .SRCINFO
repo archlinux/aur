@@ -1,4 +1,4 @@
-pkgbase = ig-now
+pkgbase = ig-now-bin
 	pkgdesc = Desktop client for Instagram (Electron + Rust ig-now-backend on Linux)
 	pkgver = 2.5.7
 	pkgrel = 1
@@ -13,7 +13,7 @@ pkgbase = ig-now
 	depends = glibc
 	depends = gcc-libs
 	optdepends = ffmpeg: DASH H.264+AAC muxing, transcoding, and audio extraction
-	source = ig-now-2.5.7.tar.gz::https://github.com/benedictusrey/IG-Now/archive/refs/tags/v2.5.7.tar.gz
+	source = ig-now-bin-2.5.7.tar.gz::https://github.com/benedictusrey/IG-Now/archive/refs/tags/v2.5.7.tar.gz
 	sha256sums = d40aa5e4ff5c77a475e21fce2f1f21b9108d7f8f4ac73a88766b5b6e4d3c6b5d
 
-pkgname = ig-now
+pkgname = ig-now-bin

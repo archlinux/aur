@@ -26,7 +26,7 @@ package() {
   install -dm755 "${pkgdir}/usr/bin"
   cat > "${pkgdir}/usr/bin/${pkgname}" <<'EOF'
 #!/usr/bin/env bash
-exec electron /usr/lib/ig-now/app "$@"
+exec electron /usr/lib/ig-now-bin/app "$@"
 EOF
   chmod 755 "${pkgdir}/usr/bin/${pkgname}"
 
