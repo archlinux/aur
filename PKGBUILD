@@ -1,6 +1,6 @@
 # Maintainer: qxb3 <qxbthree@gmail.com>
 pkgname=tarpi-bin
-pkgver=0.28.4
+pkgver=0.28.5
 pkgrel=1
 pkgdesc="Roleplay from the command line."
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -15,9 +15,9 @@ source_x86_64=("tarpi-$pkgver-x86_64::$url/releases/download/v$pkgver/tarpi-x86_
 source_aarch64=("tarpi-$pkgver-aarch64::$url/releases/download/v$pkgver/tarpi-aarch64-unknown-linux-gnu")
 source_armv7h=("tarpi-$pkgver-armv7h::$url/releases/download/v$pkgver/tarpi-armv7-unknown-linux-gnueabihf")
 sha256sums=('258e9e642861c1b29cda3340766a90177481ace23f47bf0b4e2960c90bc5d247')
-sha256sums_x86_64=('66af7e600c78b30a8df14da2e1f71ea437d9f99778cee9da4cf006a4ea0e19ad')
-sha256sums_aarch64=('8fb5a62f8dd7796189654716e79e665e671ac37d54f8b506ae623dcfe8eacef5')
-sha256sums_armv7h=('2d61b8e7927aaecd1af3205ba60dab96b3a708b65e5317a9fda220ee4575a12b')
+sha256sums_x86_64=('184009ef7f376f55dc63d8af22a5f20c01d290d2d99c583b683eb21a50975699')
+sha256sums_aarch64=('f155d859fd81127d3c408c7c732df622d051cb46224d9cd4904e3a6cbed8b59a')
+sha256sums_armv7h=('928d449af05c81f24161d273cd441bc9e2aaca2a4c53a1e1a8c5adc7b6c8b3cb')
 
 package() {
   case "$CARCH" in
