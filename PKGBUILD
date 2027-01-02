@@ -3,7 +3,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-quick-charts
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='A QtQuick plugin providing high-performance charts'
 arch=('x86_64')
@@ -28,7 +28,7 @@ provides=('kquickcharts')
 conflicts=('kquickcharts')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('45687be15c1845c91bbc1be75b3e1123578b2ee3d8fa8da9a9d8e3cf934f4820')
+sha256sums=('9287e40606838e336ff2fc85d965b9bd7edfcb68b6e3ee49642138bea7751045')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

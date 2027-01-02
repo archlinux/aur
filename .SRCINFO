@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-quick-charts
 	pkgdesc = A QtQuick plugin providing high-performance charts
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-quick-charts
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = sonic-frameworks-quick-charts
 	depends = sonic-frameworks-quick-ui
 	provides = kquickcharts
 	conflicts = kquickcharts
-	source = sonic-frameworks-quick-charts-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-quick-charts/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 45687be15c1845c91bbc1be75b3e1123578b2ee3d8fa8da9a9d8e3cf934f4820
+	source = sonic-frameworks-quick-charts-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-quick-charts/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 9287e40606838e336ff2fc85d965b9bd7edfcb68b6e3ee49642138bea7751045
 
 pkgname = sonic-frameworks-quick-charts
