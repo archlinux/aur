@@ -1,0 +1,26 @@
+pkgbase = zsh-flight-deck
+	pkgdesc = Modular Zsh prompt, interactive utilities and Linux system summary
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://github.com/obriante/zsh-flight-deck
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = diffutils
+	checkdepends = grep
+	depends = zsh
+	depends = coreutils
+	optdepends = git: show branch and working tree state
+	optdepends = ttf-nerd-fonts-symbols: render prompt symbols
+	optdepends = fzf: enable fuzzy selection
+	optdepends = zoxide: track directory history
+	optdepends = eza: provide the lt and lx aliases
+	optdepends = bat: provide the viewcode alias
+	optdepends = lazygit: open the Git interface
+	optdepends = yazi: open the terminal file manager
+	optdepends = zsh-autosuggestions: enable inline suggestions
+	optdepends = zsh-syntax-highlighting: highlight commands
+	optdepends = terminator: enable the optional F5 binding in Terminator
+	source = https://github.com/obriante/zsh-flight-deck/releases/download/v1.0.2/zsh-flight-deck-1.0.2.tar.gz
+	sha256sums = 7d408727cc163c454c9cd92135ea870d482ee20e70d42025e1a01da6816984ac
+
+pkgname = zsh-flight-deck
