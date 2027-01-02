@@ -10,14 +10,18 @@ url="https://github.com/agent-sh/computer-use-linux"
 license=('MIT')
 makedepends=('cargo')
 checkdepends=('dbus' 'python-gobject')
-source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('2747a8cbd92026c6f9cdfd38a79042b7e574e9c500fe75e0c6eacb455d938d75')
+source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+        'hyprland-background-test.patch')
+sha256sums=('2747a8cbd92026c6f9cdfd38a79042b7e574e9c500fe75e0c6eacb455d938d75'
+            '014683b6978dea164f753d31b23a4f15d2cef608772423cbd35f60b705fd0b0c')
 
 _uuid=computer-use-linux@avifenesh.dev
 
 prepare() {
     cd "${pkgbase}-${pkgver}"
     export RUSTUP_TOOLCHAIN=stable
+
+    patch -Np1 -i "${srcdir}/hyprland-background-test.patch"
 
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }

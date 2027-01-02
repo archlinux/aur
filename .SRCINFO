@@ -10,7 +10,9 @@ pkgbase = computer-use-linux
 	checkdepends = python-gobject
 	makedepends = cargo
 	source = computer-use-linux-0.7.83.tar.gz::https://github.com/agent-sh/computer-use-linux/archive/refs/tags/v0.7.83.tar.gz
+	source = hyprland-background-test.patch
 	sha256sums = 2747a8cbd92026c6f9cdfd38a79042b7e574e9c500fe75e0c6eacb455d938d75
+	sha256sums = 014683b6978dea164f753d31b23a4f15d2cef608772423cbd35f60b705fd0b0c
 
 pkgname = computer-use-linux
 	depends = at-spi2-core

@@ -1,0 +1,12 @@
+--- a/scripts/hyprland_background_test.py
++++ b/scripts/hyprland_background_test.py
+@@ -125,7 +125,8 @@ class BackgroundModeTests(unittest.TestCase):
+         self.keymap = self.root/'keymap'
+         self.keymap.write_text('English (US)')
+         self.env = dict(os.environ, XDG_RUNTIME_DIR=str(self.root),
+-            XDG_CURRENT_DESKTOP='Hyprland', XDG_SESSION_TYPE='wayland',
++            XDG_CURRENT_DESKTOP='Hyprland', XDG_SESSION_DESKTOP='Hyprland',
++            DESKTOP_SESSION='hyprland', XDG_SESSION_TYPE='wayland',
+             HYPRLAND_INSTANCE_SIGNATURE='fixture',
+             XDG_CACHE_HOME=str(self.root/'cache'), XDG_CONFIG_HOME=str(self.root/'config'),
+             CU_DISABLE_ABS_POINTER='1', COMPUTER_USE_LINUX_INDICATOR='0',
