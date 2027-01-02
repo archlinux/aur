@@ -4,7 +4,7 @@
 pkgname=lxqt_wallet
 _pkgname="${pkgname//_/-}"
 pkgver=4.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Secure information storage for LXQt'
 arch=(x86_64)
 url='https://github.com/lxqt/lxqt_wallet'
@@ -15,7 +15,6 @@ depends=(
   glibc     # libc.so.6
   libgcc    # libgcc_s.so.1
   libgcrypt # libgcrypt.so.20
-  libsecret # libsecret-1.so.0
   libstdc++ # libstdc++.so.6
   qt6-base  # libQt6Core.so.6, libQt6Gui.so.6, libQt6Widgets.so.6
 )
@@ -24,6 +23,7 @@ makedepends=(
   kwallet
   libsecret
   qt6-tools
+  vulkan-headers
 )
 optdepends=(
   'libsecret: support for Gnome libsecret password storage' # libsecret-1.so.0
