@@ -1,10 +1,10 @@
 # Maintainer: Pierre Bertet <hi@bpier.re>
 pkgname=flameshot-fast
-pkgver=15.0.0.fast.1
+pkgver=15.0.0.fast.2
 pkgrel=1
 pkgdesc='Flameshot with faster single-monitor Wayland screenshots via wlr-screencopy and wl-copy'
 arch=('x86_64')
-url='https://github.com/bpierre/flameshot'
+url='https://github.com/bpierre/flameshot-fast'
 license=('GPL-3.0-or-later')
 depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-svg' 'kguiaddons'
          'hicolor-icon-theme' 'wayland' 'wl-clipboard')
@@ -26,11 +26,11 @@ source=(
 )
 sha256sums=(
     '99edd39dca0367b1cfd388bf031c4915137580bd73f87c65f7720b8a4af14efa'
-    '59c03e8f24ad6a76fa76aeb492431828ae51c36cc57de35e138ce8a6cd11b24b'
+    'd6ffca60f69b2147076c04c49c77aeb6594f0ba9c09bff33e77a1df6702aff21'
 )
 
 build() {
-    export GIT_HASH=0f8cd8f
+    export GIT_HASH=a2d66bc
     cmake -S "$_project" -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr \
         -DFETCHCONTENT_SOURCE_DIR_QTCOLORWIDGETS="$srcdir/Qt-Color-Widgets-$_colors" \

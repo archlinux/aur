@@ -1,8 +1,8 @@
 pkgbase = flameshot-fast
 	pkgdesc = Flameshot with faster single-monitor Wayland screenshots via wlr-screencopy and wl-copy
-	pkgver = 15.0.0.fast.1
+	pkgver = 15.0.0.fast.2
 	pkgrel = 1
-	url = https://github.com/bpierre/flameshot
+	url = https://github.com/bpierre/flameshot-fast
 	arch = x86_64
 	license = GPL-3.0-or-later
 	checkdepends = desktop-file-utils
@@ -25,8 +25,8 @@ pkgbase = flameshot-fast
 	conflicts = flameshot
 	options = !debug
 	source = Qt-Color-Widgets-5d52e907e50dc88cf969b41cea44665ff6c475b1.tar.gz::https://gitlab.com/mattbas/Qt-Color-Widgets/-/archive/5d52e907e50dc88cf969b41cea44665ff6c475b1/Qt-Color-Widgets-5d52e907e50dc88cf969b41cea44665ff6c475b1.tar.gz
-	source = https://github.com/bpierre/flameshot/releases/download/v15.0.0-fast.1/flameshot-fast-15.0.0.fast.1.tar.gz
+	source = https://github.com/bpierre/flameshot-fast/releases/download/v15.0.0-fast.2/flameshot-fast-15.0.0.fast.2.tar.gz
 	sha256sums = 99edd39dca0367b1cfd388bf031c4915137580bd73f87c65f7720b8a4af14efa
-	sha256sums = 59c03e8f24ad6a76fa76aeb492431828ae51c36cc57de35e138ce8a6cd11b24b
+	sha256sums = d6ffca60f69b2147076c04c49c77aeb6594f0ba9c09bff33e77a1df6702aff21
 
 pkgname = flameshot-fast
