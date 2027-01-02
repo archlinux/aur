@@ -1,6 +1,6 @@
 pkgbase = pam-ssh-agent
 	pkgdesc = PAM module for ssh-agent based authentication
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://crates.io/crates/pam-ssh-agent
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = pam-ssh-agent
 	makedepends = cargo
 	depends = pam
 	depends = sudo
-	source = pam-ssh-agent-1.0.0.tar.gz::https://static.crates.io/crates/pam-ssh-agent/pam-ssh-agent-1.0.0.crate
-	sha256sums = 2ab3b79438e479b9181159c53458890e9e3584934b31f923a939d1935a293eae
+	source = pam-ssh-agent-1.0.1.tar.gz::https://static.crates.io/crates/pam-ssh-agent/pam-ssh-agent-1.0.1.crate
+	sha256sums = 42f377ad655d79b794a529c5f03212ad8e28942b8ef45f1b56fccf37f6d02ec4
 
 pkgname = pam-ssh-agent

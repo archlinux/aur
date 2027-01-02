@@ -1,7 +1,7 @@
 # Maintainer: Kenneth Shaw <kenshaw at gmail dot com>
 
 pkgname=pam-ssh-agent
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='PAM module for ssh-agent based authentication'
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 makedepends=('cargo')
 depends=('pam' 'sudo')
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('2ab3b79438e479b9181159c53458890e9e3584934b31f923a939d1935a293eae')
+sha256sums=('42f377ad655d79b794a529c5f03212ad8e28942b8ef45f1b56fccf37f6d02ec4')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
