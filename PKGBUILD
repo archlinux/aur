@@ -3,7 +3,7 @@
 
 pkgname=astra-atlas-bin
 _pkgname=astra-atlas
-pkgver=3.3.0
+pkgver=3.4.0
 pkgrel=1
 pkgdesc='Fast, lightweight Material Design 3 file manager (prebuilt binary)'
 arch=('x86_64')
@@ -53,17 +53,20 @@ _raw="https://raw.githubusercontent.com/AstraSuite/Atlas/v${pkgver}"
 source=(
 	"${_pkgname}-v${pkgver}::https://github.com/AstraSuite/Atlas/releases/download/v${pkgver}/${_pkgname}-v${pkgver}"
 	"atlas-${pkgver}.desktop::${_raw}/assets/atlas.desktop"
+	"atlas-picker-${pkgver}.desktop::${_raw}/assets/atlas-picker.desktop"
 	"atlas-${pkgver}.svg::${_raw}/assets/atlas.svg"
 	"LICENSE-${pkgver}::${_raw}/LICENSE"
 )
-sha256sums=('ce7e157cb8c9b7b6f6a9583f36de7a96e9d7977bab2c4502971b06bf4dbd5d6a'
+sha256sums=('723afe14a47e5adab54729301f2cf06296cb978f165683c4aa5bb00bf975bfcd'
             '49435787e8a7f10352282942a390bbc9ed8f66145cae97d596a9ccec285cc1e3'
+            'd4c254ae6e81f2c6af53feb772625f36244fba5585b7fa2083050c5911443c68'
             'f3fd75df97a5d8d5b971161c0300e894e15fbfac86097c88489781f34199bee5'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
 	install -Dm755 "${_pkgname}-v${pkgver}" "${pkgdir}/usr/bin/atlas"
 	install -Dm644 "atlas-${pkgver}.desktop" "${pkgdir}/usr/share/applications/atlas.desktop"
+	install -Dm644 "atlas-picker-${pkgver}.desktop" "${pkgdir}/usr/share/applications/atlas-picker.desktop"
 	install -Dm644 "atlas-${pkgver}.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/atlas.svg"
 	install -Dm644 "atlas-${pkgver}.svg" "${pkgdir}/usr/share/pixmaps/atlas.svg"
 	install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
