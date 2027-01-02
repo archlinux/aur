@@ -5,7 +5,7 @@
 
 pkgname=sonic-frameworks-sso
 pkgver=8.61.2.3
-pkgrel=2
+pkgrel=3
 pkgdesc='A D-Bus service which performs user authentication on behalf of its clients'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-frameworks-sso'
