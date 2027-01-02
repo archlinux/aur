@@ -10,7 +10,7 @@
 # attaches the result to the GitHub release, which cordial-bin then repackages.
 
 pkgname=cordial
-pkgver=0.37.8
+pkgver=0.37.9
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -45,6 +45,7 @@ makedepends=(
   # AOSP bionic does not compile with GCC; native/CMakeLists.txt refuses it.
   'clang'
   'cmake'
+  'gettext'
   'git'
   # Headers for the audio backends. Without them the build still succeeds, with
   # that backend compiled out and no sound from it.
@@ -96,7 +97,7 @@ source=(
 )
 # The first covers the commit the tag names, so a moved tag fails here. It can
 # only be written after tagging, because this file is in that commit.
-sha256sums=('2df143d36aafdcec1c46c5e08dd5e3214ce7d0059c6eaa0982a92ea134432b09'
+sha256sums=('666c2e1d93d601ed1823ca858528350e618b10b1538ed7f8a2947849b5de63bb'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
@@ -187,6 +188,7 @@ package() {
     packaging/io.github.luohoa97.Cordial.desktop
   install -Dm644 -t "$pkgdir/usr/share/metainfo" \
     packaging/io.github.luohoa97.Cordial.metainfo.xml
+  packaging/install-translations.sh "$pkgdir/usr"
 
   # Everything linked into the binaries has to ship its notice.
   local licenses="$pkgdir/usr/share/licenses/$pkgname"
