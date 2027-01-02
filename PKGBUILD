@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-settings-ui
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Widgets for configuration dialogs'
 arch=('x86_64')
@@ -33,7 +33,7 @@ provides=('kconfigwidgets')
 conflicts=('kconfigwidgets')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a6a753a8333c6e32b890ccb6fd80f28b2a96885edfcacad7bf0596cc8ce15cb5')
+sha256sums=('4c839c6af0c7abb9195800323af425a0166a45cfa39e7e43d794bdfa35f080d1')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
