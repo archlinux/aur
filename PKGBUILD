@@ -4,7 +4,7 @@
 _author=GETTY
 _dist=SQL-Abstract
 pkgname=perl-${_dist@L}
-pkgver=2.000003
+pkgver=2.000004
 pkgrel=1
 pkgdesc='Generate SQL from Perl data structures'
 arch=('any')
@@ -32,7 +32,7 @@ checkdepends=(
 )
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('29713cb19949b420c1266a11630a9961552cd50943eaaff04c8b7aca44249592')
+sha256sums=('0d9b6c17a718394f287883f01afafea1d997c9f07346214be5952fe6a223e7b2')
 
 build()
 {

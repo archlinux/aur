@@ -1,6 +1,6 @@
 pkgbase = perl-sql-abstract
 	pkgdesc = Generate SQL from Perl data structures
-	pkgver = 2.000003
+	pkgver = 2.000004
 	pkgrel = 1
 	url = https://metacpan.org/dist/SQL-Abstract
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = perl-sql-abstract
 	depends = perl-text-balanced>=2.00
 	depends = perl>=5.6.0
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/G/GE/GETTY/SQL-Abstract-2.000003.tar.gz
-	sha256sums = 29713cb19949b420c1266a11630a9961552cd50943eaaff04c8b7aca44249592
+	source = https://cpan.metacpan.org/authors/id/G/GE/GETTY/SQL-Abstract-2.000004.tar.gz
+	sha256sums = 0d9b6c17a718394f287883f01afafea1d997c9f07346214be5952fe6a223e7b2
 
 pkgname = perl-sql-abstract
