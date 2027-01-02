@@ -1,6 +1,6 @@
 pkgbase = cydonia-bin
 	pkgdesc = Control panel for Claude Code, Codex, OpenCode and other AI agents
-	pkgver = 0.2.22
+	pkgver = 0.2.23
 	pkgrel = 1
 	url = https://github.com/crabtalk/cydonia
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = cydonia-bin
 	provides = cydonia
 	conflicts = cydonia
 	options = !debug
-	source = cydonia-bin-0.2.22-LICENSE::https://raw.githubusercontent.com/crabtalk/cydonia/v0.2.22/LICENSE
+	source = cydonia-bin-0.2.23-LICENSE::https://raw.githubusercontent.com/crabtalk/cydonia/v0.2.23/LICENSE
 	sha256sums = d7e627b4c0f82a7b4f23992446abbd7b84347b9d7abec321e01e26715d41ebf1
-	source_x86_64 = cydonia-bin-0.2.22-x86_64.tar.xz::https://github.com/crabtalk/cydonia/releases/download/v0.2.22/cydonia-linux-x86_64.tar.xz
-	sha256sums_x86_64 = fce57c2b67e39d63d002f222c70de11d34f12efec96f818c7eaa2cd55437182a
-	source_aarch64 = cydonia-bin-0.2.22-aarch64.tar.xz::https://github.com/crabtalk/cydonia/releases/download/v0.2.22/cydonia-linux-aarch64.tar.xz
-	sha256sums_aarch64 = eb8ffb9bb0e781587f4e4d1272448b424f4429756771ad01bfb9bfa98f3c78f8
+	source_x86_64 = cydonia-bin-0.2.23-x86_64.tar.xz::https://github.com/crabtalk/cydonia/releases/download/v0.2.23/cydonia-linux-x86_64.tar.xz
+	sha256sums_x86_64 = 672b66c5d022c76dabd1b7cf0508054d6b3b8c09b758b6c9acc553b22d213ae0
+	source_aarch64 = cydonia-bin-0.2.23-aarch64.tar.xz::https://github.com/crabtalk/cydonia/releases/download/v0.2.23/cydonia-linux-aarch64.tar.xz
+	sha256sums_aarch64 = 12ab4b60be42bec0ea6e7da74756d931148ea7aae1e7f7c198e5e1e85c4ec82e
 
 pkgname = cydonia-bin

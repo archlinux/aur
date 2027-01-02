@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cydonia-bin
-pkgver=0.2.22
+pkgver=0.2.23
 pkgrel=1
 pkgdesc="Control panel for Claude Code, Codex, OpenCode and other AI agents"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/crabtal
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/cydonia-linux-x86_64.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/cydonia-linux-aarch64.tar.xz")
 sha256sums=('d7e627b4c0f82a7b4f23992446abbd7b84347b9d7abec321e01e26715d41ebf1')
-sha256sums_x86_64=('fce57c2b67e39d63d002f222c70de11d34f12efec96f818c7eaa2cd55437182a')
-sha256sums_aarch64=('eb8ffb9bb0e781587f4e4d1272448b424f4429756771ad01bfb9bfa98f3c78f8')
+sha256sums_x86_64=('672b66c5d022c76dabd1b7cf0508054d6b3b8c09b758b6c9acc553b22d213ae0')
+sha256sums_aarch64=('12ab4b60be42bec0ea6e7da74756d931148ea7aae1e7f7c198e5e1e85c4ec82e')
 
 package() {
   install -Dm755 "cydonia.app/bin/cydonia" "${pkgdir}/usr/bin/cydonia"
