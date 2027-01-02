@@ -8,6 +8,10 @@ post_install() {
 MSG
 }
 
+pre_upgrade() {
+  chmod -R go-w /opt/tokamak
+}
+
 post_remove() {
   cat <<'MSG'
 ==> If the Tokamak theme is still active, set the Global Theme back to Breeze.

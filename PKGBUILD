@@ -73,7 +73,7 @@ prepare() {
   [[ ! -d root ]] || chmod -R u+w root
   rm -rf root
   fsck.erofs --extract=root --no-preserve-owner --preserve-perms "$pkgname-$pkgver.raw"
-  chmod -R u+w root
+  chmod -R u+w,go-w root
 
   built_qt=$(strings "$kwin" | grep -oP '^Qt_\K6\.\d+$' | head -n1)
   built_qt=$(strings -el "$kwin" | grep -xP "$built_qt\.\d+" | head -n1)
