@@ -1,0 +1,17 @@
+pkgbase = ghdl-llvm-standalone
+	pkgdesc = VHDL 2019/2008/93/87 simulator - LLVM backend, no mcode dependencies
+	pkgver = 6.1.0
+	pkgrel = 1
+	url = https://github.com/ghdl/ghdl
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = gcc-ada
+	makedepends = llvm
+	makedepends = clang
+	provides = ghdl
+	conflicts = ghdl
+	options = !lto
+	source = ghdl-llvm-standalone-6.1.0.tar.gz::https://github.com/ghdl/ghdl/archive/refs/tags/v6.1.0.tar.gz
+	sha256sums = 23af8b19f0e6e6a88229abd3714f4444ba89b18de46610833870dc0a6dcddce9
+
+pkgname = ghdl-llvm-standalone
