@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=discrawl-bin
-pkgver=0.25.2
+pkgver=0.25.3
 pkgrel=1
 pkgdesc="Discord command-line client with a SQLite backend"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/discrawl_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/discrawl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('2eb7785fc57bc43c7a91af8d7cab26665beb15690400630ed00a7483f3d19b06')
-sha256sums_aarch64=('026ca46e35a4f8aaf7504b0c5c54c5e47b33ffd6739eb4c71a37a0eea6a9f710')
+sha256sums_x86_64=('157d092027440526091c937d5627a89a3731e52882cc75cdb0006ca5243c5882')
+sha256sums_aarch64=('8454ad99c5cbe3223bd2a747b4c06f183cf59e46946a960b47ca0273ce31a27f')
 
 package() {
   install -Dm755 "./discrawl" "${pkgdir}/usr/bin/discrawl"
