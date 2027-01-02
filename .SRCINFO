@@ -1,6 +1,6 @@
 pkgbase = heatsync-tui
 	pkgdesc = live multichat in the terminal — twitch, kick + youtube, real emotes, vim keys
-	pkgver = 0.20.29
+	pkgver = 0.20.30
 	pkgrel = 1
 	url = https://github.com/mellen9999/heatsync-tui
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = heatsync-tui
 	depends = glibc
 	optdepends = noto-fonts-emoji: emoji pictures on the bare linux console
 	options = !lto
-	source = heatsync-tui-0.20.29.tar.gz::https://static.crates.io/crates/heatsync-tui/heatsync-tui-0.20.29.crate
-	sha256sums = adf0dff0f8c79eb0b45ee49eed18f76c3a2e240ea94cac24024865d5403e1874
+	source = heatsync-tui-0.20.30.tar.gz::https://static.crates.io/crates/heatsync-tui/heatsync-tui-0.20.30.crate
+	sha256sums = 8695be67338493f36af5ad8f5031237e7ef26bfcb01c190489012315bf29e7e7
 
 pkgname = heatsync-tui
