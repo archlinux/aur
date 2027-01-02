@@ -1,0 +1,25 @@
+pkgbase = bruh-git
+	pkgdesc = A coding agent: terminal UI, web UI, script mode and MCP, for many model providers (git main)
+	pkgver = 0.1.0.r0.g0000000
+	pkgrel = 1
+	url = https://github.com/birdayz/bruh
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = clang
+	depends = gcc-libs
+	depends = glibc
+	depends = openssl
+	optdepends = firefox: the browser tool
+	optdepends = ripgrep: fast search from the shell tool
+	provides = bruh
+	conflicts = bruh
+	conflicts = bruh-bin
+	options = !lto
+	options = !debug
+	source = bruh::git+https://github.com/birdayz/bruh.git
+	sha256sums = SKIP
+
+pkgname = bruh-git
