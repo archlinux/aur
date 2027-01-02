@@ -1,6 +1,6 @@
 pkgbase = shotori
 	pkgdesc = Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR
-	pkgver = 0.23.0
+	pkgver = 0.23.1
 	pkgrel = 1
 	url = https://shotori.mengh04.top
 	arch = x86_64
@@ -21,9 +21,16 @@ pkgbase = shotori
 	depends = vulkan-icd-loader
 	depends = wayland
 	optdepends = vulkan-driver: GPU rendering backend
-	optdepends = xdg-desktop-portal: native Save As file dialog
+	optdepends = xdg-desktop-portal: native Save As dialog and portal recording
+	optdepends = ffmpeg: export a recording as GIF
+	optdepends = gstreamer: portal recording pipeline tools
+	optdepends = gst-plugin-pipewire: portal recording source
+	optdepends = gst-plugin-va: portal recording with a VA hardware encoder
+	optdepends = gst-plugins-base-libs: portal recording video rate and audio conversion
+	optdepends = gst-plugins-good: portal recording MP4 muxer and PulseAudio input
+	optdepends = gst-plugins-bad: portal recording codec parsers and FDK AAC audio
 	options = !lto
-	source = shotori-0.23.0.tar.gz::https://github.com/shotori-screenshot/shotori/archive/refs/tags/v0.23.0.tar.gz
-	sha256sums = 3aae09653a1dcde2c921b175172c211d6d4cb5d54ef2e4174d2d6412d7791819
+	source = shotori-0.23.1.tar.gz::https://github.com/shotori-screenshot/shotori/archive/refs/tags/v0.23.1.tar.gz
+	sha256sums = fb8172d39a40bdb79d8eb891b8e9bdcb1b918a774c47792e1127fccb646e41e0
 
 pkgname = shotori
