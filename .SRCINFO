@@ -1,6 +1,6 @@
 pkgbase = kubidm-clients-bin
 	pkgdesc = Command line client of the Kubidm identity management server (release binary)
-	pkgver = 1.13.0rc7
+	pkgver = 1.13.0rc8
 	pkgrel = 1
 	url = https://github.com/pando85/kubidm
 	arch = x86_64
@@ -9,14 +9,14 @@ pkgbase = kubidm-clients-bin
 	depends = glibc
 	depends = gcc-libs
 	depends = systemd-libs
-	provides = kubidm-clients=1.13.0rc7
+	provides = kubidm-clients=1.13.0rc8
 	provides = kanidm-clients
 	conflicts = kubidm-clients
 	conflicts = kanidm-clients
 	options = !debug
-	source_x86_64 = https://github.com/pando85/kubidm/releases/download/v1.13.0-rc.7/kubidm-1.13.0-rc.7-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = a91977b3fceeb2598950f7627d62c164bd44571582d5ae27c21a484009450c34
-	source_aarch64 = https://github.com/pando85/kubidm/releases/download/v1.13.0-rc.7/kubidm-1.13.0-rc.7-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = d06fe43d5f76d1739f58606898f0e28a5bf60df64d0d7fab583e70deb1411f8b
+	source_x86_64 = https://github.com/pando85/kubidm/releases/download/v1.13.0-rc.8/kubidm-1.13.0-rc.8-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e44e1d4a3702cb090108d3a0da91ef0835871929e600b989582d4e396e8cceaf
+	source_aarch64 = https://github.com/pando85/kubidm/releases/download/v1.13.0-rc.8/kubidm-1.13.0-rc.8-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 732b7d2dfa4f52b94435ed8ffb08ac1bce10ad132b81237be1f319ddd7c073e0
 
 pkgname = kubidm-clients-bin
