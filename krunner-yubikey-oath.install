@@ -1,0 +1,8 @@
+post_upgrade() {
+    # Before 3.0.0, KRunner loaded a plugin of this package, which it keeps until it is restarted
+    if [ "$(vercmp "$2" 3.0.0)" -lt 0 ]; then
+        echo ":: Log in again to use the new version, or run as your own user:"
+        echo "   systemctl --user daemon-reload"
+        echo "   systemctl --user restart app-pl.jkolo.yubikey.oath.daemon.service plasma-krunner.service"
+    fi
+}
