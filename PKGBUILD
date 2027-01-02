@@ -1,6 +1,6 @@
 # Maintainer: Rotko Networks <ops@rotko.net>
 pkgname=wlq-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Remote into your Omarchy / Hyprland Wayland desktop over WebTransport/QUIC (prebuilt wlqd daemon + wlq client)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ provides=('wlq')
 conflicts=('wlq' 'wlq-git')
 install='wlq-bin.install'
 source=("wlq-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/rotkonetworks/wlq/releases/download/v${pkgver}/wlq-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('51f02370e640c52b4056b7a7ae94f153d4c214eaa0b7e45c20b98e69a9bd9b59')
+sha256sums=('008771ccca616af962164a15c49af4e7c7b6466d4b076a44907b47d6d10937bb')
 
 package() {
   install -Dm755 "${srcdir}/wlqd" "${pkgdir}/usr/bin/wlqd"
