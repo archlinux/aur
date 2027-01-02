@@ -2,8 +2,8 @@
 
 pkgname=elio-bin
 _pkgname=elio
-pkgver=1.16.0
-pkgrel=2
+pkgver=1.17.0
+pkgrel=1
 pkgdesc='Snappy, batteries-included terminal file manager with rich previews, inline images, bulk actions, and trash support (prebuilt binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/elio-fm/elio'
@@ -19,8 +19,8 @@ optdepends=(
   'libarchive: archive and ISO listing fallback through bsdtar'
 )
 source_x86_64=("${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('0aed0d883a7c9cd8e599f6a98f3028c2a884c65aa61b10ee1a5aba3780b87368')
-sha256sums_aarch64=('ded726bd5f6097e0772634011f3732d7a5e73a913ded1cfb6a39ffc32dc16931')
+sha256sums_x86_64=('d63f4937df2ad72b5b5848f67d62c2fc0067b61b58666ce56d9bd7c9db0f70b3')
+sha256sums_aarch64=('58d55152a8b706fd2892078b93861faee0be2cabd73cad03e1def314a9cfe26e')
 source_aarch64=("${_pkgname}-${pkgver}-aarch64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 
 package() {
