@@ -38,7 +38,7 @@
   {
     "path": "/webapp/pub/core.js",
     "old": "FQ.bre=function(){var BP=localCache.bR(\"page\");if(!!BP){var rh=cl.vV(dL);if(!!rh&&rh[BP]){delete rh[BP];cl.Dh(dL,rh)}}CU.cv(\"winhelper.destroyWindow\")};",
-    "new": "FQ.bre=function(){if(FQ.__bre)return;FQ.__bre=1;var BP=localCache.bR(\"page\");if(!!BP){var rh=cl.vV(dL);if(!!rh&&rh[BP]){delete rh[BP];cl.Dh(dL,rh)}}try{var bf=document.getElementsByTagName(\"iframe\");for(var bi=0;bi<bf.length;bi++){bf[bi].src=\"about:blank\"}}catch(e){}var bd=(BP==\"sns\"?800:(BP==\"login\"?200:400));setTimeout(function(){if(BP==\"sns\"||BP==\"login\"){CU.cv(\"winhelper.loadingFinished\");CU.cv(\"winhelper.showWindow\",\"hide\");setTimeout(function(){CU.cv(\"winhelper.showWindow\",\"hide\")},150)}else{CU.cv(\"winhelper.destroyWindow\")}},bd)};",
-    "note": "H: safe window close (guard idempotent; blank iframes; defer action; sns/login mark loadingFinished then hide, never destroy, to fix both the showWindow loaded-flag guard and the CEF/X11 teardown deadlock; other pages destroy after 400ms)"
+    "new": "FQ.bre=function(){if(FQ.__bre)return;FQ.__bre=1;var BP=localCache.bR(\"page\");if(!!BP){var rh=cl.vV(dL);if(!!rh&&rh[BP]){delete rh[BP];cl.Dh(dL,rh)}}try{var bf=document.getElementsByTagName(\"iframe\");for(var bi=0;bi<bf.length;bi++){bf[bi].src=\"about:blank\"}}catch(e){}var bd=(BP==\"sns\"?800:(BP==\"login\"?200:400));setTimeout(function(){if(BP==\"sns\"||BP==\"login\"){CU.cv(\"winhelper.loadingFinished\");CU.cv(\"winhelper.showWindow\",\"hide\");setTimeout(function(){CU.cv(\"winhelper.showWindow\",\"hide\")},150)}else if(BP==\"app\"){FQ.EW()}else{CU.cv(\"winhelper.destroyWindow\")}},bd)};",
+    "note": "H: safe window close (guard idempotent; blank iframes; defer action; sns/login mark loadingFinished then hide, never destroy; main app page exit through FQ.EW instead of destroying its WebView and leaving a dead tray; other pages destroy after 400ms)"
   }
 ]

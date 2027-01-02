@@ -15,6 +15,17 @@ export QT_QPA_PLATFORM_PLUGIN_PATH=/usr/lib/qt/plugins/platforms
 # override, but default to xcb so a Wayland session does not abort.
 export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-xcb}"
 
+# Qt 5 does not inherit the Plasma/GNOME display scale on xcb/XWayland,
+# while QCEF derives its window geometry and page zoom from Qt's
+# devicePixelRatioF().  Bridge the desktop scale into QT_SCALE_FACTOR so Qt
+# and CEF agree; explicit Qt scaling variables are left untouched by the
+# detector.  Do not pass --force-device-scale-factor: it scales only CEF and
+# makes Qt and QCEF disagree about the window size.
+NCM_QT_SCALE=$("$HERE/qt-scale-detect.sh" 2>/dev/null) || NCM_QT_SCALE=
+if [ -n "$NCM_QT_SCALE" ]; then
+    export QT_SCALE_FACTOR="$NCM_QT_SCALE"
+fi
+
 # The bundled QCEF is private to this package.  Add only its library directory
 # to the loader path (libqcef.so.1); Qt and VLC still come from the system.
 # QCEF_INSTALL_PATH points CEF at the resources shipped in lib/qcef.

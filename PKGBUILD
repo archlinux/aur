@@ -19,7 +19,7 @@
 #     calls and adds RTLD_DEEPBIND (see patch.c).
 pkgname=netease-cloud-music-deepin-patched
 pkgver=1.2.0.3
-pkgrel=3
+pkgrel=5
 pkgdesc="Netease Cloud Music 1.2.0.3 with eapi/login fixes (system Qt, bundled QCEF)"
 arch=('x86_64')
 url="https://music.163.com/"
@@ -59,6 +59,7 @@ source=(
   'patch.c'
   'ostream_wchar_compat.cpp'
   'netease-cloud-music.bash'
+  'qt-scale-detect.sh'
   'apply_patch.py'
   'patch_linux_pack.py'
   'extract_linux_pack.py'
@@ -72,11 +73,12 @@ sha256sums=(
   '5c05c0e27f2f60ecbf6dd5d4d1e842f971a0526588c861e2a55d673ab780aa6b'
   '8a34ef7aace9105bbd955d743f3128e17155cbab1dab2f97851216d5aec5a945'
   '237759da35ad4d1a8d88b53dd51bd745d972c28866131c99a0e4766159e60b32'
-  'd6efee29c6b1fe7af1a1de3af6814f31af86c5dcc8dd7768a9c5d2f58a171e57'
+  '71ce5268b2348fb3e0fd7b7966b7d508cccfe2a2cd2f458bdd1ac9919741b825'
+  '5168fcddee26a21cedd45de6536e2902c9638c9d3da49d6c4bac92fcb660bde4'
   '1fac8df69041cc990bbd99abb01188f847fa4f4fa0f7963e92e780515e268527'
   '0f338c72b7662398e31dcd6959232983f37de3c116b8dd86f8a242b9bea0bf7f'
   '5fa7dd958b7736c2bc8dca64f709da98902c3ff4661e446c604f0928c2a19069'
-  '67f44ab9ab346485938ad8582c06100f992da8049a44d3e9d10d4b99ce5858dd'
+  '1a4a3ef3cd2291902af882e797051f6709122c25e61d0af5cc62c90812b7b5e7'
   '7e16c9166251f0c74a585dccb8fdca572274b948128eb6a607d4ef866c771ebf'
   'b92acdac2bbdf0f0ba39d39fd2a2d2db4fa7de72259a1ecd1ac348c53a895af3'
   '6e8ff7d69536a2675b4f6fc7212a9d71d4464911b53ea3a73ecb0378992529be'
@@ -128,6 +130,7 @@ build() {
   install -d "${appdir}"
   mv pkgroot/usr/bin/netease-cloud-music "${appdir}/netease-cloud-music"
   install -Dm755 netease-cloud-music.bash "${appdir}/netease-cloud-music.bash"
+  install -Dm755 qt-scale-detect.sh "${appdir}/qt-scale-detect.sh"
   install -Dm755 libnetease-patch.so "${appdir}/libnetease-patch.so"
   install -Dm755 libnetease-ostream-compat.so "${appdir}/libnetease-ostream-compat.so"
   ln -s /opt/netease/netease-cloud-music/netease-cloud-music.bash \

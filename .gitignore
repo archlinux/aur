@@ -9,8 +9,12 @@
 /__pycache__/
 /makepkg.log
 /patch-report.txt
+/out/
+/appimage/__pycache__/
 /*.kate-swp
 /*slop*
 /*蔡英文色图*
 /*TsaiPorn*
 /README-AgentGenerated.md
+/appimage/README.md
+/tests
