@@ -16,8 +16,8 @@
 # package; both conflict, and this one sorts first for provider prompts.
 
 pkgname=unsloth-llama.cpp-rocm-bin
-pkgver=b13729.mix.2232914
-_commit='b13729-mix-2232914'
+pkgver=b13749.mix.44a481a
+_commit='b13749-mix-44a481a'
 pkgrel=1
 # namcap sources the PKGBUILD under `bash -r`, where exec'ing by path, PATH
 # lookups and redirections are unavailable; skip detection there so it can
