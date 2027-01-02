@@ -1,6 +1,6 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 pkgname=speshell-bin
-pkgver=r147.g742d4ed
+pkgver=r148.g4ed21ad
 pkgrel=1
 pkgdesc="A desktop shell for Wayland: a bar, a dashboard, a launcher and animated themes"
 url="https://github.com/vcoscrato/speshell"
@@ -66,8 +66,8 @@ optdepends=(
   'wtype: pasting copies and dictations into apps, outside Hyprland'
 )
 options=('!strip' '!debug')
-source=('https://github.com/vcoscrato/speshell/releases/download/r147.g742d4ed/speshell-r147.g742d4ed-x86_64.tar.zst')
-sha256sums=('fa59c82af9f31013a441802a2c49912c33196487f9d45fee0818db877ecf6dee')
+source=('https://github.com/vcoscrato/speshell/releases/download/r148.g4ed21ad/speshell-r148.g4ed21ad-x86_64.tar.zst')
+sha256sums=('505c001b7e1936b71bc9fbf3d4a1eb393e9979cd0b3b71a5c1f9ea14b267a7e1')
 
 package() {
   cp -a usr "$pkgdir/"
