@@ -3,8 +3,8 @@
 
 pkgname=ipscan-bin
 _pkgintname=ipscan
-pkgver=3.12.2
-_pkgintver=3.12.2
+pkgver=3.12.3
+_pkgintver=3.12.3
 pkgrel=1
 pkgdesc='Angry IP Scanner (or simply ipscan) is an open-source and cross-platform network scanner designed to be fast and simple to use. It scans IP addresses and ports as well as has many other features.'
 arch=('i686' 'x86_64')
@@ -24,8 +24,8 @@ source_x86_64+=(https://github.com/angryip/ipscan/releases/download/$_pkgintver/
 md5sums=('59de9b8055fe037c77bf8339eee31b85'
          '5b1c941c32a444803677a2061aa55a70'
          'b9af5f626689374ff6018b150aada64d')
-md5sums_i686=('6a0d0f18658a6ebafca5def1217dcd22')
-md5sums_x86_64=('6a0d0f18658a6ebafca5def1217dcd22')
+md5sums_i686=('8dc94e742581765fee58be6f750c5bea')
+md5sums_x86_64=('8dc94e742581765fee58be6f750c5bea')
 
 noextract=($(for i in ${source[@]}; do basename $i; done) ipscan-$_pkgintver-$_intarch.jar)
 
