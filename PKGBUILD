@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-launcher-menu-edit
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='SonicDE menu editor'
 arch=('x86_64')
@@ -39,7 +39,7 @@ provides=('kmenuedit')
 conflicts=('kmenuedit')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('c5117e540825ba845218e838ef97e2a5096885b83b031f6c62412bfe18f8965d')
+sha256sums=('62244127d5dac6cad2e988994902e8d72cf206753ff8a5e458eae70f1f5dd2c3')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \

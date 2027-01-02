@@ -1,6 +1,6 @@
 pkgbase = sonic-launcher-menu-edit
 	pkgdesc = SonicDE menu editor
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-launcher-menu-edit
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = sonic-launcher-menu-edit
 	depends = sonic-frameworks-xml-gui
 	provides = kmenuedit
 	conflicts = kmenuedit
-	source = sonic-launcher-menu-edit-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-launcher-menu-edit/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = c5117e540825ba845218e838ef97e2a5096885b83b031f6c62412bfe18f8965d
+	source = sonic-launcher-menu-edit-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-launcher-menu-edit/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = 62244127d5dac6cad2e988994902e8d72cf206753ff8a5e458eae70f1f5dd2c3
 
 pkgname = sonic-launcher-menu-edit
