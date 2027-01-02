@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-data-views
 	pkgdesc = Widget addons for Qt Model/View
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-data-views
 	arch = x86_64
@@ -13,9 +13,10 @@ pkgbase = sonic-frameworks-data-views
 	depends = glibc
 	depends = libstdc++
 	depends = qt6-base
+	depends = sonic-frameworks-logging
 	provides = kitemviews
 	conflicts = kitemviews
-	source = sonic-frameworks-data-views-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-data-views/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = dc320c492a8649f942b9a1768a0cef45dfe2bec8e0abc7aa79ff46ac8ddef816
+	source = sonic-frameworks-data-views-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-data-views/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 6bde927acb2be6ed31c8f84aa2c7a77b4d911e3b14849dc76997619012294680
 
 pkgname = sonic-frameworks-data-views

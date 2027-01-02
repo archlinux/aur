@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-data-views
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Widget addons for Qt Model/View'
 arch=('x86_64')
@@ -17,6 +17,7 @@ depends=(
 	'glibc'
 	'libstdc++'
 	'qt6-base'
+	'sonic-frameworks-logging'
 )
 makedepends=(
 	'doxygen'
@@ -27,7 +28,7 @@ provides=('kitemviews')
 conflicts=('kitemviews')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('dc320c492a8649f942b9a1768a0cef45dfe2bec8e0abc7aa79ff46ac8ddef816')
+sha256sums=('6bde927acb2be6ed31c8f84aa2c7a77b4d911e3b14849dc76997619012294680')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
