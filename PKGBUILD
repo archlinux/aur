@@ -6,7 +6,7 @@
 
 pkgbase=hyprseat-git
 pkgname=(hyprseat-git hyprseat-compositor-git)
-pkgver=1.0.0beta.1.r18.gda331c3
+pkgver=1.0.0beta.2.r1.ga319974
 pkgrel=1
 _hyprland=0.57.2
 _aquamarine=0.16.0
