@@ -12,7 +12,7 @@ arch=(x86_64)
 url="https://lv2plug.in/"
 license=(ISC)
 depends=(
-  lv2 # for the headers, which are not duplicated in this package
+  "lv2>=$pkgver" # for the headers, which are not duplicated in this package
 )
 makedepends=(
   codespell

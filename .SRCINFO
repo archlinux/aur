@@ -14,7 +14,7 @@ pkgbase = lib32-lv2
 	makedepends = python-rdflib
 	makedepends = serd
 	makedepends = sord
-	depends = lv2
+	depends = lv2>=1.18.10
 	source = https://lv2plug.in/spec/lv2-1.18.10.tar.xz
 	source = https://lv2plug.in/spec/lv2-1.18.10.tar.xz.sig
 	validpgpkeys = 907D226E7E13FA337F014A083672782A9BF368F3
