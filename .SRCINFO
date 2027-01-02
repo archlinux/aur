@@ -1,0 +1,14 @@
+pkgbase = vectorfrost-gtk-theme
+	pkgdesc = Light GTK 3, GTK 4 and GNOME Shell theme with teal accents
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/obriante/VectorFrost-Theme
+	arch = any
+	license = GPL-3.0-or-later
+	optdepends = gtk3: GTK 3 application styling
+	optdepends = gtk4: GTK 4 application styling
+	optdepends = gnome-shell-extensions: apply the Shell style with User Themes
+	source = https://github.com/obriante/VectorFrost-Theme/releases/download/v1.0.0/VectorFrost-Theme-1.0.0.zip
+	sha256sums = e9cf782dc4d0ba664ff45ecb6038cd16d4abcc9caeccd55aafe2ad5204d2f75b
+
+pkgname = vectorfrost-gtk-theme
