@@ -1,14 +1,17 @@
 -------------------------------------------------------
  Changelog    : py-cidr
- Tags         : 5.0.1 ➙ 5.1.0
-              : 2026-08-25 ➙ 2026-10-26
+ Tags         : 5.0.2 ➙ 5.2.1
+              : 2026-08-25 ➙ 2027-01-02
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2026-10-26   : 5.1.0
+ 2027-01-02   : 5.2.1
+              - **5.2.1** Use python-lockmgr (>=2.4) to choose lockfile
+
+ 2026-10-26   : 5.1.0, origin/master
               - 5.1.0 Update to new lockmgr 2.1.0 API
 
- 2026-10-05   : 5.0.5, origin/master
+ 2026-10-05   : 5.0.5
               - Mon Oct  5 11:18:28 AM EDT 2026
             
                 * Documentation available at https://py-cidr.readthedocs.io
@@ -24,6 +27,3 @@
 
  2026-08-25   : 5.0.2
               - Manual / repo version update
-
- 2026-08-25   : 5.0.1
-              - Add manual to repo

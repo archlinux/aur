@@ -11,7 +11,7 @@ pkgname='py-cidr'
 pkgdesc='Python module providing network / CIDR tools'
 _gitname='py-cidr'
 
-pkgver="5.1.0"
+pkgver="5.2.1"
 pkgrel=1
 url="https://github.com/gene-git/py-cidr"
 
@@ -21,7 +21,7 @@ license=(GPL-2.0-or-later)
 # To build docs uncommont sphinx/texlive
 depends=(
     'python>=3.14' 
-    'python-lockmgr>=2.1.0'
+    'python-lockmgr>=2.4'
     'patricia26'
     'python-pytricia'           # Keep (for now) to convert old CidrMaps (Pytricia to Patricia26)
     'cidrtools-cffi'
@@ -54,7 +54,7 @@ validpgpkeys=( '7CCA1BA66669F3273DB52678E5B81343AB9809E1')   # Gene C
 
 #source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}?signed")
  source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}")
-sha512sums=('SKIP')
+sha512sums=('140746464ee9fafec9d3d2215f160fa4d62525ca9b65eceea287b54977cbc6b9a516b1b2c91a329ae73f20f37deffd5ed276be0510e7ddd08a7a9d66c5cffa35')
 
 build() {
     cd "${_gitname}"
