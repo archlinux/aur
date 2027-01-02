@@ -2,7 +2,7 @@
 # Builds roundtrip from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-roundtrip
 _app=roundtrip
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="See a project's HTTP API: endpoints, inputs to try and flows, kept up to date by your AI agent"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('git: one project for all worktrees of a repository')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('6e243d6560bf1fd32d6d4dfd1d751ed37ea9d251ec2e026a7676dbbcf20f084f')
+sha256sums=('34eef8c421c69aa661b6de26a9d1ef7f33cddb881747ef10aabc4c2e110b296c')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"

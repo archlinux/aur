@@ -1,6 +1,6 @@
 pkgbase = soroi-roundtrip
 	pkgdesc = See a project's HTTP API: endpoints, inputs to try and flows, kept up to date by your AI agent
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = soroi-roundtrip
 	depends = libxi
 	depends = libxrandr
 	optdepends = git: one project for all worktrees of a repository
-	source = soroi-roundtrip-0.1.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/roundtrip-v0.1.0.tar.gz
-	sha256sums = 6e243d6560bf1fd32d6d4dfd1d751ed37ea9d251ec2e026a7676dbbcf20f084f
+	source = soroi-roundtrip-0.2.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/roundtrip-v0.2.0.tar.gz
+	sha256sums = 34eef8c421c69aa661b6de26a9d1ef7f33cddb881747ef10aabc4c2e110b296c
 
 pkgname = soroi-roundtrip
