@@ -22,6 +22,12 @@ packages needed for the build are downloaded in `prepare()` and checked against
 the hashes in upstream's lock files. Install scripts of the npm packages are not
 run.
 
+Tested on 2027-01-02 on Arch Linux (KDE Plasma, Wayland, NVIDIA): the window
+opens and writing an image to a card works.
+
+If the window stays blank, try
+`WEBKIT_DISABLE_DMABUF_RENDERER=1 armbian-imager`.
+
 ## Differences from the official build
 
 - The binary is built by plain `cargo`. The Tauri CLI, a prebuilt binary from
