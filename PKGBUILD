@@ -1,10 +1,10 @@
 # Maintainer: Minnow Contributors <noreply@example.com>
 pkgname=minnow-bin
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="A simple, lightweight file manager for KDE (prebuilt binary)"
 arch=('x86_64')
-url="https://forgejo.voten.me/Voten641/minnow"
+url="https://frgjo.voten.me/Voten641/minnow"
 license=('GPL-3.0-or-later')
 depends=('fontconfig' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'shared-mime-info' 'hicolor-icon-theme')
 optdepends=('breeze-icons: the icons Minnow is designed around'
@@ -20,8 +20,8 @@ optdepends=('breeze-icons: the icons Minnow is designed around'
 provides=('minnow')
 conflicts=('minnow')
 # grabs the tarball built by the Forgejo release-binary workflow (archlinux:latest container, so ABI matches)
-source=("$pkgname-$pkgver.tar.gz::https://forgejo.voten.me/Voten641/minnow/releases/download/v$pkgver/minnow-v$pkgver-x86_64.tar.gz")
-sha256sums=('316705f33e5b54663c6a7975bb2fa2122ff8a9e3454e51ece37617d63e02823a')
+source=("$pkgname-$pkgver.tar.gz::https://frgjo.voten.me/Voten641/minnow/releases/download/v$pkgver/minnow-v$pkgver-x86_64.tar.gz")
+sha256sums=('ee6d03a29db479664cdfe3b3f4992bb88ecd879d532bc879f0d3dacebe42f9f6')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
