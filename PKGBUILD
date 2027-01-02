@@ -3,7 +3,7 @@
 
 pkgname=sonic-plasma5-support-library
 pkgver=6.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Support components for porting from KF5/Qt5 to KF6/Qt6'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-plasma5-support-library'
