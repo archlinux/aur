@@ -3,7 +3,7 @@
 # pkgver is rewritten from the release tag, and checksums by updpkgsums, by
 # packaging/aur/publish.sh on every release.
 pkgname=shan-shui-wallpaper
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Endless Chinese landscape painting that slowly scrolls across your Wayland desktop'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('54912fa4a2cc234682bb70481e1bbb83e9e09a93553c11a40ac89f2200f0eed3')
+sha256sums=('0afea2bb53215d6109c620f212b52f280b12bee5170fa77dfcd426ee94073186')
 
 prepare() {
   cd "$pkgname-$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = shan-shui-wallpaper
 	pkgdesc = Endless Chinese landscape painting that slowly scrolls across your Wayland desktop
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/EldinBegano/shan-shui-wallpaper
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = shan-shui-wallpaper
 	depends = glibc
 	depends = libgcc
 	options = !debug
-	source = shan-shui-wallpaper-0.2.1.tar.gz::https://github.com/EldinBegano/shan-shui-wallpaper/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 54912fa4a2cc234682bb70481e1bbb83e9e09a93553c11a40ac89f2200f0eed3
+	source = shan-shui-wallpaper-0.2.2.tar.gz::https://github.com/EldinBegano/shan-shui-wallpaper/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = 0afea2bb53215d6109c620f212b52f280b12bee5170fa77dfcd426ee94073186
 
 pkgname = shan-shui-wallpaper
