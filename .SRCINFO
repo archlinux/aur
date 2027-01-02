@@ -1,0 +1,15 @@
+pkgbase = ttf-maplemono-normal-vf
+	pkgdesc = Maple Mono Normal monospace font (normal, ligatures, variable)
+	pkgver = 8.1
+	pkgrel = 1
+	url = https://github.com/subframe7536/maple-font
+	arch = any
+	license = OFL-1.1
+	conflicts = ttf-maplemono-normal
+	noextract = ttf-maplemono-normal-vf-8.1-1.zip
+	options = !strip
+	options = !debug
+	source = ttf-maplemono-normal-vf-8.1-1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMonoNormal-VF.zip
+	b2sums = ef73f91922457bb17097912c055bd2cc16b2e756657b38658c7a413492ad9cf75c7324de5e9e50f68740e8ad4bb66ab9a3c52b4b90551f0f7f8b90fafc34400d
+
+pkgname = ttf-maplemono-normal-vf
