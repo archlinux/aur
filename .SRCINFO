@@ -1,6 +1,6 @@
 pkgbase = tempest-desktop-bin
 	pkgdesc = Cross-platform remote access client for SSH, RDP, VNC, SFTP and K8s (official binary)
-	pkgver = 4.0.1
+	pkgver = 4.0.2
 	pkgrel = 1
 	url = https://gotempest.app
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = tempest-desktop-bin
 	conflicts = tempest-desktop
 	options = !strip
 	options = !debug
-	source_x86_64 = tempest-desktop_4.0.1_amd64.deb::https://download.gotempest.app/tempest-desktop_4.0.1_amd64.deb
-	sha512sums_x86_64 = a4927c49275c54f3f8942448c6fe7795e3604c4b11c542fc193e478554960345990834f256da869c4c23eb6717977c6b871796e3875807110c224a15bb032d49
-	source_aarch64 = tempest-desktop_4.0.1_arm64.deb::https://download.gotempest.app/tempest-desktop_4.0.1_arm64.deb
-	sha512sums_aarch64 = 255b41571bfbfa793c90d985fc8b64e4166c3626da2a299e03b2e6116fbc28adfeae1c000ab0a646dfa2ae448a2350c115b49f3b14dc79a1d7ebd52f5a0cfe7c
+	source_x86_64 = tempest-desktop_4.0.2_amd64.deb::https://download.gotempest.app/tempest-desktop_4.0.2_amd64.deb
+	sha512sums_x86_64 = fa5cae780c639baccea1526906f84a64d663fdea89e9804889659ac717804a24f994940bd125d5b0c8d3a9a0b6203716b2a8037d4d1e0b5d66043066f6e20aee
+	source_aarch64 = tempest-desktop_4.0.2_arm64.deb::https://download.gotempest.app/tempest-desktop_4.0.2_arm64.deb
+	sha512sums_aarch64 = f99f7dc920992ffc9d6597dc8216d36ff82e2c7b2517cea75de5f89a9c290096128705dee4cddce3e3bfe327ac5d90527e45cb1611527ecbaeec5b5f9464fc0f
 
 pkgname = tempest-desktop-bin
