@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <aur@esd.cc>
 
 pkgname=tcppc
-pkgver=0.4.0
+pkgver=v0.5.0
 pkgrel=1
 pkgdesc="A simple honeypot to capture TCP/TLS/UDP payloads on ALL ports"
 arch=("x86_64" "i686")
@@ -11,7 +11,7 @@ depends=("glibc")
 makedepends=("go")
 backup=("etc/tcppc.toml")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('8c2d678a20d03e1ebfd6cf9921df84f4a2f54818df88b8600897fc5221884f91')
+sha256sums=('665b0d556bb927d9657d967f1e0fd42d3cfa853400b3533d72e982130ed701ab')
 
 prepare() {
   cd tcppc-go-${pkgver}
