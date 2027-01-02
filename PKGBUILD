@@ -2,7 +2,7 @@
 
 pkgname=alphai-tui-bin
 _pkgname=alphai-tui
-pkgver=0.50.0
+pkgver=0.51.0
 pkgrel=1
 pkgdesc="Terminal stock dashboard with live charts, AI-scored news and SEC Form 4 trades"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=("$_pkgname")
 options=('!debug')
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.xz::$url/releases/download/v$pkgver/$_pkgname-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.xz::$url/releases/download/v$pkgver/$_pkgname-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('b7c29519f5cfb17cb91925f41b80ea062b24f38c8cfa3b2aeba8e0354f86f1cb')
-sha256sums_aarch64=('b5087fa9d0ca0ea05a7c169be85dcd53da5ccc6ee2d1a3f9636a501e51c3c2f3')
+sha256sums_x86_64=('b8fe69ad02e2bd6b02824e38395f8e4d1b397c5a06730eb6b6b6d14988a82e58')
+sha256sums_aarch64=('453b16a30d20c15c004ad3013e7ae463d490a238f20a0e466c446ac9053e7901')
 
 package() {
 	local _dir="$_pkgname-$CARCH-unknown-linux-gnu"
