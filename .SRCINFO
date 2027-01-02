@@ -1,6 +1,6 @@
 pkgbase = sonic-gamma
 	pkgdesc = Adjust your monitor gamma settings
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-gamma
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = sonic-gamma
 	conflicts = kgamma
 	conflicts = kgamma5
 	replaces = kgamma5
-	source = sonic-gamma-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-gamma/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = a537fabeeb80f3ac466c16e27eef227022d6cec3a1339c116160a13388dc9687
+	source = sonic-gamma-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-gamma/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = 7c8f8d21922a3858d245dbc48e9d75cf908cb195b87d50c3a25e29615b8c4085
 
 pkgname = sonic-gamma

@@ -2,7 +2,7 @@
 # Contributor:Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-gamma
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Adjust your monitor gamma settings'
 arch=('x86_64')
@@ -31,7 +31,7 @@ replaces=('kgamma5')
 provides=('kgamma')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a537fabeeb80f3ac466c16e27eef227022d6cec3a1339c116160a13388dc9687')
+sha256sums=('7c8f8d21922a3858d245dbc48e9d75cf908cb195b87d50c3a25e29615b8c4085')
 
 build() {
 	cmake -B build  -S "$pkgname-$pkgver" \
