@@ -1,15 +1,14 @@
-# Maintainer: Omni LLC <team@omni.dev>
+# Maintainer: Omni <team@omni.dev>
 pkgname=omnidotdev-eden
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Developer onboarding preflight checks"
 arch=('x86_64')
 url="https://eden.omni.dev"
-license=('MIT')
+license=('Apache-2.0')
 depends=()
 makedepends=('cargo')
 source=("https://github.com/omnidotdev/eden-cli/archive/v$pkgver.tar.gz")
-sha256sums=('686c83767f0c778e969552e9c6c507bdcd1a8a13434ec23ffdbb023126fcfa85')
 
 build() {
   cd "eden-cli-$pkgver"
@@ -21,3 +20,4 @@ package() {
   install -Dm755 "target/release/eden" "$pkgdir/usr/bin/eden"
   install -Dm644 "LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
+sha256sums=('0133db5c3efd07af66f055b6445539761248dfbfcc6e8ad3d9e12e550f057c7a')
