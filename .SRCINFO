@@ -1,6 +1,6 @@
 pkgbase = moss-ai
 	pkgdesc = MOSS-AI — MOSS-Frontier-v7.0 neuro-symbolic AI, moss-frontier REPL, AgentEngineV5 bwrap workspace, Mission Control, and MOSS Studio desktop workbench.
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://gitlab.com/Bingusfan360/moss-ai
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = moss-ai
 	optdepends = bubblewrap: OS-level bwrap sandbox for Workspace Scratchpad and Agent tools
 	optdepends = python-textual: interactive terminal UI
 	optdepends = moss-language: native MOSS Living-Law formal proof verification
-	source = https://gitlab.com/Bingusfan360/moss-ai/-/archive/v0.7.0/moss-ai-v0.7.0.tar.gz
-	sha256sums = 5f9a471cc0f9577a370b6cec1b0a9ef6bb3ee1673887d9efa7284a5d0b82f0e9
+	source = https://gitlab.com/Bingusfan360/moss-ai/-/archive/v0.7.1/moss-ai-v0.7.1.tar.gz
+	sha256sums = f58b6748b88a2b2b4407019b8a062f863f6f09aa0f9d491e176792c4510b0c3b
 
 pkgname = moss-ai
