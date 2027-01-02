@@ -1,0 +1,34 @@
+post_install() {
+  cat <<'TEXT'
+VortexWall is installed, but not running yet. It asks a few questions and
+starts without banning anyone:
+  vortexwall --guided-setup
+TEXT
+  by_hand
+}
+
+post_upgrade() {
+  echo "To use the new version: systemctl try-restart vortexwall vortexwall-enforce vortexwall-notify"
+  by_hand
+}
+
+pre_remove() {
+  if [ -d /run/systemd/system ]; then
+    systemctl stop vortexwall-trial.timer 2>/dev/null || true
+    systemctl disable --now vortexwall.service vortexwall-enforce.service \
+      vortexwall-notify.service vortexwall-blocklists.timer vortexwall-names.timer || true
+  fi
+  # Bans live in the firewall, not in the service: lift them too.
+  /usr/bin/vortexwall --teardown || true
+}
+
+# Units in /etc win from the package's.
+by_hand() {
+  if [ -e /etc/systemd/system/vortexwall.service ] ||
+    [ -e /etc/systemd/system/vortexwall-enforce.service ]; then
+    echo "VortexWall was also installed by hand, and systemd uses that one. Remove"
+    echo "these files, then run: systemctl daemon-reload"
+    ls /etc/systemd/system/vortexwall*.service /etc/systemd/system/vortexwall*.timer \
+      /usr/local/bin/vortexwall /usr/local/sbin/vortexwall-toggle 2>/dev/null || true
+  fi
+}
