@@ -3,7 +3,7 @@
 # Contributor: Caltlgin Stsodaat <contact@fossdaily.xyz>
 
 pkgname=nuclei
-pkgver=3.11.1
+pkgver=3.12.0
 pkgrel=1
 pkgdesc='Fast tool for configurable targeted scanning based on templates offering massive extensibility and ease of use'
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -12,7 +12,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('4edef4c8e7cb2583649d2ceebf748ae1ca26a1f31829db8fdb4bbea4b7e445a25b1e8ff0e0e1e5490f5e0025157395799827c3bf34046aad7ad7124b941b8033')
+b2sums=('24f67f2d699caafd41da70b867802911603daeed829b5c888c7b13e4fa6b8a4d4e6aaca2c475d29325b96503f59d75a5d34ef493149ada3d7cd73c9327cf93fa')
 
 prepare() {
   export GOPATH="${srcdir}/gopath"
