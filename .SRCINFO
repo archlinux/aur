@@ -1,0 +1,22 @@
+pkgbase = oxiclean-bin
+	pkgdesc = Fast Cross-Distribution Linux System Cleaner (prebuilt binary)
+	pkgver = 1.12.0
+	pkgrel = 1
+	url = https://github.com/croaky-fx/oxiclean
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = oxiclean=1.12.0
+	conflicts = oxiclean
+	options = !strip
+	options = !debug
+	source = LICENSE-1.12.0::https://raw.githubusercontent.com/croaky-fx/oxiclean/v1.12.0/LICENSE
+	source = README-1.12.0.md::https://raw.githubusercontent.com/croaky-fx/oxiclean/v1.12.0/README.md
+	sha256sums = bfcb68eabc91027d92fed7d1a2c84d53a0e8a6fee9a509efecc370eaa259e96e
+	sha256sums = 7cc3b71b1422cb8022db8b3d2818c5640325853766c62e2990448fb5e55c1fd7
+	source_x86_64 = oxiclean-1.12.0-x86_64::https://github.com/croaky-fx/oxiclean/releases/download/v1.12.0/oxiclean-x86_64-linux-musl
+	sha256sums_x86_64 = 42c3c8ec14f8d316d535a1974f2c314355af104e3c7c5150b86b50d5134e444f
+	source_aarch64 = oxiclean-1.12.0-aarch64::https://github.com/croaky-fx/oxiclean/releases/download/v1.12.0/oxiclean-aarch64-linux-musl
+	sha256sums_aarch64 = 1fc7a4d37bc414ed996de0713fba268cff00293442a15cbb1ca791327ac9f23f
+
+pkgname = oxiclean-bin
