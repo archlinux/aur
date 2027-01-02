@@ -15,7 +15,7 @@
 
 pkgname=xiaohuanxiong-ai-bin
 pkgver=1.3.9
-pkgrel=1
+pkgrel=2
 pkgdesc="商汤小浣熊 Raccoon Work - AI 办公助手（官方 Linux deb 二进制重打包）"
 arch=('x86_64' 'aarch64')
 url='https://xiaohuanxiong.com'
@@ -34,8 +34,11 @@ _debprefix=raccoon-ai
 #   libuuid1→util-linux-libs, libsecret-1-0→libsecret
 # 不再重复声明的：libgbm1 / libwayland-server0 / libexpat1 已由 gtk3 传递满足
 # （libgbm.so.1 另由上游自带了 /opt/xiaohuanxiong-ai-bin/libgbm.so.1）。
+# 但上游自带的 libgbm.so.1 + libdrm.so.2 在 Arch（Mesa 26.x）上会让 Electron 的 GPU
+# 进程段错误，package() 里会把它们删掉、改用系统的（见该处注释），所以这里显式
+# 声明 mesa：libgbm.so.1 由 mesa 提供，不能只依赖 gtk3→libglvnd→mesa 的传递关系。
 # Recommends libayatana-appindicator3-1 -> 可选依赖 libayatana-appindicator。
-depends=('gtk3' 'alsa-lib' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret')
+depends=('gtk3' 'mesa' 'alsa-lib' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret')
 optdepends=('libayatana-appindicator: 系统托盘图标支持')
 provides=('raccoon-ai')
 conflicts=('raccoon-ai')
@@ -46,7 +49,7 @@ options=('!strip' '!debug')
 # 统一在 package() 里按当前架构的 deb 自己拆
 noextract=("${_debprefix}-${pkgver}-amd64.deb" "${_debprefix}-${pkgver}-arm64.deb")
 source=('raccoon-ai-launcher.sh')
-sha256sums=('84f2283ef0edf54aac3e8407c86afbe728feb306a78f3c9eca3be67b5569e13a')
+sha256sums=('99832303bffda005ed07691c3c775986c9a04858279f7b7994cb037b496b516d')
 source_x86_64=("${_debprefix}-${pkgver}-amd64.deb::https://sta-volc.xiaohuanxiong.com/office-agent/linux/x64/%E5%95%86%E6%B1%A4%E5%B0%8F%E6%B5%A3%E7%86%8A-${pkgver}-amd64.deb")
 source_aarch64=("${_debprefix}-${pkgver}-arm64.deb::https://sta-volc.xiaohuanxiong.com/office-agent/linux/arm64/%E5%95%86%E6%B1%A4%E5%B0%8F%E6%B5%A3%E7%86%8A-${pkgver}-arm64.deb")
 sha256sums_x86_64=('79efbd68156eb78c52e90d26f61405c47cdcbdd215d338f8cbca857cd2ffaeb9')
@@ -77,6 +80,15 @@ package() {
     # 启动器：保留官方 --ozone-platform=x11 --disable-gpu 默认值，并补齐 GTK 输入法模块
     # （官方 raccoon-ai 只有一行 exec，没有处理 GTK_IM_MODULE）
     install -Dm755 raccoon-ai-launcher.sh "$pkgdir/opt/${_appdir}/raccoon-ai-launcher"
+
+    # 删掉上游自带的旧 libgbm / libdrm。
+    #
+    # 上游 deb 在应用目录放了一份旧版 libgbm.so.1 + libdrm.so.2，而主二进制带
+    # RPATH=$ORIGIN，会优先加载它们。在 Arch 的 Mesa 26.x 上，这套旧库会让 Electron
+    # 的 GPU 进程一启动就段错误（dmesg: segfault at 0, ip 0x0000000000000000），
+    # 连续 3 次后 Chromium 直接 FATAL: GPU process isn't usable. Goodbye. 进程退出。
+    # 删掉后 RPATH 落空，ld 自动改用系统 libgbm / libdrm（由 mesa 依赖提供）。
+    rm -f "$pkgdir/opt/${_appdir}"/libgbm.so.1* "$pkgdir/opt/${_appdir}"/libdrm.so.2*
 
     # 桌面入口改走启动器，同时把上游中文路径换成新目录；
     # 从菜单/文件关联启动时输入法修复同样生效

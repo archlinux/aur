@@ -33,6 +33,36 @@ if [ -z "$GTK_IM_MODULE" ]; then
     esac
 fi
 
+# 优先用系统的 libgbm / libdrm。
+#
+# 上游 deb 在应用目录自带了一份旧的 libgbm.so.1 + libdrm.so.2，主二进制 RPATH=$ORIGIN
+# 会让它们被优先加载。在 Arch（Mesa 26.x）上这套旧库会让 Electron 的 GPU 进程段错误
+# （segfault at 0, ip 0x0），连续 3 次后 Chromium 直接 FATAL: GPU process isn't usable。
+# 本包的 PKGBUILD 已经在打包时删掉了这两个自带库（改用系统库），所以下面这段只在
+# 「还带着自带库」的旧安装上生效：检测到 APP_DIR 里还有 libgbm.so.1 或 libdrm.so.2
+# 时，用 LD_PRELOAD 把系统库塞到最前面——主进程、GPU 进程、渲染进程都会继承，
+# 实测窗口正常出现、GPU 进程不再崩溃。
+#   - 只对 ldconfig 能解析到的系统库做预加载（没有就退回自带库）
+#   - 保留用户原有的 LD_PRELOAD，追加在后面
+#   - 设 RACCOON_NO_SYSTEM_LIBS=1 可禁用此行为
+if [ "$RACCOON_NO_SYSTEM_LIBS" != '1' ] && \
+   { [ -e "$APP_DIR/libgbm.so.1" ] || [ -e "$APP_DIR/libdrm.so.2" ]; }; then
+    _preload=''
+    for _lib in libgbm.so.1 libdrm.so.2; do
+        # 优先 64 位条目（ldconfig -p 在多架构系统上会同时列出 lib32）
+        _sys="$(ldconfig -p 2>/dev/null | awk -v lib="$_lib" '
+            $1==lib { p=$NF; if (p ~ /lib32/) { if (!f) f=p } else { print p; exit } }
+            END { if (f) print f }
+        ')"
+        if [ -n "$_sys" ] && [ -r "$_sys" ]; then
+            _preload="${_preload:+$_preload }$_sys"
+        fi
+    done
+    if [ -n "$_preload" ]; then
+        export LD_PRELOAD="${_preload}${LD_PRELOAD:+ $LD_PRELOAD}"
+    fi
+fi
+
 # 与官方一致的默认参数：--ozone-platform=x11（Wayland 会话走 XWayland）
 if [ "$RACCOON_ENABLE_GPU" = '1' ]; then
     case " $* " in
