@@ -1,6 +1,6 @@
 pkgbase = runa
 	pkgdesc = A fast and lightweight terminal file manager written in Rust
-	pkgver = 0.16.3
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/runa-fm/runa
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = runa
 	license = Apache-2.0
 	makedepends = cargo
 	depends = gcc-libs
-	source = runa-0.16.3.tar.gz::https://github.com/runa-fm/runa/archive/v0.16.3.tar.gz
-	sha256sums = dc7a5cb49c4bef0a09486595bdd73312f055df621c80a6b0e9c2cf3f46361350
+	source = runa-0.17.0.tar.gz::https://github.com/runa-fm/runa/archive/v0.17.0.tar.gz
+	sha256sums = 80d6c5147ea434834d5787c4d3e400d7e384157e3854de50f0112cc787be95a9
 
 pkgname = runa
