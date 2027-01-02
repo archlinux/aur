@@ -2,7 +2,7 @@
 
 pkgname=notecraft-bin
 _pkgname=notecraft
-pkgver=0.0.47
+pkgver=0.0.48
 pkgrel=1
 pkgdesc='Open-source native note-taking app, OneNote alternative (binary release)'
 arch=('x86_64' 'aarch64')
@@ -76,6 +76,10 @@ license=(
   # notebook): generated with Windows Copilot, outside NoteCraft's
   # license (NOTICE)
   'LicenseRef-NoteCraft-koala-artwork'
+  # The AWS, Azure, ChatGPT and Claude logos (stickers): trademarks of
+  # their owners, under the owners' brand terms, outside NoteCraft's
+  # license (ATTRIBUTION.md)
+  'LicenseRef-NoteCraft-brand-logos'
 )
 # The binaries link glibc and libgcc_s, notecraft libasound (microphone),
 # whisper-cli libstdc++ (ELF NEEDED). Windowing, GPU and font libraries
@@ -150,7 +154,10 @@ options=('!debug')
 # CDLA of the root certificates)
 _epaint_fonts=0.37.0
 _webpki_roots=1.0.12
+# ATTRIBUTION.md: NOTICE refers to it for the terms of each bundled
+# file, but the tarball lacks it
 source=(
+  "$_pkgname-$pkgver-ATTRIBUTION.md::https://raw.githubusercontent.com/AlienTechSoftware/notecraft/v$pkgver/ATTRIBUTION.md"
   "epaint_default_fonts-$_epaint_fonts.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-$_epaint_fonts.crate"
   "webpki-roots-$_webpki_roots.tar.gz::https://static.crates.io/crates/webpki-roots/webpki-roots-$_webpki_roots.crate"
 )
@@ -158,10 +165,11 @@ source=(
 # signature and the sums are checked on each update, not by makepkg
 source_x86_64=("$_repo/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_repo/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums=('cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19'
+sha256sums=('8809e8468dfab9a3634b248eef91fc69ccfcd90b236ff0dafdbf61291e806de4'
+            'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19'
             '7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297')
-sha256sums_x86_64=('9733c590a8becc84c21d5f53cf340e77300c4a2df2f3976145c734419e5277af')
-sha256sums_aarch64=('ef65b27bac5735caddeefd92e2effef0fea5686cd73d5a3499f4d190a39b1a45')
+sha256sums_x86_64=('e7df86f06e406f32660fe1babfcd34fa2f9c9e43cb7c240cd378dd3000a369df')
+sha256sums_aarch64=('43f2a3dbc3cf266fa90c6e4361962155136392b760d12b220f6bbc17a8d64b6b')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
@@ -190,6 +198,7 @@ package() {
     "share/$_pkgname/voice/"LICENSE-* "$_lic/"
 
   cd "$srcdir"
+  install -Dm644 "$_pkgname-$pkgver-ATTRIBUTION.md" "$_lic/ATTRIBUTION.md"
   # egui's fonts: Ubuntu Light shares the UFL text of Ubuntu Regular
   local _fonts="epaint_default_fonts-$_epaint_fonts/fonts"
   install -Dm644 "$_fonts/Hack-Regular.txt" "$_lic/egui-Hack.txt"
