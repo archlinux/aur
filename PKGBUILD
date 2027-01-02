@@ -1,13 +1,12 @@
 # Maintainer: Peter Justin <peter.justin@outlook.com>
 pkgname=d2rloader-git
-pkgver=2.0.0.r189.g882fb72
-pkgrel=1
+pkgver=2.0.2.r196.g222bb54
+pkgrel=2
 pkgdesc='Launch and manage several Diablo II: Resurrected accounts'
 arch=('x86_64')
 url='https://github.com/sh4nks/d2rloader'
 license=('MIT')
 depends=(
-  gcc-libs
   glibc
   hicolor-icon-theme
   kcolorscheme
@@ -18,6 +17,7 @@ depends=(
   kirigami
   kirigami-addons
   knotifications
+  libstdc++
   libxcb
   qqc2-desktop-style
   qt6-base
