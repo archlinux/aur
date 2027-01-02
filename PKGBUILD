@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-dbus
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Addons to QtDBus'
 arch=('x86_64')
@@ -27,7 +27,7 @@ provides=('kdbusaddons')
 conflicts=('kdbusaddons')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f7e5e76c05e73c4fd3e91d085e824a9b533d1135796e5fda0d22df5273af0b3b')
+sha256sums=('0764333dd89030a6328bd925f62aff86ad2a6b702f510c6016be2843e4a2c8ad')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
