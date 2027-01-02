@@ -1,6 +1,6 @@
 # Maintainer: Tim Kicker <tim@kicker.dev>
 pkgname=podliner-bin
-pkgver=2.5.1
+pkgver=2.5.2
 pkgrel=1
 pkgdesc="Podliner: TUI podcast player (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source_x86_64=("podliner-${pkgver}-linux-x64.tar.gz::https://github.com/timkicke
 source_aarch64=("podliner-${pkgver}-linux-arm64.tar.gz::https://github.com/timkicker/podliner/releases/download/v${pkgver}/podliner-linux-arm64.tar.gz")
 
 # Checksums v1.0.20
-sha256sums_x86_64=("0d8a544837410c7408dd0f8498f5770121685d6499b3b6b12c14a8fe44a59cf5")
-sha256sums_aarch64=("bb24ee8da1e528c438f260976ff46eac65ce4b2ac82a125a4eeb5bf612632695")
+sha256sums_x86_64=("109e22e98ba0dc3f2306377925713ceff8759c462c92dc253b83dc5e14dc81d5")
+sha256sums_aarch64=("90786fec2cb724eccd7068cef8b827489a9114de436f367a021343813d98e300")
 
 package() {
   install -d "${pkgdir}/usr/bin"
