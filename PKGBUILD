@@ -1,7 +1,7 @@
 # Maintainer: 0x90shell
 _pkgname=gamepad-osk
 pkgname=gamepad-osk-git
-pkgver=r308.29e7809
+pkgver=r312.58324cf
 pkgrel=1
 pkgdesc="Gamepad-controlled on-screen keyboard for Linux"
 arch=('x86_64' 'aarch64')
@@ -42,5 +42,10 @@ package() {
   install -Dm644 gamepad-osk.service "$pkgdir/usr/lib/systemd/user/gamepad-osk.service"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 gamepad-osk.1 "$pkgdir/usr/share/man/man1/gamepad-osk.1"
-  install -Dm644 gamepad-osk.udev "$pkgdir/usr/lib/udev/rules.d/80-gamepad-osk.rules"
+  # Up to 3.0.0 the rule also opened the keyboards to every program
+  if grep -q '^KERNEL=="event' gamepad-osk.udev; then
+    error "this source has the old udev rule"
+    return 1
+  fi
+  install -Dm644 gamepad-osk.udev "$pkgdir/usr/lib/udev/rules.d/70-gamepad-osk.rules"
 }
