@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Pure-Rust terminal system monitor with braille wave graphs and glow bars"
 
-pkgver=0.3.24
+pkgver=0.3.25
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('fcfdf7772aefba8de683389debc6c842b3c704744bda9f4363e0c91b583e7bdb')
-sha256sums_aarch64=('19e52ef7dba8947490b6bb4e9a1a0df6f00f8e24fca8c6370fbe1ff5b575d910')
+sha256sums_x86_64=('abc6849dbbae6023ea1b67f265bdb8a8682beb778a48e7287957d0f53a240f87')
+sha256sums_aarch64=('0aa0247800ff561b19de00814e9e01a0b1e9a0108d77cf95b8f602dd0869d450')
 
 
 case ${CARCH} in
