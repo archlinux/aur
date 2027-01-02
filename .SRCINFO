@@ -1,6 +1,6 @@
 pkgbase = cornercase-terminal-bin
 	pkgdesc = A terminal multiplexer for projects, git worktrees and coding agents, driven by the mouse
-	pkgver = 0.14.41
+	pkgver = 0.14.42
 	pkgrel = 1
 	url = https://github.com/usecornercase/cornercase-terminal
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = cornercase-terminal-bin
 	provides = cornercase-terminal
 	conflicts = cornercase-terminal
 	options = !debug
-	source_x86_64 = cornercase-terminal-bin-0.14.41-x86_64.tar.gz::https://github.com/usecornercase/cornercase-terminal/releases/download/v0.14.41/cornercase-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 807497dfed66ac8352703c2fec58bd979db71aa1c8430a43b9924174cf20438a
-	source_aarch64 = cornercase-terminal-bin-0.14.41-aarch64.tar.gz::https://github.com/usecornercase/cornercase-terminal/releases/download/v0.14.41/cornercase-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = d30b4b556841520487ef7d4a461d3265058179776081ceb88ef269e518fa5dfa
+	source_x86_64 = cornercase-terminal-bin-0.14.42-x86_64.tar.gz::https://github.com/usecornercase/cornercase-terminal/releases/download/v0.14.42/cornercase-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 57f0057c85d87291a162cf7965d66914eb7aec3a754e8e113380b1ff1d7fe6d7
+	source_aarch64 = cornercase-terminal-bin-0.14.42-aarch64.tar.gz::https://github.com/usecornercase/cornercase-terminal/releases/download/v0.14.42/cornercase-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 13cd0e3fb9fd0c8af1c00723ed554b760862e045cc370b74b430b527e5e945bc
 
 pkgname = cornercase-terminal-bin
