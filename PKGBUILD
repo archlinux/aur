@@ -1,7 +1,7 @@
 # Maintainer: ryhndastra <ryhndastra@gmail.com>
 pkgname=lyra-bin
-pkgver=0.2.1
-_tag=v0.2.1
+pkgver=0.2.2
+_tag=v0.2.2
 pkgrel=1
 pkgdesc="Ultra-lightweight desktop YouTube Music client built with Rust and Slint (prebuilt binary)"
 arch=('x86_64')
@@ -16,8 +16,8 @@ optdepends=(
   'ffmpeg: Offline audio muxing and embedded cover art'
   'xdg-desktop-portal: Native Wayland file picker for custom playlist covers'
 )
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ryhndastra/lyra/releases/download/v0.2.1/lyra-0.2.1-linux-x86_64.tar.gz")
-sha256sums=('7af1da16584b39bba785f4055d68bab39b0d9a6d342e142bec027bc260f7af7b')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ryhndastra/lyra/releases/download/v0.2.2/lyra-0.2.2-linux-x86_64.tar.gz")
+sha256sums=('fcb1591f3b2b6aeebbb859fe1ee519dc4f7fd9a379d09746a68946e47041de42')
 
 package() {
   cd "${srcdir}/lyra-linux-x86_64"
