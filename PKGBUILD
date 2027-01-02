@@ -2,7 +2,7 @@
 
 pkgname=owlbox
 pkgver=0.13.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/SoleSoul/owlbox"
@@ -11,26 +11,29 @@ depends=('wlroots0.20' 'libinput' 'libxkbcommon' 'pixman' 'glib2' 'libxml2'
          'pango' 'cairo' 'librsvg' 'libsfdo' 'xcb-util-wm' 'wayland')
 makedepends=('meson' 'wayland-protocols')
 checkdepends=('foot' 'grim' 'python-cairo' 'python-gobject')
-optdepends=('xorg-xwayland: X applications'
-            'xdg-desktop-portal-wlr: screenshots and screen sharing'
-            'wireplumber: screen sharing (connects the streams)'
-            'xdg-desktop-portal-gtk: file choosers and other portals'
-            'python-gobject: Owlbox Settings'
+optdepends=('python-gobject: Owlbox Settings'
             'gtk4: Owlbox Settings'
             'foot: a terminal emulator (or any other, set TERMINAL)'
+            'fuzzel: the launcher tapping Super shows'
+            'waybar: the panels (see /usr/share/owlbox/examples)'
+            'swaybg: a wallpaper'
+            'mako: notifications (or swaync, dunst)'
+            'libnotify: the volume, brightness and screenshot notifications'
+            'thunar: a file manager (or any other)'
+            'swaylock: locking the screen'
+            'polkit-gnome: password prompts for administrator actions'
             'grim: screenshots (Print Screen)'
             'slurp: screenshots of an area'
             'wl-clipboard: screenshots copied to the clipboard'
+            'wl-clip-persist: keeping copied text after its program closes'
             "libpulse: the volume keys and Owlbox Settings' Sound page (pactl)"
             'playerctl: the media keys'
             "brightnessctl: the brightness keys (a laptop's screen)"
             'ddcutil: the brightness of external monitors'
-            'polkit-gnome: password prompts for administrator actions'
-            'swaylock: locking the screen'
-            'libnotify: the volume, brightness and screenshot notifications'
-            'swaybg: a wallpaper'
-            'waybar: the panels (see /usr/share/owlbox/examples)'
-            'fuzzel: the launcher tapping Super shows'
+            'xorg-xwayland: X applications'
+            'xdg-desktop-portal-wlr: screenshots and screen sharing'
+            'wireplumber: screen sharing (connects the streams)'
+            'xdg-desktop-portal-gtk: file choosers and other portals'
             'fcitx5: input methods')
 backup=('etc/xdg/owlbox/rc.xml' 'etc/xdg/owlbox/menu.xml'
         'etc/xdg/owlbox/autostart' 'etc/xdg/owlbox/environment')
