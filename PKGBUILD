@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=xdg-desktop-portal-sonicde
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='X11 backend for xdg-desktop-portal using SonicDE and Qt'
 arch=('x86_64')
@@ -11,8 +11,11 @@ license=('LGPL-2.0-or-later')
 depends=(
 	'glibc'
 	'libei'
+	'libpipewire'
 	'libstdc++'
+	'libxcb'
 	'libxkbcommon'
+	'libxkbcommon-x11'
 	'qt6-base'
 	'qt6-declarative'
 	'sonic-frameworks-app-info'
@@ -48,7 +51,7 @@ provides=(
 conflicts=('xdg-desktop-portal-kde')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('55b22d3cecdca7bc018d972324aef052b0c8583b3cd86928fca6bc9f4cb798b3')
+sha256sums=('1cbdc85d65cd3b9d862ce93ae3284894fdfebeb57568f0ac07a6f666bc9feffd')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
