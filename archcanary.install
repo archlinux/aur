@@ -7,21 +7,6 @@ post_install() {
     echo "  installed: /etc/lynis/custom.prf (Lynis false-positive suppressions — edit to enable)"
   fi
 
-  # Seed auditd rules, same way, only if auditd is installed and the target
-  # has no ruleset yet — mirrors install.sh's runtime check, which package()
-  # cannot do at build time. Already root here, no sudo needed.
-  if command -v auditctl &>/dev/null; then
-    _audit_cfg=/etc/audit/rules.d/30-archcanary.rules
-    install -d -m 755 /etc/audit/rules.d
-    rm -f /etc/audit/rules.d/30-archcanary.conf /etc/audit/rules.d/archcanary.conf
-    if ! grep -qE '^\s*-[waAbfe]' "$_audit_cfg" 2>/dev/null; then
-      install -m 644 /usr/lib/archcanary/audit-rules.conf "$_audit_cfg"
-      augenrules --load >/dev/null 2>&1 || true
-      echo "  installed: $_audit_cfg (auditd rules — edit with --audit-rules-get/--audit-rules-set)"
-    fi
-    unset _audit_cfg
-  fi
-
   echo ""
   echo "==> archcanary installed."
   echo ""
@@ -45,6 +30,12 @@ post_install() {
   echo "  to see exactly what's still missing (yay hooks, lynis)"
   echo "  and the precise command to fix each one."
   echo ""
+  if [[ ! -f /etc/audit/rules.d/30-archcanary.rules ]]; then
+    echo "  Optional, with auditd: record which AUR builds ran:"
+    echo "    sudo install -b -m644 /usr/lib/archcanary/audit-rules.conf /etc/audit/rules.d/30-archcanary.rules"
+    echo "    sudo augenrules --load"
+    echo ""
+  fi
   echo "  Optional add-ons: lynis (hardening auditor)."
   echo "  See: https://github.com/musqz/archcanary"
   echo ""
@@ -52,9 +43,83 @@ post_install() {
 
 post_upgrade() {
   post_install
+  # Releases up to 0.1.50 loaded a system-wide policy into this file
+  if grep -qE '^-D' /etc/audit/rules.d/30-archcanary.rules 2>/dev/null; then
+    echo "==> /etc/audit/rules.d/30-archcanary.rules still holds the old system-wide policy."
+    echo "    To keep only the AUR build rules (the old file is saved with a ~ suffix):"
+    echo "      sudo install -b -m644 /usr/lib/archcanary/audit-rules.conf /etc/audit/rules.d/30-archcanary.rules"
+    echo "      sudo augenrules --load && reboot"
+    echo ""
+  fi
+}
+
+pre_remove() {
+  # Runs before the files go: units and templates are still there.
+  # A git --system install shares these units and files
+  [[ -f /etc/systemd/system/archcanary.service ]] && return 0
+
+  systemctl disable --now archcanary.timer archcanary.path \
+    archcanary-scan-all-homes.timer 2>/dev/null || true
+  systemctl reset-failed 'archcanary*' 2>/dev/null || true
+
+  # User units are only reachable for users with a running user manager.
+  loginctl list-users --no-legend 2>/dev/null | while read -r _ _user _; do
+    systemctl --user -M "$_user@" disable --now \
+      archcanary-user.timer archcanary-notify.path 2>/dev/null || true
+    systemctl --user -M "$_user@" reset-failed 'archcanary*' 2>/dev/null || true
+  done
+
+  _audit_cfg=/etc/audit/rules.d/30-archcanary.rules
+  rm -f /etc/audit/rules.d/30-archcanary.conf /etc/audit/rules.d/archcanary.conf
+  if [[ -f "$_audit_cfg" ]]; then
+    # Unload by key so other people's rules stay in the kernel
+    if command -v auditctl &>/dev/null; then
+      for _key in $(sed -nE '/^[[:space:]]*#/!s/.*(-k[[:space:]]+|-F[[:space:]]+key=)([^[:space:]]+).*/\2/p' "$_audit_cfg" | sort -u); do
+        auditctl -D -k "$_key" >/dev/null 2>&1 || true
+      done
+    fi
+    _sum=$(sha256sum "$_audit_cfg")
+    case "${_sum%% *}" in
+      # untouched stock files from earlier releases
+      60203648c76f532aa9abc7dc497223190a308e5a7bbc1be2353761a037868676|\
+      8fcdf7505429a399501b2d8d9d48b2849e310713f312fa269dc8a5b379aac8fb|\
+      ad8580ce180aee0cd756a023a22b0c2b28f00ffeb548c662b2d7978f1ed6430f)
+        rm -f "$_audit_cfg"
+        echo "  removed: $_audit_cfg" ;;
+      *)
+        if cmp -s "$_audit_cfg" /usr/lib/archcanary/audit-rules.conf; then
+          rm -f "$_audit_cfg"
+          echo "  removed: $_audit_cfg"
+        else
+          mv --backup=numbered "$_audit_cfg" "$_audit_cfg.pacsave"
+          echo "  saved (no longer loaded): $_audit_cfg.pacsave"
+        fi ;;
+    esac
+    # Without --load: rewrites audit.rules for the next boot, flushes nothing
+    if command -v augenrules &>/dev/null; then
+      augenrules >/dev/null || echo "  warning: augenrules failed"
+    fi
+  fi
+  unset _audit_cfg _key _sum
+
+  if cmp -s /etc/lynis/custom.prf /usr/lib/archcanary/lynis-custom.prf; then
+    rm -f /etc/lynis/custom.prf
+    echo "  removed: /etc/lynis/custom.prf"
+  fi
 }
 
 post_remove() {
+  # A git --system install shares these units and files
+  [[ -f /etc/systemd/system/archcanary.service ]] && return 0
+
   # The opt-in pacman hook is a user copy that package removal doesn't track.
   rm -f /etc/pacman.d/hooks/archcanary.hook
+  rm -rf /var/lib/archcanary
+
+  echo ""
+  echo "  Per-user files are left in place: ~/.config/archcanary, and the"
+  echo "  archcanary hooks in ~/.config/yay/init.lua and paru.conf."
+  echo "  A user who was not logged in can drop their units with:"
+  echo "    systemctl --user disable archcanary-user.timer archcanary-notify.path"
+  echo ""
 }
