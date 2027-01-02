@@ -1,6 +1,6 @@
 pkgbase = keepkit-bin
 	pkgdesc = Lightweight TUI for tracking versions of your favorite tools
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/stanlyzoolo/keepkit
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = keepkit-bin
 	provides = keepkit
 	conflicts = keepkit
 	options = !strip
-	source_x86_64 = keepkit-x86_64-0.4.0.tgz::https://github.com/stanlyzoolo/keepkit/releases/download/v0.4.0/keepkit_v0.4.0_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 3a3c5837cdd9dcd86c9d7d38c9d2c1ebc21d212fe4211421ee45c62bb74ccb84
-	source_aarch64 = keepkit-aarch64-0.4.0.tgz::https://github.com/stanlyzoolo/keepkit/releases/download/v0.4.0/keepkit_v0.4.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = c94995586699553de138cc98e3e3efe53ee849a714312d27320fe978d71ce06e
+	source_x86_64 = keepkit-x86_64-0.5.0.tgz::https://github.com/stanlyzoolo/keepkit/releases/download/v0.5.0/keepkit_v0.5.0_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 4846dbde20b5bbaf6d251d41b97e778e9cae128623667ee0766eda12ae96fb45
+	source_aarch64 = keepkit-aarch64-0.5.0.tgz::https://github.com/stanlyzoolo/keepkit/releases/download/v0.5.0/keepkit_v0.5.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 85cac932ccf2d875a671d913c9d748763b8bce5fc164087368c4f1cc82497948
 
 pkgname = keepkit-bin
