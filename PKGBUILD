@@ -26,7 +26,7 @@ pkgname='whelk-shell'
 _tag='v4.6.3'
 _commit='470ba00c2fc246eaa5903863d9a81c48225687e1'
 pkgver="${_tag#v}"
-pkgrel=5
+pkgrel=6
 pkgdesc='Omarchy shell and plugin system for a stock Arch Linux + Hyprland desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/omacom/omarchy'
@@ -125,7 +125,7 @@ source=('adapt.py'
         "osaka-jade--preview.png::${_osakaurl}/preview.png"
         "osaka-jade--LICENSE::${_osakaurl}/LICENSE")
 sha256sums=('9b07ab7a65beda8f91f6d72d4c33838c3ad6106e84ccdc9bac4ccd9dfba11fcb'
-            'ab00621a053392d695d0a4ebcad6522355126efbc25d142bd0e7debe305a8420'
+            '753ff8c6bafed7c2cb64423a0da4d5a87bc90743959ac92b4e13f1056db3363b'
             'df031b6a9d07dbbf16b3ace7aecf6a84b1473eb256d016ea10ffe3c3bcbca855'
             '9595d378965c6c8b4c7d744a2281a3454a7f3c51d25b98e4d6ab073ab2a9525a'
             'e00c699d41252a947d5c057c3bbebb50638a0c89563f963b8cebed521dc5469c'
@@ -140,7 +140,7 @@ sha256sums=('9b07ab7a65beda8f91f6d72d4c33838c3ad6106e84ccdc9bac4ccd9dfba11fcb'
             '1b14901905ca97bde0f3ffd36286c9f3ec51a9f7064948a47523efee274fcdc9'
             '36821ff61e386cdf00f9263391e4bd1437bd4206df76fef7ff68751b32f0f954'
             '832e1166828cce408986557b9e30abee7fea5e6d08eeb1e18aa3c42519b868e1'
-            '1f975a397a7d37c330dd3e44e5f7e41169a08234726ab95e1b5a7d4186daf6c7'
+            'dd8ac45b708ef948cdd9bb190f774a4afce6d5aa83ac06f80fc60e038955fcd2'
             '2cd335a597123adb6070824a46ef9665b4f8b272546cd10c2d4f7a95668fd6f4'
             'f280ad27c797869e8a4a91b9dfdaf00fd556b9ef8fcacee69b202e46094bf340'
             'b6674051251193b2a7b63093494ecefee21ca97b87c16f6d8f51d3a329dd4cf8'

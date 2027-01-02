@@ -4,10 +4,68 @@
 # omarchy:alias=omarchy up
 # omarchy:requires-sudo=true
 
-# whelk: replaces upstream's updater, which manages Omarchy's signing key,
-# snapshots, migrations and boot files on a full Omarchy install.
+# whelk: upstream also updates Omarchy's signing key, snapshots, migrations
+# and boot files, and retries package conflicts by moving unowned Omarchy
+# files aside. Those stay out. This runs the ordinary Arch steps, then the
+# user's post-update hooks.
 
 set -e
 
-sudo pacman -Syu
+if ! omarchy-update-lock held; then
+  exec omarchy-update-lock run "$0" "$@"
+fi
+
+stay_awake=0
+stop_stay_awake() {
+  if (( stay_awake )); then
+    omarchy-update-stay-awake stop || true
+    stay_awake=0
+  fi
+}
+trap stop_stay_awake EXIT
+
+omarchy-update-requires-free-space
+omarchy-update-pkg-prune
+
+if omarchy-update-stay-awake start; then
+  stay_awake=1
+else
+  echo "Could not keep the machine awake for this update. Continuing." >&2
+fi
+
+# Initramfs failures are printed by pacman hooks. Record the transaction so
+# omarchy-update-analyze-logs can see them. script gives pacman a terminal,
+# so it can still ask its questions.
+log=/tmp/omarchy-update.log
+log_start=$(stat -c %s "$log" 2>/dev/null || echo 0)
+SHELL=/usr/bin/bash script -qefa -c \
+  "omarchy-update-pacman -Syu --overwrite '/usr/share/omarchy/*'" \
+  "$log"
+
+# Ask before removing orphans. Upstream passes -y and removes them.
+omarchy-update-orphan-pkgs
+
+omarchy-update-analyze-logs "$log_start"
 omarchy-shell -q omarchy.system-update clear || true
+omarchy-update-restart --services-only
+
+omarchy-hook post-update
+
+mise_updated=1
+omarchy-update-mise || mise_updated=0
+
+aur_updated=1
+if omarchy-update-aur-pkgs --pending >/dev/null; then
+  omarchy-update-aur-pkgs || aur_updated=0
+fi
+
+stop_stay_awake
+
+if (( mise_updated == 0 )); then
+  echo "mise update failed. Run: whelk update mise" >&2
+fi
+if (( aur_updated == 0 )); then
+  echo "AUR update failed. Run: whelk update aur pkgs" >&2
+fi
+
+omarchy-update-restart --reboot-only
