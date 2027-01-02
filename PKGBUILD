@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=reostream-bin
-pkgver=0.2.22
+pkgver=0.2.23
 pkgrel=1
 pkgdesc="Reolink camera proxy serving RTSP and HTTP for NVRs"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/VoltTec
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/reostream-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/reostream-linux-arm64")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('e2f77a00b315e51cf629fe6a18d0b7a3bc0cf19d96b48b615af563f902475bdc')
-sha256sums_aarch64=('c1eae36de77a88f13c695c109c827d96e7f77dbec148c1c99d328181a79186f7')
+sha256sums_x86_64=('bc0f5aa58810cf2db7557271bceee9572cdc9e195f764190adf5e8540e0ccddc')
+sha256sums_aarch64=('2f06d1f7780a516cbc77a16facee2940545ee8961bfb24797cecb21696d1c0a3')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/reostream"
