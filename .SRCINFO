@@ -1,0 +1,23 @@
+pkgbase = logs-gpd
+	pkgdesc = Terminal viewer following the systemd journal, filtered by level and text
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/goabonga/logs-gpd
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = pkgconf
+	makedepends = toml11
+	depends = ctui>=0.2.0
+	depends = ncurses
+	depends = json-c
+	depends = systemd-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = ttf-nerd-fonts-symbols: glyphs of the terminal interface
+	options = !debug
+	source = logs-gpd-0.1.0.tar.gz::https://github.com/goabonga/logs-gpd/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 488906c96ab155c9634030a560f5933dde542d898d8ea32d2ec7f5de15454e50
+
+pkgname = logs-gpd
