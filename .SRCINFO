@@ -1,6 +1,6 @@
 pkgbase = ha-mcp
 	pkgdesc = Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants
-	pkgver = 10.0.1
+	pkgver = 10.1.0
 	pkgrel = 1
 	url = https://github.com/homeassistant-ai/ha-mcp
 	arch = any
@@ -50,7 +50,7 @@ pkgbase = ha-mcp
 	depends = python-watchfiles
 	depends = python-yaml
 	depends = uvicorn
-	source = ha-mcp-10.0.1.tar.gz::https://files.pythonhosted.org/packages/source/h/ha-mcp/ha_mcp-10.0.1.tar.gz
-	sha256sums = a0628d3e3fe0789c395b2a8229c9ae8c6893eebb5c4415e8f557edfc858956d4
+	source = ha-mcp-10.1.0.tar.gz::https://files.pythonhosted.org/packages/source/h/ha-mcp/ha_mcp-10.1.0.tar.gz
+	sha256sums = 18910ec96fe50d7bb58171746d285cab7326aff53eef7445f2873c33f034f6cb
 
 pkgname = ha-mcp

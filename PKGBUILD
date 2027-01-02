@@ -2,7 +2,7 @@
 
 pkgname=ha-mcp
 _name=ha_mcp
-pkgver=10.0.1
+pkgver=10.1.0
 pkgrel=1
 pkgdesc="Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants"
 arch=('any')
@@ -61,7 +61,7 @@ depends=(
 )
 makedepends=('python-build' 'python-installer' 'python-uv-build')
 source=("${pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${pkgname:0:1}/${pkgname}/${_name}-${pkgver}.tar.gz")
-sha256sums=('a0628d3e3fe0789c395b2a8229c9ae8c6893eebb5c4415e8f557edfc858956d4')
+sha256sums=('18910ec96fe50d7bb58171746d285cab7326aff53eef7445f2873c33f034f6cb')
 
 latestver() {
   curl -fsSL "https://pypi.org/pypi/${pkgname}/json" |
