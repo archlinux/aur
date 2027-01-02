@@ -2,7 +2,7 @@
 
 pkgname=better-selector-git
 _pkgname=better-selector
-pkgver=0.2.0_r0_g7c1235d
+pkgver=0.2.0_r1_g5cf8750
 pkgrel=1
 pkgdesc='Screen-share picker for xdg-desktop-portal-hyprland that remembers what each app shares (git version)'
 arch=('x86_64')
