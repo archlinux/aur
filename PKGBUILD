@@ -2,7 +2,7 @@
 # pkgver is a placeholder: publish-aur.yml rewrites it (and regenerates checksums via
 # updpkgsums) from the release tag before every AUR push.
 pkgname=wgtunnel-bin
-pkgver=2.8.2
+pkgver=3.0.0
 pkgrel=1
 install=wgtunnel-bin.install
 pkgdesc="An advanced, open-source VPN client for your WireGuard & AmneziaWG servers."
@@ -18,14 +18,14 @@ options=(!strip !emptydirs)
 # Nucleus artifact: ${name}-${version}-${os}-${arch}.pacman
 _src_x86_64="wgtunnel-${pkgver}-linux-x64.pacman"
 _src_aarch64="wgtunnel-${pkgver}-linux-aarch64.pacman"
-_tag="v2.8.2"
+_tag="v3.0.0"
 _url="https://github.com/wgtunnel/desktop/releases/download/${_tag}"
 source_x86_64=("${_src_x86_64}::${_url}/${_src_x86_64}"
                "${_src_x86_64}.sig::${_url}/${_src_x86_64}.sig")
 source_aarch64=("${_src_aarch64}::${_url}/${_src_aarch64}"
                 "${_src_aarch64}.sig::${_url}/${_src_aarch64}.sig")
-sha256sums_x86_64=('b9b97b2b9b49d20f3f6ecfa2c3e68326834dd90bb7d771120e771a2ba1a43a17' 'SKIP')
-sha256sums_aarch64=('8e59e735b969c135959734cceee6e56a50c1691e372bf72f2e85936bad5c98b0' 'SKIP')
+sha256sums_x86_64=('c852fe05f5a5d8af62f6b4e9b64bffea4a32a06207cc0ce8fae9af3a95b48ad9' 'SKIP')
+sha256sums_aarch64=('ea33a8941abb3ecbf8945f7bf558e275c8272fd658304b9b0c904d8a98c5381f' 'SKIP')
 # The WG Tunnel release signing key, also used for apt.wgtunnel.com
 validpgpkeys=('21A75575BFAF91C304A72DA582217F0566F9B4A5')
 
