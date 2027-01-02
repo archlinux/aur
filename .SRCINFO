@@ -1,0 +1,29 @@
+pkgbase = mm3a-studio-pre-bin
+	pkgdesc = MOONDROP MM3A (MD-SP-007) desktop studio, daemon, and CLI (pre-release)
+	pkgver = 1.0.0_rc.3
+	pkgrel = 1
+	url = https://github.com/awsl1414/mm3a-studio
+	install = mm3a-studio-pre-bin.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = bluez-libs
+	depends = gtk3
+	depends = hidapi
+	depends = libayatana-appindicator
+	depends = systemd-libs
+	depends = webkit2gtk-4.1
+	provides = mm3a-studio=1.0.0_rc.3
+	conflicts = mm3a-studio
+	conflicts = mm3a-studio-bin
+	conflicts = mm3a-studio-git
+	noextract = mm3a-studio-pre-bin-v1.0.0_rc.3-1-x86_64.pkg.tar.zst
+	noextract = mm3a-studio-pre-bin-v1.0.0_rc.3-1-aarch64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source_x86_64 = mm3a-studio-pre-bin-v1.0.0_rc.3-1-x86_64.pkg.tar.zst::https://github.com/awsl1414/mm3a-studio/releases/download/v1.0.0-rc.3/MM3A-Studio-v1.0.0-rc.3-x86_64.pkg.tar.zst
+	b2sums_x86_64 = 36b22c35b0c70ce02274a83d66fcb970a8122d5545f2cf2ba6bfcfb64d356dba066a1957113cab044c80aaea58c0d4d04d0b5cdc9ba79a350671e36c924ba9b8
+	source_aarch64 = mm3a-studio-pre-bin-v1.0.0_rc.3-1-aarch64.pkg.tar.zst::https://github.com/awsl1414/mm3a-studio/releases/download/v1.0.0-rc.3/MM3A-Studio-v1.0.0-rc.3-aarch64.pkg.tar.zst
+	b2sums_aarch64 = a507d1f4f382dee15205d3de09980fe9b9be0ac366d468ac8c9f75a1fb38534c676dc3fb2bc593abbd94b5e2c550674c512352f80d33b62ea14ca31be80ceb84
+
+pkgname = mm3a-studio-pre-bin

@@ -1,0 +1,30 @@
+_reload_udev_rules() {
+    # chroot / 容器 / 无 udevd 环境下保持零失败，避免中断 pacman 事务。
+    if command -v udevadm >/dev/null 2>&1 && { [ -e /run/udev/control ] || [ -e /run/udev/io.systemd.Udev ]; }; then
+        udevadm control --reload-rules >/dev/null 2>&1 || true
+        udevadm trigger --subsystem-match=hidraw --subsystem-match=usb --action=change >/dev/null 2>&1 || true
+    fi
+}
+
+post_install() {
+    _reload_udev_rules
+    cat <<'EOF'
+==> 已自动安装 MM3A udev 规则（预览版通道）：/usr/lib/udev/rules.d/70-mm3a-studio.rules
+==> 通常无需重启电脑；若已接入 USB-C 仍无访问权限，请重新插拔数据线。
+==> 如需启用单拥有者后台守护进程，请执行：
+    systemctl --user enable --now mm3a-daemon.service
+EOF
+}
+
+post_upgrade() {
+    _reload_udev_rules
+    cat <<'EOF'
+==> 已更新 MM3A udev 规则（预览版通道）：/usr/lib/udev/rules.d/70-mm3a-studio.rules
+==> 如已启用用户级守护进程，可执行以下命令重启以加载新版本：
+    systemctl --user restart mm3a-daemon.service
+EOF
+}
+
+post_remove() {
+    _reload_udev_rules
+}
