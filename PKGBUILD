@@ -34,7 +34,7 @@ makedepends=(
   'scdoc'
   # For python-lxns
   'gcc'
-  'linux-headers'
+  'linux-api-headers'
 )
 source=(
   "$pkgname"::"git+https://github.com/igo95862/bubblejail"
