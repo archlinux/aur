@@ -2,7 +2,7 @@
 
 _pkgname=dmrun-client
 pkgname="${_pkgname}-bin"
-pkgver=0.1.74
+pkgver=0.1.81
 pkgrel=1
 pkgdesc='Modern, fast, cross-platform desktop client for Space Station 13 / DreamMaker / BYOND.'
 arch=(x86_64)
@@ -28,7 +28,7 @@ source=(
   "${_pkgname}-${pkgver}-linux-x86_64.tar.gz::https://dmrun.org/releases/v${pkgver}/dmrun-client-linux-x86_64.tar.gz"
   "${pkgname}-LICENSE::https://raw.githubusercontent.com/sernseek/dmrun/refs/tags/v${pkgver}/LICENSE"
 )
-b2sums=('2aa0843a6a232b36d617a30d9da6c4013c4fcfeb74cd84e9e6e72992f2c7622529aca080fc1ea2d06b0a6e682d63067523a9712ab23154ae540444e617dd9960'
+b2sums=('35bfe4f6e33f308d2a4814bd9cdbad86f814d9cbbee35061e71a306467bcd519a69f652a605460353fc3807dd1278d9734d0929121ae7773b05670c671aa1c7f'
         '1333f3eae7948e6c8d919b28302d7de814a70f640bafaa9210f54c7ed29abbcc57a4b6b3689ae3202d7095bc873c9c3ed8c19b5be7a7e6efd911b108765d2248')
 
 package() {
