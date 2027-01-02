@@ -5,7 +5,7 @@ _pkgname=dsw
 pkgname=${_pkgname}-bin
 pkgdesc="A simple, lightweight local alternative to TriggerCMD"
 
-pkgver=0.0.3
+pkgver=0.0.4
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -26,9 +26,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[1]}.tar.gz")
 sha256sums=('ba79e97fd7bbdfb2c0bb81aa55cb9965ae264f417bd7048605f3ce4437b9d3ff'
-            'bc1158fb9f46a48346122d9c54eb0873200ce12671452365949567312256dc79')
-sha256sums_x86_64=('914a962cf427617e5f4813df9869fe7dc787818999efafbdcf26b1a70b53bcf0')
-sha256sums_aarch64=('03bc34a729321c9b4eecf28065310798460d833029dae0ba2b8592c09ddc048a')
+            'c16a93f34d19bd2fc05be7acff91e27406ac1aa93185c0cda24085d4aa401c40')
+sha256sums_x86_64=('6d9cc384449addbc66179eff4bf654ee7def804bb4b65a9808df2374c2d163df')
+sha256sums_aarch64=('ea23f29edca8a50055cd58b9ef70a779e64c9e16cb48b103bc2b851c516db336')
 
 
 package() {
