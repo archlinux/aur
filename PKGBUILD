@@ -1,6 +1,6 @@
 # Maintainer: Mimogu <https://github.com/Mimogu>
 pkgname=nautix
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc="Fast, lightweight, keyboard-first native Linux GUI file manager written in Rust"
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,7 @@ optdepends=(
   'ripgrep: accelerated inside-file content search'
   'wl-clipboard: Wayland clipboard integration'
   'xclip: X11 clipboard integration'
-  'gvfs: SFTP/SMB/WebDAV/MTP network & phone mounts'
+  'gvfs: FTP/FTPS/SFTP/SMB/WebDAV/MTP network & phone mounts'
   'xdg-utils: fallback file opener and MIME manager'
   'zip: create .zip archives'
   'unzip: extract and peek .zip archives'
@@ -38,7 +38,7 @@ optdepends=(
   'git: repository branch pill and file status badges'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cdb61fb20b0de9a86ff46b1ba6d9f941da9a1876295a4b376c8c5184a8452a44')
+sha256sums=('54100e655489bc02f524df01604c1d3557a32cc738f3529aeaf821f074d0fd1a')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
@@ -50,7 +50,7 @@ build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo build --frozen --release
+  cargo build --frozen --release --bin nautix
 }
 
 package() {
@@ -58,5 +58,6 @@ package() {
   install -Dm755 "target/release/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
   install -Dm644 "assets/${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
   install -Dm644 "assets/${pkgname}.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${pkgname}.svg"
+  install -Dm644 "packaging/flatpak/io.github.mimogu.Nautix.metainfo.xml" "${pkgdir}/usr/share/metainfo/io.github.mimogu.Nautix.metainfo.xml"
   install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
