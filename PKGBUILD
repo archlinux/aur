@@ -4,13 +4,15 @@
 
 pkgname=vectorfrost-gnome-shell-theme
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='GNOME Shell theme with a floating panel and teal Quick Settings'
 arch=('any')
 url='https://github.com/obriante/VectorFrost-Shell'
 license=('GPL-3.0-or-later')
-depends=('gnome-shell')
-optdepends=('gnome-shell-extensions: select VectorFrostPanel using User Themes')
+depends=('gnome-shell' 'gnome-shell-extensions')
+optdepends=('vectorfrost-gtk-theme: matching GTK 3 and GTK 4 application styles'
+            'vectorfrost-icon-theme: matching application, folder and file icons'
+            'vectorfrost-cursors: matching Xcursor pointers')
 source=("$url/releases/download/v$pkgver/VectorFrost-Shell-$pkgver.zip")
 sha256sums=('7e27bee3f478b93b798c21aa957bad3c0924c71cbb0d0f7669dcad0780e2ef2c')
 
