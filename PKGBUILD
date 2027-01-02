@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-polkit-agent
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Daemon providing a polkit authentication UI for SonicDE'
 arch=('x86_64')
@@ -19,6 +19,8 @@ depends=(
 	'sonic-frameworks-crash-handler'
 	'sonic-frameworks-dbus'
 	'sonic-frameworks-internationalization'
+	'sonic-frameworks-ipc'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-notifications'
 	'sonic-frameworks-quick-ui'
 	'sonic-frameworks-windowsystem'
@@ -32,7 +34,7 @@ provides=('polkit-kde-agent')
 conflicts=('polkit-kde-agent')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('2085cf4bbc40bc787191c9f53a635ce24530e384571f8a74374ac78d0c63f311')
+sha256sums=('079b04945f8aee27b29df9658e9f61f87f276853eeb46954f6500ef0eefa9cb1')
 
 build() {
 	cmake -B build -S $pkgname-$pkgver \

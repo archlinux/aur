@@ -1,6 +1,6 @@
 pkgbase = sonic-polkit-agent
 	pkgdesc = Daemon providing a polkit authentication UI for SonicDE
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-polkit-agent
 	arch = x86_64
@@ -16,13 +16,15 @@ pkgbase = sonic-polkit-agent
 	depends = sonic-frameworks-crash-handler
 	depends = sonic-frameworks-dbus
 	depends = sonic-frameworks-internationalization
+	depends = sonic-frameworks-ipc
+	depends = sonic-frameworks-logging
 	depends = sonic-frameworks-notifications
 	depends = sonic-frameworks-quick-ui
 	depends = sonic-frameworks-windowsystem
 	depends = sonic-polkit
 	provides = polkit-kde-agent
 	conflicts = polkit-kde-agent
-	source = sonic-polkit-agent-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-polkit-agent/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = 2085cf4bbc40bc787191c9f53a635ce24530e384571f8a74374ac78d0c63f311
+	source = sonic-polkit-agent-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-polkit-agent/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = 079b04945f8aee27b29df9658e9f61f87f276853eeb46954f6500ef0eefa9cb1
 
 pkgname = sonic-polkit-agent
