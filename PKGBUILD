@@ -1,10 +1,10 @@
 # Maintainer: Ahmad Hasan Mubashshir <ahmubashshir@gmail.com>
 # from: github
 # what: openresty/lua-resty-core
-# match! [rR][cC][0-9]*$
+# !match! [rR][cC][0-9]*$
 
 pkgname=lua-resty-core
-pkgver=0.1.32R1
+pkgver=0.1.35rc4
 pkgrel=1
 epoch=1
 
@@ -16,7 +16,7 @@ license=('BSD')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/openresty/$pkgname/archive/v$pkgver.tar.gz")
 
-sha256sums=('7d36188261f44d489acc1671ced73207e2f7adba70663d3f32804509873f3370')
+sha256sums=('13b1245c93c5dda0868adc79e2539e08f7deb318c7d8aefe00b4aefd93e50592')
 
 build() {
 	cd "$pkgname-$pkgver"

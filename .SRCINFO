@@ -1,6 +1,6 @@
 pkgbase = lua-resty-core
 	pkgdesc = Lua script engine for nginx lua module
-	pkgver = 0.1.32R1
+	pkgver = 0.1.35rc4
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/openresty/lua-resty-core
@@ -9,7 +9,7 @@ pkgbase = lua-resty-core
 	depends = luajit
 	depends = lua-resty-lrucache
 	depends = nginx
-	source = lua-resty-core-0.1.32R1.tar.gz::https://github.com/openresty/lua-resty-core/archive/v0.1.32R1.tar.gz
-	sha256sums = 7d36188261f44d489acc1671ced73207e2f7adba70663d3f32804509873f3370
+	source = lua-resty-core-0.1.35rc4.tar.gz::https://github.com/openresty/lua-resty-core/archive/v0.1.35rc4.tar.gz
+	sha256sums = 13b1245c93c5dda0868adc79e2539e08f7deb318c7d8aefe00b4aefd93e50592
 
 pkgname = lua-resty-core
