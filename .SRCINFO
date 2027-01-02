@@ -1,6 +1,6 @@
 pkgbase = nenya-bin
 	pkgdesc = Nenya is a lightweight, highly secure AI API Gateway/Proxy written in Go. Transparent middleware between AI coding clients and upstream LLM providers.
-	pkgver = 0.23.1
+	pkgver = 0.24.0
 	pkgrel = 1
 	url = https://github.com/gumieri/nenya
 	license = Apache-2.0
@@ -9,10 +9,10 @@ pkgbase = nenya-bin
 	conflicts = nenya-git
 	provides = nenya
 	arch = aarch64
-	source_aarch64 = nenya-bin_0.23.1_aarch64.tar.gz::https://github.com/gumieri/nenya/releases/download/v0.23.1/nenya_0.23.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 075b4e22d04faee9e574d05a8dcc5daf042a9ee63581d312a3735133c4d98f04
+	source_aarch64 = nenya-bin_0.24.0_aarch64.tar.gz::https://github.com/gumieri/nenya/releases/download/v0.24.0/nenya_0.24.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 6dd76593bc58666eacf518fa25f016ce4421d17be1fa7478eafff64dd5cba6b1
 	arch = x86_64
-	source_x86_64 = nenya-bin_0.23.1_x86_64.tar.gz::https://github.com/gumieri/nenya/releases/download/v0.23.1/nenya_0.23.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = ef07508964d9e9f7277e5592f4967a6b49088befa3273e6dd96bd783f16bd3f2
+	source_x86_64 = nenya-bin_0.24.0_x86_64.tar.gz::https://github.com/gumieri/nenya/releases/download/v0.24.0/nenya_0.24.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 56840f8cb2e11bef62c536b645533452a95faef6f4ab2b6ae5e463a0f5befbb8
 	
 pkgname = nenya-bin
