@@ -1,6 +1,6 @@
 # Contributor: CountMurphy <spartan1086@gmail.com>
 pkgname=grimmory
-pkgver=3.7.0
+pkgver=3.7.1
 pkgrel=1
 pkgdesc="Self hosted ebook reader and library"
 arch=('x86_64')
@@ -21,7 +21,7 @@ grimmory.tmpfiles
 grimmory.install
 )
 sha512sums_x86_64=(
-c1d5b22ef9384e97aa5e62829914e27cd8710aca721538c8eda476e6fdbe48d6d24ee58432c9fa83847bd2755c9203a55dac342b24e52e78baa0ec5dcfcb061f
+013c2850c226730514f038093f791751458d25cac9be7182162749b225b329e61c66eae18f9af37ce1f9cf063d057f907d77a9cf34e202b891fc0543e05c3075
 'SKIP'
 'SKIP'
 'SKIP'
