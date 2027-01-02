@@ -1,6 +1,6 @@
 pkgbase = sonic-system-monitor-library
 	pkgdesc = Library to retrieve information on the current status of computer hardware
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-system-monitor-library
 	arch = x86_64
@@ -34,7 +34,7 @@ pkgbase = sonic-system-monitor-library
 	provides = libksysguard
 	conflicts = libksysguard
 	replaces = sonic-sysguard-library
-	source = sonic-system-monitor-library-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-system-monitor-library/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = 53064ab1fee29ce5fd0df56edab67cd77d13c2a551f350913d1d31a6b1d2cde1
+	source = sonic-system-monitor-library-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-system-monitor-library/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = 728721c7323a0ca6a2b03cc8af9d6e97f162fdb428f9e6f0065b89d4319006b9
 
 pkgname = sonic-system-monitor-library

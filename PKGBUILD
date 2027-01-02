@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-system-monitor-library
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Library to retrieve information on the current status of computer hardware'
 arch=('x86_64')
@@ -44,7 +44,7 @@ conflicts=('libksysguard')
 replaces=('sonic-sysguard-library')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('53064ab1fee29ce5fd0df56edab67cd77d13c2a551f350913d1d31a6b1d2cde1')
+sha256sums=('728721c7323a0ca6a2b03cc8af9d6e97f162fdb428f9e6f0065b89d4319006b9')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
