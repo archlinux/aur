@@ -1,0 +1,40 @@
+# Install scriptlet shared by the AUR packages rustyclam and rustyclam-bin.
+# Pacman sources this file; keep it safe on chroots without a running systemd.
+
+_rustyclam_setup() {
+  install -d -m 0755 /etc/rustyclam
+  if [ ! -f /etc/rustyclam/helper.json ] && [ -f /usr/share/rustyclam/helper.json.example ]; then
+    install -m 0600 /usr/share/rustyclam/helper.json.example /etc/rustyclam/helper.json
+  fi
+
+  install -d -m 0755 /var/lib/rustyclam /var/lib/rustyclam/reports
+  install -d -m 0700 /var/lib/rustyclam/quarantine
+
+  if [ ! -e /usr/lib/libclammspack.so.0 ] && [ ! -L /usr/lib/libclammspack.so.0 ] && [ -e /usr/lib/libmspack.so.0 ]; then
+    ln -s libmspack.so.0 /usr/lib/libclammspack.so.0
+  fi
+
+  if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload >/dev/null 2>&1 || :
+  fi
+}
+
+post_install() {
+  _rustyclam_setup
+  echo "RustyClam: rustyclamd.service is enabled for user sessions and rustyclam-helper.service for multi-user.target via target.wants symlinks."
+  echo "RustyClam: run 'systemctl --user daemon-reload' (or re-login) to load the user unit in the current session."
+}
+
+post_upgrade() {
+  _rustyclam_setup
+}
+
+pre_remove() {
+  if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload >/dev/null 2>&1 || :
+  fi
+}
+
+post_remove() {
+  echo "RustyClam: data in /var/lib/rustyclam (quarantine, reports) was preserved."
+}

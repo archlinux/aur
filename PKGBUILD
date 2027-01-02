@@ -1,16 +1,18 @@
 # Maintainer: ivlev.dev <ai@itegroup.ru>
 
 pkgname=rustyclam
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Antivirus for Linux desktop powered by ClamAV with real-time and on-access protection"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ivlev-dev/rustyclam"
 license=('GPL-2.0-only' 'Apache-2.0' 'MIT' 'OFL-1.1')
-depends=('clamav' 'wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader' 'glibc' 'gcc-libs')
+depends=('clamav' 'wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader' 'glibc' 'gcc-libs' 'libmspack')
 makedepends=('cargo' 'rust' 'pkgconf' 'clang' 'cmake' 'vulkan-headers')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ivlev-dev/rustyclam/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5a30fae59afa32fd3086ea6b1019413c14374c4f5772323cd87513076b43026d')
+sha256sums=('ae02e0241bc2a18119986421258a7ef5b7c521e8534dadabcafed95db085cbe8')
+backup=('etc/rustyclam/helper.json')
+install=rustyclam.install
 
 build() {
   cd "$pkgname-$pkgver"
@@ -41,6 +43,22 @@ package() {
     "$pkgdir/usr/lib/systemd/system/rustyclam-helper.service"
   sed -i 's|/usr/local/bin/rustyclam-helper|/usr/bin/rustyclam-helper|g' \
     "$pkgdir/usr/lib/systemd/system/rustyclam-helper.service"
+
+  install -dm755 \
+    "$pkgdir/usr/lib/systemd/user/default.target.wants" \
+    "$pkgdir/usr/lib/systemd/system/multi-user.target.wants"
+  ln -s ../rustyclamd.service \
+    "$pkgdir/usr/lib/systemd/user/default.target.wants/rustyclamd.service"
+  ln -s ../rustyclam-helper.service \
+    "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/rustyclam-helper.service"
+
+  install -dm755 "$pkgdir/etc/rustyclam"
+  install -m600 packaging/rustyclam-helper.json.example \
+    "$pkgdir/etc/rustyclam/helper.json"
+  install -dm755 "$pkgdir/var/lib/rustyclam" "$pkgdir/var/lib/rustyclam/reports"
+  install -dm700 "$pkgdir/var/lib/rustyclam/quarantine"
+
+  ln -s libmspack.so.0 "$pkgdir/usr/lib/libclammspack.so.0"
 
   install -Dm644 packaging/rustyclam-helper.json.example \
     "$pkgdir/usr/share/rustyclam/helper.json.example"

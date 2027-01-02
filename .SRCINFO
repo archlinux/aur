@@ -1,8 +1,9 @@
 pkgbase = rustyclam
 	pkgdesc = Antivirus for Linux desktop powered by ClamAV with real-time and on-access protection
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/ivlev-dev/rustyclam
+	install = rustyclam.install
 	arch = x86_64
 	arch = aarch64
 	license = GPL-2.0-only
@@ -22,7 +23,9 @@ pkgbase = rustyclam
 	depends = vulkan-icd-loader
 	depends = glibc
 	depends = gcc-libs
-	source = rustyclam-0.1.1.tar.gz::https://github.com/ivlev-dev/rustyclam/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 5a30fae59afa32fd3086ea6b1019413c14374c4f5772323cd87513076b43026d
+	depends = libmspack
+	backup = etc/rustyclam/helper.json
+	source = rustyclam-0.1.2.tar.gz::https://github.com/ivlev-dev/rustyclam/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = ae02e0241bc2a18119986421258a7ef5b7c521e8534dadabcafed95db085cbe8
 
 pkgname = rustyclam
