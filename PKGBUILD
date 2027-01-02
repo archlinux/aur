@@ -2,7 +2,7 @@
 # Maintainer: Ayman Bagabas <ayman.bagabas@gmail.com>
 
 pkgname='nowplaying-bin'
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Read and control the media player that is playing now'
 url='https://github.com/aymanbagabas/nowplaying'
@@ -12,10 +12,10 @@ provides=('nowplaying')
 conflicts=('nowplaying')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/aymanbagabas/nowplaying/releases/download/v${pkgver}/nowplaying_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('2e2194df773a4c27acf5bfbab20372ec3ea4a15ab29de4e72e65e0e1846d5d56')
+sha256sums_aarch64=('933d6dc1eed7533ef4e92f7e0a2c8aa6bb60fa344a4f8e2ae983b59dd87bab19')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/aymanbagabas/nowplaying/releases/download/v${pkgver}/nowplaying_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('c60418a3c71d24e7b5d6e7b37789b6f91e16855813431b0a37cfa9656a40d1a7')
+sha256sums_x86_64=('018b9df1cdfedf7c138be803d233fa27856c4ad9679559ac04072cb44723ad7c')
 
 package() {
   install -Dm755 "./now" "${pkgdir}/usr/bin/now"
