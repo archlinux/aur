@@ -2,7 +2,7 @@
 # Maintainer: William Petit <will.arcanadelirium@gmail.com>
 
 pkgname='amoxtli-bin'
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 pkgdesc='Index and search documents and source code, from the command line or over MCP'
 url='https://github.com/bornholm/amoxtli'
@@ -13,13 +13,13 @@ conflicts=('amoxtli')
 optdepends=('pandoc-cli: index office documents, web pages and other formats' 'libreoffice: index .doc files, along with pandoc-cli')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Bornholm/amoxtli/releases/download/v${pkgver}/amoxtli_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('4c6cdeb3e6f9130c4f5aa4a5a4a28df237dcd87f72f1d9170f253526fe9af6bc')
+sha256sums_aarch64=('1d92149dd33208f62520f9d69f828a069f65cccba4684398380b55f0ff9daba6')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/Bornholm/amoxtli/releases/download/v${pkgver}/amoxtli_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('e2b920adb2dd85cc37996128a71d47441a2567c053dee7fe297a96f7ea42fadc')
+sha256sums_i686=('74ff1bf08e788328a8cf86e4a52c9062d7aea7c43b9923e97ce0e94c1e736a28')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Bornholm/amoxtli/releases/download/v${pkgver}/amoxtli_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('08ed9c3eb1e62849d47cebe155b78440ad4d0f733eadb3b6e5aabbc724890cd3')
+sha256sums_x86_64=('7307fc8f0f069e39dcad51abd02afc187405d8b29176d245219e2189697ddc70')
 
 package() {
   install -Dm755 ./amoxtli "${pkgdir}/usr/bin/amoxtli"
