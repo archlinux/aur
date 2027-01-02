@@ -1,13 +1,14 @@
 pkgbase = pineflash
 	pkgdesc = A tool to flash ironos to the pinecil soldering iron and possibly other pine64 devices in the future
 	pkgver = 0.5.5
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/Spagett1/PineFlash
 	arch = x86_64
 	license = GPL-2.0-or-later
 	makedepends = cargo
+	makedepends = openssl-3
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
 	depends = bzip2
 	depends = curl
 	depends = systemd-libs
