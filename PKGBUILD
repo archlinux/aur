@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=catchlight-bin
-pkgver=0.16.0
+pkgver=0.17.1
 pkgrel=1
 pkgdesc="Realtime 2.5D character animation editor"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/catchlight-editor-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/catchlight-editor-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1c197a5a56a61314a0a7d7678a8b8897bf4d74a95dd3507f68fea9f1cfade6c4')
-sha256sums_aarch64=('d0a845b045d13f50fded051387e65cf5964950089c9adc43e5fbba8b5411e789')
+sha256sums_x86_64=('b5b663b8b6e917b81ed6eb309ec839c69eefc2bfe1649ee674a07b21c39380e4')
+sha256sums_aarch64=('53779645a9db248208459ff24917c4f9142d60af66466a77892d51c68dbf2507')
 
 package() {
   local _dir
