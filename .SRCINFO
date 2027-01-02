@@ -1,7 +1,7 @@
 pkgbase = blood-lang
 	pkgdesc = Stupidly fast language for building anything
 	pkgver = 0.0.30
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/anomalyco/blood
 	arch = x86_64
 	license = MIT

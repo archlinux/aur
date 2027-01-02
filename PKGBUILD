@@ -1,6 +1,6 @@
 pkgname=blood-lang
 pkgver=0.0.30
-pkgrel=1
+pkgrel=2
 # The Blood compiler is written in Blood. This is the release that upstream pins
 # in .github/release/seed.json to compile pkgver. The package does not install it.
 _seedver=0.0.29
@@ -40,6 +40,10 @@ build() {
   sh tools/stage-bootstrap-ws.sh "${srcdir}/compiler" .
   cd "${srcdir}/compiler"
   "${srcdir}/blood" --db "${srcdir}/compiler-db" build ${BLOOD_BUILD_FLAGS} blood.drive.main -o "${out}/blood"
+  # Seal the store only after the compiler has its final bytes.
+  if [[ "${BLOOD_BUILD_FLAGS:-}" != --dev ]]; then
+    strip --strip-all "${out}/blood"
+  fi
   "${out}/blood" build --std-store "${out}/std-store"
 
   mkdir -p "${srcdir}/dev/pkg" "${srcdir}/dev/apps"
@@ -50,7 +54,7 @@ build() {
   echo 'Workspace { members: ["std", "pkg/binfmt", "pkg/tar", "apps/bdev"] }' > workspace.blood
   "${out}/blood" --db "${srcdir}/dev-db" build ${BLOOD_BUILD_FLAGS} bdev.main -o "${out}/blood-dev"
   if [[ "${BLOOD_BUILD_FLAGS:-}" != --dev ]]; then
-    strip --strip-all "${out}/blood" "${out}/blood-dev"
+    strip --strip-all "${out}/blood-dev"
   fi
 
   cd "${srcdir}/blood-${pkgver}"
