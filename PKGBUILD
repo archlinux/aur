@@ -1,6 +1,6 @@
 # Maintainer: Jonathan Matta <mattajonathan1@gmail.com>
 pkgname='laser-git'
-pkgver=
+pkgver=0
 pkgrel=1
 pkgdesc="The better ls command, configurable with lua"
 arch=('x86_64')
