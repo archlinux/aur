@@ -1,7 +1,7 @@
 # Maintainer: Frédéric Mangano <fmang+aur mg0.fr>
 
 pkgname=opustags
-pkgver=1.10.1
+pkgver=1.10.2
 pkgrel=1
 pkgdesc='Opus tags editor'
 
@@ -13,7 +13,7 @@ depends=('libogg')
 makedepends=('cmake' 'pkgconf')
 
 source=("https://github.com/fmang/opustags/archive/$pkgver.tar.gz")
-sha256sums=('703096e9c41481e30ab90eefdd8fafc4c3a138998b3f8281aa4f023e7058bc86')
+sha256sums=('68a9fa8c3afb5ac47093849a87579198944d11ab9a1065c04c839e5a61fd59f1')
 
 build() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
