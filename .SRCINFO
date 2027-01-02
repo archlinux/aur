@@ -1,6 +1,6 @@
 pkgbase = python-p115servedb
 	pkgdesc = 115 网盘基于 p115updatedb 导出数据库的挂载服务
-	pkgver = 0.0.8
+	pkgver = 0.0.8.1
 	pkgrel = 1
 	url = https://pypi.org/project/p115servedb
 	arch = any
@@ -38,7 +38,7 @@ pkgbase = python-p115servedb
 	conflicts = python-p115servedb
 	options = !strip
 	options = !debug
-	source = p115servedb-0.0.8.tar.gz::https://files.pythonhosted.org/packages/source/p/p115servedb/p115servedb-0.0.8.tar.gz
-	sha256sums = 32c318b0e0ee2c5178d29a311501cffc29bbb3c8c73885dd10a59790c748df12
+	source = p115servedb-0.0.8.1.tar.gz::https://files.pythonhosted.org/packages/source/p/p115servedb/p115servedb-0.0.8.1.tar.gz
+	sha256sums = 6c7a71685009e56d53a1eaca8e04b5f62838be08370a3c0902eaa33332e47e4e
 
 pkgname = python-p115servedb
