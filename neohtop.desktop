@@ -1,8 +1,12 @@
 [Desktop Entry]
+Type=Application
 Name=NeoHtop
-Comment=HTop on steroids
-Exec=/usr/bin/neohtop
+GenericName=System Monitor
+Comment=Monitor processes and system resources
+Exec=neohtop
 Icon=neohtop
 Terminal=false
-Type=Application
 Categories=System;Monitor;
+Keywords=process;task;cpu;memory;gpu;network;htop;
+StartupNotify=true
+StartupWMClass=neohtop

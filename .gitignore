@@ -1,7 +1,8 @@
-*
+# makepkg build trees
+src/
+pkg/
 
-!.gitignore
-!.SRCINFO
-!PKGBUILD
-!neohtop.desktop
-!*.patch
+# Downloaded sources, built packages and logs
+*.tar.gz
+*.pkg.tar.*
+*.log
