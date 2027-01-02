@@ -1,7 +1,7 @@
 # Maintainer: Naro-Xeno <https://github.com/naroxeno>
 
 pkgname=cuprum-bin
-pkgver=0.2.1
+pkgver=0.2.2
 _upstream_ver=${pkgver/pre/-pre}
 pkgrel=1
 pkgdesc='Mod manager and Steam launcher for Casualties: Unknown'
@@ -16,7 +16,7 @@ conflicts=('cuprum')
 options=('!strip' '!debug')
 source=("cuprum-$_upstream_ver.tar.gz::$url/releases/download/v$_upstream_ver/Cuprum.tar.gz"
         'fusion-pixel-2026.11.10-OFL::https://raw.githubusercontent.com/TakWolf/fusion-pixel-font/2026.11.10/LICENSE-OFL')
-sha256sums=('1b82e7d1f53671a02b1c16a2f3a1560c658f96f778ec43c7e2fec7b7eb7075dc'
+sha256sums=('8f3a079f1ac552b49bb3e5da40e1a6d7a24930af1ece03d7d12ed875e76419f7'
             'bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63')
 
 package() {
