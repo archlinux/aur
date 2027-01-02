@@ -1,7 +1,7 @@
 pkgbase = quadrant-bin
 	pkgdesc = An easy way to manage your Minecraft mods and modpacks. (Prebuilt version)
-	pkgver = 27.1.0
-	pkgrel = 2
+	pkgver = 27.1.1
+	pkgrel = 1
 	url = https://usequadrant.dev/
 	arch = aarch64
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = quadrant-bin
 	depends = wayland
 	depends = xdg-utils
 	optdepends = org.freedesktop.secrets: stay signed in to Quadrant ID
-	provides = quadrant=27.1.0
+	provides = quadrant=27.1.1
 	conflicts = quadrant
 	options = !strip
 	options = !debug
-	source_aarch64 = quadrant-27.1.0-aarch64.rpm::https://github.com/QuadrantMC/quadrant/releases/download/v27.1.0-stable/Quadrant-27.1.0-stable-1.aarch64.rpm
-	sha256sums_aarch64 = 962b18838d515dd3efe64af8e606e66c72bedbbc4623d9e6a745ad8549d838c1
-	source_x86_64 = quadrant-27.1.0-x86_64.rpm::https://github.com/QuadrantMC/quadrant/releases/download/v27.1.0-stable/Quadrant-27.1.0-stable-1.x86_64.rpm
-	sha256sums_x86_64 = fab22793ce93568f7e1292aee0694e54ad1ae20757bc4267e80d240cec7f43ec
+	source_aarch64 = quadrant-27.1.1-aarch64.rpm::https://github.com/QuadrantMC/quadrant/releases/download/v27.1.1-stable/Quadrant-27.1.1-stable-1.aarch64.rpm
+	sha256sums_aarch64 = 8fd4d4d8373d9fd53133754ae96975bfc2f493019c2a49c06c1f6b2f1500849a
+	source_x86_64 = quadrant-27.1.1-x86_64.rpm::https://github.com/QuadrantMC/quadrant/releases/download/v27.1.1-stable/Quadrant-27.1.1-stable-1.x86_64.rpm
+	sha256sums_x86_64 = c3867976ccf4f511cc13e8663cc4c82b5e9e6d85f54a4cf5ba4fe7c74b7f93bf
 
 pkgname = quadrant-bin
