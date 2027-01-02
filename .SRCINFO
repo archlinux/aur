@@ -1,6 +1,6 @@
 pkgbase = mcb
 	pkgdesc = Local package manager, plugin supervisor and reference client for mcb
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/MCB-SMART-BOY/mcb
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = mcb
 	depends = bubblewrap
 	depends = util-linux
 	options = !lto
-	source = https://github.com/MCB-SMART-BOY/mcb/releases/download/v0.9.0/mcb-0.9.0-source.tar.gz
-	sha256sums = fd70f7845800ba07a7e8b3ed407adbce6bfbb04a3949da99f58ae564d72ae8d6
+	source = https://github.com/MCB-SMART-BOY/mcb/releases/download/v0.10.0/mcb-0.10.0-source.tar.gz
+	sha256sums = 34c80afd9c084cf411ad6e04e65b85776fd38b6ea915c995442e729d252d8df2
 
 pkgname = mcb
