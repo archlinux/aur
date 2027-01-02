@@ -3,16 +3,16 @@
 pkgname=perl-text-jscalendar
 _dist=Text-JSCalendar
 pkgver=0.13
-pkgrel=3
+pkgrel=4
 pkgdesc='convert between iCalendar and JSCalendar'
 license=('Artistic-1.0-Perl OR GPL-1.0-or-later')
 
 url="https://metacpan.org/dist/$_dist"
 _author=BRONG
 source=("$pkgname-$pkgver.tar.gz::https://cpan.metacpan.org/authors/id/${_author:0:1}/${_author:0:2}/$_author/$_dist-$pkgver.tar.gz"
-        JSON_BACKEND.patch)
+        patches.patch)
 sha256sums=('e3a9731e698194d8ce1d7a4b62507eae86d7231c69817b671003f113d6190c2f'
-            'fff85041371fb3c6aa67e0984ed204b864d169e5eeed3b78a80160247b12d6a3')
+            'b78668add7af62b25b0999221953b6ec87ef01ffcb0218f2b99f03f5625ed546')
 
 arch=(any)
 depends=(
@@ -32,7 +32,7 @@ options=('!emptydirs')
 
 prepare() {
   cd "$srcdir/$_dist-$pkgver"
-  patch -Np1 -i ../JSON_BACKEND.patch
+  patch -Np1 -i ../patches.patch
 }
 
 build() {

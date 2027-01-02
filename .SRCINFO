@@ -1,7 +1,7 @@
 pkgbase = perl-text-jscalendar
 	pkgdesc = convert between iCalendar and JSCalendar
 	pkgver = 0.13
-	pkgrel = 3
+	pkgrel = 4
 	url = https://metacpan.org/dist/Text-JSCalendar
 	arch = any
 	license = Artistic-1.0-Perl OR GPL-1.0-or-later
@@ -18,8 +18,8 @@ pkgbase = perl-text-jscalendar
 	depends = perl-mime-types
 	options = !emptydirs
 	source = perl-text-jscalendar-0.13.tar.gz::https://cpan.metacpan.org/authors/id/B/BR/BRONG/Text-JSCalendar-0.13.tar.gz
-	source = JSON_BACKEND.patch
+	source = patches.patch
 	sha256sums = e3a9731e698194d8ce1d7a4b62507eae86d7231c69817b671003f113d6190c2f
-	sha256sums = fff85041371fb3c6aa67e0984ed204b864d169e5eeed3b78a80160247b12d6a3
+	sha256sums = b78668add7af62b25b0999221953b6ec87ef01ffcb0218f2b99f03f5625ed546
 
 pkgname = perl-text-jscalendar
