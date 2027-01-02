@@ -4,12 +4,12 @@
 
 pkgname=vectorfrost-cursors
 pkgver=1.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Xcursor theme in eight sizes with animated wait and progress indicators'
 arch=('any')
 url='https://github.com/obriante/VectorFrost-Cursors'
 license=('GPL-3.0-or-later')
-depends=('adwaita-icon-theme')
+depends=('adwaita-cursors')
 makedepends=('python-cairo')
 checkdepends=('libxcursor')
 optdepends=('vectorfrost-gtk-theme: matching GTK 3 and GTK 4 application styles'
