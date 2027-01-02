@@ -1,7 +1,7 @@
 # Maintainer: MegalithOfficial
 
 pkgname='lettuceai-bin'
-pkgver='3.0.3'
+pkgver='3.0.4'
 pkgrel=1
 pkgdesc='AI character chat and roleplay (CPU and Vulkan, prebuilt binary)'
 arch=('x86_64')
@@ -9,11 +9,11 @@ url='https://www.lettuceai.app'
 license=('AGPL-3.0-only')
 depends=('glibc>=2.39' 'gcc-libs' 'gtk3' 'webkit2gtk-4.1' 'libsoup3' 'gst-plugins-base' 'gst-plugins-good' 'dbus' 'alsa-lib' 'wayland' 'libx11' 'xdg-utils' 'vulkan-icd-loader')
 optdepends=('xdg-desktop-portal: file dialogs (requires a desktop portal backend)' 'gnome-keyring: system keyring for API keys' 'gst-libav: playback of AAC audio' 'vulkan-driver: GPU acceleration for local models')
-provides=('lettuceai=3.0.3')
+provides=('lettuceai=3.0.4')
 conflicts=('lettuceai' 'lettuceai-cuda-bin' 'lettuceai-vulkan-bin')
 options=('!strip' '!debug')
-source=('LettuceAI_3.0.3_linux-x64.deb::https://github.com/LettuceAI/app/releases/download/v3.0.3/LettuceAI_3.0.3_linux-x64.deb')
-sha256sums=('5a8e96827c1ee9b7af636b18de3b5289a66c97eaab3d7b3b52d2ce8f46421163')
+source=('LettuceAI_3.0.4_linux-x64.deb::https://github.com/LettuceAI/app/releases/download/v3.0.4/LettuceAI_3.0.4_linux-x64.deb')
+sha256sums=('dc817389b13833436ed81eeadbd9ce615886ad082d1cf4c8d271413ff0a878eb')
 
 _appname='lettuceai'
 
