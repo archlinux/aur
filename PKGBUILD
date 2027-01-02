@@ -1,6 +1,6 @@
 pkgname=python-chibi-command
 _pyname=chibi_command
-pkgver=2.10.1
+pkgver=2.10.2
 pkgrel=1
 pkgdesc="run terminal commands"
 arch=('any')
@@ -10,7 +10,7 @@ groups=()
 depends=("python-chibi" "python-chibi-hybrid" "python-chibi-atlas" "python-chibi-requests")
 makedepends=("python-setuptools")
 source=("https://files.pythonhosted.org/packages/source/${_pyname::1}/${_pyname//-/_}/${_pyname//-/_}-$pkgver.tar.gz")
-sha256sums=('e636a7d240f555e58220002fe5c4bcdaa3b620f94417b7b5b59bc3e5aed6c4d7')
+sha256sums=('519d894ea8e8f723ba065aa83742c886f93cc96f964b0fcc63812d222611d716')
 
 build() {
 	cd "$_pyname-$pkgver"
