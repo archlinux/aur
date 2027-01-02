@@ -4,7 +4,7 @@
 # Contributor: Nick B <Shirakawasuna at gmail _dot_com>
 
 pkgname=sonic-partition-manager
-pkgver=26.08.2
+pkgver=26.12.0
 pkgrel=1
 pkgdesc='A SonicDE utility that allows you to manage disks, partitions, and file systems'
 arch=('x86_64')
@@ -12,7 +12,6 @@ url='https://github.com/Sonic-DE/sonic-partition-manager'
 license=('GPL-2.0-or-later')
 depends=(
 	'glibc'
-	'kpmcore'
 	'libstdc++'
 	'qt6-base'
 	'sonic-frameworks-color-scheme'
@@ -26,6 +25,7 @@ depends=(
 	'sonic-frameworks-widgets-addons'
 	'sonic-frameworks-windowsystem'
 	'sonic-frameworks-xml-gui'
+	'sonic-partition-manager-core'
 	'sonic-polkit'
 )
 makedepends=(
@@ -39,7 +39,7 @@ groups=(
 	'sonicde-system'
 )
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('bd342fdf5277b91160f297242eb1eb3bdfbfafe04cc2450f7c9f91ad9bd1c100')
+sha256sums=('be12ac93ce77f22e99eb4b50b4c7be94ef6c54067ff0bea6bcc44716c0553271')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
