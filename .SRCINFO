@@ -1,6 +1,6 @@
 pkgbase = sonic-daemon
 	pkgdesc = Extensible daemon for providing system level services
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-daemon
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = sonic-daemon
 	depends = sonic-frameworks-settings
 	provides = kded
 	conflicts = kded
-	source = sonic-daemon-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-daemon/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = b07d040a538fc95c470e9f905b393b8f56897887f70e79892b6735a2f7732303
+	source = sonic-daemon-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-daemon/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = d24b9fbce021239370ac326720cb4a957065f6f10d8c0da23153431b45793d8b
 
 pkgname = sonic-daemon
