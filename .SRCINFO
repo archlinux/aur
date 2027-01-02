@@ -1,6 +1,6 @@
 pkgbase = opensourcetree-git
 	pkgdesc = SourceTree-inspired Git GUI built with PyQt6
-	pkgver = 1.2.33.r0.ga3d2d0c
+	pkgver = 1.2.34.r0.gd4cc0d0
 	pkgrel = 1
 	url = https://github.com/Lucia7Lunadottir/OpenSourceTree
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = opensourcetree-git
 	depends = python-numpy
 	depends = python-pygments
 	depends = git
-	optdepends = equestria-qt-kit: Equestria OS themes
+	optdepends = equestria-qt-kit>=1.13: Equestria OS themes
 	optdepends = git-lfs: Git Large File Storage support
 	optdepends = konsole: for interactive SSH authentication in terminal
 	optdepends = xterm: alternative terminal for SSH auth
