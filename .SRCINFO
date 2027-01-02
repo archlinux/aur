@@ -1,6 +1,6 @@
 pkgbase = update-notifier-qt
 	pkgdesc = Qt-based update notifier tray for Arch Linux
-	pkgver = 26.11
+	pkgver = 27.01
 	pkgrel = 1
 	url = https://github.com/AdrianTM/update-notifier-qt
 	install = update-notifier-qt.install
@@ -14,7 +14,7 @@ pkgbase = update-notifier-qt
 	depends = dbus
 	depends = polkit
 	depends = pacman
-	source = https://github.com/AdrianTM/update-notifier-qt/archive/refs/tags/26.11.tar.gz
-	sha256sums = 972a8c0e0be3361bc3ac6138a87305ca53c960aaeca2e0841e8c980e8d5992d7
+	source = https://github.com/AdrianTM/update-notifier-qt/archive/refs/tags/27.01.tar.gz
+	sha256sums = 3c4aacbd6c0d189fe4c2360f5df49179e081f8a99aa60e93306a6616689999de
 
 pkgname = update-notifier-qt

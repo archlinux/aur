@@ -23,7 +23,7 @@
 # committed to the OBS package next to this file as well.
 
 pkgname=update-notifier-qt
-pkgver=26.11
+pkgver=27.01
 pkgrel=1
 pkgdesc="Qt-based update notifier tray for Arch Linux"
 arch=("x86_64")
@@ -32,18 +32,16 @@ license=("GPL")
 depends=("qt6-base" "qt6-svg" "dbus" "polkit" "pacman")
 makedepends=("cmake" "ninja" "qt6-tools")
 install=update-notifier-qt.install
-source=("https://github.com/AdrianTM/update-notifier-qt/archive/refs/tags/26.11.tar.gz")
-sha256sums=('972a8c0e0be3361bc3ac6138a87305ca53c960aaeca2e0841e8c980e8d5992d7')
+source=("https://github.com/AdrianTM/update-notifier-qt/archive/refs/tags/27.01.tar.gz")
+sha256sums=('3c4aacbd6c0d189fe4c2360f5df49179e081f8a99aa60e93306a6616689999de')
 
 # tar_scm unpacks to <repository>-<versionformat>; both are fixed here.
-_srcdir="update-notifier-qt-26.11"
+_srcdir="update-notifier-qt-27.01"
 
 build() {
     cd "${srcdir}/${_srcdir}"
 
-    # -DAPP_VERSION is not optional: without it CMakeLists.txt scrapes pkgver
-    # and pkgrel out of the repository-root PKGBUILD, which tracks nothing and
-    # is stale, and falls back to "unknown" if that file ever goes away.
+    # Use this package's version even if the source archive has a different root recipe.
     cmake -G Ninja \
         -B build \
         -DCMAKE_BUILD_TYPE=Release \
