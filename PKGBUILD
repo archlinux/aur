@@ -7,7 +7,7 @@
 # release and nothing can drift from one.
 
 pkgname=dogdns
-pkgver=0.10.2
+pkgver=0.10.10
 pkgrel=1
 pkgdesc="Command-line DNS client with colourful output, DoT, DoH and JSON"
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ provides=('dog')
 conflicts=('dog')
 # The GitHub tag tarball unpacks to dog-$pkgver/ (the repository is `dog`, the package `dogdns`).
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9b5c75b20a69c35ad91d21bd418f0b5e597978d8deffa37cc80c7db78e0f7224')
+sha256sums=('e60d09bb00a5c57e9e83e8498954c20d76cac8ce4bd73870ba8b163c419e82e2')
 
 prepare() {
   cd "dog-$pkgver"
