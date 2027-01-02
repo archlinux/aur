@@ -12,8 +12,10 @@ post_install() {
 ==> Activate in Antigravity (CLI, App, and IDE extensions):
 ==>   agy plugin install /usr/share/agy-recursive-delegate
 ==>
-==> Optional Linux CDP browser launcher (Chrome, Chromium, Brave, Edge):
-==>   /usr/share/agy-recursive-delegate/skills/recursive-delegate/scripts/launch-cdp-browser.sh
+==> Optional scripts under /usr/share/agy-recursive-delegate/skills/recursive-delegate/scripts/:
+==>   pack-patch-prompt.sh   (build .agy/outbox/<slug>.prompt.md bundles)
+==>   apply-inbox-patch.sh   (apply & verify .agy/inbox/<slug>.patch in a worktree)
+==>   launch-cdp-browser.sh  (Linux CDP browser launcher: Chrome, Chromium, Brave, Edge)
 EOF
 }
 
