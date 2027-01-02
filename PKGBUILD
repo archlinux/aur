@@ -1,7 +1,7 @@
 # Maintainer: Srinivasan Rangarajan <srinivasanr at gmail dot com>
 pkgname=raea-bin
 _pkgname=raea
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="Render Anything Engine: videos, motion graphics, 3D and games as React and TypeScript, rendered on your GPU"
 arch=('x86_64')
@@ -32,7 +32,7 @@ options=('!strip' '!debug')
 install=$pkgname.install
 source=("$_pkgname-$pkgver-linux-x86_64.tar.gz::https://github.com/shinyobjectz/raea/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/shinyobjectz/raea/v$pkgver/LICENSE")
-sha256sums=('07b111971ae84d7d84d582ee4151ce9af5fd464a2b5a16fca110f71d67d8ab10'
+sha256sums=('2cd9bc0cc974491382166604ae4b25c9b62260a0812c28dd0a64db41651d8b99'
             'fe3ce8198545420f93b83a2fd02e6fff4a4414ffcb2309df50878adf39d1c392')
 
 package() {
