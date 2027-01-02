@@ -1,6 +1,6 @@
 pkgbase = gr-framework
 	pkgdesc = A universal framework for cross-platform visualization applications.
-	pkgver = 0.73.31
+	pkgver = 0.73.32
 	pkgrel = 1
 	url = https://gr-framework.org
 	arch = i686
@@ -27,7 +27,7 @@ pkgbase = gr-framework
 	depends = qt5-base
 	depends = zlib
 	optdepends = ffmpeg: video support
-	source = https://github.com/sciapp/gr/archive/v0.73.31.tar.gz
-	sha256sums = 98d04a6ae98798921685fa2dfe7c480d31d122df586de52a675f46d1c2d25ed5
+	source = https://github.com/sciapp/gr/archive/v0.73.32.tar.gz
+	sha256sums = 850013826707c37b30c4a0dcfe3bfbfb51cbf9e74a8b7da00bdaa02f330ba4f7
 
 pkgname = gr-framework
