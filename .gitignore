@@ -1,10 +1,11 @@
-*.deb
-*.pkg.tar.*
-*.log
-src/
-pkg/
-
-# nvchecker local version records (not committed)
-oldver.json
-newver.json
-oldver.json~
+# Only package sources belong in this repository
+*
+!/.gitignore
+!/.nvchecker.toml
+!/.SRCINFO
+!/LICENSE
+!/LICENSE-command-code
+!/LICENSES/
+!/LICENSES/*
+!/PKGBUILD
+!/REUSE.toml
