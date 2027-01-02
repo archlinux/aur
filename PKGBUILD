@@ -2,7 +2,7 @@
 
 _pkgname="flutter"
 pkgname="$_pkgname-bin"
-pkgver=3.50.3
+pkgver=3.50.4
 pkgrel=1
 pkgdesc="Cross platform widget toolkit for Dart (monolithic)"
 arch=("x86_64")
@@ -62,7 +62,7 @@ source=(
   'flutter_init.sh'
 )
 md5sums=(
-  'f2bd33dbaededbafd28f3477cce69b18' # upstream uses md5
+  '3a0596afdf7af040e491253cade95709' # upstream uses md5
   '75c0438c0f4e07993ab1f0e3e5e54c72'
 )
 
