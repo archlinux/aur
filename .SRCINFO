@@ -1,6 +1,6 @@
 pkgbase = whatly-bin
 	pkgdesc = Feature-rich WhatsApp Web desktop client based on Qt WebEngine (prebuilt)
-	pkgver = 7.9.3
+	pkgver = 7.9.4
 	pkgrel = 1
 	url = https://github.com/shakaran/whatly
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = whatly-bin
 	conflicts = whatly
 	conflicts = whatly-git
 	options = !strip
-	source = Whatly-7.9.3-x86_64.AppImage::https://github.com/shakaran/whatly/releases/download/v7.9.3/Whatly-7.9.3-x86_64.AppImage
-	sha256sums = 6eef806e96a4b6bdb2be065aa3761447a4d53a3883441a474d4873380e35562a
+	source = Whatly-7.9.4-x86_64.AppImage::https://github.com/shakaran/whatly/releases/download/v7.9.4/Whatly-7.9.4-x86_64.AppImage
+	sha256sums = 953cf7401c54465c671773ff268992e6fd2158a3e157ceed6e52f12f4f71a172
 
 pkgname = whatly-bin
