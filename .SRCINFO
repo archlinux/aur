@@ -1,6 +1,6 @@
 pkgbase = chimera-tas
 	pkgdesc = Modular frontend for creating tool-assisted speedruns (TAS)
-	pkgver = 20261231
+	pkgver = 20270102
 	pkgrel = 1
 	url = https://github.com/ToolAssisted-run/chimera
 	install = chimera-tas.install
@@ -26,7 +26,7 @@ pkgbase = chimera-tas
 	depends = zstd
 	optdepends = ffmpeg: Encode Video (File > Encode Video)
 	optdepends = libusb: more gamepads, such as the GameCube adapter
-	source = chimera::git+https://github.com/ToolAssisted-run/chimera.git#tag=nightly-2026-12-31
+	source = chimera::git+https://github.com/ToolAssisted-run/chimera.git#tag=nightly-2027-01-02
 	source = chimera-minibox::git+https://github.com/ToolAssisted-run/chimera-common-minibox.git
 	source = chimera-tas.sh
 	source = chimera-tas.desktop

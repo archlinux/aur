@@ -1,8 +1,8 @@
 # Maintainer: PASRC <pasrc at proton dot me>
 
 pkgname=chimera-tas
-_tag=nightly-2026-12-31
-pkgver=20261231
+_tag=nightly-2027-01-02
+pkgver=20270102
 pkgrel=1
 pkgdesc="Modular frontend for creating tool-assisted speedruns (TAS)"
 arch=('x86_64' 'aarch64')
