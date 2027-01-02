@@ -1,0 +1,6 @@
+# Reports the upstream version, YYYY.MM.DD-<commit>. In the PKGBUILD this is
+# pkgver=YYYY.MM.DD.<n>.<commit>, where n counts the releases of that date.
+[cursor-cli]
+source = "regex"
+url = "https://cursor.com/install"
+regex = 'downloads\.cursor\.com/lab/(\d{4}\.\d{2}\.\d{2}-[0-9a-f]+)'

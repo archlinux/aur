@@ -5,12 +5,9 @@ version = 1
 path = [
     "PKGBUILD",
     ".SRCINFO",
-    "update-pkgver.sh",
-    "cursor-cli.install",
     "LICENSE",
     "REUSE.toml",
-    "auto-update-block.patch",
-    "nvchecker.toml",
+    ".nvchecker.toml",
     ".gitignore",
 ]
 SPDX-FileCopyrightText = [
@@ -22,5 +19,7 @@ SPDX-License-Identifier = "0BSD"
 # Upstream Cursor Terms of Service, redistributed as the installed license.
 [[annotations]]
 path = "Cursor-TOS"
+# The text has a "Copyright complaints" clause that is not a copyright notice
+precedence = "override"
 SPDX-FileCopyrightText = "Anysphere, Inc."
 SPDX-License-Identifier = "LicenseRef-Cursor"
