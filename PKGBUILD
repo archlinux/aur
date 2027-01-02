@@ -1,7 +1,7 @@
 # Maintainer: pika02 <pikakolendo02 at gmail dot com>
 
 pkgname=codebabby-cn-bin
-pkgver=5.2.0.26
+pkgver=5.2.0.27
 pkgrel=1
 pkgdesc='CodeBabby CN standalone desktop panel for WorkBuddy Code CN (Linux DEB repack)'
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ noextract=("CodeBabby-CN_${pkgver}_amd64.deb" "CodeBabby-CN_${pkgver}_arm64.deb"
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("CodeBabby-CN_${pkgver}_amd64.deb::${_dl}/CodeBabby-CN_${pkgver}_amd64.deb")
 source_aarch64=("CodeBabby-CN_${pkgver}_arm64.deb::${_dl}/CodeBabby-CN_${pkgver}_arm64.deb")
-sha256sums_x86_64=('0fcbc06185fe8171af7d433bdfcb638d6f0fa393d3552421a5ca75cbc61bd2ec')
-sha256sums_aarch64=('c108f3571de134ad140218ce66e4b8385e66e559d4d65e14b746e8b19e816c16')
+sha256sums_x86_64=('46aad494e2303a5e4d0093974cf6f8fbe57a8fa5cc140c1764b07e88dceda48a')
+sha256sums_aarch64=('568d0547e1230e36a7945b69074606c2148c708b79dc49404a2b4a88af9676f9')
 
 package() {
   local _deb
