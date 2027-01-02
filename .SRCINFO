@@ -1,6 +1,6 @@
 pkgbase = marklite
 	pkgdesc = A lightweight Markdown viewer and editor for Linux
-	pkgver = 1.6.0
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://gitlab.com/mchilson/marklite
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = marklite
 	makedepends = ninja
 	makedepends = pkgconf
 	depends = gtk3
-	source = marklite-1.6.0.tar.gz::https://gitlab.com/mchilson/marklite/-/archive/4172ecea5222b2d6098781144729b9865dcbdd27/marklite-4172ecea5222b2d6098781144729b9865dcbdd27.tar.gz
+	source = marklite-1.7.0.tar.gz::https://gitlab.com/mchilson/marklite/-/archive/b5e6e253cc95897fba2cfbc3490c78d6ea552715/marklite-b5e6e253cc95897fba2cfbc3490c78d6ea552715.tar.gz
 	source = marklite.desktop
-	b2sums = 64917756a7334555eb5bd0dc85f14cb5f2f823875e6e9ecabf0b4f33d6463216660a8b2238cf2f6aa26b9944c37415d8923dd9ad704c53d0d77c1ff445105cee
+	b2sums = 5efa946d682a444c0f96ac880b04aa5b73e03eb4390fffbee56e49a4994efac42bb6d4f2ac517443a9e9084e060be11496edf229b64c955c4fe2c635bc0167bb
 	b2sums = 55f9fe3888754e9408fe23ce088cf7237112ea22b7234e60ac6c61ccee773c19fb14da7465a45562bf23cb326d514f9b2251cd601211dba87160b75fb00ce7b9
 
 pkgname = marklite
