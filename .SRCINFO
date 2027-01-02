@@ -1,0 +1,15 @@
+pkgbase = ttf-maplemono-nl-vf
+	pkgdesc = Maple Mono NL monospace font (round corners, no ligatures, variable)
+	pkgver = 8.1
+	pkgrel = 1
+	url = https://github.com/subframe7536/maple-font
+	arch = any
+	license = OFL-1.1
+	conflicts = ttf-maplemono-nl
+	noextract = ttf-maplemono-nl-vf-8.1-1.zip
+	options = !strip
+	options = !debug
+	source = ttf-maplemono-nl-vf-8.1-1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMonoNL-VF.zip
+	b2sums = cb15a341483275a75da70ab5dc49cf4ad93886917a294c9cabb4974f3a93b82fc4f4b8ffad46cedd66ae618a8a45c330cc1450bdf27032000b9442650d40328d
+
+pkgname = ttf-maplemono-nl-vf
