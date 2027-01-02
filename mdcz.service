@@ -4,6 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
+StateDirectory=mdcz
 Type=simple
 User=mdcz
 WorkingDirectory=/usr/lib/mdcz/server

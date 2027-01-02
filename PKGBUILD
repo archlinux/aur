@@ -3,7 +3,7 @@
 _reponame=mdcz
 pkgname="${_reponame}-server"
 pkgver=0.25.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Media metadata scraper (server)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ShotHeadman/${_reponame}"
