@@ -15,7 +15,6 @@ license=('BSD-3-Clause')
 depends=(
   aquamarine-git
   cairo
-  gcc-libs
   glib2
   glibc
   glslang
@@ -30,8 +29,10 @@ depends=(
   libcanberra
   libdisplay-info
   libdrm
+  libgcc
   libglvnd
   libinput
+  libstdc++
   libx11
   libxcb
   libxcomposite
