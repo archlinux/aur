@@ -1,6 +1,6 @@
 pkgbase = hyprlang-git
 	pkgdesc = The official implementation library for the hypr config language
-	pkgver = 0.6.8.r7.g0901175
+	pkgver = 0.6.8.r19.g2af8432
 	pkgrel = 1
 	url = https://github.com/hyprwm/hyprlang
 	arch = x86_64
@@ -10,9 +10,10 @@ pkgbase = hyprlang-git
 	makedepends = git
 	makedepends = ninja
 	makedepends = pixman
-	depends = gcc-libs
 	depends = glibc
 	depends = hyprutils-git
+	depends = libgcc
+	depends = libstdc++
 	provides = hyprlang=0.6.8
 	provides = libhyprlang.so
 	conflicts = hyprlang

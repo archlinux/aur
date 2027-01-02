@@ -3,7 +3,7 @@
 
 _pkgname="hyprlang"
 pkgname="$_pkgname-git"
-pkgver=0.6.8.r7.g0901175
+pkgver=0.6.8.r19.g2af8432
 pkgrel=1
 pkgdesc="The official implementation library for the hypr config language"
 arch=('x86_64' 'aarch64')
@@ -11,9 +11,10 @@ url="https://github.com/hyprwm/hyprlang"
 license=('LGPL-3.0-or-later')
 
 depends=(
-  gcc-libs
   glibc
   hyprutils-git
+  libgcc
+  libstdc++
 )
 makedepends=(
   cmake
