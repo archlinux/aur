@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=stable-diffusion.cpp-cuda-bin
-pkgver=1352.400a530
+pkgver=1355.0f73299
 pkgrel=1
 pkgdesc='Stable Diffusion in pure C/C++ with bundled NVIDIA CUDA 12 runtime'
 arch=('x86_64')
@@ -19,7 +19,7 @@ options=('!strip' '!debug')
 _release="master-${pkgver/./-}"
 _commit="${pkgver#*.}"
 source_x86_64=("${url}/releases/download/${_release}/sd-master-${_commit}-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip")
-sha256sums_x86_64=('371de58a09cde25469771796e8d7fdd49d81d902bd8c722ec7bf110aa2abb4ef')
+sha256sums_x86_64=('1f36a2b66b132980592e466e4c4e16ddf8f2bd71effbb837b8c488bc26847588')
 
 package() {
 	# Keep binaries and bundled CUDA 12 / ggml / libgomp libraries together for $ORIGIN RPATHs.
