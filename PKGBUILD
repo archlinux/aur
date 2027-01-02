@@ -2,7 +2,7 @@
 
 pkgname=osert-suite-bin
 _name=osert-suite
-pkgver=20270101.200156
+pkgver=20270102.103200
 pkgrel=1
 pkgdesc='Intercepting proxy and web app security testing suite'
 arch=('x86_64' 'aarch64')
@@ -67,8 +67,8 @@ source=('osert-suite.desktop')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/${_tag}/osert-suite-linux-x64.appimage")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/${_tag}/osert-suite-linux-arm64.appimage")
 sha256sums=('b818c0a678b592a386cd986b34ce540ea1d7b0ea0c09eb2a7313b8785100796f')
-sha256sums_x86_64=('85b2a45d0400ce8b370fa660bd234e54ebb7c68d207f07276e97423c2fd60040')
-sha256sums_aarch64=('765a6e4a086f62eac47a85838210b8f2be27c81eeadc3524e02d6139089eff2b')
+sha256sums_x86_64=('fc709df1b527bbb7f0b3f503406041b476ce383ac93ba6101514e76409c11b05')
+sha256sums_aarch64=('a693e004477298ada22587c4ec3b8abe0cb4495e725f3efb65580e318fbab41e')
 
 prepare() {
   cd "${srcdir}"
