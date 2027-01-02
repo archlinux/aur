@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ach
 	pkgdesc = Acholi language pack for Firefox Nightly
-	pkgver = 164.0a1.20270101.095048
+	pkgver = 164.0a1.20270101.213945
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ach
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ach-164.0a1.20270101.095048.xpi
-	source = firefox-nightly-i18n-ach-164.0a1.20270101.095048.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ach.langpack.xpi
-	sha256sums = c1f5b1449e81af05de529ac1d3a6240b505053f7a9eef44acd7bad7cf83ffdb8
+	noextract = firefox-nightly-i18n-ach-164.0a1.20270101.213945.xpi
+	source = firefox-nightly-i18n-ach-164.0a1.20270101.213945.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ach.langpack.xpi
+	sha256sums = f19fdc7fb5bb0f7a70b26c1b0070d8e6068ca94838aabecadce3491259ae7707
 
 pkgname = firefox-nightly-i18n-ach
