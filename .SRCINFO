@@ -12,5 +12,6 @@ pkgbase = camofox-browser-bin
 	source = camofox-browser-bin-1.21.0.tgz::https://registry.npmjs.org/@askjo/camofox-browser/-/camofox-browser-1.21.0.tgz
 	source = camoufox-158.0.1-beta.41-lin.x86_64.zip::https://github.com/jo-inc/camofox-browser/releases/download/camoufox-backup-428447379/camoufox-158.0.1-beta.41-lin.x86_64.zip
 	sha256sums = SKIP
+	sha256sums = 3f2eb1d0451fa58e45e43e55f5e6181565069791ae60c0574f0ceb1f01341c33
 
 pkgname = camofox-browser-bin
