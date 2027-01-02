@@ -1,0 +1,14 @@
+pkgbase = thunar-disk-usage-plugin
+	pkgdesc = Show what takes up the space in a folder as a ring chart in Thunar
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://docs.xfce.org/xfce/thunar/thunar-disk-usage-plugin
+	arch = x86_64
+	groups = xfce4-goodies
+	license = GPL-2.0-or-later
+	makedepends = meson
+	depends = thunar
+	source = https://archive.xfce.org/src/thunar-plugins/thunar-disk-usage-plugin/0.1/thunar-disk-usage-plugin-0.1.0.tar.xz
+	sha256sums = 757d8b500f46cf8fcf5ea7031119838d28942e1d14dff569b09064eebd58296c
+
+pkgname = thunar-disk-usage-plugin
