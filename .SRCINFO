@@ -1,17 +1,17 @@
 pkgbase = mcb-todo
 	pkgdesc = Local task storage and planning for mcb
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/MCB-SMART-BOY/mcb-todo
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
-	depends = mcb=0.9.0
+	depends = mcb=0.10.0
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = https://github.com/MCB-SMART-BOY/mcb-todo/releases/download/v0.8.0/mcb-todo-0.8.0-source.tar.gz
-	sha256sums = 1f8b9dcc4dda47ec0d5db15a9b95aa30b9c6f6537feaf539271509e8bf94decd
+	source = https://github.com/MCB-SMART-BOY/mcb-todo/releases/download/v0.9.0/mcb-todo-0.9.0-source.tar.gz
+	sha256sums = 0ef2e237f937429609de7fff89f252ffb3dc57b4f00a156aa34e425b05c76ecc
 
 pkgname = mcb-todo
