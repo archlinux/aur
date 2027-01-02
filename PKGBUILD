@@ -1,12 +1,12 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
-_srcdir=MeoUI-ccffbb68ef57b1ab0ab31f18e9b744fe8ca43d4d
+_srcdir=MeoUI-9d7503d9aef6e477f25b876de220f004e08bd838
 pkgname=meoui-qml-beta
-pkgver=1.0.4beta14
+pkgver=1.0.4beta15
 pkgrel=1
 pkgdesc="MeoUI Qt Quick Material Design 3 component library (Beta channel)"
 arch=('x86_64')
 conflicts=('meoui-qml')
-provides=('meoui-qml=1.0.4beta14')
+provides=('meoui-qml=1.0.4beta15')
 url='https://github.com/QwQdoge/MeoUI'
 license=('MIT' 'Apache-2.0' 'OFL-1.1')
 depends=('qt6-declarative' 'hicolor-icon-theme')
@@ -14,12 +14,12 @@ makedepends=('cmake' 'ninja' 'qt6-tools' 'qt6-shadertools')
 # The reviewed minimal train does not publish implicit split debug packages.
 # MeoKDE's application style links the exported meoui_tokens CMake target.
 options=('!debug' 'staticlibs')
-source=('MeoUI-ccffbb68ef57b1ab0ab31f18e9b744fe8ca43d4d.tar.gz::https://codeload.github.com/QwQdoge/MeoUI/tar.gz/ccffbb68ef57b1ab0ab31f18e9b744fe8ca43d4d'
+source=('MeoUI-9d7503d9aef6e477f25b876de220f004e08bd838.tar.gz::https://codeload.github.com/QwQdoge/MeoUI/tar.gz/9d7503d9aef6e477f25b876de220f004e08bd838'
         'Apache-2.0.txt'
         'DankMaterialShell-MIT.txt'
         'OFL-Comfortaa.txt'
         'OFL-Roboto.txt')
-sha256sums=('a771ae89a8f31088abcee99c676e202f512866b703f94e2afb8868b7eda71db4'
+sha256sums=('da093e8f34c2bd38be91e4f2cda14016dd7dc1b5d1807a59f7640703a212e7ea'
             'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
             '4cee96286c5b7da9763a4694868bb1853b33bb1558821e0c609ad2eabd426bfa'
             '25bddd6b7f7e5973b6ada98fd6c9b9f01d947948a935e5f80480eda24ddcd515'
