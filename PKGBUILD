@@ -2,7 +2,7 @@
 
 pkgname=vulcanium
 pkgver=160.0.8195.44
-pkgrel=1
+pkgrel=2
 _launcher_ver=8
 _manual_clone=0
 _system_clang=0
@@ -490,6 +490,9 @@ build() {
       cargo build --frozen --release -p cc_bindings_from_rs --bin cc_bindings_from_rs
       install -Dm755 -t "$srcdir/chromium-$pkgver/third_party/rust-toolchain/crubit/bin/" target/release/cc_bindings_from_rs
     )
+  fi
+  if [[ -n ${VULCANIUM_TELEMETRY_SECRET:-} ]]; then
+    _flags+=("vulcanium_telemetry_secret=\"${VULCANIUM_TELEMETRY_SECRET}\"")
   fi
   gn gen out/Release --args="${_flags[*]}"
   ninja -j6 -C out/Release chrome chrome_sandbox chromedriver.unstripped
