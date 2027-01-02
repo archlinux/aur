@@ -1,0 +1,26 @@
+pkgbase = tslens
+	pkgdesc = MPEG transport stream (DVB) analyzer: TR 101 290, bitrates, PSI/SI, PCR, teletext, DAB, SRT, RIST
+	pkgver = 0.9
+	pkgrel = 1
+	url = https://github.com/br-online/tslens
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = qt6-tools
+	depends = faad2
+	depends = ffmpeg
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libdvbcsa
+	depends = libgcc
+	depends = librist
+	depends = libstdc++
+	depends = qt6-base
+	depends = qt6-multimedia
+	depends = qt6-translations
+	depends = srt
+	source = tslens-0.9.tar.gz::https://github.com/br-online/tslens/archive/refs/tags/v0.9.tar.gz
+	sha256sums = 7ae25df9887b37a96020e0d6189b9f243931bfac7c30551e577f93d4c7364255
+
+pkgname = tslens
