@@ -16,9 +16,9 @@ _dr_libs_tag=da35f9d6c7374a95353fd1df1d394d44ab66cf01
 
 pkgname=2s2h
 pkgver=5.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="An unofficial port of The Legend of Zelda: Majora's Mask"
-arch=("x86_64" "i686" "armv7h" "aarch64")
+arch=("x86_64" "aarch64")
 url="https://github.com/HarbourMasters/${_reponame}"
 license=(CC0-1.0)
 depends=(
@@ -59,7 +59,10 @@ source=(
 	"dr_libs-${_dr_libs_tag}.tar.gz::https://github.com/mackron/dr_libs/archive/${_dr_libs_tag}.tar.gz"
 )
 sha256sums=(
-	SKIP{,,,}
+	41bdfcbd317a4974395ed0cc64496e8616689fdb702201ec6d2db141e0c6593b
+	24323b1eee183c8276141fc488bfa46698a5a2c5b10abc26567d5cc9eb10f331
+	e786127cc2decab88ee65b4e273a9fecc339995d01ce9d74001b334dd24df09e
+	75e2e08a069751af461acbf6ac932234a5bc4a5584f1ba1fedd3d396c5550536
 	466fdef9b18de15f0bb6e288e3d00ffa3d82200ec458ce5e4f724a161d9528a5
 	414ebf1bdd220f3c8bc9eb93c063bb30238b45b2cd6e403d6415e5b71d0c3a40
 	c54b15a689e6a1f32c75e2ec23afa442e3e0e37e894b73c1974d08679b20dd5c
@@ -69,7 +72,6 @@ sha256sums=(
 	7339f8a4729d5339ad6df61ba11937f8d5d163ba5a49edf5fdf3d8717b73d1a9
 	2704d347f480ca1bc92233fb01747e4550cc8031735b6ea62ca9990ebb8851ae
 )
-
 prepare() {
 	cd "${_reponame}"
 
@@ -109,6 +111,8 @@ build() {
 		-G Ninja
 		-W no-author
 		-D CMAKE_BUILD_TYPE=None
+		-D CMAKE_C_FLAGS_NONE="-DNDEBUG"
+		-D CMAKE_CXX_FLAGS_NONE="-DNDEBUG"
 		-D CMAKE_INSTALL_PREFIX=/opt/2s2h
 		-D FETCHCONTENT_FULLY_DISCONNECTED=ON
 		-D FETCHCONTENT_SOURCE_DIR_IMGUI="${srcdir}/imgui-${_imgui_tag:1}"
