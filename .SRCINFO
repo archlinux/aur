@@ -1,6 +1,6 @@
 pkgbase = blockcell-bin
 	pkgdesc = Self-evolving AI agent
-	pkgver = 0.1.7
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/blockcell-labs/blockcell
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = blockcell-bin
 	provides = blockcell
 	conflicts = blockcell
 	options = !debug
-	source_x86_64 = blockcell-bin-0.1.7-x86_64.tar.gz::https://github.com/blockcell-labs/blockcell/releases/download/v0.1.7/blockcell-v0.1.7-linux-amd64.tar.gz
-	sha256sums_x86_64 = 8a00098f3ca54f329de652e5015663221aec5f5e35d1f8b13ca6509511c7f48b
+	source_x86_64 = blockcell-bin-0.2.2-x86_64.tar.gz::https://github.com/blockcell-labs/blockcell/releases/download/v0.2.2/blockcell-v0.2.2-linux-amd64.tar.gz
+	sha256sums_x86_64 = e0bcc87e36b61e80a25669d38ad7c82868a3e19bcfc0db1e569f93cc77fb5d37
 
 pkgname = blockcell-bin
