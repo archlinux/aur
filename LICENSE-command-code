@@ -1,24 +1,25 @@
 Terms & Conditions
 
-Last updated: May 13 2026
+Last updated: December 3 2026
 
 Introduction
 
-These Terms of Service ("Terms") and our Privacy Policy, constitute the
-entire agreement ("Agreement") between Langbase, Inc. d/b/a Command Code
-("Company", "We", "Our", "Us") and you ("You", "User"). These Terms govern
-your use of our website and services available at commandcode.ai (collectively,
-the "Service").
+These Terms of Service ("Terms") and our Privacy Policy, constitute the entire
+agreement ("Agreement") between Langbase, Inc. d/b/a Command Code ("Company",
+"We", "Our", "Us") and you ("You", "User"). These Terms govern your use of our
+website and services available at commandcode.ai (collectively, the "Service").
 
 The following terms apply to these Terms of Service: "Client", "You", and "Your"
 refer to the person accessing this website and agreeing to the Company's terms.
 "The Company", "We", "Our", and "Us" refer to the Company. "Party" or "Parties"
-refers to both the client and us, or either individually. "Content" includes all
-information, data, text, images, videos, software, and other materials available
-through our service or website, including intellectual property such as
-copyrights, trademarks, and patents. These terms cover the offer, acceptance,
-and payment necessary for us to assist the client in providing the Company's
-services in compliance with applicable laws.
+refers to both the client and us, or either individually. "Site Content"
+includes the information, data, text, images, videos, software, and other
+materials the Company makes available through the Service or website, including
+intellectual property such as copyrights, trademarks, and patents. Your own
+Inputs, Outputs, and Shared Content are defined in the Content section below.
+These terms cover the offer, acceptance, and payment necessary for us to assist
+the client in providing the Company's services in compliance with applicable
+laws.
 
 By (a) purchasing access to the service through an online ordering process that
 references this agreement, (b) signing up for a free plan through a screen that
@@ -30,10 +31,10 @@ Age and Eligibility
 
 The service is intended for individuals who are at least eighteen (18) years
 old. By accessing or using the Company's services, you represent and warrant
-that you are at least eighteen (18) years of age and possess the full
-authority, right, and capacity to enter into this agreement and comply with all
-its terms and conditions. If you are under eighteen (18) years old, you are not
-permitted to access or use the service.
+that you are at least eighteen (18) years of age and possess the full authority,
+right, and capacity to enter into this agreement and comply with all its terms
+and conditions. If you are under eighteen (18) years old, you are not permitted
+to access or use the service.
 
 Accounts
 
@@ -49,18 +50,44 @@ that occur under your account or password, whether associated with our service
 or a third-party service. If you become aware of any security breaches or
 unauthorized use of your account, you must notify us immediately.
 
-You may not use a username that belongs to another person or entity, or one
-that is not legally available for use, including any names or trademarks
-protected by the rights of others, without proper authorization. Additionally,
-usernames must not be offensive, vulgar, or obscene.
+You may not use a username that belongs to another person or entity, or one that
+is not legally available for use, including any names or trademarks protected by
+the rights of others, without proper authorization. Additionally, usernames must
+not be offensive, vulgar, or obscene.
+
+Business domains. If you use an email address owned by your employer or another
+organization, your account may be linked to that organization's account on the
+Service, and the organization's owners and administrators may be able to monitor
+and control the account, including access to Materials and Shared Content in
+that organization. We will notify you before linking your account to an
+organization's account, unless the organization is responsible for notifying you
+or has already informed you that it may monitor and control the account.
+
+One account per person. Each individual is permitted to create and maintain only
+one (1) account. You may not register, operate, or control more than one
+account, and you may not create additional accounts to obtain additional plans,
+credits, deals, free trials, promotional pricing, or to otherwise circumvent our
+usage guidelines, plan limits, or pricing. This restriction applies regardless
+of whether you use different email addresses, names, payment methods, or
+devices, and it applies to all plans, including the $1 plan and any other
+introductory, promotional, or low-cost offers.
+
+Creating, operating, or controlling multiple accounts is a material breach of
+these Terms. If we determine, in our sole discretion, that you have created or
+used more than one account, we may suspend or terminate any or all of the
+accounts associated with you and permanently and irrevocably ban you from the
+Service on a lifetime basis, without notice, refund, or any further obligation
+to you. We may use signals such as email addresses, payment information, device
+and network identifiers, and usage patterns to detect and act on
+multiple-account abuse.
 
 We reserve the right to refuse service, terminate accounts, modify or remove
 content, or cancel orders at our sole discretion.
 
 Temporary Use License
 
-For the duration of your authorized use of the services and contingent upon
-your adherence to the terms of this agreement, you are granted a personal,
+For the duration of your authorized use of the services and contingent upon your
+adherence to the terms of this agreement, you are granted a personal,
 non-sublicensable, non-exclusive, non-transferable, limited license to use the
 services for your internal business or personal purposes, in accordance with
 your account's service capacity. All rights not expressly granted herein are
@@ -88,30 +115,61 @@ communication, including those requiring that such communications be in writing.
 
 Content
 
-Our service allows you to post, link, store, share, and otherwise make
-available various types of information, text, graphics, videos, or other
-materials ("Content"). You are solely responsible for the content you post on
-or through the service, including its legality, reliability, and
-appropriateness.
+You may interact with the Service in a variety of formats, including prompts,
+source code, and files (we call these "Inputs"). The Service may generate
+responses based on your Inputs (we call these "Outputs"), or take actions on
+your behalf, such as editing files, running commands, and interacting with other
+systems and services (we call these "Actions"). Inputs and Outputs collectively
+are "Materials".
 
-By posting content on or through the service, you represent and warrant that:
-(i) the content is either owned by you or you have the necessary rights to use
-it and grant us the rights and licenses described in these terms, and (ii) your
-content does not infringe upon the privacy rights, publicity rights, copyrights,
-contract rights, or any other rights of any person or entity. We reserve the
-right to terminate the accounts of users found to be infringing on copyrights.
+You are responsible for all Inputs you submit to the Service and all Actions. By
+submitting Inputs, you represent and warrant that you have all rights, licenses,
+and permissions necessary for us to process the Inputs under these Terms and to
+provide the Service to you, including to integrate with third-party services, to
+share Materials with others at your direction, and to take Actions. You also
+represent and warrant that submitting Inputs to us, sharing them with others, or
+directing the Service to take Actions will not violate these Terms or any
+applicable law. We may terminate the accounts of users who infringe copyrights.
 
-You retain all rights to any content you submit, post, or display on or through
-the service, and you are responsible for protecting those rights. We do not
-assume responsibility or liability for any content posted by you or any third
-party on or through the service. However, by posting content via the service,
-you grant us a license to use, modify, publicly perform, publicly display,
-reproduce, and distribute such content on and through the service. This license
-also allows us to make your content available to other users of the service, who
-may use your content in accordance with these terms.
+As between you and the Company, and to the extent permitted by applicable law,
+you retain any right, title, and interest that you have in the Inputs you
+submit. Subject to your compliance with these Terms, we assign to you all of our
+right, title, and interest, if any, in Outputs. Outputs may not be unique; other
+users may receive similar Outputs from their own Inputs, and this assignment
+does not extend to their Outputs.
 
-The Company reserves the right, but is not obligated, to monitor and edit any
-content provided by users.
+We use Materials to provide, maintain, and secure the Service, comply with
+applicable law, enforce these Terms, and as described in our Privacy Policy.
+This includes transmitting your Inputs to the third-party AI model providers you
+use through the Service. We do not make them available to other users unless you
+share them at your direction (see Shared Content).
+
+The Go plan includes sponsored content from third parties; we don't endorse what
+it promotes.
+
+Your Inputs are subject to the retention policies of the third-party AI model
+providers that process them, which we do not control. Where a provider supports
+zero data retention, we use it as described in our Privacy Policy and our zero
+data retention documentation.
+
+Shared Content
+
+Some features let you share Materials with others at your direction, for example
+publishing a taste package or skill to your team or the community, making a
+taste package public, or creating a share link to a session ("Shared Content").
+Nothing is shared unless you direct it.
+
+For Shared Content, you grant us a non-exclusive, royalty-free license to host,
+store, reproduce, display, and distribute it through the Service to the people
+you shared it with, and you grant those people a license to use it under these
+Terms. The license lasts while the content stays shared. You can stop sharing at
+any time by making it private, unpublishing, or deleting it; copies others
+already pulled or installed may remain with them. You represent and warrant that
+you have the rights to share it and that it contains no third-party confidential
+information or code you are not permitted to share.
+
+We reserve the right, but are under no obligation, to monitor Materials and
+Shared Content and to remove or take down any that breach these Terms.
 
 Payment of Fees
 
@@ -123,14 +181,19 @@ charges. If the Company is legally required to pay or collect such taxes, you
 will pay the appropriate amount directly to the Company. The Company reserves
 the right to modify its fees and payment terms at its discretion; however, such
 changes will not take effect for you until the start of the next payment period.
-Your continued use of the services after the price change takes effect
-constitutes your agreement to pay the revised amount.
+If a change increases the fees payable by you, the Company will give you at
+least thirty (30) days' notice before the increase takes effect, and you may
+reject the increase by canceling your subscription before it takes effect. Your
+continued use of the services after the price change takes effect constitutes
+your agreement to pay the revised amount.
 
 Payments are processed by our third-party payment processor, Stripe, Inc.
 ("Stripe"). When you provide payment information, you provide it directly to
-Stripe, and your payment information is subject to Stripe's terms of service
-and privacy policy. The Company does not store full payment card numbers on its
-systems.
+Stripe, and your payment information is subject to Stripe's terms of service and
+privacy policy. The Company does not store full payment card numbers on its
+systems. You agree that the Company will not be liable for any errors caused by
+Stripe or any other third-party payment processor used to process fees you pay
+to us.
 
 Subscriptions, Credits, and Deals
 
@@ -168,8 +231,89 @@ same level, or be honored beyond its stated or unstated availability window.
 By registering for an account, subscribing to any plan, redeeming any credits,
 or accepting any Deal, you expressly acknowledge and agree to the foregoing
 terms regarding subscriptions, Additional Credits, and Deals, including the
-maximum 1:1 API credit expectation and the Company's right to change, expire,
-or terminate Additional Credits and Deals at any time.
+maximum 1:1 API credit expectation and the Company's right to change, expire, or
+terminate Additional Credits and Deals at any time.
+
+Refunds and Cancellation
+
+All fees are final, non-refundable, and non-transferable. The Company operates a
+firm no-refund policy. All subscriptions, plans, credits, top-ups, add-ons, and
+other purchases are sold on a non-refundable basis, and all amounts paid are
+final once charged, except (i) where a refund is required by applicable law,
+(ii) where expressly authorized by the Company in writing, in the Company's sole
+discretion, or (iii) as expressly provided in the Term and Termination section
+below. We do not provide refunds, credits, or proration for partial billing
+periods, for unused credits or usage, or for downgrades, and unused credits and
+capacity do not roll over to any subsequent period. This applies whether or not
+you actually use the Service, provided the Service was made available to you.
+
+Cancellation. You may cancel your subscription at any time from your billing
+settings or by contacting our support team at support@commandcode.ai. To avoid
+renewal and charges for the next billing period, you must cancel at least
+twenty-four (24) hours before the end of your current term. For example, if you
+subscribe on January 25 to a plan with a one-month term, you must cancel by
+February 23 (twenty-four hours before February 24) to avoid the next renewal
+charge. Cancellation takes effect at the end of your current billing period —
+that is, on the date your subscription would otherwise have renewed. Your
+subscription remains active through the end of the period you have already paid
+for, and it will not renew or be charged again for any subsequent period.
+Cancellation stops future renewals only; it does not entitle you to a refund of
+any amount already paid for the current or any prior billing period, and your
+paid access ends when your current paid term ends.
+
+Any refund the Company may choose to grant in a particular case is made at its
+sole discretion and creates no obligation to provide a refund in any other case.
+By purchasing access to the Service or subscribing to any plan, you expressly
+acknowledge and agree to this no-refund policy.
+
+Consumers in the EU, EEA, and UK: Right of Withdrawal
+
+If you are a consumer habitually resident in the European Union, the European
+Economic Area, or the United Kingdom, you have a statutory right to withdraw
+from a distance contract within fourteen (14) days of concluding it, without
+giving a reason. To exercise it, send an unequivocal statement (for example, an
+email stating that you withdraw from your purchase of a named plan or credits)
+to support@commandcode.ai before the fourteen-day period ends. Nothing in this
+section limits any right you have under mandatory consumer law; where this
+section and that law conflict, the law prevails.
+
+Subscriptions start immediately at your request. At checkout you expressly
+request that we begin providing your subscription at once, before the withdrawal
+period has expired, and you acknowledge the consequence: if you then withdraw
+within the fourteen days, you owe us a proportionate amount for the service
+provided up to the day you notify us, in comparison with the full billing
+period. Because the Service is metered, that proportion is the greater of (a)
+the share of the billing period that has elapsed and (b) the share of your
+plan's included credits that you have consumed. We refund the remainder of the
+price you paid for that period to your original payment method within fourteen
+(14) days of receiving your withdrawal, and your access ends when the refund is
+issued. Withdrawal applies to the initial contract only; a renewal is not a new
+distance contract.
+
+Credits are digital content delivered immediately. At checkout you expressly
+consent to purchased credits being delivered to your account immediately and you
+acknowledge that you thereby lose your right of withdrawal once delivery begins.
+Credits consumed are not refundable. If you withdraw before consuming any of a
+top-up, we refund that top-up in full.
+
+Model withdrawal form. You may use the form below to withdraw, but you do not
+have to; any clear statement that you withdraw is enough. Copy it into an email,
+fill it in, and send it to support@commandcode.ai.
+
+To: Langbase, Inc. d/b/a Command Code, support@commandcode.ai
+I hereby give notice that I withdraw from my contract for the supply of the
+following service: [plan or credits purchased]
+Ordered on: [date]
+Name of consumer: [name]
+Address of consumer: [address]
+Email used for the account: [email]
+Date: [date]
+
+Your checkout record, including the time you gave the request and acknowledgment
+above, is retained as evidence of the contract. Where you did not give that
+request (for example, a purchase made before this section took effect), the
+statutory rules apply without the proportionate-payment or lost-right
+consequences described here.
 
 Previews
 
@@ -178,9 +322,9 @@ previews are provided "AS-IS," "WITH ALL FAULTS," and "AS AVAILABLE." LLMs may
 make mistakes, the Company's warranties and indemnities do not apply to
 previews, and no support services are provided for them. The Company reserves
 the right to modify, discontinue, or terminate your access to previews at any
-time without notice. The term "previews" refers to services, releases,
-features, or functionality provided for preview, pre-release, evaluation,
-demonstration, beta, or similar purposes.
+time without notice. The term "previews" refers to services, releases, features,
+or functionality provided for preview, pre-release, evaluation, demonstration,
+beta, or similar purposes.
 
 Generative AI Models and Limitations
 
@@ -188,18 +332,24 @@ The Service incorporates generative AI models provided by third-party AI model
 providers, including but not limited to Anthropic, OpenAI, Google, and other
 model providers. When you use the Service, your prompts, attached content, and
 other inputs may be transmitted to these third-party providers for processing,
-and your use of the Service is also subject to those providers' applicable
-terms and policies.
+and your use of the Service is also subject to those providers' applicable terms
+and policies.
 
-Generative AI models, like the ones you are interacting with, strive to be
-helpful and informative. However, they can occasionally produce responses that
-are incorrect, misleading, or not grounded in fact. This phenomenon is often
-referred to as "hallucinating" information. It is a known limitation of current
-AI technology.
+Reliance on Outputs and Actions
 
-Users should exercise caution and not rely solely on AI-generated content for
-high-stakes decisions or critical advice. It is always advisable to verify
-information through additional reliable sources.
+Artificial intelligence and large language models are frontier technologies that
+are still improving in accuracy, reliability, and safety. When you use the
+Service, you acknowledge and agree:
+
+1. Outputs may not always be accurate and may contain material inaccuracies even
+   if they appear accurate because of their level of detail or specificity.
+2. Actions may not be error free or operate as you intended. Review changes the
+   Service makes to your files, systems, and services.
+3. You should not rely on any Outputs or Actions without independently
+   confirming their accuracy.
+4. The Service and any Outputs may not reflect correct, current, or complete
+   information.
+5. Outputs may contain content that is inconsistent with the Company's views.
 
 If you encounter a response that you believe is incorrect or unhelpful, please
 let us know. You can provide feedback using the designated tools or contact us
@@ -218,14 +368,20 @@ discussion forums, is governed by the following rules:
 - Automated tools, such as bots or scripts, must not be used to create multiple
   accounts, perform automated searches or requests, or extract data from the
   Company's website.
-- You must adhere to the Company's usage guidelines and limits. Creating
-  multiple accounts to circumvent these restrictions is prohibited.
+- You must adhere to the Company's usage guidelines and limits. Each person may
+  hold only one account, and creating or using multiple accounts—including to
+  obtain extra plans, credits, or deals, or to circumvent these restrictions—is
+  prohibited and may result in a permanent, lifetime ban of all related
+  accounts.
 - The services must not be used to send unsolicited messages (spam), create
   spammy content, or engage in clickbait or click fraud activities.
 - You are not permitted to use the services for creating or distributing
   synthetic media ("deepfakes") that promote illegal activities.
-- You must not use the services to replicate the functionality of the Company
-  or its products.
+- You must not use the services to replicate the functionality of the Company or
+  its products.
+- You must not use Outputs to develop or train artificial intelligence or
+  machine learning models that compete with the Service or with any third-party
+  AI model provider used by the Service.
 - You may not rent, lease, sell, or transfer access to the Company's website,
   software, or documentation to a third party.
 - You must not interfere with or disrupt the services or impose an undue burden
@@ -257,27 +413,33 @@ with the documentation and implement appropriate encryption. The Company will
 not be liable for unauthorized access, loss, or corruption of your content due
 to your misconfigurations, malware, or security vulnerabilities.
 
+Legal compliance. We may comply with governmental, court, and law enforcement
+requests or requirements relating to provision or use of the Service, or to
+information provided to or collected under these Terms. We reserve the right, at
+our sole discretion, to report information from or about you, including Inputs
+or Outputs, to law enforcement.
+
 PCI Compliance
 
 The Company is not a payment processor. Card payments are handled by our
-third-party payment processor, Stripe. If your content or data is subject to
-the Payment Card Industry Data Security Standards (PCI DSS), you are
-responsible for ensuring compliance with PCI DSS requirements.
+third-party payment processor, Stripe. If your content or data is subject to the
+Payment Card Industry Data Security Standards (PCI DSS), you are responsible for
+ensuring compliance with PCI DSS requirements.
 
 Usage Restrictions
 
 You agree not to:
 
-- Sublicense, resell, rent, lease, transfer, or assign the services to any
-  third party.
+- Sublicense, resell, rent, lease, transfer, or assign the services to any third
+  party.
 - Reverse engineer, decompile, disassemble, or attempt to discover the source
   code of the Services.
 - Modify, translate, or create derivative works based on the services without
   authorization.
 - Use the services for time sharing or service bureau purposes or for the
   benefit of a third party.
-- Remove, alter, or obscure any proprietary notices or labels on the services
-  or documentation.
+- Remove, alter, or obscure any proprietary notices or labels on the services or
+  documentation.
 - Violate any applicable laws or regulations or infringe on the rights of any
   third party while using the services.
 - Engage in activities that violate the Company's policies or codes of conduct.
@@ -291,9 +453,9 @@ Intellectual Property
 The service, including its original content (excluding user content), features,
 and functionality, is the exclusive property of the Company and its licensors.
 The service is protected by copyright, trademark, and other intellectual
-property laws in the United States and internationally. The trademarks and
-trade dress of the Company may not be used in connection with any product or
-service without prior written consent.
+property laws in the United States and internationally. The trademarks and trade
+dress of the Company may not be used in connection with any product or service
+without prior written consent.
 
 Confidentiality
 
@@ -317,10 +479,10 @@ Copyright Policy
 
 We respect the intellectual property rights of others and have established a
 policy to address claims of copyright infringement or other intellectual
-property violations ("Infringement"). If you are a copyright owner or
-authorized representative and believe that content on the service infringes upon
-your copyright, please send your claim via email to support@commandcode.ai with
-the subject line "Copyright Infringement." Your claim should include a detailed
+property violations ("Infringement"). If you are a copyright owner or authorized
+representative and believe that content on the service infringes upon your
+copyright, please send your claim via email to support@commandcode.ai with the
+subject line "Copyright Infringement." Your claim should include a detailed
 description of the alleged Infringement.
 
 DMCA Notice and Procedure for Copyright Infringement Claims
@@ -328,18 +490,18 @@ DMCA Notice and Procedure for Copyright Infringement Claims
 To submit a notice under the Digital Millennium Copyright Act (DMCA), please
 provide our Copyright Agent with the following information in writing:
 
-1. An electronic or physical signature of the person authorized to act on
-   behalf of the copyright owner;
-2. A description of the copyrighted work that you claim has been infringed,
-   including the URL or a copy of the work;
-3. Identification of the URL or specific location on the service where the
-   infringing material is found;
-4. Your address, telephone number, and email address;
-5. A statement that you believe in good faith that the disputed use is not
-   authorized by the copyright owner, its agent, or the law;
-6. A statement made under penalty of perjury that the information in your
-   notice is accurate and that you are the copyright owner or authorized to
-   act on behalf of the copyright owner.
+- An electronic or physical signature of the person authorized to act on behalf
+  of the copyright owner;
+- A description of the copyrighted work that you claim has been infringed,
+  including the URL or a copy of the work;
+- Identification of the URL or specific location on the service where the
+  infringing material is found;
+- Your address, telephone number, and email address;
+- A statement that you believe in good faith that the disputed use is not
+  authorized by the copyright owner, its agent, or the law;
+- A statement made under penalty of perjury that the information in your notice
+  is accurate and that you are the copyright owner or authorized to act on
+  behalf of the copyright owner.
 
 Error Reporting and Feedback
 
@@ -349,31 +511,53 @@ service ("Feedback") either directly at support@commandcode.ai or through
 third-party sites and tools. By providing feedback, you acknowledge and agree
 that: (i) you do not retain or assert any intellectual property rights or
 interests in the feedback; (ii) the Company may have development ideas similar
-to the feedback; (iii) the feedback does not contain confidential or
-proprietary information from you or any third party; and (iv) the Company is
-not obligated to maintain confidentiality regarding the feedback.
+to the feedback; (iii) the feedback does not contain confidential or proprietary
+information from you or any third party; and (iv) the Company is not obligated
+to maintain confidentiality regarding the feedback. If you rate an Output using
+a feedback tool in the Service, we may store the related conversation as part of
+your Feedback.
+
+Software
+
+We may offer manual or automatic updates to our software, including the command
+line interface, desktop applications, and editor extensions ("Company
+Software"), without advance notice to you. Company Software may include open
+source software. In the event of any conflict between these Terms and any other
+Company or third-party terms applicable to any portion of Company Software, such
+as open source license terms, those other terms control as to that portion of
+the Company Software and to the extent of the conflict.
 
 Third-Party Services and Links
 
 The Service relies on, and may include links to, third-party services that are
 not owned or controlled by the Company. These include, without limitation: (i)
-AI model providers used to power generative AI features; (ii) payment
-processing services; (iii) cloud, hosting, and infrastructure providers; (iv)
-analytics, product telemetry, and marketing platforms used to operate and
-improve the Service and our marketing activities; (v) email and communications
-providers; and (vi) third-party developer tools and integrations. Your use of
-any such third-party services is solely between you and the applicable provider
-and is governed by that provider's terms and policies.
+AI model providers used to power generative AI features; (ii) payment processing
+services; (iii) cloud, hosting, and infrastructure providers; (iv) analytics,
+product telemetry, and marketing platforms used to operate and improve the
+Service and our marketing activities; (v) email and communications providers;
+and (vi) third-party developer tools and integrations. Your use of any such
+third-party services is solely between you and the applicable provider and is
+governed by that provider's terms and policies.
+
+Third-party content. Content from third-party sources, such as repositories,
+documentation, websites, tool results, and integrations, may appear in Inputs or
+Outputs and become part of Materials ("Third-Party Content"). Third-Party
+Content is the responsibility of the person or entity that provides it. The
+Company is under no obligation to host or serve Third-Party Content and may
+remove or take down Third-Party Content that infringes another's rights,
+breaches these Terms, or may cause harm. If you see Third-Party Content on the
+Service that you believe does not comply with these Terms, report it to
+support@commandcode.ai.
 
 The Company does not control and assumes no responsibility for the content,
 privacy policies, or practices of any third-party websites or services. We do
 not endorse or make any representations regarding the offerings of these
 external entities or their websites.
 
-You acknowledge and agree that the Company is not liable for any damage or
-loss, whether direct or indirect, resulting from or alleged to result from the
-use of or reliance on any content, goods, or services available through
-third-party websites or services.
+You acknowledge and agree that the Company is not liable for any damage or loss,
+whether direct or indirect, resulting from or alleged to result from the use of
+or reliance on any content, goods, or services available through third-party
+websites or services.
 
 We strongly recommend reviewing the terms of service and privacy policies of any
 third-party websites or services you visit or use through the Service.
@@ -382,28 +566,58 @@ Term and Termination
 
 Term
 
-This agreement begins upon your acceptance and continues as long as the
-services are provided. Subscriptions, and any additional services automatically
-renew for terms equal to the initial term unless canceled prior to renewal. You
-may terminate or downgrade your account by sending a request to our support team
-at support@commandcode.ai, effective at the next renewal period. The Company
-may terminate this agreement with thirty (30) days' notice to your account's
-administrative email or immediately with ten (10) days' notice (or two (2) days
-for nonpayment) if there is a breach.
+This agreement begins upon your acceptance and continues as long as the services
+are provided. Subscriptions and any additional services automatically renew for
+successive terms equal to the initial term, and the Company will charge your
+payment method on each renewal date until you cancel. You may cancel or
+downgrade your account at any time from your billing settings or by contacting
+our support team at support@commandcode.ai, effective at the end of your
+then-current term. Canceling or downgrading does not entitle you to a refund of
+any fees already paid; all fees are non-refundable, as described in the Refunds
+and Cancellation section above.
+
+Termination and Suspension by the Company
+
+The Company may suspend or terminate this agreement, or your access to all or
+part of the Service, immediately and with or without notice, if: (a) you breach
+this agreement or any policy it references (including the Acceptable Use
+section) and, where the breach is capable of cure, fail to cure it within a
+reasonable period after notice; (b) you fail to pay any amount when due; (c) you
+engage in any fraudulent, illegal, abusive, or harmful activity; (d) the Company
+reasonably believes suspension or termination is necessary to prevent a security
+risk or other risk of harm or liability to the Company, the Service, or any
+third party; or (e) it is required to comply with applicable law or a legal or
+governmental request. If the Company suspends or terminates for any of the
+foregoing reasons, you will not be entitled to any refund.
+
+The Company may also suspend or terminate this agreement, or your access to the
+Service, for convenience — for any other reason or no reason, at any time, with
+or without notice. If the Company terminates your subscription for convenience
+and without cause under this paragraph, it will refund to you, on a pro-rata
+basis, the unused portion of any subscription fees you have prepaid for the
+terminated period. Additional Credits, promotional credits, and any amounts
+described as non-refundable elsewhere in these Terms remain non-refundable.
+Suspension is not a waiver of the Company's right to terminate, and the Company
+may, but is not obligated to, give you an opportunity to resolve an issue before
+suspending or terminating.
+
+The Company may also terminate or deactivate your Account if it has been
+inactive for more than one (1) year and is not associated with an active paid
+subscription. If the Company terminates your Account for inactivity, it will
+provide you with notice beforehand.
 
 Survival
 
 Terms that naturally survive termination will remain in effect, including
-sections on payment rights, confidentiality, warranty disclaimers, and
-liability limitations.
+sections on payment rights, confidentiality, warranty disclaimers, and liability
+limitations.
 
 Effect of Termination
 
 Upon termination: (i) licenses to the services end, and use must cease; (ii)
-support services will stop; (iii) outstanding fees must be paid; and (iv)
-within fourteen (14) days, both parties must return or destroy each other's
-proprietary information, retaining only one archival copy for compliance
-purposes.
+support services will stop; (iii) outstanding fees must be paid; and (iv) the
+Company may delete any Materials, Shared Content, or other data associated with
+your account, except as required by law or as described in our Privacy Policy.
 
 Disclaimer
 
@@ -411,50 +625,79 @@ The services are provided "as is." The Company disclaims all warranties, both
 express and implied, including but not limited to implied warranties of
 merchantability, fitness for a particular purpose, and non-infringement. The
 Company does not guarantee that the services or deliverables will be
-uninterrupted or error-free, nor does it warrant any specific results from
-their use.
+uninterrupted or error-free, nor does it warrant any specific results from their
+use.
 
 Indemnification
 
-You agree to defend, indemnify, and hold harmless the Company and its
-licensees, licensors, employees, contractors, agents, officers, and directors
-from any claims, damages, obligations, losses, liabilities, costs, debts, and
-expenses (including attorney's fees) arising from: (a) your use of and access
-to the service; (b) your violation of any term of these terms; (c) your
-violation of any third-party rights, including intellectual property rights and
-privacy rights; or (d) any claim that your content caused damage to a third
-party. This defense and indemnification obligation will survive these terms and
-your use of the service.
+You agree to defend, indemnify, and hold harmless the Company and its licensees,
+licensors, employees, contractors, agents, officers, and directors from any
+claims, damages, obligations, losses, liabilities, costs, debts, and expenses
+(including attorney's fees) arising from: (a) your use of and access to the
+service; (b) your violation of any term of these terms; (c) your violation of
+any third-party rights, including intellectual property rights and privacy
+rights; or (d) any claim that your content caused damage to a third party. This
+defense and indemnification obligation will survive these terms and your use of
+the service.
 
 Limitation of Liability
 
 To the maximum extent permitted by law, the Company and its directors,
-employees, partners, agents, suppliers, or affiliates will not be liable for
-any indirect, incidental, special, consequential, or punitive damages,
-including loss of profits, data, use, goodwill, or other intangible losses,
-arising from: (i) your access to or use of (or inability to access or use) the
-service; (ii) any conduct or content of any third party on the service; (iii)
-content obtained from the service; and (iv) unauthorized access, use, or
-alteration of your transmissions or content, whether based on warranty,
-contract, tort (including negligence), or any other legal theory, regardless of
-whether we have been informed of the possibility of such damage.
+employees, partners, agents, suppliers, or affiliates will not be liable for any
+indirect, incidental, special, consequential, or punitive damages, including
+loss of profits, data, use, goodwill, or other intangible losses, arising from:
+(i) your access to or use of (or inability to access or use) the service; (ii)
+any conduct or content of any third party on the service; (iii) content obtained
+from the service; and (iv) unauthorized access, use, or alteration of your
+transmissions or content, whether based on warranty, contract, tort (including
+negligence), or any other legal theory, regardless of whether we have been
+informed of the possibility of such damage.
+
+To the maximum extent permitted by law, the Company's total liability to you for
+all claims arising out of or relating to these terms or the service, under any
+legal theory, will not exceed the greater of (a) one hundred U.S. dollars ($100)
+or (b) the amounts you paid to the Company for the service in the twelve (12)
+months before the event giving rise to the claim.
 
 Exclusions
 
 Some jurisdictions do not allow the exclusion of certain warranties or
 limitations on liability for incidental or consequential damages. Therefore,
-some of the limitations above may not apply to you. In these jurisdictions,
-the Company's liability will be limited to the maximum extent permitted by law.
+some of the limitations above may not apply to you. In these jurisdictions, the
+Company's liability will be limited to the maximum extent permitted by law.
+
+Dispute Resolution
+
+Before filing a claim, you and the Company agree to try to resolve the dispute
+informally by contacting the other party. You can reach us at
+support@commandcode.ai. If the dispute isn't resolved within thirty (30) days,
+either party may start arbitration.
+
+Any dispute arising out of or relating to these terms or the service will be
+resolved by binding arbitration administered by JAMS under its Streamlined
+Arbitration Rules and Procedures, before a single arbitrator, in Delaware or by
+video conference. Either party may instead bring an individual claim in small
+claims court, or seek injunctive relief in court to protect its intellectual
+property. The Company will pay all arbitration fees for claims under
+seventy-five thousand U.S. dollars ($75,000).
+
+All claims must be brought on an individual basis, and not as a plaintiff or
+class member in any class, collective, or representative proceeding. The
+arbitrator may not consolidate claims or award relief on a class basis.
+
+You may opt out of this Dispute Resolution section by sending us written notice
+within thirty (30) days of first accepting these terms.
 
 Governing Law
 
-These terms are governed and construed in accordance with the laws of
-Delaware, United States, without regard to its conflict of law provisions. Our
-failure to enforce any right or provision of these terms will not be considered
-a waiver of those rights. If any provision of these terms is found to be invalid
-or unenforceable by a court, the remaining provisions will remain in effect.
-These terms constitute the entire agreement between us regarding our service,
-and supersede any prior agreements we might have had.
+These terms are governed and construed in accordance with the Federal
+Arbitration Act and the laws of Delaware, United States, without regard to its
+conflict of law provisions. Our failure to enforce any right or provision of
+these terms will not be considered a waiver of those rights. If any provision of
+these terms is found to be invalid or unenforceable by a court, the remaining
+provisions will remain in effect. These terms constitute the entire agreement
+between us regarding our service, and supersede any prior agreements we might
+have had.
 
 Changes
 
@@ -464,6 +707,11 @@ before any new terms take effect. What constitutes a material change is
 determined at our sole discretion. By continuing to access or use our service
 after those revisions become effective, you agree to be bound by the revised
 terms. If you do not agree to the new terms, please stop using the service.
+
+Supplemental terms. Some features or plans may have service-specific terms or
+guidelines ("Supplemental Terms"). By using those features or plans, you agree
+to comply with the applicable Supplemental Terms. If these Terms conflict with
+Supplemental Terms, the Supplemental Terms govern for that feature or plan.
 
 Contact Us
 

@@ -1,17 +1,32 @@
 pkgbase = command-code
 	pkgdesc = AI coding agent that continuously learns your coding taste
 	pkgver = 1.100.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://commandcode.ai
 	arch = x86_64
 	license = LicenseRef-command-code
+	makedepends = jq
 	makedepends = npm
+	depends = glibc
+	depends = libgcc
 	depends = nodejs>=22
+	depends = ripgrep
+	optdepends = git: version control integration, worktrees and git-hosted mods
+	optdepends = github-cli: pull request reviews with /review
+	optdepends = npm: install mods and providers from the npm registry
+	optdepends = wl-clipboard: paste from the clipboard on Wayland
+	optdepends = xclip: paste from the clipboard on X11
 	noextract = command-code-1.100.4.tgz
+	options = !debug
+	options = !emptydirs
 	options = !strip
 	source = command-code-1.100.4.tgz::https://registry.npmjs.org/command-code/-/command-code-1.100.4.tgz
+	source = package-lock.json
+	source = command-code.sh
 	source = LICENSE-command-code
 	sha512sums = 0d3e76ba8da76d8939dac78bd5d451229c0b9e5c7780a4f32d363b3f9779bf957749c5e4ff6205e53d2b8b6f65e5cbff51944a1e1ea88b73703b164586fb87d3
-	sha512sums = 3a21c0ece6566af238a2f34cf9ca9a5453b992e828a09bbe1a9c5ce0fda8d7ba382bcbdf7b2eb5563009af6f8ba71f2dbeca7b66ac9bcb148ef0dca25788ad13
+	sha512sums = e8c41a9cdbb2c89b968d5cf2554d881e6f4a69b4d92610e38bf9dbfc76919267ff37ce09cf18e8c13deab91b75d83deb312cdccc4f3849ed383bfac1563b94ae
+	sha512sums = fbbea659edbca1951717cec5fb5e3c8d8d3e35893995d3d6b6c8b752b0d17d071d2b68dfa4e328ffb8e4e2ea104ffaee2826d2c71ca9765a9eafa7df9c77f344
+	sha512sums = d5022cfecb30b276b20517bf0157cc3d40bf0c982ffa75ca06881e43e867076548d8fcd72178dad7b9169ff01f9824964b775f4f0b799e3ff414c91d4797d63d
 
 pkgname = command-code

@@ -9,7 +9,10 @@ path = [
     "PKGBUILD",
     ".SRCINFO",
     ".gitignore",
-    "nvchecker.toml",
+    ".nvchecker.toml",
+    "command-code.sh",
+    "package-lock.json",
+    "update.sh",
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
