@@ -1,0 +1,28 @@
+pkgbase = candela
+	pkgdesc = Fast Rust image viewer for HDR, animations, AVIF, JPEG XL, and HEIC
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/constantinemagnus/candela
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = clang
+	makedepends = pkgconf
+	depends = dav1d
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libheif>=1.23
+	depends = libstdc++
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = fontconfig: system and family font lookup via theme.toml
+	optdepends = vulkan-driver: Vulkan GPU driver for rendering
+	optdepends = xdg-desktop-portal: native file picker dialog
+	options = !lto
+	source = candela-0.6.0.tar.gz::https://github.com/constantinemagnus/candela/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 6f1c181f61434fc8771790ad04cab93bcd147d0bb5320ffb8042e1a5db3a21e0
+
+pkgname = candela
