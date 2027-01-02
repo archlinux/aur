@@ -6,16 +6,15 @@
 
 _gitname='fenrir'
 pkgname="${_gitname}-git"
-pkgver=r3639.95712078
-pkgrel=3
+pkgver=r3690.b78af054
+pkgrel=1
 epoch=1
 pkgdesc='A user space console screen reader written in Go'
 arch=('x86_64' 'aarch64')
 url="https://git.stormux.org/storm/fenrir"
 license=('GPL-3.0-or-later')
-depends=('glibc' 'alsa-lib' 'libevdev' 'libx11' 'libvterm')
+depends=('glibc' 'alsa-lib' 'libevdev' 'libx11' 'libvterm' 'libpulse')
 optdepends=(
-  'python: Codex message bridge'
   'speech-dispatcher: Default speech driver'
   'pulseaudio: PulseAudio sound server'
   'pipewire-pulse: PulseAudio-compatible sound server'
@@ -68,7 +67,10 @@ build()
 check()
 {
   cd "$srcdir/$_gitname" || return
-  ./fenrir --config config/settings/settings.toml --check-config
+  # Validate the files being packaged even when Fenrir is already installed.
+  ./fenrir --config config/settings/settings.toml \
+    --keyboard-layout config/keyboard/desktop.toml \
+    --punctuation-profile config/punctuation/default.toml --check-config
 }
 
 package()
@@ -80,9 +82,9 @@ package()
   install -Dm644 config/keyboard/*.toml -t "$pkgdir/etc/fenrirscreenreader/keyboard/"
   install -Dm644 config/punctuation/*.toml -t "$pkgdir/etc/fenrirscreenreader/punctuation/"
   install -d "$pkgdir/usr/share/sounds/fenrirscreenreader"
-  cp -r config/sound/. "$pkgdir/usr/share/sounds/fenrirscreenreader/"
+  cp -R config/sound/. "$pkgdir/usr/share/sounds/fenrirscreenreader/"
   install -Dm755 config/scripts/* -t "$pkgdir/usr/share/fenrirscreenreader/scripts/"
-  install -Dm755 tools/*.sh tools/*.py -t "$pkgdir/usr/share/fenrirscreenreader/tools/"
+  install -Dm755 tools/*.sh -t "$pkgdir/usr/share/fenrirscreenreader/tools/"
   install -Dm644 docs/fenrir.1 "$pkgdir/usr/share/man/man1/fenrir.1"
   install -Dm644 README.md CREDITS docs/user.md docs/user.txt \
     -t "$pkgdir/usr/share/doc/$pkgname/"
