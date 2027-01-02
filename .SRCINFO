@@ -1,0 +1,24 @@
+pkgbase = tasks-gpd
+	pkgdesc = Terminal process viewer that sorts, filters and terminates processes
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/goabonga/tasks-gpd
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = pkgconf
+	makedepends = toml11
+	depends = ctui>=0.2.0
+	depends = ncurses
+	depends = json-c
+	depends = util-linux
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = sudo: terminate the processes of other users with your own password
+	optdepends = ttf-nerd-fonts-symbols: glyphs of the interface, replaced by --ascii
+	options = !debug
+	source = tasks-gpd-0.1.0.tar.gz::https://github.com/goabonga/tasks-gpd/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = c59ea81a9287a063c61145d2296a6d8bb2532740edcd2290b69675346b63980d
+
+pkgname = tasks-gpd
