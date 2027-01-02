@@ -2,7 +2,7 @@
 
 pkgname=python-spotipyfree
 _name=${pkgname#python-}
-pkgver=1.9.16
+pkgver=1.9.17
 pkgrel=1
 pkgdesc="A Spotipy-compatible wrapper using SpotAPI"
 arch=('any')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('python' 'python-pymongo' 'python-spotapi')
 makedepends=('python-build' 'python-installer' 'python-setuptools')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha512sums=('409eccbb5939e147a9c227af9eaa3f2b1e5ab10f2771db9ce424f6fd6acbd653f8233728fed5c20ac3c5e5d1bee306e0a60996e49c867df158dc9799f02bdb51')
+sha512sums=('9279b08d3539eae3f3f32ffaeb8ee2db7c4ac563210d8e847fbee21a1702b1eca4397ba299ce5604e07d7049e4bb9561af7395163a26b172321a40868ead29d1')
 
 build() {
   cd "$_name-$pkgver"
