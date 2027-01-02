@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=kubectl-rexec-bin
-pkgver=0.3.12
+pkgver=0.3.13
 pkgrel=1
 pkgdesc="Audited kubectl exec"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/kubectl-rexec_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/kubectl-rexec_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('cc10709c4ef38e737de8d2bbff0a15abae4da02ee2e8a5f01a2e89fe8b0350af')
-sha256sums_aarch64=('db164cdca314e374f4111f911eaf9ebd7a22a9d0468fa84133bdf3f542678f86')
+sha256sums_x86_64=('aaa5b398e2fc6fd1261f96b1afe296638861f73e77b32bcf123f0552abffb22b')
+sha256sums_aarch64=('08548af579cca44707e302f3c15d20606db6944d6a94106cb4f2873b86e7ba00')
 
 package() {
   install -Dm755 "kubectl-rexec" "${pkgdir}/usr/bin/kubectl-rexec"
