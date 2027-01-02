@@ -1,5 +1,5 @@
 pkgname=waveloggate-bin
-pkgver=2.2.4
+pkgver=2.2.5
 pkgrel=1
 pkgdesc="CAT and WSJT-X Bridge for WaveLog (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('waveloggate')
 conflicts=('waveloggate' 'waveloggate-git')
 options=(!strip !lto !debug)
 source=("waveloggate-${pkgver}.deb::${url}/releases/download/v${pkgver}/wavelog-gate_${pkgver}_webkit4.1_amd64.deb")
-sha256sums=('b15d0cccbab0eeceeb4662dec2dd4cf9a2b9e98b78de3ed158e1fdbebfcb99aa')
+sha256sums=('ec88c534309449977c95d1f22450183a64c58850da6cd8f1f9fcbd429ef4ec9b')
 
 prepare() {
     # makepkg/bsdtar unpacks the outer .deb (ar archive); extract the payload.
