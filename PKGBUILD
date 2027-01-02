@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=pikr-bin
 _pkgname=pikr
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Vim-modal picker and launcher, a rofi replacement with hjkl keys (binary release)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ depends=('libxkbcommon' 'wayland' 'vulkan-icd-loader' 'fontconfig')
 optdepends=('vulkan-driver: a Vulkan driver for the loader to use (e.g. vulkan-radeon, vulkan-intel, nvidia-utils)' 'libxcb: the X11 fallback' 'libxkbcommon-x11: keymaps under the X11 fallback' 'xcb-util-cursor: themed pointer cursors under the X11 fallback')
 
 source_x86_64=("pikr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/pikr/releases/download/v${pkgver}/pikr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('c0c5c6a41ae1d750f76da6846f500101844195595abfc5a728fd6849bffa872f')
+sha256sums_x86_64=('2a6e0697e9aa804d91389022a43881757ca9cc8a21ba025f683385b52d4ede5d')
 
 package() {
     install -Dm755 "$srcdir/pikr" "$pkgdir/usr/bin/pikr"
