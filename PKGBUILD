@@ -34,10 +34,14 @@ prepare() {
 check() {
     local _root="${srcdir}/pkgroot"
     local _desktop="${_root}/usr/share/applications/dsh-desktop-next.desktop"
+    local _output
 
     test -x "${_root}/opt/dsh-desktop-next/dsh-desktop-next"
     test -f "${_desktop}"
-    desktop-file-validate "${_desktop}"
+    if ! _output=$(desktop-file-validate "${_desktop}" 2>&1); then
+        printf '%s\n' "${_output}" >&2
+        return 1
+    fi
 }
 
 package() {
