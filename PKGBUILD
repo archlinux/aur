@@ -2,9 +2,9 @@
 # Written by scripts/aur-package.py in https://github.com/pando85/kubidm. Do not change it in the AUR.
 
 pkgname=kubidm-clients
-pkgver=1.13.0rc7
+pkgver=1.13.0rc8
 pkgrel=1
-_version=1.13.0-rc.7
+_version=1.13.0-rc.8
 pkgdesc='Command line client of the Kubidm identity management server'
 arch=('x86_64' 'aarch64')
 url='https://github.com/pando85/kubidm'
@@ -17,7 +17,7 @@ conflicts=('kanidm-clients')
 # The C flags of makepkg, above all its LTO, do not mix with the linker that the build uses.
 options=('!buildflags' '!lto')
 source=("kubidm-$pkgver.tar.gz::$url/archive/refs/tags/v$_version.tar.gz")
-sha256sums=('5fdc964f9b101d7b07a6ba099844731dc4435fd0076575fd5d206a91f351e6f7')
+sha256sums=('de993a1fc85bf778794f553090257342868069d5030202982875632f19ed1699')
 
 prepare() {
     cd "kubidm-$_version"
