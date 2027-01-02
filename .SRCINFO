@@ -1,7 +1,7 @@
 pkgbase = auto-editor
 	pkgdesc = A command line application for automatically editing video and audio.
-	pkgver = 31.13.0
-	pkgrel = 2
+	pkgver = 31.14.0
+	pkgrel = 1
 	url = https://auto-editor.com/
 	arch = x86_64
 	license = Unlicense
@@ -21,7 +21,7 @@ pkgbase = auto-editor
 	optdepends = xdg-utils: automatically open completed files with xdg-open
 	provides = auto-editor
 	conflicts = auto-editor-bin
-	source = auto-editor-31.13.0.tar.gz::https://github.com/WyattBlue/auto-editor/archive/refs/tags/31.13.0.tar.gz
-	sha256sums = f02644e2253bb073f50d12fa6cd1343ffef9b956774da2fb88eec5c629869627
+	source = auto-editor-31.14.0.tar.gz::https://github.com/WyattBlue/auto-editor/archive/refs/tags/31.14.0.tar.gz
+	sha256sums = 94c1976193df1df68ce07d20b7f2aa9e222fea617c1e00c749e5f068b02d271a
 
 pkgname = auto-editor

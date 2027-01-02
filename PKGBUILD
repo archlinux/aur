@@ -2,8 +2,8 @@
 # Contributor: ston <2424284164@qq.com>
 
 pkgname=auto-editor
-pkgver=31.13.0
-pkgrel=2
+pkgver=31.14.0
+pkgrel=1
 pkgdesc="A command line application for automatically editing video and audio."
 url="https://auto-editor.com/"
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=(
   'xdg-utils: automatically open completed files with xdg-open')
 makedepends=("nim" "git") # git is required to bring in the required Nim version (>=2.2.2)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/WyattBlue/auto-editor/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f02644e2253bb073f50d12fa6cd1343ffef9b956774da2fb88eec5c629869627')
+sha256sums=('94c1976193df1df68ce07d20b7f2aa9e222fea617c1e00c749e5f068b02d271a')
 
 prepare() {
   cd ${pkgname}-${pkgver}
