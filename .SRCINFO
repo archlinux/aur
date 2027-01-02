@@ -1,6 +1,6 @@
 pkgbase = go-httpbin-bin
 	pkgdesc = Go port of httpbin, the HTTP request and response testing service
-	pkgver = 2.26.0
+	pkgver = 2.27.2
 	pkgrel = 1
 	url = https://github.com/mccutchen/go-httpbin
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = go-httpbin-bin
 	provides = go-httpbin
 	conflicts = go-httpbin
 	options = !debug
-	source_x86_64 = go-httpbin-bin-2.26.0-x86_64.tar.gz::https://github.com/mccutchen/go-httpbin/releases/download/v2.26.0/go-httpbin-linux-amd64.tar.gz
-	sha256sums_x86_64 = b5160d5ac6c873a859bcfe608d724acf000152dec2783ac0dfbdf655609327d4
-	source_aarch64 = go-httpbin-bin-2.26.0-aarch64.tar.gz::https://github.com/mccutchen/go-httpbin/releases/download/v2.26.0/go-httpbin-linux-arm64.tar.gz
-	sha256sums_aarch64 = 27260ee3c2d39b50d7217abc6db420e167baeccd80d4c20146e53046e1b543c8
+	source_x86_64 = go-httpbin-bin-2.27.2-x86_64.tar.gz::https://github.com/mccutchen/go-httpbin/releases/download/v2.27.2/go-httpbin-linux-amd64.tar.gz
+	sha256sums_x86_64 = d2d6119d1f61f72cb70c8ca3b04a48394f8818c1f58e10e9570ea2bc6bc00bc9
+	source_aarch64 = go-httpbin-bin-2.27.2-aarch64.tar.gz::https://github.com/mccutchen/go-httpbin/releases/download/v2.27.2/go-httpbin-linux-arm64.tar.gz
+	sha256sums_aarch64 = 1d4d20532171e5c52284e77ccb63c7970ff9948f7b9c52ca73340a2e45ddf441
 
 pkgname = go-httpbin-bin
