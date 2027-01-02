@@ -2,9 +2,9 @@
 # Written by scripts/aur-package.py in https://github.com/pando85/kubidm. Do not change it in the AUR.
 
 pkgname=kubidm-clients-bin
-pkgver=1.13.0rc6
+pkgver=1.13.0rc7
 pkgrel=1
-_version=1.13.0-rc.6
+_version=1.13.0-rc.7
 pkgdesc='Command line client of the Kubidm identity management server (release binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/pando85/kubidm'
@@ -16,8 +16,8 @@ conflicts=('kubidm-clients' 'kanidm-clients')
 options=('!debug')
 source_x86_64=("$url/releases/download/v$_version/kubidm-$_version-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$_version/kubidm-$_version-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('34979394001a89efc654ef5e049b47036caa5223717ea8fae614875d978bcb24')
-sha256sums_aarch64=('f6bb0166e7afd2e0f194880b4b79200fab152c4e483c48659a004f26e17d7ef0')
+sha256sums_x86_64=('a91977b3fceeb2598950f7627d62c164bd44571582d5ae27c21a484009450c34')
+sha256sums_aarch64=('d06fe43d5f76d1739f58606898f0e28a5bf60df64d0d7fab583e70deb1411f8b')
 
 package() {
     cd "kubidm-$_version-$CARCH-unknown-linux-gnu"
