@@ -1,6 +1,6 @@
 pkgbase = pikr-bin
 	pkgdesc = Vim-modal picker and launcher, a rofi replacement with hjkl keys (binary release)
-	pkgver = 0.12.0
+	pkgver = 0.12.1
 	pkgrel = 1
 	url = https://www.kryptic.sh/projects/pikr/
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = pikr-bin
 	optdepends = libxcb: the X11 fallback
 	optdepends = libxkbcommon-x11: keymaps under the X11 fallback
 	optdepends = xcb-util-cursor: themed pointer cursors under the X11 fallback
-	provides = pikr=0.12.0
+	provides = pikr=0.12.1
 	conflicts = pikr
-	source_x86_64 = pikr-v0.12.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/pikr/releases/download/v0.12.0/pikr-v0.12.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 2a6e0697e9aa804d91389022a43881757ca9cc8a21ba025f683385b52d4ede5d
+	source_x86_64 = pikr-v0.12.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/pikr/releases/download/v0.12.1/pikr-v0.12.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8ac2bc28d3eb7aa09b2c9fecc459eac6710f6b0ace4f8085690c7da8f28d7b2a
 
 pkgname = pikr-bin
