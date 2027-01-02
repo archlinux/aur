@@ -1,6 +1,6 @@
 pkgbase = dota2-minify-bin
 	pkgdesc = Dota 2 Mod Patcher & Toolkit — prebuilt binary
-	pkgver = 2.0.2
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://github.com/Egezenn/dota2-minify
 	arch = x86_64
@@ -14,8 +14,8 @@ pkgbase = dota2-minify-bin
 	provides = dota2-minify
 	conflicts = dota2-minify
 	conflicts = dota2-minify-rc-bin
-	noextract = dota2-minify-bin-2.0.2.zip
-	source = dota2-minify-bin-2.0.2.zip::https://github.com/Egezenn/dota2-minify/releases/download/Minify-v2.0.2/Minify-v2.0.2-linux.zip
-	sha256sums = 9423060cd5c1d1f2a8c1be6fabbff6e85bbd260315b9418f46ebf96b472fb0fc
+	noextract = dota2-minify-bin-2.0.3.zip
+	source = dota2-minify-bin-2.0.3.zip::https://github.com/Egezenn/dota2-minify/releases/download/Minify-v2.0.3/Minify-v2.0.3-linux.zip
+	sha256sums = aa9baf0e29281c2e14afefae912d84b2018f9b997b56b3331fb6b8733a9b6e3b
 
 pkgname = dota2-minify-bin
