@@ -1,0 +1,26 @@
+pkgbase = formfabric
+	pkgdesc = Garment pattern design and cloth simulation application
+	pkgver = 0.71.0
+	pkgrel = 1
+	url = https://github.com/nodemode-dev/formfabric
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = python
+	makedepends = rust
+	makedepends = webkit2gtk-4.1
+	depends = cairo
+	depends = dbus
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = gtk3
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	noextract = form3d-0.17.2.tar
+	source = formfabric-0.71.0.tar.gz::https://github.com/nodemode-dev/formfabric/archive/refs/tags/v0.71.0.tar.gz
+	source = form3d-0.17.2.tar::https://github.com/nodemode-dev/formai-binaries/releases/download/form3d-0.17.2/form3d-0.17.2.tar
+	sha256sums = 46d5db63beabb6b2118ec719dece6191ccd5f800416119152f18cff1cec8a161
+	sha256sums = 143cfb0e88263157c78c363409414ddac621375348b1849ee86c0d97c8324aee
+
+pkgname = formfabric
