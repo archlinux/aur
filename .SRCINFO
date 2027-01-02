@@ -1,11 +1,13 @@
 pkgbase = ttf-manrope
 	pkgdesc = An open-source modern sans-serif font family with comprehensive language support
-	pkgver = 6.0.0
+	pkgver = 6.0.1
 	pkgrel = 1
 	url = https://fontsource.org/fonts/manrope
 	arch = any
-	license = OFL-1.1-RFN
-	source = ttf-manrope-6.0.0.zip::https://api.fontsource.org/v1/download/manrope?static=6.0.0&variable=6.0.0
-	sha256sums = 6159806f6bb8dde2cc5abd6361c8ff80c4db38c40babde1d258cfd273e29f077
+	license = OFL-1.1-no-RFN
+	source = Manrope[wght].ttf::https://raw.githubusercontent.com/google/fonts/b31870aff700ab7a1d74fa0c6887d95beb9e0037/ofl/manrope/Manrope%5Bwght%5D.ttf
+	source = OFL.txt::https://raw.githubusercontent.com/google/fonts/b31870aff700ab7a1d74fa0c6887d95beb9e0037/ofl/manrope/OFL.txt
+	sha256sums = 3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6
+	sha256sums = 58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b
 
 pkgname = ttf-manrope
