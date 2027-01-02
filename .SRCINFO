@@ -1,6 +1,6 @@
 pkgbase = irkt-bin
 	pkgdesc = Modern terminal IRC client: full IRCv3, SASL/CertFP, inline images (Kitty/iTerm2/Sixel)
-	pkgver = 0.3.23
+	pkgver = 0.3.24
 	pkgrel = 1
 	url = https://github.com/prietus/irkt
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = irkt-bin
 	provides = irkt
 	conflicts = irkt
 	conflicts = irkt-git
-	source_x86_64 = irkt-0.3.23-x86_64.tar.gz::https://github.com/prietus/irkt/releases/download/v0.3.23/irkt-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 763584c4ec2735375983e29dab9a727ae5f418c3c449352abf59a5288ac390ab
-	source_aarch64 = irkt-0.3.23-aarch64.tar.gz::https://github.com/prietus/irkt/releases/download/v0.3.23/irkt-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 4aefcc3172975c03e5697024dc29df86cc8455fb6f350dc06357cb92e0243509
+	source_x86_64 = irkt-0.3.24-x86_64.tar.gz::https://github.com/prietus/irkt/releases/download/v0.3.24/irkt-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 457602f12a72c5d61aa54841af10171170c44f8604a036d735822d780251bb8d
+	source_aarch64 = irkt-0.3.24-aarch64.tar.gz::https://github.com/prietus/irkt/releases/download/v0.3.24/irkt-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 5bd29b662f38fcfab2b3e851951ad4695b028d4f53a0f3cd24f579ab98a2c212
 
 pkgname = irkt-bin
