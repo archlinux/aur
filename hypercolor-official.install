@@ -1,0 +1,34 @@
+# Device access and icons, as the official Debian package's postinst sets
+# them up. Nothing here writes a home directory or a user's services: each
+# person's first start of Hypercolor sets up their own installation.
+_refresh() {
+  udevadm control --reload-rules 2>/dev/null || true
+  for subsystem in hidraw usb; do
+    udevadm trigger --action=add --subsystem-match="${subsystem}" 2>/dev/null || true
+  done
+  for subsystem in i2c-dev tty input; do
+    udevadm trigger --action=change --subsystem-match="${subsystem}" 2>/dev/null || true
+  done
+  modprobe i2c-dev 2>/dev/null || true
+}
+
+post_install() {
+  _refresh
+  echo 'Open Hypercolor from your apps menu to finish setting it up.'
+  echo 'The first start takes about two minutes.'
+}
+
+post_upgrade() {
+  _refresh
+}
+
+post_remove() {
+  udevadm control --reload-rules 2>/dev/null || true
+  cat <<'MSG'
+Each person who opened Hypercolor keeps their own installation, and it can't
+reach USB and SMBus devices after the next restart. To remove yours, run this
+as yourself:
+  ~/.local/bin/hypercolor uninstall
+Your settings and data stay in place.
+MSG
+}
