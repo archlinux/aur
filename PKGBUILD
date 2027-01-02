@@ -7,7 +7,7 @@
 # /usr: Proton runs inside the Steam Linux Runtime container, which replaces /usr.
 
 pkgname=astralparty-toys-bin
-pkgver=3.4.4
+pkgver=3.4.6
 pkgrel=1
 _helper=0.2.2
 _webview2=157.0.4341.60
@@ -25,7 +25,7 @@ source=("AstralParty.Toys-$pkgver.zip::https://github.com/higashitaniyume/Astral
         "astralparty-toys-helper-$_helper.tar.gz::$url/archive/refs/tags/helper-v$_helper.tar.gz"
         "webview2-$_webview2.cab::https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/$_webview2_id/Microsoft.WebView2.FixedVersionRuntime.$_webview2.x64.cab")
 noextract=("AstralParty.Toys-$pkgver.zip" "webview2-$_webview2.cab")
-sha256sums=('1e8b6603f1463a7c99dfa6c43a1375a93f231e4de758cc901f511939659e49f9'
+sha256sums=('84251a239e81ad0699189306f34a382b9d1baa07821734678747ce0293b8b676'
             'f6652ef6329ab3f9e5f6f48dae6f524ca0817335022578f88baffcf820b51696'
             '1bad3df802a4c21f6b271cf3cd640912056291e3915b86fa7577a18899f761b9')
 
