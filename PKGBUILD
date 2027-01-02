@@ -2,7 +2,7 @@
 # Maintainer: alvarosdev
 pkgname=gentle-shell-gpui-bin
 _pkgname=gentle-shell-gpui
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Gentle Shell Desktop for Arch Linux (community package, upstream binaries)'
 arch=('x86_64')
@@ -20,7 +20,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-$CARCH.tar.gz"
         'LICENSE.gpui')
-sha256sums=('2b3a5753b65d6869469a647163fff0b66513e269a48b86b27467ae704e5d37c1'
+sha256sums=('63daac24a69c55a439aedc7482d1cc052cfdbce3ecc6309042c91fa3f3972d24'
             '48c9cc4f0f48812c4efb17e1e335e90fa7f39b8d81fe36ebbfc261f7b9e128bc')
 
 package() {
