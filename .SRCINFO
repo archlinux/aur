@@ -1,0 +1,26 @@
+pkgbase = maplemono-nf-cjk
+	pkgdesc = Maple Mono NF with Nerd Font icons and CJK (CN/TC/JP/KR) support (hinted)
+	pkgver = 8.1
+	pkgrel = 1
+	url = https://github.com/subframe7536/maple-font
+	arch = any
+	groups = fonts
+	license = OFL-1.1
+	conflicts = maplemono-nf-cn
+	conflicts = maplemono-nf-cn-unhinted
+	conflicts = maple-mono-nf-cn
+	conflicts = maple-mono-nf-cn-unhinted
+	noextract = MapleMono-NF-CN-8.1.zip
+	noextract = MapleMono-NF-TC-8.1.zip
+	noextract = MapleMono-NF-JP-8.1.zip
+	noextract = MapleMono-NF-KR-8.1.zip
+	source = MapleMono-NF-CN-8.1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMono-NF-CN.zip
+	source = MapleMono-NF-TC-8.1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMono-NF-TC.zip
+	source = MapleMono-NF-JP-8.1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMono-NF-JP.zip
+	source = MapleMono-NF-KR-8.1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMono-NF-KR.zip
+	sha256sums = 34a1cd03048c3a6f9e388e0ee34fdbb4c29fb466d33cf9864e90c71775ee3265
+	sha256sums = aa634c60312825c7ed11a2741fa3997157ebaf77734010d36c66185f237ef1ac
+	sha256sums = d81169b3a0582bc59a62aab99646ae0694587f9f8ba65aa7092f03bdcbd80e3f
+	sha256sums = 4a199a0965b15d60c2117292fcd7d5d2d54f49b6a9998b2842479ac53c627822
+
+pkgname = maplemono-nf-cjk
