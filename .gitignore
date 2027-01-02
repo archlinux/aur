@@ -4,3 +4,9 @@ pkg/
 *.pkg.tar*
 # makepkg 下载的源码归档
 *.tar.gz
+# makepkg 下载的其它源码文件（LICENSE、geo 数据、内核）
+LICENSE-*
+PACKAGING-EXCEPTION.md
+geosite.dat
+geoip-lite.dat
+mihomo-*.gz
