@@ -7,8 +7,8 @@
 : "${USE_SYSTEMD:=1}"
 
 pkgname=sonic-workspace
-pkgver=6.8.0.4
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='SonicDE workspace components'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-workspace'
@@ -70,8 +70,10 @@ depends=(
 	'sonic-frameworks-io'
 	'sonic-frameworks-io-extras'
 	'sonic-frameworks-io-fuse'
+	'sonic-frameworks-ipc'
 	'sonic-frameworks-keybind'
 	'sonic-frameworks-keyring'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-notifications'
 	'sonic-frameworks-package'
 	'sonic-frameworks-progress-ui'
@@ -96,6 +98,7 @@ depends=(
 	'sonic-keyboard'
 	'sonic-night-light'
 	'sonic-pipewire'
+	'sonic-screen-library'
 	'sonic-screenlocker'
 	'sonic-silver-sound-theme'
 	'sonic-system-monitor-library'
@@ -115,8 +118,8 @@ makedepends=(
 	'qcoro'
 	'sonic-frameworks-cmake-modules'
 	'sonic-frameworks-doctools'
-	'sonic-frameworks-file-search'
 	'sonic-frameworks-networkmanager'
+	'sonic-polkit-agent'
 )
 ((USE_SYSTEMD)) && makedepends+=('systemd')
 optdepends=(
@@ -124,7 +127,7 @@ optdepends=(
 	'discover: manage applications installation from the launcher'
 	'kdepim-addons: displaying PIM events in the calendar'
 	'plasma5-integration: use Plasma settings in Qt5 applications'
-	'sonic-frameworks-file-search: file search runner'
+	'plocate: indexed filename searches in the launcher'
 	'sonic-frameworks-networkmanager: IP based geolocation'
 	'sonic-workspace-wallpapers: additional wallpapers'
 	'xdg-desktop-portal-gtk: sync font settings to Flatpak apps'
@@ -150,7 +153,7 @@ source=(
 	"$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
 	'build-systemd-option.patch'
 )
-sha256sums=('7101b124adc183d7dab4e6af9e04afd7f224f76c48ea80274874f055641ad187'
+sha256sums=('99f6b526f77826700a783448884c01e680964024acc2868902022b6d4c27af4e'
             '46d21bdb2347afe7ee313196f4296cfc91f4e16e68eca9f0da3dcae42663a63d')
 
 prepare() {
