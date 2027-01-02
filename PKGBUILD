@@ -3,19 +3,66 @@
 _pkgname=IrateGoose
 pkgname=irate_goose-bin
 pkgver=1.3.0
-pkgrel=3
+pkgrel=4
 pkgdesc="GUI to configure virtual surround sound capabilities of PipeWire (prebuilt release binary)"
 arch=('x86_64')
 url="https://github.com/Barafu/IrateGoose"
 license=('MIT')
 depends=('pipewire' 'libdbus' 'xdg-desktop-portal' 'gtk3' 'libx11' 'libxcb')
+makedepends=('curl' 'python')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!strip')
-source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-source_x86_64=("${pkgname}-${pkgver}::${url}/releases/download/v${pkgver}/irate_goose")
-sha256sums=('5bdd5cf8fdb9cfd52e029d141c17d502cf1ebf4085e7197250572b9952451b5a')
-sha256sums_x86_64=('7b2b9e26e88133a2bbd2b295157dcd86d5e94572564192bec4ed5a730769cc77')
+
+# The GitHub release has no source tarball asset and the binary carries no
+# checksum sidecar. Resolve the latest release tag in pkgver(), then fetch the
+# matching binary + tag archive in prepare() and verify the binary against the
+# release asset's published sha256 digest (same API response as the release page).
+source=()
+sha256sums=()
+
+pkgver() {
+  local latest
+  latest=$(curl -fsSL "https://api.github.com/repos/Barafu/${_pkgname}/releases/latest" 2>/dev/null \
+    | python -c "import sys,json; print(json.load(sys.stdin)['tag_name'].lstrip('v'))" 2>/dev/null)
+  printf '%s\n' "${latest:-$pkgver}"
+}
+
+prepare() {
+  local tag="v${pkgver}"
+  local api="https://api.github.com/repos/Barafu/${_pkgname}/releases/tags/${tag}"
+  local meta url digest src_archive
+
+  meta=$(curl -fsSL "$api" | python -c '
+import json, sys
+rel = json.load(sys.stdin)
+for a in rel.get("assets", []):
+    if a.get("name") == "irate_goose":
+        print(a["browser_download_url"])
+        print((a.get("digest") or "").replace("sha256:", "").strip())
+        break
+' 2>/dev/null) || return 1
+  url=$(printf '%s\n' "$meta" | sed -n '1p')
+  digest=$(printf '%s\n' "$meta" | sed -n '2p')
+  if [[ -z "$url" || -z "$digest" ]]; then
+    echo "error: could not resolve irate_goose asset or sha256 digest for $tag" >&2
+    return 1
+  fi
+
+  local bin="${srcdir}/${pkgname}-${pkgver}"
+  if [[ ! -f "$bin" ]]; then
+    curl -fL --retry 3 -o "$bin.part" "$url"
+    mv "$bin.part" "$bin"
+  fi
+  echo "$digest  $bin" | sha256sum -c -
+
+  src_archive="${srcdir}/${_pkgname}-${pkgver}.tar.gz"
+  if [[ ! -f "$src_archive" ]]; then
+    curl -fL --retry 3 -o "$src_archive.part" "https://github.com/Barafu/${_pkgname}/archive/${tag}.tar.gz"
+    mv "$src_archive.part" "$src_archive"
+  fi
+  bsdtar -xf "$src_archive" -C "$srcdir"
+}
 
 package() {
   install -Dm755 "${srcdir}/${pkgname}-${pkgver}" \
