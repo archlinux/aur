@@ -30,10 +30,11 @@ prepare() {
 }
 
 build() {
-  cd "$srcdir/${pkgname%-git}"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
 
-  CARGO_TARGET_DIR='target' \
-    cargo build --frozen --release --all-features
+  cd "$srcdir/${pkgname%-git}"
+  cargo build --frozen --release --all-features
 
   target/release/trashy completions zsh > _trashy.zsh
   target/release/trashy completions bash > trashy.bash
