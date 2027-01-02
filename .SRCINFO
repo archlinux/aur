@@ -1,6 +1,6 @@
 pkgbase = create-egregore
 	pkgdesc = Set up Egregore shared cognition workspaces for Claude Code or Codex
-	pkgver = 0.23.1
+	pkgver = 0.23.2
 	pkgrel = 1
 	url = https://egregore.xyz/
 	arch = any
@@ -11,10 +11,10 @@ pkgbase = create-egregore
 	optdepends = github-cli: first-party GitHub authentication path
 	optdepends = claude-code: Claude Code runtime
 	optdepends = openai-codex-bin: Codex runtime
-	noextract = create-egregore-0.23.1.tgz
-	source = https://registry.npmjs.org/create-egregore/-/create-egregore-0.23.1.tgz
+	noextract = create-egregore-0.23.2.tgz
+	source = https://registry.npmjs.org/create-egregore/-/create-egregore-0.23.2.tgz
 	source = LICENSE
-	sha256sums = 38aae3987b4664936171dfe88ce11867120c43fb0ed0da6aed8426540e8434ab
+	sha256sums = dd5c79524fff9422f67a1aa8d2e703d990dbaabfc9f6c2231c6e38a191a2d46b
 	sha256sums = 209c1cd2733a2bc403232f439e185db49ff94b516190cd7b17c5a3d2c256dd80
 
 pkgname = create-egregore
