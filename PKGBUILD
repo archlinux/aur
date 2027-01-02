@@ -21,7 +21,7 @@ depends=(
   lib32-glibc
   lib32-gnutls
   lib32-zlib
-  rtmpdump
+  "rtmpdump>=$epoch:$pkgver"
 )
 makedepends=(git)
 provides=(librtmp.so)

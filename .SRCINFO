@@ -11,7 +11,7 @@ pkgbase = lib32-rtmpdump
 	depends = lib32-glibc
 	depends = lib32-gnutls
 	depends = lib32-zlib
-	depends = rtmpdump
+	depends = rtmpdump>=1:2.6
 	provides = librtmp.so
 	source = nettle-4.patch
 	sha256sums = b9cbbcf14d9fb46962d541544f47226909a7bc7191e2be50cfd0c73c73c4b80d
