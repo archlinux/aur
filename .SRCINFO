@@ -1,6 +1,6 @@
 pkgbase = tinydroid-bin
 	pkgdesc = Run Android 11 apps in one process, without a virtual machine (prebuilt)
-	pkgver = 0.11.5
+	pkgver = 0.12.1
 	pkgrel = 1
 	url = https://github.com/zhinea/tinydroid
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = tinydroid-bin
 	optdepends = libglvnd: draw OpenGL ES with the graphics card
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
 	optdepends = noto-fonts-emoji: emoji
-	provides = tinydroid=0.11.5
+	provides = tinydroid=0.12.1
 	conflicts = tinydroid
 	options = !strip
 	options = !debug
-	source = https://github.com/zhinea/tinydroid/releases/download/v0.11.5/tinydroid-v0.11.5-linux-x86_64.tar.xz
-	sha256sums = ea4dda0ab312f455ba64d6c276074c3736fa8a7643086c8d2b88c5ec30207730
+	source = https://github.com/zhinea/tinydroid/releases/download/v0.12.1/tinydroid-v0.12.1-linux-x86_64.tar.xz
+	sha256sums = b67337345b29e97c12462688a8828b718465191f5a01aac051018cf55ecfea29
 
 pkgname = tinydroid-bin

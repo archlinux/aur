@@ -1,7 +1,7 @@
 # Maintainer: Snowy Fluffy <snowy.lnnk@gmail.com>
 pkgname=tinydroid-bin
 _pkgname=tinydroid
-pkgver=0.11.5
+pkgver=0.12.1
 pkgrel=1
 pkgdesc='Run Android 11 apps in one process, without a virtual machine (prebuilt)'
 arch=('x86_64')
@@ -25,7 +25,7 @@ conflicts=("$_pkgname")
 # image/ holds ARM64 libraries of Android, which must stay as they are.
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/$_pkgname-v$pkgver-linux-x86_64.tar.xz")
-sha256sums=('ea4dda0ab312f455ba64d6c276074c3736fa8a7643086c8d2b88c5ec30207730')
+sha256sums=('b67337345b29e97c12462688a8828b718465191f5a01aac051018cf55ecfea29')
 
 build() {
 	cd "$_pkgname-linux-x86_64"
