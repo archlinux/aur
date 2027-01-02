@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-addons-downloader
 	pkgdesc = Support for downloading application assets from the network
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-addons-downloader
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = sonic-frameworks-addons-downloader
 	depends = sonic-frameworks-widgets-addons
 	provides = knewstuff
 	conflicts = knewstuff
-	source = sonic-frameworks-addons-downloader-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-addons-downloader/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = ea5a17622392b8d551a1948d400f82d78aaa018b030e6b1b7351605eae1de257
+	source = sonic-frameworks-addons-downloader-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-addons-downloader/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = 35d3c2d6584b7722c8b5daf4d62a770286d8fb3823524a1641fd0418a49557f8
 
 pkgname = sonic-frameworks-addons-downloader

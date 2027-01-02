@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-addons-downloader
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Support for downloading application assets from the network'
 arch=('x86_64')
@@ -39,7 +39,7 @@ provides=('knewstuff')
 conflicts=('knewstuff')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('ea5a17622392b8d551a1948d400f82d78aaa018b030e6b1b7351605eae1de257')
+sha256sums=('35d3c2d6584b7722c8b5daf4d62a770286d8fb3823524a1641fd0418a49557f8')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
