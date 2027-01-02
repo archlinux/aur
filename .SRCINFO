@@ -1,0 +1,30 @@
+pkgbase = video2x-ncnn-fix
+	pkgdesc = Video2X video upscaling and frame interpolation with the ncnn compatibility backport
+	pkgver = 6.4.0
+	pkgrel = 1
+	url = https://github.com/k4yt3x/video2x
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = git
+	makedepends = cmake
+	makedepends = clang
+	makedepends = vulkan-headers
+	makedepends = boost
+	depends = ffmpeg
+	depends = ncnn
+	depends = openmp
+	depends = vulkan-driver
+	depends = spdlog
+	depends = boost-libs
+	provides = video2x=6.4.0
+	conflicts = video2x
+	source = git+https://github.com/k4yt3x/video2x.git#tag=6.4.0
+	source = git+https://github.com/k4yt3x/librealesrgan-ncnn-vulkan.git#commit=c1f255524f79566c40866b38e5e65b40adf77eee
+	source = git+https://github.com/k4yt3x/librealcugan-ncnn-vulkan.git#commit=d9c5a7eb4c8475af6110496c27c3d1f702f9b96a
+	source = git+https://github.com/k4yt3x/librife-ncnn-vulkan.git#commit=f1de3a97c49e1bed4a625aa8eef92586a4871e74
+	b2sums = 9ef95c906046fbfa8f4514b0be90ff5375248af1c48cf20d022d19a6ab64f1ed9f0d83c39b300761b1ad34dfe4b52cc7020412d50085bd73c912b984109276f6
+	b2sums = 9135b4a5268c43377b668cf78d65edaa7d3b883f8ad0e4c515ad30f0fca2643003d19456f8db31280166525cf7fe5fcf582913694763c341a683f364fcc4e289
+	b2sums = 699623c532442c84b95a70d6f322dd50c899ddb1e639afa0470a095a510bc10e76d601cfe886ff633117a92c8eb6ddd40e98a674b138a75b1ab4aef89a2db3c5
+	b2sums = b70de8f26bff7d278df7c52392f9e98fdb41a240e07418aac1262b1c7c4bb17dd39bb46bad23ebd007ae950e238d2a36bd58e124490caa77b3b02a0159f0b122
+
+pkgname = video2x-ncnn-fix
