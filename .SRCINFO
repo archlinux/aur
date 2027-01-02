@@ -1,6 +1,6 @@
 pkgbase = sonic-write-daemon
 	pkgdesc = SonicDE daemon listening for wall and write messages
-	pkgver = 6.8.0
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-write-daemon
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = sonic-write-daemon
 	depends = sonic-frameworks-pseudo-terminal
 	provides = kwrited
 	conflicts = kwrited
-	source = sonic-write-daemon-6.8.0.tar.gz::https://github.com/Sonic-DE/sonic-write-daemon/archive/refs/tags/6.8.0.tar.gz
-	sha256sums = bd29ccd2ae12ba0f460c22447c1ca494992887848aabc21663124c32047e19ad
+	source = sonic-write-daemon-6.8.4.tar.gz::https://github.com/Sonic-DE/sonic-write-daemon/archive/refs/tags/6.8.4.tar.gz
+	sha256sums = 2f9c183d1d62c908677134c3f4ca5a56f8561672d4e5a1c7f860dd9ff4da1592
 
 pkgname = sonic-write-daemon

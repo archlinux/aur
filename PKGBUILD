@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-write-daemon
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='SonicDE daemon listening for wall and write messages'
 arch=('x86_64')
@@ -27,7 +27,7 @@ provides=('kwrited')
 conflicts=('kwrited')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('bd29ccd2ae12ba0f460c22447c1ca494992887848aabc21663124c32047e19ad')
+sha256sums=('2f9c183d1d62c908677134c3f4ca5a56f8561672d4e5a1c7f860dd9ff4da1592')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
