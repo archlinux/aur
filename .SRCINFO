@@ -1,16 +1,14 @@
 pkgbase = blob
-	pkgdesc = A minimal note manager that stays out of your way
-	pkgver = 1.5.0
+	pkgdesc = A minimal note manager that stays out of your way.
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/aaravmaloo/blob
 	arch = x86_64
 	license = GPL-2.0-only
 	makedepends = make
 	makedepends = gcc
-	depends = glibc
-	depends = libgcc
 	provides = blob
-	source = blob-1.5.0.tgz::https://github.com/aaravmaloo/blob/archive/v1.5.0.tar.gz
-	sha256sums = cc8201216c019e7d007aa5a34ad348ba4d5fc897e57e9c6c294ad9b4cb6c0af4
+	source = blob-1.6.0.tgz::https://github.com/aaravmaloo/blob/archive/v1.6.0.tar.gz
+	sha256sums = c1ed7192b603395d085402c11772c2d3b40a1205bdfb1260597ab0edbee9194d
 
 pkgname = blob
