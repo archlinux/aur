@@ -1,7 +1,7 @@
 # Maintainer: Chris <goabonga@pm.me>
 
 pkgname=mixer-gpd
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Audio mixer for the GPD Pocket with a per-application mixing daemon'
 arch=('x86_64')
@@ -10,8 +10,12 @@ license=('MIT')
 depends=('alsa-lib'
          'ctui'
          'glibc'
+         'json-c'
+         'libgcc'
+         'libstdc++'
          'ncurses')
-makedepends=('pkgconf')
+makedepends=('pkgconf'
+             'toml11')
 checkdepends=('python')
 optdepends=('ttf-meslo-nerd: Powerline glyphs')
 # It is the former gpd-pocket-mixer, which owned the same files.
@@ -22,7 +26,7 @@ backup=('etc/alsa/conf.d/99-mixer.conf')
 install=mixer-gpd.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Provisional: set the checksum of mixer-gpd once the tag v$pkgver exists.
-sha256sums=('a89a427d8e8f2c3581c501bda3cb9bebdaeffa420d6a4bc706c1259bf58d671c')
+sha256sums=('6f644e48f753acf7188a43b57eb1f0e3f52c140267de447da0be078ad384fac5')
 
 build() {
   cd "$pkgname-$pkgver"
