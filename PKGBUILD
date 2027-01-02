@@ -2,7 +2,7 @@
 
 pkgname=astra-wormhole-bin
 _pkgname=astra-wormhole
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Material 3 Expressive xdg-desktop-portal backend for Hyprland (prebuilt binary)'
 arch=('x86_64')
@@ -13,9 +13,11 @@ depends=(
 	'libstdc++'
 	'glibc'
 	'glib2'
+	'kservice'
 	'qt6-base'
 	'qt6-declarative'
 	'qt6-svg'
+	'wayland'
 	'xdg-desktop-portal'
 )
 optdepends=(
@@ -37,7 +39,7 @@ source=(
 	"wormhole-systemd-${pkgver}.service.in::${_raw}/assets/init/xdg-desktop-portal-wormhole.service.in"
 	"LICENSE-${pkgver}::${_raw}/LICENSE"
 )
-sha256sums=('a8f61ba45e7f6d4c1ba517fafe3556e85fea61666d705a78bd28246ae93395ab'
+sha256sums=('7ca8e150fa463998f2f6e3ee9ca8568da2a1fd9dd1c03d53dbc649bb34dafc14'
             '641a39ef5c8b27b9bd968b990de9237af6359c530cb770bf57bddd78ab6f57c0'
             '518935b936d6ce9980a8b0d11e295ee30e441d86084ec7ad8c497844d895394d'
             '5bc3059d3f04dd17d18b0aa4fdec15e92b729957f7910e4d7142452cb6dc75de'
@@ -48,6 +50,7 @@ package() {
 	# The same files the CMake install lays out.
 	install -Dm755 "${_pkgname}-v${pkgver}" "${pkgdir}/usr/bin/wormhole"
 	ln -s wormhole "${pkgdir}/usr/bin/xdg-desktop-portal-wormhole"
+	ln -s wormhole "${pkgdir}/usr/bin/wormhole-share-picker"
 	install -Dm644 "wormhole-${pkgver}.portal" "${pkgdir}/usr/share/xdg-desktop-portal/portals/wormhole.portal"
 	install -Dm644 "wormhole-portals-${pkgver}.conf" "${pkgdir}/usr/share/xdg-desktop-portal/wormhole-portals.conf"
 	sed 's|@WORMHOLE_BIN@|/usr/bin/wormhole|' "wormhole-dbus-${pkgver}.service.in" |
