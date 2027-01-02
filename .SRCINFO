@@ -1,6 +1,6 @@
 pkgbase = python-p115client
 	pkgdesc = Python 115 webdisk client.
-	pkgver = 0.0.9.8.9.2
+	pkgver = 0.0.9.8.9.3
 	pkgrel = 1
 	url = https://pypi.org/project/p115client
 	arch = any
@@ -53,7 +53,7 @@ pkgbase = python-p115client
 	conflicts = python-p115client
 	options = !strip
 	options = !debug
-	source = p115client-0.0.9.8.9.2.tar.gz::https://files.pythonhosted.org/packages/source/p/p115client/p115client-0.0.9.8.9.2.tar.gz
-	sha256sums = 72a275abf889b623631d39e0cb0c963a334dfdcd7e6165157539968c5299c095
+	source = p115client-0.0.9.8.9.3.tar.gz::https://files.pythonhosted.org/packages/source/p/p115client/p115client-0.0.9.8.9.3.tar.gz
+	sha256sums = 341b843c0ccde8440e4a8dd6e8d0fd1e2aa53d7582ccf1a883c1c1128a91305e
 
 pkgname = python-p115client
