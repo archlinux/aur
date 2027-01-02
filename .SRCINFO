@@ -1,7 +1,8 @@
 pkgbase = bimcraft-bin
 	pkgdesc = Open-source building information modeling: plans, sections, 3D, schedules and IFC (prebuilt binaries)
-	pkgver = 1.0.0_pre.1
+	pkgver = 1.0.0
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/IPedrax/BIMCraft
 	arch = x86_64
 	arch = aarch64
@@ -16,6 +17,9 @@ pkgbase = bimcraft-bin
 	license = OFL-1.1
 	license = Ubuntu-font-1.0
 	license = Bitstream-Vera
+	license = CC-BY-3.0
+	license = CC-BY-4.0
+	license = LicenseRef-SCOWL
 	depends = glibc
 	depends = libgcc
 	depends = libxkbcommon
@@ -33,15 +37,16 @@ pkgbase = bimcraft-bin
 	optdepends = dbus: file dialogs through the portal
 	optdepends = zenity: open and save dialogs when no portal is available
 	optdepends = xdg-utils: open links with xdg-open
-	provides = bimcraft=1.0.0_pre.1
+	optdepends = fontconfig: system fonts for scripts the built-in fonts lack
+	provides = bimcraft=1.0.0
 	conflicts = bimcraft
 	options = !strip
 	options = !debug
-	source = epaint_default_fonts-0.36.2.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.36.2.crate
-	sha256sums = 773fa9c96dd0dbef887e39d0ed6177f141cce4d68e6041df77570aa3702dfa13
-	source_x86_64 = https://github.com/IPedrax/BIMCraft/releases/download/v1.0.0-pre.1/bimcraft-1.0.0-pre.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = d6932c555aab7c6e7761823033fe81e1fb4cb2598283f40a165b3a50da2ae34f
-	source_aarch64 = https://github.com/IPedrax/BIMCraft/releases/download/v1.0.0-pre.1/bimcraft-1.0.0-pre.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = db06e847d33d9e6e182a43fa37ed46ec1ba8001a0039411a7892a56a48e81898
+	source = epaint_default_fonts-0.38.1.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.38.1.crate
+	sha256sums = ce0a6abdf4287d0cf22a9f1e0e7397e1a8cf7ac7210c5161e82db904e7fdafe4
+	source_x86_64 = https://github.com/IPedrax/BIMCraft/releases/download/v1.0.0/bimcraft-1.0.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 014557e4b61406774c46a0b638759c15d1d677ef4c2ae6edb9da8000941349a8
+	source_aarch64 = https://github.com/IPedrax/BIMCraft/releases/download/v1.0.0/bimcraft-1.0.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 34b2d9dec4809f90af2aa889767f178cedf2bd403ac199b05d85fd0791a23019
 
 pkgname = bimcraft-bin
