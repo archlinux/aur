@@ -6,8 +6,8 @@
 : "${USE_SYSTEMD:=1}"
 
 pkgname=sonic-workspace-addons
-pkgver=6.8.0
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='All kind of addons to improve your SonicDE experience'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-workspace-addons'
@@ -32,6 +32,7 @@ depends=(
 	'sonic-frameworks-internationalization'
 	'sonic-frameworks-io'
 	'sonic-frameworks-keybind'
+	'sonic-frameworks-logging'
 	'sonic-frameworks-notifications'
 	'sonic-frameworks-package'
 	'sonic-frameworks-progress-ui'
@@ -48,6 +49,7 @@ depends=(
 	'sonic-frameworks-windowsystem'
 	'sonic-frameworks-xml-gui'
 	'sonic-interface-libraries'
+	'sonic-terminal'
 	'sonic-win'
 	'sonic-workspace'
 )
@@ -68,7 +70,7 @@ provides=('kdeplasma-addons')
 conflicts=('kdeplasma-addons')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('8dea587ca5528d60618caed972445afd94aef4a53bf2aa2e67d4fbf762400123')
+sha256sums=('60f999a3e7f91b8542a97017b0c9edda70881cadfbcb0ee03d56db6f16be9886')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
