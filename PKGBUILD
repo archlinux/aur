@@ -1,7 +1,7 @@
 # Maintainer: motherofmilk <iulian.dita@gmail.com>
 
 pkgname=exposuremap-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Show how a Docker Compose change alters reachability and compromise blast radius'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('exposuremap')
 options=('!strip' '!debug')
 source_x86_64=("exposuremap-${pkgver}-linux-amd64.tar.gz::${url}/releases/download/v${pkgver}/exposuremap-linux-amd64.tar.gz")
 source_aarch64=("exposuremap-${pkgver}-linux-arm64.tar.gz::${url}/releases/download/v${pkgver}/exposuremap-linux-arm64.tar.gz")
-sha256sums_x86_64=('0d4df8976276624fc8ca2eb97029bde4ceaf858167eea6b7aa52b11b6e5958b9')
-sha256sums_aarch64=('b3e43a726ccb0cb2f331db3eec0c266d85a0cc7be0010a81e5258353ae36b760')
+sha256sums_x86_64=('be14c1c64bc2b3a9df92c774908fae644d37c708e84dd415d6b7876be07e4e12')
+sha256sums_aarch64=('97b2f1b7ac9da9df5eb477cf5608ec9257b235d9f3f1951b88d354c4519b9462')
 
 package() {
   local goarch=amd64

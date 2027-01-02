@@ -1,18 +1,18 @@
 pkgbase = exposuremap-bin
 	pkgdesc = Show how a Docker Compose change alters reachability and compromise blast radius
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/iuliandita/exposuremap
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	provides = exposuremap=0.2.0
+	provides = exposuremap=0.2.1
 	conflicts = exposuremap
 	options = !strip
 	options = !debug
-	source_x86_64 = exposuremap-0.2.0-linux-amd64.tar.gz::https://github.com/iuliandita/exposuremap/releases/download/v0.2.0/exposuremap-linux-amd64.tar.gz
-	sha256sums_x86_64 = 0d4df8976276624fc8ca2eb97029bde4ceaf858167eea6b7aa52b11b6e5958b9
-	source_aarch64 = exposuremap-0.2.0-linux-arm64.tar.gz::https://github.com/iuliandita/exposuremap/releases/download/v0.2.0/exposuremap-linux-arm64.tar.gz
-	sha256sums_aarch64 = b3e43a726ccb0cb2f331db3eec0c266d85a0cc7be0010a81e5258353ae36b760
+	source_x86_64 = exposuremap-0.2.1-linux-amd64.tar.gz::https://github.com/iuliandita/exposuremap/releases/download/v0.2.1/exposuremap-linux-amd64.tar.gz
+	sha256sums_x86_64 = be14c1c64bc2b3a9df92c774908fae644d37c708e84dd415d6b7876be07e4e12
+	source_aarch64 = exposuremap-0.2.1-linux-arm64.tar.gz::https://github.com/iuliandita/exposuremap/releases/download/v0.2.1/exposuremap-linux-arm64.tar.gz
+	sha256sums_aarch64 = 97b2f1b7ac9da9df5eb477cf5608ec9257b235d9f3f1951b88d354c4519b9462
 
 pkgname = exposuremap-bin
