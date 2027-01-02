@@ -1,7 +1,7 @@
 # Maintainer: Valentin Batz <valentin.batz+archlinux@posteo.de>
 
 pkgname=tca-calendar-bin
-pkgver=0.14.2
+pkgver=0.14.3
 pkgrel=1
 pkgdesc="Desktop calendar for CalDAV with clocko:do time tracking"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('cairo' 'dbus' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicol
 options=('!strip' '!emptydirs')
 conflicts=('tca' 'tca-calendar')
 source_x86_64=("https://github.com/hrzlgnm/tca/releases/download/v$pkgver/tca_${pkgver}_amd64.deb" "tca_${pkgver}_amd64.deb.sig::https://github.com/hrzlgnm/tca/releases/download/v$pkgver/tca_${pkgver}_amd64.deb.asc" "https://github.com/hrzlgnm/tca/releases/download/v$pkgver/tca_linux_x64" "tca_linux_x64.sig::https://github.com/hrzlgnm/tca/releases/download/v$pkgver/tca_linux_x64.asc")
-sha256sums_x86_64=('e95c9c7224e35c07d0d6867126d0cd5b0a2c75e6943dfcefa16aa409241ceb73' 'SKIP' 'b5f80231e2ed08ad9f422c6e4f29fc71265266a7b6334e8d134f5aa1ef8ffb1d' 'SKIP')
+sha256sums_x86_64=('cfd5c0affc91565807e9ebfc6972a273e3ea6a465583fd48bf005c6f660fa977' 'SKIP' '14a481276408d5003148037f24974fa3371932e89bc582d6a5161fd0e1d6d246' 'SKIP')
 validpgpkeys=('030E86C19549819CB9BA36B8A97DB931AA7EFF13')
 package() {
     # The .deb contains the icons, .desktop file and other files installed to shared.
