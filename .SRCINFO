@@ -1,7 +1,7 @@
 pkgbase = helcanium-bin
 	pkgdesc = Helium Browser with native Wayland Vulkan rendering and Vulkan Video decoding/encoding (prebuilt)
 	pkgver = 160.0.8195.44
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/lumexren/vulcanium
 	arch = x86_64
 	license = BSD-3-Clause
@@ -71,10 +71,10 @@ pkgbase = helcanium-bin
 	conflicts = helium-browser-bin
 	conflicts = helium-browser-beta-bin
 	conflicts = helcanium
-	noextract = helcanium-160.0.8195.44-2-x86_64.pkg.tar.zst
+	noextract = helcanium-160.0.8195.44-3-x86_64.pkg.tar.zst
 	options = !strip
 	backup = etc/helcanium/default-flags.conf
-	source = https://github.com/lumexren/vulcanium/releases/download/v160.0.8195.44-2/helcanium-160.0.8195.44-2-x86_64.pkg.tar.zst
-	sha256sums = 65c91c0c577bfe86903db46758e973933ed2f869eb228bac3674f55e86295b81
+	source = https://github.com/lumexren/vulcanium/releases/download/v160.0.8195.44-3/helcanium-160.0.8195.44-3-x86_64.pkg.tar.zst
+	sha256sums = e46336526e8c58d102ce6dd1a46656558747d41d47712166474e609ec17a1b79
 
 pkgname = helcanium-bin
