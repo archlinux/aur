@@ -1,14 +1,14 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=audio-tagger-bin
 _pkgname=audio-tagger
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Tag editor for audio files in the style of Mp3tag, with a command line tool (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/audio-tagger'
 license=('GPL-3.0-or-later')
-depends=('cairo' 'curl' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'pango' 'taglib' 'zlib')
+depends=('cairo' 'curl' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libgcc' 'libstdc++' 'pango' 'taglib' 'zlib')
 optdepends=('rsgain: ReplayGain')
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
