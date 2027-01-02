@@ -1,0 +1,16 @@
+pkgbase = open-audioctl-driver-fifine
+	pkgdesc = FIFINE AM8 UAC and BM66PRO RGB boom arm driver for open-audioctl
+	pkgver = 1.0.0
+	pkgrel = 13
+	url = https://github.com/open-audioctl/driver-fifine
+	arch = x86_64
+	license = LicenseRef-MITNC-1.1
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = open-audioctl
+	depends = alsa-lib
+	depends = libpulse
+	source = open-audioctl-driver-fifine-1.0.0.tar.gz::https://github.com/open-audioctl/driver-fifine/releases/download/v1.0.0/open-audioctl-driver-fifine-1.0.0.tar.gz
+	sha256sums = d600b3cfe4a58e3bf1f9cb10e7b2a1c3c1ff3ad775fb2b94b225a3e13a13220c
+
+pkgname = open-audioctl-driver-fifine
