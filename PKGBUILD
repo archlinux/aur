@@ -3,7 +3,7 @@
 pkgname=pollen-git
 _repo=pollen
 pkgver=0.1.0.r1102.g6e0cd62d3
-pkgrel=1
+pkgrel=2
 pkgdesc="A Linux desktop that's easy to learn and yours to shape"
 arch=('x86_64' 'aarch64')
 url='https://github.com/noctalia-dev/pollen'
@@ -43,10 +43,9 @@ optdepends=(
   'gvfs-dnssd: network discovery'
   'gvfs-mtp: phones and media devices'
 )
-# The umbriel, luciole and portal packages in extra come from the old repositories.
-provides=('umbriel' 'luciole' 'xdg-desktop-portal-umbriel' 'xdg-desktop-portal-impl')
+provides=('umbriel' 'luciole' 'pinentry-pollen' 'pollen-calc' 'xdg-desktop-portal-umbriel' 'xdg-desktop-portal-impl')
 backup=('etc/pam.d/pollen-login' 'etc/pam.d/pollen-login-greeter')
-conflicts=('umbriel' 'luciole' 'xdg-desktop-portal-umbriel')
+conflicts=('umbriel' 'luciole' 'pinentry-pollen' 'pollen-calc' 'xdg-desktop-portal-umbriel')
 
 source=("$_repo::git+$url.git#branch=main")
 sha256sums=('SKIP')
@@ -62,6 +61,9 @@ pkgver() {
 build() {
   arch-meson "$_repo" build --reconfigure \
     -Dtests=disabled \
+    -Dpinentry=enabled \
+    -Dportal=enabled \
+    -Dcalculator=enabled \
     -Dumbriel_harness=disabled \
     -Dgreeter_init=systemd \
     -Dgreeter_dependencies=dbus.service \
@@ -76,7 +78,7 @@ package() {
   install -Dm644 "$_repo/packaging/arch/pollen-login-greeter.pam" "$pkgdir/etc/pam.d/pollen-login-greeter"
   install -Dm644 "$_repo/packaging/arch/pollen-greeter.sysusers" "$pkgdir/usr/lib/sysusers.d/pollen-greeter.conf"
   local file
-  for file in LICENSE umbriel/umbrielfx/LICENSE toolkit/assets/fonts/tabler-icons-license.txt \
+  for file in LICENSE portal/LICENSE umbriel/umbrielfx/LICENSE toolkit/assets/fonts/tabler-icons-license.txt \
     third_party/luau/{LICENSE,lua_LICENSE}.txt third_party/wuffs/LICENSE-MIT; do
     install -Dm644 "$_repo/$file" "$pkgdir/usr/share/licenses/$pkgname/${file//\//-}"
   done
