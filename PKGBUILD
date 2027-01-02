@@ -2,7 +2,7 @@
 # Maintainer: Dominik Zarsky <dzarsky@dzarsky.eu>
 
 pkgname='kubeconfig-manager-bin'
-pkgver=0.10.3
+pkgver=0.10.4
 pkgrel=1
 pkgdesc='TUI + CLI for managing kubeconfig files and kubectl contexts'
 url='https://github.com/Loupeznik/kubeconfig-manager'
@@ -12,10 +12,10 @@ provides=('kubeconfig-manager')
 conflicts=('kubeconfig-manager')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Loupeznik/kubeconfig-manager/releases/download/v${pkgver}/kubeconfig-manager_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('f0c3b54745f6ff063c4817e979fd27d03406af531010fd9c042faa52b5135b57')
+sha256sums_aarch64=('8569c810b0b0261dbf80839ca7d3bf234cea24c35a584bd86aa73e0cfdd1bad3')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Loupeznik/kubeconfig-manager/releases/download/v${pkgver}/kubeconfig-manager_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('1e924848ee3ddb47b1329e92723478575d8ae500a67e0dcdbfde99da73ac4e4a')
+sha256sums_x86_64=('ffea7d6855b91481dba6c2aaaa0d43ce317dbd016a9a72efe0635e5e7cbc5efc')
 
 package() {
   install -Dm755 "./kcm" "${pkgdir}/usr/bin/kcm"
