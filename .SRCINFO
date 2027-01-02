@@ -1,6 +1,6 @@
 pkgbase = code-graph-rag-bin
 	pkgdesc = The ultimate RAG for your monorepo
-	pkgver = 0.11.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/vitali87/code-graph-rag
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = code-graph-rag-bin
 	provides = code-graph-rag
 	conflicts = code-graph-rag
 	options = !debug
-	source = code-graph-rag-bin-0.11.0-LICENSE::https://raw.githubusercontent.com/vitali87/code-graph-rag/v0.11.0/LICENSE
+	source = code-graph-rag-bin-0.13.0-LICENSE::https://raw.githubusercontent.com/vitali87/code-graph-rag/v0.13.0/LICENSE
 	sha256sums = b0c4bc8ac9df66d9d0a9d204af48b5cba2e7d469c2ff6ab51512de5e31319963
-	source_x86_64 = code-graph-rag-bin-0.11.0-x86_64::https://github.com/vitali87/code-graph-rag/releases/download/v0.11.0/code-graph-rag-linux-amd64
-	sha256sums_x86_64 = 93a9dc721c43dc55b53515c78471ae755bf757c3b7df069f0bc9100e0982369a
+	source_x86_64 = code-graph-rag-bin-0.13.0-x86_64::https://github.com/vitali87/code-graph-rag/releases/download/v0.13.0/code-graph-rag-linux-amd64
+	sha256sums_x86_64 = f946caf093439c35de4a63b4e2ad4c1ee5f7ba77912d2fae1a1996c3718663e7
 
 pkgname = code-graph-rag-bin
