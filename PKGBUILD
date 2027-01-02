@@ -1,7 +1,7 @@
 # Maintainer: Ralph Plawetzki <ralph@purejava.org>
 
 pkgname=keepassxc-cryptomator
-pkgver=1.3.2
+pkgver=1.3.3
 pkgrel=1
 pkgdesc="Store Cryptomator vault passwords in KeePassXC"
 arch=(any)
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('cryptomator' 'keepassxc')
 makedepends=('git' 'java-environment>=17' 'gradle')
 source=("git+https://github.com/purejava/keepassxc-cryptomator.git#tag=${pkgver}")
-sha256sums=('ace4e86c05181db4f88e3afbab1fd985321073941e8707d32f91f4c52a5684c9')
+sha256sums=('80719c4b78e2c5e6156a6b8f4412fcb80b9db6a7044c5ca8d89670df603722ba')
 options=('!strip')
 
 validpgpkeys=('54CF8E1F55CE7E977A0E41895BFB2076ABC48776')
