@@ -1,6 +1,6 @@
 pkgbase = fasthex
 	pkgdesc = fasthex, a very fast hex dumper, builds from source
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/CallMeAlphabet/fasthex
@@ -10,7 +10,7 @@ pkgbase = fasthex
 	depends = gcc-libs
 	provides = fasthex
 	conflicts = fasthex-bin
-	source = fasthex-0.6.1-089c12341ab150145dc2887b7c6f97aa293980be.tar.gz::https://github.com/CallMeAlphabet/fasthex/archive/089c12341ab150145dc2887b7c6f97aa293980be.tar.gz
+	source = fasthex-0.6.2-8e817a45f0069689f2f737898f9c8d3c8edf9f58.tar.gz::https://github.com/CallMeAlphabet/fasthex/archive/8e817a45f0069689f2f737898f9c8d3c8edf9f58.tar.gz
 	sha256sums = SKIP
 
 pkgname = fasthex
