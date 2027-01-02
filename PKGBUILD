@@ -1,7 +1,7 @@
 # Maintainer: Mimogu <https://github.com/Mimogu>
 pkgname=nautix-bin
 _pkgname=nautix
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc="Fast, lightweight, keyboard-first native Linux GUI file manager written in Rust (prebuilt binary)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=(
   'ripgrep: accelerated inside-file content search'
   'wl-clipboard: Wayland clipboard integration'
   'xclip: X11 clipboard integration'
-  'gvfs: SFTP/SMB/WebDAV/MTP network & phone mounts'
+  'gvfs: FTP/FTPS/SFTP/SMB/WebDAV/MTP network & phone mounts'
   'xdg-utils: fallback file opener and MIME manager'
   'zip: create .zip archives'
   'unzip: extract and peek .zip archives'
@@ -38,13 +38,14 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source=("${_pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('a983f42820b2837a10f444756ca3f20ea2691cc409b2b525481974070b6c93d8')
+sha256sums=('b89a7a5c6907c7caf53a63fb71c7e61e7b3f0ca21012e841f192064625beb567')
 
 package() {
   cd "${srcdir}/${_pkgname}-${pkgver}-linux-x86_64"
   install -Dm755 "${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
   install -Dm644 "${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
   install -Dm644 "${_pkgname}.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_pkgname}.svg"
+  install -Dm644 "io.github.mimogu.Nautix.metainfo.xml" "${pkgdir}/usr/share/metainfo/io.github.mimogu.Nautix.metainfo.xml"
   install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 }
