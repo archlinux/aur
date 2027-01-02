@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-barcode
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='A barcode API to produce QRCode barcodes and DataMatrix barcodes'
 arch=('x86_64')
@@ -31,7 +31,7 @@ provides=('prison')
 conflicts=('prison')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('bd42c7c6f7f50f5ef8fab24f70b84249436c906bfd1e536ff6db38278f463ba4')
+sha256sums=('99a2a203dc804ec9083b5fea2fe0463aebd1e09cd5db6871af882d0c1fcf3982')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
