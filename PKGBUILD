@@ -1,6 +1,6 @@
 # Maintainer: Wasylq <wasylq@protonmail.com>
 pkgname=moandrop
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='Find and share subtitles for a video by what the file is, not what it is called'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('GPL-3.0-only')
 depends=('glibc' 'libgl' 'libx11' 'libxcursor' 'libxrandr' 'libxinerama' 'libxi' 'libxxf86vm' 'libxkbcommon' 'wayland')
 makedepends=('go>=1.25')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('cddbd93b456e30c34ec6a6bdfebd0582b263acccb58b4d11570a03bfa6a7f0a1')
+sha256sums=('edcd3f8bada99c7092a17cb41fff116fff2e11627417116e578c75ea6462d8b0')
 
 build() {
     cd "MoanDrop-${pkgver}"
@@ -24,6 +24,7 @@ build() {
 package() {
     cd "MoanDrop-${pkgver}"
     install -Dm755 "${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
     install -Dm644 contrib/linux/moandrop.desktop "${pkgdir}/usr/share/applications/moandrop.desktop"
     install -Dm644 internal/ui/icon.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/moandrop.png"
     install -Dm644 internal/ui/fonts/OFL.txt "${pkgdir}/usr/share/licenses/${pkgname}/OFL.txt"
