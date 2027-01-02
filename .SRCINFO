@@ -1,6 +1,6 @@
 pkgbase = slasha-bin
 	pkgdesc = Self-hosted PaaS in a single binary that runs on any server
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/slashacom/slasha
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = slasha-bin
 	provides = slasha
 	conflicts = slasha
 	options = !debug
-	source = slasha-bin-0.4.0-LICENSE::https://raw.githubusercontent.com/slashacom/slasha/v0.4.0/LICENSE
+	source = slasha-bin-0.4.1-LICENSE::https://raw.githubusercontent.com/slashacom/slasha/v0.4.1/LICENSE
 	sha256sums = 67de0ab8847012e9ce62d52a651e155dc7a6065895404eaef3621ab3c77aaebc
-	source_x86_64 = slasha-bin-0.4.0-x86_64.tar.gz::https://github.com/slashacom/slasha/releases/download/v0.4.0/slasha-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = f636ec68d047c2c9f77ef35a3d73d0ff009ae8aafe43ad69fcdfa560cec61783
-	source_aarch64 = slasha-bin-0.4.0-aarch64.tar.gz::https://github.com/slashacom/slasha/releases/download/v0.4.0/slasha-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = c8fc17f8b298c18148f31c7c7c4ac5132f1ece81aa8a945d58f2782d95e7be1c
+	source_x86_64 = slasha-bin-0.4.1-x86_64.tar.gz::https://github.com/slashacom/slasha/releases/download/v0.4.1/slasha-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2b9d78e3d5a46d40741c38866d74975353a9148405c2262967bed4e06e30a2b8
+	source_aarch64 = slasha-bin-0.4.1-aarch64.tar.gz::https://github.com/slashacom/slasha/releases/download/v0.4.1/slasha-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 42230bf6adcb14908fc5195ed50dd5ac7f481208f4f3871c9f7a7733a4787722
 
 pkgname = slasha-bin
