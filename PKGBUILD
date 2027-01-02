@@ -1,19 +1,20 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=better-selector-bin
 _pkgname=better-selector
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Screen-share picker for xdg-desktop-portal-hyprland that remembers what each app shares (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/better-selector'
 license=('GPL-3.0-or-later')
 depends=(
   'cairo'
-  'gcc-libs'
   'glib2'
   'glibc'
   'gtk3'
+  'libgcc'
+  'libstdc++'
   'wayland'
 )
 optdepends=(
