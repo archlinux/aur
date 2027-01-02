@@ -1,7 +1,7 @@
 # Maintainer: Timothy Palpant <tim@palpant.us>
 
 pkgname=ktodo
-pkgver=1.4.2
+pkgver=1.4.3
 pkgrel=1
 pkgdesc='Native Todoist client built with Qt 6 and Kirigami'
 arch=('x86_64' 'aarch64')
@@ -46,7 +46,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgv
 # from ktodo-$pkgver.tar.gz.sha256 in the release; the release workflow prints
 # the line to paste. An unreplaced placeholder fails the build, which is the
 # point -- a wrong hash must stop the build, not be waved through.
-sha256sums=('2307d296fb7b4310cc53fc8e22567706bc05393cc6d89d10c9624d50ddd7ed15')
+sha256sums=('4ff78058f09e49a866e535dc53c0731648e6d4aef42522098e9cf474d0951138')
 
 # Todoist OAuth client registered for this package. A desktop application is a
 # "public client" under RFC 8252: anything shipped in the binary can be
