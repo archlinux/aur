@@ -1,6 +1,6 @@
 # Maintainer: saatvik333 <saatvik333sharma@gmail.com>
 pkgname=bloodcube-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Native Rubik's cube webcam scanner, 3-method solver, and 3D voice coach written in Blood"
 arch=('x86_64')
@@ -25,7 +25,7 @@ optdepends=(
 )
 options=('!strip' '!debug')
 source=("bloodcube-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/bloodcube-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('8924a02eda85da9d79df0ccc1a30da1dbf0118f1ad54714e5e1bb7e59550956d')
+sha256sums=('735f1abeee9503cd1e8808ac00479bc6fc3acc0424b551911422736db138d7dd')
 
 package() {
   cd "${srcdir}/bloodcube-${pkgver}-linux-x86_64"
