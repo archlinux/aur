@@ -2,7 +2,7 @@
 # Contributor: monsoon <monsoon235@users.noreply.aur.archlinux.org>
 
 pkgname=strata-engine-cuda
-pkgver=0.2.44
+pkgver=0.2.49
 pkgrel=1
 pkgdesc='Strata inference engine for NVIDIA GPUs using CUDA'
 arch=('x86_64')
@@ -22,7 +22,7 @@ makedepends=(
 provides=('strata-engine' 'strata-engine-provider')
 options=('!debug' '!lto' '!strip')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('453b3c2697ffeef54a3253b554d0ba03664eefe4726a7bbb19452bb6152653bd')
+sha256sums=('16e98121bf2b79ae43bba3248af536bc3b7273f859d7c4a2ecff39e6b7890042')
 
 # Upstream's CUDA 13 targets plus sm_80 for Ampere data-center cards.
 _cuda_archs=(75 80 86 89 120)
