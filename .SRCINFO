@@ -1,6 +1,6 @@
 pkgbase = dshub-bin
 	pkgdesc = Native desktop application for monitoring and controlling industrial devices via TCP/UDP
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/skjafar/dshub
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = dshub-bin
 	optdepends = xdg-desktop-portal: native file dialogs
 	provides = dshub
 	conflicts = dshub
-	source = dshub-0.5.1-linux.tar.gz::https://github.com/skjafar/dshub/releases/download/v0.5.1/dshub-linux.tar.gz
-	source = dshub-0.5.1.tar.gz::https://github.com/skjafar/dshub/archive/refs/tags/v0.5.1.tar.gz
-	sha256sums = 28e27c7238fbbbf0506285494b5cc4072d616fd0272b5083c7924a300160695d
-	sha256sums = 703739e2acf6afeabebc299e3e30034e5bc8b24b194b2dc1ae9115bb3d7cdf2b
+	source = dshub-0.5.2-linux.tar.gz::https://github.com/skjafar/dshub/releases/download/v0.5.2/dshub-linux.tar.gz
+	source = dshub-0.5.2.tar.gz::https://github.com/skjafar/dshub/archive/refs/tags/v0.5.2.tar.gz
+	sha256sums = 202083ce3a1fd0e2a08290113c59b6bbd9666f154fed837ea7531c9622055cf1
+	sha256sums = 98eed0dcf03f6a4085b6f4c1beb4ce3799811de6ee9cfba4b0f9210c1c5f2907
 
 pkgname = dshub-bin
