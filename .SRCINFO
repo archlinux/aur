@@ -1,6 +1,6 @@
 pkgbase = mocktail-git
 	pkgdesc = Android x86-64 Roblox compatibility runtime for Linux
-	pkgver = 1.0.5.r183.gd0bff3d
+	pkgver = 1.0.5.r184.g630555a
 	pkgrel = 2
 	url = https://github.com/komaruworld/mocktail
 	arch = x86_64
