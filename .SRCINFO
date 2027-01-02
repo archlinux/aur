@@ -1,6 +1,6 @@
 pkgbase = govault
 	pkgdesc = Native zero-CGO desktop client for Vaultwarden and Bitwarden-compatible servers
-	pkgver = 0.10.1
+	pkgver = 0.10.3
 	pkgrel = 1
 	url = https://github.com/txchen/govault
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = govault
 	provides = govault
 	conflicts = govault-bin
 	options = !strip
-	source = govault-0.10.1-linux-x64.pkg.tar.gz::https://github.com/txchen/govault/releases/download/v0.10.1/govault-0.10.1-linux-x64.pkg.tar.gz
-	source = govault-LICENSE::https://raw.githubusercontent.com/txchen/govault/v0.10.1/LICENSE
-	sha256sums = 2d14672c7ed1c3ea0ab01b3fa3fd330299837e9097ce9483d8a6af41f7a3e77f
-	sha256sums = SKIP
+	source = govault-0.10.3-linux-x64.pkg.tar.gz::https://github.com/txchen/govault/releases/download/v0.10.3/govault-0.10.3-linux-x64.pkg.tar.gz
+	source = govault-LICENSE::https://raw.githubusercontent.com/txchen/govault/v0.10.3/LICENSE
+	sha256sums = c64241c61578700167ca1ecacaca6bc63ad999e0b9f43a854122d73cb5bbb186
+	sha256sums = 2404f97980441c6a8b7875d2806fcbdbac2d52d6813392a5a87eeba4d4a5ea28
 
 pkgname = govault
