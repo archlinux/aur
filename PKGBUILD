@@ -3,7 +3,7 @@
 
 pkgname=(backintime backintime-cli)
 _pkgname="backintime"
-pkgver=1.7.1
+pkgver=1.7.2
 pkgrel=1
 arch=(any)
 url="https://github.com/bit-team/backintime"
@@ -12,7 +12,7 @@ makedepends=(asciidoctor man-db python-pyfakefs)
 #checkdepends=(openssh python-dbus rsync systemd python-pyfakefs oxygen-icons python-pylint)
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/bit-team/$_pkgname/archive/refs/tags/v$pkgver.tar.gz"
 backintime-backup-job.{service,timer})
-sha256sums=('acf70a8652b8ef61f6e6c15ed1ca2bd376f461cb0e9d5618fd80f121409a5a8c'
+sha256sums=('bb55f9dcdb695e3d7fa2df7a6516765f6f9600f923839a847b81d201fc968788'
             'bd775a9e1e865323874ad737e61853df873c29c902bb988806fc3943645fb44d'
             '5f9346be71d16786cb547362fe35755c8af59095e985c27d28ac14dfe791b7c8')
 
