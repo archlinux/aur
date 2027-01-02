@@ -1,4 +1,4 @@
-# Maintainer: David Pfefferlé <pfefferle dot david at gmail dot com>
+# Maintainer: Tobias Hoppe <tobi at hoppeban dot de>
 
 pkgname=brother-hll2865dw
 pkgver=4.1.1_0
