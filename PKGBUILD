@@ -1,15 +1,15 @@
-# Maintainer: TheElevatedOne <adam.mlady@elevated.ovh>
+# Maintainer: TheElevatedOne <adam.mlady@elevated.red>
 
 pkgname=k86-software-bin
 _pkgname=k86-software
 _tarname=attackshark-k86
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Configuration software for the Attack Shark K86 keyboard (CLI, GTK 3 GUI and C library, prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/TheElevatedOne/K86-Software-Linux'
 license=('GPL-3.0-only')
-depends=('gcc-libs' 'glibc' 'gtk3' 'libayatana-appindicator')
+depends=('libgcc' 'libstdc++' 'glibc' 'gtk3' 'libayatana-appindicator')
 provides=("$_pkgname=$pkgver" 'libk86.so')
 conflicts=("$_pkgname" "$_tarname")
 # The release binaries are already stripped.
