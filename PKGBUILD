@@ -1,6 +1,6 @@
 # Maintainer: igo95862 at yandex dot ru
 pkgname=bubblejail
-pkgver=0.10.4
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Bubblewrap based sandboxing utility"
 arch=('x86_64')
@@ -42,7 +42,7 @@ source=(
 # Alternative if the above keyserver does not work
 # curl -s 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x5a3d06576a6a67443dfbe856f1a55e62951b2143' | gpg --import
 validpgpkeys=('5A3D06576A6A67443DFBE856F1A55E62951B2143')
-sha512sums=('14cf538a980c4eec61567e29146b0b00cabb263c20bfa8191d7e4d314d4894904486d4092c268e46d9c1b292faa96fcfd55bc3389c6af47cdc34f158c8264562'
+sha512sums=('97033e334b5b1f1e6ec37e1762c4f6f787fa5497dc538458be49f22e01e84b9680ac42db76e01a3c257f9276b3d06616a9cc340a5a8746421c587a6035a97ede'
             'SKIP')
 
 build () {
