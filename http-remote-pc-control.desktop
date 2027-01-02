@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=HTTP Remote PC Control
+Comment=Let your other PCs control this one
+Exec=http-remote-pc-control
+Icon=http-remote-pc-control
+Terminal=true
+Categories=Utility;
