@@ -1,6 +1,6 @@
 # Maintainer: hahwul <hahwul@gmail.com>
 pkgname=ruto
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Run tasks with the first available implementation'
 arch=('x86_64' 'aarch64')
@@ -9,8 +9,8 @@ license=('MIT')
 depends=('sh')
 source_x86_64=("$url/releases/download/v$pkgver/ruto-v$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/ruto-v$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('29b25ee44c68caf9a393e62aaf9941cbca270d1d063b55b37efa4e6f85aa9e11')
-sha256sums_aarch64=('b2d9cfc23d66e27246aae64c098071dd75f99a4d151743e2114ccf8210745ec4')
+sha256sums_x86_64=('2062b755bdb77269c4aee8690ac8d3f5a0546b4d1855313bf97312429d2cb494')
+sha256sums_aarch64=('12ac285a7f1d0ddbf72690d5e46032bbb41555b986378f6d44f1c7914c8e168f')
 
 package() {
   local cpu="$CARCH"
