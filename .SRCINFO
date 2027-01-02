@@ -1,20 +1,24 @@
 pkgbase = bluetooth-gpd
 	pkgdesc = Linux Bluetooth manager with a daemon, a terminal interface, SBC audio and an ALSA plugin
-	pkgver = 0.4.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/goabonga/bluetooth-gpd
 	install = bluetooth-gpd.install
 	arch = x86_64
 	license = MIT
 	makedepends = pkgconf
+	makedepends = toml11
 	depends = alsa-lib
 	depends = ctui
 	depends = glibc
+	depends = json-c
+	depends = libgcc
+	depends = libstdc++
 	depends = ncurses
 	depends = sbc
 	options = !debug
 	backup = etc/alsa/conf.d/99-bluetooth.conf
-	source = bluetooth-gpd-0.4.0.tar.gz::https://github.com/goabonga/bluetooth-gpd/archive/refs/tags/v0.4.0.tar.gz
-	sha256sums = d5db2baff51e5c7aaa561e5bced2fa8d8c1210a51b55411e483c3affce07cb74
+	source = bluetooth-gpd-0.6.0.tar.gz::https://github.com/goabonga/bluetooth-gpd/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 02702e270d64938fbb73cb6bebb58fcca5a6ac880cecee977d04e3ce90b9217e
 
 pkgname = bluetooth-gpd
