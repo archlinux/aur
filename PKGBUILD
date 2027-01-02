@@ -19,7 +19,7 @@ _minorver=
 _securityver=
 _updatever=
 pkgver=27.0.0.0.r1.g15949ca
-pkgrel=1
+pkgrel=2
 _git_tag=jdk-${_majorver}.${_minorver}.${_securityver}+${_updatever}
 arch=('x86_64')
 url='https://openjdk.org/projects/wakefield/'
@@ -30,7 +30,6 @@ makedepends=(
   bash
   cpio
   freetype2
-  gcc-libs
   giflib
   git
   glibc
@@ -39,9 +38,11 @@ makedepends=(
   lcms2
   libcups
   libelf
+  libgcc
   libjpeg-turbo
   libnet
   libpng
+  libstdc++
   libx11
   libxext
   libxkbcommon
@@ -66,9 +67,9 @@ source=(
   freedesktop-jshell.desktop
 )
 sha256sums=('SKIP'
-            'b800c73efde1b5655fff8d6926c6390e306b375ea72a3066a946011faa05de5a'
-            'a308c7b85339a03718583ceb8b37140fb23c754c30e50f60cee19d7b04c747ba'
-            'cd83d0a053954ea46a37b057e73668d5933deac873630aeaca06dc072c532413')
+            'b86c1585ecd1ad90f70088a42ff95e9b7a2089d78db1f41233058f57d2ed0d62'
+            '13e1223e633440f185720371282e58befc289faa156d4a7233f8c19102311ef5'
+            '5673ab7e4d30678d71e513331c6cb03c1972210ba098f25e507974d4cb7ec4e4')
 
 case "${CARCH}" in
   x86_64) _JARCH='x86_64' ;;
