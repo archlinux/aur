@@ -1,6 +1,6 @@
 # Maintainer: Rotko Networks <noc@rotko.net>
 pkgname=warlok-bin
-pkgver=0.9.17
+pkgver=0.9.18
 pkgrel=1
 pkgdesc="Free 240Hz+ native multiplayer arena brawler: knock warlocks into the lava (pure-Rust wgpu Vulkan/OpenGL)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=(
 )
 options=('!debug')
 source=("warlok-linux-x64-$pkgver.tar.gz::https://github.com/rotkonetworks/warlok-releases/releases/download/desktop-v$pkgver/warlok-linux-x64.tar.gz")
-sha256sums=('7dd17ed9dd4f6ddf7471cbd7dec2e98182a98ce0abedf08d0d8045614fe8bc34')
+sha256sums=('89e61f5cfa727d296b59a9561e16ba5d5c434bffae59fc4f8a5d9e762163b92e')
 
 package() {
     install -Dm755 "$srcdir/warlok/warlok" "$pkgdir/usr/bin/warlok"
