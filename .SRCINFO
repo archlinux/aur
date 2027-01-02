@@ -1,6 +1,6 @@
 pkgbase = kwin-scripts-kzones-reforged
 	pkgdesc = Snap windows into per-monitor layouts with Snap Assist and Snap Groups for Plasma 6
-	pkgver = 0.9.5
+	pkgver = 0.9.6
 	pkgrel = 1
 	url = https://github.com/NasirA1991/kzones-reforged
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = kwin-scripts-kzones-reforged
 	depends = libplasma
 	depends = kirigami
 	depends = qt6-declarative
-	source = kwin-scripts-kzones-reforged-cad7eabbc1aceec992e5b7b139f8217c27364999.tar.gz::https://github.com/NasirA1991/kzones-reforged/archive/cad7eabbc1aceec992e5b7b139f8217c27364999.tar.gz
-	sha256sums = 7076cce6ddd83448c4f86d5093a6afcdaae2158cd38d18312cd2d875457bcd2c
+	source = kwin-scripts-kzones-reforged-43c9fcbff962b876e5ace782b01b11a56361402d.tar.gz::https://github.com/NasirA1991/kzones-reforged/archive/43c9fcbff962b876e5ace782b01b11a56361402d.tar.gz
+	sha256sums = 9caaa2751191248e18c4232001a748193dc02fc5de98681c8ea30dc8d21a32e9
 
 pkgname = kwin-scripts-kzones-reforged
