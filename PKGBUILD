@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sonic-frameworks-quick-silver-style
-pkgver=6.8.0
+pkgver=6.8.4
 pkgrel=1
 pkgdesc='Silver Qt Quick Controls style for SonicDE'
 arch=('x86_64')
@@ -24,7 +24,7 @@ provides=('qqc2-breeze-style')
 conflicts=('qqc2-breeze-style')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('ba70c67b6c0465958edc3ff19e741371d763ac2c322b6347d201838de40fd633')
+sha256sums=('2900fedef879c7a7b2ce521c6ea1f899641a294babdd2acb4a8751817a106f11')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
