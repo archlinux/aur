@@ -1,0 +1,15 @@
+pkgbase = ttf-maplemono-normal-nl-nf-vf
+	pkgdesc = Maple Mono Normal NL Nerd Font (normal, no ligatures, variable)
+	pkgver = 8.1
+	pkgrel = 1
+	url = https://github.com/subframe7536/maple-font
+	arch = any
+	license = OFL-1.1
+	conflicts = ttf-maplemono-normal-nl-nf
+	noextract = ttf-maplemono-normal-nl-nf-vf-8.1-1.zip
+	options = !strip
+	options = !debug
+	source = ttf-maplemono-normal-nl-nf-vf-8.1-1.zip::https://github.com/subframe7536/maple-font/releases/download/v8.1/MapleMonoNormalNL-NF-VF.zip
+	b2sums = 30e34a0bfcc3ff88f049ff099453d5d7a977f74b43bb19e30ff237f74966c735a360b90eef66be88337a9f5d1dda024e9a54b9a6328d7337b58c268a4fae7a32
+
+pkgname = ttf-maplemono-normal-nl-nf-vf
