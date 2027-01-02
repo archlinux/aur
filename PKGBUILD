@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=saveany-bot-bin
-pkgver=1.1.2
+pkgver=1.2.4
 pkgrel=1
 pkgdesc="Save Any Telegram File to Anywhere (Alist, Disk, Webdav, S3, Rclone...) . Support restrict saving content and files beyond telegram"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/saveany-bot-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/saveany-bot-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('55963c0136f98bb4b9cddbd36c1351cde13f93280243446f7e077d4ec636d02a')
-sha256sums_aarch64=('b8b63edcfcef251053b72563648c0be81671ef6296c28c63f6a5b6eaf3afdda4')
+sha256sums_x86_64=('f53c9d7699c958f836a03d8369a28c32adaa8cc6407d4a37a9fb8484736ab259')
+sha256sums_aarch64=('76979606b3473014880b1a856812a15220fbdfddeaa16182cdf803d89c63e535')
 
 package() {
   install -Dm755 "saveany-bot" "${pkgdir}/usr/bin/saveany-bot"
