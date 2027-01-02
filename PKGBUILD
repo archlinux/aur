@@ -4,8 +4,8 @@
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
 pkgname=mingw-w64-librsvg
-pkgver=2.63.4
-pkgrel=2
+pkgver=2.63.5
+pkgrel=1
 pkgdesc="SVG rendering library (mingw-w64)"
 arch=('any')
 url="https://wiki.gnome.org/action/show/Projects/LibRsvg"
@@ -25,7 +25,7 @@ makedepends=('cargo-c'
 options=('!strip' 'staticlibs' '!buildflags')
 source=("git+https://gitlab.gnome.org/GNOME/librsvg.git#tag=$pkgver"
   "0002-avoid-link-whole.patch")
-b2sums=('9c55c6161eee4cc5762c3a19c229b27da9169d599e57fc3ec72012fe0825038b37f6355ffd422e15613f9aa5548e1a6c7a11106eb2acdf34d0f6623487303cd1'
+b2sums=('9411adabb0a0d62ac9e310340c2d55470233fbab03aa6f188f6c80795d8d0982a55f7cc702e003d2e0fcab0bae7338c67a6839b6910391019f5fd6b18a1075f7'
         'b9219e64e605b7d92bee720882496c5c03872a61c1f1bce6ff4673df75b282aec920c2befcd3a81a1bd401a7c33f8f29f8846a91e30ae2886d29c9b74b71650c')
 
 pkgver() {
