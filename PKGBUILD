@@ -1,7 +1,7 @@
 # Maintainer: Miguel Ángel López Vicente <miguel.angel.lopez.vicente at gmail dot com>
 
 pkgname=farc
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Blazingly fast pure-Rust FreeArc (.arc/.bin) unpacker"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('cargo')
 # zlib/zstd C sources compiled by the cc crate.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0ceb40c1899f0e136a96169c438c0666db2ed990a91997cd2d766f40695e90a3')
+sha256sums=('dbd414151eebd7583ed6822ea52cecadd7fa4a7da6718b16899e8f011f1fd2fc')
 
 prepare() {
   cd "$pkgname-$pkgver"
