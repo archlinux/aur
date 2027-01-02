@@ -1,5 +1,5 @@
 pkgbase = sonic-pyside
-	pkgver = 6.11.2.2
+	pkgver = 6.12.1
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-pyside
 	arch = x86_64
@@ -39,8 +39,8 @@ pkgbase = sonic-pyside
 	makedepends = qt6-webengine
 	makedepends = qt6-websockets
 	makedepends = qt6-webview
-	source = sonic-pyside-6.11.2.2.tar.gz::https://github.com/Sonic-DE/sonic-pyside/archive/refs/tags/6.11.2.2.tar.gz
-	sha256sums = db05b3a0b11b3c54958810ee3d1827bdc6935757b7e49e29a532c35ed3014255
+	source = sonic-pyside-6.12.1.tar.gz::https://github.com/Sonic-DE/sonic-pyside/archive/refs/tags/6.12.1.tar.gz
+	sha256sums = 34f41e297dcd047b0859f250695e36bed8e09a9a5aebc3e3008d666590305c72
 
 pkgname = sonic-pyside6
 	pkgdesc = Enables the use of Qt6 APIs in Python applications
@@ -48,6 +48,7 @@ pkgname = sonic-pyside6
 	depends = libgcc
 	depends = libstdc++
 	depends = python
+	depends = python-numpy
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = sonic-shiboken6

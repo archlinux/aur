@@ -9,7 +9,7 @@ pkgname=(
 	'sonic-shiboken6'
 	'sonic-shiboken6-generator'
 )
-pkgver=6.11.2.2
+pkgver=6.12.1
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-pyside'
@@ -54,7 +54,7 @@ makedepends=(
 )
 groups=('sonicde')
 source=("$pkgbase-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('db05b3a0b11b3c54958810ee3d1827bdc6935757b7e49e29a532c35ed3014255')
+sha256sums=('34f41e297dcd047b0859f250695e36bed8e09a9a5aebc3e3008d666590305c72')
 
 _install_egg_info() (
 	export PATH="/usr/lib/qt6/bin:$PATH"
@@ -124,6 +124,7 @@ package_sonic-pyside6() {
 		'libgcc'
 		'libstdc++'
 		'python'
+		'python-numpy'
 		'qt6-base'
 		'qt6-declarative'
 		'sonic-shiboken6'
