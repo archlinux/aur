@@ -1,18 +1,19 @@
 pkgbase = baru
 	pkgdesc = A simple system monitor for WM statusbar
-	pkgver = 0.5.5
+	pkgver = 0.5.6
 	pkgrel = 1
 	url = https://github.com/doums/baru
 	arch = x86_64
 	license = MPL-2.0
-	makedepends = rust
 	makedepends = cargo
+	makedepends = cmake
+	depends = glibc
+	depends = libgcc
 	depends = libnl
 	depends = libpulse
-	provides = baru
-	conflicts = baru
+	depends = openssl
 	options = !debug
-	source = baru-0.5.5.tar.gz::https://github.com/doums/baru/archive/refs/tags/v0.5.5.tar.gz
-	sha256sums = e34476f6953e6a25e0b909da6e42df46a3192f11d5ef320d99a52b8e8199982b
+	source = baru-0.5.6.tar.gz::https://github.com/doums/baru/archive/refs/tags/v0.5.6.tar.gz
+	sha256sums = e04a7a988cd908582af6e347fc1fe01ab8086f1527435131c7a3042b3c44bacc
 
 pkgname = baru
