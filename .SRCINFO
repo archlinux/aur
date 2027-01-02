@@ -1,6 +1,6 @@
 pkgbase = meo-desktop-beta
 	pkgdesc = Meo Desktop integration for MeoArch, powered by KDE Plasma (Beta channel)
-	pkgver = 0.5.1beta7
+	pkgver = 0.5.1beta8
 	pkgrel = 1
 	url = https://github.com/QwQdoge/meo-kde
 	install = meo-desktop.install
@@ -57,13 +57,13 @@ pkgbase = meo-desktop-beta
 	optdepends = prelockd: optional bounded desktop memory locking (disabled by default)
 	optdepends = fcitx5-configtool: advanced Fcitx configuration fallback
 	provides = meo-kde-runtime=0.5.0
-	provides = meo-desktop=0.5.1beta7
+	provides = meo-desktop=0.5.1beta8
 	conflicts = meo-kde-runtime
 	conflicts = meo-desktop
 	replaces = meo-kde-runtime
 	options = !debug
 	backup = usr/lib/qt6/plugins/org.kde.kdecoration3/org.meo.decoration.so
-	source = meo-kde-460fbe612ac0bb760e3467e4e147039b398e524e.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/460fbe612ac0bb760e3467e4e147039b398e524e
-	sha256sums = e8cbb7d37f187c529b1f014ceb6486ed3c4ee2d21ec11d1a3a5df17a2fe98471
+	source = meo-kde-df5c8dd593fd372462d7902eb60d811f9b9b4f81.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/df5c8dd593fd372462d7902eb60d811f9b9b4f81
+	sha256sums = 3d0166202f4ada6ef2666e191e765daaa3eae6f0279337488d13113173954a20
 
 pkgname = meo-desktop-beta
