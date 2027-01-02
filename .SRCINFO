@@ -1,6 +1,6 @@
 pkgbase = headroom-ai
 	pkgdesc = Context optimization layer for LLM applications - cut token costs by 50-90%
-	pkgver = 0.46.0
+	pkgver = 0.47.0
 	pkgrel = 1
 	url = https://github.com/chopratejas/headroom
 	arch = x86_64
@@ -39,7 +39,7 @@ pkgbase = headroom-ai
 	optdepends = python-huggingface-hub: Kompress model downloads
 	optdepends = python-hnswlib: HNSW vector memory adapter
 	options = !debug
-	source = https://files.pythonhosted.org/packages/source/h/headroom-ai/headroom_ai-0.46.0.tar.gz
-	sha256sums = d97e729ca2f0ca614b661daa81c20d46a8a2521ad16539af944581ab240405b6
+	source = https://files.pythonhosted.org/packages/source/h/headroom-ai/headroom_ai-0.47.0.tar.gz
+	sha256sums = 3e465db29f51c357091a367de72f088a7f17a61fafa804fbc3b1d4686162b63f
 
 pkgname = headroom-ai

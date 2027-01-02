@@ -1,7 +1,7 @@
 # Maintainer: Xavier Francisco <echo moc.liamg@ocsicnarf.n.reivax | rev>
 
 pkgname=headroom-ai
-pkgver=0.46.0
+pkgver=0.47.0
 pkgrel=1
 pkgdesc="Context optimization layer for LLM applications - cut token costs by 50-90%"
 arch=('x86_64')
@@ -46,7 +46,7 @@ optdepends=(
   'python-hnswlib: HNSW vector memory adapter'
 )
 source=("https://files.pythonhosted.org/packages/source/h/$pkgname/${pkgname//-/_}-$pkgver.tar.gz")
-sha256sums=('d97e729ca2f0ca614b661daa81c20d46a8a2521ad16539af944581ab240405b6')
+sha256sums=('3e465db29f51c357091a367de72f088a7f17a61fafa804fbc3b1d4686162b63f')
 
 build() {
   cd "${pkgname//-/_}-$pkgver"
