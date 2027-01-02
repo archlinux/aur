@@ -1,4 +1,6 @@
 # Maintainer: Alessandro Di Ronza <ales-drnz at users dot noreply dot github dot com>
+# The LICENSE beside this file (0BSD) is for the package sources alone.
+# Flumael has its own license, which the package installs.
 pkgname=flumael-bin
 pkgver=0.1.1
 pkgrel=1
