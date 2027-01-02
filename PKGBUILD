@@ -4,8 +4,8 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-print-management
-pkgver=6.8.0
-pkgrel=2
+pkgver=6.8.4
+pkgrel=1
 pkgdesc='A tool for managing print jobs and printers'
 arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-print-management'
@@ -40,7 +40,7 @@ provides=('print-manager')
 conflicts=('print-manager')
 groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('ae235e77dc4f7792ac7c21843b385377c594ba8cabbe770e2ff5e534b6a0df74')
+sha256sums=('ce114c0d4bb74996d9ec34b5733cc6a83f5e1298cae31940c6524c14e8bf8fe6')
 
 build() {
 	cmake -B build  -S $pkgname-$pkgver \
