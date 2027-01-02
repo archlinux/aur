@@ -3,8 +3,8 @@
 # changes go there, not here.
 
 pkgname=connected-rails-nightly-bin
-_tag=nightly-20270102-e9d5bab
-pkgver=0.1.0nightly202701020212
+_tag=nightly-20270102-546b65e
+pkgver=0.1.0nightly202701022032
 pkgrel=1
 pkgdesc="Train simulator with editors for lines, vehicles and signal kits (nightly builds of main, untested)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ options=('!strip' '!debug')
 _cdn=https://cdn.connected-rails.org/releases
 _archive="train-sim-${_tag}-x86_64-unknown-linux-gnu"
 source=("${_archive}.tar.gz::${_cdn}/${_tag}/${_archive}.tar.gz")
-sha256sums=('62cd3f1532e243d0b4fa10ec70dbd0623b9e01a040c5d08fd0421f18b4fa0cb1')
+sha256sums=('ecd2a52d726f4eef4c70fefe4b511a8cf9746af8a994e67c72a8315f078a510d')
 
 package() {
   local opt="$pkgdir/opt/connected-rails"
