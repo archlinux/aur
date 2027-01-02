@@ -1,10 +1,12 @@
 pkgbase = speedofsound
 	pkgdesc = Voice typing for the Linux desktop.
-	pkgver = 0.14.0
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://www.speedofsound.io
 	arch = any
 	license = MIT
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
 	makedepends = git
 	makedepends = git-lfs
 	makedepends = java-environment=25
@@ -15,7 +17,7 @@ pkgbase = speedofsound
 	depends = gtk4
 	depends = java-runtime>=25
 	depends = libadwaita
-	source = git+https://github.com/zugaldia/speedofsound.git#tag=v0.14.0
-	sha256sums = 649f13c363812d6cde8fbdf553d23fecd4cbe732e65a702fed38b8296d9c3ba1
+	source = git+https://github.com/zugaldia/speedofsound.git#tag=v0.15.0
+	sha256sums = 005f40587dbdfdaeb7f247a247307405f513da4bc895f143a4b4f5d3f2bfac1c
 
 pkgname = speedofsound

@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=speedofsound
 _app_id="io.$pkgname.SpeedOfSound"
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 _java_ver=25
 pkgdesc="Voice typing for the Linux desktop."
@@ -22,8 +22,12 @@ makedepends=(
   "java-environment=${_java_ver}"
   'meson'
 )
+checkdepends=(
+  'appstream'
+  'desktop-file-utils'
+)
 source=("git+https://github.com/zugaldia/speedofsound.git#tag=v$pkgver")
-sha256sums=('649f13c363812d6cde8fbdf553d23fecd4cbe732e65a702fed38b8296d9c3ba1')
+sha256sums=('005f40587dbdfdaeb7f247a247307405f513da4bc895f143a4b4f5d3f2bfac1c')
 
 prepare() {
   cd "$pkgname"
@@ -34,7 +38,8 @@ prepare() {
 
 build() {
   cd "$pkgname"
-  ./gradlew -Dorg.gradle.daemon=false build
+  export GRADLE_OPTS="-Dorg.gradle.daemon=false --enable-native-access=ALL-UNNAMED"
+  ./gradlew build
 
   arch-meson . build
   meson compile -C build
