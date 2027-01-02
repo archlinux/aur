@@ -1,0 +1,11 @@
+post_upgrade() {
+  # 2026.12.22 migrates puzzle data, and upstream wants it opened once before anything newer
+  if (( $(vercmp "$2" 2026.12.22) < 0 )); then
+    cat <<'MSG'
+==> Before you open this version of SWHub, back up your data and open 2026.12.22 once.
+    It migrates puzzle progress, statistics and exam history from older versions.
+    The AppImage uses the same data as this package:
+    https://github.com/SoumyaK4/SWHub/releases/tag/SWHub-v2026.12.22
+MSG
+  fi
+}

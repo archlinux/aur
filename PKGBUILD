@@ -1,7 +1,7 @@
 # Maintainer: Adrian Petrescu <adrian@apetre.sc>
 
 pkgname=swhub-bin
-pkgver=0.2.20
+pkgver=2027.01.01
 pkgrel=1
 pkgdesc='Study, review, and play Go, with puzzles, KataGo analysis, and online play'
 arch=('x86_64')
@@ -20,12 +20,13 @@ optdepends=('ffmpeg: video to SGF'
 provides=('swhub')
 conflicts=('swhub')
 options=('!strip' '!debug')
+install=$pkgname.install
 # SWHub is closed source. This is upstream's own build for running against a distribution's
-# libraries. Since 0.2.20 the AppImage uses the host's libstdc++, but it still carries Ubuntu
-# 22.04's WebKitGTK, OpenSSL, GnuTLS, GStreamer and ICU, which Arch's updates never reach.
+# libraries. The AppImage holds the same program, but it carries Ubuntu 22.04's OpenSSL, GnuTLS,
+# curl and Kerberos, which Arch's updates never reach.
 source=("$pkgname-$pkgver.tar.xz::$url/releases/download/SWHub-v$pkgver/SWHub-linux-x64-flatpak-payload-with-metadata.tar.xz"
         'swhub.thumbnailer')
-sha256sums=('b75d6a637acd67cdf963bccee584bc01cfa98b9cbfa803f27b613b84d5ca1663'
+sha256sums=('76f0eb2c957556387db6f40670017cc62b17e35b805aafa1cc3ab6ac0f2e465a'
             '66a6c2e7ba38ada542ffb9710dc4184346b66ef647c12ccb89b7f12ea128124f')
 
 package() {
@@ -33,6 +34,9 @@ package() {
 
   install -d "$pkgdir"/usr
   cp -dr --no-preserve=ownership bin lib share "$pkgdir"/usr/
+
+  # Camera access through the Flatpak portal. The AppImage leaves it out too.
+  rm "$pkgdir"/usr/lib/swhub/board_camera.py
 
   # Outside Flatpak the window identifies itself as com.soumyak4.swhub
   sed -i 's/^StartupWMClass=.*/StartupWMClass=com.soumyak4.swhub/' \

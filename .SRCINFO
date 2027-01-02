@@ -1,8 +1,9 @@
 pkgbase = swhub-bin
 	pkgdesc = Study, review, and play Go, with puzzles, KataGo analysis, and online play
-	pkgver = 0.2.20
+	pkgver = 2027.01.01
 	pkgrel = 1
 	url = https://github.com/SoumyaK4/SWHub
+	install = swhub-bin.install
 	arch = x86_64
 	license = LicenseRef-SWHub-Proprietary
 	depends = org.freedesktop.secrets
@@ -45,9 +46,9 @@ pkgbase = swhub-bin
 	conflicts = swhub
 	options = !strip
 	options = !debug
-	source = swhub-bin-0.2.20.tar.xz::https://github.com/SoumyaK4/SWHub/releases/download/SWHub-v0.2.20/SWHub-linux-x64-flatpak-payload-with-metadata.tar.xz
+	source = swhub-bin-2027.01.01.tar.xz::https://github.com/SoumyaK4/SWHub/releases/download/SWHub-v2027.01.01/SWHub-linux-x64-flatpak-payload-with-metadata.tar.xz
 	source = swhub.thumbnailer
-	sha256sums = b75d6a637acd67cdf963bccee584bc01cfa98b9cbfa803f27b613b84d5ca1663
+	sha256sums = 76f0eb2c957556387db6f40670017cc62b17e35b805aafa1cc3ab6ac0f2e465a
 	sha256sums = 66a6c2e7ba38ada542ffb9710dc4184346b66ef647c12ccb89b7f12ea128124f
 
 pkgname = swhub-bin
