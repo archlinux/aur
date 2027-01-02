@@ -1,12 +1,12 @@
 # Maintainer: MCB-SMART-BOY <177301053+MCB-SMART-BOY@users.noreply.github.com>
 pkgname=mcb-desktop
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Native desktop for mcb workspaces, documents and plugins'
 arch=('x86_64' 'aarch64')
 url='https://github.com/MCB-SMART-BOY/mcb-desktop'
 license=('Apache-2.0')
-depends=('mcb=0.9.0' 'glibc' 'libgcc' 'fontconfig' 'freetype2' 'noto-fonts-cjk'
+depends=('mcb=0.10.0' 'glibc' 'libgcc' 'fontconfig' 'freetype2' 'noto-fonts-cjk'
          'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libglvnd')
 makedepends=('cargo')
 checkdepends=('desktop-file-utils')
@@ -20,7 +20,7 @@ optdepends=('mcb-todo: task workspaces and planning'
 options=('!lto')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver-core-source.tar.gz"
         'mcb-desktop.desktop')
-sha256sums=('ec4ba3a3821b3ed20d8d769702ddc0ede5ba2c82722bfecb39bf38470edc8e39' '230450659182b99c496ade84948032c4c5e41c0bb74bff69988a6087506d52b2')
+sha256sums=('39d99ca9b28f078be2fc57aaba16f4e7f620f1a39d170070bf7da499660f2750' '230450659182b99c496ade84948032c4c5e41c0bb74bff69988a6087506d52b2')
 
 build() {
   cd "$srcdir/$pkgname"
