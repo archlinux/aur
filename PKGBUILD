@@ -15,10 +15,8 @@ optdepends=(qt6-wayland)
 makedepends=(git qt6-3d)
 provides=(sioyek)
 conflicts=(sioyek)
-source=("git+https://github.com/ahrm/sioyek.git#branch=development"
-        "standard-path-mupdf-build.patch")
-sha256sums=('SKIP'
-            '3f781450b34cf06bb3d9f5499c197f8be1fb6b9d25a77f98b03a226149a096c1')
+source=("git+https://github.com/ahrm/sioyek.git#branch=development")
+sha256sums=('SKIP')
 
 pkgver() {
   cd "sioyek"
@@ -28,13 +26,15 @@ pkgver() {
 prepare() {
   cd "sioyek"
 
-  patch --forward --strip=1 --input="${srcdir}/standard-path-mupdf-build.patch"
   sed -i 's/<C-S-o>$/<C-S-O>/' pdf_viewer/keys.config
 }
 
 build() {
   cd sioyek
-  qmake6 "CONFIG+=linux_app_image" pdf_viewer_build_config.pro
+  qmake6 \
+    "CONFIG+=linux_app_image system_zlib system_mupdf" \
+    "DEFINES+=LINUX_STANDARD_PATHS" \
+    pdf_viewer_build_config.pro
   make
 }
 
