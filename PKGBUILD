@@ -1,22 +1,20 @@
 # Maintainer: mk_root
 pkgname=pingboard
-pkgver=1.4.1
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Host monitor (ping, HTTP/HTTPS, TCP port, DNS) with console and graphical interfaces"
 arch=('any')
 url="https://github.com/make-root/pingboard"
 license=('GPL-3.0-or-later')
-depends=('python>=3.12' 'tk' 'iputils' 'hicolor-icon-theme')
+depends=('python>=3.12' 'tk' 'iputils' 'hicolor-icon-theme' 'python-pystray')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-optdepends=('python-pystray: icon in the system tray'
-            'libayatana-appindicator: icon in the tray of KDE, GNOME and other new desktops'
-            'tmux: start with the system without a desktop'
+optdepends=('tmux: start with the system without a desktop'
             'libnotify: desktop notifications'
             'pipewire-audio: sounds of notifications'
             'libpulse: sounds of notifications'
             'alsa-utils: sounds of notifications')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('e76ce088dd6a6e424015ba7e6bd5a05826d82d23ac40f49cd50627ba2c9f2629')
+sha256sums=('1c49b6162fb4b45d26309c93b920fbbede75f0a6ee27117fbfa9e4dcbab80e4f')
 
 build() {
   cd "$pkgname-$pkgver"
