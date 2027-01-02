@@ -1,6 +1,6 @@
 # Maintainer: nhumrich
 pkgname=otop-bin
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Terminal system monitor with pixel graphics, for terminals with the Kitty graphics protocol'
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ conflicts=('otop')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/otop-v$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/otop-v$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('94d7ceec77b6521be4e7818a5ca10b83e1966689cf0c19bce67d536085897e29')
-sha256sums_aarch64=('542e83b20d99f157b33d7a35381c8f95ad0ba33f73469e8669379c9cbf9127a4')
+sha256sums_x86_64=('896964b603cfc678c641021c072ae2a4a8727272df62171de3e99be76caff5ac')
+sha256sums_aarch64=('66e5f1bd5f245dcfeeb3213245b6fd3bf9160c633f77b62ca58b1e0fe0de3f03')
 
 package() {
   cd "otop-v$pkgver-$CARCH-unknown-linux-musl"
