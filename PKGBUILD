@@ -1,6 +1,6 @@
 # Maintainer: Clemens Brunner <clemens dot brunner at gmail dot com>
 pkgname=edfbrowser
-pkgver=2.16
+pkgver=2.17
 pkgrel=1
 pkgdesc="A free, opensource, multiplatform, universal viewer and toolbox intended for, but
 not limited to, timeseries storage files like EEG, EMG, ECG, BioImpedance, etc."
@@ -21,7 +21,7 @@ changelog=
 source=(https://www.teuniz.net/edfbrowser/edfbrowser_${pkgver//.}_source.tar.gz
         edfbrowser.desktop)
 noextract=()
-sha256sums=('e3a9ed27f73071d5c93e981c23734f0eb098b935fbb1f5e03336d4d929106fad'
+sha256sums=('f5e913c1aaf67f4c4371bc033de68392a2c3775e02b806c43bcdf833a6ed0b68'
             'e1e060d22cc545b125ec0dd7b8652f85449c45890e7c338d9c09eee7ce17bf34')
 
 build() {
