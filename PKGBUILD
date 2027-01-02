@@ -2,8 +2,8 @@
 
 pkgname=better-selector-bin
 _pkgname=better-selector
-pkgver=0.1.0
-pkgrel=2
+pkgver=0.2.0
+pkgrel=1
 pkgdesc='Screen-share picker for xdg-desktop-portal-hyprland that remembers what each app shares (prebuilt)'
 arch=('x86_64')
 url='https://github.com/TheElevatedOne/better-selector'
@@ -28,7 +28,7 @@ conflicts=("$_pkgname")
 options=('!debug' '!strip')
 # Release tags have no "v" prefix.
 source_x86_64=("$url/releases/download/$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
-sha256sums_x86_64=('33c7af0a761020e375b0388a2b84f76d76ede6ddcc759d601d3d65e821cf349a')
+sha256sums_x86_64=('4855326063421e84ee7d5aa2d60fbb5aac2dcaa560b4995fe66c562a7a3fcae3')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
