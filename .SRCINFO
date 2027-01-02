@@ -1,0 +1,14 @@
+pkgbase = noctalia-plugin-wayriety
+	pkgdesc = Native Noctalia 5.8+ Luau shell plugin for the Wayriety wallpaper daemon
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/AlD/noctalia-plugin-wayriety
+	install = noctalia-plugin-wayriety.install
+	arch = any
+	license = GPL-3.0-only
+	depends = noctalia>=5.8.0
+	depends = wayriety
+	source = noctalia-plugin-wayriety-0.1.0.tar.gz::https://github.com/AlD/noctalia-plugin-wayriety/archive/refs/tags/v0.1.0.tar.gz
+	b2sums = 5f19bb1eac8616b693eff664e1ff082d69ef8eca88f70524a13d13e000b3ab9775a510fc1f5d3dbeada0ccb364886840c4fe7cb813de15a57078d3fa211e8560
+
+pkgname = noctalia-plugin-wayriety
