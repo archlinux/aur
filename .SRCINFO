@@ -1,6 +1,6 @@
 pkgbase = sonic-frameworks-pseudo-terminal
 	pkgdesc = Pty abstraction
-	pkgver = 6.31.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://github.com/Sonic-DE/sonic-frameworks-pseudo-terminal
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = sonic-frameworks-pseudo-terminal
 	depends = sonic-frameworks-internationalization
 	provides = kpty
 	conflicts = kpty
-	source = sonic-frameworks-pseudo-terminal-6.31.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-pseudo-terminal/archive/refs/tags/6.31.0.tar.gz
-	sha256sums = 0f61ac7a05a5d0382ebdef8b694bd5e29025de3b83cddd7dae96ba3f043f903a
+	source = sonic-frameworks-pseudo-terminal-6.33.0.tar.gz::https://github.com/Sonic-DE/sonic-frameworks-pseudo-terminal/archive/refs/tags/6.33.0.tar.gz
+	sha256sums = dec7a885010b1cb5edd43ae7246bffb14e2d498f4c87dba38ceca10b4da0edf7
 
 pkgname = sonic-frameworks-pseudo-terminal

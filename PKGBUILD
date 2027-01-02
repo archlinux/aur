@@ -4,7 +4,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-frameworks-pseudo-terminal
-pkgver=6.31.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Pty abstraction'
 arch=('x86_64')
@@ -30,7 +30,7 @@ provides=('kpty')
 conflicts=('kpty')
 groups=('sonicde-frameworks')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('0f61ac7a05a5d0382ebdef8b694bd5e29025de3b83cddd7dae96ba3f043f903a')
+sha256sums=('dec7a885010b1cb5edd43ae7246bffb14e2d498f4c87dba38ceca10b4da0edf7')
 
 build() {
 	cmake -B build -S "$pkgname-$pkgver" \
