@@ -4,14 +4,13 @@
 
 pkgname=vectorfrost-gtk-theme
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Light and dark GTK 3 and GTK 4 theme with teal accents'
 arch=('any')
 url='https://github.com/obriante/VectorFrost-GTK'
 license=('GPL-3.0-or-later')
 optdepends=('gtk3: GTK 3 application styling'
-            'gtk4: GTK 4 application styling'
-            'vectorfrost-gnome-shell-theme: matching panel and Quick Settings, distributed separately since 1.1.0')
+            'gtk4: GTK 4 application styling')
 source=("$url/releases/download/v$pkgver/VectorFrost-GTK-$pkgver.zip")
 sha256sums=('1c8e627029756e197a292359dbe28c00d8a8d1351ba76b828bbe8c3b6b56c05a')
 
