@@ -1,0 +1,18 @@
+post_install() {
+  cat <<'EOF'
+==> Wayriety post-install quick start:
+  - Reference config:
+      mkdir -p ~/.config/wayriety
+      cp /usr/share/wayriety/config.example.toml ~/.config/wayriety/config.toml
+  - Or migrate an existing Variety config (~/.config/variety/variety.conf):
+      wayriety migrate-config --dry-run
+      wayriety migrate-config
+  - Enable the headless wallpaper daemon (user session):
+      systemctl --user enable --now wayrietyd.service
+  - Optional StatusNotifierItem system tray:
+      systemctl --user enable --now wayriety-tray.service
+  - Optional Noctalia 5.8+ shell plugin:
+      noctalia msg plugins source add wayriety git https://github.com/AlD/noctalia-plugin-wayriety.git
+      noctalia msg plugins enable ald/wayriety
+EOF
+}
