@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=reason-network-bin
-pkgver=0.12.21
+pkgver=0.12.24
 pkgrel=1
 pkgdesc="Team directory and message bus that lets coding agents on different machines message each other"
 arch=('x86_64' 'aarch64')
@@ -33,11 +33,11 @@ source_aarch64=(
     "LICENSE-MIT::${_repo}/raw/v${pkgver}/LICENSE-MIT"
     "NOTICE::${_repo}/raw/v${pkgver}/NOTICE"
 )
-sha256sums_x86_64=('c5e99241ff28c9b2243abceb916a2a0eb06f3f5ee2c3cd8bc1e162b4cae7a054'
+sha256sums_x86_64=('87ceac935a6db67865dee1ca0bb78eb7687715eaa2beb1284df341de74880639'
                    'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
                    '0c0f2e36352216ffb048903b26375f2d2a2c2cca5efed60d821090e884b48198'
                    '5da1765ea1af12a1649cb26e28c2620a706b15a99fbd148eccf3709e98ecb418')
-sha256sums_aarch64=('ddbc1ddf89f7eaaeeafdd7b88c83868958424596eaa43d1c56843ad153b91718'
+sha256sums_aarch64=('60ede8f27a7648b580905a8131595b0eddcad1bad941ec29452645c7d319107a'
                     'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
                     '0c0f2e36352216ffb048903b26375f2d2a2c2cca5efed60d821090e884b48198'
                     '5da1765ea1af12a1649cb26e28c2620a706b15a99fbd148eccf3709e98ecb418')
