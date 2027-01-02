@@ -1,7 +1,7 @@
 # Maintainer: le0nxx <le0nxx@users.noreply.github.com>
 pkgname=vodka-continued-bin
 _pkgbase=vodka-continued
-pkgver=1.1.4
+pkgver=1.1.5
 pkgrel=1
 pkgdesc='Continuation of the VODKA Xbox Series compatibility layer and launcher (Linux build)'
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=(
   'vodka-continued.png'
 )
 sha256sums=(
-  '85bb4a2326bd0700d475f25385a6f784043e1d8782b99a9544ab6f3721b308ff'
+  'aa73a8b7d8bb3d48e72a4d230d55bfefe2d9f5d36286a1f78f46434f8720f44d'
   'SKIP'
   'SKIP'
   'SKIP'
