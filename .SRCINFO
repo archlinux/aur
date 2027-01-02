@@ -1,6 +1,6 @@
 pkgbase = stoat-for-web
 	pkgdesc = Official Stoat web client for self-hosted instances (static assets)
-	pkgver = 0.19.1
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/stoatchat/for-web
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = stoat-for-web
 	depends = python
 	optdepends = nginx: serve the generated web assets with Nginx
 	backup = etc/webapps/stoat-web/config
-	source = for-web::git+https://github.com/stoatchat/for-web.git#tag=stoat-for-web-v0.19.1
+	source = for-web::git+https://github.com/stoatchat/for-web.git#tag=stoat-for-web-v0.20.0
 	source = solid-livekit-components::git+https://github.com/revoltchat/solid-livekit-components.git#commit=1dc6d0a2c1ca68714e439c35a6155b6dc408af19
 	source = stoat-for-web.conf
 	source = stoat-for-web-render
