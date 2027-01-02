@@ -2,7 +2,7 @@
 # Maintainer: Sergiu Ghitea <28300158+sergiught@users.noreply.github.com>
 
 pkgname='ofga-bin'
-pkgver=0.271.0
+pkgver=0.272.0
 pkgrel=1
 pkgdesc='A modern CLI & TUI for OpenFGA.'
 url='https://github.com/sergiught/openfga-cli'
@@ -12,10 +12,10 @@ provides=('ofga')
 conflicts=('ofga')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/sergiught/openfga-cli/releases/download/v${pkgver}/ofga_Linux_arm64.tar.gz")
-sha256sums_aarch64=('280d6f42e823118d28fcb2c71e54981a097d3d8e51ff0841c08e91b61dd61d1e')
+sha256sums_aarch64=('cf5948fc673675e7f55037698be317c0711bee8f7dd863b810be90bb0af68005')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/sergiught/openfga-cli/releases/download/v${pkgver}/ofga_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('4dde12fea80be27790251ce7f3d480ecc6a33d29fd4635c6034dd80b47386626')
+sha256sums_x86_64=('29a9a1f9d6164fc054652d954cf6ce61370925284a4c0a3089741feb3d896361')
 
 package() {
   install -Dm755 "./ofga" "${pkgdir}/usr/bin/ofga"
